@@ -1,5 +1,5 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H183 of Corner imager,H183,1,Corner imager,,,,,,,,,,,,0.06,,Holders/holders.pdf,172,3.0,bond 1 thread 1
+1,bench: sensors,sensor into its holder,holder H186 of Corner imager,H186,1,Corner imager,,,,,,,,,,,,0.06,,Holders/holders.pdf,172,3.0,bond 1 thread 1
 2,bench: drive Cascade 0 0,lay down,rail bar of Cascade 0 0,N19_Z4_Cascade_0_0_rail,1,,,,,,,,,,,,,0.05,,Stages/drives.pdf,467,3.0,"aluminium 6082, 6 threads M3 every 20 mm for the rail, first at 5.0 mm"
 3,bench: drive Cascade 0 0,fit,rail of Cascade 0 0,MGN9 rail 121 mm,1,rail bar of Cascade 0 0,,,,,,,,,,,,,,,,2.0,121 mm
 4,bench: drive Cascade 0 0,fit,carriage of Cascade 0 0,MGN9C carriage,1,rail bar of Cascade 0 0,,,,,,,,,,,,,,,,2.0,

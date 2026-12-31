@@ -1,8 +1,8 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H135 of probe0,H135,1,probe0,,,,,,,,,,,,0.00,,Holders/holders.pdf,126,3.0,thread 1
-2,bench: sensors,sensor into its holder,holder H136 of probe1,H136,1,probe1,,,,,,,,,,,,0.00,,Holders/holders.pdf,127,3.0,thread 1
-3,bench: sensors,sensor into its holder,holder H137 of probe2,H137,1,probe2,,,,,,,,,,,,0.00,,Holders/holders.pdf,128,3.0,thread 1
-4,bench: sensors,sensor into its holder,holder H138 of strobed camera,H138,1,strobed camera,,,,,,,,,,,,0.10,,Holders/holders.pdf,129,3.0,thread 2
+1,bench: sensors,sensor into its holder,holder H136 of probe0,H136,1,probe0,,,,,,,,,,,,0.00,,Holders/holders.pdf,126,3.0,thread 1
+2,bench: sensors,sensor into its holder,holder H137 of probe1,H137,1,probe1,,,,,,,,,,,,0.00,,Holders/holders.pdf,127,3.0,thread 1
+3,bench: sensors,sensor into its holder,holder H138 of probe2,H138,1,probe2,,,,,,,,,,,,0.00,,Holders/holders.pdf,128,3.0,thread 1
+4,bench: sensors,sensor into its holder,holder H139 of strobed camera,H139,1,strobed camera,,,,,,,,,,,,0.10,,Holders/holders.pdf,129,3.0,thread 2
 5,bench: drive X cam box,lay down,whole actuator of X cam box,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
 6,bench: drive X cam box,fit,housing of X cam box,N04_X2_X_cam_box_housing,1,whole actuator of X cam box,,,,,,,,,,,,0.19,,Slides/drawings.pdf,148,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 7,bench: drive X cam box,fit,slider camX of X cam box,N04_X2_X_cam_box_slider_camX,1,whole actuator of X cam box,,,,,,,,,,,,0.02,,Slides/drawings.pdf,151,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.

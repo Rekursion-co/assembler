@@ -22,7 +22,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-01-22,2027-01-20,2027-01-28,11,Boards from a board maker,China,,,14,2651,10,7,"assumed, ask in the quote",step drive D4; rail board R1-M; gap sensor T1
 2027-01-11,2027-01-22,,2027-01-28,11,Shops in Europe,Europe,,,2,488,7,10,"assumed, ask in the quote",the same ReeR MOSAIC M1S for EUR 337.04 ; SINO KA200-220 1 um TTL
 2027-01-11,2027-02-02,,2027-01-27,22,"Steel, aluminium and plastic",Australia,,,35,22239,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; S275JR
-2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,6,1410,14,2,"assumed, ask in the quote","Paint and oil for the steel; Clear anodising; crimp die and punch for the terminal, on"
+2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,6,1343,14,2,"assumed, ask in the quote","Paint and oil for the steel; Clear anodising; crimp die and punch for the terminal, on"
 2027-01-11,2027-01-23,,2027-01-27,12,Metal merchant,Australia,,,21,51,14,2,"assumed, ask in the quote","EN AW-6082, plate 12 mm, for the bench N; EN AW-6082, plate 8 mm, for the bench N2; EN AW-6082, sheet 3 mm, for the bench N2"
 2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,3,102,5,10,"assumed, ask in the quote","Modbus RTU Relay 16CH; USB to 8 x RS485, isolated; extra input and output module"
 2027-01-11,2027-01-29,,2027-01-21,18,"Dealers for plastic, resin and sand",Australia,,,4,13,7,3,"assumed, ask in the quote","polycarbonate 3 mm, for the bench N22; PETG, printed, for the bench N22; PETG, printed, black, for the bench N22"

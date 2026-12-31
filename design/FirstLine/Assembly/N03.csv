@@ -1,6 +1,6 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H133 of loadCell,H133,1,loadCell,,,,,,,,,,,,0.02,,Holders/holders.pdf,124,3.0,thread 4
-2,bench: sensors,sensor into its holder,holder H134 of stackProbe,H134,1,stackProbe,,,,,,,,,,,,0.00,,Holders/holders.pdf,125,3.0,sunk 2
+1,bench: sensors,sensor into its holder,holder H134 of loadCell,H134,1,loadCell,,,,,,,,,,,,0.02,,Holders/holders.pdf,124,3.0,thread 4
+2,bench: sensors,sensor into its holder,holder H135 of stackProbe,H135,1,stackProbe,,,,,,,,,,,,0.00,,Holders/holders.pdf,125,3.0,sunk 2
 3,bench: drive beltGuide-1,lay down,linear unit of beltGuide-1,"own unit 10 x 10, 400 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 4,bench: drive beltGuide-1,fit,motor plate of beltGuide-1,"flange for a 42 mm step motor, comes with the unit",1,linear unit of beltGuide-1,,,,,,,,,,,,,,,,2.0,name this flange in the order
 5,bench: drive beltGuide-1,fit,motor of beltGuide-1,own M42,1,linear unit of beltGuide-1,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06

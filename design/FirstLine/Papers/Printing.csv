@@ -51,38 +51,36 @@ H095,H-Form-press,1,"PETG, printed",Angle camera,82x180x136,85.4,2 x M4,
 H096,H-Form-press,1,"PETG, printed",Datum probe,14x30x3,1.4,,
 T1-T3,H-Form-press,1,"PETG black, printed",Thickness laser,52x26x37,,,../electronics/T1/holders/holders.pdf
 H100,H-Polymer,1,"ASA, printed",IR and profile,24x24x19,11.1,,
-H101,H-Polymer,1,"ASA, printed",heater,26x24x22,9.7,,
+H102,H-Polymer,1,"ASA, printed",heater,26x24x22,9.7,,
 own_H-Polymer_Z6_-1_saddle,H-Polymer,1,"PETG, printed",,,,,Slides/drawings.pdf
 own_H-Polymer_Z6_1_saddle,H-Polymer,1,"PETG, printed",,,,,Slides/drawings.pdf
 H-Stock-saw_X1_Index_motor_saddle,H-Stock-saw,1,"PETG, printed",,,,,Slides/drawings.pdf
-H103,H-Stock-saw,1,"PETG, printed",Encoded stop,11x29x26,7.0,,
+H105,H-Stock-saw,1,"PETG, printed",Lot and length camera,87x30x60,77.2,2 x M4,
 I1-I4,H-Stock-saw,1,"PETG black, printed",Encoded stop,14x29x26,,2 x M2.5,../electronics/I1/holders/holders.pdf
 I1-tray-I4,H-Stock-saw,1,"PETG black, printed","Encoded stop, tray for the board, model electronics/I1/tray.step",17.6x56.5x3.5,1.5,,../electronics/I1/holder.pdf
-H106,L-Dispatch-station,1,"PETG, printed",Home switch,40x15x10,6.8,,
-H109,L-Dispatch-station,1,"PETG, printed",Strobe,4x8x28,1.2,,
+H110,L-Dispatch-station,1,"PETG, printed",Strobe,4x8x28,1.2,,
 I1-I5,L-Dispatch-station,1,"PETG black, printed",Home switch,18x12x27,,2 x M2.5,../electronics/I1/holders/holders.pdf
 I1-tray-I5,L-Dispatch-station,1,"PETG black, printed","Home switch, tray for the board, model electronics/I1/tray.step",17.6x56.5x3.5,1.5,,../electronics/I1/holder.pdf
-H110,L-Issue-rack,1,"PETG, printed",code imager,32x25x66,10.3,,
-H112,L-Lot-gate,1,"PETG, printed",Reader,28x54x31,28.0,2 x M4,
+H111,L-Issue-rack,1,"PETG, printed",code imager,32x25x66,10.3,,
+H113,L-Lot-gate,1,"PETG, printed",Reader,28x54x31,28.0,2 x M4,
 G1-G5,N01,1,"PETG black, printed",Part eye,18x47.1x20,,,../electronics/G1/holders/holders.pdf
-H120,N01,1,"PETG, printed",Part eye,14x36x20,10.9,2 x M2,
 G1-G1,N02,24,"PETG black, printed",Beam sender,12x14x86,,,../electronics/G1/holders/holders.pdf
 G1-G2,N02,24,"PETG black, printed",Beam receiver,12x14x86,,,../electronics/G1/holders/holders.pdf
 G1-G3,N02,24,"PETG black, printed",Beam receiver,28.4x16.7x11.2,,,../electronics/G1/holders/holders.pdf
-H124,N02,24,"PETG, printed",Beam receiver,12x10x86,8.0,,
-H127,N02,24,"PETG, printed",Left seat switch,20x16x5,1.6,1 x M3,
-H128,N02,24,"PETG, printed",Lock prox,10x6x30,1.5,,
-H129,N02,24,"PETG, printed",Rear seat switch,20x16x5,1.6,1 x M3,
-H130,N02,24,"PETG, printed",Release prox,10x6x30,1.5,,
-H131,N02,24,"PETG, printed",Right seat switch,20x16x5,1.6,1 x M3,
-H132,N02,24,"PETG, printed",Spring return push solenoid,36x44x30,22.0,,
-H134,N03,1,"PETG, printed",stackProbe,18x18x8,2.0,,
-H135,N04,1,"PETG, printed",probe0,8x8x12,0.7,1 x M2.5,
-H136,N04,1,"PETG, printed",probe1,8x8x12,0.7,1 x M2.5,
-H137,N04,1,"PETG, printed",probe2,8x8x12,0.7,1 x M2.5,
-H138,N04,1,"PETG, printed",strobed camera,112x68x254,101.0,2 x M4,
-H146,N07,1,"PETG, printed",-1vision,39x32x135,70.0,,
-H147,N07,1,"PETG, printed",1vision,39x32x135,70.0,,
+H127,N02,24,"PETG, printed",Dock code,28x6x24,3.1,,
+H128,N02,24,"PETG, printed",Left seat switch,20x16x5,1.6,1 x M3,
+H129,N02,24,"PETG, printed",Lock prox,10x6x30,1.5,,
+H130,N02,24,"PETG, printed",Rear seat switch,20x16x5,1.6,1 x M3,
+H131,N02,24,"PETG, printed",Release prox,10x6x30,1.5,,
+H132,N02,24,"PETG, printed",Right seat switch,20x16x5,1.6,1 x M3,
+H133,N02,24,"PETG, printed",Spring return push solenoid,36x44x30,22.0,,
+H135,N03,1,"PETG, printed",stackProbe,18x18x8,2.0,,
+H136,N04,1,"PETG, printed",probe0,8x8x12,0.7,1 x M2.5,
+H137,N04,1,"PETG, printed",probe1,8x8x12,0.7,1 x M2.5,
+H138,N04,1,"PETG, printed",probe2,8x8x12,0.7,1 x M2.5,
+H139,N04,1,"PETG, printed",strobed camera,112x68x254,101.0,2 x M4,
+H147,N07,1,"PETG, printed",-1vision,39x32x135,70.0,,
+H148,N07,1,"PETG, printed",1vision,39x32x135,70.0,,
 N07_Z7_lift_servo-1_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
 N07_Z7_lift_servo1_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
 feeds_N07_F12_a_cover,N07,1,"PETG, printed",,,,,Units/feeds.pdf
@@ -90,9 +88,9 @@ feeds_N07_F12_b_cover,N07,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_N07_scorer_a_funnel,N07,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_N07_scorer_b_funnel,N07,1,"PETG, printed",,,,,Units/feeds.pdf
 own_N07_Y3_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
-H148,N08,1,"PETG, printed",electropermanent coupler with seat sensor,48x27x13,15.3,,
-H149,N08,1,"PETG, printed",fiducial camera,25x24x41,30.0,,
-H150,N08,1,"PETG, printed",uplook,25x24x10,7.2,,
+H149,N08,1,"PETG, printed",electropermanent coupler with seat sensor,48x27x13,15.3,,
+H150,N08,1,"PETG, printed",fiducial camera,25x24x41,30.0,,
+H151,N08,1,"PETG, printed",uplook,25x24x10,7.2,,
 N08_Z4_Z_servo_saddle,N08,1,"PETG, printed",,,,,Slides/drawings.pdf
 feeds_N08_F6_spool_0,N08,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_N08_F6_spool_1,N08,1,"PETG, printed",,,,,Units/feeds.pdf
@@ -104,41 +102,40 @@ feeds_N08_F6_spool_6,N08,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_N08_F6_spool_7,N08,1,"PETG, printed",,,,,Units/feeds.pdf
 units_N08_R5_elbow,N08,1,"PETG, printed",,,,,Units/units.pdf
 G1-G6,N09,1,"ASA black, printed",Part eye,40x42.3x114,,,../electronics/G1/holders/holders.pdf
-H152,N09,1,"ASA, printed",Inspection objectiveL,30x30x38,14.2,,
-H153,N09,1,"ASA, printed",Inspection objectiveR,30x30x38,14.2,,
-H154,N09,1,"ASA, printed",Part eye,40x24x110,30.2,2 x M2,
+H153,N09,1,"ASA, printed",Inspection objectiveL,30x30x38,14.2,,
+H154,N09,1,"ASA, printed",Inspection objectiveR,30x30x38,14.2,,
 G1-G7,N10,1,"PETG black, printed",Part eye,49.1x170x24,,2 x M4,../electronics/G1/holders/holders.pdf
-H157,N10,1,"PETG, printed",latching magnet1,12x70x18,6.5,,
-H158,N10,1,"PETG, printed",vision IR,20x36x20,10.9,1 x M4,
+H157,N10,1,"PETG, printed",latching magnet-1,12x70x18,6.5,,
+H158,N10,1,"PETG, printed",latching magnet1,12x70x18,6.5,,
+H159,N10,1,"PETG, printed",vision IR,20x36x20,10.9,1 x M4,
 N10_X1_force_gripper_saddle,N10,1,"PETG, printed",,,,,Slides/drawings.pdf
-H159,N11,1,"PETG, printed",camera,38x55x59,20.2,2 x M2,
-H160,N11,1,"PETG, printed",tray sensor,40x15x20,14.3,2 x M4,
+H160,N11,1,"PETG, printed",camera,38x55x59,20.2,2 x M2,
 I1-I10,N11,1,"PETG black, printed",R4,40x44x18,,2 x M2.5,../electronics/I1/holders/holders.pdf
 I1-I6,N11,1,"PETG black, printed",tray sensor,18x12x65,,2 x M2.5,../electronics/I1/holders/holders.pdf
 I1-tray-I10,N11,1,"PETG black, printed","R4, tray for the board, model electronics/I1/tray.step",17.6x56.5x3.5,1.5,,../electronics/I1/holder.pdf
 I1-tray-I6,N11,1,"PETG black, printed","tray sensor, tray for the board, model electronics/I1/tray.step",17.6x56.5x3.5,1.5,,../electronics/I1/holder.pdf
-H163,N12,1,"PETG, printed",RPinSwitch,10x14x16,2.4,,
+H162,N12,1,"PETG, printed",LPinSwitch,10x14x16,2.4,,
+H164,N12,1,"PETG, printed",RPinSwitch,10x14x16,2.4,,
 G1-G8,N13,1,"PETG black, printed",Gap eye0,20x16.8x45.1,,,../electronics/G1/holders/holders.pdf
 G1-G9,N13,1,"PETG black, printed",Gap eye1,20x16.8x45.1,,,../electronics/G1/holders/holders.pdf
-H165,N13,1,"PETG, printed",Gap eye0,20x16x32,10.6,,
-H173,N16,1,"PETG, printed",Registration scope,3x37x46,6.2,,
-H174,N16,1,"PETG, printed",SPI camera,80x100x139,877.1,2 x M4,
+H168,N14,1,"PETG, printed",camera,24x25x2,1.4,,
+H174,N16,1,"PETG, printed",Registration scope,3x37x46,6.2,,
+H175,N16,1,"PETG, printed",SPI camera,80x100x139,877.1,2 x M4,
 feeds_N16_projector_film_frame,N16,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_N16_projector_housing,N16,1,"PETG, printed black",,,,,Units/feeds.pdf
-H175,N17,1,"PETG, printed",Beam -120,14x14x20,4.2,1 x M4,
-H176,N17,1,"PETG, printed",Beam 106,14x14x20,4.2,1 x M4,
-H177,N17,1,"PETG, printed",Seal reader,30x44x76,43.2,2 x M4,
+H176,N17,1,"PETG, printed",Beam -120,14x14x20,4.2,1 x M4,
+H177,N17,1,"PETG, printed",Beam 106,14x14x20,4.2,1 x M4,
+H180,N17,1,"PETG, printed",Seal reader,30x44x76,43.2,2 x M4,
 own_N17_Z4_saddle_L,N17,1,"PETG, printed",,,,,Slides/drawings.pdf
 own_N17_Z4_saddle_R,N17,1,"PETG, printed",,,,,Slides/drawings.pdf
-H178,N18,1,"PETG, printed",Clear beam inner,24x14x145,44.7,,
-H179,N18,1,"PETG, printed",Clear beam outer,24x14x145,44.7,3 x M4,
-H180,N18,1,"PETG, printed",End sensor-1,18x24x96,41.1,,
-H181,N18,1,"PETG, printed",End sensor1,18x24x96,41.1,,
-H182,N18,1,"PETG, printed",Pressure switch,42x42x40,37.4,,
-H183,N19,1,"PETG, printed",Corner imager,40x40x40,63.9,1 x M4,
-H194,S-Reference-witness,1,"PETG, printed",Climate recorder,36x26x112,63.0,1 x M4,
-H195,S-Reference-witness,1,"PETG, printed",Optical comparator,42x30x83,54.8,2 x M4,
-H196,S-Reference-witness,1,"PETG, printed",Readhead,25x35x4,4.3,,
+H181,N18,1,"PETG, printed",Clear beam inner,24x14x145,44.7,,
+H182,N18,1,"PETG, printed",Clear beam outer,24x14x145,44.7,3 x M4,
+H183,N18,1,"PETG, printed",End sensor-1,18x24x96,41.1,,
+H184,N18,1,"PETG, printed",End sensor1,18x24x96,41.1,,
+H185,N18,1,"PETG, printed",Pressure switch,42x42x40,37.4,,
+H186,N19,1,"PETG, printed",Corner imager,40x40x40,63.9,1 x M4,
+H197,S-Reference-witness,1,"PETG, printed",Climate recorder,36x26x112,63.0,1 x M4,
+H199,S-Reference-witness,1,"PETG, printed",Readhead,25x35x4,4.3,,
 T1-T4,S-Reference-witness,1,"PETG black, printed",Optical comparator,46x30x83,,2 x M4,../electronics/T1/holders/holders.pdf
-H206,S-Utility-witness,1,"PETG, printed",Luminance eye,2x27x18,1.4,,
-H209,S-Utility-witness,1,"PETG, printed",Vacuum gauge and flow meter,61x64x82,387.3,,
+H209,S-Utility-witness,1,"PETG, printed",Luminance eye,2x27x18,1.4,,
+H212,S-Utility-witness,1,"PETG, printed",Vacuum gauge and flow meter,61x64x82,387.3,,

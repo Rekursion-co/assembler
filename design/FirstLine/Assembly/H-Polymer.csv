@@ -1,6 +1,6 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
 1,bench: sensors,sensor into its holder,holder H100 of IR and profile,H100,1,IR and profile,,,,,,,,,,,,0.08,,Holders/holders.pdf,95,3.0,bonded or clamped with its part
-2,bench: sensors,sensor into its holder,holder H101 of heater,H101,1,heater,,,,,,,,,,,,0.07,,Holders/holders.pdf,96,3.0,sunk 1
+2,bench: sensors,sensor into its holder,holder H102 of heater,H102,1,heater,,,,,,,,,,,,0.07,,Holders/holders.pdf,96,3.0,sunk 1
 3,bench: drive Shutter hoist motor,lay down,whole drive of Shutter hoist motor,own M20G,1,,,,,,,,,,,,,,,Motors/made/M20G.pdf,,2.0,"from the motor cell, with its board inside"
 4,bench: drive Shutter hoist motor,drive complete,drive Shutter hoist motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 5,bench: drive X stage,lay down,rail bar of X stage,H-Polymer_X1_X_stage_rail,1,,,,,,,,,,,,,0.13,,Stages/drives.pdf,231,3.0,"aluminium 6082, 5 threads M3 every 40 mm for the rail, first at 7.5 mm"

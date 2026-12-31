@@ -64,15 +64,15 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 
 | What | US$ | From |
 |---|---:|---|
-| Parts and material of line and cells, with freight, spares and reserve | 147,563 | first list, [order.csv](../design/FirstLine/order.csv) |
+| Parts and material of line and cells, with freight, spares and reserve | 147,483 | first list, [order.csv](../design/FirstLine/order.csv) |
 | Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 65,136 | same list, group workshop-buy. It stays usable afterwards |
 | Pieces for the trials, first fill of materials | 4,068 | same list |
-| People before the clock: trials, cells, motors, cabinets, 3,287 hours | 153,214 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
+| People before the clock: trials, cells, motors, cabinets, 3,285 hours | 153,160 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
 | People on the clock, 4 of them | 128,426 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
 | Consultant, electrician, checking of drawings, buying, first start of the programs | 31,671 | cost_lines.csv, mostly guesses |
 | Hall of 350 m2 for 8 months | 39,063 | cost_lines.csv has 3 months, the plan needs more |
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
-| **Together** | **573,668** | without your profit, tax and insurance |
+| **Together** | **573,533** | without your profit, tax and insurance |
 
 - 130 of 1,828 lines have no shop yet and need a quote. 362 lines rest on a guessed price, together US$9,194.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).

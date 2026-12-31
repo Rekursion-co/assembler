@@ -1,6 +1,6 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H146 of -1vision,H146,1,-1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,137,3.0,bonded or clamped with its part
-2,bench: sensors,sensor into its holder,holder H147 of 1vision,H147,1,1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,138,3.0,bonded or clamped with its part
+1,bench: sensors,sensor into its holder,holder H147 of -1vision,H147,1,-1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,137,3.0,bonded or clamped with its part
+2,bench: sensors,sensor into its holder,holder H148 of 1vision,H148,1,1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,138,3.0,bonded or clamped with its part
 3,bench: drive -1servo,lay down,gearbox of -1servo,EG23-G5-D8,1,,,,,,,,,,,,,,,,,2.0,5:1
 4,bench: drive -1servo,fit,motor of -1servo,own M57,1,gearbox of -1servo,,,,,,,,,,,,,,Motors/made/M57.pdf,,2.0,in the place of a 23HS30-5004-ME1K
 5,bench: drive -1servo,drive complete,drive -1servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece

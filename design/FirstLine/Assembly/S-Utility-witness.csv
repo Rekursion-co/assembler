@@ -1,11 +1,11 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H203 of Base peak integrator,H203,1,Base peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,191,3.0,bore 2
-2,bench: sensors,sensor into its holder,holder H204 of Dry state recorder,H204,1,Dry state recorder,,,,,,,,,,,,0.58,,Holders/holders.pdf,192,3.0,bore 2
-3,bench: sensors,sensor into its holder,holder H205 of Journal RTC,H205,1,Journal RTC,,,,,,,,,,,,0.66,,Holders/holders.pdf,193,3.0,bore 2
-4,bench: sensors,sensor into its holder,holder H206 of Luminance eye,H206,1,Luminance eye,,,,,,,,,,,,0.00,,Holders/holders.pdf,194,3.0,bond 1
-5,bench: sensors,sensor into its holder,holder H207 of Process peak integrator,H207,1,Process peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,195,3.0,bore 2
-6,bench: sensors,sensor into its holder,holder H208 of Service peak integrator,H208,1,Service peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,196,3.0,bore 2
-7,bench: sensors,sensor into its holder,holder H209 of Vacuum gauge and flow meter,H209,1,Vacuum gauge and flow meter,,,,,,,,,,,,0.39,,Holders/holders.pdf,197,3.0,bore 2
+1,bench: sensors,sensor into its holder,holder H206 of Base peak integrator,H206,1,Base peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,191,3.0,bore 2
+2,bench: sensors,sensor into its holder,holder H207 of Dry state recorder,H207,1,Dry state recorder,,,,,,,,,,,,0.58,,Holders/holders.pdf,192,3.0,bore 2
+3,bench: sensors,sensor into its holder,holder H208 of Journal RTC,H208,1,Journal RTC,,,,,,,,,,,,0.66,,Holders/holders.pdf,193,3.0,bore 2
+4,bench: sensors,sensor into its holder,holder H209 of Luminance eye,H209,1,Luminance eye,,,,,,,,,,,,0.00,,Holders/holders.pdf,194,3.0,bond 1
+5,bench: sensors,sensor into its holder,holder H210 of Process peak integrator,H210,1,Process peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,195,3.0,bore 2
+6,bench: sensors,sensor into its holder,holder H211 of Service peak integrator,H211,1,Service peak integrator,,,,,,,,,,,,0.66,,Holders/holders.pdf,196,3.0,bore 2
+7,bench: sensors,sensor into its holder,holder H212 of Vacuum gauge and flow meter,H212,1,Vacuum gauge and flow meter,,,,,,,,,,,,0.39,,Holders/holders.pdf,197,3.0,bore 2
 8,bench: drive Encoder belt axis,lay down,linear unit of Encoder belt axis,"own unit 10 x 5, 200 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 9,bench: drive Encoder belt axis,fit,motor plate of Encoder belt axis,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Encoder belt axis,,,,,,,,,,,,,,,,2.0,name this flange in the order
 10,bench: drive Encoder belt axis,fit,motor of Encoder belt axis,own M42B,1,linear unit of Encoder belt axis,,,,,,,,,,,,,,Motors/made/M42B.pdf,,2.0,"with brake, in the place of a 42CME08-BZ"

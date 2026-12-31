@@ -516,6 +516,14 @@ units_E-Drive_R2_spindle,2,Turn line 1: Ø12 h6 (0/-0.011) from 0 to 73
 units_E-Drive_R2_spindle,3,Turn line 3: Ø12 h6 (0/-0.011) from 76 to 99
 units_E-Drive_R2_spindle,4,"Centre, then line 5: M5-6H, thread 13.5 long, drill 4.2 from 0 to 14"
 units_E-Drive_R2_spindle,5,"Centre, then line 4: M3-6H, thread 11.5 long, drill 2.5 from 87 to 99"
+units_E-Drive_R2_home_flag,1,"Saw round bar Ø50, 12.8 long. EN AW-6082"
+units_E-Drive_R2_home_flag,2,Clamp with the end z = 0 outwards. Face it
+units_E-Drive_R2_home_flag,3,"Turn line 4: Ø48 from 5.7 to 9.8, about 1330 rpm"
+units_E-Drive_R2_home_flag,4,"Turn line 1: Ø23 from 0 to 5.8, about 2000 rpm"
+units_E-Drive_R2_home_flag,5,Drill and bore line 3: Ø12 H7 (+0.018/0) from 0 to 9.8
+units_E-Drive_R2_home_flag,6,"Turn the part round, soft jaws on Ø23, run-out 0.02 at most. Face to 9.8"
+units_E-Drive_R2_home_flag,7,"Then at the mill: line 2, 5"
+units_E-Drive_R2_home_flag,8,"Last, mill half of the disc off: line 4, from 5.7 to 9.8, stays only from x = 11.5 to 35.5. The hub stays round"
 units_E-Winder_R7_end_washer,1,"Saw round bar Ø20, 5.3 long. steel 2.5 mm"
 units_E-Winder_R7_end_washer,2,Clamp with the end z = 2.3 outwards. Face it
 units_E-Winder_R7_end_washer,3,Line 1: Ø20 from 0 to 2.3 stays as the bar comes
@@ -613,9 +621,25 @@ units_E-Rotary_R3_shoe,7,"Turn the part round, soft jaws on Ø12.5, run-out 0.02
 units_A-Service-holder_R7_jaw-1_spindle,1,"Ground rod Ø8. Cut 81 long, face both ends to 80, chamfer 0.5. Do not turn the outside: line 1"
 units_A-Service-holder_R7_jaw-1_spindle,2,Turn line 2: Ø6 h6 (0/-0.008) from 8.2 to 80
 units_A-Service-holder_R7_jaw-1_spindle,3,"Centre, then line 3: Ø4.1 from 0 to 6"
+units_A-Service-holder_R7_jaw-1_home_flag,1,"Saw round bar Ø28, 11 long. EN AW-6082"
+units_A-Service-holder_R7_jaw-1_home_flag,2,Clamp with the end z = 8 outwards. Face it
+units_A-Service-holder_R7_jaw-1_home_flag,3,Line 4: Ø28 from 0 to 4 stays as the bar comes
+units_A-Service-holder_R7_jaw-1_home_flag,4,"Turn line 1: Ø17 from 3.9 to 8, about 2000 rpm"
+units_A-Service-holder_R7_jaw-1_home_flag,5,Drill and bore line 3: Ø8 H7 (+0.015/0) from 4 to 8
+units_A-Service-holder_R7_jaw-1_home_flag,6,"Turn the part round, soft jaws on Ø17, run-out 0.02 at most. Face to 8"
+units_A-Service-holder_R7_jaw-1_home_flag,7,Then at the mill: line 2
+units_A-Service-holder_R7_jaw-1_home_flag,8,"Last, mill half of the disc off: line 4, from 0 to 4, stays only from x = 8.5 to 22.5. The hub stays round"
 units_A-Service-holder_R7_jaw1_spindle,1,"Ground rod Ø8. Cut 81 long, face both ends to 80, chamfer 0.5. Do not turn the outside: line 1"
 units_A-Service-holder_R7_jaw1_spindle,2,Turn line 2: Ø6 h6 (0/-0.008) from 8.2 to 80
 units_A-Service-holder_R7_jaw1_spindle,3,"Centre, then line 3: Ø4.1 from 0 to 6"
+units_A-Service-holder_R7_jaw1_home_flag,1,"Saw round bar Ø28, 11 long. EN AW-6082"
+units_A-Service-holder_R7_jaw1_home_flag,2,Clamp with the end z = 8 outwards. Face it
+units_A-Service-holder_R7_jaw1_home_flag,3,Line 4: Ø28 from 0 to 4 stays as the bar comes
+units_A-Service-holder_R7_jaw1_home_flag,4,"Turn line 1: Ø17 from 3.9 to 8, about 2000 rpm"
+units_A-Service-holder_R7_jaw1_home_flag,5,Drill and bore line 3: Ø8 H7 (+0.015/0) from 4 to 8
+units_A-Service-holder_R7_jaw1_home_flag,6,"Turn the part round, soft jaws on Ø17, run-out 0.02 at most. Face to 8"
+units_A-Service-holder_R7_jaw1_home_flag,7,Then at the mill: line 2
+units_A-Service-holder_R7_jaw1_home_flag,8,"Last, mill half of the disc off: line 4, from 0 to 4, stays only from x = 8.5 to 22.5. The hub stays round"
 units_H-Assembly-jig_R7_-25_spacer,1,"Take aluminium tube, cut 14.1 long. Face both ends to 13.1. Break the edges. line 1: Ø11.9 from 0 to 13.1; line 2: Ø10.6 from 0 to 13.1"
 units_H-Assembly-jig_R7_-25_sleeve,1,"Saw round bar Ø10, 16.1 long. steel"
 units_H-Assembly-jig_R7_-25_sleeve,2,Clamp with the end z = 13.1 outwards. Face it
@@ -629,6 +653,14 @@ units_H-Assembly-jig_R7_-25_spindle,4,Turn line 4: Ø8 h6 (0/-0.009) from 18.4 t
 units_H-Assembly-jig_R7_-25_spindle,5,"Centre, then line 5: Ø2.6 from 0 to 20"
 units_H-Assembly-jig_R7_-25_spindle,6,"Centre, then line 6: M4-6H, thread 11.8 long, drill 3.3 from 77 to 89.3"
 units_H-Assembly-jig_R7_-25_sleeve_2,1,"Take steel tube 9x8, cut 40.9 long. Face both ends to 39.9. Break the edges. line 1: Ø9 from 0 to 39.9; line 2: Ø8 H7 (+0.015/0) from 0 to 39.9"
+units_H-Assembly-jig_R7_-25_home_flag,1,"Saw round bar Ø28, 21.6 long. EN AW-6082"
+units_H-Assembly-jig_R7_-25_home_flag,2,Clamp with the end z = 0 outwards. Face it
+units_H-Assembly-jig_R7_-25_home_flag,3,Line 4: Ø28 from 14.6 to 18.6 stays as the bar comes
+units_H-Assembly-jig_R7_-25_home_flag,4,"Turn line 1: Ø14 from 0 to 14.7, about 2000 rpm"
+units_H-Assembly-jig_R7_-25_home_flag,5,"Drill and tap line 2: M5-6H, thread 11.1 long, drill 4.2 from 0 to 11.6"
+units_H-Assembly-jig_R7_-25_home_flag,6,"Turn the part round, soft jaws on Ø14, run-out 0.02 at most. Face to 18.6"
+units_H-Assembly-jig_R7_-25_home_flag,7,Drill line 3: Ø8.6 from 11.6 to 18.6
+units_H-Assembly-jig_R7_-25_home_flag,8,"Last, mill half of the disc off: line 4, from 14.6 to 18.6, stays only from x = 7 to 21. The hub stays round"
 units_H-Assembly-jig_R7_25_spacer,1,"Take aluminium tube, cut 14.1 long. Face both ends to 13.1. Break the edges. line 1: Ø11.9 from 0 to 13.1; line 2: Ø10.6 from 0 to 13.1"
 units_H-Assembly-jig_R7_25_sleeve,1,"Saw round bar Ø10, 16.1 long. steel"
 units_H-Assembly-jig_R7_25_sleeve,2,Clamp with the end z = 13.1 outwards. Face it
@@ -642,6 +674,14 @@ units_H-Assembly-jig_R7_25_spindle,4,Turn line 4: Ø8 h6 (0/-0.009) from 18.4 to
 units_H-Assembly-jig_R7_25_spindle,5,"Centre, then line 5: Ø2.6 from 0 to 20"
 units_H-Assembly-jig_R7_25_spindle,6,"Centre, then line 6: M4-6H, thread 11.8 long, drill 3.3 from 77 to 89.3"
 units_H-Assembly-jig_R7_25_sleeve_2,1,"Take steel tube 9x8, cut 40.9 long. Face both ends to 39.9. Break the edges. line 1: Ø9 from 0 to 39.9; line 2: Ø8 H7 (+0.015/0) from 0 to 39.9"
+units_H-Assembly-jig_R7_25_home_flag,1,"Saw round bar Ø28, 21.6 long. EN AW-6082"
+units_H-Assembly-jig_R7_25_home_flag,2,Clamp with the end z = 0 outwards. Face it
+units_H-Assembly-jig_R7_25_home_flag,3,Line 4: Ø28 from 14.6 to 18.6 stays as the bar comes
+units_H-Assembly-jig_R7_25_home_flag,4,"Turn line 1: Ø14 from 0 to 14.7, about 2000 rpm"
+units_H-Assembly-jig_R7_25_home_flag,5,"Drill and tap line 2: M5-6H, thread 11.1 long, drill 4.2 from 0 to 11.6"
+units_H-Assembly-jig_R7_25_home_flag,6,"Turn the part round, soft jaws on Ø14, run-out 0.02 at most. Face to 18.6"
+units_H-Assembly-jig_R7_25_home_flag,7,Drill line 3: Ø8.6 from 11.6 to 18.6
+units_H-Assembly-jig_R7_25_home_flag,8,"Last, mill half of the disc off: line 4, from 14.6 to 18.6, stays only from x = 7 to 21. The hub stays round"
 units_H-Form-press_R4_hub,1,"Saw round bar Ø30, 15.3 long. steel C45"
 units_H-Form-press_R4_hub,2,Clamp with the end y = 12.3 outwards. Face it
 units_H-Form-press_R4_hub,3,Line 1: Ø30 from 0 to 12.3 stays as the bar comes
@@ -789,6 +829,13 @@ units_N11_R4_end_washer,2,Clamp with the end z = 1.6 outwards. Face it
 units_N11_R4_end_washer,3,Line 1: Ø12 from 0 to 1.6 stays as the bar comes
 units_N11_R4_end_washer,4,Drill line 2: Ø4.2 from 0 to 1.6
 units_N11_R4_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.6"
+units_N11_R4_home_flag,1,"Saw round bar Ø24, 8.8 long. EN AW-6082"
+units_N11_R4_home_flag,2,Clamp with the end z = 5.8 outwards. Face it
+units_N11_R4_home_flag,3,Line 4: Ø24 from 0 to 5 stays as the bar comes
+units_N11_R4_home_flag,4,"Turn line 1: Ø7.9 from 4 to 5.8, about 2000 rpm"
+units_N11_R4_home_flag,5,"Turn the part round, soft jaws on Ø7.9, run-out 0.02 at most. Face to 5.8"
+units_N11_R4_home_flag,6,"Then at the mill: line 2, 3"
+units_N11_R4_home_flag,7,"Last, mill half of the disc off: line 4, from 0 to 5, stays only from x = 0 to 12. The hub stays round"
 units_N19_outerkey_key,1,"Saw round bar Ø14, 43 long. steel C45"
 units_N19_outerkey_key,2,Clamp with the end x = 40 outwards. Face it
 units_N19_outerkey_key,3,Line 2: Ø14 from 20 to 40 stays as the bar comes

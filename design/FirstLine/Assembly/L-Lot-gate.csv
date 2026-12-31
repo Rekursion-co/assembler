@@ -1,6 +1,6 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H112 of Reader,H112,1,Reader,,,,,,,,,,,,0.03,,Holders/holders.pdf,106,3.0,thread 2
-2,bench: sensors,sensor into its holder,holder H113 of Receipt controller,H113,1,Receipt controller,,,,,,,,,,,,1.36,,Holders/holders.pdf,107,3.0,bore 6
+1,bench: sensors,sensor into its holder,holder H113 of Reader,H113,1,Reader,,,,,,,,,,,,0.03,,Holders/holders.pdf,106,3.0,thread 2
+2,bench: sensors,sensor into its holder,holder H114 of Receipt controller,H114,1,Receipt controller,,,,,,,,,,,,1.36,,Holders/holders.pdf,107,3.0,bore 6
 3,bench: drive Servo linear guide,lay down,linear unit of Servo linear guide,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 4,bench: drive Servo linear guide,fit,motor plate of Servo linear guide,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Servo linear guide,,,,,,,,,,,,,,,,2.0,name this flange in the order
 5,bench: drive Servo linear guide,fit,motor of Servo linear guide,own M42,1,linear unit of Servo linear guide,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06

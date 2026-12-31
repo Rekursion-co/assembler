@@ -66,44 +66,44 @@ K15 contact 11-14 always closed,no,,only by the yearly test of every contact
 K15 contact 11-14 always open,no,,only by the yearly test of every contact
 Reset button contact 13-14 always closed,no,,when this part is used next
 Reset button contact 13-14 always open,no,,when this part is used next
-"wire 40 broken, X24A:+ to A10:1",no,,at the next start
-"wire 41 broken, A10:4 to X0C:0",no,,at the next start
-"wire 42 broken, X24A:+ to A11:1",no,,at the next start
-"wire 43 broken, A11:4 to X0C:0",no,,at the next start
-"wire 44 broken, X24A:+ to A12:1",no,,at the next start
-"wire 45 broken, A12:4 to X0C:0",no,,at the next start
-"wire 46 broken, X24A:+ to A13:1",no,,at the next start
-"wire 47 broken, A13:4 to X0C:0",no,,at the next start
-"wire 48 broken, X24A:+ to A14:1",no,,at the next start
-"wire 49 broken, A14:4 to X0C:0",no,,at the next start
-"wire 50 broken, X24A:+ to A15:1",no,,at the next start
-"wire 51 broken, A15:4 to X0C:0",no,,at the next start
-"wire 52 broken, A12:1 to A12:2",no,,only by the yearly test of every contact
-"wire 53 broken, A13:1 to A13:3",no,,only by the yearly test of every contact
-"wire 54 broken, A10:13 to XA:1",no,,at the next start
-"wire 55 broken, XA:1 to Motors Stop button:11",no,,at the next start
-"wire 56 broken, Motors Stop button:12 to XA:2",no,,at the next start
-"wire 57 broken, XA:2 to Mill Stop button:11",no,,at the next start
-"wire 58 broken, Mill Stop button:12 to XA:3",no,,at the next start
-"wire 59 broken, XA:3 to Lathe Stop button:11",no,,at the next start
-"wire 60 broken, Lathe Stop button:12 to XA:4",no,,at the next start
-"wire 61 broken, XA:4 to Gauge Stop button:11",no,,at the next start
-"wire 62 broken, Gauge Stop button:12 to XA:5",no,,at the next start
-"wire 63 broken, XA:5 to A10:17",no,,at the next start
-"wire 64 broken, A10:14 to XA:6",no,,at the next start
-"wire 65 broken, XA:6 to Motors Stop button:21",no,,at the next start
-"wire 66 broken, Motors Stop button:22 to XA:7",no,,at the next start
-"wire 67 broken, XA:7 to Mill Stop button:21",no,,at the next start
-"wire 68 broken, Mill Stop button:22 to XA:8",no,,at the next start
-"wire 69 broken, XA:8 to Lathe Stop button:21",no,,at the next start
-"wire 70 broken, Lathe Stop button:22 to XA:9",no,,at the next start
-"wire 71 broken, XA:9 to Gauge Stop button:21",no,,at the next start
-"wire 72 broken, Gauge Stop button:22 to XA:10",no,,at the next start
-"wire 73 broken, XA:10 to A10:18",no,,at the next start
-"wire 74 broken, X24B:+ to power K5:41",no,,at the next start
-"wire 75 broken, power K5:44 to A10:19",no,,at the next start
-"wire 76 broken, power K2:14 to A10:20",no,,at the next start
-"wire 77 broken, power X0V:0 to X0C:0",no,,at the next start
+"wire 42 broken, X24A:+ to A10:1",no,,at the next start
+"wire 43 broken, A10:4 to X0C:0",no,,at the next start
+"wire 44 broken, X24A:+ to A11:1",no,,at the next start
+"wire 45 broken, A11:4 to X0C:0",no,,at the next start
+"wire 46 broken, X24A:+ to A12:1",no,,at the next start
+"wire 47 broken, A12:4 to X0C:0",no,,at the next start
+"wire 48 broken, X24A:+ to A13:1",no,,at the next start
+"wire 49 broken, A13:4 to X0C:0",no,,at the next start
+"wire 50 broken, X24A:+ to A14:1",no,,at the next start
+"wire 51 broken, A14:4 to X0C:0",no,,at the next start
+"wire 52 broken, X24A:+ to A15:1",no,,at the next start
+"wire 53 broken, A15:4 to X0C:0",no,,at the next start
+"wire 54 broken, A12:1 to A12:2",no,,only by the yearly test of every contact
+"wire 55 broken, A13:1 to A13:3",no,,only by the yearly test of every contact
+"wire 56 broken, A10:13 to XA:1",no,,at the next start
+"wire 57 broken, XA:1 to Motors Stop button:11",no,,at the next start
+"wire 58 broken, Motors Stop button:12 to XA:2",no,,at the next start
+"wire 59 broken, XA:2 to Mill Stop button:11",no,,at the next start
+"wire 60 broken, Mill Stop button:12 to XA:3",no,,at the next start
+"wire 61 broken, XA:3 to Lathe Stop button:11",no,,at the next start
+"wire 62 broken, Lathe Stop button:12 to XA:4",no,,at the next start
+"wire 63 broken, XA:4 to Gauge Stop button:11",no,,at the next start
+"wire 64 broken, Gauge Stop button:12 to XA:5",no,,at the next start
+"wire 65 broken, XA:5 to A10:17",no,,at the next start
+"wire 66 broken, A10:14 to XA:6",no,,at the next start
+"wire 67 broken, XA:6 to Motors Stop button:21",no,,at the next start
+"wire 68 broken, Motors Stop button:22 to XA:7",no,,at the next start
+"wire 69 broken, XA:7 to Mill Stop button:21",no,,at the next start
+"wire 70 broken, Mill Stop button:22 to XA:8",no,,at the next start
+"wire 71 broken, XA:8 to Lathe Stop button:21",no,,at the next start
+"wire 72 broken, Lathe Stop button:22 to XA:9",no,,at the next start
+"wire 73 broken, XA:9 to Gauge Stop button:21",no,,at the next start
+"wire 74 broken, Gauge Stop button:22 to XA:10",no,,at the next start
+"wire 75 broken, XA:10 to A10:18",no,,at the next start
+"wire 76 broken, X24B:+ to power K5:41",no,,at the next start
+"wire 77 broken, power K5:44 to A10:19",no,,at the next start
+"wire 78 broken, power K2:14 to A10:20",no,,at the next start
+"wire 79 broken, power X0V:0 to X0C:0",no,,at the next start
 "wire 656 broken, A15:9 to XA:11",no,,at the next start
 "wire 657 broken, XA:11 to Scrap drawer switch:11",no,,at the next start
 "wire 658 broken, Scrap drawer switch:12 to XA:12",no,,at the next start

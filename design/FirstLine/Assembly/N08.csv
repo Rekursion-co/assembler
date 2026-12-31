@@ -1,7 +1,7 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H148 of electropermanent coupler with seat sensor,H148,1,electropermanent coupler with seat sensor,,,,,,,,,,,,0.02,,Holders/holders.pdf,139,3.0,bore 2
-2,bench: sensors,sensor into its holder,holder H149 of fiducial camera,H149,1,fiducial camera,,,,,,,,,,,,0.03,,Holders/holders.pdf,140,3.0,bonded or clamped with its part
-3,bench: sensors,sensor into its holder,holder H150 of uplook,H150,1,uplook,,,,,,,,,,,,0.01,,Holders/holders.pdf,141,3.0,bond 1
+1,bench: sensors,sensor into its holder,holder H149 of electropermanent coupler with seat sensor,H149,1,electropermanent coupler with seat sensor,,,,,,,,,,,,0.02,,Holders/holders.pdf,139,3.0,bore 2
+2,bench: sensors,sensor into its holder,holder H150 of fiducial camera,H150,1,fiducial camera,,,,,,,,,,,,0.03,,Holders/holders.pdf,140,3.0,bonded or clamped with its part
+3,bench: sensors,sensor into its holder,holder H151 of uplook,H151,1,uplook,,,,,,,,,,,,0.01,,Holders/holders.pdf,141,3.0,bond 1
 4,bench: drive X linear motor,lay down,linear unit of X linear motor,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 5,bench: drive X linear motor,fit,motor plate of X linear motor,"flange for a 42 mm step motor, comes with the unit",1,linear unit of X linear motor,,,,,,,,,,,,,,,,2.0,name this flange in the order
 6,bench: drive X linear motor,fit,motor of X linear motor,own M42,1,linear unit of X linear motor,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06

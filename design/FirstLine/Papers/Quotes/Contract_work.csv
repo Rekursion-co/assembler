@@ -1,5 +1,5 @@
 no,item,quantity,unit,maker,part_number,specification,drawing_or_list,page,material,finish,question,seen_at,first_pieces,quoted_each,currency,lead_time_days,offered_part,valid_until
-297,Clear anodising,43.26,m2,local anodiser,ISO 7599 clear anodising AA10,"10 micrometres, bores and threads masked, only the parts of the list",FirstLine/Making/parts.csv,,,,,,,,,,,
+297,Clear anodising,38.084,m2,local anodiser,ISO 7599 clear anodising AA10,"10 micrometres, bores and threads masked, only the parts of the list",FirstLine/Making/parts.csv,,,,,,,,,,,
 298,Paint and oil for the steel,1,pieces,any paint shop,AS/NZS 3750.19 metal primer,"3 cans of 20 L grey primer for two coats on 200 m2, brushes and rollers, and 5 L of machine oil ISO VG 32",,,,,,,,,,,,
 299,"Bench station, bought parts",1,lot,see list,stations,one row for each part,Stations/Bench/purchased.csv Stations/Winding/purchased.csv,,,,,,,,,,,
 310,Circuit boards,8,pieces,JLCPCB or any board maker,10 boards,"made files of ten board types, five of each",Boards/boards.pdf,,,,,,,,,,,

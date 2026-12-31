@@ -1,6 +1,6 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H110 of code imager,H110,1,code imager,,,,,,,,,,,,0.01,,Holders/holders.pdf,104,3.0,bore 1
-2,bench: sensors,sensor into its holder,holder H111 of scale,H111,1,scale,,,,,,,,,,,,2.28,,Holders/holders.pdf,105,3.0,bore 15
+1,bench: sensors,sensor into its holder,holder H111 of code imager,H111,1,code imager,,,,,,,,,,,,0.01,,Holders/holders.pdf,104,3.0,bore 1
+2,bench: sensors,sensor into its holder,holder H112 of scale,H112,1,scale,,,,,,,,,,,,2.28,,Holders/holders.pdf,105,3.0,bore 15
 3,bench: drive X motor guide-105,lay down,linear unit of X motor guide-105,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 4,bench: drive X motor guide-105,fit,motor plate of X motor guide-105,"flange for a 42 mm step motor, comes with the unit",1,linear unit of X motor guide-105,,,,,,,,,,,,,,,,2.0,name this flange in the order
 5,bench: drive X motor guide-105,fit,motor of X motor guide-105,own M42B,1,linear unit of X motor guide-105,,,,,,,,,,,,,,Motors/made/M42B.pdf,,2.0,"with brake, in the place of a 42CME08-BZ"

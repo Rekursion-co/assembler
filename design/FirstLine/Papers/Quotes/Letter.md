@@ -56,7 +56,7 @@ Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of
 >
 > Please answer by <date>. <Name, company, telephone>
 
-List for this letter: [drawn_parts.csv](drawn_parts.csv), 3376 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
+List for this letter: [drawn_parts.csv](drawn_parts.csv), 3373 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
 
 **Milling programs are not part of any request (F04).** A shop that asks for them gets the drawings.
 

@@ -1,9 +1,9 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H178 of Clear beam inner,H178,1,Clear beam inner,,,,,,,,,,,,0.04,,Holders/holders.pdf,167,3.0,bore 2
-2,bench: sensors,sensor into its holder,holder H179 of Clear beam outer,H179,1,Clear beam outer,,,,,,,,,,,,0.04,,Holders/holders.pdf,168,3.0,bore 2 thread 3
-3,bench: sensors,sensor into its holder,holder H180 of End sensor-1,H180,1,End sensor-1,,,,,,,,,,,,0.04,,Holders/holders.pdf,169,3.0,bore 2
-4,bench: sensors,sensor into its holder,holder H181 of End sensor1,H181,1,End sensor1,,,,,,,,,,,,0.04,,Holders/holders.pdf,170,3.0,bore 2
-5,bench: sensors,sensor into its holder,holder H182 of Pressure switch,H182,1,Pressure switch,,,,,,,,,,,,0.04,,Holders/holders.pdf,171,3.0,sunk 2
+1,bench: sensors,sensor into its holder,holder H181 of Clear beam inner,H181,1,Clear beam inner,,,,,,,,,,,,0.04,,Holders/holders.pdf,167,3.0,bore 2
+2,bench: sensors,sensor into its holder,holder H182 of Clear beam outer,H182,1,Clear beam outer,,,,,,,,,,,,0.04,,Holders/holders.pdf,168,3.0,bore 2 thread 3
+3,bench: sensors,sensor into its holder,holder H183 of End sensor-1,H183,1,End sensor-1,,,,,,,,,,,,0.04,,Holders/holders.pdf,169,3.0,bore 2
+4,bench: sensors,sensor into its holder,holder H184 of End sensor1,H184,1,End sensor1,,,,,,,,,,,,0.04,,Holders/holders.pdf,170,3.0,bore 2
+5,bench: sensors,sensor into its holder,holder H185 of Pressure switch,H185,1,Pressure switch,,,,,,,,,,,,0.04,,Holders/holders.pdf,171,3.0,sunk 2
 6,bench: drive Cross wedge-1,lay down,rail bar of Cross wedge-1,N18_Z4_Cross_wedge-1_rail,1,,,,,,,,,,,,,0.01,,Stages/drives.pdf,440,3.0,"aluminium 6082, 3 threads M2 every 15 mm for the rail, first at 10.0 mm"
 7,bench: drive Cross wedge-1,fit,rail of Cross wedge-1,MGN5 rail 48 mm,1,rail bar of Cross wedge-1,,,,,,,,,,,,,,,,2.0,48 mm
 8,bench: drive Cross wedge-1,fit,fixed block of Cross wedge-1,N18_Z4_Cross_wedge-1_fixed_block,1,rail bar of Cross wedge-1,,,,,,,,,,,,0.04,,Stages/drives.pdf,438,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"

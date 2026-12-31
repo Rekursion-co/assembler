@@ -1,6 +1,6 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H173 of Registration scope,H173,1,Registration scope,,,,,,,,,,,,0.01,,Holders/holders.pdf,162,3.0,glued to Cassette hanger R
-2,bench: sensors,sensor into its holder,holder H174 of SPI camera,H174,1,SPI camera,,,,,,,,,,,,0.88,,Holders/holders.pdf,163,3.0,thread 2
+1,bench: sensors,sensor into its holder,holder H174 of Registration scope,H174,1,Registration scope,,,,,,,,,,,,0.01,,Holders/holders.pdf,162,3.0,glued to Cassette hanger R
+2,bench: sensors,sensor into its holder,holder H175 of SPI camera,H175,1,SPI camera,,,,,,,,,,,,0.88,,Holders/holders.pdf,163,3.0,thread 2
 3,bench: drive Backup jack,lay down,whole actuator of Backup jack,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
 4,bench: drive Backup jack,fit,own N16 Z5 housing of Backup jack,own_N16_Z5_housing,1,whole actuator of Backup jack,,,,,,,,,,,,0.27,,Slides/drawings.pdf,200,3.0,"Housing, in one piece with the drawn well. Milled from above and below in two clampings."
 5,bench: drive Backup jack,fit,own N16 Z5 shaft a of Backup jack,own_N16_Z5_shaft_a,1,whole actuator of Backup jack,,,,,,,,,,,,0.02,,Slides/drawings.pdf,205,3.0,"Shaft. Arms fixed with 2 mm spring pins, drilled through together."

@@ -794,7 +794,7 @@ Programs,N17_001,yes,1,850 x 250 x 5,too big,first used mill,long mill,with clam
 Programs,N17_021,yes,1,850 x 370 x 5,too big,first used mill,long mill,with clamps on the table,1,0.00,0.12,0.05
 Programs,N17_022,yes,1,850 x 370 x 5,too big,first used mill,long mill,with clamps on the table,1,0.00,0.14,0.06
 Programs,N17_024,yes,1,862 x 262 x 10,too big,first used mill,long mill,with clamps on the table,2,0.00,0.28,0.11
-Outlines,N17_025,yes,1,850 x 250 x 5,too big,first used mill,long mill,with clamps on the table,2,0.00,0.50,0.20
+Outlines,N17_025,yes,1,850 x 250 x 5,too big,first used mill,long mill,with clamps on the table,2,0.00,0.45,0.18
 Outlines,N17_026,yes,1,740 x 120 x 26,too big,first used mill,long mill,with clamps on the table,4,0.00,0.69,0.28
 Programs,N18_001,yes,1,620 x 540 x 8,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.22,0.09
 Programs,N18_002,yes,1,1055 x 620 x 8,too big,first used mill,first used mill,"with clamps on the table, each side in 4 clampings",8,1.00,0.37,0.15
@@ -911,7 +911,6 @@ Outlines,feeds_N17_X1_post_rear_1,yes,1,370 x 30 x 10,too big,second used mill,l
 Outlines,feeds_N17_X1_post_rear_2,yes,1,370 x 30 x 10,too big,second used mill,long mill,with clamps on the table,3,0.00,0.22,0.09
 Outlines,feeds_N17_X1_roof_clamp,yes,1,26 x 24 x 6.4,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",2,0.00,0.39,0.16
 Outlines,feeds_N17_X1_slide,yes,1,755 x 140 x 28,too big,first used mill,long mill,with clamps on the table,2,0.00,1.02,0.41
-Outlines,feeds_N17_leaf_leaf,yes,10,221.6 x 70 x 5.6,both sides reach below the bars,second used mill,second used mill,in the vice on parallels,20,0.00,2.00,0.80
 Outlines,feeds_N17_scale_deck,yes,1,520 x 192 x 10,too big,second used mill,long mill,with clamps on the table,1,0.00,0.10,0.04
 Outlines,feeds_N18_F6_0a_bed,yes,1,735.95 x 26 x 10,too big,first used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
 Outlines,feeds_N18_F6_0a_leg_1,yes,1,100.315 x 30 x 30,too big,second used mill,long mill,with clamps on the table,3,0.00,0.19,0.07
@@ -965,3 +964,15 @@ Outlines,own_N17_Z4_anchor_R,yes,1,18 x 18 x 14,no place for the clamps,second u
 Outlines,units_A-Service-holder_R7_jaw-1_body,yes,1,51 x 23.8 x 15,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",3,0.00,0.27,0.11
 Outlines,units_A-Service-holder_R7_jaw1_body,yes,1,51 x 23.8 x 15,no place for the clamps,second used mill,second used mill,"in the vice with soft jaws, or on tape",3,0.00,0.27,0.11
 Outlines,units_N06_R4_jaw-1_block,no,1,128.473 x 44 x 25,too big,second used mill,long mill,with clamps on the table,3,0.00,0.29,0.12
+Outlines,feeds_H-Polymer_Z4_bracket,yes,1,32.5 x 31.8 x 24,newer than the plan of the mills,second used mill,second used mill,in the vice,3,0.00,0.49,0.19
+Outlines,feeds_N17_Z2_bracket,yes,1,31.2 x 31 x 23,newer than the plan of the mills,second used mill,second used mill,in the vice,3,0.00,0.46,0.19
+Outlines,feeds_N17_Z2_lug,yes,1,16 x 12.45 x 9.6,newer than the plan of the mills,second used mill,second used mill,in the vice,1,0.00,0.05,0.02
+Outlines,feeds_N17_Z3_bracket,yes,1,49.6 x 39.5 x 14,newer than the plan of the mills,second used mill,second used mill,in the vice,3,0.00,0.47,0.19
+Outlines,feeds_N17_Z3_lug,yes,1,16 x 9.6 x 2.45,newer than the plan of the mills,second used mill,second used mill,in the vice,1,0.00,0.05,0.02
+Outlines,feeds_N17_leaf_leaf,yes,1,235 x 70 x 8.2,newer than the plan of the mills,second used mill,second used mill,in the vice,2,0.00,0.18,0.07
+Outlines,units_A-Service-holder_R7_jaw-1_home_flag,yes,1,28 x 22.5 x 8,newer than the plan of the mills,second used mill,second used mill,in the vice,3,0.00,0.22,0.09
+Outlines,units_A-Service-holder_R7_jaw1_home_flag,yes,1,28 x 22.5 x 8,newer than the plan of the mills,second used mill,second used mill,in the vice,3,0.00,0.22,0.09
+Outlines,units_H-Assembly-jig_R7_-25_home_flag,yes,1,28 x 21 x 18.6,newer than the plan of the mills,second used mill,second used mill,in the vice,2,0.00,0.27,0.11
+Outlines,units_H-Assembly-jig_R7_-25_plate,yes,1,165.48 x 61.5 x 8,newer than the plan of the mills,second used mill,second used mill,in the vice,2,0.00,0.25,0.10
+Outlines,units_H-Assembly-jig_R7_25_home_flag,yes,1,28 x 21 x 18.6,newer than the plan of the mills,second used mill,second used mill,in the vice,2,0.00,0.27,0.11
+Outlines,units_N11_R4_home_flag,yes,1,24 x 15.95 x 5.8,newer than the plan of the mills,second used mill,second used mill,in the vice,2,0.00,0.14,0.06
