@@ -403,7 +403,7 @@ class Page:
 
     def __init__(s, page):
         s.number = page.number + 1
-        s.rows, s.other, s.text, s.off, s.title = [], [], [], [], ''
+        s.rows, s.other, s.text, s.off = [], [], [], []
         w, h = page.rect.width, page.rect.height
         spans = []
         for b in page.get_text('dict', flags=fitz.TEXT_PRESERVE_WHITESPACE, clip=fitz.Rect(-3000, -3000, 6000, 6000))[

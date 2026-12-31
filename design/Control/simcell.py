@@ -397,7 +397,7 @@ class World:
             1.0,
             0.0,
         )  # the motor under test: its voltage and torque as a share of a good one, and Nm with which it rubs
-        s.turned = 0.0, 0.0, 0.0  # s, degrees and turns a minute of the load when somebody last looked
+        s.spun = 0.0, 0.0, 0.0  # s, degrees and turns a minute of the load when somebody last looked
         s.motors, s.volts = None, {}  # what a good motor shows, and that for each speed that came up
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
         s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
@@ -1063,11 +1063,11 @@ class World:
     def tested(s):
         """The motor under test and how fast the load turns it: (its numbers, turns a minute). None: nothing is coupled to the load."""
         m = s.m('test/Test load')
-        t, z, n = s.turned
+        t, z, n = s.spun
         now = s.bus.now, s.z('test/Test load')
         if now[0] - t > 0.03:
             n = abs(now[1] - z) / (now[0] - t) / 6 if now[0] - t < 0.5 else 0.0
-            s.turned = (*now, n)
+            s.spun = (*now, n)
         if m.job is None or not m.spec or 'torque' in s.gone:
             return None, n
         s.motors = s.motors or torque.motors()

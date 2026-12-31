@@ -73,7 +73,8 @@ fn stage_metal(d: &Design) -> Finding {
         let all: Vec<&str> = r["for"].split(';').map(str::trim).collect();
         r.f("kg") * all.iter().filter(|x| ours.contains(**x)).count() as f64 / all.len() as f64
     };
-    let kg: f64 = d.rows("Parts/cut_list.csv").iter().map(weigh).sum();
+    // a rack is cut from the rack bars of the order, which are paid there
+    let kg: f64 = d.rows("Parts/cut_list.csv").iter().filter(|r| !r["material"].contains("rack")).map(weigh).sum();
     let paid: f64 = (d.rows("data/cost_lines.csv").iter())
         .filter(|l| l["what"].starts_with(first_line::STAGES))
         .map(|l| l.f("quantity") / first_line::SAWN)

@@ -277,6 +277,7 @@ CORRECT = C.OrderedDict(
     rounding='every line in cents: the price list has whole dollars',
     wired='wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire',
     added='what no list of the study has: plugs and whole reels for the motor cables',
+    ours='the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them',
 )
 
 
@@ -358,6 +359,15 @@ def left(B, i):
     return B.rows['line', i]['quantity']
 
 
+WITH = 'for the motors and fans of the cells, and whole packs'
+
+
+def elsewhere(B, step, usd, what):
+    """The plan counts our own motor or fan at its cell, and the order has its parts with those of all own motors: money, no piece."""
+    B.put(step, B.metal, 0, usd, CELL, f'the plan counts {what} here')
+    B.put('ours', B.metal, 0, -usd, CELL, f'{what}: its parts come with those of all other own motors')
+
+
 def motors(B):
     """Motors that the motor cell makes are not bought. In their place stand steel, wire, magnets and bearings, and the cell itself."""
     P, M = B.P, 'Motors/'
@@ -404,7 +414,7 @@ def motors(B):
     for i, l in enumerate(L):
         if l['name'] == 'LAC' and left(B, i):
             q = left(B, i)
-            B.put('motors', ('line', i), -q, -q * f(l['each_USD']), CELL, 'the A15 has its own board inside')
+            B.put('ours', ('line', i), -q, -q * f(l['each_USD']), CELL, 'the A15 has its own board inside')
     # material
     good = 1 + pc['scrap']
 
@@ -431,11 +441,15 @@ def motors(B):
         count[mk] += n
     every = count + cellneed  # the motor cell makes those of the other cells too, so their parts come with the same lines
     S = {k: sum(n * good * of(mk)[j] for mk, n in every.items()) for j, k in enumerate(('strip', 'wire'))}
+    line_ = {k: sum(n * good * of(mk)[j] for mk, n in count.items()) for j, k in enumerate(('strip', 'wire'))}
     who = ', '.join(f'{say(n)} x {mk}' for mk, n in every.items())
     text = dict(strip=('steel strip with bonding varnish, 0.35 mm', '62 mm wide, slit without burr, on a coil of 300 mm outside and 150 mm inside: 24 kg at most'), wire=('enamelled copper wire', '0.17 to 0.8 mm, amounts by size in design/Motors/inputs'))  # fmt: skip
     src = {r['item']: r['source'] for r in table(M + 'inputs/material.csv')}
     for k, kg in S.items():
-        B.add('motors', kg, usd[k], CELL, who=f'motor cell: {who}, with {pc["scrap"]:.0%} waste', group='own motors', item=text[k][0], unit='kg', what=text[k][1], how='list', file='Motors/inputs/material.csv Motors/inputs/step_motors.csv Motors/inputs/magnet_motors.csv', source=link(src[k]), specification=src[k], price_is='similar', note='for the motors of the line and of the other cells')  # fmt: skip
+        B.metal = B.add('motors', kg, usd[k], CELL, who=f'motor cell: {who}, with {pc["scrap"]:.0%} waste', group='own motors', item=text[k][0], unit='kg', what=text[k][1], how='list', file='Motors/inputs/material.csv Motors/inputs/step_motors.csv Motors/inputs/magnet_motors.csv', source=link(src[k]), specification=src[k], price_is='similar', note='for the motors of the line and of the other cells')  # fmt: skip
+        d = (kg - line_[k]) * usd[k]
+        B.put('motors', B.metal, 0, -d, CELL, WITH)
+        B.put('ours', B.metal, 0, d, CELL, WITH)
     vents = C.Counter()  # exhaust filters of the cabinets: made like the fan below them, but without a motor
     for r in table(M + 'inputs/cabinet_air.csv'):
         if r['filter']:
@@ -443,9 +457,15 @@ def motors(B):
             if r['area'] == 'Cabinets':
                 i = next(i for i, l in enumerate(L) if l['name'] == 'exhaust filter 120 mm')
                 q = min(f(r['filters']), left(B, i))
-                B.put('motors', ('line', i), -q, -q * f(L[i]['each_USD']), CELL, f"we print the exhaust filter {r['filter']} for the cabinet {r['cabinet']}")
-    for n, usd_, k in ownmotors.order(every + vents, good):  # every part with its number or its sheet
-        B.add('motors', n, usd_, CELL, **(k | dict(who=f"motor cell: {k['who']}", group='own motors')))
+                B.put('ours', ('line', i), -q, -q * f(L[i]['each_USD']), CELL, f"we print the exhaust filter {r['filter']} for the cabinet {r['cabinet']}")
+    # the plan counts each motor of the line with the price of its parts in motor_parts.csv. What the order has over that stands in a step of its own
+    PARTS_OF = {r['made']: sum(f(r[k]) for k in ('bearings', 'magnets', 'shaft', 'caps', 'electronics', 'brake', 'other')) for r in table(M + 'inputs/motor_parts.csv')}  # fmt: skip
+    O_ = ownmotors.order(every + vents, good)  # every part with its number or its sheet
+    share = 1 - sum(n * good * PARTS_OF[mk] for mk, n in count.items()) / sum(n * u for n, u, _ in O_)
+    for n, usd_, k in O_:
+        key = B.add('motors', n, usd_, CELL, **(k | dict(who=f"motor cell: {k['who']}", group='own motors')))
+        B.put('motors', key, 0, -share * n * usd_, CELL, WITH)
+        B.put('ours', key, 0, share * n * usd_, CELL, WITH)
     # the cell itself
     st = {r['motor']: r for r in table(M + 'inputs/starters.csv')}
     parts = C.OrderedDict()
@@ -489,12 +509,12 @@ def drive(B, step, cell, n, why):
 def cell_line(B, step, cell, item, n, usd, R, pr):
     """Bought parts of a cell that are the same: one line."""
     if re.fullmatch(r'((grille|outlet) of the )?(M36[CD]|V120)', item):
-        return  # our own fans and exhaust filters in the cabinets: motors() orders their parts, from Motors/inputs/cabinet_air.csv
+        return elsewhere(B, step, n * usd, f'{n} x {item}')  # motors() orders the parts, from Motors/inputs/cabinet_air.csv
     q = pr.get(item) or next((r for r in pr.values() if f(r['usd']) == usd and usd), {})
     name = q.get('item', item) or item
     own = q.get('how') == 'made' and item in ('M42', 'M42B', 'M42P', 'M57', 'M57B', 'M20', 'M36', 'M36P', 'M36A', 'M36F', 'M60S', 'M60F', 'A15')  # fmt: skip
     if own and any(r['made'] == item and r['kind'] == f'{cell.lower()} cell' and r['first_line'] != 'buy' for r in table('Motors/inputs/replaces.csv')):  # fmt: skip
-        return  # motors() orders its parts, one line for each
+        return elsewhere(B, step, n * usd, f'{n} x {item}')  # motors() orders its parts, one line for each
     who = ', '.join(dict.fromkeys(re.sub(r' \d+$', '', r['name']) for r in R))
     text = q.get('source', '')
     B.add(step, n, usd, CELL, who=f'{cell} cell: {who}'[:400], group=f'cell {cell}', item=f'material for our own motor {item}' if own else name, what=R[0]['note'] if len(R) == 1 else '', how='made here' if own else 'shop', specification=text or f"part {R[0]['no']} of design/{cell}/data/parts.csv, {R[0]['size']} mm", file='Motors/inputs/motor_parts.csv' if own else '', source=link(text), price_is=q.get('how', 'guess'), note='made by the motor cell, so that cell comes first' if own else '')  # fmt: skip
@@ -628,6 +648,12 @@ def unit_metal(B, R, units, who):
         q = k * len(units) + (way if (M, long) == ('M3', '12') else 0)
         if q:
             B.add('lathe', math.ceil(q * 1.05), 0.03, CELL, who=who(units), group='own units', item=f'screw ISO 4762 {M}x{long}, for our own units', how='standard', maker='any to this standard', part_number=f'ISO 4762 {M}x{long}, 8.8', specification='zinc plated or black', price_is='guess', note='5 % more. Linear/data/screws.csv')  # fmt: skip
+    # the plan has the estimate of Linear/data/bill.csv. The bars as they are cut stand beside it, their difference in a step of its own
+    here = [k for k, v in B.rows.items() if v['group'] == 'own units']
+    d = sum(f(r['material_usd']) for r in R) - sum(B.rows[k]['line_USD'] for k in here)
+    big = max(here, key=lambda k: B.rows[k]['line_USD'])
+    B.put('lathe', big, 0, d, CELL, 'the estimate for all metal of our own units')
+    B.put('whole', big, 0, -d, CELL, 'each bar of our own units weighed as it is cut')
 
 
 def savings(k):
@@ -888,7 +914,7 @@ def correct(B, U, V, T):
     P, L = B.P, cost_lines()
     # 1 the plan takes the bought motors and screws away with the smaller share for freight of a cell
     for c in list(B.changes):
-        if c['step'] in ('motors', 'lathe') and c['USD'] < 0:
+        if c['step'] in ('motors', 'lathe', 'ours') and c['USD'] < 0 and c['pieces'] < 0:
             key = next(k for k, v in B.rows.items() if k[0] == 'line' and v['group'] == c['group'] and v['item'] == c['item'])  # fmt: skip
             d = c['USD'] * (READY - CELL)
             B.rows[key]['all_USD'] += d
@@ -1153,7 +1179,8 @@ def wiring(B):
         if not f(r['usd_each']):
             continue  # comes with another part
         if r['part_number'].startswith('Motors/made/'):
-            continue  # motors() orders the parts of our own fans and filters
+            elsewhere(B, 'wiring', f(r['usd']), f"{r['quantity']} x {r['item']}")  # motors() orders the parts
+            continue
         p = prices.get(r['item'], dict(maker='any', open=''))
         link_ = re.search(r'https?://[^\s,]+', r['basis'] + ' ' + r['source'])
         own = r['part_number'].startswith(('electronics/', 'input board of'))

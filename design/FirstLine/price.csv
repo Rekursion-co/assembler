@@ -1,15 +1,15 @@
 kind,step,plan_USD,here_USD,difference_USD,lines_changed,why
-step of the plan,"Everything bought, every place of the study, no cell",159367,159958.90,591.90,853,
-step of the plan,"19 places wait whose job a cell does, or that nothing uses",-28601,-28530.62,70.38,226,
-step of the plan,6 options that only other products need are left out,-7398,-7386.46,11.54,115,
-step of the plan,"Motor cell, and the motors that it makes",4743,7417.25,2674.25,313,
-step of the plan,Mill cell,12946,12570.77,-375.23,167,
-step of the plan,Gauge cell,4961,4574.70,-386.30,112,
-step of the plan,Lathe cell with our own linear units and screws,5567,4968.88,-598.12,200,
-step of the plan,"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",11747,11253.86,-493.14,299,
-step of the plan,Rail boards R1,-4781,-4772.99,8.01,15,
+step of the plan,"Everything bought, every place of the study, no cell",159959,159958.90,-0.10,853,
+step of the plan,"19 places wait whose job a cell does, or that nothing uses",-28522,-28530.62,-8.62,226,
+step of the plan,6 options that only other products need are left out,-7386,-7386.46,-0.46,115,
+step of the plan,"Motor cell, and the motors that it makes",5835,5834.74,-0.26,454,
+step of the plan,Mill cell,13001,13000.79,-0.21,174,
+step of the plan,Gauge cell,4833,4833.40,0.40,119,
+step of the plan,Lathe cell with our own linear units and screws,5386,5386.12,0.12,208,
+step of the plan,"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",11487,11487.35,0.35,306,
+step of the plan,Rail boards R1,-4773,-4772.99,0.01,15,
 step of the plan,"Step drives D4 where no axis can fall, 17 of 41",-1606,-1606.13,-0.13,2,
-step of the plan,"Our own sensors, and N22 that calibrates them",-716,-1115.38,-399.38,73,
+step of the plan,"Our own sensors, and N22 that calibrates them",-1115,-1115.38,-0.38,73,
 step of the plan,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,-1662.12,-0.12,4,
 step of the plan,Wires of the motor brakes from the reel,-299,-299.25,-0.25,4,
 step of the plan,"Not needed in the first line: two motor supplies, one test bench and a computer that was a spare twice",-893,-892.80,0.20,3,
@@ -18,13 +18,14 @@ step of the plan,Twelve load cells that no program reads,-634,-634.30,-0.30,3,
 step of the plan,Six sensors that no program reads,-335,-334.83,0.17,4,
 step of the plan,Load cell electronics that no program reads,-273,-273.31,-0.31,2,
 step of the plan,Plates and sills on the floor on which nobody stands,-1751,-1750.67,0.33,2,
-sum,The plan: planning/price_plan.csv,149797,150901.23,1104.23,,
+sum,The plan: planning/price_plan.csv,150668,150658.17,-9.83,,
 correction,"Bought motors, units and screws taken away with the freight share of a cell",,-530.40,-530.40,73,line by line in changes.csv
 correction,Terminals of the rails that wait taken away twice,,204.34,204.34,1,line by line in changes.csv
 correction,"Small parts, belts, holders and bands that only a waiting place needs",,-2650.08,-2650.08,142,line by line in changes.csv
-correction,"Whole bars, whole pieces",,189.41,189.41,8,line by line in changes.csv
+correction,"Whole bars, whole pieces",,160.56,160.56,9,line by line in changes.csv
 correction,Control parts counted again for the circuits of the first line,,-1237.29,-1237.29,43,line by line in changes.csv
 correction,Every line in cents: the price list has whole dollars,,13.42,13.42,810,line by line in changes.csv
 correction,"Wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",,1146.75,1146.75,37,line by line in changes.csv
 correction,What no list of the study has: plugs and whole reels for the motor cables,,-291.83,-291.83,23,line by line in changes.csv
-sum,To order: order.csv,149797,147745.54,-2051.46,,"with freight, spares and reserve, in US$"
+correction,"The parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",,271.91,271.91,177,line by line in changes.csv
+sum,To order: order.csv,150668,147745.54,-2922.46,,"with freight, spares and reserve, in US$"

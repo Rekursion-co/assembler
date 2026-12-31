@@ -355,155 +355,445 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "Motor cell, and the motors that it makes",control,24 V vacuum pump 3-6 L/min,-13,-767.00,-1017.04,the motor cell makes M36P
 "Motor cell, and the motors that it makes",control,"filter fan 120 mm, 24 V",-7,-291.97,-387.16,the motor cell makes M36C
 "Motor cell, and the motors that it makes",order,EPG02,-4,-511.12,-677.75,the motor cell makes A15G
-"Motor cell, and the motors that it makes",order,LAC,-2,-60.00,-79.56,the A15 has its own board inside
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",order,LAC,-2,-60.00,-79.56,the A15 has its own board inside
 "Motor cell, and the motors that it makes",own motors,"steel strip with bonding varnish, 0.35 mm",188.301,828.52,1098.62,
+"Motor cell, and the motors that it makes",own motors,"steel strip with bonding varnish, 0.35 mm",0,-157.75,-209.17,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"steel strip with bonding varnish, 0.35 mm",0,157.75,209.17,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,enamelled copper wire,6.792,141.28,187.34,
-"Motor cell, and the motors that it makes",control,exhaust filter 120 mm,-3,-80.40,-106.61,we print the exhaust filter V120 for the cabinet power
-"Motor cell, and the motors that it makes",control,exhaust filter 120 mm,-2,-53.60,-71.07,we print the exhaust filter V120 for the cabinet D1
-"Motor cell, and the motors that it makes",control,exhaust filter 120 mm,-2,-53.60,-71.07,we print the exhaust filter V120 for the cabinet D2
+"Motor cell, and the motors that it makes",own motors,enamelled copper wire,0,-33.14,-43.94,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,33.14,43.94,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",control,exhaust filter 120 mm,-3,-80.40,-106.61,we print the exhaust filter V120 for the cabinet power
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",control,exhaust filter 120 mm,-2,-53.60,-71.07,we print the exhaust filter V120 for the cabinet D1
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",control,exhaust filter 120 mm,-2,-53.60,-71.07,we print the exhaust filter V120 for the cabinet D2
 "Motor cell, and the motors that it makes",own motors,ring magnet 22 x 6 x 1.6,295,295.00,391.17,
+"Motor cell, and the motors that it makes",own motors,ring magnet 22 x 6 x 1.6,0,-80.94,-107.33,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ring magnet 22 x 6 x 1.6,0,80.94,107.33,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing 625ZZ,295,33.51,44.44,
+"Motor cell, and the motors that it makes",own motors,ball bearing 625ZZ,0,-9.20,-12.19,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing 625ZZ,0,9.20,12.19,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 16 mm,165,128.70,170.66,
+"Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 16 mm,0,-35.31,-46.82,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,wave washer for a bearing of 16 mm,0,35.31,46.82,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 35,580,17.40,23.07,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 35,0,-4.77,-6.33,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M3 x 35,0,4.77,6.33,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,encoder magnet 6 x 2.5,163,65.20,86.46,
+"Motor cell, and the motors that it makes",own motors,encoder magnet 6 x 2.5,0,-17.89,-23.72,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,encoder magnet 6 x 2.5,0,17.89,23.72,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,encoder board with ABZ lines,168,708.96,940.08,
+"Motor cell, and the motors that it makes",own motors,encoder board with ABZ lines,0,-194.52,-257.94,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,encoder board with ABZ lines,0,194.52,257.94,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 8,326,9.78,12.97,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 8,0,-2.68,-3.56,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 965 M2 x 8,0,2.68,3.56,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 12,290,8.70,11.54,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 12,0,-2.39,-3.17,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 965 M2 x 12,0,2.39,3.17,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,loose wires of a motor,135,135.00,179.01,
+"Motor cell, and the motors that it makes",own motors,loose wires of a motor,0,-37.04,-49.12,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,loose wires of a motor,0,37.04,49.12,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"plug housing 8 ways, tail of the motor",336,63.84,84.65,
+"Motor cell, and the motors that it makes",own motors,"plug housing 8 ways, tail of the motor",0,-17.52,-23.23,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"plug housing 8 ways, tail of the motor",0,17.52,23.23,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,pin for the plug housing,1833,54.99,72.92,
+"Motor cell, and the motors that it makes",own motors,pin for the plug housing,0,-15.09,-20.01,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,pin for the plug housing,0,15.09,20.01,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"lining of the brake, 1 mm",146,36.50,48.40,
+"Motor cell, and the motors that it makes",own motors,"lining of the brake, 1 mm",0,-10.01,-13.28,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"lining of the brake, 1 mm",0,10.01,13.28,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,spring of the brake M42B,438,35.04,46.46,
+"Motor cell, and the motors that it makes",own motors,spring of the brake M42B,0,-9.61,-12.75,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,spring of the brake M42B,0,9.61,12.75,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M2.5 x 30,292,11.68,15.49,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2.5 x 30,0,-3.20,-4.25,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M2.5 x 30,0,3.20,4.25,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,loose wires of a motor with brake,78,93.60,124.11,
+"Motor cell, and the motors that it makes",own motors,loose wires of a motor with brake,0,-25.68,-34.05,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,loose wires of a motor with brake,0,25.68,34.05,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ring magnet 32 x 9 x 2,30,75.00,99.45,
+"Motor cell, and the motors that it makes",own motors,ring magnet 32 x 9 x 2,0,-20.58,-27.29,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ring magnet 32 x 9 x 2,0,20.58,27.29,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing 608ZZ,15,2.33,3.09,
+"Motor cell, and the motors that it makes",own motors,ball bearing 608ZZ,0,-0.64,-0.85,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing 608ZZ,0,0.64,0.85,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing 688ZZ,15,2.10,2.78,
+"Motor cell, and the motors that it makes",own motors,ball bearing 688ZZ,0,-0.58,-0.76,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing 688ZZ,0,0.58,0.76,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 60,60,1.80,2.39,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 60,0,-0.49,-0.65,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M3 x 60,0,0.49,0.65,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 8,80,2.40,3.18,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 8,0,-0.66,-0.87,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 965 M3 x 8,0,0.66,0.87,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"lining of the brake, 1.25 mm",10,4.50,5.97,
+"Motor cell, and the motors that it makes",own motors,"lining of the brake, 1.25 mm",0,-1.23,-1.64,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"lining of the brake, 1.25 mm",0,1.23,1.64,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,spring of the brake M57B,30,2.40,3.18,
+"Motor cell, and the motors that it makes",own motors,spring of the brake M57B,0,-0.66,-0.87,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,spring of the brake M57B,0,0.66,0.87,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 30,104,3.12,4.14,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 30,0,-0.86,-1.14,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M3 x 30,0,0.86,1.14,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 10,30,0.90,1.19,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 10,0,-0.25,-0.33,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 965 M2 x 10,0,0.25,0.33,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"block magnet 1/4 x 1/8 x 1/16 inch, N42SH",660,165.00,218.79,
+"Motor cell, and the motors that it makes",own motors,"block magnet 1/4 x 1/8 x 1/16 inch, N42SH",0,-45.27,-60.03,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"block magnet 1/4 x 1/8 x 1/16 inch, N42SH",0,45.27,60.03,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing 693ZZ,41,7.84,10.40,
+"Motor cell, and the motors that it makes",own motors,ball bearing 693ZZ,0,-2.15,-2.85,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing 693ZZ,0,2.15,2.85,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing MR52ZZ,41,11.17,14.81,
+"Motor cell, and the motors that it makes",own motors,ball bearing MR52ZZ,0,-3.07,-4.06,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing MR52ZZ,0,3.07,4.06,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,tie rod M1.6 with nut,164,24.60,32.62,
+"Motor cell, and the motors that it makes",own motors,tie rod M1.6 with nut,0,-6.75,-8.95,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,tie rod M1.6 with nut,0,6.75,8.95,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,encoder magnet 4 x 2,41,16.40,21.75,
+"Motor cell, and the motors that it makes",own motors,encoder magnet 4 x 2,0,-4.50,-5.97,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,encoder magnet 4 x 2,0,4.50,5.97,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,drive board of the actuators and the gripper,41,261.99,347.40,
+"Motor cell, and the motors that it makes",own motors,drive board of the actuators and the gripper,0,-71.88,-95.32,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,drive board of the actuators and the gripper,0,71.88,95.32,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,cable with 4 wires,36,14.40,19.09,
+"Motor cell, and the motors that it makes",own motors,cable with 4 wires,0,-3.95,-5.24,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,cable with 4 wires,0,3.95,5.24,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 12,15,0.45,0.60,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 12,0,-0.12,-0.16,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M3 x 12,0,0.12,0.16,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 5,10,0.40,0.53,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 5,0,-0.11,-0.15,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M2 x 5,0,0.11,0.15,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing MR85ZZ,17,3.01,4.00,
+"Motor cell, and the motors that it makes",own motors,ball bearing MR85ZZ,0,-0.83,-1.10,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing MR85ZZ,0,0.83,1.10,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"bush 6 x 10 x 10, copper alloy with graphite",10,9.13,12.11,
+"Motor cell, and the motors that it makes",own motors,"bush 6 x 10 x 10, copper alloy with graphite",0,-2.51,-3.32,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"bush 6 x 10 x 10, copper alloy with graphite",0,2.51,3.32,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,resistor 10 ohm 2 W with leads,5,1.54,2.04,
+"Motor cell, and the motors that it makes",own motors,resistor 10 ohm 2 W with leads,0,-0.42,-0.56,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,resistor 10 ohm 2 W with leads,0,0.42,0.56,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 4,6,0.24,0.32,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 4,0,-0.07,-0.09,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M2 x 4,0,0.07,0.09,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 6,24,0.72,0.95,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 6,0,-0.20,-0.26,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 965 M3 x 6,0,0.20,0.26,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,cable with 6 wires,7,4.20,5.57,
+"Motor cell, and the motors that it makes",own motors,cable with 6 wires,0,-1.15,-1.53,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,cable with 6 wires,0,1.15,1.53,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,brass insert M4 x 8 for heat,84,5.04,6.68,
+"Motor cell, and the motors that it makes",own motors,brass insert M4 x 8 for heat,0,-1.38,-1.83,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,brass insert M4 x 8 for heat,0,1.38,1.83,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 10,84,2.52,3.34,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M3 x 10,0,-0.69,-0.92,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 965 M3 x 10,0,0.69,0.92,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,set screw DIN 913 M3 x 8,42,0.29,0.38,
+"Motor cell, and the motors that it makes",own motors,set screw DIN 913 M3 x 8,0,-0.08,-0.10,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,set screw DIN 913 M3 x 8,0,0.08,0.10,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing 6801ZZ,21,3.42,4.54,
+"Motor cell, and the motors that it makes",own motors,ball bearing 6801ZZ,0,-0.94,-1.24,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing 6801ZZ,0,0.94,1.24,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"washer M3, for own motors",84,0.13,0.18,
+"Motor cell, and the motors that it makes",own motors,"washer M3, for own motors",0,-0.04,-0.05,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"washer M3, for own motors",0,0.04,0.05,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,nut DIN 934 M3,103,1.03,1.37,
+"Motor cell, and the motors that it makes",own motors,nut DIN 934 M3,0,-0.28,-0.37,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,nut DIN 934 M3,0,0.28,0.37,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"sealing washer G1/8, for own motors",42,0.66,0.87,
+"Motor cell, and the motors that it makes",own motors,"sealing washer G1/8, for own motors",0,-0.18,-0.24,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"sealing washer G1/8, for own motors",0,0.18,0.24,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,push-in fitting G1/8 for hose 6,15,26.40,35.01,
+"Motor cell, and the motors that it makes",own motors,push-in fitting G1/8 for hose 6,0,-7.24,-9.61,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,push-in fitting G1/8 for hose 6,0,7.24,9.61,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"silencer G1/8, flat",15,34.50,45.75,
+"Motor cell, and the motors that it makes",own motors,"silencer G1/8, flat",0,-9.47,-12.55,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"silencer G1/8, flat",0,9.47,12.55,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M4 x 12,211,6.33,8.39,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M4 x 12,0,-1.74,-2.30,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M4 x 12,0,1.74,2.30,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,rubber washer 12 x 4.3 x 3,84,4.20,5.57,
+"Motor cell, and the motors that it makes",own motors,rubber washer 12 x 4.3 x 3,0,-1.15,-1.53,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,rubber washer 12 x 4.3 x 3,0,1.15,1.53,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"filter mat G3, one piece",30,16.50,21.88,
+"Motor cell, and the motors that it makes",own motors,"filter mat G3, one piece",0,-4.53,-6.00,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"filter mat G3, one piece",0,4.53,6.00,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,nut DIN 934 M4,120,1.20,1.59,
+"Motor cell, and the motors that it makes",own motors,nut DIN 934 M4,0,-0.33,-0.44,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,nut DIN 934 M4,0,0.33,0.44,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,set screw DIN 913 M3 x 6,19,0.13,0.17,
+"Motor cell, and the motors that it makes",own motors,set screw DIN 913 M3 x 6,0,-0.04,-0.05,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,set screw DIN 913 M3 x 6,0,0.04,0.05,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,pin 3 x 32,10,3.18,4.21,
+"Motor cell, and the motors that it makes",own motors,pin 3 x 32,0,-0.87,-1.16,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,pin 3 x 32,0,0.87,1.16,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,pin 2.5 x 16,10,3.18,4.21,
+"Motor cell, and the motors that it makes",own motors,pin 2.5 x 16,0,-0.87,-1.16,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,pin 2.5 x 16,0,0.87,1.16,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"block magnet 22.5 x 9 x 3, N42SH",96,182.40,241.86,
+"Motor cell, and the motors that it makes",own motors,"block magnet 22.5 x 9 x 3, N42SH",0,-50.05,-66.36,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"block magnet 22.5 x 9 x 3, N42SH",0,50.05,66.36,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing 6902ZZ,3,0.85,1.13,
+"Motor cell, and the motors that it makes",own motors,ball bearing 6902ZZ,0,-0.23,-0.31,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing 6902ZZ,0,0.23,0.31,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing 6901ZZ,3,0.63,0.84,
+"Motor cell, and the motors that it makes",own motors,ball bearing 6901ZZ,0,-0.17,-0.23,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing 6901ZZ,0,0.17,0.23,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 24 mm,3,2.34,3.10,
+"Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 24 mm,0,-0.64,-0.85,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,wave washer for a bearing of 24 mm,0,0.64,0.85,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M4 x 60,12,0.48,0.64,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M4 x 60,0,-0.13,-0.17,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M4 x 60,0,0.13,0.17,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 16,6,0.18,0.24,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 16,0,-0.05,-0.07,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 965 M2 x 16,0,0.05,0.07,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,hose tail G1/8 for hose 6 inside,12,24.00,31.82,
+"Motor cell, and the motors that it makes",own motors,hose tail G1/8 for hose 6 inside,0,-6.59,-8.73,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,hose tail G1/8 for hose 6 inside,0,6.59,8.73,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,hose clip for 9 mm,12,4.80,6.36,
+"Motor cell, and the motors that it makes",own motors,hose clip for 9 mm,0,-1.32,-1.75,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,hose clip for 9 mm,0,1.32,1.75,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"silicone hose 6 x 9, 300 mm",6,9.36,12.41,
+"Motor cell, and the motors that it makes",own motors,"silicone hose 6 x 9, 300 mm",0,-2.57,-3.41,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"silicone hose 6 x 9, 300 mm",0,2.57,3.41,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"foam strip 3 x 10 mm, roll of 10 m",2,16.60,22.01,
+"Motor cell, and the motors that it makes",own motors,"foam strip 3 x 10 mm, roll of 10 m",0,-4.55,-6.04,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"foam strip 3 x 10 mm, roll of 10 m",0,4.55,6.04,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,rivet nut M4,16,1.60,2.12,
+"Motor cell, and the motors that it makes",own motors,rivet nut M4,0,-0.44,-0.58,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,rivet nut M4,0,0.44,0.58,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing MR115ZZ,44,14.93,19.80,
+"Motor cell, and the motors that it makes",own motors,ball bearing MR115ZZ,0,-4.10,-5.43,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing MR115ZZ,0,4.10,5.43,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 16,20,0.60,0.80,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M3 x 16,0,-0.16,-0.22,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M3 x 16,0,0.16,0.22,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,encoder magnet 6 x 1.5,44,17.60,23.34,
+"Motor cell, and the motors that it makes",own motors,encoder magnet 6 x 1.5,0,-4.83,-6.40,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,encoder magnet 6 x 1.5,0,4.83,6.40,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 5,10,0.30,0.40,
+"Motor cell, and the motors that it makes",own motors,screw DIN 965 M2 x 5,0,-0.08,-0.11,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 965 M2 x 5,0,0.08,0.11,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"block magnet 12 x 5 x 2, N42SH",312,312.00,413.71,
+"Motor cell, and the motors that it makes",own motors,"block magnet 12 x 5 x 2, N42SH",0,-85.61,-113.51,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"block magnet 12 x 5 x 2, N42SH",0,85.61,113.51,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ball bearing MR95ZZ,39,13.23,17.55,
+"Motor cell, and the motors that it makes",own motors,ball bearing MR95ZZ,0,-3.63,-4.81,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ball bearing MR95ZZ,0,3.63,4.81,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 9 mm,39,30.42,40.34,
+"Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 9 mm,0,-8.35,-11.07,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,wave washer for a bearing of 9 mm,0,8.35,11.07,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M2.5 x 20,156,6.24,8.27,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2.5 x 20,0,-1.71,-2.27,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M2.5 x 20,0,1.71,2.27,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,drive board of the pumps and fans,39,239.46,317.52,
+"Motor cell, and the motors that it makes",own motors,drive board of the pumps and fans,0,-65.70,-87.12,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,drive board of the pumps and fans,0,65.70,87.12,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"block magnet 16 x 2.8 x 1.5, N42SH",48,28.80,38.19,
+"Motor cell, and the motors that it makes",own motors,"block magnet 16 x 2.8 x 1.5, N42SH",0,-7.90,-10.48,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"block magnet 16 x 2.8 x 1.5, N42SH",0,7.90,10.48,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 8 mm,6,4.68,6.21,
+"Motor cell, and the motors that it makes",own motors,wave washer for a bearing of 8 mm,0,-1.28,-1.70,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,wave washer for a bearing of 8 mm,0,1.28,1.70,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 20,24,0.96,1.27,
+"Motor cell, and the motors that it makes",own motors,screw DIN 912 M2 x 20,0,-0.26,-0.35,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,screw DIN 912 M2 x 20,0,0.26,0.35,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,ring magnet of the angle sensor 10 x 5 x 4,6,9.00,11.93,
+"Motor cell, and the motors that it makes",own motors,ring magnet of the angle sensor 10 x 5 x 4,0,-2.47,-3.27,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,ring magnet of the angle sensor 10 x 5 x 4,0,2.47,3.27,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,drive board of the gear motors M20G,6,38.34,50.84,
+"Motor cell, and the motors that it makes",own motors,drive board of the gear motors M20G,0,-10.52,-13.95,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,drive board of the gear motors M20G,0,10.52,13.95,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"retaining compound 638, 50 ml",2,150.94,200.15,
+"Motor cell, and the motors that it makes",own motors,"retaining compound 638, 50 ml",0,-41.41,-54.92,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"retaining compound 638, 50 ml",0,41.41,54.92,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"activator SF 7649, 52 ml",1,22.99,30.48,
+"Motor cell, and the motors that it makes",own motors,"activator SF 7649, 52 ml",0,-6.31,-8.36,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"activator SF 7649, 52 ml",0,6.31,8.36,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"epoxy DP420, 50 ml, for motors",3,130.50,173.04,
+"Motor cell, and the motors that it makes",own motors,"epoxy DP420, 50 ml, for motors",0,-35.81,-47.48,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"epoxy DP420, 50 ml, for motors",0,35.81,47.48,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"thread lock 243, 10 ml, for motors",1,12.00,15.91,
+"Motor cell, and the motors that it makes",own motors,"thread lock 243, 10 ml, for motors",0,-3.29,-4.37,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"thread lock 243, 10 ml, for motors",0,3.29,4.37,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"casting epoxy for coils, 500 g",1,30.00,39.78,
+"Motor cell, and the motors that it makes",own motors,"casting epoxy for coils, 500 g",0,-8.23,-10.91,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"casting epoxy for coils, 500 g",0,8.23,10.91,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"PTFE foil 0.1 mm, one side etched or bare, 300 x 1000",1,15.00,19.89,
+"Motor cell, and the motors that it makes",own motors,"PTFE foil 0.1 mm, one side etched or bare, 300 x 1000",0,-4.12,-5.46,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"PTFE foil 0.1 mm, one side etched or bare, 300 x 1000",0,4.12,5.46,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"PET film 0.05 mm, A4, 25 sheets",1,10.00,13.26,
+"Motor cell, and the motors that it makes",own motors,"PET film 0.05 mm, A4, 25 sheets",0,-2.74,-3.64,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"PET film 0.05 mm, A4, 25 sheets",0,2.74,3.64,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,USB to SPI adapter,1,4.00,5.30,
+"Motor cell, and the motors that it makes",own motors,USB to SPI adapter,0,-1.10,-1.46,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,USB to SPI adapter,0,1.10,1.46,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"Header with six spring tips, 2 x 3, pitch 2.54 mm",1,1.98,2.63,
+"Motor cell, and the motors that it makes",own motors,"Header with six spring tips, 2 x 3, pitch 2.54 mm",0,-0.54,-0.72,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"Header with six spring tips, 2 x 3, pitch 2.54 mm",0,0.54,0.72,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"hand crimp tool for Micro-Fit pins, 0.1 to 0.5 mm2",1,35.00,46.41,
+"Motor cell, and the motors that it makes",own motors,"hand crimp tool for Micro-Fit pins, 0.1 to 0.5 mm2",0,-9.60,-12.73,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"hand crimp tool for Micro-Fit pins, 0.1 to 0.5 mm2",0,9.60,12.73,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"silicone sealant, neutral, 300 ml",1,8.00,10.61,
+"Motor cell, and the motors that it makes",own motors,"silicone sealant, neutral, 300 ml",0,-2.20,-2.91,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"silicone sealant, neutral, 300 ml",0,2.20,2.91,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"grease for plastic, 100 g",1,12.00,15.91,
+"Motor cell, and the motors that it makes",own motors,"grease for plastic, 100 g",0,-3.29,-4.37,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"grease for plastic, 100 g",0,3.29,4.37,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"casting polyurethane 70 Shore A, 1 kg, with primer for metal",1,45.00,59.67,
+"Motor cell, and the motors that it makes",own motors,"casting polyurethane 70 Shore A, 1 kg, with primer for metal",0,-12.35,-16.37,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"casting polyurethane 70 Shore A, 1 kg, with primer for metal",0,12.35,16.37,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"machine tap M8, spare for wheels of the worm gear",1,9.00,11.93,
+"Motor cell, and the motors that it makes",own motors,"machine tap M8, spare for wheels of the worm gear",0,-2.47,-3.27,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"machine tap M8, spare for wheels of the worm gear",0,2.47,3.27,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 45x10, stock for own motors",14.19,89.65,118.88,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 45x10, stock for own motors",0,-24.60,-32.62,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 45x10, stock for own motors",0,24.60,32.62,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"1.4305 round 6, stock for own motors",15.217,74.78,99.16,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 6, stock for own motors",0,-20.52,-27.21,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"1.4305 round 6, stock for own motors",0,20.52,27.21,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"PETG, stock for own motors",1.757,24.60,32.62,
+"Motor cell, and the motors that it makes",own motors,"PETG, stock for own motors",0,-6.75,-8.95,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"PETG, stock for own motors",0,6.75,8.95,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"S235 flat 45x3, stock for own motors",3.453,9.51,12.62,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 45x3, stock for own motors",0,-2.61,-3.46,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"S235 flat 45x3, stock for own motors",0,2.61,3.46,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"C45 square 8, stock for own motors",0.694,0.91,1.20,
+"Motor cell, and the motors that it makes",own motors,"C45 square 8, stock for own motors",0,-0.25,-0.33,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"C45 square 8, stock for own motors",0,0.25,0.33,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"S235 sheet 1 mm, stock for own motors",2.821,2.10,2.78,
+"Motor cell, and the motors that it makes",own motors,"S235 sheet 1 mm, stock for own motors",0,-0.58,-0.76,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"S235 sheet 1 mm, stock for own motors",0,0.58,0.76,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"C45 round 5, stock for own motors",11.972,4.80,6.36,
+"Motor cell, and the motors that it makes",own motors,"C45 round 5, stock for own motors",0,-1.32,-1.75,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"C45 round 5, stock for own motors",0,1.32,1.75,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"S235 round 45, stock for own motors",0.694,22.51,29.85,
+"Motor cell, and the motors that it makes",own motors,"S235 round 45, stock for own motors",0,-6.18,-8.19,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"S235 round 45, stock for own motors",0,6.18,8.19,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"11SMn30 round 45, stock for own motors",1.989,64.57,85.62,
+"Motor cell, and the motors that it makes",own motors,"11SMn30 round 45, stock for own motors",0,-17.72,-23.49,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"11SMn30 round 45, stock for own motors",0,17.72,23.49,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"wire 0.15, stock for own motors",1.567,32.58,43.21,
+"Motor cell, and the motors that it makes",own motors,"wire 0.15, stock for own motors",0,-8.94,-11.85,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"wire 0.15, stock for own motors",0,8.94,11.85,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x10, stock for own motors",1.842,15.52,20.58,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x10, stock for own motors",0,-4.26,-5.65,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 60x10, stock for own motors",0,4.26,5.65,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"1.4305 round 10, stock for own motors",1.578,21.54,28.56,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 10, stock for own motors",0,-5.91,-7.84,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"1.4305 round 10, stock for own motors",0,5.91,7.84,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"S235 flat 60x5, stock for own motors",0.307,1.88,2.49,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 60x5, stock for own motors",0,-0.52,-0.68,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"S235 flat 60x5, stock for own motors",0,0.52,0.68,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"C45 square 12, stock for own motors",0.05,0.15,0.19,
+"Motor cell, and the motors that it makes",own motors,"C45 square 12, stock for own motors",0,-0.04,-0.05,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"C45 square 12, stock for own motors",0,0.04,0.05,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"C45 round 6, stock for own motors",0.98,0.57,0.75,
+"Motor cell, and the motors that it makes",own motors,"C45 round 6, stock for own motors",0,-0.16,-0.21,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"C45 round 6, stock for own motors",0,0.16,0.21,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"S235 round 60, stock for own motors",0.055,3.17,4.21,
+"Motor cell, and the motors that it makes",own motors,"S235 round 60, stock for own motors",0,-0.87,-1.15,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"S235 round 60, stock for own motors",0,0.87,1.15,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"11SMn30 round 60, stock for own motors",0.146,8.44,11.19,
+"Motor cell, and the motors that it makes",own motors,"11SMn30 round 60, stock for own motors",0,-2.32,-3.07,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"11SMn30 round 60, stock for own motors",0,2.32,3.07,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"wire 0.2, stock for own motors",0.254,5.29,7.02,
+"Motor cell, and the motors that it makes",own motors,"wire 0.2, stock for own motors",0,-1.45,-1.93,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"wire 0.2, stock for own motors",0,1.45,1.93,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 20x20, stock for own motors",2.272,12.76,16.92,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 20x20, stock for own motors",0,-3.50,-4.64,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 20x20, stock for own motors",0,3.50,4.64,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"POM-C round 10, stock for own motors",0.378,0.90,1.20,
+"Motor cell, and the motors that it makes",own motors,"POM-C round 10, stock for own motors",0,-0.25,-0.33,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"POM-C round 10, stock for own motors",0,0.25,0.33,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"1.4305 round 4, stock for own motors",3.333,7.28,9.65,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 4, stock for own motors",0,-2.00,-2.65,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"1.4305 round 4, stock for own motors",0,2.00,2.65,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"CuSn8 flat 12x10, stock for own motors",0.468,9.88,13.11,
+"Motor cell, and the motors that it makes",own motors,"CuSn8 flat 12x10, stock for own motors",0,-2.71,-3.60,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"CuSn8 flat 12x10, stock for own motors",0,2.71,3.60,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"1.4305 round 6 h8, stock for own motors",2.141,10.52,13.95,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 6 h8, stock for own motors",0,-2.89,-3.83,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"1.4305 round 6 h8, stock for own motors",0,2.89,3.83,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 35x30, stock for own motors",0.195,2.87,3.81,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 35x30, stock for own motors",0,-0.79,-1.05,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 35x30, stock for own motors",0,0.79,1.05,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 25x10, stock for own motors",0.195,0.68,0.91,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 25x10, stock for own motors",0,-0.19,-0.25,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 25x10, stock for own motors",0,0.19,0.25,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"C45 round 10, stock for own motors",0.252,0.40,0.54,
+"Motor cell, and the motors that it makes",own motors,"C45 round 10, stock for own motors",0,-0.11,-0.15,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"C45 round 10, stock for own motors",0,0.11,0.15,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"POM-C round 20, stock for own motors",0.07,0.67,0.89,
+"Motor cell, and the motors that it makes",own motors,"POM-C round 20, stock for own motors",0,-0.18,-0.24,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"POM-C round 20, stock for own motors",0,0.18,0.24,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"S235 flat 50x2, stock for own motors",0.088,0.18,0.24,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 50x2, stock for own motors",0,-0.05,-0.07,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"S235 flat 50x2, stock for own motors",0,0.05,0.07,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"polyurethane 70 Shore A, cast, stock for own motors",0.1,3.00,3.98,
+"Motor cell, and the motors that it makes",own motors,"polyurethane 70 Shore A, cast, stock for own motors",0,-0.82,-1.09,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"polyurethane 70 Shore A, cast, stock for own motors",0,0.82,1.09,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"S235 flat 40x3, stock for own motors",0.798,1.95,2.59,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 40x3, stock for own motors",0,-0.54,-0.71,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"S235 flat 40x3, stock for own motors",0,0.54,0.71,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"ASA, stock for own motors",5.8,127.96,169.67,
+"Motor cell, and the motors that it makes",own motors,"ASA, stock for own motors",0,-35.11,-46.55,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"ASA, stock for own motors",0,35.11,46.55,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"C45 round 30, stock for own motors",0.433,6.24,8.28,
+"Motor cell, and the motors that it makes",own motors,"C45 round 30, stock for own motors",0,-1.71,-2.27,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"C45 round 30, stock for own motors",0,1.71,2.27,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 30x8, stock for own motors",0.861,2.90,3.85,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 30x8, stock for own motors",0,-0.80,-1.06,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 30x8, stock for own motors",0,0.80,1.06,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"1.4305 round 18, stock for own motors",0.546,24.15,32.02,
+"Motor cell, and the motors that it makes",own motors,"1.4305 round 18, stock for own motors",0,-6.63,-8.79,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"1.4305 round 18, stock for own motors",0,6.63,8.79,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"NBR-PA sheet 1 mm, stock for own motors",0.924,3.02,4.00,
+"Motor cell, and the motors that it makes",own motors,"NBR-PA sheet 1 mm, stock for own motors",0,-0.83,-1.10,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"NBR-PA sheet 1 mm, stock for own motors",0,0.83,1.10,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"POM-C flat 45x10, stock for own motors",0.945,12.92,17.13,
+"Motor cell, and the motors that it makes",own motors,"POM-C flat 45x10, stock for own motors",0,-3.55,-4.70,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"POM-C flat 45x10, stock for own motors",0,3.55,4.70,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"NBR sheet 0.5 mm, stock for own motors",0.924,1.26,1.67,
+"Motor cell, and the motors that it makes",own motors,"NBR sheet 0.5 mm, stock for own motors",0,-0.35,-0.46,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"NBR sheet 0.5 mm, stock for own motors",0,0.35,0.46,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"POM-C flat 45x15, stock for own motors",0.945,19.38,25.70,
+"Motor cell, and the motors that it makes",own motors,"POM-C flat 45x15, stock for own motors",0,-5.32,-7.05,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"POM-C flat 45x15, stock for own motors",0,5.32,7.05,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"S235 flat 12x4, stock for own motors",0.195,0.19,0.25,
+"Motor cell, and the motors that it makes",own motors,"S235 flat 12x4, stock for own motors",0,-0.05,-0.07,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"S235 flat 12x4, stock for own motors",0,0.05,0.07,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 35x25, stock for own motors",0.27,3.32,4.40,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 35x25, stock for own motors",0,-0.91,-1.21,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 35x25, stock for own motors",0,0.91,1.21,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"CuSn8 flat 22x10, stock for own motors",0.13,5.03,6.67,
+"Motor cell, and the motors that it makes",own motors,"CuSn8 flat 22x10, stock for own motors",0,-1.38,-1.83,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"CuSn8 flat 22x10, stock for own motors",0,1.38,1.83,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"CuSn8 flat 20x10, stock for own motors",0.38,13.38,17.74,
+"Motor cell, and the motors that it makes",own motors,"CuSn8 flat 20x10, stock for own motors",0,-3.67,-4.87,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"CuSn8 flat 20x10, stock for own motors",0,3.67,4.87,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"glass fibre with epoxy, stock for own motors",0.15,4.50,5.97,
+"Motor cell, and the motors that it makes",own motors,"glass fibre with epoxy, stock for own motors",0,-1.23,-1.64,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"glass fibre with epoxy, stock for own motors",0,1.23,1.64,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"epoxy, filled, stock for own motors",0.15,4.50,5.97,
+"Motor cell, and the motors that it makes",own motors,"epoxy, filled, stock for own motors",0,-1.23,-1.64,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"epoxy, filled, stock for own motors",0,1.23,1.64,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x20, stock for own motors",0.195,3.29,4.36,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x20, stock for own motors",0,-0.90,-1.20,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 60x20, stock for own motors",0,0.90,1.20,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x12, stock for own motors",0.195,1.97,2.61,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 60x12, stock for own motors",0,-0.54,-0.72,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 60x12, stock for own motors",0,0.54,0.72,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"C45 round 16, stock for own motors",0.337,1.38,1.83,
+"Motor cell, and the motors that it makes",own motors,"C45 round 16, stock for own motors",0,-0.38,-0.50,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"C45 round 16, stock for own motors",0,0.38,0.50,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 40x10, stock for own motors",3.198,17.96,23.81,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 40x10, stock for own motors",0,-4.93,-6.53,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 40x10, stock for own motors",0,4.93,6.53,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 20x10, stock for own motors",0.3,0.84,1.12,
+"Motor cell, and the motors that it makes",own motors,"EN AW-6082-T6 flat 20x10, stock for own motors",0,-0.23,-0.31,"for the motors and fans of the cells, and whole packs"
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,"EN AW-6082-T6 flat 20x10, stock for own motors",0,0.23,0.31,"for the motors and fans of the cells, and whole packs"
 "Motor cell, and the motors that it makes",cell Motors,strip coil,2,0.00,0.00,
 "Motor cell, and the motors that it makes",cell Motors,set screw M4x12,8,0.40,0.53,
 "Motor cell, and the motors that it makes",cell Motors,dowel pin 4x12,26,2.60,3.45,
@@ -656,6 +946,8 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 Mill cell,cell Mill,levelling foot M16,4,27.68,36.70,
 Mill cell,cell Mill,rail HGR20,4,112.00,148.51,
 Mill cell,cell Mill,tie rod M16,4,110.84,146.97,
+Mill cell,own motors,enamelled copper wire,0,63.80,84.60,the plan counts 2 x M57 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-63.80,-84.60,2 x M57: its parts come with those of all other own motors
 Mill cell,cell Mill,coupling,2,4.57,6.06,
 Mill cell,cell Mill,ball screw 1610,2,78.00,103.43,
 Mill cell,cell Mill,bearing 7001 pair,4,36.00,47.74,
@@ -671,10 +963,14 @@ Mill cell,cell Mill,bearing 7000 pair,3,6.55,8.68,
 Mill cell,cell Mill,retaining ring 26,1,0.10,0.13,
 Mill cell,cell Mill,shaft nut M10 x 0.75,3,9.27,12.29,
 Mill cell,cell Mill,nut 1204,3,0.00,0.00,
+Mill cell,own motors,enamelled copper wire,0,59.10,78.37,the plan counts 3 x M42B here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-59.10,-78.37,3 x M42B: its parts come with those of all other own motors
 Mill cell,cell Mill,pulley GT3 24,2,4.20,5.57,
 Mill cell,cell Mill,belt GT3 9 mm,1,0.80,1.06,
 Mill cell,cell Mill,spindle shaft,1,380.00,503.88,
 Mill cell,cell Mill,bearing 7007 hybrid,3,392.10,519.92,
+Mill cell,own motors,enamelled copper wire,0,46.80,62.06,the plan counts 1 x M60S here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-46.80,-62.06,1 x M60S: its parts come with those of all other own motors
 Mill cell,cell Mill,magnet,1,0.00,0.00,
 Mill cell,cell Mill,bearing 7003 hybrid,2,169.36,224.57,
 Mill cell,cell Mill,angle sensor,1,4.89,6.48,
@@ -684,6 +980,8 @@ Mill cell,cell Mill,suction nozzle,1,5.35,7.10,
 Mill cell,cell Mill,dowel pin 3x20,4,0.40,0.53,
 Mill cell,cell Mill,dowel pin 5x24,4,0.60,0.80,
 Mill cell,cell Mill,worm set 30:1,2,41.40,54.90,
+Mill cell,own motors,enamelled copper wire,0,60.00,79.56,the plan counts 4 x M42 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-60.00,-79.56,4 x M42: its parts come with those of all other own motors
 Mill cell,cell Mill,worm of the set,3,0.00,0.00,
 Mill cell,cell Mill,worm set 40:1,1,23.88,31.66,
 Mill cell,cell Mill,needle bearing HK1612,2,10.98,14.56,
@@ -698,6 +996,10 @@ Mill cell,cell Mill,air hose 10 m,1,34.17,45.31,
 Mill cell,cell Mill,valve 3/2 G1/4 24 V,1,0.00,0.00,
 Mill cell,cell Mill,radiator 120 mm,1,28.88,38.29,
 Mill cell,cell Mill,brass insert M4,9,1.08,1.43,
+Mill cell,own motors,enamelled copper wire,0,19.40,25.72,the plan counts 1 x M36F here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-19.40,-25.72,1 x M36F: its parts come with those of all other own motors
+Mill cell,own motors,enamelled copper wire,0,24.70,32.75,the plan counts 1 x M36A here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-24.70,-32.75,1 x M36A: its parts come with those of all other own motors
 Mill cell,cell Mill,silicone hose 6 x 9,1,6.03,8.00,
 Mill cell,cell Mill,valve set,1,32.13,42.60,
 Mill cell,cell Mill,shuttle valve 6 mm,1,13.53,17.94,
@@ -710,6 +1012,8 @@ Mill cell,cell Mill,felt strip,1,2.00,2.65,
 Mill cell,cell Mill,filter panel,1,81.27,107.76,
 Mill cell,cell Mill,PT1000 4x30,1,0.00,0.00,
 Mill cell,cell Mill,blind rivet 3.2x8,3,0.27,0.36,
+Mill cell,own motors,enamelled copper wire,0,50.50,66.96,the plan counts 1 x M60F here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-50.50,-66.96,1 x M60F: its parts come with those of all other own motors
 Mill cell,cell Mill,drive 48 V 40 A,1,149.00,197.57,
 Mill cell,cell Mill,blind rivet 3.2x6,1,0.24,0.32,
 Mill cell,cell Mill,hatch with lock,2,343.80,455.88,
@@ -822,6 +1126,8 @@ Mill cell,cell Mill,cutter P,1,219.39,290.91,
 Mill cell,cell Mill,CL57E-4A,3,340.77,451.86,
 Gauge cell,cell Gauge,rubber foot low,6,7.56,10.02,
 Gauge cell,cell Gauge,rail HGR15 long,2,84.36,111.86,
+Gauge cell,own motors,enamelled copper wire,0,31.90,42.30,the plan counts 1 x M57 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-31.90,-42.30,1 x M57: its parts come with those of all other own motors
 Gauge cell,cell Gauge,coupling,2,4.57,6.06,
 Gauge cell,cell Gauge,ball screw 1610,1,46.00,61.00,
 Gauge cell,cell Gauge,bearing 7000 pair,1,2.18,2.89,
@@ -835,8 +1141,12 @@ Gauge cell,cell Gauge,reading head,2,0.00,0.00,
 Gauge cell,cell Gauge,rail HGR15,2,24.00,31.82,
 Gauge cell,cell Gauge,own screw 8 x 2,2,20.00,26.52,
 Gauge cell,cell Gauge,bearing 696 pair,2,13.54,17.95,
+Gauge cell,own motors,enamelled copper wire,0,19.70,26.12,the plan counts 1 x M42B here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-19.70,-26.12,1 x M42B: its parts come with those of all other own motors
 Gauge cell,cell Gauge,pulley GT3 20,4,5.60,7.43,
 Gauge cell,cell Gauge,belt GT3 9 mm,4,8.00,10.61,
+Gauge cell,own motors,enamelled copper wire,0,30.00,39.78,the plan counts 2 x M42 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-30.00,-39.78,2 x M42: its parts come with those of all other own motors
 Gauge cell,cell Gauge,ball screw 1204,1,24.00,31.82,
 Gauge cell,cell Gauge,rail MGN12,4,32.00,42.43,
 Gauge cell,cell Gauge,block MGN12H,5,60.00,79.56,
@@ -845,6 +1155,8 @@ Gauge cell,cell Gauge,glass scale 370,1,111.00,147.19,
 Gauge cell,cell Gauge,slip ring 12 wires,1,24.95,33.08,
 Gauge cell,cell Gauge,bearing 6005,2,4.18,5.54,
 Gauge cell,cell Gauge,worm set 40:1,1,23.88,31.66,
+Gauge cell,own motors,enamelled copper wire,0,30.60,40.58,the plan counts 3 x M42P here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-30.60,-40.58,3 x M42P: its parts come with those of all other own motors
 Gauge cell,cell Gauge,worm of the set,1,0.00,0.00,
 Gauge cell,cell Gauge,camera with ring light,1,59.00,78.23,
 Gauge cell,cell Gauge,dowel pin 3x10,4,0.40,0.53,
@@ -865,6 +1177,8 @@ Gauge cell,cell Gauge,nut M3 thin,1,0.04,0.05,
 Gauge cell,cell Gauge,shim ring 3x6x0.5,2,0.20,0.27,
 Gauge cell,cell Gauge,compression spring 0.457x4.57x38.1,1,8.04,10.66,
 Gauge cell,cell Gauge,screw M3x35,1,0.06,0.08,
+Gauge cell,own motors,enamelled copper wire,0,38.80,51.45,the plan counts 2 x M36 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-38.80,-51.45,2 x M36: its parts come with those of all other own motors
 Gauge cell,cell Gauge,cone cutter,1,39.65,52.58,
 Gauge cell,cell Gauge,nylon brush,1,3.50,4.64,
 Gauge cell,cell Gauge,pulley GT3 80,1,4.80,6.36,
@@ -874,11 +1188,15 @@ Gauge cell,cell Gauge,retaining ring 8,1,0.05,0.07,
 Gauge cell,cell Gauge,bearing 685 pair,2,2.02,2.68,
 Gauge cell,cell Gauge,coupling small,1,1.60,2.12,
 Gauge cell,cell Gauge,filter box,1,85.99,114.02,
+Gauge cell,own motors,enamelled copper wire,0,19.40,25.72,the plan counts 1 x M36F here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-19.40,-25.72,1 x M36F: its parts come with those of all other own motors
 Gauge cell,cell Gauge,card C1,1,0.00,0.00,
 Gauge cell,cell Gauge,board spacer M3x12,4,0.60,0.80,
 Gauge cell,cell Gauge,terminal rail,1,1.00,1.33,
 Gauge cell,cell Gauge,blind rivet 3.2x6,1,0.06,0.08,
 Gauge cell,cell Gauge,hose 32 mm,1,63.03,83.58,
+Gauge cell,own motors,enamelled copper wire,0,24.70,32.75,the plan counts 1 x M36A here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-24.70,-32.75,1 x M36A: its parts come with those of all other own motors
 Gauge cell,cell Gauge,silencer G1/8,1,2.60,3.45,
 Gauge cell,cell Gauge,valve 24 V 5 mm hose,2,0.00,0.00,
 Gauge cell,cell Gauge,acceleration sensor on a board,1,0.00,0.00,
@@ -939,8 +1257,12 @@ Lathe cell with our own linear units and screws,cell Lathe,bearing 6010,1,4.28,5
 Lathe cell with our own linear units and screws,cell Lathe,spindle nut M50 x 1.5,1,20.00,26.52,
 Lathe cell with our own linear units and screws,cell Lathe,collet nut ER40,1,28.59,37.91,
 Lathe cell with our own linear units and screws,cell Lathe,pulley GT3 80,1,28.81,38.20,
+Lathe cell with our own linear units and screws,own motors,enamelled copper wire,0,50.50,66.96,the plan counts 1 x M60F here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-50.50,-66.96,1 x M60F: its parts come with those of all other own motors
 Lathe cell with our own linear units and screws,cell Lathe,pulley GT3 20,1,27.25,36.13,
 Lathe cell with our own linear units and screws,cell Lathe,belt GT3 9 mm,1,14.43,19.13,
+Lathe cell with our own linear units and screws,own motors,enamelled copper wire,0,31.90,42.30,the plan counts 1 x M57 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-31.90,-42.30,1 x M57: its parts come with those of all other own motors
 Lathe cell with our own linear units and screws,cell Lathe,coupling,1,2.29,3.03,
 Lathe cell with our own linear units and screws,cell Lathe,ball screw 1610,1,46.00,61.00,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 7001 pair,2,18.00,23.87,
@@ -953,6 +1275,8 @@ Lathe cell with our own linear units and screws,cell Lathe,glass scale,1,148.00,
 Lathe cell with our own linear units and screws,cell Lathe,reading head,1,0.00,0.00,
 Lathe cell with our own linear units and screws,cell Lathe,rail HGR15,2,24.00,31.82,
 Lathe cell with our own linear units and screws,cell Lathe,block HGH15CA,4,47.20,62.59,
+Lathe cell with our own linear units and screws,own motors,enamelled copper wire,0,60.00,79.56,the plan counts 4 x M42 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-60.00,-79.56,4 x M42: its parts come with those of all other own motors
 Lathe cell with our own linear units and screws,cell Lathe,ball screw 1204,1,24.00,31.82,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 688 pair,1,0.60,0.80,
 Lathe cell with our own linear units and screws,cell Lathe,nut M8 x 1 thin,1,0.15,0.20,
@@ -964,6 +1288,8 @@ Lathe cell with our own linear units and screws,cell Lathe,worm of the set,2,0.0
 Lathe cell with our own linear units and screws,cell Lathe,segment hose,1,10.55,13.99,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 7004 P5,2,74.18,98.36,
 Lathe cell with our own linear units and screws,cell Lathe,own nut M20 x 1,1,0.30,0.40,
+Lathe cell with our own linear units and screws,own motors,enamelled copper wire,0,46.80,62.06,the plan counts 1 x M60S here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-46.80,-62.06,1 x M60S: its parts come with those of all other own motors
 Lathe cell with our own linear units and screws,cell Lathe,magnet,1,0.00,0.00,
 Lathe cell with our own linear units and screws,cell Lathe,bearing 6002,1,1.44,1.91,
 Lathe cell with our own linear units and screws,cell Lathe,inductive sensor M8,2,0.00,0.00,
@@ -982,6 +1308,8 @@ Lathe cell with our own linear units and screws,cell Lathe,drill sleeve,1,15.99,
 Lathe cell with our own linear units and screws,cell Lathe,touch probe,1,57.02,75.61,
 Lathe cell with our own linear units and screws,cell Lathe,rail MGN12,1,8.00,10.61,
 Lathe cell with our own linear units and screws,cell Lathe,block MGN12H,1,12.00,15.91,
+Lathe cell with our own linear units and screws,own motors,enamelled copper wire,0,10.20,13.53,the plan counts 1 x M42P here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-10.20,-13.53,1 x M42P: its parts come with those of all other own motors
 Lathe cell with our own linear units and screws,cell Lathe,own screw 8 x 2,1,10.00,13.26,
 Lathe cell with our own linear units and screws,cell Lathe,diameter gauge,1,795.10,1054.30,
 Lathe cell with our own linear units and screws,cell Lathe,fixed centre,1,20.95,27.78,
@@ -989,10 +1317,14 @@ Lathe cell with our own linear units and screws,cell Lathe,diamond dresser,1,32.
 Lathe cell with our own linear units and screws,cell Lathe,planetary gearbox 10:1,1,22.17,29.40,
 Lathe cell with our own linear units and screws,cell Lathe,pulley GT3 24,2,4.20,5.57,
 Lathe cell with our own linear units and screws,cell Lathe,belt GT3 long,2,18.00,23.87,
+Lathe cell with our own linear units and screws,own motors,enamelled copper wire,0,74.10,98.26,the plan counts 3 x M36A here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-74.10,-98.26,3 x M36A: its parts come with those of all other own motors
 Lathe cell with our own linear units and screws,cell Lathe,coolant filter,1,39.54,52.43,
 Lathe cell with our own linear units and screws,cell Lathe,clinch stud M6x16,2,0.60,0.80,
 Lathe cell with our own linear units and screws,cell Lathe,nut M6,2,0.10,0.13,
 Lathe cell with our own linear units and screws,cell Lathe,radiator 120 mm,1,28.88,38.29,
+Lathe cell with our own linear units and screws,own motors,enamelled copper wire,0,19.40,25.72,the plan counts 1 x M36F here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-19.40,-25.72,1 x M36F: its parts come with those of all other own motors
 Lathe cell with our own linear units and screws,cell Lathe,seal air set,1,14.25,18.90,
 Lathe cell with our own linear units and screws,cell Lathe,valve 24 V 5 mm hose,1,0.00,0.00,
 Lathe cell with our own linear units and screws,cell Lathe,pressure switch G1/4,1,0.00,0.00,
@@ -1132,6 +1464,8 @@ Lathe cell with our own linear units and screws,own units,epoxy with PTFE and gr
 Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x12, for our own units",584,17.52,23.23,
 Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M5x20, for our own units",202,6.06,8.04,
 Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x8, for our own units",101,3.03,4.02,
+Lathe cell with our own linear units and screws,own units,bearing MR106,0,21.76,28.85,the estimate for all metal of our own units
+"correction: whole bars, whole pieces",own units,bearing MR106,0,-21.76,-28.85,each bar of our own units weighed as it is cut
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Motors,control and safety,-1,-717.30,-951.14,"module, two door switches, stop relay and supply: each of them stands in the new list"
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Motors,cables,-1,-97.24,-128.94,every cable stands in the new list
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",cell Mill,control and safety,-1,-393.40,-521.65,"module, stop relay, stop button and supply"
@@ -1176,6 +1510,8 @@ Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x8, 
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,isolator 2 pole 20 A lockable,1,17.00,22.54,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,lamp yellow 230 V,1,5.18,6.87,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,micro switch SS-01GL,12,26.16,34.69,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",own motors,enamelled copper wire,0,24.50,32.49,the plan counts 1 x own fan M36C here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-24.50,-32.49,1 x own fan M36C: its parts come with those of all other own motors
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure sensor 0 to 10 bar,1,94.51,125.32,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 0 to 10 bar with contact,2,50.00,66.30,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 20-200 Pa,1,31.97,42.39,
@@ -1192,6 +1528,8 @@ Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x8, 
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 48 V 500 W,1,93.89,124.50,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,thermostat with manual reset 250 C,2,33.98,45.06,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,two resistors of 374 ohm,1,0.20,0.27,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",own motors,enamelled copper wire,0,2.95,3.91,the plan counts 1 x own exhaust filter V120 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-2.95,-3.91,1 x own exhaust filter V120: its parts come with those of all other own motors
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,terminal cover 48 x 48,2,17.00,22.54,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small drive resistor 249 ohm,3,0.60,0.80,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.34 mm2,11.4,4.79,6.35,
@@ -1257,6 +1595,8 @@ Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x8, 
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,inductive sensor PR08-2DP,4,87.48,116.00,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,micro switch SS-01GL,8,17.44,23.13,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,open button 1 NC and 1 NO,2,40.40,53.57,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",own motors,enamelled copper wire,0,38.84,51.50,the plan counts 1 x own fan M36D here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-38.84,-51.50,1 x own fan M36D: its parts come with those of all other own motors
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 0 to 10 bar with contact,2,50.00,66.30,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 20-200 Pa,1,31.97,42.39,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,"relay board for brakes, 4 relays",2,8.72,11.56,
@@ -1315,6 +1655,8 @@ Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x8, 
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,inductive sensor for safe speed 1 kHz,2,43.74,58.00,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,micro switch SS-01GL,6,13.08,17.34,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,open button 1 NC and 1 NO,3,60.60,80.36,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",own motors,enamelled copper wire,0,24.50,32.49,the plan counts 1 x own fan M36C here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-24.50,-32.49,1 x own fan M36C: its parts come with those of all other own motors
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,pressure switch 0 to 10 bar with contact,1,25.00,33.15,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,"relay board for brakes, 4 relays",1,4.36,5.78,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,reset button blue 1 NO,1,43.68,57.92,
@@ -1324,6 +1666,8 @@ Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x8, 
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 24 V 240 W,1,55.50,73.59,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 48 V 1000 W,1,266.00,352.72,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,valve 24 V 5 mm hose,1,31.29,41.49,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",own motors,enamelled copper wire,0,2.95,3.91,the plan counts 1 x own exhaust filter V120 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-2.95,-3.91,1 x own exhaust filter V120: its parts come with those of all other own motors
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.14 mm2,7,2.45,3.25,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.34 mm2,11,4.62,6.13,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cable 1 x 0.5 mm2,23.4,11.00,14.58,
@@ -1413,10 +1757,14 @@ Lathe cell with our own linear units and screws,own units,"screw ISO 4762 M3x8, 
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,breaker C25 3P+N,1,29.95,39.71,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,cells cabinet,1,387.47,513.79,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,converter 24 V to 12 V,1,31.94,42.35,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",own motors,enamelled copper wire,0,73.50,97.46,the plan counts 3 x own fan M36C here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-73.50,-97.46,3 x own fan M36C: its parts come with those of all other own motors
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,relay 4 changeover,10,156.10,206.99,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,residual current breaker,5,96.90,128.49,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,small computer,1,254.77,337.83,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,supply 24 V 240 W,1,55.50,73.59,
+"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",own motors,enamelled copper wire,0,8.85,11.74,the plan counts 3 x own exhaust filter V120 here
+"correction: the parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",own motors,enamelled copper wire,0,-8.85,-11.74,3 x own exhaust filter V120: its parts come with those of all other own motors
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,residual current breaker,1,19.38,25.70,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,breaker 1P+N,13,74.88,99.29,
 "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",wiring of the cells,breaker 1P+N,9,51.84,68.74,

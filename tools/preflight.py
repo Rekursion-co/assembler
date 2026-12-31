@@ -200,7 +200,30 @@ def twice(tree):
             given.setdefault(x.name, []).append(x.lineno)
     inside = [y for x in ast.walk(tree) if isinstance(x, ast.FunctionDef) for y in ast.walk(x)]
     used = {y.id for y in inside if isinstance(y, ast.Name) and isinstance(y.ctx, ast.Load)}
-    return [(n, L) for n, L in given.items() if len(L) > 1 and n in used]
+    return [(n, L) for n, L in given.items() if len(L) > 1 and n in used] + twice_in_self(tree)
+
+
+def twice_in_self(tree):
+    """The same for what __init__ gives to an object: two things with one name, as when two branches each add one. A value that is read in between is no fault."""
+    out = []
+    for c in ast.walk(tree):
+        if not isinstance(c, ast.ClassDef):
+            continue
+        for f in (x for x in c.body if isinstance(x, ast.FunctionDef) and x.name == '__init__' and x.args.args):
+            me, given = f.args.args[0].arg, {}
+            mine = lambda y: isinstance(y, ast.Attribute) and isinstance(y.value, ast.Name) and y.value.id == me
+            for x in f.body:
+                read = {y.attr for y in ast.walk(x) if mine(y) and isinstance(y.ctx, ast.Load)}
+                calls = any(isinstance(y, ast.Call) and (mine(y.func) or any(isinstance(a, ast.Name) and a.id == me for a in y.args)) for y in ast.walk(x))  # fmt: skip
+                for n in [*given] if calls else read & given.keys():
+                    del given[n]  # somebody may have used it
+                if isinstance(x, ast.Assign):
+                    for y in (z for t in x.targets for z in (t.elts if isinstance(t, ast.Tuple) else [t])):
+                        if mine(y):
+                            if y.attr in given:
+                                out.append((f'{c.name}.{y.attr}', [given[y.attr], y.lineno]))
+                            given[y.attr] = y.lineno
+    return out
 
 
 def code():
