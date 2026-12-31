@@ -23,8 +23,8 @@ no,name,group,make,material,size,kg,usd,note
 22,Post 2,base,bar,EN AW-6082,16x16x80,0.0434,,
 23,Post 3,base,bar,EN AW-6082,16x16x80,0.0434,,
 24,Post 4,base,bar,EN AW-6082,16x16x80,0.0434,,
-25,Fan motor,base,buy,M60F,59.6x59.6x80,0.97,50.5,
-26,Motor shaft,Wheel,buy,shaft of the motor,14x14x128,0.05,0,
+25,Fan motor,base,buy,M60F,60x60x81,0.97,50.5,
+26,Motor shaft,Wheel,buy,shaft of the motor,14x14x117,0.05,0,"with a thread M5, 16 deep, in its end"
 27,Fan wheel,Wheel,mill,EN AW-6082,152x152x54.9,0.42,,"disc, seven blades and hub milled from one block, cover ring riveted on the blades. Balanced to G6.3"
 28,Drive,base,buy,drive 48 V 40 A,66x50x16,0.05,149,
 29,Supply,base,buy,supply 48 V 750 W,237x100x41,1.1,216.5,

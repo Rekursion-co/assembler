@@ -36,12 +36,11 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 22,Post 2,add,rod,-128,134,518,-128,134,598,8,0
 23,Post 3,add,rod,128,-134,518,128,-134,598,8,0
 24,Post 4,add,rod,128,134,518,128,134,598,8,0
-25,Fan motor,add,rod,0,0,606,0,0,683,29.8,0
-25,Fan motor,add,rod,0,0,603,0,0,606,11,0
-25,Fan motor,cut,rod,0,0,602,0,0,684,7.1,0
-26,Motor shaft,add,rod,0,0,554,0,0,682,7,0
+25,Fan motor,add,box,-30,-30,606,30,30,687,0,0
+25,Fan motor,cut,rod,0,0,605,0,0,688,7.1,0
+26,Motor shaft,add,rod,0,0,568,0,0,685,7,0
 27,Fan wheel,add,rod,0,0,575.92,0,0,579.92,76,0
-27,Fan wheel,add,rod,0,0,553.92,0,0,584.92,14,0
+27,Fan wheel,add,rod,0,0,567,0,0,584.92,14,0
 27,Fan wheel,add,rod,0,0,541,0,0,544,76,52.96
 27,Fan wheel,add,rod,0,0,530,0,0,541,55.96,52.96
 27,Fan wheel,add,rod,54.96,0,544,54.96,0,575.92,1.25,0

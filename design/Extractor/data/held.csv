@@ -21,7 +21,7 @@ Box wall front,Lid,"four rivets on an angle, sealed"
 Box wall outlet,Lid,"four rivets on an angle, sealed"
 Outlet,Box wall outlet,eight rivets
 Motor shaft,Fan motor,two bearings
-Fan wheel,Motor shaft,clamped with a screw M8 in the end of the shaft
+Fan wheel,Motor shaft,clamped with a washer and a screw M5 in the end of the shaft
 Drive,Motor plate,"four M3, heat paste"
 Supply,Motor plate,"four M4, heat paste"
 Cover,Motor plate,four M4 at the sides

@@ -462,7 +462,7 @@ def turret(c, slide):
 def rest(c, car):
     """Holds a thin shaft against the wheel and from below. Hangs on the carriage, so it is always beside the wheel."""
     m, g = 'Z', 'Rest'
-    arm = c.add('Rest arm', m, box(PX + 46, PX + 82, 420, 836, TOP - 20, TOP), 'bar', ST, note='flat bar 36 x 20 under the right prong')  # fmt: skip
+    arm = c.add('Rest arm', m, box(PX + 46, PX + 82, 420, 836, TOP - 20, TOP), 'bar', ST, cut=[box(PX + 45, PX + 53, 621, 656, TOP - 0.5, TOP + 1)], note='flat bar 36 x 20 under the right prong. The motor of the rest reaches over a pocket 0.5 deep')  # fmt: skip
     for y in (440, 480, 530):
         c.screw('M6', 30, (PX + 49.5 + 1.5, y, TOP - 20), (0, 0, 1), [arm, car], sink=0)
     b = c.add('Rest base', m, [box(PX - 20, PX + 82, 655, 836, TOP, TOP + 14)], 'mill', AL)
