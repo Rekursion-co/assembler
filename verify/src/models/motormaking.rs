@@ -332,7 +332,7 @@ struct Set {
 /// Plays the whole set through the stations as the control program does it, design/Control/shop.py and cells.py. A station stays taken until the hand has fetched the piece.
 /// Before a person may reach in, all work in the cell ends: only glue, the cutter between two sheets and a stator that is no longer hot may wait. So nothing new begins while somebody is asked for.
 /// first: no rotor is in hand yet. Then the first motor of each kind that the cell joins waits a day until the glue of its rotor holds. Later sets begin with the rotors that the one before has left.
-/// there: so many hours of the day somebody comes when the cell asks.
+/// there: so many hours of the day somebody comes when the cell asks. The hours for refilling are part of them, and the play leaves those out.
 fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool, there: f64) -> Set {
     const NAMES: [&str; 8] = ["cut", "press", "coat", "block", "grind", "wind", "join", "test"];
     let p = |n: &str| process(d, n);
@@ -345,6 +345,7 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool, th
     let more = (good * p("scrap")).ceil() as usize;
     jobs.extend(jobs.clone().iter().step_by((good as usize / more).max(1)).take(more));
     let (day, visit, at_once) = (p("hours_a_day") * 3600.0, p("visit_s"), p("at_once") as usize);
+    let awake = day - (24.0 - there) * 3600.0;
     let glue = p("rotor_glue_h") / 24.0 * day;
     let mut end = vec![[NEVER; 15]; jobs.len()]; // when each step of each motor is over
     let mut on: [Option<(usize, usize)>; 9] = [None; 9]; // what lies on each station: motor and step
@@ -390,7 +391,7 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool, th
                         })
                     });
                     // a stator that is ready in the oven still goes to its block
-                    if quiet && t % day < there * 3600.0 { Some(asks) } else { can.iter().find(|q| q.1 == 4).copied() }
+                    if quiet && t % day < awake { Some(asks) } else { can.iter().find(|q| q.1 == 4).copied() }
                 }
             };
         }
