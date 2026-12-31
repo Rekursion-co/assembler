@@ -18,7 +18,7 @@ no,name,group,make,material,size,kg,usd,note
 17,Box wall front,base,sheet,S275,298x2x80,0.3743,,
 18,Box wall outlet,base,sheet,S275,2x296x80,0.096,,
 19,Outlet,base,sheet,S275,110x252x150,1.1,,from 244 x 72 mm to a pipe of 150 mm
-20,Motor plate,base,mill,EN AW-6082,300x300x8,1.9342,,"the air of the wheel sweeps its lower side and cools motor, drive and supply"
+20,Motor plate,base,mill,EN AW-6082,300x300x8,1.9358,,"bore 22 H8 for the pilot of the motor. The air of the wheel sweeps its lower side and cools motor, drive and supply"
 21,Post,base,bar,EN AW-6082,16x16x80,0.0434,,
 22,Post 2,base,bar,EN AW-6082,16x16x80,0.0434,,
 23,Post 3,base,bar,EN AW-6082,16x16x80,0.0434,,

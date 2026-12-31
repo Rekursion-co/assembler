@@ -83,8 +83,8 @@ def fan(c, lid):
                 cut=[box(D - 1, D + 58.5, -124.5, 124.5, LID + 1.5, TOP - 1.5), rod('x', 0, (LID + TOP) / 2, 73.5, D + 50, D + 111)],
                 kg=1.1, note='from 244 x 72 mm to a pipe of 150 mm')  # fmt: skip
     c.hold(out, walls[3], 'eight rivets')
-    p = c.add('Motor plate', g, box(-D, D, -D, D, TOP, TOP + 8), 'mill', AL, cut=rod('z', 0, 0, 12, TOP - 1, TOP + 9),
-              note='the air of the wheel sweeps its lower side and cools motor, drive and supply')  # fmt: skip
+    p = c.add('Motor plate', g, box(-D, D, -D, D, TOP, TOP + 8), 'mill', AL, cut=rod('z', 0, 0, 11.02, TOP - 1, TOP + 9),
+              note='bore 22 H8 for the pilot of the motor. The air of the wheel sweeps its lower side and cools motor, drive and supply')  # fmt: skip
     posts = []
     for x in (-128, 128):
         for y in (-134, 134):
