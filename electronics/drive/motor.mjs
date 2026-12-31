@@ -1,7 +1,7 @@
 // The machine around the program: motor, screw, load, magnets with their Hall sensors, supply and converter. One step is 1/16,000 s.
 // node motor.mjs cases.json results.json. The cases come from sim.py.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { Drive, learn } from './program.mjs';
+import { Drive, GO, learn } from './program.mjs';
 
 const DT = 1 / 16000, VOLT = 3.3 / 4096;
 const AMP = 0.2 / VOLT; // counts for 1 A: 20 mOhm, ten times
@@ -52,6 +52,7 @@ class Plant {
     } else if (this.locked) { this.om = 0; this.theta = this.theta0; }
   }
   count(v) { return Math.min(4095, Math.max(0, Math.round(v))); }
+  volt() { return this.count((this.vm * 1000) / 8.8623); } // 100 and 10 kOhm
   amps() {
     const el = this.pp * this.theta, C = Math.cos(el), S = Math.sin(el), al = this.id * C - this.iq * S, be = this.id * S + this.iq * C;
     return [this.count(1489 + al * AMP + this.n()), this.count(1489 + (-al / 2 + be * 0.8660254 * (this.swap ? -1 : 1)) * AMP + this.n())];
@@ -76,28 +77,35 @@ let FIELD = [];
 function work(c, cal) {
   const p = new Plant(c.plant, c.seed ?? 7), set = c.set;
   p.theta0 = p.theta;
-  let q = new Drive(set, cal, c.flaw ?? {}), awake = false, kept = c.kept === undefined ? Math.round((p.place() * 1000 + cal.home) / set.lead_um * 65536) : c.kept, t0 = null;
-  const inp = { ua: 0, flip: 0, warm: 40, trip: 0 }, todo = [...(c.todo ?? [])], out = { log: [], marks: [], fits: null };
-  let first = null, heat0 = 0;
+  let q = new Drive(set, cal, c.flaw ?? {}), awake = false, kept = c.kept === undefined ? Math.round((p.place() * 1000 + cal.home) / set.lead_um * 65536) + (c.off ?? 0) * 65536 : c.kept, t0 = null;
+  const inp = { ua: 0, flip: 0, warm: 40, trip: 0 }, todo = [...(c.todo ?? [])], out = { log: [], marks: [] };
+  let first = null, went = 0, turn = 0, speed = 0;
   for (let ms = 0; ms < c.ms; ms++) {
     while (todo.length && todo[0][0] <= ms) {
       const [, name, v] = todo.shift();
-      if (name === 'mark') out.marks.push({ ms, x: p.lead ? p.place() : p.theta / TAU, out: q.out, state: q.state, why: q.why, om: p.om, moved: p.moved, vref: q.vref });
+      if (name === 'mark') out.marks.push({ ms, x: p.lead ? p.place() : p.theta / TAU, out: (q.out / 4095) * set.stroke_um / 1000, state: q.state, moved: p.theta / TAU, went, heat: p.heat });
       else if (name in inp) inp[name] = v; else p[name] = v;
     }
-    if (p.vm < 5 && awake) { awake = false; kept = q.saved; if (t0 !== null) out.time_to_save = ms - t0; } // the processor has lost its supply
-    if (awake && q.saved >= 0 && t0 === null) t0 = ms;
-    if (awake) for (let k = 0; k < 16; k++) { p.step(q.duty, q.on && !inp.trip); q.fast(...p.amps(), ...p.halls()); if (inp.trip) q.on = false; }
+    if (awake) for (let k = 0; k < 16 && awake; k++) {
+      p.step(q.duty, q.on && !inp.trip); q.fast(...p.amps(), ...p.halls(), p.volt());
+      if (inp.trip) q.on = false;
+      if (q.saved >= 0 && t0 === null) t0 = ms + k / 16;
+      if (p.vm < 5) { awake = false; kept = q.saved; if (t0 !== null) out.time_to_save = ms + k / 16 - t0; } // the processor has lost its supply
+    }
     else {
       for (let k = 0; k < 16; k++) p.step([500, 500, 500], false);
-      if (p.vm > 7) { q = new Drive(set, cal, c.flaw ?? {}); out.fits = q.wake(...p.halls(), p.rods(), kept ?? -1); kept = -1; out.found = q.place(); out.true = p.lead ? p.place() : p.theta / TAU; awake = true; }
+      if (p.vm > 7) { q = new Drive(set, cal, c.flaw ?? {}); q.wake(...p.halls(), p.rods(), kept ?? -1); kept = -1; out.found = q.place(); out.true = p.lead ? p.place() : p.theta / TAU; awake = true; }
     }
-    if (awake) q.slow(p.count(p.vm * 1000 / 8.8623) * 9075 >> 10, inp.ua, inp.warm, inp.trip, p.rods(), inp.flip);
-    if (first === null && q.why !== 0 && ms > 20) { first = { ms, why: q.why, heat: p.heat - heat0, x: p.place(), timer: q.timer }; }
-    if (ms === (c.from ?? 0)) heat0 = p.heat;
+    if (awake && c.open) { // without any sensor: the field turns by itself, faster and faster
+      speed = Math.min(speed + set.ramp / 1000, set.speed / 1000); turn += speed / 1000;
+      q.slow(24000, 0, 40, 0, p.rods(), 0);
+      q.forced = true; q.on = true; q.idr = set.i_max_mA; q.iqr = 0; q.elf = Math.floor(turn * set.pp * 65536) & 0xffff;
+    } else if (awake) q.slow((p.volt() * 9075) >> 10, inp.ua, inp.warm, inp.trip, p.rods(), inp.flip);
+    if (first === null && q.why !== 0 && ms > 20) { first = { ms, why: q.why, heat: p.heat, x: p.place(), timer: q.timer }; }
+    if (q.state === GO) went = ms;
     if (c.log && ms % c.log === 0) out.log.push([ms, +(p.lead ? p.place() : (p.om / TAU)).toFixed(4), q.state, q.why, q.iqr, +p.vm.toFixed(2), +p.supply.toFixed(3), q.place(), q.vref]);
   }
-  return { ...out, first, x: p.lead ? p.place() : p.theta / TAU, om: p.om, state: q.state, why: q.why, out: q.out, place: q.place(), heat: p.heat - heat0, supply_max: p.supply_max, over: p.over, top: p.top, moved: p.moved, known: q.known, pace: q.pace };
+  return { ...out, first, x: p.lead ? p.place() : p.theta / TAU, om: p.om, state: q.state, why: q.why, known: q.known, heat: p.heat, supply_max: p.supply_max, over: p.over, top: p.top, pace: q.pace };
 }
 
 const { field, bench, cases, finds } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -106,22 +114,29 @@ const cals = {}, taught = [];
 for (const b of bench) {
   const p = new Plant(b.plant, 3), idle = [500, 500, 500];
   let ticks = 0;
-  const on = { tick: (q) => { p.step(q.duty ?? idle, q.on); q.fast(...p.amps(), ...p.halls()); ticks++; }, halls: () => p.halls(), rods: () => p.rods(), vm: () => Math.round(p.vm * 1000) };
+  const on = { tick: (q) => { p.step(q.duty ?? idle, q.on); q.fast(...p.amps(), ...p.halls(), p.volt()); ticks++; }, halls: () => p.halls(), rods: () => p.rods(), vm: () => Math.round(p.vm * 1000) };
   const [cal, bad] = learn(b.set, on, b.swap ?? 0);
   taught.push({ name: b.name, bad, seconds: ticks * DT, long: cal.long ?? 0, turns: cal.turns, m: cal.m, ha0: cal.ha0, hb0: cal.hb0, home: cal.home, top: p.top });
+  if (b.jig) { // a jig holds the shaft at its zero
+    p.theta = 0;
+    const q = new Drive(b.set, cal);
+    q.wake(...p.halls(), p.rods());
+    cal.home = q.place();
+  }
   if (b.name) cals[b.name] = cal;
 }
 /** Places all along the stroke, sensors that have drifted: how often does the board find the wrong turn, how often none? */
 function lost(c, cal) {
-  const p = new Plant(c.plant, 9), n = { wrong: 0, none: 0, all: 0, kept_wrong: 0, kept_none: 0 };
-  for (let x = 0; x <= c.set.stroke_um / 1000; x += 0.02) for (let j = 0; j < 8; j++) {
+  const p = new Plant(c.plant, 9), n = { all: 0, unsure: 0, far: 0, wrong: 0, none: 0, kept_wrong: 0, kept_none: 0 };
+  for (let x = 0; x <= c.set.stroke_um / 1000; x += 0.05) for (let j = 0; j < 6; j++) {
     const s = (v) => (p.rnd() * 2 - 1) * v;
     p.theta = (x / p.lead) * TAU; p.rod_gain = 1 + s(c.gain); p.rod_off = s(c.off); p.drift_a = s(c.shaft); p.drift_b = s(c.shaft);
     n.all++;
     for (const [name, kept] of [['', -1], ['kept_', Math.round(((x * 1000 + cal.home) / c.set.lead_um) * 65536)]]) {
       const q = new Drive(c.set, cal, {});
       q.wake(...p.halls(), p.rods(), kept);
-      if (!q.known) n[name + 'none']++; else if (Math.abs(q.place() / 1000 - x) > 0.2) n[name + 'wrong']++;
+      const miss = Math.abs(q.place() / 1000 - x);
+      if (q.why) n[name + 'none']++; else if (!q.known) { n.unsure++; n.far = Math.max(n.far, miss); } else if (miss > 0.2) n[name + 'wrong']++;
     }
   }
   return n;

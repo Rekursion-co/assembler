@@ -43,8 +43,8 @@ def block(x, y, z, a, b, c, br):
 
 
 def rod_field(s, high=2.2):
-    """T at a Hall sensor of the rod, s mm along the rod from the middle of the two magnets. Each 6.35 across, 3.18 along, 1.59 high, one with N up, one with S up."""
-    return block(0, s - 1.7, high + 0.794, 6.35, 3.175, 1.588, Br_ROD) - block(0, s + 1.7, high + 0.794, 6.35, 3.175, 1.588, Br_ROD)
+    """T at a Hall sensor of the rod, s mm along the rod from the middle of the two magnets, whose middles stand 4.8 apart. Each 6.35 across, 3.18 along, 1.59 high, one with N up, one with S up."""
+    return block(0, s - 2.4, high + 0.794, 6.35, 3.175, 1.588, Br_ROD) - block(0, s + 2.4, high + 0.794, 6.35, 3.175, 1.588, Br_ROD)
 
 
 def side(volume, x, h):

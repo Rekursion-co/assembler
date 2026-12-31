@@ -42,8 +42,8 @@ export class Drive {
   }
 
   // ------------------------------------------------------------ 16,000 times a second
-  /** Counts of the converter in: two currents, two Hall sensors. Leaves the steps of the timer for the three bridges in duty. */
-  fast(ca, cb, ha, hb) {
+  /** Counts of the converter in: two currents, two Hall sensors, the supply. Leaves the steps of the timer for the three bridges in duty. */
+  fast(ca, cb, ha, hb, cv) {
     const { cal, set } = this;
     const ia = mul(ca - this.oa, 4125) >> 10;
     let ib = mul(cb - this.ob, 4125) >> 10;
@@ -65,6 +65,11 @@ export class Drive {
     const be = mul(ia + 2 * ib, 9459) >> 14;
     this.id = (mul(ia, C) + mul(be, S)) >> 14;
     this.iq = (mul(be, C) - mul(ia, S)) >> 14;
+    // the supply goes away: the capacitors last for 2 ms if the bridges are off at once. The board writes its place into its flash
+    if (mul(cv, 9075) >> 10 < set.v_min_mV) {
+      this.on = this.on && !!this.forced;
+      if (this.known && this.saved < 0 && set.rods && this.state !== OFF) this.saved = this.turn * 65536 + (this.est >>> 16);
+    }
     if (!this.on) { this.ud = this.uq = this.vd = this.vq = 0; this.duty = [500, 500, 500]; return; }
     const ed = this.idr - this.id, eq = this.iqr - this.iq;
     let m = this.lim;
@@ -85,7 +90,7 @@ export class Drive {
   /** um from the place of 4 mA. */
   place() { return this.turn * this.set.lead_um + Math.floor((this.est * this.set.lead_um) / 2 ** 32) - this.cal.home; } // 64 bits
 
-  /** How badly the sensors of the rod fit to what they have to say in turn n: sum of the squares of the differences. The magnets may be up to a fifth stronger or weaker than on the bench. */
+  /** How badly the sensors of the rod fit to what they have to say in turn n: sum of the squares of the differences. The magnets may be up to a seventh stronger or weaker than on the bench. */
   misfit(rods, n) {
     const a = this.cal.tab[n], b = this.cal.tab[n + 1], f = this.est >>> 16, h = [], p = [];
     let hp = 0, pp = 1;
@@ -93,35 +98,38 @@ export class Drive {
       const u = rods[k] - 2048, v = a[k] + (mul(b[k] - a[k], f) >> 16) - 2048;
       h.push(u); p.push(v); hp += u * v; pp += v * v;
     }
-    const g = clip(Math.trunc((hp * 1024) / pp), 820, 1229); // 64 bits
+    const g = clip(Math.trunc((hp * 1024) / pp), 880, 1168); // 64 bits
     let sum = 0;
     for (let k = 0; k < h.length; k++) { const q = h[k] - (mul(p[k], g) >> 10); sum += min(q * q, 1 << 24); }
     return sum;
   }
 
   /** After power on: the angle from the two Hall sensors. The turn is the one that was kept when the supply went off, if the sensors of the rod agree. If not, or if none was kept, the one that they alone find, if it is clearly the best.
-   *  kept: turns x 65,536, -1 if there is none. */
+   *  Between two turns that look alike the board takes the better one and is not sure: find() looks again while the rod moves, half a mm is enough. kept: turns x 65,536, -1 if there is none. */
   wake(ha, hb, rods, kept = -1) {
     const { cal, set } = this, x = ha - cal.ha0, y = hb - cal.hb0;
     const c = (mul(cal.m[0], x) + mul(cal.m[1], y)) >> 10, d = (mul(cal.m[2], x) + mul(cal.m[3], y)) >> 10;
     this.est = angle(c, d); this.size = abs(c) + abs(d); this.turn = 0;
+    this.known = true;
+    if (set.rods) {
+      const was = (kept - (this.est >>> 16) + 32768) >> 16;
+      const near = abs(kept - (was * 65536 + (this.est >>> 16))) < 16384; // the motor stops within an eighth of a turn, and the screw does not turn by itself
+      const best = this.find(rods);
+      if (best > 20000 && !this.flaw.guess) { this.state = DEAD; this.why = PLACE; }
+      else if (kept >= 0 && near && was >= 0 && was <= cal.turns && this.misfit(rods, was) < 6 * best + 5000) { this.turn = was; this.known = true; }
+    } else if (this.place() > (set.stroke_um + set.lead_um) >> 1) this.turn = -1;
+    this.goal = this.place();
+  }
+
+  /** The turn that fits the sensors of the rod best. It is known when no other one fits nearly as well. */
+  find(rods) {
     let best = 1 << 30, second = 1 << 30;
-    if (set.rods) for (let n = 0; n <= cal.turns; n++) {
+    for (let n = 0; n <= this.cal.turns; n++) {
       const q = this.misfit(rods, n);
       if (q < best) { second = best; best = q; this.turn = n; } else if (q < second) second = q;
     }
-    if (set.rods) {
-      const was = (kept - (this.est >>> 16) + 32768) >> 16;
-      const good = kept >= 0 && was >= 0 && was <= cal.turns && this.misfit(rods, was) < 20000;
-      if (good) this.turn = was;
-      this.known = good || (best < 20000 && second > 4 * best + 3000) || !!this.flaw.guess;
-      if (!this.known) { this.state = DEAD; this.why = PLACE; }
-    } else {
-      this.known = true;
-      if (this.place() > (set.stroke_um + set.lead_um) >> 1) this.turn = -1;
-    }
-    this.goal = this.place();
-    return [best, second];
+    this.known = best < 20000 && second > 5 * best + 3000;
+    return best;
   }
 
   // ------------------------------------------------------------ 1,000 times a second
@@ -130,10 +138,11 @@ export class Drive {
     const { set, flaw } = this;
     this.kv = div(FULL * 65536, max(vm, 4000));
     this.lim = mul(vm, 141) >> 8; // 0.55 of the supply
+    if (!this.known && this.state === GO) this.find(rods);
     this.uin += (ua * 256 - this.uin) >> 4;
     const raw = ua;
     ua = this.uin >> 8;
-    const w = this.w >> 10, place = this.place();
+    const w = this.w >> 10, place = this.place(); // um
     // ---- what forbids to go on
     this.low = vm < set.v_min_mV ? 100 : max(this.low - 1, 0);
     this.blind = this.size < 2600 || this.size > 9000 ? this.blind + 1 : 0;
@@ -146,7 +155,6 @@ export class Drive {
     if (warm > 105) stop = HOT;
     if (trip) stop = TRIP;
     if (vm < set.v_min_mV) stop = SUPPLY;
-    if (stop === SUPPLY && this.known && this.saved < 0 && set.rods) this.saved = this.turn * 65536 + (this.est >>> 16); // the board writes it into its flash at once
     if (stop === FINE) this.saved = -1;
     this.timer = max(this.timer - 1, 0);
     if (this.state === DEAD) { this.rest(); return; }
@@ -154,7 +162,8 @@ export class Drive {
       this.state = PAUSE; this.why = stop; this.stalled = 0; this.trips += stop === TRIP ? 1 : 0;
       this.timer = flaw.pause ? 20 : stop === SUPPLY ? 100 : set.pause_ms;
     } else if ((this.state === PAUSE || this.state === OFF) && this.timer === 0 && this.low === 0 && stop === FINE) {
-      this.state = REST; this.why = FINE; this.goal = place;
+      if (this.why === PLACE) this.find(rods);
+      this.state = REST; this.why = FINE; this.goal = this.place();
     }
     // ---- where to, or how fast
     let want, per = 1000, go;
@@ -234,7 +243,7 @@ export function learn(set, bench, swap = 0) {
   q = new Drive(set, cal);
   q.wake(...bench.halls(), bench.rods());
   const cap = (set.i_learn_mA * 5) >> 3, seen = cal.tab.map((r) => [...r]);
-  let first = 0, start, last;
+  let first = 0, begin = 0, start, last;
   for (const way of [-1, 1]) {
     let still = 0, iw = 0;
     last = q.turn;
@@ -252,19 +261,21 @@ export function learn(set, bench, swap = 0) {
     }
     q.on = false; q.iqr = 0;
     for (let k = 0; k < 800; k++) bench.tick(q);
-    if (way < 0) { first = q.turn; cal.home = q.turn * set.lead_um + Math.floor((q.est * set.lead_um) / 2 ** 32); start = bench.rods(); }
+    if (way < 0) { first = q.turn; cal.home = q.turn * set.lead_um + Math.floor((q.est * set.lead_um) / 2 ** 32); start = bench.rods(); begin = q.est; }
   }
   const long = q.place(), end = bench.rods();
   cal.turns = q.turn - first;
   cal.home += div(long - set.stroke_um, 2) - first * set.lead_um;
   cal.long = long;
   // with the rod in, its two magnets stand beside the first sensor. If not, two wires of the motor are changed over
-  if (abs(start[0] - 2048) < abs(end[0] - 2048)) return [cal, 'wires'];
+  const k0 = set.rods & 1 ? 0 : 2, a = abs(start[k0] - 2048), b = abs(end[k0] - 2048);
+  if (max(a, b) < 300) return [cal, 'magnets'];
+  if (a < b) return [cal, 'wires'];
   if (long < set.stroke_um + 200 || cal.turns > 69) return [cal, 'stroke'];
-  // the first turn begins at the stop and the last one ends there: the table goes on in a straight line
-  const line = (a, b) => a.map((v, k) => 2 * v - b[k]);
-  seen[0] = line(seen[1], seen[2]);
-  seen[cal.turns + 1] = line(seen[cal.turns], seen[cal.turns - 1]);
+  // the rod sees only a part of the first turn and of the last one: the table goes on in a straight line from what was seen at the stops
+  const line = (a, stop, part) => a.map((v, k) => v + clip(div((stop[k] - v) * 256, max(part, 32)), -2000, 2000));
+  seen[0] = line(seen[1], start, 256 - (begin >>> 24));
+  seen[cal.turns + 1] = line(seen[cal.turns], end, q.est >>> 24);
   cal.tab = seen;
   return [cal, ''];
 }

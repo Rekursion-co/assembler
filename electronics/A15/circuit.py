@@ -1,7 +1,7 @@
 """The strip board: drive of the small actuators A15 and A15L, and of the motor M20. One board, three ways to stuff it.
 
 Frame: mm from the front end (the end with the tab), x along the board, y across, parts upwards. In the actuator the parts look down to the motor.
-z of the actuator = x + 5.5 in the A15 and x + 25.5 in the A15L. For the M20 the board is cut at x = 34 and lies along the side of the motor.
+z of the actuator = x + 5.5 in the A15 and x + 25.5 in the A15L. For the M20 the board is cut at x = 26 and lies along the side of the motor.
 """
 
 import pathlib
@@ -12,7 +12,7 @@ import core  # noqa: E402
 import kit  # noqa: E402
 
 W, D = 75.5, 14.0
-CUT = 34.0  # mm: the M20 gets the part behind this line
+CUT = 26.0  # mm: the M20 gets the part behind this line
 RODS = (31.0, 23.0, 15.0, 7.0)  # mm: Hall sensors of the rod
 AXIS, SPREAD = 72.7, 3.2  # mm: middle of the magnet on the shaft along the board, and how far its two Hall sensors stand from the middle line
 MID = D / 2
@@ -38,7 +38,7 @@ def unit(places=None):
         u.add(ref, 'HALLR', 'SOT-23', x, MID, 0, p1='V33', p2=net, p3='GND')
     for y, h, net in ((1.3, 0.75, 'P24'), (6.2, 0.55, 'GND'), (7.8, 0.55, 'IN'), (12.7, 0.75, 'OUT')):
         u.bare.append((net, 0, ('r', 73.5, y, 1.4, h)))
-    u.nest = [(37.0 + 2.54 * i, MID, n) for i, n in enumerate(('P24', 'GND', 'IN', 'OUT', 'SWDIO', 'SWCLK'))]
+    u.nest = [(28.0 + 2.54 * i, MID, n) for i, n in enumerate(('P24', 'GND', 'IN', 'OUT', 'SWDIO', 'SWCLK'))]
     u.add('F1', 'FUSE', '1206', p1='P24', p2='VF')
     u.add('D1', 'SCH', 'SOD-323', p1='VM', p2='VF')  # pin 1 is the cathode
     u.add('D3', 'TVS', 'SOD-123FL', p1='VM', p2='GND')
@@ -54,7 +54,7 @@ def unit(places=None):
     for (ref, x), c in zip(zip(ROD, RODS), ('C15', 'C16', 'C17', 'C18')):
         put(c, 'V33', 'GND', 'C100N', at=(x + 0.1, MID - 2.6, 0))
     core.keep(u)
-    u.keep += [kit.G.box(0, 0, 34.6, D)]  # the strip with the sensors of the rod stays free of the rest
+    u.keep += [kit.G.box(0, 0, CUT + 0.6, D)]  # the strip with the sensors of the rod stays free of the rest
     u.tall = {r: [kit.G.box(30, MID - 2.6, 70, MID + 2.6)] for r in ('U3', 'U4', 'U5', 'D1', 'D2', 'D3')}  # the stator stands highest in the middle
     if places:
         kit.module(kit.HERE / 'place.py', 'place').read(places, u)

@@ -1,6 +1,6 @@
 """Runs the program of the drive boards on a calculated motor: python sim.py [--check | --test]
 
-Without a word it writes made/sim.csv and made/figures.csv. --check does the same and compares. --test breaks program, sensors, wires and machine one after the other: each fault has to turn a result red.
+Without a word it writes made/sim.csv. --check does the same and compares. --test breaks program, sensors, wires and machine one after the other: each fault has to turn a result red.
 The steps of 1/16,000 s are done by motor.mjs with the program in program.mjs. Here stand the cases, the limits and the judgement. Under a minute.
 """
 
@@ -60,15 +60,13 @@ def plant(name, newton=0.0, at=0.0, mu=0.15, **more):
 
 
 def bench():
-    out = [dict(name=k, set=SET[k], plant=plant(k, at=0.2 if SET[k]['rods'] else 0.13)) for k in ('a15', 'a15l', 'm20', 'm36_gear')]
+    out = [dict(name=k, what=k, set=SET[k], plant=plant(k, at=0.2 if SET[k]['rods'] else 0.13)) for k in ('a15', 'a15l', 'm20', 'm36_gear')]
+    out[2]['jig'] = 1
     out[3]['plant'] |= dict(fric=0.002)  # without its load
-    out.append(dict(name='', what='wires of the motor changed over', set=SET['a15'], plant=plant('a15', at=12.0, swap=1)))
-    out.append(dict(name='', what='one Hall sensor dead', set=SET['a15'], plant=plant('a15', at=12.0, dead_a=1)))
-    out.append(dict(name='', what='something in the way of the rod', set=SET['a15'], plant=plant('a15', at=12.0, high=20.0)))
+    out.append(dict(name='', what='wires', set=SET['a15'], plant=plant('a15', at=12.0, swap=1)))
+    out.append(dict(name='', what='sensor', set=SET['a15'], plant=plant('a15', at=12.0, dead_a=1)))
+    out.append(dict(name='', what='stroke', set=SET['a15'], plant=plant('a15', at=12.0, high=20.0)))
     return out
-
-
-IN = lambda mA: round(mA * 1000)  # noqa: E731
 
 
 def cases():
@@ -77,57 +75,61 @@ def cases():
     def add(group, name, uses, ms, todo=(), like=None, **k):
         out.append(dict(group=group, name=name, uses=uses, set=SET[like or uses], ms=ms, todo=sorted(todo, key=lambda q: q[0]), **k))
 
-    # ---- actuators: whole stroke and back against the load, from twelve places at power on
+    mark = lambda ms: (ms, 'mark', 0)  # noqa: E731
+    on = lambda ms, mA: (ms, 'ua', round(mA * 1000))  # noqa: E731
+    # ---- actuators: whole stroke and back against the load, from twelve places
     for kind, newton in (('a15', 30.0), ('a15l', 45.0)):
         S = SET[kind]['stroke_um'] / 1000
         for i in range(12):
             at = S * (i + 0.37 * (i % 3) / 3) / 12
-            add('stroke', f'{kind} from {at:.2f} mm', kind, 5200, [(150, 'ua', IN(20)), (2700, 'mark', 0), (2701, 'ua', IN(4)), (5190, 'mark', 0)], plant=plant(kind, newton, at), seed=11 + i)
-        # small steps from both sides, warm sensors
-        steps = [4 + 16 * q for q in (0.5, 0.52, 0.5, 0.48, 0.5, 0.504, 0.5, 0.496, 0.5)]
-        todo = [(150, 'ua', IN(steps[0]))] + [(1500 + 250 * i, 'ua', IN(v)) for i, v in enumerate(steps[1:])] + [(1490 + 250 * i, 'mark', 0) for i in range(len(steps))]
-        add('again', f'{kind} small steps', kind, 3700, todo, plant=plant(kind, newton, S / 3, drift_a=30, drift_b=-30, rod_gain=0.93, rod_off=10), want=steps)
-        # stop of the supply in the middle, for 0.3 s
-        add('cut', f'{kind} power cut on its way', kind, 3000, [(150, 'ua', IN(16)), (600, 'V', 0.0), (900, 'V', 12.0), (2990, 'mark', 0)], plant=plant(kind, newton, 0.0))
-        # held without current, load pushing in, little friction
-        add('hold', f'{kind} holds without current', kind, 3200, [(150, 'ua', IN(12)), (2000, 'mark', 0), (2001, 'ua', 0), (3190, 'mark', 0)], plant=plant(kind, newton, S / 2 - 1, mu=0.10))
-        # in the way
-        add('stall', f'{kind} blocked at half way', kind, 2500, [(150, 'ua', IN(20))], plant=plant(kind, 0.0, S / 3) | dict(high=S / 2))
-        # wrong orders
-        add('orders', f'{kind} 0 mA', kind, 900, [(150, 'mark', 0), (151, 'ua', 0), (890, 'mark', 0)], plant=plant(kind, newton, S / 2))
-        add('orders', f'{kind} 3.5 mA', kind, 900, [(150, 'mark', 0), (151, 'ua', IN(3.5)), (890, 'mark', 0)], plant=plant(kind, newton, S / 2))
-        add('beyond', f'{kind} 24 mA', kind, 2700, [(150, 'ua', IN(24)), (2690, 'mark', 0)], plant=plant(kind, newton, S * 0.7))
-        add('blind', f'{kind} Hall sensor of the shaft breaks', kind, 1400, [(150, 'ua', IN(20)), (400, 'dead_a', 1)], plant=plant(kind, newton, 0.0))
-        add('blind', f'{kind} Hall sensor of the rod breaks', kind, 1400, [(150, 'ua', IN(20)), (300, 'rod_dead', 1 if kind == 'a15' else 3)], plant=plant(kind, newton, S * 0.2))
-        add('weak', f'{kind} 7 V', kind, 800, [(150, 'ua', IN(20)), (790, 'mark', 0)], plant=plant(kind, newton, S / 2) | dict(V=7.8))
+            add('stroke', f'{kind} from {at:.2f} mm', kind, 5200, [on(150, 20), mark(2700), on(2701, 4), mark(5190)], plant=plant(kind, newton, at), seed=11 + i, goal=[S, 0.0])
+        steps = [0.5, 0.52, 0.5, 0.48, 0.5, 0.504, 0.5, 0.496, 0.5]
+        todo = [on(150, 4 + 16 * steps[0])] + [on(1500 + 250 * i, 4 + 16 * v) for i, v in enumerate(steps[1:])] + [mark(1490 + 250 * i) for i in range(len(steps))]
+        add('steps', f'{kind} small steps, warm sensors', kind, 3700, todo, plant=plant(kind, newton, S / 3, drift_a=30, drift_b=-30, rod_gain=0.93, rod_off=10), goal=[S * v for v in steps])
+        add('cut', f'{kind} supply gone for 0.3 s on its way', kind, 3000, [on(150, 16), (600, 'V', 0.0), (900, 'V', 12.0), mark(2990)], plant=plant(kind, newton, 0.0), goal=[S * 0.75])
+        for i in range(4):  # the kept place is lost, or somebody has turned the screw by three turns
+            at = S * (0.11 + 0.23 * i)
+            add('lost', f'{kind} kept place lost, {at:.1f} mm', kind, 2700, [on(150, 4 + 16 * (0.9 - 0.2 * i)), mark(2690)], plant=plant(kind, newton, at), kept=-1, seed=i, goal=[S * (0.9 - 0.2 * i)])
+            add('lost', f'{kind} kept place wrong, {at:.1f} mm', kind, 2700, [on(150, 4 + 16 * (0.9 - 0.2 * i)), mark(2690)], plant=plant(kind, newton, at), off=3, seed=i, goal=[S * (0.9 - 0.2 * i)])
+        add('hold', f'{kind} holds the load without current', kind, 3200, [on(150, 12), mark(2000), on(2001, 0), mark(3190)], plant=plant(kind, newton, S / 2 - 1, mu=0.10))
+        add('stall', f'{kind} blocked at half way', kind, 2500, [on(150, 20)], plant=plant(kind, 0.0, S / 3) | dict(high=S / 2))
+        for mA in (0, 3.5):
+            add('orders', f'{kind} {mA} mA', kind, 900, [mark(150), on(151, mA), mark(890)], plant=plant(kind, newton, S / 2))
+        add('beyond', f'{kind} 24 mA', kind, 2700, [on(150, 24), mark(2690)], plant=plant(kind, newton, S * 0.7), goal=[S])
+        add('blind', f'{kind} Hall sensor of the shaft breaks', kind, 900, [on(150, 20), (400, 'dead_a', 1)], plant=plant(kind, newton, 0.0), at=400, why=3)
+        add('blind', f'{kind} Hall sensor of the rod breaks', kind, 900, [on(150, 20), (300, 'rod_dead', 1 if kind == 'a15' else 3)], plant=plant(kind, newton, S * 0.2), at=300, why=4)
+        add('blind', f'{kind} Hall sensor of the rod is dead at power on', kind, 900, [on(150, 20)], plant=plant(kind, newton, S * 0.2) | dict(rod_dead=1 if kind == 'a15' else 3), kept=-1, at=20, why=4)
+        add('weak', f'{kind} 7.4 V', kind, 800, [mark(100), on(150, 20), mark(790)], plant=plant(kind, newton, S / 2) | dict(V=7.8))
     # ---- M36: from 24 angles
-    for kind in ('m36_pump', 'm36_fan', 'm36_gear'):
+    for kind, ms in (('m36_pump', 2100), ('m36_fan', 3100), ('m36_gear', 1600)):
         for i in range(24):
-            add('start', f'{kind} from {15 * i} degrees', 'm36_gear', 2600 if kind == 'm36_fan' else 1600, [(20, 'ua', 24000)], like=kind, plant=plant(kind, at=math.radians(15 * i)), seed=i)
-    add('flip', 'm36_gear wires changed over', 'm36_gear', 1400, [(0, 'flip', 1)], plant=plant('m36_gear'))
-    add('flip', 'm36_gear wires as drawn', 'm36_gear', 1400, [], plant=plant('m36_gear'))
-    add('half', 'm36_pump 2.5 V at RUN', 'm36_gear', 1600, [(20, 'ua', 2500)], like='m36_pump', plant=plant('m36_pump'))
-    add('stand', 'm36_pump 0 V at RUN', 'm36_gear', 500, [], like='m36_pump', plant=plant('m36_pump'))
-    add('stand', 'm36_fan runs out', 'm36_gear', 3500, [(20, 'ua', 24000), (2500, 'ua', 0)], like='m36_fan', plant=plant('m36_fan'))
-    add('lock', 'm36_pump locked', 'm36_gear', 2500, [(20, 'ua', 24000)], like='m36_pump', plant=plant('m36_pump', at=1.0) | dict(locked=1))
-    add('lock', 'm36_gear locked', 'm36_gear', 2500, [], plant=plant('m36_gear', at=1.0) | dict(locked=1))
-    add('blind', 'm36_pump Hall sensor breaks', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'dead_a', 1)], like='m36_pump', plant=plant('m36_pump'))
-    add('trip', 'm36_pump comparator trips', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'trip', 1), (902, 'trip', 0)], like='m36_pump', plant=plant('m36_pump'))
-    add('hot', 'm36_pump chip at 110 degrees', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'warm', 110)], like='m36_pump', plant=plant('m36_pump'))
-    # ---- M20: a quarter of a turn and back, cold and with the drift of its sensors
-    for name, d in (('cold', 0), ('drift 0.5 mT', 37)):
+            add('start', f'{kind} from {15 * i} degrees', 'm36_gear', ms, [(20, 'ua', 24000), mark(ms - 510), mark(ms - 10)], like=kind, plant=plant(kind, at=math.radians(15 * i)), seed=i, turns=SET[kind]['speed'] / 1000)
+            if kind == 'm36_pump':
+                add('open', f'{kind} without sensors from {15 * i} degrees', 'm36_gear', ms, [mark(ms - 510), mark(ms - 10)], like=kind, plant=plant(kind, at=math.radians(15 * i)), seed=i, turns=SET[kind]['speed'] / 1000, open=1)
+    add('flip', 'm36_gear, its two wires changed over', 'm36_gear', 1600, [(0, 'flip', 1), mark(1090), mark(1590)], plant=plant('m36_gear'), turns=-60.0)
+    add('flip', 'm36_pump 2.5 V at RUN', 'm36_gear', 2100, [(20, 'ua', 2500), mark(1590), mark(2090)], like='m36_pump', plant=plant('m36_pump'), turns=25.0)
+    add('orders', 'm36_pump 0 V at RUN', 'm36_gear', 900, [mark(150), mark(890)], like='m36_pump', plant=plant('m36_pump'))
+    add('brake', 'm36_fan from full speed to 1 V at RUN', 'm36_gear', 3600, [(20, 'ua', 24000), (2600, 'ua', 1000)], like='m36_fan', plant=plant('m36_fan'))
+    add('brake', 'm36_fan runs out', 'm36_gear', 3200, [(20, 'ua', 24000), (2600, 'ua', 0)], like='m36_fan', plant=plant('m36_fan'))
+    add('stall', 'm36_pump locked', 'm36_gear', 2500, [(20, 'ua', 24000)], like='m36_pump', plant=plant('m36_pump', at=1.0) | dict(locked=1))
+    add('stall', 'm36_gear locked', 'm36_gear', 2500, [], plant=plant('m36_gear', at=1.0) | dict(locked=1))
+    add('blind', 'm36_pump Hall sensor breaks', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'dead_a', 1)], like='m36_pump', plant=plant('m36_pump'), at=900, why=3)
+    add('blind', 'm36_pump comparator trips', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'trip', 1), (902, 'trip', 0)], like='m36_pump', plant=plant('m36_pump'), at=900, why=2)
+    add('blind', 'm36_pump chip at 110 degrees', 'm36_gear', 1600, [(20, 'ua', 24000), (900, 'warm', 110)], like='m36_pump', plant=plant('m36_pump'), at=900, why=6)
+    # ---- M20: a quarter of a turn and back
+    for name, d in (('cold', 0), ('drift', 37)):
         for i in range(4):
-            add('turn', f'm20 {name} {i}', 'm20', 1700, [(150, 'ua', IN(20)), (900, 'mark', 0), (901, 'ua', IN(4)), (1690, 'mark', 0)], plant=plant('m20', at=0.02 + 0.05 * i, push=5e-3 * (i % 2)) | dict(drift_a=d * (1 if i < 2 else -1), drift_b=d * (1 if i % 2 else -1)))
+            add('turn' if not d else 'drift', f'm20 {name} {i}', 'm20', 2300, [on(150, 20), mark(1200), on(1201, 4), mark(2290)], plant=plant('m20', at=0.02 + 0.06 * i, push=5e-4 * (i % 2)) | dict(drift_a=d * (1 if i < 2 else -1), drift_b=d * (1 if i % 2 else -1)), goal=[0.25, 0.0])
     return out
 
 
 def finds():
-    return [dict(name=f'{k} {n}', uses=k, set=SET[k], plant=plant(k), gain=g, off=o, shaft=d) for k in ('a15', 'a15l') for n, g, o, d in (('as on the bench', 0.0, 0.0, 0.0), ('warm', 0.10, 10.0, 40.0), ('twice that', 0.20, 20.0, 80.0))]
+    ways = (('as on the bench', 0.0, 0.0, 0.0), ('warm', 0.10, 10.0, 40.0), ('twice that', 0.20, 20.0, 80.0))
+    return [dict(name=f'{k}, {n}', uses=k, set=SET[k], plant=plant(k), gain=g, off=o, shaft=d) for k in ('a15', 'a15l') for n, g, o, d in ways]
 
 
 def run(todo, benches, found=()):
-    s = np.arange(-45, 45, 0.02)
-    field = [round(float(v) * 1e3, 3) for v in M.rod_field(s)]
+    field = [round(float(v) * 1e3, 3) for v in M.rod_field(np.arange(-45, 45, 0.02))]
     with tempfile.TemporaryDirectory() as t:
         a, b = pathlib.Path(t) / 'cases.json', pathlib.Path(t) / 'results.json'
         a.write_text(json.dumps(dict(field=field, bench=benches, cases=todo, finds=list(found))), encoding='utf-8')
@@ -137,15 +139,164 @@ def run(todo, benches, found=()):
         return json.loads(b.read_text(encoding='utf-8'))
 
 
-if __name__ == '__main__':
-    import time
+# --------------------------------------------------------------------------- what the results have to be
+def judge(todo, benches, got):
+    """Rows of made/sim.csv: group, what, value, unit, limit, ok."""
+    out = []
 
-    t = time.time()
-    C = cases()
-    got = run(C, bench(), finds())
-    print(time.time() - t, 's')
-    for q in got['taught']:
-        print(q)
-    print(got['lost'])
-    for r in got['results']:
-        print(r['group'], '|', r['name'], '|', round(r['x'], 3), r['state'], r['why'], 'om', round(r['om'], 1), 'first', r['first'], 'sup', round(r['supply_max'], 2), 'heat', round(r['heat'], 2), 'fits', r['fits'], [(m['ms'], round(m['x'], 3)) for m in r['marks']][:4])
+    def say(group, what, value, unit, low=None, high=None):
+        ok = (low is None or value >= low) and (high is None or value <= high)
+        limit = 'only told' if low is None and high is None else f'{low:g} to {high:g}' if None not in (low, high) else f'at least {low:g}' if high is None else f'at most {high:g}'
+        out.append([group, what, f'{value:.3g}' if isinstance(value, float) else value, unit, limit, 'yes' if ok else 'no'])
+
+    by = {}
+    for c, r in zip(todo, got['results']):
+        by.setdefault((c['group'], c['set']['name']), []).append((c, r))
+    off = lambda c, r: max(abs(m['x'] - g) for m, g in zip(r['marks'], c['goal']))  # noqa: E731
+    pace = lambda r: (r['marks'][-1]['moved'] - r['marks'][-2]['moved']) / 0.5  # noqa: E731
+    for (group, name), L in by.items():
+        motor = SET[name]['motor']
+        shell, inside = CASE[{'M15': 'A15', 'M15L': 'A15L'}.get(motor, motor)]
+        mm = lambda text, high: say(group, f'{name}: {text}', max(off(c, r) for c, r in L), 'mm', high=high)  # noqa: E731
+        if group == 'stroke':
+            mm('farthest from the place wanted, whole stroke out and back against the load', 0.1)
+            say(group, f'{name}: speed of the whole stroke, with start and end', min(SET[name]['stroke_um'] / (r['marks'][1]['went'] - 2701) for _, r in L), 'mm/s', low=9.0 if name == 'a15l' else 14.0)
+            say(group, f'{name}: place back against the place of the rod', max(abs(m['out'] - m['x']) for _, r in L for m in r['marks']), 'mm', high=0.1)
+            say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=0.42)
+            say(group, f'{name}: highest voltage when it stops', max(r['over'] for _, r in L), 'V', high=20)
+            say(group, f'{name}: heat of the winding for one stroke out and back', max(r['heat'] for _, r in L), 'J')
+        elif group == 'steps':
+            mm('farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer', 0.1)
+        elif group == 'cut':
+            mm('farthest from the place wanted after a cut of the supply on its way', 0.1)
+            say(group, f'{name}: time to write the place down when the supply goes', min(r.get('time_to_save', 0) for _, r in L), 'ms', low=1)
+        elif group == 'lost':
+            mm('farthest from the place wanted when the kept place is lost or wrong by three turns', 0.1)
+            say(group, f'{name}: runs that end without knowing the turn', sum(not r['known'] for _, r in L), 'runs', high=0)
+        elif group == 'hold':
+            say(group, f'{name}: creeps in a second without current, friction 0.10', max(abs(r['marks'][1]['x'] - r['marks'][0]['x']) for _, r in L), 'mm', high=0.02)
+        elif group == 'beyond':
+            mm('farthest from the end of the stroke at 24 mA', 0.05)
+        elif group == 'orders':
+            say(group, f'{name}: moves without an order (0 and 3.5 mA, or 0 V)', max(abs(r['marks'][1]['moved'] - r['marks'][0]['moved']) for _, r in L), 'turns', high=0.02)
+        elif group == 'weak':
+            say(group, f'{name}: moves below its least voltage', max(abs(r['marks'][1]['moved'] - r['marks'][0]['moved']) for _, r in L), 'turns', high=0.02)
+        elif group == 'blind':
+            for c, r in L:
+                right = bool(r['first']) and r['first']['why'] == c['why']
+                say(group, f"{c['name']}: bridges off after", max(r['first']['ms'] - c['at'], 0) if right else 9999, 'ms', high=12)
+        elif group == 'stall':
+            for c, r in L:
+                f, begin = r['first'], next((t[0] for t in c['todo'] if t[1] == 'ua'), 110)
+                watt = f['heat'] / ((f['ms'] - begin + f['timer']) / 1000) if f else r['heat'] / ((c['ms'] - begin) / 1000)
+                say(group, f"{c['name']}: winding after hours, tries and pauses go on", WARM + watt * (shell + inside), 'degrees C', high=TOP)
+                say(group, f"{c['name']}: heat of the winding, mean of hours", watt, 'W')
+                say(group, f"{c['name']}: current from the supply, mean of 20 ms", r['supply_max'], 'A', high=0.8 if 'a15' in name else 2.2)
+        elif group in ('start', 'flip'):
+            say(group, f'{name}: starts that reach the speed{"" if group == "start" else ", " + L[0][0]["name"]}', sum(abs(pace(r) / c['turns'] - 1) < 0.05 for c, r in L), f'of {len(L)}', low=len(L))
+            if group == 'start':
+                watt = max((r['marks'][1]['heat'] - r['marks'][0]['heat']) / 0.5 for _, r in L)
+                say(group, f'{name}: winding when it runs for ever at this load', WARM + watt * (shell + inside), 'degrees C', high=TOP)
+                say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=2.2)
+        elif group == 'open':
+            say(group, f'{name}: starts that reach the speed when the board has no sensor and turns the field by itself', sum(abs(pace(r) / c['turns'] - 1) < 0.05 for c, r in L), f'of {len(L)}')
+        elif group == 'brake':
+            say(group, f'{name}: highest voltage when it slows down', max(r['over'] for _, r in L), 'V', high=26)
+        elif group in ('turn', 'drift'):
+            say(group, f'{name}: farthest from the angle wanted, ' + ('sensors as on the bench' if group == 'turn' else 'zero of both sensors drifted by 0.5 mT'), 360 * max(off(c, r) for c, r in L), 'degrees', high=0.5 if group == 'turn' else 6)
+    for b, t in zip(benches, got['taught']):
+        if b['name']:
+            say('learn', f"{b['what']}: learned without a fault", int(t['bad'] == ''), '', low=1)
+            say('learn', f"{b['what']}: time on the bench", t['seconds'], 's', high=12)
+        else:
+            say('learn', f"wrong {b['what']} found on the bench", int(t['bad'] == b['what']), '', low=1)
+    for q in got['lost']:
+        limit = None if 'twice' in q['name'] else 0
+        say('find', f"{q['name']}: wrong place after power on, kept place there", q['kept_wrong'] + q['kept_none'], f"of {q['all']}", high=limit)
+        say('find', f"{q['name']}: wrong place but sure of it, kept place lost", q['wrong'] + q['none'], f"of {q['all']}", high=None if limit is None else q['all'] // 1000)
+        say('find', f"{q['name']}: not sure until the rod has moved, kept place lost", round(100 * q['unsure'] / q['all'], 1), '%')
+    return out
+
+
+# --------------------------------------------------------------------------- planted faults: name, groups that are run, group that has to turn red, what is changed
+def flaw(name):
+    return lambda C, B, F: [c.update(flaw={name: 1}) for c in C]
+
+
+def setting(only, **k):
+    return lambda C, B, F: [c.update(set=c['set'] | k) for c in C if c['set']['name'].startswith(only)]
+
+
+def machine(**k):
+    return lambda C, B, F: [c.update(plant=c['plant'] | k) for c in C]
+
+
+def screws(mu, newton):
+    def do(C, B, F):
+        for c in C:
+            q = c['set']
+            if q['rods']:
+                push, fric = screw(mu, newton)
+                c['plant'] |= dict(push=push, fric=fric)
+
+    return do
+
+
+FAULTS = [
+    ('program does not notice a stall', 'stall', flaw('stall')),
+    ('program does not wait after a stall', 'stall', flaw('pause')),
+    ('program does not look at the current from the supply', 'stroke', flaw('limit')),
+    ('program does not watch the sensors of the shaft', 'blind', flaw('blind')),
+    ('program does not watch the sensors of the rod', 'blind', flaw('lost')),
+    ('program believes any place at power on', 'blind', flaw('guess')),
+    ('program takes 0 mA for an order', 'orders', flaw('deaf')),
+    ('program brakes a fan within 0.1 s', 'brake', lambda C, B, F: [c.update(flaw=dict(brake=1), set=c['set'] | dict(ramp=500), plant=c['plant'] | dict(fan=0)) for c in C]),
+    ('program does not see which wire is plus', 'flip', flaw('flip')),
+    ('setting: two pairs of poles instead of four', 'start', setting('m36', pp=2)),
+    ('setting: rests 0.3 mm beside the place', 'stroke', setting('a15', near_um=300)),
+    ('setting: pitch of the screw 0.45 instead of 0.5', 'stroke', setting('a15', lead_um=450)),
+    ('setting: works down to 5 V', 'weak', setting('a15', v_min_mV=5000)),
+    ('setting: gain of the current loop ten times too high', 'stroke', setting('a15', kp_i=590, ki_i=720)),
+    ('screw runs dry, friction 0.35', 'stroke', screws(0.35, 45.0)),
+    ('load twice as high', 'stroke', screws(0.15, 90.0)),
+    ('screw as slippery as a ball screw, friction 0.02', 'hold', screws(0.02, 45.0)),
+    ('fan twice as heavy to turn as the motor can', 'start', machine(fan=0.3 / 314**2)),
+    ('capacitors of the supply lost nine tenths', 'cut', machine(store=2e-6)),
+    ('magnets of the rod half as strong', 'lost', machine(rod_gain=0.5)),
+    ('magnet of the shaft half off its place', 'start', machine(a1=150, a2=0, b1=0, b2=150)),
+    ('two wires of the motor changed over after the bench', 'stroke', machine(swap=1)),
+    ('sensors of the shaft drift by 3 mT', 'drift', machine(drift_a=300, drift_b=-300)),
+    ('bench: the magnets of the rod are missing', 'learn', lambda C, B, F: [b.update(plant=b['plant'] | dict(rod_gain=0.0)) for b in B[:2]]),
+]  # fmt: skip
+
+
+def main():
+    if '--test' in sys.argv:
+        missed, only = 0, sys.argv[sys.argv.index('--test') + 1 :]
+        for name, group, change in [f for f in FAULTS if not only or any(w in f[0] for w in only)]:
+            C, B = [c for c in cases() if c['group'] == group], bench()
+            C = C[::4] if len(C) > 40 else C  # every fourth angle
+            change(C, B, None)
+            red = [r[1] for r in judge(C, B, run(C, B)) if r[0] == group and r[-1] == 'no']
+            missed += not red
+            print(f"{'found' if red else 'MISSED'}  {name}: {red[0] if red else ''}", flush=True)
+        print(f'{missed} planted faults missed')
+        sys.exit(bool(missed))
+    C, B = cases(), bench()
+    table = judge(C, B, run(C, B, finds()))
+    text = io.StringIO()
+    csv.writer(text, lineterminator='\n').writerows([['group', 'what', 'value', 'unit', 'limit', 'ok'], *table])
+    path, bad = HERE / 'made/sim.csv', [r for r in table if r[-1] == 'no']
+    if '--check' in sys.argv:
+        if not path.exists() or path.read_text(encoding='utf-8') != text.getvalue():
+            bad.append(['', 'made/sim.csv is not what the simulation gives', '', '', '', 'no'])
+    else:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(text.getvalue(), encoding='utf-8', newline='\n')
+    print(f'{len(C)} runs, {len(table)} results, {len(bad)} outside their limits')
+    print(*(f'{r[1]}: {r[2]} {r[3]}, {r[4]}' for r in bad), sep='\n')
+    sys.exit(bool(bad))
+
+
+if __name__ == '__main__':
+    main()
