@@ -571,14 +571,14 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 570,79,Tilt shaft,32,make,12.5,122,12.5,-y,6.8,21.5,no,thread,M8,19,,176,Spindle arm
 571,83,Tilt sleeve,33,make,15,0,15,+y,25,13,yes,bore,,,H7,,Tilt shaft
 572,84,Tilt sleeve 2,34,make,15,0,15,+y,25,3,yes,bore,,,H7,,Tilt shaft
-573,85,Tilt motor plate,35,make,0,7.5,42.7,+x,6.5,2,no,counterbore,,,,170,Tilt motor
-574,85,Tilt motor plate,35,make,2,7.5,42.7,+x,3.4,6,yes,clearance,,,,170,Tilt motor
-575,85,Tilt motor plate,35,make,0,7.5,73.7,+x,6.5,2,no,counterbore,,,,171,Tilt motor
-576,85,Tilt motor plate,35,make,2,7.5,73.7,+x,3.4,6,yes,clearance,,,,171,Tilt motor
-577,85,Tilt motor plate,35,make,0,38.5,42.7,+x,6.5,2,no,counterbore,,,,172,Tilt motor
-578,85,Tilt motor plate,35,make,2,38.5,42.7,+x,3.4,6,yes,clearance,,,,172,Tilt motor
-579,85,Tilt motor plate,35,make,0,38.5,73.7,+x,6.5,2,no,counterbore,,,,173,Tilt motor
-580,85,Tilt motor plate,35,make,2,38.5,73.7,+x,3.4,6,yes,clearance,,,,173,Tilt motor
+573,85,Tilt motor plate,35,make,0,7.5,42.7,+x,6.5,3,no,counterbore,,,,170,Tilt motor
+574,85,Tilt motor plate,35,make,3,7.5,42.7,+x,3.4,5,yes,clearance,,,,170,Tilt motor
+575,85,Tilt motor plate,35,make,0,7.5,73.7,+x,6.5,3,no,counterbore,,,,171,Tilt motor
+576,85,Tilt motor plate,35,make,3,7.5,73.7,+x,3.4,5,yes,clearance,,,,171,Tilt motor
+577,85,Tilt motor plate,35,make,0,38.5,42.7,+x,6.5,3,no,counterbore,,,,172,Tilt motor
+578,85,Tilt motor plate,35,make,3,38.5,42.7,+x,3.4,5,yes,clearance,,,,172,Tilt motor
+579,85,Tilt motor plate,35,make,0,38.5,73.7,+x,6.5,3,no,counterbore,,,,173,Tilt motor
+580,85,Tilt motor plate,35,make,3,38.5,73.7,+x,3.4,5,yes,clearance,,,,173,Tilt motor
 581,85,Tilt motor plate,35,make,0,23,58.2,+x,22.4,8,yes,bore,,,,,the collar of Tilt motor goes in
 582,85,Tilt motor plate,35,make,6,51,11,-x,4.5,6,yes,clearance,,,,167,Tilt housing
 583,85,Tilt motor plate,35,make,8,51,11,-x,8,2,no,counterbore,,,,167,Tilt housing
@@ -586,10 +586,10 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 585,85,Tilt motor plate,35,make,8,51,37,-x,8,2,no,counterbore,,,,168,Tilt housing
 586,85,Tilt motor plate,35,make,6,51,63,-x,4.5,6,yes,clearance,,,,169,Tilt housing
 587,85,Tilt motor plate,35,make,8,51,63,-x,8,2,no,counterbore,,,,169,Tilt housing
-588,86,Tilt motor,,"bought, must have it",24,5.65,5.65,+x,2.5,4,no,thread,M3,4,,170,Tilt motor plate
-589,86,Tilt motor,,"bought, must have it",24,5.65,36.65,+x,2.5,4,no,thread,M3,4,,171,Tilt motor plate
-590,86,Tilt motor,,"bought, must have it",24,36.65,5.65,+x,2.5,4,no,thread,M3,4,,172,Tilt motor plate
-591,86,Tilt motor,,"bought, must have it",24,36.65,36.65,+x,2.5,4,no,thread,M3,4,,173,Tilt motor plate
+588,86,Tilt motor,,"bought, must have it",24,5.65,5.65,+x,2.5,3,no,thread,M3,3,,170,Tilt motor plate
+589,86,Tilt motor,,"bought, must have it",24,5.65,36.65,+x,2.5,3,no,thread,M3,3,,171,Tilt motor plate
+590,86,Tilt motor,,"bought, must have it",24,36.65,5.65,+x,2.5,3,no,thread,M3,3,,172,Tilt motor plate
+591,86,Tilt motor,,"bought, must have it",24,36.65,36.65,+x,2.5,3,no,thread,M3,3,,173,Tilt motor plate
 592,88,Nozzle holder,36,make,10,0,20,+y,11.8,12,no,bore,,,,,
 593,88,Nozzle holder,36,make,10,12,20,+y,8,2.5,no,bore,,,,,
 594,88,Nozzle holder,36,make,10,14.5,20,+y,13.7,10.5,no,bore,NPT 1/4,10.5,,,Coolant nozzle
@@ -1197,34 +1197,34 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1196,265,Fan shroud,94,make,112.5,4,7.5,-y,3.4,4,yes,clearance,,,,338,Radiator
 1197,265,Fan shroud,94,make,112.5,4,112.5,-y,3.4,4,yes,clearance,,,,339,Radiator
 1198,266,Radiator fan wheel,95,make,52.96,0.07,54.03,+y,5,12,no,bore,,,H7,,Radiator fan
-1199,267,Radiator bracket,98,make,7.5,24,11.5,+y,3.4,2,yes,clearance,,,,344,Radiator
-1200,267,Radiator bracket,98,make,7.5,10,0,+z,4.5,2,no,bore,,,,,"free for Radiator stud, 0.5 play"
-1201,270,Radiator bracket 2,98,make,7.5,24,11.5,+y,3.4,2,yes,clearance,,,,345,Radiator
-1202,270,Radiator bracket 2,98,make,7.5,10,0,+z,4.5,2,no,bore,,,,,"free for Radiator stud 2, 0.5 play"
-1203,278,Cabinet foot,99,make,8,8,0,+z,6.6,9,no,bore,,,,,
-1204,278,Cabinet foot,99,make,8,8,9,+z,11,7,no,bore,,,,,
-1205,278,Cabinet foot,99,make,8,158,16,-z,5,16,yes,thread,M6,16,,346,Cabinet
-1206,278,Cabinet foot,99,make,8,578,16,-z,5,16,yes,thread,M6,16,,347,Cabinet
-1207,278,Cabinet foot,99,make,8,736,0,+z,6.6,9,no,bore,,,,,
-1208,278,Cabinet foot,99,make,8,736,9,+z,11,7,no,bore,,,,,
-1209,279,Cabinet foot 2,99,make,8,8,0,+z,6.6,9,no,bore,,,,,
-1210,279,Cabinet foot 2,99,make,8,8,9,+z,11,7,no,bore,,,,,
-1211,279,Cabinet foot 2,99,make,8,158,16,-z,5,16,yes,thread,M6,16,,348,Cabinet
-1212,279,Cabinet foot 2,99,make,8,578,16,-z,5,16,yes,thread,M6,16,,349,Cabinet
-1213,279,Cabinet foot 2,99,make,8,736,0,+z,6.6,9,no,bore,,,,,
-1214,279,Cabinet foot 2,99,make,8,736,9,+z,11,7,no,bore,,,,,
-1215,280,Tail quill,100,make,0,9,9,+x,11.6,18,no,bore,,,,,Tail centre
-1216,280,Tail quill,100,make,18,9,9,+x,10.7,18,no,bore,,,,,Tail centre
-1217,280,Tail quill,100,make,36,9,9,+x,9.8,18,no,bore,,,,,Tail centre
-1218,280,Tail quill,100,make,54,9,9,+x,6.5,50,no,bore,,,,,
-1219,281,Cabinet lid,101,make,0,7,7,+x,4.5,1.5,yes,clearance,,,,350,Cabinet nut
-1220,281,Cabinet lid,101,make,0,7,200,+x,4.5,1.5,yes,clearance,,,,356,Cabinet nut 7
-1221,281,Cabinet lid,101,make,0,7,393,+x,4.5,1.5,yes,clearance,,,,353,Cabinet nut 4
-1222,281,Cabinet lid,101,make,0,350,7,+x,4.5,1.5,yes,clearance,,,,351,Cabinet nut 2
-1223,281,Cabinet lid,101,make,0,350,393,+x,4.5,1.5,yes,clearance,,,,354,Cabinet nut 5
-1224,281,Cabinet lid,101,make,0,693,7,+x,4.5,1.5,yes,clearance,,,,352,Cabinet nut 3
-1225,281,Cabinet lid,101,make,0,693,200,+x,4.5,1.5,yes,clearance,,,,357,Cabinet nut 8
-1226,281,Cabinet lid,101,make,0,693,393,+x,4.5,1.5,yes,clearance,,,,355,Cabinet nut 6
+1199,267,Radiator bracket,96,make,7.5,24,11.5,+y,3.4,2,yes,clearance,,,,344,Radiator
+1200,267,Radiator bracket,96,make,7.5,10,0,+z,4.5,2,no,bore,,,,,"free for Radiator stud, 0.5 play"
+1201,270,Radiator bracket 2,96,make,7.5,24,11.5,+y,3.4,2,yes,clearance,,,,345,Radiator
+1202,270,Radiator bracket 2,96,make,7.5,10,0,+z,4.5,2,no,bore,,,,,"free for Radiator stud 2, 0.5 play"
+1203,278,Cabinet foot,97,make,8,8,0,+z,6.6,9,no,bore,,,,,
+1204,278,Cabinet foot,97,make,8,8,9,+z,11,7,no,bore,,,,,
+1205,278,Cabinet foot,97,make,8,158,16,-z,5,16,yes,thread,M6,16,,346,Cabinet
+1206,278,Cabinet foot,97,make,8,578,16,-z,5,16,yes,thread,M6,16,,347,Cabinet
+1207,278,Cabinet foot,97,make,8,736,0,+z,6.6,9,no,bore,,,,,
+1208,278,Cabinet foot,97,make,8,736,9,+z,11,7,no,bore,,,,,
+1209,279,Cabinet foot 2,97,make,8,8,0,+z,6.6,9,no,bore,,,,,
+1210,279,Cabinet foot 2,97,make,8,8,9,+z,11,7,no,bore,,,,,
+1211,279,Cabinet foot 2,97,make,8,158,16,-z,5,16,yes,thread,M6,16,,348,Cabinet
+1212,279,Cabinet foot 2,97,make,8,578,16,-z,5,16,yes,thread,M6,16,,349,Cabinet
+1213,279,Cabinet foot 2,97,make,8,736,0,+z,6.6,9,no,bore,,,,,
+1214,279,Cabinet foot 2,97,make,8,736,9,+z,11,7,no,bore,,,,,
+1215,280,Tail quill,98,make,0,9,9,+x,11.6,18,no,bore,,,,,Tail centre
+1216,280,Tail quill,98,make,18,9,9,+x,10.7,18,no,bore,,,,,Tail centre
+1217,280,Tail quill,98,make,36,9,9,+x,9.8,18,no,bore,,,,,Tail centre
+1218,280,Tail quill,98,make,54,9,9,+x,6.5,50,no,bore,,,,,
+1219,281,Cabinet lid,99,make,0,7,7,+x,4.5,1.5,yes,clearance,,,,350,Cabinet nut
+1220,281,Cabinet lid,99,make,0,7,200,+x,4.5,1.5,yes,clearance,,,,356,Cabinet nut 7
+1221,281,Cabinet lid,99,make,0,7,393,+x,4.5,1.5,yes,clearance,,,,353,Cabinet nut 4
+1222,281,Cabinet lid,99,make,0,350,7,+x,4.5,1.5,yes,clearance,,,,351,Cabinet nut 2
+1223,281,Cabinet lid,99,make,0,350,393,+x,4.5,1.5,yes,clearance,,,,354,Cabinet nut 5
+1224,281,Cabinet lid,99,make,0,693,7,+x,4.5,1.5,yes,clearance,,,,352,Cabinet nut 3
+1225,281,Cabinet lid,99,make,0,693,200,+x,4.5,1.5,yes,clearance,,,,357,Cabinet nut 8
+1226,281,Cabinet lid,99,make,0,693,393,+x,4.5,1.5,yes,clearance,,,,355,Cabinet nut 6
 1227,283,Cabinet nut,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,350,Cabinet lid
 1228,284,Cabinet nut 2,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,351,Cabinet lid
 1229,285,Cabinet nut 3,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,352,Cabinet lid
@@ -1233,15 +1233,15 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1232,288,Cabinet nut 6,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,355,Cabinet lid
 1233,289,Cabinet nut 7,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,356,Cabinet lid
 1234,290,Cabinet nut 8,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,357,Cabinet lid
-1235,291,Cabinet plate,102,make,0,129.5,28,+x,4.5,2,yes,clearance,,,,358,Cabinet strip
-1236,291,Cabinet plate,102,make,0,129.5,168,+x,4.5,2,yes,clearance,,,,359,Cabinet strip
-1237,291,Cabinet plate,102,make,0,129.5,308,+x,4.5,2,yes,clearance,,,,360,Cabinet strip
-1238,291,Cabinet plate,102,make,0,559.5,28,+x,4.5,2,yes,clearance,,,,361,Cabinet strip 2
-1239,291,Cabinet plate,102,make,0,559.5,168,+x,4.5,2,yes,clearance,,,,362,Cabinet strip 2
-1240,291,Cabinet plate,102,make,0,559.5,308,+x,4.5,2,yes,clearance,,,,363,Cabinet strip 2
-1241,292,Cabinet strip,103,make,0,7.5,20,+x,3.3,6,yes,thread,M4,6,,358,Cabinet plate
-1242,292,Cabinet strip,103,make,0,7.5,160,+x,3.3,6,yes,thread,M4,6,,359,Cabinet plate
-1243,292,Cabinet strip,103,make,0,7.5,300,+x,3.3,6,yes,thread,M4,6,,360,Cabinet plate
-1244,293,Cabinet strip 2,103,make,0,7.5,20,+x,3.3,6,yes,thread,M4,6,,361,Cabinet plate
-1245,293,Cabinet strip 2,103,make,0,7.5,160,+x,3.3,6,yes,thread,M4,6,,362,Cabinet plate
-1246,293,Cabinet strip 2,103,make,0,7.5,300,+x,3.3,6,yes,thread,M4,6,,363,Cabinet plate
+1235,291,Cabinet plate,100,make,0,129.5,28,+x,4.5,2,yes,clearance,,,,358,Cabinet strip
+1236,291,Cabinet plate,100,make,0,129.5,168,+x,4.5,2,yes,clearance,,,,359,Cabinet strip
+1237,291,Cabinet plate,100,make,0,129.5,308,+x,4.5,2,yes,clearance,,,,360,Cabinet strip
+1238,291,Cabinet plate,100,make,0,559.5,28,+x,4.5,2,yes,clearance,,,,361,Cabinet strip 2
+1239,291,Cabinet plate,100,make,0,559.5,168,+x,4.5,2,yes,clearance,,,,362,Cabinet strip 2
+1240,291,Cabinet plate,100,make,0,559.5,308,+x,4.5,2,yes,clearance,,,,363,Cabinet strip 2
+1241,292,Cabinet strip,101,make,0,7.5,20,+x,3.3,6,yes,thread,M4,6,,358,Cabinet plate
+1242,292,Cabinet strip,101,make,0,7.5,160,+x,3.3,6,yes,thread,M4,6,,359,Cabinet plate
+1243,292,Cabinet strip,101,make,0,7.5,300,+x,3.3,6,yes,thread,M4,6,,360,Cabinet plate
+1244,293,Cabinet strip 2,101,make,0,7.5,20,+x,3.3,6,yes,thread,M4,6,,361,Cabinet plate
+1245,293,Cabinet strip 2,101,make,0,7.5,160,+x,3.3,6,yes,thread,M4,6,,362,Cabinet plate
+1246,293,Cabinet strip 2,101,make,0,7.5,300,+x,3.3,6,yes,thread,M4,6,,363,Cabinet plate

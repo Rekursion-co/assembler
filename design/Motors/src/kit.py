@@ -385,7 +385,7 @@ class Cell:
                 p = [(r, f * c * math.cos(math.radians(b)), f * c * math.sin(math.radians(b))) for r, c, b in ((15, 15, 40), (52.6, 26, 22))]
                 S.append(('rod', *(v for r, t, h in p for v in (x + u[0] * r + w[0] * t, y + 6 + h, z + u[1] * r + w[1] * t)), bar, 0))
         how = 'its open ring towards the filter. The outer end of a blade is the last to come' if radial else 'the board of the motor says which way it turns'
-        return self.add(name, group, S, 'print', 'PETG', kg=0.058 if radial else 0.029, note=f'100 % filled, {"disc side down" if radial else "lying flat, with supports below the blades"}. Balance it on two edges. It goes on after the screws of the motor, {how}')  # fmt: skip
+        return self.add(name, group, S, 'print', 'PETG', kg=0.058 if radial else 0.029, note=f'100 % filled, {"disc side down" if radial else "lying flat, supported from below"}. Balance it on two edges. It goes on after the screws of the motor, {how}')  # fmt: skip
 
     def shroud(self, group, behind, fan, x, y, z, screws, high=60, how=None, radial=False):
         """Printed holder of a fan M36F in front of a radiator or a filter, with a bar across it that carries the motor, 26 mm from y. y: the face it
@@ -394,17 +394,18 @@ class Cell:
         ring = lambda r, a, b, inner=0: rod('y', x, z, r, y + a, y + b, inner)  # noqa: E731
         bar = [box(x - 58, x + 58, y + 22, y + 26, z - 5, z + 5), ring(18, 22, 26)]
         if radial:  # two feet, two posts and the bar. The wheel goes in from the front, then the plate with the inlet closes it
-            front = self.add('Fan inlet', group, box(x - 60, x + 60, y, y + 2, z - high, z + high), 'print', 'PETG', cut=[ring(24, -1, 3)])
-            S = [box(a, b, y + 2, y + 6, z - high, z + high) for a, b in ((x - 60, x - 44), (x + 44, x + 60))]
+            front = self.add('Fan inlet', group, box(x - 47.8, x + 47.8, y, y + 2, z - high, z + high), 'print', 'PETG', cut=[ring(24, -1, 3)], note='put it in after the wheel')
+            S = [box(a, b, y, y + 6, z - high, z + high) for a, b in ((x - 60, x - 44), (x + 44, x + 60))]
             S += [box(a, b, y + 5, y + 26, z - 8, z + 8) for a, b in ((x - 60, x - 55.5), (x + 55.5, x + 60))]
-            self.hold(front, behind, 'lies between it and the shroud, the same four M3 hold both')
+            cut = [ring(56, -1, 21), box(x - 48, x + 48, y - 1, y + 2, z - high - 1, z + high + 1)]
         else:
-            S = [box(x - 60, x + 60, y, y + 4, z - high, z + high), ring(58, 4, 26, 56)]
-        q = self.add('Fan shroud', group, [*S, *bar], 'print', 'PETG', cut=[ring(56, -1, 21), ring(3.6, 20, 27)], kg=0.025 if radial else 0.05)
+            S, cut = [box(x - 60, x + 60, y, y + 4, z - high, z + high), ring(58, 4, 26, 56)], [ring(56, -1, 21)]
+        q = self.add('Fan shroud', group, [*S, *bar], 'print', 'PETG', cut=[*cut, ring(3.6, 20, 27)], kg=0.029 if radial else 0.05)
+        if radial:
+            self.hold(front, q, 'lies in the step of its two feet, which press it on the box')
         for u, w in screws:
             if how:
-                for part in (q, front) if radial else (q,):
-                    self.names[part]['cut'].append(rod('y', x + u, z + w, 1.7, y - 1, y + 7))
+                self.names[q]['cut'].append(rod('y', x + u, z + w, 1.7, y - 1, y + 7))
             else:
                 self.screw('M3', 10, (x + u, y + 4, z + w), (0, -1, 0), [q, behind])
         if how:

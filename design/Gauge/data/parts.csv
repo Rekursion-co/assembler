@@ -343,8 +343,8 @@ no,name,group,make,material,size,kg,usd,note
 342,Cable foam 3,base,buy,foam strip 25x20,60x20x25,0.004,0.6,
 343,Cable foam 4,base,buy,foam strip 25x20,60x20x25,0.004,0.6,
 344,Hose clip low,base,print,PETG,75x12x47.5,0.0254,,
-345,Fan inlet,base,print,PETG,120x2x109,0.0286,,
-346,Fan shroud,base,print,PETG,120x24x109,0.025,,
+345,Fan inlet,base,print,PETG,95.6x2x109,0.0219,,put it in after the wheel
+346,Fan shroud,base,print,PETG,120x26x109,0.029,,
 347,Fan wheel,base,print,PETG,108x14.5x108,0.058,,"100 % filled, disc side down. Balance it on two edges. It goes on after the screws of the motor, its open ring towards the filter. The outer end of a blade is the last to come"
 348,Collet screw,base,buy,set screw M3x4,4x3x3,0.0002,0.05,
 349,Collet screw 2,base,buy,set screw M3x3,3x3x3,0.0002,0.05,

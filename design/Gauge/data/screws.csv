@@ -302,10 +302,10 @@ M5,20,5510.0,2465.0,1403.0,0 0 1,5,Tool plate + Cutter stand
 M5,20,5550.0,2465.0,1403.0,0 0 1,5,Tool plate + Cutter stand
 M3,12,5530.0,2431.0,1421.0,0 1 0,4.5,Cutter rail + Cutter stand
 M3,12,5530.0,2431.0,1471.0,0 1 0,4.5,Cutter rail + Cutter stand
-M3,8,5520.0,2418.6,1430.0,0 1 0,2.8,Cutter holder + Cutter block
-M3,8,5520.0,2418.6,1445.0,0 1 0,2.8,Cutter holder + Cutter block
-M3,8,5540.0,2418.6,1430.0,0 1 0,2.8,Cutter holder + Cutter block
-M3,8,5540.0,2418.6,1445.0,0 1 0,2.8,Cutter holder + Cutter block
+M3,8,5520.0,2418.6,1429.7,0 1 0,2.8,Cutter holder + Cutter block
+M3,8,5520.0,2418.6,1444.7,0 1 0,2.8,Cutter holder + Cutter block
+M3,8,5540.0,2418.6,1429.7,0 1 0,2.8,Cutter holder + Cutter block
+M3,8,5540.0,2418.6,1444.7,0 1 0,2.8,Cutter holder + Cutter block
 M3,6,5542.0,2400.0,1451.0,0 0 -1,0.0,Cutter holder + Cutter motor
 M3,6,5518.0,2400.0,1451.0,0 0 -1,0.0,Cutter holder + Cutter motor
 M3,6,5530.0,2412.0,1451.0,0 0 -1,0.0,Cutter holder + Cutter motor

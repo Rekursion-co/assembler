@@ -760,8 +760,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 147,Y rail left,add,box,-458,306,698,-438,3366,715.5,0,0
 148,Y drive block left,add,box,-570,300,606,-498,382,690,0,0
 148,Y drive block left,add,box,-512,300,686,-469,382,698,0,0
-148,Y drive block left,cut,box,-559,308,624,-507,351,676,0,0
-148,Y drive block left,cut,box,-571,308,624,-538,351,676,0,0
+148,Y drive block left,cut,box,-559,307,624,-507,351,676,0,0
+148,Y drive block left,cut,box,-571,307,624,-538,351,676,0,0
 148,Y drive block left,cut,rod,-533,299,650,-533,309,650,19.2,0
 148,Y drive block left,cut,rod,-533,350,650,-533,358,650,17,0
 148,Y drive block left,cut,rod,-533,357,650,-533,383,650,20,0
@@ -837,8 +837,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 187,Y rail right,add,box,400,306,698,420,3366,715.5,0,0
 188,Y drive block right,add,box,460,300,606,532,382,690,0,0
 188,Y drive block right,add,box,431,300,686,474,382,698,0,0
-188,Y drive block right,cut,box,469,308,624,521,351,676,0,0
-188,Y drive block right,cut,box,500,308,624,533,351,676,0,0
+188,Y drive block right,cut,box,469,307,624,521,351,676,0,0
+188,Y drive block right,cut,box,500,307,624,533,351,676,0,0
 188,Y drive block right,cut,rod,495,299,650,495,309,650,19.2,0
 188,Y drive block right,cut,rod,495,350,650,495,358,650,17,0
 188,Y drive block right,cut,rod,495,357,650,495,383,650,20,0

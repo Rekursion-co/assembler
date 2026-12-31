@@ -171,7 +171,7 @@ def bed(c):
         corners = [(s + a, 170 + z) for a in (-23.57, 23.57) for z in (-23.57, 23.57)]
         # a lip lies on the beam: beside the coupling there is no room for screws in the upper half
         d = c.add(f'Y drive block {name}', g, [at(0, 72, 980, 1062, 126, 210), at(-29, 14, 980, 1062, 206, 218)], 'mill', AL,
-                  cut=[box(s - 26, s + 26, 988, 1031, 144, 196), at(40, 73, 988, 1031, 144, 196), rod('y', s, 170, 19.2, 979, 989), rod('y', s, 170, 17, 1030, 1038), rod('y', s, 170, 20, 1037, 1063),
+                  cut=[box(s - 26, s + 26, 987, 1031, 144, 196), at(40, 73, 987, 1031, 144, 196), rod('y', s, 170, 19.2, 979, 989), rod('y', s, 170, 17, 1030, 1038), rod('y', s, 170, 20, 1037, 1063),
                        *(rod('y', x, z, 4.75, 987, 1031) for x, z in corners), *(rod('y', x, z, 3.25, 1030, 1063) for x, z in corners)])  # fmt: skip
         for y in (990, 1054):
             c.screw('M6', 45, (face + out * 72, y, 134), (-out, 0, 0), [d, b], sink=36)

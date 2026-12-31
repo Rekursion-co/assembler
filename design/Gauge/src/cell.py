@@ -481,14 +481,13 @@ def tools(c, t):
     rl = c.buy('Cutter rail', g, box(XE - 6, XE + 6, y - 8, y, 1416, 1476), 'rail MGN12')
     for u in raster(60, 25, 50):
         c.screw('M3', 12, (XE, y - 8, 1416 + u), (0, 1, 0), [rl, st], sink=4.5)
-    zb = 1437.5  # middle of the block: all four screws lie under the shelf of the holder, behind the motor
+    zb = 1437.2  # middle of the block: all four screws lie under the shelf of the holder, behind the motor, and the drill for their heads passes below it
     bl = c.buy('Cutter block', g, box(XE - 13.5, XE + 13.5, y - 13, y - 3, zb - 17.35, zb + 17.35), 'block MGN12C', cut=[box(XE - 6.3, XE + 6.3, y - 8.4, y - 2, 1415, 1470)])  # fmt: skip
     c.hold(bl, rl, 'runs on it. The lift spring pushes it up to the head of the stop screw')
     h = c.add('Cutter holder', g, [box(XE - 22, XE + 22, y - 21, y - 13, 1424, 1448), box(XE - 19.5, XE + 19.5, YP - 19.5, y - 13, 1448, 1460)], 'mill', AL, cut=[box(XE - 18.6, XE + 18.6, y - 22, y - 20.4, 1423, 1448), rod('z', XE, YP, 8, 1447, 1461), rod('z', XE, YP, 16, 1451, 1461), rod('z', XE, YL, 2.5, 1423, LID), rod('z', XE, YL, 1.7, LID - 1, LID + 3), rod('z', XE, YL, 3, LID + 2.5, 1461)], note='Ø5 from below for the lift spring, 24.4 deep, its end flat. Ø6 from above for the head of the stop screw. No burr where Ø3.4 meets the two')  # fmt: skip
     for a in (-10, 10):
         for z in (zb - 7.5, zb + 7.5):
             c.screw('M3', 8, (XE + a, y - 20.4, z), (0, 1, 0), [h, bl], sink=2.8)  # the head lies 0.4 mm behind the motor
-        c.names[h]['cut'].append(rod('y', XE + a, zb + 7.5, 3.6, YP - 20, y - 20.4))  # a groove below the shelf: way for the drill
     lift(c, t, h)
     m = c.motor('Cutter motor', g, 'M36', 'z', (XE, YP), 1448, 1)
     for a, d in kit.corners('M36'):  # their heads lie below the thread of the ring holder

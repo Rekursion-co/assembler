@@ -219,18 +219,18 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 218,Fan drive,H3,Fan,H3,WE Fan,core 5,0.14,4.3,5,0.02,0.48,no,angle of Fan
 219,M5,11,Fan drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
 220,Fan drive,PG,M5,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,turns
-221,F1,4,Air pump motor drive,+,cabinet,blue,0.75,0.8,24,1.6,0.28,no,24 V of Air pump motor drive
-222,Air pump motor drive,-,X0C,10.2,cabinet,white-blue,0.75,0.8,24,1.6,0.28,no,"24 V of Air pump motor drive, zero"
-223,Air pump motor drive,U,Air pump motor,U,WM Air pump motor,core 1,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump motor
-224,Air pump motor drive,V,Air pump motor,V,WM Air pump motor,core 2,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump motor
-225,Air pump motor drive,W,Air pump motor,W,WM Air pump motor,core 3,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump motor
-226,Air pump motor drive,5 V,Air pump motor,5 V,WE Air pump motor,core 1,0.14,3.9,5,0.02,0.43,no,angle of Air pump motor
-227,Air pump motor drive,0 V,Air pump motor,0 V,WE Air pump motor,core 2,0.14,3.9,5,0.02,0.43,no,angle of Air pump motor
-228,Air pump motor drive,H1,Air pump motor,H1,WE Air pump motor,core 3,0.14,3.9,5,0.02,0.43,no,angle of Air pump motor
-229,Air pump motor drive,H2,Air pump motor,H2,WE Air pump motor,core 4,0.14,3.9,5,0.02,0.43,no,angle of Air pump motor
-230,Air pump motor drive,H3,Air pump motor,H3,WE Air pump motor,core 5,0.14,3.9,5,0.02,0.43,no,angle of Air pump motor
-231,M5,12,Air pump motor drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
-232,Air pump motor drive,PG,M5,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,turns
+221,F1,4,Air pump drive,+,cabinet,blue,0.75,0.8,24,1.6,0.28,no,24 V of Air pump drive
+222,Air pump drive,-,X0C,10.2,cabinet,white-blue,0.75,0.8,24,1.6,0.28,no,"24 V of Air pump drive, zero"
+223,Air pump drive,U,Air pump,U,WM Air pump,core 1,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump
+224,Air pump drive,V,Air pump,V,WM Air pump,core 2,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump
+225,Air pump drive,W,Air pump,W,WM Air pump,core 3,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump
+226,Air pump drive,5 V,Air pump,5 V,WE Air pump,core 1,0.14,3.9,5,0.02,0.43,no,angle of Air pump
+227,Air pump drive,0 V,Air pump,0 V,WE Air pump,core 2,0.14,3.9,5,0.02,0.43,no,angle of Air pump
+228,Air pump drive,H1,Air pump,H1,WE Air pump,core 3,0.14,3.9,5,0.02,0.43,no,angle of Air pump
+229,Air pump drive,H2,Air pump,H2,WE Air pump,core 4,0.14,3.9,5,0.02,0.43,no,angle of Air pump
+230,Air pump drive,H3,Air pump,H3,WE Air pump,core 5,0.14,3.9,5,0.02,0.43,no,angle of Air pump
+231,M5,12,Air pump drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
+232,Air pump drive,PG,M5,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,turns
 233,F2,4,XvalvesC,1.1,cabinet,blue,0.75,0.8,24,0.13,0.02,no,24 V for valves
 234,XvalvesC,1.2,Puff valve,+,W Puff valve,core 1,0.5,3.9,24,0.04,0.05,no,open
 235,Puff valve,-,M5,13,W Puff valve,core 2,0.5,3.9,24,0.04,0.05,no,open
@@ -345,10 +345,10 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 344,XA,96,A13,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
 345,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,1.2,0,0.0,,no,earth
 346,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,2.5,0,0.0,,no,earth
-347,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth
-348,Housing front,lug,PE,4,WPE Housing front,green-yellow,6,1.8,0,0.0,,no,earth
+347,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.8,0,0.0,,no,earth
+348,Housing front,lug,PE,4,WPE Housing front,green-yellow,6,1.9,0,0.0,,no,earth
 349,Housing left,lug,PE,5,WPE Housing left,green-yellow,6,0.9,0,0.0,,no,earth
-350,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,2.1,0,0.0,,no,earth
+350,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,2.2,0,0.0,,no,earth
 351,Housing roof,lug,PE,7,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
 352,PE,main,PEC,main 4,WPE cell,green-yellow,10,4.5,0,0.0,,no,earth of the cell
 353,PC4,LAN 4,U1,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive

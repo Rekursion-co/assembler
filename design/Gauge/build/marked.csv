@@ -1,11 +1,11 @@
 no,step,marked_from,bought,holes_in,how_many,screw,long_mm,hole,drill_mm,hole_deep_mm,thread_mm,free_behind_mm,behind,torque_Nm,face,area,holes_already_there,measure_after
-1,405,Camera,yes,Wrist,2,M3,,thread,2.5,6.5,5.5,22.5,metal,1.0,across y at 0,x 38 to 70; z 11 to 41,0,"the lens stands square to the plate with the rings within 0.2 mm over 100 mm, then teach the camera"
-2,356,Dock leg in,no,shelf panel 98,2,M5,10,clear,5.5,through,,20,"open air under the panel, the head sits there",4.8,x 4833.5 y 2181.5; x 4893.5 y 2181.5,,,the dock is level within 0.3 mm from front to back
-3,282,Dock leg in 2,no,shelf panel 98,2,M5,10,clear,5.5,through,,20,"open air under the panel, the head sits there",4.8,x 4833.5 y 2652; x 4893.5 y 2652,,,the dock is level within 0.3 mm from front to back
-4,355,Dock leg out,no,shelf panel 99,2,M5,10,clear,5.5,through,,20,"open air under the panel, the head sits there",4.8,x 5068.5 y 2181.5; x 5148.5 y 2181.5,,,the dock is level within 0.3 mm from front to back
-5,291,Dock leg out 2,no,shelf panel 99,2,M5,10,clear,5.5,through,,20,"open air under the panel, the head sits there",4.8,x 5068.5 y 2652; x 5148.5 y 2652,,,the dock is level within 0.3 mm from front to back
-6,371,Puff valve,yes,Tool plate,2,M3,,thread,2.5,6.5,5.5,12,metal,1.0,across z at 12,x 18 to 33; y 380 to 425,0,hold a finger on the port: no air when it is shut
-7,370,Cutter air valve,yes,Tool plate,2,M3,,thread,2.5,6.5,5.5,12,metal,1.0,across z at 12,x 43 to 58; y 380 to 425,0,hold a finger on the port: no air when it is shut
+1,406,Camera,yes,Wrist,2,M3,,thread,2.5,6.5,5.5,22.5,metal,1.0,across y at 0,x 38 to 70; z 11 to 41,0,"the lens stands square to the plate with the rings within 0.2 mm over 100 mm, then teach the camera"
+2,357,Dock leg in,no,shelf panel 98,2,M5,10,clear,5.5,through,,20,"open air under the panel, the head sits there",4.8,x 4833.5 y 2181.5; x 4893.5 y 2181.5,,,the dock is level within 0.3 mm from front to back
+3,283,Dock leg in 2,no,shelf panel 98,2,M5,10,clear,5.5,through,,20,"open air under the panel, the head sits there",4.8,x 4833.5 y 2652; x 4893.5 y 2652,,,the dock is level within 0.3 mm from front to back
+4,356,Dock leg out,no,shelf panel 99,2,M5,10,clear,5.5,through,,20,"open air under the panel, the head sits there",4.8,x 5068.5 y 2181.5; x 5148.5 y 2181.5,,,the dock is level within 0.3 mm from front to back
+5,292,Dock leg out 2,no,shelf panel 99,2,M5,10,clear,5.5,through,,20,"open air under the panel, the head sits there",4.8,x 5068.5 y 2652; x 5148.5 y 2652,,,the dock is level within 0.3 mm from front to back
+6,372,Puff valve,yes,Tool plate,2,M3,,thread,2.5,6.5,5.5,12,metal,1.0,across z at 12,x 18 to 33; y 380 to 425,0,hold a finger on the port: no air when it is shut
+7,371,Cutter air valve,yes,Tool plate,2,M3,,thread,2.5,6.5,5.5,12,metal,1.0,across z at 12,x 43 to 58; y 380 to 425,0,hold a finger on the port: no air when it is shut
 8,1,Housing left,no,shelf panel 98,3,M4,10,rivet nut,6,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",2.4,x 4626.5 y 2358; x 4626.5 y 2740; x 4626.5 y 2910,,,no light passes under the wall
 9,23,Housing right,no,shelf panel 101,3,M4,10,rivet nut,6,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",2.4,x 5951.5 y 2200; x 5951.5 y 2560; x 5951.5 y 2900,,,no light passes under the wall
 10,23,Housing back,no,shelf panel 98,2,M4,8,thread,3.3,8.9,7.5,20,"end bar, 20 mm of steel",2.8,x 4655 y 2942; x 4695 y 2942,,,no light passes under the wall
@@ -13,4 +13,4 @@ no,step,marked_from,bought,holes_in,how_many,screw,long_mm,hole,drill_mm,hole_de
 12,23,Housing front,no,shelf panel 99,2,M4,8,thread,3.3,8.4,7,20,"end bar, 20 mm of steel",2.8,x 4990 y 2160; x 5230 y 2160,,,all four hatches swing free and shut without a gap
 13,23,Housing front,no,shelf panel 100,2,M4,8,thread,3.3,8.4,7,20,"end bar, 20 mm of steel",2.8,x 5476 y 2160; x 5724 y 2160,,,all four hatches swing free and shut without a gap
 14,23,Housing front,no,shelf panel 101,1,M4,8,thread,3.3,8.4,7,20,"end bar, 20 mm of steel",2.8,x 5880 y 2160,,,all four hatches swing free and shut without a gap
-15,41,Fan shroud,no,Filter box,4,M3,,insert,4,6.7,,158,plastic,0.5,across y at 158,x 9 to 129; z 0.5 to 109.5,0,"no paper slips under the ring with the fan running, the wheel turns free"
+15,42,Fan shroud,no,Filter box,4,M3,,insert,4,6.7,,158,plastic,0.5,across y at 158,x 9 to 25; z 0.5 to 109.5,0,"no paper slips under the ring with the fan running, the wheel turns free"

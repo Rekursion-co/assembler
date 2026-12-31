@@ -1,31 +1,31 @@
 step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,key_reaches,key_way,in_the_way,held_by,comes_from,kg,note
-1,bench,lay down,Housing back left,"drawings.pdf, page 126",,,,,,,,,,,,4.17,
-2,bench,weld on,Chip lock plate,"drawings.pdf, page 135",,Housing back left,,,,,,,,Housing back left: welded,above,0.596,"welds.csv, line 14"
-3,bench,rivet on,Housing angle back,"drawings.pdf, page 151",,Housing back left,,,,,,,,Housing angle back: 3 blind rivets 3.2 x 8,above,0.195,"mark the holes of Housing angle back from the part itself, take it off again, drill: marked.csv, line 21"
-4,bench,mount,Housing splice left 2,"drawings.pdf, page 160",,Housing back left,3 x M3x8,415 417 419,1,hex key 2.5,yes,long arm in the screw,,,above,0.113,
-5,bench,mount,Housing splice left,"drawings.pdf, page 159",,Housing back left,3 x M3x8,409 411 413,1,hex key 2.5,yes,long arm in the screw,,,the front,0.162,
+1,bench,lay down,Housing back left,"drawings.pdf, page 124",,,,,,,,,,,,4.17,
+2,bench,weld on,Chip lock plate,"drawings.pdf, page 133",,Housing back left,,,,,,,,Housing back left: welded,above,0.596,"welds.csv, line 14"
+3,bench,rivet on,Housing angle back,"drawings.pdf, page 149",,Housing back left,,,,,,,,Housing angle back: 3 blind rivets 3.2 x 8,above,0.195,"mark the holes of Housing angle back from the part itself, take it off again, drill: marked.csv, line 21"
+4,bench,mount,Housing splice left 2,"drawings.pdf, page 158",,Housing back left,3 x M3x8,415 417 419,1,hex key 2.5,yes,long arm in the screw,,,above,0.113,
+5,bench,mount,Housing splice left,"drawings.pdf, page 157",,Housing back left,3 x M3x8,409 411 413,1,hex key 2.5,yes,long arm in the screw,,,the front,0.162,
 6,bench,mount,Rivets angle back,blind rivet 3.2x8,,Housing back left,,,,,,,,Housing back left: closed in its holes,the back,0.0027,
-7,cell,mount the group,Housing back left,"drawings.pdf, page 126",Chip lock plate + Housing angle back + Rivets angle back + Housing splice left + Housing splice left 2,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,5.24,"mark the holes of Housing angle back from the part itself, take it off again, drill: marked.csv, line 21"
-8,bench,lay down,Housing roof,"drawings.pdf, page 124",,,,,,,,,,,,9.39,
-9,bench,rivet on,Housing angle roof 4,"drawings.pdf, page 150",,Housing roof,,,,,,,,Housing angle roof 4: 3 blind rivets 3.2 x 6,the front,0.469,"mark the holes of Housing angle roof 4 from the part itself, take it off again, drill: marked.csv, line 20"
-10,bench,rivet on,Housing angle roof 3,"drawings.pdf, page 149",,Housing roof,,,,,,,,Housing angle roof 3: 3 blind rivets 3.2 x 6,the front,0.536,"mark the holes of Housing angle roof 3 from the part itself, take it off again, drill: marked.csv, line 19"
-11,bench,rivet on,Housing angle roof 2,"drawings.pdf, page 148",,Housing roof,,,,,,,,Housing angle roof 2: 3 blind rivets 3.2 x 6,the front,0.469,"mark the holes of Housing angle roof 2 from the part itself, take it off again, drill: marked.csv, line 18"
-12,bench,rivet on,Housing angle roof,"drawings.pdf, page 147",,Housing roof,,,,,,,,Housing angle roof: 3 blind rivets 3.2 x 6,the front,0.536,"mark the holes of Housing angle roof from the part itself, take it off again, drill: marked.csv, line 17"
+7,cell,mount the group,Housing back left,"drawings.pdf, page 124",Chip lock plate + Housing angle back + Rivets angle back + Housing splice left + Housing splice left 2,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,5.24,"mark the holes of Housing angle back from the part itself, take it off again, drill: marked.csv, line 21"
+8,bench,lay down,Housing roof,"drawings.pdf, page 122",,,,,,,,,,,,9.39,
+9,bench,rivet on,Housing angle roof 4,"drawings.pdf, page 148",,Housing roof,,,,,,,,Housing angle roof 4: 3 blind rivets 3.2 x 6,the front,0.469,"mark the holes of Housing angle roof 4 from the part itself, take it off again, drill: marked.csv, line 20"
+10,bench,rivet on,Housing angle roof 3,"drawings.pdf, page 147",,Housing roof,,,,,,,,Housing angle roof 3: 3 blind rivets 3.2 x 6,the front,0.536,"mark the holes of Housing angle roof 3 from the part itself, take it off again, drill: marked.csv, line 19"
+11,bench,rivet on,Housing angle roof 2,"drawings.pdf, page 146",,Housing roof,,,,,,,,Housing angle roof 2: 3 blind rivets 3.2 x 6,the front,0.469,"mark the holes of Housing angle roof 2 from the part itself, take it off again, drill: marked.csv, line 18"
+12,bench,rivet on,Housing angle roof,"drawings.pdf, page 145",,Housing roof,,,,,,,,Housing angle roof: 3 blind rivets 3.2 x 6,the front,0.536,"mark the holes of Housing angle roof from the part itself, take it off again, drill: marked.csv, line 17"
 13,bench,mount,Rivets angle roof 4,blind rivet 3.2x6,,Housing roof,,,,,,,,Housing roof: closed in its holes,above,0.0024,
 14,bench,mount,Rivets angle roof 3,blind rivet 3.2x6,,Housing roof,,,,,,,,Housing roof: closed in its holes,above,0.0024,
 15,bench,mount,Rivets angle roof 2,blind rivet 3.2x6,,Housing roof,,,,,,,,Housing roof: closed in its holes,above,0.0024,
 16,bench,mount,Rivets angle roof,blind rivet 3.2x6,,Housing roof,,,,,,,,Housing roof: closed in its holes,above,0.0024,
-17,cell,mount the group,Housing roof,"drawings.pdf, page 124",Housing angle roof + Rivets angle roof + Housing angle roof 2 + Rivets angle roof 2 + Housing angle roof 3 + Rivets angle roof 3 + Housing angle roof 4 + Rivets angle roof 4,floor,,,,,,,,floor: 3 M5 into threads cut through the wall of the frame; floor: 2 M5 into threads cut through the wall of the frame,below,11.4,"mark the holes of Housing angle roof from the part itself, take it off again, drill: marked.csv, line 17. mark the holes of Housing angle roof 2 from the part itself, take it off again, drill: marked.csv, line 18. mark the holes of Housing angle roof 3 from the part itself, take it off again, drill: marked.csv, line 19. mark the holes of Housing angle roof 4 from the part itself, take it off again, drill: marked.csv, line 20"
-18,bench,lay down,Chip rack,"drawings.pdf, page 101",,,,,,,,,,,,8.5,
-19,bench,weld on,Chip rack foot,"drawings.pdf, page 102",,Chip rack,,,,,,,,Chip rack foot: welded,above,0.57,"mark the holes of Chip rack foot from the part itself, take it off again, drill: marked.csv, line 6. welds.csv, line 5"
-20,bench,weld on,Chip rack shelf,"drawings.pdf, page 103",,Chip rack,,,,,,,,Chip rack: welded,above,2.71,"welds.csv, line 6"
-21,cell,mount the group,Chip rack,"drawings.pdf, page 101",Chip rack foot + Chip rack shelf,floor,,,,,,,,floor: two anchors M8,the front,11.8,"mark the holes of Chip rack foot from the part itself, take it off again, drill: marked.csv, line 6"
+17,cell,mount the group,Housing roof,"drawings.pdf, page 122",Housing angle roof + Rivets angle roof + Housing angle roof 2 + Rivets angle roof 2 + Housing angle roof 3 + Rivets angle roof 3 + Housing angle roof 4 + Rivets angle roof 4,floor,,,,,,,,floor: 3 M5 into threads cut through the wall of the frame; floor: 2 M5 into threads cut through the wall of the frame,below,11.4,"mark the holes of Housing angle roof from the part itself, take it off again, drill: marked.csv, line 17. mark the holes of Housing angle roof 2 from the part itself, take it off again, drill: marked.csv, line 18. mark the holes of Housing angle roof 3 from the part itself, take it off again, drill: marked.csv, line 19. mark the holes of Housing angle roof 4 from the part itself, take it off again, drill: marked.csv, line 20"
+18,bench,lay down,Chip rack,"drawings.pdf, page 99",,,,,,,,,,,,8.5,
+19,bench,weld on,Chip rack foot,"drawings.pdf, page 100",,Chip rack,,,,,,,,Chip rack foot: welded,above,0.57,"mark the holes of Chip rack foot from the part itself, take it off again, drill: marked.csv, line 6. welds.csv, line 5"
+20,bench,weld on,Chip rack shelf,"drawings.pdf, page 101",,Chip rack,,,,,,,,Chip rack: welded,above,2.71,"welds.csv, line 6"
+21,cell,mount the group,Chip rack,"drawings.pdf, page 99",Chip rack foot + Chip rack shelf,floor,,,,,,,,floor: two anchors M8,the front,11.8,"mark the holes of Chip rack foot from the part itself, take it off again, drill: marked.csv, line 6"
 22,cell,mount,Levelling foot 4,levelling foot M16,,floor,,,,,,,,floor: stands on it,above,0.3,
 23,cell,mount,Levelling foot 3,levelling foot M16,,floor,,,,,,,,floor: stands on it,above,0.3,
 24,cell,mount,Levelling foot 2,levelling foot M16,,floor,,,,,,,,floor: stands on it,above,0.3,
 25,cell,mount,Levelling foot,levelling foot M16,,floor,,,,,,,,floor: stands on it,above,0.3,
-26,bench,set in the mould,Tie rod anchor 2,"drawings.pdf, page 163",,,,,,,,,,,,0.769,measure its place before anything is poured
-27,bench,set in the mould,Tie rod anchor,"drawings.pdf, page 163",,,,,,,,,,,,0.769,measure its place before anything is poured
+26,bench,set in the mould,Tie rod anchor 2,"drawings.pdf, page 161",,,,,,,,,,,,0.769,measure its place before anything is poured
+27,bench,set in the mould,Tie rod anchor,"drawings.pdf, page 161",,,,,,,,,,,,0.769,measure its place before anything is poured
 28,bench,set in the mould,Foot nut 4,long nut M16,,,,,,,,,,,,0.12,measure its place before anything is poured
 29,bench,set in the mould,Foot nut 3,long nut M16,,,,,,,,,,,,0.12,measure its place before anything is poured
 30,bench,set in the mould,Foot nut 2,long nut M16,,,,,,,,,,,,0.12,measure its place before anything is poured
@@ -48,17 +48,17 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 47,bench,mount,Tie rod 2,tie rod M16,,Beam + Tie rod anchor,,,,,,,,"Tie rod 2: its nut with 120 Nm, oiled above and below: 43 kN; Tie rod anchor: thread M16, 25 mm deep",above,1.2,
 48,bench,mount,Tie rod,tie rod M16,,Beam + Tie rod anchor,,,,,,,,"Tie rod: its nut with 120 Nm, oiled above and below: 43 kN; Tie rod anchor: thread M16, 25 mm deep",above,1.2,
 49,cell,mount the group,Bed,"drawings.pdf, page 1",Y rail seat + Y rail seat 2 + Y drive seat + Leg left + Leg filling left + Leg right + Leg filling right + Beam + Beam filling + Tie rod + Tie rod 2 + Tie rod 3 + Tie rod 4 + Tie rod anchor + Tie rod anchor 2 + Foot nut + Foot nut 2 + Foot nut 3 + Foot nut 4,Levelling foot + Levelling foot 2 + Levelling foot 3 + Levelling foot 4,,,,,,,,"Foot nut: thread M16, 24 mm deep at least, and a lock nut below; Levelling foot: stands on it; Foot nut 2: thread M16, 24 mm deep at least, and a lock nut below; Levelling foot 2: stands on it; Foot nut 3: thread M16, 24 mm deep at least, and a lock nut below; Levelling foot 3: stands on it; Foot nut 4: thread M16, 24 mm deep at least, and a lock nut below; Levelling foot 4: stands on it",the right,253,"heavy, two people or a hoist"
-50,bench,lay down,Suction case,"drawings.pdf, page 109",,,,,,,,,,,,2.55,
-51,bench,lay down,Suction motor plate,"drawings.pdf, page 112",,,,,,,,,,,,0.868,
+50,bench,lay down,Suction case,"drawings.pdf, page 107",,,,,,,,,,,,2.55,
+51,bench,lay down,Suction motor plate,"drawings.pdf, page 110",,,,,,,,,,,,0.868,
 52,bench,mount,Suction motor,M60F,,Suction motor plate,4 x M4x10,352 353 354 355,2.4,hex key 3,yes,short arm in the screw,,,the front,0.97,
-53,bench,glue in,Suction wheel,"drawings.pdf, page 113",,Suction motor,,,,,,,,"Suction motor: glued with retaining compound on the shaft, bore 14 H7/h6",the back,0.24,
-54,bench,mount the group,Suction motor plate,"drawings.pdf, page 112",Suction motor + Suction wheel,Suction case,4 x M4x10,348 349 350 351,2.4,hex key 3,yes,long arm in the screw,,,the back,2.08,
+53,bench,glue in,Suction wheel,"drawings.pdf, page 111",,Suction motor,,,,,,,,"Suction motor: glued with retaining compound on the shaft, bore 14 H7/h6",the back,0.24,
+54,bench,mount the group,Suction motor plate,"drawings.pdf, page 110",Suction motor + Suction wheel,Suction case,4 x M4x10,348 349 350 351,2.4,hex key 3,yes,long arm in the screw,,,the back,2.08,
 55,bench,mount,Suction nut 3,rivet nut M5,,Suction case,,,,,,,,Suction case: squeezed into its hole of 7 mm,the front,0.004,
-56,bench,rivet on,Suction inlet,"drawings.pdf, page 111",,Suction case,,,,,,,,Suction inlet: 3 blind rivets 3.2 x 8,the back,0.157,
+56,bench,rivet on,Suction inlet,"drawings.pdf, page 109",,Suction case,,,,,,,,Suction inlet: 3 blind rivets 3.2 x 8,the back,0.157,
 57,bench,mount,Suction filter,filter panel,,Suction case,,,,,,,,Suction case: slides in from the hatch,the back,0.8,
-58,bench,mount,Suction lid,"drawings.pdf, page 110",,Suction case,,,,,,,,"Suction case: snaps into it with its two folded sides, felt between",the back,0.535,
-59,cell,mount the group,Suction case,"drawings.pdf, page 109",Suction nut 3 + Suction lid + Suction filter + Suction inlet + Suction motor plate + Suction motor + Suction wheel,Chip rack,1 x M5x16,346,4.8,hex key 4,yes,long arm in the screw,,,below,6.12,
-60,cell,weld on,Chip inlet,"drawings.pdf, page 104",,Chip rack,,,,,,,,Chip rack: welded,the front,0.0763,"welds.csv, line 7"
+58,bench,mount,Suction lid,"drawings.pdf, page 108",,Suction case,,,,,,,,"Suction case: snaps into it with its two folded sides, felt between",the back,0.535,
+59,cell,mount the group,Suction case,"drawings.pdf, page 107",Suction nut 3 + Suction lid + Suction filter + Suction inlet + Suction motor plate + Suction motor + Suction wheel,Chip rack,1 x M5x16,346,4.8,hex key 4,yes,long arm in the screw,,,below,6.12,
+60,cell,weld on,Chip inlet,"drawings.pdf, page 102",,Chip rack,,,,,,,,Chip rack: welded,the front,0.0763,"welds.csv, line 7"
 61,cell,glue in,Chip bin felt,felt strip,,Suction case,,,,,,,,Suction case: glued,the front,0.02,
 62,bench,lay down,Y drive block,"drawings.pdf, page 43",,,,,,,,,,,,0.326,
 63,bench,lay down,Y motor plate,"drawings.pdf, page 44",,,,,,,,,,,,0.0809,
@@ -113,7 +113,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 112,bench,mount the group,Lift motor,M42B,Lift coupling,Lift motor stand,4 x M3x10,266 267 268 269,1,hex key 2.5,yes,short arm in the screw,,,above,0.57,
 113,cell,mount the group,Lift motor stand,"drawings.pdf, page 80",Lift motor bracket + Lift screw + Lift bearing + Lift nut ring + Lift motor + Lift coupling,Lift bracket rib,2 x M5x30,261 262,5.5,hex key 4,yes,long arm in the screw,,,the right,1.45,
 114,bench,lay down,Supply tray,"drawings.pdf, page 90",,,,,,,,,,,,3.19,
-115,bench,mount,Valve foot,"drawings.pdf, page 140",,Supply tray,1 x M5x16,401,4.8,hex key 4,yes,long arm in the screw,,,above,0.119,
+115,bench,mount,Valve foot,"drawings.pdf, page 138",,Supply tray,1 x M5x16,401,4.8,hex key 4,yes,long arm in the screw,,,above,0.119,
 116,bench,mount,Tank insert 2,brass insert M4,,Supply tray,1 x M4x10,322,2.4,hex key 3,yes,long arm in the screw,,,above,0.001,
 117,bench,mount,Tank insert,brass insert M4,,Supply tray,1 x M4x10,321,2.4,hex key 3,yes,long arm in the screw,,,above,0.001,
 118,bench,mount,Air inlet foot,"drawings.pdf, page 91",,Supply tray,2 x M5x12,317 318,4.8,hex key 4,yes,long arm in the screw,,,above,0.166,
@@ -124,10 +124,10 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 123,cell,mount,Tank insert 6,brass insert M4,,Water tank,,,,,,,,Water tank: melted into its hole of 5.6 mm,the front,0.001,
 124,cell,mount,Radiator bracket 2,"drawings.pdf, page 94",,Tank insert 6,1 x M4x8,327,2.4,hex key 3,yes,long arm in the screw,,,above,0.0154,
 125,cell,mount,Radiator,radiator 120 mm,,Radiator bracket 2,1 x M3x8,328,1,hex key 2.5,yes,long arm in the screw,,,above,0.5,
-126,bench,lay down,Fan shroud,"drawings.pdf, page 95",,,,,,,,,,,,0,
+126,bench,lay down,Fan shroud,"drawings.pdf, page 95",,,,,,,,,,,,0.05,
 127,bench,mount,Radiator fan,M36F,,Fan shroud,4 x M3x8,333 334 335 336,1,hex key 2.5,yes,long arm in the screw,,,the back,0.13,
 128,bench,mount,Radiator fan wheel,"drawings.pdf, page 96",,Radiator fan,,,,,,,,Radiator fan: pushed on the shaft with retaining compound,the front,0.029,
-129,cell,mount the group,Fan shroud,"drawings.pdf, page 95",Radiator fan + Radiator fan wheel,Radiator,4 x M3x10,329 330 331 332,1,hex key 2.5,yes,long arm in the screw,,,above,0.159,
+129,cell,mount the group,Fan shroud,"drawings.pdf, page 95",Radiator fan + Radiator fan wheel,Radiator,4 x M3x10,329 330 331 332,1,hex key 2.5,yes,long arm in the screw,,,above,0.209,
 130,cell,mount,Disc arm,"drawings.pdf, page 67",,Beam,4 x M5x20,215 216 217 218,5.5,hex key 4,yes,long arm in the screw,,,above,1.07,
 131,bench,lay down,Disc gearbox,planetary gearbox 10:1,,,,,,,,,,,,0.25,
 132,bench,press in,Disc hub,"drawings.pdf, page 68",,Disc gearbox,,,,,,,,"Disc gearbox: on its shaft of 8 mm, bore H7/h6, two set screws press on it",below,0.259,
@@ -158,19 +158,19 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 157,bench,mount,Tool clip 2,tool clip ISO 20,,Tool disc,,,,,,,,"Tool disc: in its round pocket, two button heads clamp it there",above,0.02,
 158,bench,mount,Clip screws 2,screw M3x16,,Tool clip 2 + Tool disc,,,,,,,,"Tool clip 2: their heads clamp it; Tool disc: thread M3, a drop of thread lock of low strength",,0.002,"no straight way in along x, y or z: Tool disc and Tool clip 2 in the way, turn or tilt it"
 159,cell,mount the group,Tool disc,"drawings.pdf, page 69",Tool clip 2 + Clip screws 2 + Tool clip 3 + Clip screws 3 + Tool clip 4 + Clip screws 4 + Tool clip 6 + Clip screws 6 + Tool clip 7 + Clip screws 7 + Tool clip 8 + Clip screws 8 + Tool clip 10 + Clip screws 10 + Tool clip 11 + Clip screws 11 + Tool clip 12 + Clip screws 12 + Tool clip 14 + Clip screws 14 + Tool clip 15 + Clip screws 15 + Tool clip 16 + Clip screws 16,Disc hub,4 x M5x25,223 224 225 226,4.8,hex key 4,yes,long arm in the screw,,,the right,1.83,
-160,bench,lay down,Cabinet foot,"drawings.pdf, page 117",,,,,,,,,,,,1.8,"mark the holes of Cabinet foot from the part itself, take it off again, drill: marked.csv, line 8"
-161,bench,weld on,Cabinet foot side 2,"drawings.pdf, page 119",,Cabinet foot,,,,,,,,Cabinet foot: welded,above,1.28,"welds.csv, line 10"
-162,bench,weld on,Cabinet foot side,"drawings.pdf, page 118",,Cabinet foot,,,,,,,,Cabinet foot: welded,above,1.28,"welds.csv, line 9"
-163,bench,weld on,Cabinet foot end 2,"drawings.pdf, page 120",,Cabinet foot side 2,,,,,,,,Cabinet foot side 2: welded,above,0.185,"welds.csv, line 12"
-164,bench,weld on,Cabinet foot end,"drawings.pdf, page 120",,Cabinet foot side 2,,,,,,,,Cabinet foot side 2: welded,above,0.185,"welds.csv, line 11"
-165,cell,mount the group,Cabinet foot,"drawings.pdf, page 117",Cabinet foot side + Cabinet foot side 2 + Cabinet foot end + Cabinet foot end 2,floor,,,,,,,,floor: four anchors M8,above,4.74,"mark the holes of Cabinet foot from the part itself, take it off again, drill: marked.csv, line 8"
-166,cell,rivet on,Suction outlet,"drawings.pdf, page 115",,Suction case,,,,,,,,Suction case: 8 blind rivets 3.2 x 6,the left,0.458,
-167,cell,rivet on,Housing angle back 2,"drawings.pdf, page 152",,Housing back left + floor,,,,,,,,Housing angle back 2: 2 blind rivets 3.2 x 8; floor: 1 M5 into threads cut through the wall of the frame,the front,0.0458,"mark the holes of Housing angle back 2 from the part itself, take it off again, drill: marked.csv, line 22"
-168,bench,lay down,Cabinet,"drawings.pdf, page 116",,,,,,,,,,,,10.1,
+160,bench,lay down,Cabinet foot,"drawings.pdf, page 115",,,,,,,,,,,,1.8,"mark the holes of Cabinet foot from the part itself, take it off again, drill: marked.csv, line 8"
+161,bench,weld on,Cabinet foot side 2,"drawings.pdf, page 117",,Cabinet foot,,,,,,,,Cabinet foot: welded,above,1.28,"welds.csv, line 10"
+162,bench,weld on,Cabinet foot side,"drawings.pdf, page 116",,Cabinet foot,,,,,,,,Cabinet foot: welded,above,1.28,"welds.csv, line 9"
+163,bench,weld on,Cabinet foot end 2,"drawings.pdf, page 118",,Cabinet foot side 2,,,,,,,,Cabinet foot side 2: welded,above,0.185,"welds.csv, line 12"
+164,bench,weld on,Cabinet foot end,"drawings.pdf, page 118",,Cabinet foot side 2,,,,,,,,Cabinet foot side 2: welded,above,0.185,"welds.csv, line 11"
+165,cell,mount the group,Cabinet foot,"drawings.pdf, page 115",Cabinet foot side + Cabinet foot side 2 + Cabinet foot end + Cabinet foot end 2,floor,,,,,,,,floor: four anchors M8,above,4.74,"mark the holes of Cabinet foot from the part itself, take it off again, drill: marked.csv, line 8"
+166,cell,rivet on,Suction outlet,"drawings.pdf, page 113",,Suction case,,,,,,,,Suction case: 8 blind rivets 3.2 x 6,the left,0.458,
+167,cell,rivet on,Housing angle back 2,"drawings.pdf, page 150",,Housing back left + floor,,,,,,,,Housing angle back 2: 2 blind rivets 3.2 x 8; floor: 1 M5 into threads cut through the wall of the frame,the front,0.0458,"mark the holes of Housing angle back 2 from the part itself, take it off again, drill: marked.csv, line 22"
+168,bench,lay down,Cabinet,"drawings.pdf, page 114",,,,,,,,,,,,10.1,
 169,bench,glue in,Cabinet seal,sealing strip 9x3,,Cabinet,,,,,,,,"Cabinet: glued on its rim, pressed from 3 to 1 mm by the lid",above,0.02,
-170,bench,weld on,Cabinet strip 2,"drawings.pdf, page 166",,Cabinet,,,,,,,,Cabinet: welded,the front,0.438,"welds.csv, line 16"
-171,bench,weld on,Cabinet strip,"drawings.pdf, page 166",,Cabinet,,,,,,,,Cabinet: welded,the front,0.438,"welds.csv, line 15"
-172,cell,mount the group,Cabinet,"drawings.pdf, page 116",Cabinet seal + Cabinet strip + Cabinet strip 2,Cabinet foot side + Cabinet foot side 2,,,,,,,,Cabinet foot side: rolls out to the back on two rails; Cabinet foot side 2: rolls out to the back on two rails,the back,11,
+170,bench,weld on,Cabinet strip 2,"drawings.pdf, page 164",,Cabinet,,,,,,,,Cabinet: welded,the front,0.438,"welds.csv, line 16"
+171,bench,weld on,Cabinet strip,"drawings.pdf, page 164",,Cabinet,,,,,,,,Cabinet: welded,the front,0.438,"welds.csv, line 15"
+172,cell,mount the group,Cabinet,"drawings.pdf, page 114",Cabinet seal + Cabinet strip + Cabinet strip 2,Cabinet foot side + Cabinet foot side 2,,,,,,,,Cabinet foot side: rolls out to the back on two rails; Cabinet foot side 2: rolls out to the back on two rails,the back,11,
 173,cell,mount,Cabinet nut 3,rivet nut M4,,Cabinet,,,,,,,,Cabinet: squeezed into its hole of 6 mm,the right,0.002,
 174,cell,mount,Cabinet nut 2,rivet nut M4,,Cabinet,,,,,,,,Cabinet: squeezed into its hole of 6 mm,the right,0.002,
 175,cell,mount,Cabinet nut,rivet nut M4,,Cabinet,,,,,,,,Cabinet: squeezed into its hole of 6 mm,the right,0.002,
@@ -180,15 +180,15 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 179,cell,mount,Cabinet nut 5,rivet nut M4,,Cabinet,,,,,,,,Cabinet: squeezed into its hole of 6 mm,the right,0.002,
 180,cell,mount,Cabinet nut 4,rivet nut M4,,Cabinet,,,,,,,,Cabinet: squeezed into its hole of 6 mm,the right,0.002,
 181,cell,mount,Rivets inlet,blind rivet 3.2x8,,Suction case,,,,,,,,Suction case: closed in its holes,the left,0.0027,
-182,cell,mount,Cabinet lid,"drawings.pdf, page 164",,Cabinet nut + Cabinet nut 2 + Cabinet nut 3 + Cabinet nut 4 + Cabinet nut 5 + Cabinet nut 6 + Cabinet nut 7 + Cabinet nut 8,8 x M4x10,433 434 435 436 437 438 439 440,2.4,hex key 3,yes,"long arm in the screw, short arm in the screw",,,the right,6,
-183,bench,lay down,Chip bin slide,"drawings.pdf, page 108",,,,,,,,,,,,0.195,
-184,bench,lay down,Chip bin guide,"drawings.pdf, page 107",,,,,,,,,,,,0.0212,
-185,bench,weld on,Chip bin lid,"drawings.pdf, page 106",,Chip bin guide,,,,,,,,Chip bin lid: spot welded,the front,0.695,"welds.csv, line 8"
-186,bench,mount the group,Chip bin guide,"drawings.pdf, page 107",Chip bin lid,Chip bin slide,,,,,,,,"Chip bin guide: slides in it, under the felt",below,0.716,
+182,cell,mount,Cabinet lid,"drawings.pdf, page 162",,Cabinet nut + Cabinet nut 2 + Cabinet nut 3 + Cabinet nut 4 + Cabinet nut 5 + Cabinet nut 6 + Cabinet nut 7 + Cabinet nut 8,8 x M4x10,433 434 435 436 437 438 439 440,2.4,hex key 3,yes,"long arm in the screw, short arm in the screw",,,the right,6,
+183,bench,lay down,Chip bin slide,"drawings.pdf, page 106",,,,,,,,,,,,0.195,
+184,bench,lay down,Chip bin guide,"drawings.pdf, page 105",,,,,,,,,,,,0.0212,
+185,bench,weld on,Chip bin lid,"drawings.pdf, page 104",,Chip bin guide,,,,,,,,Chip bin lid: spot welded,the front,0.695,"welds.csv, line 8"
+186,bench,mount the group,Chip bin guide,"drawings.pdf, page 105",Chip bin lid,Chip bin slide,,,,,,,,"Chip bin guide: slides in it, under the felt",below,0.716,
 187,bench,rivet on,Chip bin strap,strap loop,,Chip bin slide,,,,,,,,Chip bin strap: 2 blind rivets 3.2 x 6,above,0.02,
 188,bench,mount,Rivets strap,blind rivet 3.2x6,,Chip bin slide,,,,,,,,Chip bin slide: closed in its holes,the front,0.0016,
-189,bench,mount,Chip bin,"drawings.pdf, page 100",,Chip bin lid,,,,,,,,Chip bin: lies in it with its edge,below,4.2,
-190,cell,mount the group,Chip bin slide,"drawings.pdf, page 108",Chip bin + Chip bin lid + Chip bin guide + Chip bin strap + Rivets strap,Chip rack shelf,,,,,,,,Chip rack shelf: slides on it,the back,5.13,
+189,bench,mount,Chip bin,"drawings.pdf, page 98",,Chip bin lid,,,,,,,,Chip bin: lies in it with its edge,below,4.2,
+190,cell,mount the group,Chip bin slide,"drawings.pdf, page 106",Chip bin + Chip bin lid + Chip bin guide + Chip bin strap + Rivets strap,Chip rack shelf,,,,,,,,Chip rack shelf: slides on it,the back,5.13,
 191,cell,mount,Y rail 2,rail HGR20,,Y rail seat 2,9 x M5x16,10 11 12 13 14 15 16 17 18,5.5,hex key 4,yes,"long arm in the screw, short arm in the screw",,,above,1.17,
 192,cell,mount,Y rail,rail HGR20,,Y rail seat,9 x M5x16,1 2 3 4 5 6 7 8 9,5.5,hex key 4,yes,"long arm in the screw, short arm in the screw",,,above,1.17,
 193,bench,lay down,Table plate,"drawings.pdf, page 48",,,,,,,,,,,,7.42,
@@ -288,41 +288,41 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 287,bench,press in,Cylinder wall,"drawings.pdf, page 37",,Cylinder floor,,,,,,,,"Cylinder floor: pressed on it by the lid, a film of silicone between",above,0.107,
 288,bench,mount,Spindle clamp,"drawings.pdf, page 42",,Spindle,2 x M5x16,129 130,4.8,hex key 4,yes,long arm in the screw,,Spindle clamp: clamped round,below,0.872,
 289,cell,mount the group,Spindle,"drawings.pdf, page 24",Spindle nut + Spindle shaft + Spindle bearing + Spindle bearing 2 + Spindle bearing 3 + Spindle spacer inner + Spindle spacer outer + Spindle spacer front + Spindle spacer front inner + Spindle shaft nut + Water sleeve + Spindle motor + Spindle magnets + Spindle back plate + Spindle tube + Spindle rear bearing + Spindle rear bearing 2 + Spindle spring ring + Spindle sensor + Disc springs + Drawbar + Cylinder floor + Cylinder wall + Piston + Spindle connections + Plug band + Spindle clamp,Z slide,2 x M6x80,127 128,8.2,hex key 5,yes,long arm in the screw,,,the front,7.8,
-290,cell,mount,Housing strip low,"drawings.pdf, page 156",,floor,,,,,,,,floor: 1 M5 into threads cut through the wall of the frame,above,0.0477,"mark the holes of Housing strip low from the part itself, take it off again, drill: marked.csv, line 26"
-291,bench,lay down,Housing left,"drawings.pdf, page 122",,,,,,,,,,,,7.07,
-292,bench,mount,Cable bar,"drawings.pdf, page 139",,Housing left,2 x M3x10,397 398,1,hex key 2.5,yes,long arm in the screw,,,above,0.0367,
-293,bench,mount,Cable bar 2,"drawings.pdf, page 139",,Housing left,2 x M3x10,399 400,1,hex key 2.5,yes,long arm in the screw,,,above,0.0367,
-294,cell,mount the group,Housing left,"drawings.pdf, page 122",Cable bar + Cable bar 2,Housing strip low,,,,,,,,Housing strip low: 2 blind rivets 3.2 x 6,the front,7.14,
-295,cell,mount,Housing angle front 2,"drawings.pdf, page 142",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,0.471,"mark the holes of Housing angle front 2 from the part itself, take it off again, drill: marked.csv, line 12"
-296,bench,lay down,Housing front,"drawings.pdf, page 121",,,,,,,,,,,,10.9,
+290,cell,mount,Housing strip low,"drawings.pdf, page 154",,floor,,,,,,,,floor: 1 M5 into threads cut through the wall of the frame,above,0.0477,"mark the holes of Housing strip low from the part itself, take it off again, drill: marked.csv, line 26"
+291,bench,lay down,Housing left,"drawings.pdf, page 120",,,,,,,,,,,,7.07,
+292,bench,mount,Cable bar,"drawings.pdf, page 137",,Housing left,2 x M3x10,397 398,1,hex key 2.5,yes,long arm in the screw,,,above,0.0367,
+293,bench,mount,Cable bar 2,"drawings.pdf, page 137",,Housing left,2 x M3x10,399 400,1,hex key 2.5,yes,long arm in the screw,,,above,0.0367,
+294,cell,mount the group,Housing left,"drawings.pdf, page 120",Cable bar + Cable bar 2,Housing strip low,,,,,,,,Housing strip low: 2 blind rivets 3.2 x 6,the front,7.14,
+295,cell,mount,Housing angle front 2,"drawings.pdf, page 140",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,0.471,"mark the holes of Housing angle front 2 from the part itself, take it off again, drill: marked.csv, line 12"
+296,bench,lay down,Housing front,"drawings.pdf, page 119",,,,,,,,,,,,10.9,
 297,bench,glue in,Probe,receiver of the infrared touch probe,,Housing front,,,,,,,,"Housing front: contact glue, on a strip of felt 1 mm",above,0.08,
-298,cell,mount the group,Housing front,"drawings.pdf, page 121",Probe,Housing angle front 2,,,,,,,,Housing angle front 2: 3 blind rivets 3.2 x 6,the right,11,
-299,bench,lay down,Pivot block,"drawings.pdf, page 133",,,,,,,,,,,,0.0222,
+298,cell,mount the group,Housing front,"drawings.pdf, page 119",Probe,Housing angle front 2,,,,,,,,Housing angle front 2: 3 blind rivets 3.2 x 6,the right,11,
+299,bench,lay down,Pivot block,"drawings.pdf, page 131",,,,,,,,,,,,0.0222,
 300,bench,press in,Pivot pin,dowel pin 5x32,,Pivot block,,,,,,,,Pivot block: pressed in,above,0.0049,
-301,cell,mount the group,Pivot block,"drawings.pdf, page 133",Pivot pin,Housing back left,2 x M4x12,381 383,2.4,hex key 3,yes,long arm in the screw,,,the right,0.0271,
+301,cell,mount the group,Pivot block,"drawings.pdf, page 131",Pivot pin,Housing back left,2 x M4x12,381 383,2.4,hex key 3,yes,long arm in the screw,,,the right,0.0271,
 302,bench,lay down,Chip hatch,polycarbonate,,,,,,,,,,,,1.6,
-303,bench,mount,Pivot ear 2,"drawings.pdf, page 134",,Chip hatch,2 x M4x16,386 388,2.4,hex key 3,yes,long arm in the screw,,,above,0.0304,
-304,bench,mount,Pivot ear,"drawings.pdf, page 134",,Chip hatch,2 x M4x16,382 384,2.4,hex key 3,yes,short arm in the screw,,,above,0.0304,
+303,bench,mount,Pivot ear 2,"drawings.pdf, page 132",,Chip hatch,2 x M4x16,386 388,2.4,hex key 3,yes,long arm in the screw,,,above,0.0304,
+304,bench,mount,Pivot ear,"drawings.pdf, page 132",,Chip hatch,2 x M4x16,382 384,2.4,hex key 3,yes,short arm in the screw,,,above,0.0304,
 305,cell,mount the group,Chip hatch,polycarbonate,Pivot ear + Pivot ear 2,Pivot pin,,,,,,,,Pivot pin: turns on it,below,1.66,
-306,bench,lay down,Pivot block 2,"drawings.pdf, page 133",,,,,,,,,,,,0.0222,
+306,bench,lay down,Pivot block 2,"drawings.pdf, page 131",,,,,,,,,,,,0.0222,
 307,bench,press in,Pivot pin 2,dowel pin 5x32,,Pivot block 2,,,,,,,,Pivot block 2: pressed in,above,0.0049,
-308,cell,mount the group,Pivot block 2,"drawings.pdf, page 133",Pivot pin 2,Housing back left + Pivot ear 2,2 x M4x12,385 387,2.4,hex key 3,yes,long arm in the screw,,Pivot pin 2: turns on it,below,0.0271,
+308,cell,mount the group,Pivot block 2,"drawings.pdf, page 131",Pivot pin 2,Housing back left + Pivot ear 2,2 x M4x12,385 387,2.4,hex key 3,yes,long arm in the screw,,Pivot pin 2: turns on it,below,0.0271,
 309,cell,mount,Tank insert 9,brass insert M4,,Water tank,,,,,,,,Water tank: melted into its hole of 5.6 mm,above,0.001,
 310,cell,mount,Tank insert 8,brass insert M4,,Water tank,,,,,,,,Water tank: melted into its hole of 5.6 mm,above,0.001,
 311,cell,mount,Tank insert 7,brass insert M4,,Water tank,,,,,,,,Water tank: melted into its hole of 5.6 mm,above,0.001,
-312,bench,lay down,Pump plate,"drawings.pdf, page 99",,,,,,,,,,,,0.0543,
+312,bench,lay down,Pump plate,"drawings.pdf, page 97",,,,,,,,,,,,0.0543,
 313,bench,mount,Water pump,M36A,,Pump plate,4 x M4x12,337 338 339 340,2.4,hex key 3,yes,short arm in the screw,,,above,0.29,
-314,cell,mount the group,Pump plate,"drawings.pdf, page 99",Water pump,Tank insert 7 + Tank insert 8 + Tank insert 9,3 x M4x8,341 342 343,2.4,hex key 3,yes,long arm in the screw,,,above,0.344,
-315,cell,mount,Housing back high,"drawings.pdf, page 129",,Housing splice left,3 x M3x8,410 412 414,1,hex key 2.5,yes,long arm in the screw,,,the back,4.34,
-316,cell,mount,Hinge bar 2,"drawings.pdf, page 130",,Housing back high,2 x M4x10,365 366,2.4,hex key 3,yes,long arm in the screw,,,above,0.0261,
+314,cell,mount the group,Pump plate,"drawings.pdf, page 97",Water pump,Tank insert 7 + Tank insert 8 + Tank insert 9,3 x M4x8,341 342 343,2.4,hex key 3,yes,long arm in the screw,,,above,0.344,
+315,cell,mount,Housing back high,"drawings.pdf, page 127",,Housing splice left,3 x M3x8,410 412 414,1,hex key 2.5,yes,long arm in the screw,,,the back,4.34,
+316,cell,mount,Hinge bar 2,"drawings.pdf, page 128",,Housing back high,2 x M4x10,365 366,2.4,hex key 3,yes,long arm in the screw,,,above,0.0261,
 317,cell,mount,Hatch hinge 2,hatch hinge,,Hinge bar 2,3 x M3x8,367 369 371,1,hex key 2.5,yes,long arm in the screw,,,above,0.05,
 318,cell,mount,Hatch hinge leaf 2,S275,,Hatch hinge 2,,,,,,,,Hatch hinge 2: turns on the wire of the hinge,the front,0.02,
 319,cell,mount,Pallet hatch,polycarbonate,,Hatch hinge leaf 2,,,,,,,,,below,0.622,"only put in place, M3x12 hold it as soon as Hatch hinge leaf and Hinge nut is there"
 320,cell,mount,Hinge nut 6,lock nut M3,,Pallet hatch + Hatch hinge leaf 2,1 x M3x12,372,1,hex key 2.5,yes,long arm in the screw,,Pallet hatch: pulled against it,the front,0.0004,
-321,bench,lay down,Housing back low,"drawings.pdf, page 128",,,,,,,,,,,,3.22,
-322,bench,weld on,Pallet lock plate,"drawings.pdf, page 131",,Housing back low,,,,,,,,Housing back low: welded,above,0.522,"welds.csv, line 13"
-323,cell,mount the group,Housing back low,"drawings.pdf, page 128",Pallet lock plate,Housing splice left 2,3 x M3x8,416 418 420,1,hex key 2.5,yes,long arm in the screw,,,below,3.74,
-324,cell,mount,Housing angle back 4,"drawings.pdf, page 154",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,above,0.127,"mark the holes of Housing angle back 4 from the part itself, take it off again, drill: marked.csv, line 24"
+321,bench,lay down,Housing back low,"drawings.pdf, page 126",,,,,,,,,,,,3.22,
+322,bench,weld on,Pallet lock plate,"drawings.pdf, page 129",,Housing back low,,,,,,,,Housing back low: welded,above,0.522,"welds.csv, line 13"
+323,cell,mount the group,Housing back low,"drawings.pdf, page 126",Pallet lock plate,Housing splice left 2,3 x M3x8,416 418 420,1,hex key 2.5,yes,long arm in the screw,,,below,3.74,
+324,cell,mount,Housing angle back 4,"drawings.pdf, page 152",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,above,0.127,"mark the holes of Housing angle back 4 from the part itself, take it off again, drill: marked.csv, line 24"
 325,cell,mount,Store rail 2,rail HGR15,,Store post 2,11 x M4x16,272 273 274 275 276 277 278 279 280 281 282,2.8,hex key 3,yes,long arm in the screw,,,the front,0.94,
 326,cell,mount,Store block 3,block HGH15CA,,Store rail 2,,,,,,,,Store rail 2: runs on it,above,0.18,
 327,bench,lay down,Store side 2,"drawings.pdf, page 83",,,,,,,,,,,,3.2,
@@ -338,11 +338,11 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 337,bench,mount,Shelf ledge,"drawings.pdf, page 75",,Store side,3 x M4x20,248 249 250,2.8,hex key 3,yes,"short arm in the screw, long arm in the screw",,,above,0.296,
 338,cell,mount the group,Store side,"drawings.pdf, page 74",Shelf ledge + Shelf ledge 2 + Shelf ledge 3,Store block,4 x M4x12,240 241 242 243,2.8,hex key 3,yes,long arm in the screw,,,the right,4.09,
 339,cell,mount,Pallet lock,guard lock body,,Pallet lock plate,4 x M5x45,373 374 375 376,5.5,hex key 4,yes,long arm in the screw,,,the back,0.484,put these screws into their holes before Pallet hatch is in place
-340,bench,lay down,Pallet key arm,"drawings.pdf, page 132",,,,,,,,,,,,0.2,
+340,bench,lay down,Pallet key arm,"drawings.pdf, page 130",,,,,,,,,,,,0.2,
 341,bench,press in,Pallet lock key pin,dowel pin 3x10,,Pallet key arm,,,,,,,,Pallet key arm: pressed in,the front,0.0006,
 342,bench,press in,Pallet lock key pin 2,dowel pin 3x10,,Pallet key arm,,,,,,,,Pallet key arm: pressed in,the front,0.0006,
 343,bench,mount,Pallet lock key,radius actuator,,Pallet key arm,2 x M4x12,377 378,2.4,hex key 3,yes,short arm in the screw,,,the front,0.04,
-344,cell,mount the group,Pallet key arm,"drawings.pdf, page 132",Pallet lock key + Pallet lock key pin + Pallet lock key pin 2,Pallet hatch,2 x M4x16,379 380,2.4,hex key 3,yes,long arm in the screw,,,the back,0.241,
+344,cell,mount the group,Pallet key arm,"drawings.pdf, page 130",Pallet lock key + Pallet lock key pin + Pallet lock key pin 2,Pallet hatch,2 x M4x16,379 380,2.4,hex key 3,yes,long arm in the screw,,,the back,0.241,
 345,bench,lay down,Table wall 2,"drawings.pdf, page 57",,,,,,,,,,,,4.11,
 346,bench,press in,Clamp pin 4,dowel pin 5x24,,Table wall 2,,,,,,,,Table wall 2: pressed in,the left,0.0037,
 347,bench,press in,Clamp pin 3,dowel pin 5x24,,Table wall 2,,,,,,,,Table wall 2: pressed in,the left,0.0037,
@@ -354,38 +354,38 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 353,bench,lay down,Arm motor plate,"drawings.pdf, page 64",,,,,,,,,,,,0.0382,
 354,bench,mount,Arm motor,M42,,Arm motor plate,4 x M3x10,205 206 207 208,1,hex key 2.5,yes,long arm in the screw,,,the left,0.375,
 355,cell,mount the group,Arm motor plate,"drawings.pdf, page 64",Arm motor,Table plate,2 x M4x30,209 210,2.4,hex key 3,yes,short arm in the screw,,,the left,0.413,
-356,cell,mount,Housing angle rear,"drawings.pdf, page 145",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,0.388,"mark the holes of Housing angle rear from the part itself, take it off again, drill: marked.csv, line 15"
-357,cell,mount,Housing angle rear 2,"drawings.pdf, page 146",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,0.291,"mark the holes of Housing angle rear 2 from the part itself, take it off again, drill: marked.csv, line 16"
-358,cell,mount,Housing angle right 2,"drawings.pdf, page 144",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,0.286,"mark the holes of Housing angle right 2 from the part itself, take it off again, drill: marked.csv, line 14"
-359,cell,mount,Housing angle right,"drawings.pdf, page 143",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the right,0.382,"mark the holes of Housing angle right from the part itself, take it off again, drill: marked.csv, line 13"
-360,cell,rivet on,Housing angle back 3,"drawings.pdf, page 153",,Housing back high + floor,,,,,,,,Housing angle back 3: 4 blind rivets 3.2 x 8; floor: 3 M5 into threads cut through the wall of the frame,the front,0.393,"mark the holes of Housing angle back 3 from the part itself, take it off again, drill: marked.csv, line 23"
-361,cell,rivet on,Housing angle front,"drawings.pdf, page 141",,Housing front + floor,,,,,,,,Housing angle front: 3 blind rivets 3.2 x 6; floor: 3 M5 into threads cut through the wall of the frame,the back,0.536,"mark the holes of Housing angle front from the part itself, take it off again, drill: marked.csv, line 11"
-362,cell,rivet on,Housing strip long,"drawings.pdf, page 155",,Housing left + floor,,,,,,,,Housing strip long: 5 blind rivets 3.2 x 6; floor: 3 M5 into threads cut through the wall of the frame,above,0.484,"mark the holes of Housing strip long from the part itself, take it off again, drill: marked.csv, line 25"
-363,cell,mount,Housing low roof,"drawings.pdf, page 125",,floor,,,,,,,,"floor: 3 M5 into threads cut through the wall of the frame, four more come through the angles of the right wall",the front,0.824,"mark the holes of Housing low roof from the part itself, take it off again, drill: marked.csv, line 27"
-364,cell,rivet on,Housing back right,"drawings.pdf, page 127",,Housing angle back 4,,,,,,,,Housing angle back 4: 2 blind rivets 3.2 x 8,below,0.667,
-365,cell,rivet on,Housing right,"drawings.pdf, page 123",,Housing angle right + Housing angle right 2 + Housing angle rear + Housing angle rear 2,,,,,,,,Housing angle right: 2 blind rivets 3.2 x 6; Housing angle right 2: 2 blind rivets 3.2 x 6; Housing angle rear: 2 blind rivets 3.2 x 6; Housing angle rear 2: 2 blind rivets 3.2 x 6,the front,7.08,
-366,cell,mount,Valve foot 2,"drawings.pdf, page 140",,Supply tray,1 x M5x16,402,4.8,hex key 4,yes,long arm in the screw,,,above,0.119,
+356,cell,mount,Housing angle rear,"drawings.pdf, page 143",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,0.388,"mark the holes of Housing angle rear from the part itself, take it off again, drill: marked.csv, line 15"
+357,cell,mount,Housing angle rear 2,"drawings.pdf, page 144",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,0.291,"mark the holes of Housing angle rear 2 from the part itself, take it off again, drill: marked.csv, line 16"
+358,cell,mount,Housing angle right 2,"drawings.pdf, page 142",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the front,0.286,"mark the holes of Housing angle right 2 from the part itself, take it off again, drill: marked.csv, line 14"
+359,cell,mount,Housing angle right,"drawings.pdf, page 141",,floor,,,,,,,,floor: 2 M5 into threads cut through the wall of the frame,the right,0.382,"mark the holes of Housing angle right from the part itself, take it off again, drill: marked.csv, line 13"
+360,cell,rivet on,Housing angle back 3,"drawings.pdf, page 151",,Housing back high + floor,,,,,,,,Housing angle back 3: 4 blind rivets 3.2 x 8; floor: 3 M5 into threads cut through the wall of the frame,the front,0.393,"mark the holes of Housing angle back 3 from the part itself, take it off again, drill: marked.csv, line 23"
+361,cell,rivet on,Housing angle front,"drawings.pdf, page 139",,Housing front + floor,,,,,,,,Housing angle front: 3 blind rivets 3.2 x 6; floor: 3 M5 into threads cut through the wall of the frame,the back,0.536,"mark the holes of Housing angle front from the part itself, take it off again, drill: marked.csv, line 11"
+362,cell,rivet on,Housing strip long,"drawings.pdf, page 153",,Housing left + floor,,,,,,,,Housing strip long: 5 blind rivets 3.2 x 6; floor: 3 M5 into threads cut through the wall of the frame,above,0.484,"mark the holes of Housing strip long from the part itself, take it off again, drill: marked.csv, line 25"
+363,cell,mount,Housing low roof,"drawings.pdf, page 123",,floor,,,,,,,,"floor: 3 M5 into threads cut through the wall of the frame, four more come through the angles of the right wall",the front,0.824,"mark the holes of Housing low roof from the part itself, take it off again, drill: marked.csv, line 27"
+364,cell,rivet on,Housing back right,"drawings.pdf, page 125",,Housing angle back 4,,,,,,,,Housing angle back 4: 2 blind rivets 3.2 x 8,below,0.667,
+365,cell,rivet on,Housing right,"drawings.pdf, page 121",,Housing angle right + Housing angle right 2 + Housing angle rear + Housing angle rear 2,,,,,,,,Housing angle right: 2 blind rivets 3.2 x 6; Housing angle right 2: 2 blind rivets 3.2 x 6; Housing angle rear: 2 blind rivets 3.2 x 6; Housing angle rear 2: 2 blind rivets 3.2 x 6,the front,7.08,
+366,cell,mount,Valve foot 2,"drawings.pdf, page 138",,Supply tray,1 x M5x16,402,4.8,hex key 4,yes,long arm in the screw,,,above,0.119,
 367,cell,mount,Oil mist unit,oil mist unit,,Supply tray,,,,,,,,Supply tray: two M4 into the tray,above,0.8,"mark the holes of Oil mist unit from the part itself, take it off again, drill: marked.csv, line 5"
 368,cell,mount,Air vent foot,"drawings.pdf, page 92",,Supply tray,2 x M5x16,319 320,4.8,hex key 4,yes,long arm in the screw,,,above,0.169,
 369,cell,mount,Tank insert 5,brass insert M4,,Water tank,,,,,,,,Water tank: melted into its hole of 5.6 mm,the front,0.001,
 370,cell,mount,Rivets strip low,blind rivet 3.2x6,,Housing left,,,,,,,,Housing left: closed in its holes,the left,0.0016,
 371,cell,mount,Air inlet,air inlet set,,Air inlet foot,,,,,,,,Air inlet foot: two M5 into its foot,above,0.4,"mark the holes of Air inlet from the part itself, take it off again, drill: marked.csv, line 3"
-372,cell,mount,Housing splice right 2,"drawings.pdf, page 162",,Housing back right + Housing back low,6 x M3x8,427 428 429 430 431 432,1,hex key 2.5,yes,long arm in the screw,,,the left,0.159,
+372,cell,mount,Housing splice right 2,"drawings.pdf, page 160",,Housing back right + Housing back low,6 x M3x8,427 428 429 430 431 432,1,hex key 2.5,yes,long arm in the screw,,,the left,0.159,
 373,cell,mount,Air vent,valve 3/2 G1/4 24 V,,Air vent foot,,,,,,,,Air vent foot: two M4 through its body into the foot,above,0.3,"mark the holes of Air vent from the part itself, take it off again, drill: marked.csv, line 4"
 374,cell,mount,Rivets angle rear,blind rivet 3.2x6,,Housing right,,,,,,,,Housing right: closed in its holes,the right,0.0016,
 375,cell,mount,Air valves,valve set,,Valve foot + Valve foot 2,,,,,,,,Valve foot: two M4 into the block; Valve foot 2: two M4 into the block,above,0.6,"mark the holes of Air valves from the part itself, take it off again, drill: marked.csv, line 9 and 10"
 376,cell,mount,Door nut 2,rivet nut M4,,Housing back left,,,,,,,,Housing back left: squeezed into its hole of 6 mm,the front,0.002,
 377,cell,mount,Door nut,rivet nut M4,,Housing back left,,,,,,,,Housing back left: squeezed into its hole of 6 mm,the front,0.002,
 378,cell,mount,Setter post,"drawings.pdf, page 66",,Bed,1 x M5x20,212,4.8,hex key 4,yes,long arm in the screw,,,above,0.0973,
-379,cell,rivet on,Housing corner right,"drawings.pdf, page 158",,Housing right,,,,,,,,Housing corner right: 4 blind rivets 3.2 x 6,the left,0.514,
-380,cell,rivet on,Housing corner left,"drawings.pdf, page 157",,Housing left,,,,,,,,Housing corner left: 4 blind rivets 3.2 x 6,the right,0.514,
+379,cell,rivet on,Housing corner right,"drawings.pdf, page 156",,Housing right,,,,,,,,Housing corner right: 4 blind rivets 3.2 x 6,the left,0.514,
+380,cell,rivet on,Housing corner left,"drawings.pdf, page 155",,Housing left,,,,,,,,Housing corner left: 4 blind rivets 3.2 x 6,the right,0.514,
 381,cell,mount,Rivets corner right,blind rivet 3.2x6,,Housing right,,,,,,,,Housing right: closed in its holes,the right,0.0032,
 382,cell,mount,Rivets corner left,blind rivet 3.2x6,,Housing left,,,,,,,,Housing left: closed in its holes,the left,0.0032,
 383,cell,mount,Front nut 4,rivet nut M4,,Housing corner right + Housing front,1 x M4x10,406,2.4,hex key 3,yes,long arm in the screw,,Housing front: squeezed into its hole of 6 mm,the front,0.002,
 384,cell,mount,Front nut,rivet nut M4,,Housing corner left + Housing front,1 x M4x10,403,2.4,hex key 3,yes,short arm in the screw,,Housing front: squeezed into its hole of 6 mm,the front,0.002,
 385,cell,mount,Rivets angle back 4,blind rivet 3.2x8,,Housing back right,,,,,,,,Housing back right: closed in its holes,the back,0.0018,
-386,cell,mount,Hinge bar,"drawings.pdf, page 130",,Housing back high,2 x M4x10,357 358,2.4,hex key 3,yes,long arm in the screw,,,above,0.0261,
-387,cell,mount,Housing splice right,"drawings.pdf, page 161",,Housing back right + Housing back high,6 x M3x8,421 422 423 424 425 426,1,hex key 2.5,yes,long arm in the screw,,,the front,0.227,
+386,cell,mount,Hinge bar,"drawings.pdf, page 128",,Housing back high,2 x M4x10,357 358,2.4,hex key 3,yes,long arm in the screw,,,above,0.0261,
+387,cell,mount,Housing splice right,"drawings.pdf, page 159",,Housing back right + Housing back high,6 x M3x8,421 422 423 424 425 426,1,hex key 2.5,yes,long arm in the screw,,,the front,0.227,
 388,cell,mount,Front nut 5,rivet nut M4,,Housing corner right + Housing front,1 x M4x10,407,2.4,hex key 3,yes,long arm in the screw,,Housing front: squeezed into its hole of 6 mm,the front,0.002,
 389,cell,mount,Front nut 2,rivet nut M4,,Housing corner left + Housing front,1 x M4x10,404,2.4,hex key 3,yes,short arm in the screw,,Housing front: squeezed into its hole of 6 mm,the front,0.002,
 390,cell,mount,Rivets angle rear 2,blind rivet 3.2x6,,Housing right,,,,,,,,Housing right: closed in its holes,the right,0.0016,
@@ -405,7 +405,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 404,cell,mount,Rivets strip long,blind rivet 3.2x6,,Housing left,,,,,,,,Housing left: closed in its holes,the left,0.004,
 405,cell,mount,Radiator bracket,"drawings.pdf, page 94",,Tank insert 5 + Radiator,"1 x M4x8, 1 x M3x8",325 326,2.4 / 1,"hex key 3, hex key 2.5",yes,long arm in the screw,,,above,0.0154,
 406,cell,mount,Cable foam,foam strip 25x20,,Cable bar,,,,,,,,Cable bar: clamped between the two bars,the front,0.004,
-407,cell,mount,Cabinet door,"drawings.pdf, page 137",,Door nut + Door nut 2,2 x M4x10,395 396,2.4,hex key 3,yes,long arm in the screw,,,the back,1.32,
+407,cell,mount,Cabinet door,"drawings.pdf, page 135",,Door nut + Door nut 2,2 x M4x10,395 396,2.4,hex key 3,yes,long arm in the screw,,,the back,1.32,
 408,cell,mount,Air hose,air hose 10 m,,Air inlet,,,,,,,,Air inlet: plugged in,above,0.4,
 409,cell,mount,Y end block,"drawings.pdf, page 47",,Y drive seat + Y end bearing,2 x M5x16,149 150,5.5,hex key 4,yes,long arm in the screw,,Y end block: slides in its bore when the screw gets warm,the back,0.106,
 410,cell,mount,Blow air switch,pressure switch G1/4,,Air valves,,,,,,,,Air valves: in a block G1/4 that is screwed to the strip on the valves,above,0.1,
@@ -413,25 +413,25 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 412,cell,mount,Tool setter,tool setter,,Setter post,2 x M3x20,213 214,1,hex key 2.5,yes,long arm in the screw,,,above,0.05,
 413,cell,mount,Store block 4,block HGH15CA,,Store side 2 + Store rail 2,4 x M4x12,287 288 289 290,2.8,hex key 3,yes,long arm in the screw,,Store rail 2: runs on it,above,0.18,
 414,cell,mount,Store block 2,block HGH15CA,,Store side + Store rail,4 x M4x12,244 245 246 247,2.8,hex key 3,yes,long arm in the screw,,Store rail: runs on it,above,0.18,
-415,bench,lay down,Chip key bar,"drawings.pdf, page 136",,,,,,,,,,,,0.0214,
+415,bench,lay down,Chip key bar,"drawings.pdf, page 134",,,,,,,,,,,,0.0214,
 416,bench,press in,Chip lock key pin 2,dowel pin 3x16,,Chip key bar,,,,,,,,Chip key bar: pressed in,the front,0.0009,
 417,bench,press in,Chip lock key pin,dowel pin 3x16,,Chip key bar,,,,,,,,Chip key bar: pressed in,the front,0.0009,
-418,cell,mount the group,Chip key bar,"drawings.pdf, page 136",Chip lock key pin + Chip lock key pin 2,Chip hatch,,,,,,,,,the back,0.0232,"only put in place, M4x20 hold it as soon as Chip lock key is there"
+418,cell,mount the group,Chip key bar,"drawings.pdf, page 134",Chip lock key pin + Chip lock key pin 2,Chip hatch,,,,,,,,,the back,0.0232,"only put in place, M4x20 hold it as soon as Chip lock key is there"
 419,cell,mount,Chip lock key,radius actuator,,Chip hatch + Chip key bar,2 x M4x20,393 394,2.4,hex key 3,yes,long arm in the screw,,,the front,0.04,
 420,cell,mount,Chip lock,guard lock body,,Chip lock plate,4 x M5x45,389 390 391 392,5.5,hex key 4,yes,long arm in the screw,,,the front,0.484,
 421,cell,mount,Hatch hinge,hatch hinge,,Hinge bar,3 x M3x8,359 361 363,1,hex key 2.5,yes,long arm in the screw,,,above,0.05,
 422,cell,mount,X end block,"drawings.pdf, page 13",,Beam + X end bearing,2 x M5x16,61 62,5.5,hex key 4,yes,long arm in the screw,,X end block: slides in its bore when the screw gets warm,the right,0.0605,
 423,cell,mount,Cable foam 2,foam strip 25x20,,Cable foam,,,,,,,,Cable foam: clamped between the two bars,the front,0.004,
-424,cell,mount,Cabinet plate,"drawings.pdf, page 165",,Cabinet strip + Cabinet strip 2,6 x M4x8,441 442 443 444 445 446,2.8,hex key 3,yes,long arm in the screw,,,the right,6.71,
+424,cell,mount,Cabinet plate,"drawings.pdf, page 163",,Cabinet strip + Cabinet strip 2,6 x M4x8,441 442 443 444 445 446,2.8,hex key 3,yes,long arm in the screw,,,the right,6.71,
 425,cell,mount,Y bearing cover,"drawings.pdf, page 46",,Y drive block,4 x M3x10,145 146 147 148,1,hex key 2.5,yes,long arm in the screw,,,the back,0.0157,
 426,cell,mount,Y block 4,block HGH20CA,,Table plate + Y rail 2,4 x M5x25,163 164 165 166,5.5,hex key 4,yes,"long arm in the screw, short arm in the screw",,Y rail 2: runs on it,the back,0.3,
 427,cell,mount,Y block 2,block HGH20CA,,Table plate + Y rail,4 x M5x25,155 156 157 158,5.5,hex key 4,yes,"short arm in the screw, long arm in the screw",,Y rail: runs on it,the back,0.3,
 428,cell,mount,Hatch hinge leaf,S275,,Hatch hinge,,,,,,,,Hatch hinge: turns on the wire of the hinge,the right,0.02,
-429,cell,mount,Chip bin flap,"drawings.pdf, page 105",,Chip bin,,,,,,,,"Chip bin: hangs on two wire rings at its upper edge, the air pushes it open",the right,0.0181,
+429,cell,mount,Chip bin flap,"drawings.pdf, page 103",,Chip bin,,,,,,,,"Chip bin: hangs on two wire rings at its upper edge, the air pushes it open",the right,0.0181,
 430,cell,mount,X bearing cover,"drawings.pdf, page 12",,X drive block,4 x M3x10,57 58 59 60,1,hex key 2.5,yes,long arm in the screw,,,the right,0.0149,
 431,cell,mount,Rivets inlet 2,blind rivet 3.2x8,,Suction case,,,,,,,,Suction case: closed in its holes,the right,0.0027,
-432,cell,rivet on,Door tongue 2,"drawings.pdf, page 138",,Cabinet door,,,,,,,,Door tongue 2: 2 blind rivets 3.2 x 6,the front,0.0105,
-433,cell,rivet on,Door tongue,"drawings.pdf, page 138",,Cabinet door,,,,,,,,Door tongue: 2 blind rivets 3.2 x 6,the front,0.0105,
+432,cell,rivet on,Door tongue 2,"drawings.pdf, page 136",,Cabinet door,,,,,,,,Door tongue 2: 2 blind rivets 3.2 x 6,the front,0.0105,
+433,cell,rivet on,Door tongue,"drawings.pdf, page 136",,Cabinet door,,,,,,,,Door tongue: 2 blind rivets 3.2 x 6,the front,0.0105,
 434,cell,mount,Rivets door 2,blind rivet 3.2x6,,Cabinet door,,,,,,,,Cabinet door: closed in its holes,the back,0.0016,
 435,cell,mount,Rivets door,blind rivet 3.2x6,,Cabinet door,,,,,,,,Cabinet door: closed in its holes,the back,0.0016,
 436,cell,mount,Suction hose,silicone hose 6 x 9,,Water pump,,,,,,,,Water pump: pushed on its hose tail,above,0.01,
@@ -455,7 +455,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 454,cell,mount,X end ring,retaining ring 12,,X screw,,,,,,,,X screw: snaps into its groove,the right,0.0005,
 455,cell,mount,Hub set screw 2,set screw M5x12,,Disc hub,,,,,,,,"Disc hub: thread M5, a drop of thread lock of low strength",the right,0.0012,
 456,cell,mount,Hub set screw,set screw M5x12,,Disc hub,,,,,,,,"Disc hub: thread M5, a drop of thread lock of low strength",the left,0.0012,
-457,cell,mount,Suction washer,"drawings.pdf, page 114",,Suction motor,1 x M5x16,356,4.8,hex key 4,yes,short arm in the screw,,,above,0.006,
+457,cell,mount,Suction washer,"drawings.pdf, page 112",,Suction motor,1 x M5x16,356,4.8,hex key 4,yes,short arm in the screw,,,above,0.006,
 458,cell,mount,X gusset 2,"drawings.pdf, page 16",,X carriage,1 x M5x40,82,4.8,hex key 4,yes,long arm in the screw,,,above,0.0295,
 459,cell,mount,X gusset,"drawings.pdf, page 16",,X carriage,1 x M5x40,81,4.8,hex key 4,yes,long arm in the screw,,,above,0.0295,
 460,cell,mount,Tool clip 13,tool clip ISO 20,,Tool disc,,,,,,,,"Tool disc: in its round pocket, two button heads clamp it there",above,0.02,
