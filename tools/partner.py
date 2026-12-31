@@ -81,6 +81,7 @@ def money():
     rate = {r['name']: f(r['each_USD']) for r in cost.values() if r['group'] == 'labour'}
     rate['welder'] = rate['machinist']  # assumed: no page read for this one
     rate['electrician'] = f(cost['Licensed electrician, connection and certificate']['each_USD'])
+    rate['assembler, late shift'] = rate['assembler'] * 1.15  # assumed: 15 % more for the late shift
     tasks = read(LINE + 'Plan/before.csv')
     hours = C.Counter()
     for r in tasks:
