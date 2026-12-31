@@ -82,7 +82,7 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 | How many good ones does it hand back? | 3 of 100 |
 | What if it measures twice as badly? | Then it can judge 82 of the 226 sizes. The edges stay as they are |
 | Do the neighbours disturb it? | Hardly. It waits when the shelf shakes three times as hard as usual |
-| Does it make sparks or dust that can burn? | In the model there is 21 times less dust in the air than allowed. That does not cover the filter, see below |
+| Does it make sparks or dust that can burn? | In the model there is 13 times less dust in the hose than allowed. That does not cover the filter, see below |
 
 ## What it costs and saves
 
@@ -171,5 +171,6 @@ The lists are not in the repository. All of them take 64 MB. Planning and writin
 ## Sources
 
 - Sizes, tools and minutes of each measurement: [inspection plan](../Parts/inspection.csv). Hours for edges: `design/src/schedule.py`
-- Limits for dust: a quarter of the lowest amount that can burn, as for the [extractor](../Extractor/README.md)
+- Limit for dust in the hose: a quarter of the lowest amount that can explode (NFPA 91, 4.2.3), as for the [extractor](../Extractor/README.md). The lowest value found for aluminium is [30 g/m³](https://www.aidic.it/cet/13/31/149.pdf)
+- For a person another limit counts: 10 mg/m³ of aluminium dust over eight hours ([Safe Work Australia](https://www.safeworkaustralia.gov.au/safety-topic/managing-health-and-safety/workplace-exposure-standards)). If the filter let one hundredth of the dust through, its air would carry 3.5 mg/m³ while the cone cuts aluminium and 5.7 mg/m³ with steel. Nobody has measured it. The cell cuts no G10
 - Every other value has its reason in [process.csv](inputs/process.csv). Where it says guess or assumption, nobody has measured it

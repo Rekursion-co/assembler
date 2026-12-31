@@ -765,7 +765,7 @@ fn forces(c: &Cell, d: &Design) -> Vec<Finding> {
         let (power, force, up) = cut(d, steel);
         lift.see(g("ring_N") / up, format!("{name}: {up:.2} N up, {force:.2} N along"));
         let rpm = g(&format!("rpm_{m}"));
-        // two edges cut for a sixth of a turn each: the peak is three times the mean
+        // each edge cuts for a sixth of a turn, never two at once: with four edges the peak is one and a half times the mean
         let need = power / (rpm * PI / 30.0) * 6.0 / g("teeth");
         turn.see(has(rpm) / need, format!("{name}: {:.1} mNm at {rpm:.0} rpm", need * 1000.0));
         let mm3 = (g("cone_mm") - g("beside_mm")).powi(2) / 2.0 * g(&format!("feed_{m}"));
@@ -788,13 +788,13 @@ fn forces(c: &Cell, d: &Design) -> Vec<Finding> {
             .basis("chip of 0.3 x 0.3 mm, cutting pressure for very thin chips"),
         least("gauging.cutter", "Torque of an unlucky own motor over the peak of the cut", turn.value().map(|v| round(v, 1)), "x", 2.0)
             .worst(turn.at)
-            .basis("motor M36, two edges"),
+            .basis(format!("motor M36, cone with {:.0} edges", g("teeth"))),
         least("gauging.axes", "Torque of an unlucky own motor over the hardest move of each axis", low.value(), "x", 1.3)
             .worst(low.at)
             .basis("masses of data/parts.csv with 4 kg in the jaws, curves of design/Motors/data/motors.csv"),
         least("gauging.dust", "Limit for dust in the hose over what the cutter and the brush make", dust.value().map(|v| round(v, 0)), "x", 10.0)
             .worst(dust.at)
-            .basis(format!("a quarter of the lowest amount of aluminium dust that can burn, {:.0} m3/h", g("suction_m3h")))
+            .basis(format!("a quarter of the lowest amount of aluminium dust that can explode, 30 g/m3: NFPA 91, 4.2.3. {:.0} m3/h", g("suction_m3h")))
             .note("Aluminium and steel have a filter cassette and a brush of their own, a pin tells the control which one is in"),
     ]
 }

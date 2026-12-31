@@ -84,7 +84,7 @@ taken_again,0.12,share,"a size is given to the cell only if fewer good parts tha
 ball_least_mm,3.5,mm,smallest bore for the ball
 deep_mm,40,mm,longest way of the stem into a bore
 suction_m3h,25,m3/h,"at the two nozzles with a loaded filter: what the own wheel of 108 mm pulls through a hose of 32 mm, Motors/inputs/air.csv, duty gauge"
-dust_limit,7.5,g/m3,a quarter of the lowest amount of aluminium dust in air that can burn (30 g/m3)
+dust_limit,7.5,g/m3,"a quarter of the lowest amount of aluminium dust in air that can explode. The quarter: NFPA 91, 4.2.3, at most 25 percent of the minimum explosible concentration. The amount: 30 g/m3 is the lowest of the values found, https://www.aidic.it/cet/13/31/149.pdf gives 30 to 140, the U.S. Bureau of Mines 40 (RI 6516). A rule against an explosion in the hose. What a person may breathe is another one: 10 mg/m3 of aluminium dust over eight hours, Safe Work Australia"
 brush_mm3,2,mm3,what the brush takes off at one corner
 lead_mm,2,mm,lead of the screw of the jaws
 screw_mm,7,mm,its mean diameter
