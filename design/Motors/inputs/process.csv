@@ -19,7 +19,14 @@ grind_C,30,°C,"the stator is ground when it has cooled to this. 5 K over the ai
 cell_C,25,°C,"air of the cell. Assumption"
 skin_e,0.9,,"share of radiation that epoxy sends out, usual value"
 grind_hand_s,240,s,"a person scrapes the rims of the cold stator on the grinding table and sets it true, inputs/own_steps.csv: 3 and 1 minutes. Assumption"
-cool_s,6060,s,"so long a stator cools on the grinding table before the wheel may touch it, in still air: the M60S, the slowest. Each kind has its own time in data/cooling.csv, 19 to 101 minutes. Calculated in src/cooling.py, nobody has measured it"
+cool_s,4140,s,"so long a stator cools on the block in front of the oven before the wheel may touch it: the M57, the slowest. Each kind has its own time in data/cooling.csv, 15 to 69 minutes. Calculated in src/cooling.py, nobody has measured it"
+hot_s,1500,s,"so long the slowest stator on that block is hotter than touch_C, and the cell asks nobody to open it. Each kind has its own time in data/cooling.csv. Calculated"
+touch_C,60,°C,"nobody is asked to reach into the cell beside anything hotter that stands free on the block"
+block_x,100,mm,"the cooling block, 1.2 kg of aluminium on the shelf in front of the oven. src/cell.py draws it in this size"
+block_y,90,mm,the same
+block_z,51,mm,"the same. The hand cannot reach lower than its upper side, 966"
+under_mm,0.2,mm,"still air everywhere below a stack on the block. Assumption on the safe side: it comes flat out of the press"
+shelf_W_K,0.5,W/K,"heat from the block into the sheet of the shelf and from there into the air. A steel sheet of 2 mm round it takes 0.7 by calculation"
 grind_stock,0.05,mm,left on the radius by the laser and the press
 grind_mm3_s,0.5,mm3/s,assumption for a small CBN wheel
 grind_J_mm3,40,J/mm3,usual for grinding steel

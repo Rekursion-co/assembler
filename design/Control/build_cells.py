@@ -26,7 +26,7 @@ TRAY = dict(
 )  # the motor of an axis in a tray, 1200 turns a minute at most
 OWN = {
     ('coat', 'cures'): 'coat',
-    ('grind', 'stator cools'): 'grind',
+    ('cool', 'stator cools'): 'cool',
     ('grind', 'stator stands true'): 'grind',
     ('grind', 'rotor leaves the grinding table'): 'join',
     ('join', 'rotor stands in the stator'): 'join',
@@ -780,13 +780,14 @@ def motors(t):
     return out
 
 
-def cools(t):
-    """Seconds that a stator of each list cools on the grinding table before the wheel may touch it, design/Motors/src/cooling.py."""
-    need = {r['motor']: float(r['seconds']) for r in rd(D / 'Motors/data/cooling.csv')}
+def cools(t, column='seconds'):
+    """Seconds that a stator of each list cools on the block before the wheel may touch it, or with 'hot_s' before a person may, design/Motors/src/cooling.py."""
+    need = {r['motor']: float(r[column]) for r in rd(D / 'Motors/data/cooling.csv')}
     out = {r['motor']: need.get(r['motor'].removesuffix('B')) for r in t.moves if r['what'] == 'wheel in'}
     [t.wrong(f'{n}: data/cooling.csv does not say how long its stator cools') for n, s in out.items() if s is None]
-    if max(need.values()) > t.values['cool_s']:
-        t.wrong(f"process.csv: cool_s is shorter than the {max(need.values()):g} s of the slowest stator")
+    limit = 'cool_s' if column == 'seconds' else column
+    if max(need.values()) > t.values[limit]:
+        t.wrong(f"process.csv: {limit} is shorter than the {max(need.values()):g} s of the slowest stator")
     return out
 
 
@@ -1261,7 +1262,7 @@ def build(t):
         u.setdefault(r['unit'], {})
     if t.cell == 'Motors':
         u = dict(hall={}, **u)
-        u.setdefault('coat', {})
+        u |= dict(coat=u.get('coat', {}), cool={})
     sig = signals(t)
     screws(t)
     rooms(t)
@@ -1290,7 +1291,7 @@ def build(t):
         work=W,
         **plans,
         **(dict(stand=stand(t), sizes=sizes(t)) if t.cell == 'Gauge' else {}),
-        **(dict(cools=cools(t)) if t.cell == 'Motors' else {}),
+        **(dict(cools=cools(t), hots=cools(t, 'hot_s')) if t.cell == 'Motors' else {}),
     )
 
 

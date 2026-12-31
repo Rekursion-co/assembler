@@ -1953,15 +1953,20 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 766,Test hub M60,cut,box,5366.3,719,31.6,5376,730,42.1,0,0
 766,Test hub M60,cut,rod,5360,724,31.6,5360,724,42.1,2.5,0
 766,Test hub M60,cut,rod,5360,746,31.6,5360,746,42.1,2.5,0
-767,Cabinet fan grille,add,box,4884.1,320,284.1,5005.9,338,405.9,0,0
-767,Cabinet fan grille,add,box,4871,320,271,5019,323,419,0,0
-767,Cabinet fan grille,add,rod,4879,323,279,4879,327,279,3.5,0
-767,Cabinet fan grille,add,rod,4879,323,411,4879,327,411,3.5,0
-767,Cabinet fan grille,add,rod,5011,323,279,5011,327,279,3.5,0
-767,Cabinet fan grille,add,rod,5011,323,411,5011,327,411,3.5,0
-768,Cabinet outlet grille,add,box,5189.1,320,454.1,5310.9,338,575.9,0,0
-768,Cabinet outlet grille,add,box,5176,320,441,5324,323,589,0,0
-768,Cabinet outlet grille,add,rod,5184,323,449,5184,327,449,3.5,0
-768,Cabinet outlet grille,add,rod,5184,323,581,5184,327,581,3.5,0
-768,Cabinet outlet grille,add,rod,5316,323,449,5316,327,449,3.5,0
-768,Cabinet outlet grille,add,rod,5316,323,581,5316,327,581,3.5,0
+767,Cooling block,add,box,4953,588,915,5053,678,966,0,0
+767,Cooling block,cut,rod,5041,601,914,5041,601,967,3.3,0
+767,Cooling block,cut,rod,5041,601,921,5041,601,967,5.5,0
+767,Cooling block,cut,rod,5041,665,914,5041,665,967,3.3,0
+767,Cooling block,cut,rod,5041,665,921,5041,665,967,5.5,0
+768,Cabinet fan grille,add,box,4884.1,320,284.1,5005.9,338,405.9,0,0
+768,Cabinet fan grille,add,box,4871,320,271,5019,323,419,0,0
+768,Cabinet fan grille,add,rod,4879,323,279,4879,327,279,3.5,0
+768,Cabinet fan grille,add,rod,4879,323,411,4879,327,411,3.5,0
+768,Cabinet fan grille,add,rod,5011,323,279,5011,327,279,3.5,0
+768,Cabinet fan grille,add,rod,5011,323,411,5011,327,411,3.5,0
+769,Cabinet outlet grille,add,box,5189.1,320,454.1,5310.9,338,575.9,0,0
+769,Cabinet outlet grille,add,box,5176,320,441,5324,323,589,0,0
+769,Cabinet outlet grille,add,rod,5184,323,449,5184,327,449,3.5,0
+769,Cabinet outlet grille,add,rod,5184,323,581,5184,327,581,3.5,0
+769,Cabinet outlet grille,add,rod,5316,323,449,5316,327,449,3.5,0
+769,Cabinet outlet grille,add,rod,5316,323,581,5316,327,581,3.5,0

@@ -907,6 +907,8 @@ class Unit(trays.Orders, R.Machine):
         s.wants = s.typed = None  # the size that a person has to type, and what was typed
         s.results = []
         s.began = 0.0
+        s.rests = False  # the cutter waits between two sheets
+        s.clock = {}  # (job, order) -> when a stator on the block began to cool
         s.nominal = None
         s.short = cfg.get('short', 1.0)  # tests: share of all waiting times
         r = journal.mem.get(name) or {}
@@ -962,7 +964,8 @@ class Unit(trays.Orders, R.Machine):
             s.hold = 'the program was started anew in the middle of this job'
             s.cut = True
             s.re = s.again_()
-            if 'heaters' in cfg and cfg['heaters']:  # who heats begins from the front, as after any stop
+            # who heats begins from the front, as after any stop. And nobody knows how long the block had its stator already
+            if cfg.get('heaters') or s.unit == 'cool':
                 s.cooked, s.re = [-1, 0, None], None
             if s.check and s.lost():
                 s.hold = 'nobody knows where the tool stood on its way: take the work out and bring the axes home'
@@ -1007,7 +1010,7 @@ class Unit(trays.Orders, R.Machine):
     def fit(s, job, spec, cfg=None):
         """Takes a job into the lists of the base class."""
         cfg = cfg or s.cfg
-        s.spec = spec
+        s.spec, s.clock = spec, {}
         q = make(s.q, s.unit, spec)
         if s.short != 1.0:
             for L in q['recipe'].values():
@@ -2245,11 +2248,25 @@ class Unit(trays.Orders, R.Machine):
                 if s.moving:
                     return True
             s.re = None
+        if s.unit == 'cut' and s.cell and s.between():
+            s.since, s.doing = 0.0, 'waits between two sheets until the person has gone'
+            return True
         n = s.cooked[1]
+        i = n if s.cooked[0] == s.k else 0
+        if s.unit == 'cool' and i < len(s.cfg['recipe'].get(s.job, {}).get(str(s.k), ())):
+            # a stator on the block cools on while a door is open: its clock does not begin anew after a stop
+            s.cooked = [s.k, i, s.clock.setdefault((s.job, i), s.t)]
         busy = super()._cook()
         if s.cooked[1] != n and s.job:
             s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), out=[])
         return busy
+
+    def between(s):
+        """The cutter of the motor cell works 40 minutes on one stack. A person whom only the cutter keeps away comes in between two sheets: then the beam is off and no sheet hangs on the magnet."""
+        L = s.cfg['moves'].get(s.job, ())
+        here = s.k < len(L) and L[s.k]['what'].split(': ')[-1] == 'head over the strip'
+        s.rests = bool(here and not s.moving and (s.cell.visit or s.cell.wanted and s.cell.quiet(s)))
+        return s.rests
 
     def _quiet(s):
         """Any stop: everything that turns, cuts or blows goes off. What holds a part stays."""
@@ -2595,6 +2612,7 @@ class Cell:
         s.visit = None
         s.handing = None
         s.lift = None  # the axis cell: its tray lift, see trays.meet()
+        s.hot = lambda: False  # the motor cell: something stands free in it that is too hot to touch, shop.Flow says so
         s.coil = (
             None  # mm, what the micrometer showed on the sheet of the coil that is in now. None: nobody has typed it
         )
@@ -2632,8 +2650,8 @@ class Cell:
         return any(m.doing == QUIET for m in s.m.values() if m.job)
 
     def quiet(s, m):
-        """Nobody else in the cell has work in his hands. Two units may want a person at the same moment: they stand, and the one gets him after the other."""
-        return all(o is m or not o.job or s.staying(o) or s.held(o) or s.staying(o, 'person') and not o.moving for o in s.m.values())  # fmt: skip
+        """Nobody else in the cell has work in his hands, and nothing hot stands free. Two units may want a person at the same moment: they stand, and the one gets him after the other."""
+        return not s.hot() and all(o is m or not o.job or s.staying(o) or s.held(o) or s.staying(o, 'person') and not o.moving or o.unit == 'cool' or o.rests for o in s.m.values())  # fmt: skip
 
     @staticmethod
     def held(o):

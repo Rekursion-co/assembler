@@ -177,27 +177,44 @@ fn core_of<'a>(all: &'a [Core], made: &str) -> &'a Core {
     exact.or_else(start).unwrap_or_else(|| panic!("no core for {made}"))
 }
 
-/// °C of a stator so many seconds after the oven, in still air: the air that rises along it, and radiation. Heat that goes into the ring below it
-/// is not counted. design/Motors/src/cooling.py calculates the time with that ring too, and takes the longer one.
-fn cooled(d: &Design, c: &Core, kg: f64, seconds: f64) -> f64 {
+/// °C of a stator on its block of aluminium, as long after the oven as a hand may come near it, and when the wheel comes. Its heat goes through
+/// still air and epoxy into the block, and into the air: rising air, and radiation. The sixth in a row counts, so the block is warm already.
+fn cooled(d: &Design, c: &Core, kg: f64, times: [f64; 2]) -> [f64; 2] {
     let p = |n: &str| process(d, n);
     let (air, half, high, bore) = (p("cell_C"), c.half * 1e-3, c.stack * 1e-3, c.bore * 1e-3);
     let face = if c.round { PI * half * half } else { 4.0 * 0.97 * half * half };
     let side = if c.round { 2.0 * PI * half * high } else { 8.0 * half * high };
-    let skin = side + 0.6 * 2.0 * (face - PI * bore * bore) + PI * bore * high;
-    let mut warm = p("bond_C") - air;
-    for _ in 0..seconds as usize {
-        let (a, b) = (air + 273.15, air + 273.15 + warm);
-        let film = 1.42 * (warm.max(0.01) / high).powf(0.25) + p("skin_e") * 5.67e-8 * (a * a + b * b) * (a + b);
-        warm -= film * skin * warm / (kg * 490.0);
+    let skin = side + 0.6 * (face - PI * bore * bore) + PI * bore * high;
+    let [x, y, z] = ["block_x", "block_y", "block_z"].map(|n| p(n) * 1e-3);
+    let block = 2700.0 * 900.0 * x * y * z; // J/K
+    let bare = 2.0 * (x + y) * z + x * y - face;
+    let down =
+        kg / (7650.0 * 0.96 * high) / (p("under_mm") * 1e-3 / 0.028 + 0.15e-3 / 0.25 + high / 3.0 / p("through_W_mK"));
+    let film = |over: f64, high: f64, skin: f64| {
+        let (a, b) = (air + 273.15, air + 273.15 + over);
+        1.42 * (over.max(0.01) / high).powf(0.25) + skin * 5.67e-8 * (a * a + b * b) * (a + b)
+    };
+    let (mut below, mut out) = (0.0f64, [0.0; 2]); // both over the air
+    for _ in 0..6 {
+        let mut warm = p("bond_C") - air;
+        for t in 0..times[1] as usize {
+            if t == times[0] as usize {
+                out[0] = air + warm;
+            }
+            let into = down * (warm - below);
+            warm -= (into + film(warm, high, p("skin_e")) * skin * warm) / (kg * 490.0);
+            below += (into - (film(below, z, 0.3) * bare + p("shelf_W_K")) * below) / block;
+        }
+        out[1] = air + warm;
     }
-    air + warm
+    out
 }
 
-/// Seconds that the program lets the stator of this core cool on the grinding table.
-fn cooling(d: &Design, c: &Core) -> f64 {
+/// Seconds that the program keeps everybody away from the stator of this core on its block, and seconds until the wheel may come.
+fn cooling(d: &Design, c: &Core) -> [f64; 2] {
     let list = d.rows("Motors/data/cooling.csv");
-    list.iter().find(|r| r["motor"] == *c.name).unwrap_or_else(|| panic!("how long does {} cool?", c.name)).f("seconds")
+    let row = list.iter().find(|r| r["motor"] == *c.name).unwrap_or_else(|| panic!("how long does {} cool?", c.name));
+    ["hot_s", "seconds"].map(|n| row.f(n))
 }
 
 /// Mass of the stator before it is wound.
@@ -223,6 +240,7 @@ struct Work {
     cut: f64,
     press: [f64; 2],
     coat: f64,
+    block: f64, // here it cools
     grind: [f64; 2],
     wind: f64,
     join: f64,
@@ -260,7 +278,8 @@ fn work(d: &Design, cell: &Cell, c: &Core) -> Work {
         cut: c.sheets(p("sheet")) * all + c.rotor_sheets(p("sheet")) * core,
         press: [0, 1].map(|_| through(d, c.stack) + p("bond_hold_s") + of("press") / 2.0),
         coat: p("dip_s") + p("cure_s") + of("coat") + of("strip"),
-        grind: [cooling(d, c) + p("grind_hand_s") + grind(c.bore) + of("grind"), grind(c.rotor) + of("grind")],
+        block: cooling(d, c)[1],
+        grind: [p("grind_hand_s") + grind(c.bore) + of("grind"), grind(c.rotor) + of("grind")],
         wind: c.turns * turn + c.slots * 6.0 + of("wind"),
         join: of("join") + p("glue_s") + 120.0,
         test: p("test_s") + of("test") + bench,
@@ -279,7 +298,7 @@ fn speed_of_laser(d: &Design) -> f64 {
 /// first: no rotor is in hand yet. Then the first motor of each kind that the cell joins waits a day until the glue of its rotor holds.
 /// Later sets begin with the rotors that the one before has left. Returns the days and the share of the time in which each station works.
 fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool) -> (f64, Vec<(&'static str, f64)>, f64) {
-    const NAMES: [&str; 8] = ["cut", "press", "coat", "grind", "wind", "join", "test", "hand"];
+    const NAMES: [&str; 9] = ["cut", "press", "coat", "block", "grind", "wind", "join", "test", "hand"];
     let mut jobs: Vec<(&str, &str)> = vec![]; // core and kind
     let list = d.rows("Motors/inputs/replaces.csv");
     for r in list.iter() {
@@ -288,15 +307,15 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool) ->
     let good = jobs.len() as f64;
     let more = (good * process(d, "scrap")).ceil() as usize;
     jobs.extend(jobs.clone().iter().step_by((good as usize / more).max(1)).take(more));
-    let mut free = [0.0f64; 7];
-    let mut busy = [0.0f64; 8];
+    let mut free = [0.0f64; 8];
+    let mut busy = [0.0f64; 9];
     let mut hand: Vec<(f64, f64)> = vec![]; // when it is on its way, in order
     let mut end = 0.0f64;
     let glue = process(d, "rotor_glue_h") / 24.0 * process(d, "hours_a_day") * 3600.0;
     let mut glued: Vec<&str> = vec![];
     for (core, kind) in &jobs {
         let w = &works[*core];
-        // no stack waits hot: it goes into the press when oven and grinding table will be free for it, design/Control/shop.py
+        // no stack waits hot: it goes into the press when the oven and the block will be free for it, design/Control/shop.py
         let early = free[2].max(free[3] - w.coat - w.hand) - w.press[0] - w.hand;
         // carries a piece from one station to the next: both have to be free, and the hand uses its first gap
         let mut go = |from: usize, to: usize, ready: f64, takes: f64| -> f64 {
@@ -308,7 +327,7 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool) ->
                 at += 1;
             }
             hand.insert(at, (start, start + w.hand));
-            busy[7] += w.hand;
+            busy[8] += w.hand;
             free[from] = free[from].max(start + w.hand);
             busy[to] += takes;
             free[to] = start + w.hand + takes;
@@ -318,16 +337,17 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool) ->
         let s = go(0, 1, cut.max(early), w.press[0]);
         let s = go(1, 2, s, w.coat);
         let r = go(0, 1, cut, w.press[1]);
-        let mut r = go(1, 5, r, process(d, "glue_s"));
+        let mut r = go(1, 6, r, process(d, "glue_s"));
         if first && w.joined && !glued.contains(kind) {
             glued.push(*kind);
             r += glue;
         }
-        let s = go(2, 3, s, w.grind[0]);
-        let r = go(5, 3, r, w.grind[1]); // after the stator, as in the list
-        let s = go(3, 4, s, w.wind);
-        let m = go(4, 5, s.max(r), w.join);
-        let t = go(5, 6, m, w.test);
+        let s = go(2, 3, s, w.block);
+        let s = go(3, 4, s, w.grind[0]);
+        let r = go(6, 4, r, w.grind[1]); // after the stator, as in the list
+        let s = go(4, 5, s, w.wind);
+        let m = go(5, 6, s.max(r), w.join);
+        let t = go(6, 7, m, w.test);
         end = end.max(t);
     }
     let share = NAMES.iter().zip(busy).map(|(n, b)| (*n, b / end)).collect();
@@ -523,11 +543,13 @@ fn focus(d: &Design) -> f64 {
 fn heat(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> Vec<Finding> {
     let p = |n: &str| process(d, n);
     let (mut cold, mut slow, mut heater) = (Worst::least(), Worst::most(), Worst::least());
-    let mut warm = Worst::most();
+    let (mut warm, mut near) = (Worst::most(), Worst::most());
     for c in all {
         let kg = stator_kg(d, c);
         let rest = cooling(d, c);
-        warm.see(cooled(d, c, kg, rest), format!("{} after {:.0} minutes", c.name, rest / 60.0));
+        let [hand, wheel] = cooled(d, c, kg, rest);
+        near.see(hand, format!("{} after {:.0} minutes", c.name, rest[0] / 60.0));
+        warm.see(wheel, format!("{} after {:.0} minutes", c.name, rest[1] / 60.0));
         // from the press over the strip nest to the powder: three ways of the hand
         let skin = (2.0 * PI * (c.half + c.bore) * c.stack + 2.0 * c.area()[0]) * 1e-6;
         let rate = p("cool_W_m2K") * skin / (kg * HEAT);
@@ -557,8 +579,18 @@ fn heat(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> Vec<Finding
             p("grind_C"),
         )
         .worst(warm.at)
-        .basis("rising air and radiation, no heat into the ring below it. Air of the cell at 25 °C, time of data/cooling.csv")
+        .basis("0.2 mm of still air between stack and block, rising air and radiation, sixth stator in a row. Air of the cell at 25 °C, time of data/cooling.csv")
         .note("Nobody has measured it. A stator ground at 200 °C has a bore that is 0.01 to 0.04 mm too small when it is cold"),
+        most(
+            "motormaking.hand_heat",
+            "Warmest stator on the block when the cell asks a person in",
+            near.value(),
+            "°C",
+            p("touch_C"),
+        )
+        .worst(near.at)
+        .basis("the same count, after hot_s of data/cooling.csv. Press and oven are hot then too, they have their labels")
+        .note("Nobody has measured it"),
         most("motormaking.plates", "Hot plates of the press", p("plate_C"), "°C", 230.0)
             .worst(format!(
                 "slowest stack {} is warm through after {:.0} minutes",
