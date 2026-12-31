@@ -149,9 +149,7 @@ Filter nut,Filter stud,"thread M6, with a washer"
 Filter stud 2,Tray,"pressed in from below, its head flush and sealed"
 Filter nut 2,Filter stud 2,"thread M6, with a washer"
 Filter foot,Tray,"stands on it, its two studs pull it down"
-Pump head,Tray,"on foam rubber, glued on both sides with contact glue"
 Radiator,Tray,on foam rubber
-Pump motor,Pump head,four M3
 Seal air set,Cabinet,its holder is screwed to the wall of the cabinet
 Seal air valve,Seal air set,screwed into it
 Seal air switch,Seal air valve,in its tee G1/4
@@ -206,6 +204,12 @@ Radiator bracket,Tray,"stands on it, its stud pulls it down"
 Radiator stud 2,Tray,"pressed in from below, its head flush and sealed"
 Radiator nut 2,Radiator stud 2,"thread M4, with a washer"
 Radiator bracket 2,Tray,"stands on it, its stud pulls it down"
+Pump stud,Tray,"pressed in from below, its head flush and sealed"
+Pump nut,Pump stud,"thread M4, with a washer"
+Pump stud 2,Tray,"pressed in from below, its head flush and sealed"
+Pump nut 2,Pump stud 2,"thread M4, with a washer"
+Pump bracket,Tray,"stands on it, its two studs pull it down"
+Suction hose,Coolant pump,pushed on its hose tail
 Cabinet foot,shelf,two M6 into the shelf panel
 Cabinet foot 2,shelf,two M6 into the shelf panel
 Tail quill,Snout,slides in it

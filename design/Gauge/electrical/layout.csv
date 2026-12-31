@@ -16,7 +16,7 @@ cells cabinet,Gauge G2,NDR-120,662,553.8,40,125.2,113.5
 cells cabinet,Gauge Cutter motor drive,small drive,184,245.8,76,118,35
 cells cabinet,Gauge Brush motor drive,small drive,265,245.8,76,118,35
 cells cabinet,Gauge Fan drive,small drive,346,245.8,76,118,35
-cells cabinet,Gauge Air pump motor drive,small drive,427,245.8,76,118,35
+cells cabinet,Gauge Air pump drive,small drive,427,245.8,76,118,35
 cells cabinet,Gauge M4,module,446.0,764,71,91,60
 cells cabinet,Gauge M5,module,522.0,764,71,91,60
 cells cabinet,Gauge M6,module,598.0,764,71,91,60

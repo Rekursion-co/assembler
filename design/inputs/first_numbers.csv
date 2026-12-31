@@ -28,7 +28,7 @@ cell,item,part_number,like,link,open
 ,shaft nut M10 x 0.75,KM 0,,,
 ,shaft nut M12 x 1,KM 1,,,
 ,the same ReeR MOSAIC M1S for EUR 337.04 at TME,MOSAIC M1S + MCM + CSU,,,
-Gauge,air pump head,product/778,,,pressure not checked against 1.5 bar
+Gauge,silencer G1/8,0722277,,,sold in packs of ten
 Gauge,ball knob 20,DIN 319,,,
 Gauge,ball screw 1204,BS1204-L400,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
 Gauge,ball screw 1610,product/984,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
@@ -157,7 +157,7 @@ Lathe,planetary gearbox 10:1,MG17-G10,,,
 Lathe,pulley GT3 20,GPA20GT,,,"GT2 profile with 3 mm pitch, as the large pulley"
 Lathe,pulley GT3 24,product/171,,,HTD 3M
 Lathe,pulley GT3 80,80-3GT09-2A x 8MM,,,"GT2 profile with 3 mm pitch, as the small pulley and the belt of the work. The bore of 8 mm is turned out to 50 mm here"
-Lathe,pump head,7059327,,,a whole pump: ask for the head alone
+Lathe,silicone hose 6 x 9,TUBE-S-6,,,one metre
 Lathe,radiator 120 mm,1148833,,,
 Lathe,radius actuator,ACR-1 + 3911742398,,,"ask: Please quote five radius actuators ACR-1 (3911742398) for the safety switch SLC-F-024-11/11-R4 (6018200001). Please send a drawing with all sizes and the places of the holes, say how far the blade swings, and confirm the smallest radius of 150 mm"
 Lathe,rail HGR15,HGR15,,,length from the drawing
@@ -188,6 +188,7 @@ Lathe,coded magnetic switch,,,,with the wiring of the cells: line coded magnetic
 Lathe,valve 24 V 5 mm hose,,,,with the wiring of the cells: line valve 24 V 5 mm hose
 Lathe,pressure switch G1/4,,,,with the wiring of the cells: line pressure switch 0 to 10 bar with contact
 Lathe,guard lock body,,,,"with the hatch with lock, in its price"
+Mill,silicone hose 6 x 9,TUBE-S-6,,,one metre
 Mill,O-ring 20 x 2.5,ISO 3601 20x2.5 NBR 70,,,
 Mill,O-ring 60 x 3.5,ISO 3601 60x3.5 NBR 70,,,
 Mill,O-ring 64 x 2.5,ISO 3601 64x2.5 NBR 70,,,
@@ -210,7 +211,7 @@ Mill,block HGH15CA,HGH15CA,,,
 Mill,block HGH20CA,HGH20CA,,,
 Mill,boards and keys of the pallets,10914182,,,plastic strips are not in this price
 Mill,brass insert M4,,,,"any shop: 8 mm long, melted into printed plastic, hole 5.6 mm"
-Mill,chip bins,,,,"made here: bin 234 x 233 x 520 mm of part 203, twice, and a lid for each that is not drawn yet (F112 wants a closed bin)"
+Mill,chip bins,,,,"made here: the second bin of 234 x 233 x 520 mm with its flap, lid, guide and slide, the same sheets as for the first one (F112 wants a closed bin for each metal)"
 Mill,class D fire extinguisher,ceasefire-class-d,,,the one of 6 kg. Ask for the Australian approval
 Mill,"contact glue, 30 ml",,,,any shop: any contact glue for felt and rubber
 Mill,"coolant with inhibitor, 1 l",,,,any shop: for aluminium and copper
@@ -256,7 +257,6 @@ Mill,rivet nut M4,,,,"any shop: steel, small head, hole 6 mm, for sheets up to 2
 Mill,rivet nut M5,,,,"any shop: steel, small head, hole 7 mm, for sheets up to 2 mm"
 Mill,rubber foot 20 x 10 mm,,,,any shop
 Mill,"rubber strip 20 x 3, 10 m",,,,any shop: EPDM
-Mill,rubber washer M4,,,,any shop
 Mill,sealing strip 9x3,,,,"any shop: EPDM foam 9 x 3 mm, self adhesive, 2.8 m"
 Mill,screw M3x16,ISO 7380 M3x16,,,
 Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell

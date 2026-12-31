@@ -45,10 +45,10 @@ M6,16,4704.0,2845.0,1455.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2845.0,1485.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2911.0,1455.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2911.0,1485.0,1 0 0,8,X motor plate + Bed web left
-M5,16,4716.0,2854.43,1500.43,-1 0 0,5,X motor plate + X motor
-M5,16,4716.0,2854.43,1547.57,-1 0 0,5,X motor plate + X motor
-M5,16,4716.0,2901.57,1500.43,-1 0 0,5,X motor plate + X motor
-M5,16,4716.0,2901.57,1547.57,-1 0 0,5,X motor plate + X motor
+M5,12,4716.0,2854.43,1500.43,-1 0 0,5,X motor plate + X motor
+M5,12,4716.0,2854.43,1547.57,-1 0 0,5,X motor plate + X motor
+M5,12,4716.0,2901.57,1500.43,-1 0 0,5,X motor plate + X motor
+M5,12,4716.0,2901.57,1547.57,-1 0 0,5,X motor plate + X motor
 M4,40,4752.0,2852.0,1541.0,0 0 -1,4,X bearing block + Bed
 M4,40,4752.0,2904.0,1541.0,0 0 -1,4,X bearing block + Bed
 M3,10,4767.0,2859.5,1518.0,-1 0 0,3,X bearing cover + X bearing block
@@ -233,20 +233,20 @@ M3,16,5409.0,2650.0,1779.8,-1 0 0,2,Arm rib 2 + Arm floor
 M3,16,5409.0,2690.0,1779.8,-1 0 0,2,Arm rib 2 + Arm floor
 M4,16,5417.0,2181.0,1770.0,-1 0 0,4,Y scale foot + Y base plate
 M4,16,5417.0,2192.0,1770.0,-1 0 0,4,Y scale foot + Y base plate
-M3,20,5433.0,2172.5,1748.5,-1 0 0,3,Y scale + Y scale foot
+M3,20,5433.0,2172.5,1749.7,-1 0 0,3,Y scale + Y scale foot
 M4,16,5417.0,2608.0,1770.0,-1 0 0,4,Y scale foot 2 + Y base plate
 M4,16,5417.0,2619.0,1770.0,-1 0 0,4,Y scale foot 2 + Y base plate
-M3,20,5433.0,2627.5,1748.5,-1 0 0,3,Y scale + Y scale foot 2
-M4,30,5432.0,2532.0,1728.4,-1 0 0,0.0,Y reading head + Y head block + Y carriage
-M4,30,5432.0,2588.0,1728.4,-1 0 0,0.0,Y reading head + Y head block + Y carriage
+M3,20,5433.0,2627.5,1749.7,-1 0 0,3,Y scale + Y scale foot 2
+M4,30,5432.0,2532.0,1729.6,-1 0 0,0.0,Y reading head + Y head block + Y carriage
+M4,30,5432.0,2588.0,1729.6,-1 0 0,0.0,Y reading head + Y head block + Y carriage
 M5,45,5308.0,2560.0,1681.0,0 0 1,5,Wrist + Y carriage
 M5,45,5402.0,2560.0,1681.0,0 0 1,5,Wrist + Y carriage
 M5,45,5317.0,2519.5,1681.0,0 0 1,5,Wrist + Y carriage
 M5,45,5393.0,2519.5,1681.0,0 0 1,5,Wrist + Y carriage
-M3,6,5409.0,2573.5,1687.5,1 0 0,0.0,Wrist motor plate + Wrist motor
-M3,6,5409.0,2573.5,1718.5,1 0 0,0.0,Wrist motor plate + Wrist motor
-M3,6,5409.0,2604.5,1687.5,1 0 0,0.0,Wrist motor plate + Wrist motor
-M3,6,5409.0,2604.5,1718.5,1 0 0,0.0,Wrist motor plate + Wrist motor
+M3,6,5407.5,2573.5,1687.5,1 0 0,0.0,Wrist motor strip + Wrist motor plate + Wrist motor
+M3,6,5407.5,2604.5,1687.5,1 0 0,0.0,Wrist motor strip + Wrist motor plate + Wrist motor
+M3,6,5407.5,2573.5,1718.5,1 0 0,0.0,Wrist motor strip 2 + Wrist motor plate + Wrist motor
+M3,6,5407.5,2604.5,1718.5,1 0 0,0.0,Wrist motor strip 2 + Wrist motor plate + Wrist motor
 M3,10,5410.5,2528.0,1690.0,-1 0 0,0.0,Wrist motor plate + Wrist
 M3,10,5410.5,2528.0,1714.0,-1 0 0,0.0,Wrist motor plate + Wrist
 M3,10,5410.5,2546.0,1690.0,-1 0 0,0.0,Wrist motor plate + Wrist
@@ -263,10 +263,10 @@ M3,25,5237.0,2579.5,1649.0,0 0 1,0.0,Jaw screw bearing + Gripper plate
 M3,25,5237.0,2592.5,1649.0,0 0 1,0.0,Jaw screw bearing + Gripper plate
 M3,25,5473.0,2579.5,1649.0,0 0 1,0.0,Jaw screw bearing 2 + Gripper plate
 M3,25,5473.0,2592.5,1649.0,0 0 1,0.0,Jaw screw bearing 2 + Gripper plate
-M3,16,5480.0,2547.0,1674.0,-1 0 0,2,Grip motor plate + Gripper plate
-M3,16,5480.0,2567.0,1674.0,-1 0 0,2,Grip motor plate + Gripper plate
-M3,8,5480.0,2570.5,1715.5,-1 0 0,0,Grip motor plate + Grip motor
-M3,8,5480.0,2601.5,1715.5,-1 0 0,0,Grip motor plate + Grip motor
+M3,16,5481.5,2547.0,1674.0,-1 0 0,3.5,Grip motor plate + Gripper plate
+M3,16,5481.5,2567.0,1674.0,-1 0 0,3.5,Grip motor plate + Gripper plate
+M3,6,5481.5,2570.5,1715.5,-1 0 0,0.0,Grip motor plate + Grip motor
+M3,6,5481.5,2601.5,1715.5,-1 0 0,0.0,Grip motor plate + Grip motor
 M3,10,5444.35,2550.0,1646.0,0 0 1,3.4,Jaw carrier + Jaw block
 M3,10,5444.35,2570.0,1646.0,0 0 1,3.4,Jaw carrier + Jaw block
 M3,10,5459.35,2550.0,1646.0,0 0 1,3.4,Jaw carrier + Jaw block
@@ -302,18 +302,20 @@ M5,20,5510.0,2465.0,1403.0,0 0 1,5,Tool plate + Cutter stand
 M5,20,5550.0,2465.0,1403.0,0 0 1,5,Tool plate + Cutter stand
 M3,12,5530.0,2431.0,1421.0,0 1 0,4.5,Cutter rail + Cutter stand
 M3,12,5530.0,2431.0,1471.0,0 1 0,4.5,Cutter rail + Cutter stand
-M3,8,5520.0,2418.0,1433.5,0 1 0,3.4,Cutter holder + Cutter block
-M3,8,5520.0,2418.0,1448.5,0 1 0,3.4,Cutter holder + Cutter block
-M3,8,5540.0,2418.0,1433.5,0 1 0,3.4,Cutter holder + Cutter block
-M3,8,5540.0,2418.0,1448.5,0 1 0,3.4,Cutter holder + Cutter block
-M3,10,5517.5,2387.5,1460.0,0 0 -1,3,Cutter holder + Cutter motor
-M3,10,5542.5,2387.5,1460.0,0 0 -1,3,Cutter holder + Cutter motor
+M3,8,5520.0,2418.6,1429.7,0 1 0,2.8,Cutter holder + Cutter block
+M3,8,5520.0,2418.6,1444.7,0 1 0,2.8,Cutter holder + Cutter block
+M3,8,5540.0,2418.6,1429.7,0 1 0,2.8,Cutter holder + Cutter block
+M3,8,5540.0,2418.6,1444.7,0 1 0,2.8,Cutter holder + Cutter block
+M3,6,5542.0,2400.0,1451.0,0 0 -1,0.0,Cutter holder + Cutter motor
+M3,6,5518.0,2400.0,1451.0,0 0 -1,0.0,Cutter holder + Cutter motor
+M3,6,5530.0,2412.0,1451.0,0 0 -1,0.0,Cutter holder + Cutter motor
+M3,6,5530.0,2388.0,1451.0,0 0 -1,0.0,Cutter holder + Cutter motor
 M4,20,5618.6,2183.6,1403.0,0 0 1,4,Tool plate + Brush stand
 M4,20,5661.4,2226.4,1403.0,0 0 1,4,Tool plate + Brush stand
-M3,10,5627.5,2192.5,1452.0,0 0 -1,3,Brush stand + Brush motor
-M3,10,5627.5,2217.5,1452.0,0 0 -1,3,Brush stand + Brush motor
-M3,10,5652.5,2192.5,1452.0,0 0 -1,3,Brush stand + Brush motor
-M3,10,5652.5,2217.5,1452.0,0 0 -1,3,Brush stand + Brush motor
+M3,8,5652.0,2205.0,1452.0,0 0 -1,3,Brush stand + Brush motor
+M3,8,5628.0,2205.0,1452.0,0 0 -1,3,Brush stand + Brush motor
+M3,8,5640.0,2217.0,1452.0,0 0 -1,3,Brush stand + Brush motor
+M3,8,5640.0,2193.0,1452.0,0 0 -1,3,Brush stand + Brush motor
 M6,25,5787.0,2197.0,1403.0,0 0 1,6,Tool plate + Turner block
 M6,25,5817.0,2197.0,1403.0,0 0 1,6,Tool plate + Turner block
 M4,16,5784.0,2169.0,1440.0,0 1 0,4,Turner plate + Turner block
@@ -348,10 +350,10 @@ M4,20,5936.0,2218.5,1441.0,-1 0 0,3,Side wall + Pad screw block
 M4,20,5936.0,2218.5,1459.0,-1 0 0,3,Side wall + Pad screw block
 M4,20,5936.0,2736.5,1441.0,-1 0 0,3,Side wall + Pad screw block 2
 M4,20,5936.0,2736.5,1459.0,-1 0 0,3,Side wall + Pad screw block 2
-M3,8,5886.5,2190.0,1434.5,0 -1 0,3,Pad motor plate + Pad motor
-M3,8,5886.5,2190.0,1465.5,0 -1 0,3,Pad motor plate + Pad motor
-M3,8,5917.5,2190.0,1434.5,0 -1 0,3,Pad motor plate + Pad motor
-M3,8,5917.5,2190.0,1465.5,0 -1 0,3,Pad motor plate + Pad motor
+M3,6,5886.5,2190.0,1434.5,0 -1 0,3,Pad motor plate + Pad motor
+M3,6,5886.5,2190.0,1465.5,0 -1 0,3,Pad motor plate + Pad motor
+M3,6,5917.5,2190.0,1434.5,0 -1 0,3,Pad motor plate + Pad motor
+M3,6,5917.5,2190.0,1465.5,0 -1 0,3,Pad motor plate + Pad motor
 M3,5,4634.5,2484.0,1390.0,0 0 1,0.0,Control box + Board spacer
 M3,5,4634.5,2484.0,1405.1,0 0 -1,0.0,Input board + Board spacer
 M3,5,4634.2,2635.8,1390.0,0 0 1,0.0,Control box + Board spacer 2
@@ -362,6 +364,12 @@ M3,5,4745.8,2635.8,1390.0,0 0 1,0.0,Control box + Board spacer 4
 M3,5,4745.8,2635.8,1405.1,0 0 -1,0.0,Input board + Board spacer 4
 M3,16,5390.0,2667.5,1455.0,0 0 -1,0,Hose clip + Tool plate rib
 M3,16,5495.0,2667.5,1455.0,0 0 -1,0,Hose clip 2 + Tool plate rib 2
+M4,12,5249.5,2599.0,1425.5,0 1 0,0.0,Air pump bracket + Air pump
+M4,12,5269.5,2599.0,1425.5,0 1 0,0.0,Air pump bracket + Air pump
+M4,12,5249.5,2599.0,1456.5,0 1 0,0.0,Air pump bracket + Air pump
+M4,12,5269.5,2599.0,1456.5,0 1 0,0.0,Air pump bracket + Air pump
+M4,10,5236.0,2610.0,1417.0,0 0 -1,0.0,Air pump bracket + Tool plate
+M4,10,5320.0,2610.0,1417.0,0 0 -1,0.0,Air pump bracket + Tool plate
 M5,12,4741.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin
 M5,12,4986.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 2
 M5,12,5231.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 3
@@ -435,11 +443,11 @@ M3,10,4637.0,2950.0,1661.0,0 1 0,0.0,Housing back + Cable bar 2
 M3,10,4691.0,2950.0,1661.0,0 1 0,0.0,Housing back + Cable bar 2
 M3,16,4941.5,2652.0,1390.0,-1 0 0,0,Hose clip low + Dock leg in 2
 M3,16,4941.5,2652.0,1426.0,-1 0 0,0,Hose clip low + Dock leg in 2
-M3,8,4709.0,2350.0,1445.0,0 1 0,0.0,Fan shroud + Fan
-M3,8,4681.0,2350.0,1445.0,0 1 0,0.0,Fan shroud + Fan
-M3,8,4695.0,2350.0,1459.0,0 1 0,0.0,Fan shroud + Fan
-M3,8,4695.0,2350.0,1431.0,0 1 0,0.0,Fan shroud + Fan
-M4,8,4624.5,2405.0,1493.0,1 0 0,0.0,Control box lid + Control box nut
+M3,8,4707.0,2352.0,1445.0,0 1 0,0.0,Fan shroud + Fan
+M3,8,4683.0,2352.0,1445.0,0 1 0,0.0,Fan shroud + Fan
+M3,8,4695.0,2352.0,1457.0,0 1 0,0.0,Fan shroud + Fan
+M3,8,4695.0,2352.0,1433.0,0 1 0,0.0,Fan shroud + Fan
+M4,8,4624.5,2416.0,1493.0,1 0 0,0.0,Control box lid + Control box nut
 M4,8,4624.5,2695.0,1493.0,1 0 0,0.0,Control box lid + Control box nut 2
-M4,8,4765.5,2405.0,1493.0,-1 0 0,0.0,Control box lid + Control box nut 3
+M4,8,4765.5,2416.0,1493.0,-1 0 0,0.0,Control box lid + Control box nut 3
 M4,8,4765.5,2695.0,1493.0,-1 0 0,0.0,Control box lid + Control box nut 4

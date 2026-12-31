@@ -160,7 +160,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 159,M1,CANH,U3,CANH,W CAN,core 1,0.25,13.6,5,0.0,,no,speed
 160,M1,CANL,U3,CANL,W CAN,core 2,0.25,13.6,5,0.0,,no,speed
 161,M1,GND,U3,GND,W CAN,core 3,0.25,13.6,5,0.0,,no,speed
-162,F1,3,Xsensors,1.1,cabinet,blue,0.75,0.5,24,0.74,0.08,no,24 V for sensors
+162,F1,3,Xsensors,1.1,cabinet,blue,0.75,0.5,24,0.72,0.08,no,24 V for sensors
 163,Xsensors,1.2,Tool setter,1,W Tool setter,core 1,0.34,3.4,24,0.02,0.03,no,touched
 164,Tool setter,2,X1,1,W Tool setter,core 2,0.34,3.4,24,0.02,0.03,no,touched
 165,X1,1,M2,1,cabinet,blue,0.5,0.5,24,0.02,0.0,no,touched
@@ -356,7 +356,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 355,cell frame,M6,PE,3,WPE cell frame,green-yellow,6,3.2,0,0.0,,no,earth
 356,cell frame 2,M6,PE,4,WPE cell frame 2,green-yellow,6,4.9,0,0.0,,no,earth
 357,Cabinet foot,lug,PE,5,WPE Cabinet foot,green-yellow,6,1.1,0,0.0,,no,earth
-358,Chip bin,lug,PE,6,WPE Chip bin,green-yellow,6,1.2,0,0.0,,no,earth
+358,Chip bin,lug,PE,6,WPE Chip bin,green-yellow,6,1.3,0,0.0,,no,earth
 359,Door rail,lug,PE,7,WPE Door rail,green-yellow,6,2.7,0,0.0,,no,earth
 360,Housing back,lug,PE,8,WPE Housing back,green-yellow,6,3.7,0,0.0,,no,earth
 361,Housing front,lug,PE,9,WPE Housing front,green-yellow,6,4.0,0,0.0,,no,earth

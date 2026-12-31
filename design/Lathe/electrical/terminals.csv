@@ -2,7 +2,7 @@ strip,terminal,stands_in,what,wires,use
 F1,1,cabinet,fuses of 24 V that stays on,33,24 V for drives
 F1,2,cabinet,fuses of 24 V that stays on,135,24 V for modules
 F1,3,cabinet,fuses of 24 V that stays on,171,24 V for sensors
-F1,4,cabinet,fuses of 24 V that stays on,180,24 V of Pump motor drive
+F1,4,cabinet,fuses of 24 V that stays on,180,24 V of Coolant pump drive
 F1,5,cabinet,fuses of 24 V that stays on,192,24 V of Radiator fan drive
 F1,6,cabinet,fuses of 24 V that stays on,207 241,24 V for outputs
 F1,bar,cabinet,fuses of 24 V that stays on,31,24 V of G1
