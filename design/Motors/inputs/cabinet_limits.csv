@@ -1,0 +1,24 @@
+kind,part,low_C,high_C,day_C,counts,basis,source,seen,note
+residual current breaker,"Chint NL1, 40 A 2P type A 30 mA",-25,40,35,limit,sheet,https://www.lemona.lt/Files/Instrukcijos/Pdf/NL163.pdf,2026-12-31,"The mean of a day must not be over 35 °C. The six of the cabinet power stand in its top row, where the air is warmest"
+network switch 16 ports,TP-Link TL-SG116,0,40,,limit,sheet,https://www.tp-link.com/th/products/details/tl-sg116.html,2026-12-31,The data sheet of its version 2.0 says -5 to 40 °C
+USB network adapter,TP-Link UE306,0,40,,limit,sheet,https://www.tp-link.com/au/home-networking/computer-accessory/ue306/v1/,2026-12-31,
+USB hub 4 ports,TP-Link UH400,0,40,,limit,sheet,https://static.tp-link.com/upload/product-overview/2025/202505/20250515/UH400(UN)%205.0_Datasheet.pdf,2026-12-31,
+braking clamp,Nanotec BC72-50,10,40,,limit,sheet,https://www.nanotec.com/fileadmin/files/Handbuecher/accessories/brake-chopper/BC72_50_Operating_Instructions_V1.2.0.pdf,2026-12-31,
+ODrive Pro,ODrive Pro,0,40,,data,sheet,https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html,2026-12-31,All its data hold up to 40 °C. Over that it takes its own current down by a thermometer on its board: https://docs.odriverobotics.com/v/latest/manual/hardware-config.html . So it does not count as the limit of the cabinet
+ODrive S1,ODrive S1,,,,unknown,none,,,taken like the ODrive Pro
+D4|D4 flat,our own step drive D4,,45,,limit,own,electronics/D4/README.md,,air that moves
+MOSAIC M1S,Reer MOSAIC M1S,-10,55,,limit,sheet,https://cdn.automationdirect.com/static/specs/cutsheet/MOSAIC-M1S_cutsheet.pdf,2026-12-31,
+temperature controller,Autonics TK4S,-10,50,,limit,sheet,https://www.automationdirect.com,2026-12-31,cut sheet of the TK4S
+NDR-120|NDR-240|NDR-480,Mean Well NDR,-20,50,,limit,similar,design/Electrical,,"full load up to 50 °C as src/cabinets.py counts, up to 70 °C with less. The curve of the maker was not read again"
+UHP-500-48|UHP-1000-48|UHP-1500-48|RSP-1000-48,Mean Well UHP and RSP,-30,50,,limit,similar,,,"full load up to 40 to 50 °C by kind, up to 70 °C with less. The curves were not read again"
+battery unit,Mean Well DUPS40,-30,50,,limit,similar,https://manuals.plus/mean-well/dups40-din-rail-type-uninterruptible-dc-ups-module-manual,2026-12-31,up to 70 °C with less load
+DC breaker|DC breaker 1P,Chint NB1-63DC,-35,70,,limit,sheet,https://www.chintglobal.com/sg/en/products/low-voltage/iec/final-power-distribution/nb1-63dc.html,2026-12-31,
+RS485 port 8 lines,Waveshare USB to 8CH RS485,-15,70,,limit,sheet,https://www.waveshare.com/usb-to-8ch-rs485.htm,2026-12-31,
+A6-EC servo drive,StepperOnline A6-EC,,,,unknown,none,,,its manual could not be opened
+CL57E-4A,Leadshine CL57E-4A,,,,unknown,none,,,"a sister of another maker, CL57T, gives 0 to 40 °C, another one 50 °C. Ask the maker before the order"
+small computer,fanless N100 computer,,,,unknown,none,,,the listing names no figure. Ask the shop
+small drive,small drive for a brushless motor,,,,unknown,none,,,
+relay board 16|relay board 4|DIO8 module|module|bus terminal,boards and modules on the rail,,,,unknown,none,,,Waveshare gives none on the pages of its modules
+breaker 1P\+N|breaker C2 1P\+N|breaker C25 3P\+N|breaker C32 3P\+N|main switch 63 A|LC1D25BD|LC1D09BD|AF09|electronic relay|relay 4 changeover|DDR-60G-12|converter|mains filter,switchgear and small supplies,,,,unknown,none,,,not looked up: such parts are usually made for 55 to 70 °C
+filter fan|exhaust filter,our own fan M36C and filter V120,,60,,limit,own,design/Motors/README.md,,printed of ASA, the cover of its motor of PETG. Assumption
+fuse block 12|fuse terminal|fuse terminal 230 V|mains terminal|terminal|clamps of the feed|bar with 24 screws|coil diode|limit resistor|brake resistor|braking resistor|current source|input board,"copper, clamps, resistors and small boards",,,,unknown,none,,,nothing in them that 45 °C harms
