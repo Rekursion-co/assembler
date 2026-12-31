@@ -8,7 +8,7 @@ import csv, json, pathlib, random, re, sys, time, types
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import ethercat, modbus, modules, recipes, registers, ring, run, runtime as R, bus as B, simhw, simring, standin
+import air, ethercat, line, modbus, modules, recipes, registers, ring, run, runtime as R, bus as B, simhw, simring, standin
 
 E = H.parent / 'FirstLine/Electrical'
 CFG = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
@@ -55,6 +55,11 @@ class Line:
         for i in range(1, 9):
             w.port.setdefault(i, simhw.SimPort({}, random.Random(i), 0.0, 0.0))
         w.port[int(q.site['safety']['line'])].M[int(q.site['safety']['address'])] = simhw.switch(lambda: w.power)
+        s.warm = simhw.SimModule('AI8')  # the board A4 with its thermistors
+        s.C = {'power': 31.0, 'D1': 28.0, 'D2': 27.0, 'room': 22.0}
+        s.warm.ana = lambda i: s.volts(i)
+        if q.site.get('air'):
+            w.port[int(q.site['air']['line'])].M[int(q.site['air']['address'])] = s.warm
         [setattr(w.M[k], 'silent', True) for k in q.silent]
         s.used, s.wire = 0.0, simring.Wire(len(q.units), 'ethercat_back' in q.site)
         s.wire.cut |= q.open
@@ -67,8 +72,17 @@ class Line:
         lines = {i: modbus.Line(w.port[i]) for i in lines}  # the ports are open, now without waiting for each byte
         s.bus = type('Counted', (B.Bus,), dict(step=lambda b, dt: [b._small(d) for d in b.small], now=property(lambda b: s.t, lambda b, v: None)))(cfg, tab, s.chain, lines, w.cal(), maps=registers.known() | dict(TC1=simhw.TC, LC3=LOAD))  # fmt: skip
         run.safety_input(s.bus, q.site['safety'])
+        m = run.air_input(s.bus, q.site['air']) if q.site.get('air') else None
         s.plant = R.Plant(cfg, s.bus, None, {})
+        s.air = air.Air('line', air.of_board(s.bus, m, air.table()), s.plant.j, clock=lambda: 1.8e9 + s.t) if m else None
         s.gate = ring.Gate(s.chain, s.plant.j, lambda: s.t) if s.chain and s.chain.master.ring else None
+
+    def volts(s, i):
+        """mV at an input of the board, by the wires of Electrical/Cabinets/connections.csv and its settings."""
+        ai = WORDS[3 + i]
+        pin = {7: 'J10: 3', 8: 'J10: 8', 9: 'J11: 3', 10: 'J11: 8', 1: 'J7: 3'}.get(ai, '')
+        far = WARM.get(pin, '')
+        return 5000 if pin == 'J7: 3' and far == 'A4' else round(air.volts(s.C[far.split()[0]])) if far.endswith('thermometer') else 0
 
     def _spent(s, sec):
         s.used += sec
@@ -96,6 +110,7 @@ class Line:
                 [s.bus.poll_line(i) for i in s.bus.row for _ in range(2)]
                 s.plant.tick(0.01)
                 s.gate and s.gate.tick()
+                s.air and s.air.tick()
                 for m in s.plant.m.values():
                     m.release = bool(m.serving)  # the person presses the button
                 if until():
@@ -201,6 +216,42 @@ def two_ways(x, bad):
     return len(hit)
 
 
+def cabinets(bad):
+    """The thermometers of the cabinets, over the wires, the settings of the board and the bus into the program: each cabinet reads its own, heat stops the list of a product, a dead board stops no machine."""
+    with Line(only=['N04']) as x:
+        x.ready()
+
+        def go(sec):
+            for _ in range(int(sec / 10)):
+                x.t += 10.0
+                [x.bus.poll_line(int(x.q.site['air']['line'])) for _ in range(12)]
+                x.air.tick()
+
+        go(300)
+        got = {c: x.air.T.get(c) for c in x.C}
+        bad += [f'the thermometer {c} has {t} °C and the program reads {got[c]}' for c, t in x.C.items() if got[c] is None or abs(got[c] - t) > 0.2]
+        said = x.air.view()
+        bad += [f'cool cabinets, and the page says {said}'] * bool(said)
+        list_ = line.Line(x.plant, rows=[dict(r, machine='N04') for r in line.table()[:1]])
+        list_.air = x.air
+        x.C['D2'] = 39.6
+        go(900)
+        if 'cabinet D2 was too warm' not in list_.begin('X1') or list_.unit:
+            bad.append('D2 is too hot, and a new product begins')
+        x.C['D2'] = 27.0
+        go(900)
+        if x.air.accept(air.GO, 'D2') or list_.begin('X1'):
+            bad.append('D2 is cool, somebody has pressed Go on, and nothing begins')
+        x.warm.silent = True
+        go(300)
+        if len(x.air.view()) != 4 or x.air.blocked():
+            bad.append(f'a dead board of the thermometers: {x.air.view()} {x.air.blocked()}')
+    with Line(only=['N04']) as x:
+        x.warm.silent = True
+        if why := x.ready() or x.jobs(sec=3.0)[2]:
+            bad.append(f'a dead board of the thermometers stops N04: {why}')
+
+
 def unit(q, name):
     return next(i for i, u in enumerate(q.units) if ethercat.name_of(u) == name)
 
@@ -265,6 +316,7 @@ def main():
             seen += 1
         else:
             bad.append('one way only: an open cable is not noticed')
+    cabinets(bad)
     for what, change, words in WRONG:
         try:
             with Line(change, ['N04', 'N13']) if 'whole' not in what else Line(change, ['N04']):
@@ -302,6 +354,9 @@ def main():
     return bad
 
 
+WORDS = [int(v, 16) for v in next(csv.DictReader(open(H.parent / 'Electrical/cabinet_board.csv', encoding='utf-8')))['words'].split()]
+WARM = {r['from_terminal']: r['to_device'] for r in csv.DictReader(open(H.parent / 'Electrical/Cabinets/connections.csv', encoding='utf-8-sig')) if r['from_device'] == 'A4'}  # fmt: skip
+WARM |= {r['to_terminal']: r['from_device'] for r in csv.DictReader(open(H.parent / 'Electrical/Cabinets/connections.csv', encoding='utf-8-sig')) if r['to_device'] == 'A4'}  # fmt: skip
 KEEP = standin.time, ethercat.time, ethercat.threading
 if __name__ == '__main__':
     sys.exit(1 if main() else 0)

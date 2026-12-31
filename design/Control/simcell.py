@@ -907,7 +907,7 @@ class World:
             return s.ok and s.shut and not s.open
         if n == 'Power is on':
             return s.power()
-        if n == 'Cabinet thermometer':
+        if n in ('Cabinet thermometer', 'Cells cabinet thermometer'):
             return 31.0
         k = q['kind']
         if k == 'spindle':

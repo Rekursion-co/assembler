@@ -98,6 +98,7 @@ class Shop:
         s.now = s.saved = 0.0
         s.home = None  # units that have to go home after a dropped job
         s.said = ''
+        s.air = None  # air.Air: how warm the cabinets are
         s.care = care.Care(cell.name, s.keep)  # what somebody has to look at now and then
         if s.path and s.path.exists():
             for l in s.path.read_text(encoding='utf-8').splitlines():
@@ -197,7 +198,7 @@ class Shop:
 
     def waits_for_look(s, r):
         """True when this job must not begin yet, because a look at the cell comes first. The cell does by itself what it can."""
-        if s.care.stops(but=r.get('care')):
+        if s.air and s.air.blocked() or s.care.stops(but=r.get('care')):
             return True
         job = s.care.job()
         if job and not r.get('care'):
@@ -355,6 +356,8 @@ class Shop:
         R_, n = s.run(), s.next()
         if R_:
             return ', '.join(r['name'] for r in R_)
+        if n and s.going and s.air and (why := s.air.blocked()):
+            return why
         if n and s.going and s.care.stops(but=n.get('care')):
             return s.care.stops(but=n.get('care'))
         return (

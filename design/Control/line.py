@@ -79,6 +79,7 @@ class Line:
         s.path = pathlib.Path(path) if path else None
         s.unit, s.st, s.log = '', {}, []
         s.gate = None  # ring.Gate, when a second cable leads to the drives
+        s.air = None  # air.Air, when somebody reads the thermometers of the cabinets
         s.away = sorted({r['machine'] for r in s.T if r['machine'] and r['machine'] not in plant.m})
         for m in plant.m.values():
             m.waits = m.cfg.get('waits', {})
@@ -121,6 +122,8 @@ class Line:
         if not re.fullmatch(r'[\w-]{1,20}', unit or ''):
             return 'the number of the product is missing'
         if s.gate and (why := s.gate.blocked()):
+            return why
+        if s.air and (why := s.air.blocked()):
             return why
         s.unit = unit
         s.st = {r['step']: dict(state='wait', times=0, why='') for r in s.T}
@@ -210,6 +213,8 @@ class Line:
                         else next((f'{k} is in the way' for k in r['clear'].split() if s.P.busy(k)), '')
                     )
                 )
+                if not q['why'] and s.air and not host and not q.get('job'):  # a step that another machine waits for, and the way back, still end what has begun
+                    q['why'] = s.air.blocked()
                 if q['why']:
                     continue
                 job = q.get('job') or r['job']

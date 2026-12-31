@@ -6,7 +6,7 @@ python test_line.py good       only one of them, or "faulty" for the ten faulty 
 H-Polymer prints only the first and last lines of its list here. products.py checks every target of the whole list.
 """
 
-import concurrent.futures as F, copy, json, pathlib, sys, tempfile
+import concurrent.futures as F, copy, json, pathlib, sys, tempfile, types
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -269,6 +269,28 @@ def dropped():
     return b, q['why']
 
 
+def warm(sender=line.Line):
+    """A cabinet gets too warm while N08 works and N18 waits beside it. What has begun comes to its end, nothing new begins. After Go on the product gets finished."""
+    r, words = Run(sender=sender), ['']
+    r.L.air = types.SimpleNamespace(blocked=lambda: words[0])
+    r.L.begin('SB8-TEST')
+    r.until(lambda: r.P.m['N08'].job and r.P.m['N08'].k > 30, 900, True)
+    words[0], t = 'cabinet power was too warm', r.t
+    guest = {q['machine'] for q in r.L.T if q['at']}
+    r.until(lambda: False, 120, True)
+    b = [f'{m} begins {j}' for m, j, a, _ in [*r.jobs, *((m, j, a, 0) for m, (j, a) in r.now.items())] if a > t + 0.1 and m not in guest and not j.endswith('(way back)')]
+    b += [f'{m} still works after two minutes' for m in r.now if m not in guest]
+    b += [] if any(j[3] > t for j in r.jobs) else ['what had begun does not come to its end']
+    b += [] if any('too warm' in q['why'] for q in r.L.st.values() if q['state'] == 'send') else ['the page does not say why nothing begins']
+    n = len(r.jobs)
+    words[0] = ''
+    r.until(lambda: all(q['state'] == 'done' for q in r.L.st.values()), 400, True)
+    b += r.whole() + ([] if all(q['state'] == 'done' for q in r.L.st.values()) else ['does not go on when it is cool'])
+    words[0] = 'cabinet power was too warm'
+    b += [] if 'too warm' in r.L.begin('SB8-NEXT') else ['a new product begins in the heat']
+    return b, f'{n} jobs before the stop had its way, {len(r.jobs) - n} after Go on'
+
+
 def restart():
     """The program ends while N08 works. The new one knows what is done, sends nothing twice and asks a person."""
     f = pathlib.Path(tempfile.mkdtemp()) / 'j.line'
@@ -394,6 +416,12 @@ class Hasty(line.Line):
         super().tick()
 
 
+class Hot(line.Line):
+    """Goes on in the heat."""
+
+    air = property(lambda s: None, lambda s, v: None)
+
+
 class Loose(line.Line):
     """Counts a job as finished when it has started."""
 
@@ -414,16 +442,20 @@ FAULTY = {
     'study list instead of the product': edit('place', job='nominal'),
     'does not wait for N18': dict(sender=Hasty),
     'does not wait for the end': dict(sender=Loose),
+    'goes on in the heat': lambda: warm(Hot)[0],
     'aisle: parts before paste': edit_aisle('place', needs='port'),
     'aisle: a list for N18': edit_aisle('solder', job='nominal'),
     'aisle: oven before parts': edit_aisle('solder', needs='print'),
 }
 CASES = dict(
-    good=good, aisle=aisle, verdict=verdict, dropped=dropped, restart=restart, asleep=asleep, rail=rail, first=first
+    good=good, aisle=aisle, verdict=verdict, dropped=dropped, warm=warm, restart=restart, asleep=asleep, rail=rail, first=first
 )
 
 
 def case(n):
+    if n in FAULTY and callable(FAULTY[n]):
+        b = FAULTY[n]()
+        return n, [] if b else ['not noticed'], f'noticed: {b[:1]}'
     if n in FAULTY:
         r = product(**FAULTY[n])
         return n, [] if r.bad else ['not noticed'], f'noticed: {r.bad[0] if r.bad else ""}'
