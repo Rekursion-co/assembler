@@ -1953,3 +1953,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 766,Test hub M60,cut,box,5366.3,719,31.6,5376,730,42.1,0,0
 766,Test hub M60,cut,rod,5360,724,31.6,5360,724,42.1,2.5,0
 766,Test hub M60,cut,rod,5360,746,31.6,5360,746,42.1,2.5,0
+767,Cooling block,add,box,4953,588,915,5053,678,966,0,0
+767,Cooling block,cut,rod,5041,601,914,5041,601,967,3.3,0
+767,Cooling block,cut,rod,5041,601,921,5041,601,967,5.5,0
+767,Cooling block,cut,rod,5041,665,914,5041,665,967,3.3,0
+767,Cooling block,cut,rod,5041,665,921,5041,665,967,5.5,0

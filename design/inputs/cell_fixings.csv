@@ -90,6 +90,7 @@ Motors,Grind deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright 
 Motors,Wind deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
 Motors,Join deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
 Motors,Test deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
+Motors,Cooling block,shelf,holes,shelf,2,M6,,,,,"lies flat on the sheet of the panel without paint or dirt in between, so that its heat goes there"
 Motors,Deck filler,shelf,holes,shelf,2,M5,,,,,"level with the decks beside it within 0.3, no light under the walls"
 Motors,Port tray,shelf,holes,shelf,2,M5,,,,,"teach the first and the last place of the tray, they lie within 0.5 of the drawing"
 Motors,Runner beam,shelf,holes,shelf,7,M6,,,,,"straight within 0.1 over its length and parallel to the decks, before the rails go on"

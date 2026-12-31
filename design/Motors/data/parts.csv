@@ -765,3 +765,4 @@ no,name,group,make,material,size,kg,usd,note
 764,Test hub M42,load,bar,EN AW-6082,30x30x8.5,0.0121,,"bore Ø5 H7 for the shaft of the M42, M42P, M36 and M20. Bore first, then the screw, the slit last"
 765,Test hub M57,base,bar,EN AW-6082,30x30x8.5,0.0113,,"bore Ø8 H7 for the shaft of the M57. Bore first, then the screw, the slit last"
 766,Test hub M60,base,bar,EN AW-6082,30x30x8.5,0.0089,,"bore Ø14 H7 for the shaft of the M60 and M60F. Bore first, then the screw, the slit last"
+767,Cooling block,base,mill,EN AW-6082,100x90x51,1.2393,,"both large faces flat within 0.05 and bare. Label ""hot surface"" on its front: a stator with 200 °C stands on it"

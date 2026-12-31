@@ -11,7 +11,7 @@ It stands on the free shelf in the north-east of the line, 1.6 m long, with its 
 1. **Cut.** A 300 W laser cuts thin steel sheet (0.35 mm) from a coil. Its fibre stands still, and three mirrors guide the beam to the moving head. A magnet lifts each sheet onto its stack. Scrap falls into a drawer that a person pulls out at the front.
 2. **Press.** Two hot plates bond the stack with 2.6 kN at 225 °C. The sheet comes with a varnish that glues.
 3. **Coat.** The hot stator dips into epoxy powder, which becomes the insulation of the slots. The oven cures it for 30 minutes.
-4. **Cool and grind.** The stator comes from the oven with 200 °C and stands on the grinding table until it has 30 °C: 73 minutes for the M42, 19 to 101 for the others. The cell works on other motors meanwhile. Then a small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even. A person feels that the stator is cold, scrapes the epoxy off both rims and sets it true with a plug before the wheel comes.
+4. **Cool and grind.** The stator comes from the oven with 200 °C. The hand sets it down on a block of aluminium in front of the oven until it has 30 °C: 40 minutes for the M42, 15 to 69 for the others. The cell works on other motors meanwhile. Then the hand brings it to the grinding table. A small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even. A person feels that the stator is cold, scrapes the epoxy off both rims and sets it true with a plug before the wheel comes.
 5. **Wind.** A hollow needle lays the wire from slot to slot.
 6. **Join.** A person puts in the rotor with its magnets, the bearings and the caps. The cell turns the four screws. The motor stands on a riser with its shaft down.
 7. **Test.** The cell looks for a leak between winding and stack. Then a second motor turns the new one at two speeds, and the cell reads the voltage that it gives. A motor with a fifth less torque gives a fifth less voltage. A force button shows how hard it turns. A loose lead joins the plug of the motor to the six pins of the station.
@@ -66,7 +66,7 @@ What a builder should know first:
 - **The vacuum pump has 3 % to spare against the data sheet of the bought one,** 2.05 against 1.99 L/min at 58 kPa. A machine with the leak that we assume needs half of it. Nobody has measured that leak. If the first pump gives less, turn it faster: at 5,500 rpm it gives 2.6 by calculation.
 - **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
 - **Nobody has built the drive boards of the actuators, pumps, fans and gear motors, nor the encoder board.** They are drawn, with their program and a simulation: [A15](../../electronics/A15/README.md), [M36](../../electronics/M36/README.md), [E1](../../electronics/E1/README.md). The actuator knows its place after a power cut. The sheets show the pocket for the board, the magnets on the nut and where the boards of the gear, the gripper and the label roller lie.
-- **A hot stator must not meet the wheel.** At 200 °C its bore is 0.03 to 0.04 mm wider on the radius for the larger motors, and the air gap is 0.06. No sensor feels its temperature: the program waits the calculated time, and a person holds a hand on it.
+- **A hot stator must not meet the wheel, and no person must meet a hot stator.** At 200 °C its bore is 0.03 to 0.04 mm wider on the radius for the larger motors, and the air gap is 0.06. No sensor feels its temperature. The program waits the calculated time on the block, and a person holds a hand on it before it is set true. For the first 6 to 25 minutes it has more than 60 °C, and the cell asks nobody to open. Only one stator stands on the block. If somebody opens in spite of that: the label on the block says that it is hot.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
 - **Three motors are longer than the bought ones:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30.5 with its drive board and not 27. The cells draw them in their real size. The extractor does too. The M42P goes into the slot of the two machine heads with 0.9 mm to spare. The winding station leaves 20 mm behind it for a drive board that nobody has drawn yet.
 - **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
@@ -77,7 +77,7 @@ What a builder should know first:
 |---|---|
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
-| Does anything in the cell collide? | No, in 7,440 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work |
+| Does anything in the cell collide? | No, in 7,778 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work |
 | How long does one set take? | 23.6 days with 8 % scrap. The goal is 27 days. The first set of a new cell takes 31, because the glue of the first rotor of each kind needs a day. The grinding table sets the pace, because the stators cool on it: it is busy for 94 % of the time |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
@@ -136,7 +136,7 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 | [inputs/](inputs) | Change these: motors, what they replace, process values, prices |
 | `src/cell.py`, `src/kit.py` | Parts, screws and axes of the cell |
 | `src/program.py` | Every move for each motor |
-| `src/cooling.py` | How long a stator cools on the grinding table: [cooling.csv](data/cooling.csv) |
+| `src/cooling.py` | How long a stator cools on its block: [cooling.csv](data/cooling.csv) |
 | `src/around.py` | What stands beside the cell |
 | `src/draw.py` | The picture above |
 | [made/](made) | Drawings, parts and steps of the motors. Generated, do not change |
