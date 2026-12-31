@@ -2265,7 +2265,7 @@ class Unit(trays.Orders, R.Machine):
         """The cutter of the motor cell works 40 minutes on one stack. A person whom only the cutter keeps away comes in between two sheets: then the beam is off and no sheet hangs on the magnet."""
         L = s.cfg['moves'].get(s.job, ())
         here = s.k < len(L) and L[s.k]['what'].split(': ')[-1] == 'head over the strip'
-        s.rests = bool(here and not s.moving and (s.cell.wanted or s.cell.visit) and s.cell.quiet(s))
+        s.rests = bool(here and not s.moving and (s.cell.visit or s.cell.wanted and s.cell.quiet(s)))
         return s.rests
 
     def _quiet(s):
