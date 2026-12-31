@@ -11,7 +11,7 @@ Its place is an assumption: outside the right end of the guard, middle at x 6250
 | phase | line, A | cells at their limit, A | sum, A | sum with the cells at usual work, A |
 |---|---|---|---|---|
 | L1 | 17.0 | 14.4 | 31.4 | 27.7 |
-| L2 | 13.9 | 17.4 | 31.3 | 26.4 |
+| L2 | 13.9 | 17.4 | 31.3 | 26.9 |
 | L3 | 15.3 | 16.2 | 31.5 | 21.5 |
 
 Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3, supply of the safety circuit on L1.
@@ -49,23 +49,25 @@ Which number belongs to which side is a proposal, in the order front, back, left
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| cells cabinet | 429 | 2 | 39.1 | 45 |
-| Motors: Cell cabinet | 63 | 1 | 32.9 | 45 |
-| Mill: Cabinet | 232 | 1 | 40.1 | 45 |
+| cells cabinet | 440 | 2 | 39.3 | 45 |
+| Motors: Cell cabinet | 65 | 1 | 33.0 | 45 |
+| Mill: Cabinet | 234 | 1 | 40.2 | 45 |
 | Lathe: Cabinet | 66 | 1 | 33.1 | 45 |
 | Gauge: Control box | 3 | 0 | 33.9 | 45 |
 
 The cells cabinet has 2 fans of 55 m³/h.
 
+Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x 225 and 575 and y 135 mm. Round it go four holes of 4.5 mm on a square of 132 mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.
+
 ## What it costs
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Motors | 3,441 | 1,528 | 1,913 |
-| Mill | 2,329 | 1,554 | 775 |
-| Lathe | 2,134 | 1,438 | 697 |
+| Motors | 3,435 | 1,528 | 1,906 |
+| Mill | 2,292 | 1,554 | 738 |
+| Lathe | 2,217 | 1,438 | 779 |
 | Gauge | 1,575 | 631 | 944 |
-| all four | 4,515 | 0 | 4,515 |
-| **sum** | **13,994** | 5,151 | **8,843** |
+| all four | 4,528 | 0 | 4,528 |
+| **sum** | **14,046** | 5,151 | **8,895** |
 
 [buying.csv](buying.csv) has every line. 19 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

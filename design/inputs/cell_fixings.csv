@@ -166,6 +166,7 @@ Mill,Y end bearing,Y end block,none,fit,,,,,,,
 Gauge,X bearing 2,X bearing block 2,none,fit,,,,,,,
 LongMill,Tray * code *,Tray switch block*,marked,thread,2,M2,,,,,"it clicks when the right tray is pushed in, and stays silent with the other one"
 LongMill,Bin code *,Bin switch block,marked,thread,2,M2,,,,,"it clicks when the right bin is pushed in, and stays silent with the other one"
+Mill,Bin code ?,Bin code holder,none,thread,,,,,,,
 LongMill,Y home *,Y home bracket*,marked,thread,2,M2,,,,"nothing, the screws end in the open air","it clicks 2 to 6 mm before the foot reaches its stop"
 LongMill/bed,Clamp screw*,Block*,none,thread,,,,,,,
 LongMill/bed,Jaw*,Clamp screw*,none,glue,,,,,,,

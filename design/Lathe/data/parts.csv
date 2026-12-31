@@ -87,7 +87,7 @@ no,name,group,make,material,size,kg,usd,note
 86,Tilt motor,X,buy,M42,75.2x42.3x42.3,0.375,15,
 87,Tilt worm,X,buy,worm of the set,62x13x13,0.02,0,
 88,Nozzle holder,X,mill,EN AW-6082,49x25x30,0.0375,,"a thread NPT 1/4 for the nozzle in front, one G1/4 for the hose behind"
-89,Coolant nozzle,X,buy,segment hose,54.5x182x29.5,0.05,10.55,plastic segments that stay as a person bends them. Drawn as it must stand: above the work and left of the wheel
+89,Coolant nozzle,X,buy,segment hose,54.5x182x29.5,0.05,10.55,plastic segments that stay as a person bends them. Its nozzle of 1/8 inch is bored up to 5 mm. Drawn as it must stand: above the work and left of the wheel
 90,Spindle arm,B,mill,S275,173x13x67,1.2171,,plate 13 mm
 91,Grinding spindle,B,mill,C45,125x74x74,1.6485,,"housing, bored from behind in one clamping, turned on the used lathe, bearing seats ground on the cell itself later. Two threads M8 x 1 for the sensors, cut with the rear plate in place"
 92,Spindle clamp,B,mill,EN AW-6082,24x79x96,0.3517,,
@@ -176,8 +176,8 @@ no,name,group,make,material,size,kg,usd,note
 175,Pan foot,base,bar,EN AW-6082,24x47x18,0.0548,,
 176,Pan foot 2,base,bar,EN AW-6082,24x47x18,0.0548,,
 177,Coolant tank,base,sheet,EN AW-5754,680x210x62,1.2789,,"8 litres at 60 mm, water with 4 % of synthetic concentrate"
-178,Coolant pump,base,buy,M36A,92.5x43x74,0.29,24.7,"1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
-179,Pump bracket,base,sheet,EN AW-6082,42x94x10,0.024,,folded from 2 mm. The hole in its middle lets coolant of a torn diaphragm drip into the tray
+178,Coolant pump,base,buy,M36A,92.5x43x74,0.29,24.7,"One of two side by side for the wheel, 1,400 rpm. Together they give 2.3 litres a minute through the filter and the nozzle. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
+179,Pump bracket,base,sheet,EN AW-6082,42x138x10,0.0331,,"folded from 2 mm, carries both pumps. The holes in its middle let coolant of a torn diaphragm drip into the tray"
 180,Coolant filter,base,buy,coolant filter,130x136x300,0.4,39.54,housing of 10 inch with a cartridge of 20 um
 181,Filter bracket,base,sheet,EN AW-6082,120x8x420,1.0886,,
 182,Filter foot,base,sheet,EN AW-6082,120x40x8,0.1037,,
@@ -292,3 +292,12 @@ no,name,group,make,material,size,kg,usd,note
 291,Cabinet plate,base,sheet,S275,2x644x336,3.3254,,"2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front"
 292,Cabinet strip,base,bar,S275,6x15x320,0.2261,,flat bar 15 x 6
 293,Cabinet strip 2,base,bar,S275,6x15x320,0.2261,,flat bar 15 x 6
+294,Coolant pump 2,base,buy,M36A,92.5x43x74,0.29,24.7,"The second one for the wheel. Both hoses meet in front of the filter. Its tongues of rubber let nothing back, so there is no other valve"
+295,Suction hose 2,base,buy,silicone hose 6 x 9,34.5x9x64.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out"
+296,Tool coolant pump,base,buy,M36A,92.5x43x74,0.29,24.7,"For the tools of the turret alone, 1,400 rpm, without a filter. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
+297,Tool pump bracket,base,sheet,EN AW-6082,42x94x10,0.024,,folded from 2 mm. The hole in its middle lets coolant of a torn diaphragm drip into the tray
+298,Tool pump stud,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
+299,Tool pump nut,base,buy,nut M4,8x8x3.2,0.001,0.05,
+300,Tool pump stud 2,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
+301,Tool pump nut 2,base,buy,nut M4,8x8x3.2,0.001,0.05,
+302,Suction hose 3,base,buy,silicone hose 6 x 9,34.5x9x64.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out"

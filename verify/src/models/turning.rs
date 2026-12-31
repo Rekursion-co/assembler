@@ -2,6 +2,7 @@
 //!
 //! Heat: a band of heat that moves over a half space (Jaeger 1942), added up over the contact. Softening: the tempering
 //! number of Hollomon and Jaffe. Chatter in turning: the lowest limit of Tlusty for a cut that meets its own waves again.
+//! Coolant: litres for each kW as makers of grinding machines advise them, and the momentum of the air round the wheel.
 
 use std::f64::consts::PI;
 
@@ -44,6 +45,9 @@ fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
         out.extend(accuracy(d));
     }
     out.extend(drives(&c, d));
+    if wants(&["coolant", "coolant_tools", "coolant_rise", "jet"]) {
+        out.extend(coolant(d));
+    }
     out.extend(safety(&c, d));
     out.extend(work(d));
     out.extend(price(d));
@@ -264,6 +268,65 @@ pub fn hour(t: f64, seconds: f64) -> f64 {
     (t + 273.0) * (20.0 + (seconds / 3600.0).log10()) / 20.0 - 273.0
 }
 
+const WAY: f64 = 5.7; // mm of wheel that touch both flanks of a way, as in Lathe/src/work.py
+
+/// W at a dull wheel: while a thread is ground, and while a way of a linear unit is ground.
+fn grinding(d: &Design) -> (f64, f64) {
+    let g = |n: &str| p(d, n);
+    let energy = g("energy_J") * g("dull") * 1000.0;
+    (energy * g("ae_mm") * g("work_ms") * (g("rib_mm") + 0.2), energy * g("way_ae_mm") * g("way_ms") * WAY)
+}
+
+/// How many of our own pumps the cell has whose name starts like this.
+fn pumps(d: &Design, name: &str) -> f64 {
+    let parts = d.rows("Lathe/data/parts.csv");
+    parts.iter().filter(|r| &r["material"] == "M36A" && r["name"].starts_with(name)).count() as f64
+}
+
+/// What the wheel and the tools need in coolant, and what our pumps bring there.
+fn coolant(d: &Design) -> Vec<Finding> {
+    let g = |n: &str| p(d, n);
+    let duty = d.rows("Motors/made/duty.csv");
+    let gives = |key: &str| duty.iter().find(|r| &r["key"] == key).map_or(f64::NAN, |r| r.f("gives"));
+    // the calculation of the pumps counts on this many, so a pump that is not drawn takes its share away
+    let drawn = |name: &str| pumps(d, name);
+    let wheel = gives("coolant_flow") * (drawn("Coolant pump") / g("coolant_pumps")).min(1.0);
+    let tools = gives("coolant_tools") * drawn("Tool coolant pump").min(1.0);
+    let (thread, way) = grinding(d);
+    let (hard, what) = if way > thread { (way, "a way of a linear unit") } else { (thread, "a thread") };
+    let mut cut = Worst::most();
+    let turned = d.rows("Lathe/inputs/turned.csv");
+    let drill = turned.iter().find(|r| &r["name"] == "speed_drill").map_or(f64::NAN, |r| r.f("value"));
+    let turn = |press: f64, deep: f64, speed: f64| press * deep * g("feed_mm") * speed / 60.0;
+    cut.see(turn(g("press_steel"), g("cut_steel_mm"), g("speed_steel")), "turning steel");
+    cut.see(turn(g("press_alu"), g("cut_alu_mm"), g("speed_alu")), "turning aluminium");
+    // over the whole lip of a drill the speed is half of that at its edge
+    cut.see(turn(g("press_steel"), g("drill_mm") / 4.0, drill), format!("a drill of {:.0} mm in steel", g("drill_mm")));
+    let tool = cut.value().unwrap_or(f64::NAN);
+    let (need, want) = (hard / 1000.0 * g("coolant_grind"), tool / 1000.0 * g("coolant_cut"));
+    let rise = hard / (wheel / 60.0 * 4180.0);
+    let bore = g("coolant_nozzle_mm");
+    let jet = wheel / 6e4 / (PI * (bore / 2000.0).powi(2));
+    // the coolant brings at least the momentum of the air that turns with the wheel
+    let least_jet = g("wheel_ms") * (1.2 * g("air_layer_mm") / (1000.0 * bore)).sqrt();
+    vec![
+        least("turning.coolant", "Coolant at the wheel over what the heaviest grinding pass needs", round(wheel / need, 2), "x", 1.0)
+            .worst(format!("{what}: {hard:.0} W want {need:.2} l/min, {wheel:.2} come"))
+            .basis(format!("2 US gallons a minute for each horsepower, dull wheel, both pumps in step, filter due for a change. By the lower rule of 1.5 gallons it is {:.2} x", wheel / need / 0.75))
+            .note("Flow of our own pumps from Motors/made/duty.csv, calculated and not measured"),
+        least("turning.coolant_tools", "Coolant at the turret over what the heaviest cut needs", round(tools / want, 2), "x", 1.0)
+            .worst(format!("{}: {tool:.0} W want {want:.2} l/min, {tools:.2} come", cut.at))
+            .basis("0.5 US gallons a minute for each horsepower, a quarter of it reserve"),
+        most("turning.coolant_rise", "Coolant gets warmer in one pass over the heaviest grinding", round(rise, 1), "K", g("warm_K"))
+            .worst(format!("{hard:.0} W into {wheel:.2} l/min"))
+            .basis("all heat goes into the coolant. Limit: warm_K, with which the accuracy of a thread is calculated"),
+        least("turning.jet", "Speed of the coolant at the nozzle over what gets through the air round the wheel", round(jet / least_jet, 1), "x", 1.0)
+            .worst(format!("{jet:.1} m/s, {least_jet:.1} are needed"))
+            .basis(format!("momentum of {:.0} mm of air at {:.0} m/s", g("air_layer_mm"), g("wheel_ms")))
+            .note("Books want a jet as fast as 0.6 to 1 of the wheel, so that as much as possible gets into the contact. That takes more than 1 bar, which this pump cannot give together with the flow. Trial P22 looks for burn"),
+    ]
+}
+
 fn heat(d: &Design) -> Vec<Finding> {
     let g = |n: &str| p(d, n);
     let hot = g("energy_J") * 1e9 * g("dull") * g("into_work");
@@ -299,7 +362,7 @@ fn heat(d: &Design) -> Vec<Finding> {
     // the flanks of a way stand at 45 degrees to the wheel
     let r2 = 0.5f64.sqrt();
     see("way", g("way_ae_mm") * r2, g("way_ms"), g("small_mm") / r2, 1.0, 0.0, 0.0, g("spark") + 5.0);
-    let cut = g("energy_J") * g("dull") * g("ae_mm") * g("work_ms") * 1000.0 * (g("rib_mm") + 0.2);
+    let cut = grinding(d).0;
     let push = cut / g("wheel_ms") * g("normal");
     vec![
         most("turning.burn", "Hour of tempering that softens the ground steel as much as grinding does", top.value(), "C", 250.0)
@@ -746,7 +809,8 @@ fn safety(c: &Cell, d: &Design) -> Vec<Finding> {
     }
     let tray = c.bounds("Tray");
     let litres = (0..3).map(|i| tray.1[i] - tray.0[i] - 4.0).product::<f64>() * 1e-6;
-    let power = 1.3 * g("energy_J") * g("ae_mm") * g("work_ms") * 1000.0 * 1.6 / 0.5 + 60.0 + 25.0 + 90.0 + 6.0 * 12.0;
+    let (thread, way) = grinding(d);
+    let power = thread.max(way) / 0.5 + 60.0 + 25.0 * pumps(d, "") + 90.0 + 6.0 * 12.0;
     vec![
         least("turning.burst", "Energy that the housing stops over that of a third of a burst wheel", low.value().map(|v| round(v, 1)), "x", 2.0)
             .worst(low.at)
@@ -756,7 +820,7 @@ fn safety(c: &Cell, d: &Design) -> Vec<Finding> {
             .worst(format!("{litres:.0} l"))
             .basis("the motor cell stands below, nothing may drip on it"),
         most("turning.power", "Power that the cell draws at most", round(power, 0), "W", 2944.0)
-            .worst("wheel, work, pump, fan, control, axes")
+            .worst("wheel, work, pumps, fan, control, axes")
             .basis("16 A at 230 V, used to 80 %"),
     ]
 }
@@ -771,7 +835,7 @@ fn minutes(d: &Design, kind: &str, text: &str, long: f64) -> (f64, f64) {
     if kind == "ways" {
         let way = long - 16.0;
         let rounds = (g("way_left_mm") / g("way_ae_mm")).ceil() + g("spark");
-        let mm3 = 2.0 * way * g("way_left_mm") * 5.7;
+        let mm3 = 2.0 * way * g("way_left_mm") * WAY;
         return ((2.0 * rounds * (way / 1000.0 / g("way_ms") + back(way)) + dress(mm3)) / 60.0, mm3);
     }
     let (dia, lead, starts) = size(text);

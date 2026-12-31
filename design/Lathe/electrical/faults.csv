@@ -122,92 +122,92 @@ Wheel speed sensor 2 gives no pulses,no,the hatch stays locked,at the next start
 "wire 75 broken, power K5:44 to A10:19",no,,at the next start
 "wire 76 broken, power K2:14 to A10:20",no,,at the next start
 "wire 77 broken, power X0V:0 to X0C:0",no,,at the next start
-"wire 244 broken, A11:13 to XA:44",no,,at the next start
-"wire 245 broken, XA:44 to Hatch lock:door 1",no,,at the next start
-"wire 246 broken, Hatch lock:door 2 to XA:45",no,,at the next start
-"wire 247 broken, XA:45 to A11:21",no,,at the next start
-"wire 248 broken, A11:14 to XA:46",no,,at the next start
-"wire 249 broken, XA:46 to Hatch lock:bolt 1",no,,at the next start
-"wire 250 broken, Hatch lock:bolt 2 to XA:47",no,,at the next start
-"wire 251 broken, XA:47 to A11:22",no,,at the next start
-"wire 252 broken, A11:15 to XA:48",no,,at the next start
-"wire 253 broken, XA:48 to Hatch 2 lock:door 1",no,,at the next start
-"wire 254 broken, Hatch 2 lock:door 2 to XA:49",no,,at the next start
-"wire 255 broken, XA:49 to A11:23",no,,at the next start
-"wire 256 broken, A11:16 to XA:50",no,,at the next start
-"wire 257 broken, XA:50 to Hatch 2 lock:bolt 1",no,,at the next start
-"wire 258 broken, Hatch 2 lock:bolt 2 to XA:51",no,,at the next start
-"wire 259 broken, XA:51 to A11:24",no,,at the next start
-"wire 260 broken, A12:13 to XA:52",no,,at the next start
-"wire 261 broken, XA:52 to Hatch 3 lock:door 1",no,,at the next start
-"wire 262 broken, Hatch 3 lock:door 2 to XA:53",no,,at the next start
-"wire 263 broken, XA:53 to A12:17",no,,at the next start
-"wire 264 broken, A12:14 to XA:54",no,,at the next start
-"wire 265 broken, XA:54 to Hatch 3 lock:bolt 1",no,,at the next start
-"wire 266 broken, Hatch 3 lock:bolt 2 to XA:55",no,,at the next start
-"wire 267 broken, XA:55 to A12:18",no,,at the next start
-"wire 268 broken, A12:15 to XA:56",no,,only by the yearly test of every contact
-"wire 269 broken, XA:56 to Small wheel switch:11",no,,only by the yearly test of every contact
-"wire 270 broken, Small wheel switch:12 to XA:57",no,,only by the yearly test of every contact
-"wire 271 broken, XA:57 to A12:19",no,,only by the yearly test of every contact
-"wire 272 broken, A12:16 to XA:58",no,,only by the yearly test of every contact
-"wire 273 broken, XA:58 to Small wheel switch:21",no,,only by the yearly test of every contact
-"wire 274 broken, Small wheel switch:22 to XA:59",no,,only by the yearly test of every contact
-"wire 275 broken, XA:59 to A12:20",no,,only by the yearly test of every contact
-"wire 276 broken, A14:5 to Wheel speed sensor 1:+",no,the hatch stays locked,at the next start
-"wire 277 broken, A14:6 to Wheel speed sensor 1:-",no,the hatch stays locked,at the next start
-"wire 278 broken, A14:7 to Wheel speed sensor 1:out",no,the hatch stays locked,at the next start
-"wire 279 broken, A14:9 to Wheel speed sensor 2:+",no,the hatch stays locked,at the next start
-"wire 280 broken, A14:10 to Wheel speed sensor 2:-",no,the hatch stays locked,at the next start
-"wire 281 broken, A14:11 to Wheel speed sensor 2:out",no,the hatch stays locked,at the next start
-"wire 282 broken, X24B:+ to XA:60",no,,at the next start
-"wire 283 broken, XA:60 to Open button:11",no,,at the next start
-"wire 284 broken, Open button:12 to XA:61",no,,at the next start
-"wire 285 broken, XA:61 to Open button 2:11",no,,at the next start
-"wire 286 broken, Open button 2:12 to XA:62",no,,at the next start
-"wire 287 broken, XA:62 to Open button 3:11",no,,at the next start
-"wire 288 broken, Open button 3:12 to XA:63",no,,at the next start
-"wire 289 broken, XA:63 to A13:21",no,,at the next start
-"wire 290 broken, A12:5 to K31:A1",no,,at the next start
-"wire 291 broken, K31:A2 to X0C:0",no,,at the next start
-"wire 292 broken, A12:6 to K32:A1",no,,at the next start
-"wire 293 broken, K32:A2 to X0C:0",no,,at the next start
-"wire 294 broken, X24B:+ to K31:21",no,the hatch stays locked,at the next start
-"wire 295 broken, K31:22 to K32:21",no,the hatch stays locked,at the next start
-"wire 296 broken, K32:22 to A12:7",no,the hatch stays locked,at the next start
-"wire 297 broken, A12:9 to K33:A1",no,the hatch stays locked,when this part is used next
-"wire 298 broken, K33:A2 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 299 broken, A12:10 to K34:A1",no,the hatch stays locked,when this part is used next
-"wire 300 broken, K34:A2 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 301 broken, X24B:+ to K33:11",no,the hatch stays locked,when this part is used next
-"wire 302 broken, K33:12 to K34:11",no,the hatch stays locked,when this part is used next
-"wire 303 broken, K34:12 to A12:11",no,the hatch stays locked,when this part is used next
-"wire 304 broken, K32:22 to K33:21",no,the hatch stays locked,when this part is used next
-"wire 305 broken, K33:24 to K34:21",no,the hatch stays locked,when this part is used next
-"wire 306 broken, K34:24 to XA:64",no,the hatch stays locked,when this part is used next
-"wire 307 broken, XA:64 to Open button:13",no,the hatch stays locked,when this part is used next
-"wire 308 broken, Open button:14 to XA:65",no,the hatch stays locked,when this part is used next
-"wire 309 broken, XA:65 to Hatch lock:E1",no,the hatch stays locked,when this part is used next
-"wire 310 broken, Hatch lock:E2 to XA:66",no,the hatch stays locked,when this part is used next
-"wire 311 broken, XA:66 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 312 broken, XA:64 to XA:67",no,the hatch stays locked,when this part is used next
-"wire 313 broken, XA:67 to Open button 2:13",no,the hatch stays locked,when this part is used next
-"wire 314 broken, Open button 2:14 to XA:68",no,the hatch stays locked,when this part is used next
-"wire 315 broken, XA:68 to Hatch 2 lock:E1",no,the hatch stays locked,when this part is used next
-"wire 316 broken, Hatch 2 lock:E2 to XA:69",no,the hatch stays locked,when this part is used next
-"wire 317 broken, XA:69 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 318 broken, XA:67 to XA:70",no,the hatch stays locked,when this part is used next
-"wire 319 broken, XA:70 to Open button 3:13",no,the hatch stays locked,when this part is used next
-"wire 320 broken, Open button 3:14 to XA:71",no,the hatch stays locked,when this part is used next
-"wire 321 broken, XA:71 to Hatch 3 lock:E1",no,the hatch stays locked,when this part is used next
-"wire 322 broken, Hatch 3 lock:E2 to XA:72",no,the hatch stays locked,when this part is used next
-"wire 323 broken, XA:72 to X0C:0",no,the hatch stays locked,when this part is used next
-"wire 324 broken, A11:12 to K35:A1",no,,only by the yearly test of every contact
-"wire 325 broken, K35:A2 to X0C:0",no,,only by the yearly test of every contact
-"wire 326 broken, K34:12 to XA:73",no,,when this part is used next
-"wire 327 broken, XA:73 to Reset button:13",no,,when this part is used next
-"wire 328 broken, Reset button:14 to XA:74",no,,when this part is used next
-"wire 329 broken, XA:74 to A13:20",no,,when this part is used next
+"wire 273 broken, A11:13 to XA:44",no,,at the next start
+"wire 274 broken, XA:44 to Hatch lock:door 1",no,,at the next start
+"wire 275 broken, Hatch lock:door 2 to XA:45",no,,at the next start
+"wire 276 broken, XA:45 to A11:21",no,,at the next start
+"wire 277 broken, A11:14 to XA:46",no,,at the next start
+"wire 278 broken, XA:46 to Hatch lock:bolt 1",no,,at the next start
+"wire 279 broken, Hatch lock:bolt 2 to XA:47",no,,at the next start
+"wire 280 broken, XA:47 to A11:22",no,,at the next start
+"wire 281 broken, A11:15 to XA:48",no,,at the next start
+"wire 282 broken, XA:48 to Hatch 2 lock:door 1",no,,at the next start
+"wire 283 broken, Hatch 2 lock:door 2 to XA:49",no,,at the next start
+"wire 284 broken, XA:49 to A11:23",no,,at the next start
+"wire 285 broken, A11:16 to XA:50",no,,at the next start
+"wire 286 broken, XA:50 to Hatch 2 lock:bolt 1",no,,at the next start
+"wire 287 broken, Hatch 2 lock:bolt 2 to XA:51",no,,at the next start
+"wire 288 broken, XA:51 to A11:24",no,,at the next start
+"wire 289 broken, A12:13 to XA:52",no,,at the next start
+"wire 290 broken, XA:52 to Hatch 3 lock:door 1",no,,at the next start
+"wire 291 broken, Hatch 3 lock:door 2 to XA:53",no,,at the next start
+"wire 292 broken, XA:53 to A12:17",no,,at the next start
+"wire 293 broken, A12:14 to XA:54",no,,at the next start
+"wire 294 broken, XA:54 to Hatch 3 lock:bolt 1",no,,at the next start
+"wire 295 broken, Hatch 3 lock:bolt 2 to XA:55",no,,at the next start
+"wire 296 broken, XA:55 to A12:18",no,,at the next start
+"wire 297 broken, A12:15 to XA:56",no,,only by the yearly test of every contact
+"wire 298 broken, XA:56 to Small wheel switch:11",no,,only by the yearly test of every contact
+"wire 299 broken, Small wheel switch:12 to XA:57",no,,only by the yearly test of every contact
+"wire 300 broken, XA:57 to A12:19",no,,only by the yearly test of every contact
+"wire 301 broken, A12:16 to XA:58",no,,only by the yearly test of every contact
+"wire 302 broken, XA:58 to Small wheel switch:21",no,,only by the yearly test of every contact
+"wire 303 broken, Small wheel switch:22 to XA:59",no,,only by the yearly test of every contact
+"wire 304 broken, XA:59 to A12:20",no,,only by the yearly test of every contact
+"wire 305 broken, A14:5 to Wheel speed sensor 1:+",no,the hatch stays locked,at the next start
+"wire 306 broken, A14:6 to Wheel speed sensor 1:-",no,the hatch stays locked,at the next start
+"wire 307 broken, A14:7 to Wheel speed sensor 1:out",no,the hatch stays locked,at the next start
+"wire 308 broken, A14:9 to Wheel speed sensor 2:+",no,the hatch stays locked,at the next start
+"wire 309 broken, A14:10 to Wheel speed sensor 2:-",no,the hatch stays locked,at the next start
+"wire 310 broken, A14:11 to Wheel speed sensor 2:out",no,the hatch stays locked,at the next start
+"wire 311 broken, X24B:+ to XA:60",no,,at the next start
+"wire 312 broken, XA:60 to Open button:11",no,,at the next start
+"wire 313 broken, Open button:12 to XA:61",no,,at the next start
+"wire 314 broken, XA:61 to Open button 2:11",no,,at the next start
+"wire 315 broken, Open button 2:12 to XA:62",no,,at the next start
+"wire 316 broken, XA:62 to Open button 3:11",no,,at the next start
+"wire 317 broken, Open button 3:12 to XA:63",no,,at the next start
+"wire 318 broken, XA:63 to A13:21",no,,at the next start
+"wire 319 broken, A12:5 to K31:A1",no,,at the next start
+"wire 320 broken, K31:A2 to X0C:0",no,,at the next start
+"wire 321 broken, A12:6 to K32:A1",no,,at the next start
+"wire 322 broken, K32:A2 to X0C:0",no,,at the next start
+"wire 323 broken, X24B:+ to K31:21",no,the hatch stays locked,at the next start
+"wire 324 broken, K31:22 to K32:21",no,the hatch stays locked,at the next start
+"wire 325 broken, K32:22 to A12:7",no,the hatch stays locked,at the next start
+"wire 326 broken, A12:9 to K33:A1",no,the hatch stays locked,when this part is used next
+"wire 327 broken, K33:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 328 broken, A12:10 to K34:A1",no,the hatch stays locked,when this part is used next
+"wire 329 broken, K34:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 330 broken, X24B:+ to K33:11",no,the hatch stays locked,when this part is used next
+"wire 331 broken, K33:12 to K34:11",no,the hatch stays locked,when this part is used next
+"wire 332 broken, K34:12 to A12:11",no,the hatch stays locked,when this part is used next
+"wire 333 broken, K32:22 to K33:21",no,the hatch stays locked,when this part is used next
+"wire 334 broken, K33:24 to K34:21",no,the hatch stays locked,when this part is used next
+"wire 335 broken, K34:24 to XA:64",no,the hatch stays locked,when this part is used next
+"wire 336 broken, XA:64 to Open button:13",no,the hatch stays locked,when this part is used next
+"wire 337 broken, Open button:14 to XA:65",no,the hatch stays locked,when this part is used next
+"wire 338 broken, XA:65 to Hatch lock:E1",no,the hatch stays locked,when this part is used next
+"wire 339 broken, Hatch lock:E2 to XA:66",no,the hatch stays locked,when this part is used next
+"wire 340 broken, XA:66 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 341 broken, XA:64 to XA:67",no,the hatch stays locked,when this part is used next
+"wire 342 broken, XA:67 to Open button 2:13",no,the hatch stays locked,when this part is used next
+"wire 343 broken, Open button 2:14 to XA:68",no,the hatch stays locked,when this part is used next
+"wire 344 broken, XA:68 to Hatch 2 lock:E1",no,the hatch stays locked,when this part is used next
+"wire 345 broken, Hatch 2 lock:E2 to XA:69",no,the hatch stays locked,when this part is used next
+"wire 346 broken, XA:69 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 347 broken, XA:67 to XA:70",no,the hatch stays locked,when this part is used next
+"wire 348 broken, XA:70 to Open button 3:13",no,the hatch stays locked,when this part is used next
+"wire 349 broken, Open button 3:14 to XA:71",no,the hatch stays locked,when this part is used next
+"wire 350 broken, XA:71 to Hatch 3 lock:E1",no,the hatch stays locked,when this part is used next
+"wire 351 broken, Hatch 3 lock:E2 to XA:72",no,the hatch stays locked,when this part is used next
+"wire 352 broken, XA:72 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 353 broken, A11:12 to K35:A1",no,,only by the yearly test of every contact
+"wire 354 broken, K35:A2 to X0C:0",no,,only by the yearly test of every contact
+"wire 355 broken, K34:12 to XA:73",no,,when this part is used next
+"wire 356 broken, XA:73 to Reset button:13",no,,when this part is used next
+"wire 357 broken, Reset button:14 to XA:74",no,,when this part is used next
+"wire 358 broken, XA:74 to A13:20",no,,when this part is used next
 Motors Stop button:11 touches X24B:+ (24 V),no,,at the next start
 Motors Stop button:12 touches X24B:+ (24 V),no,,at the next start
 Mill Stop button:11 touches X24B:+ (24 V),no,,at the next start

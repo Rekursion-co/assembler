@@ -255,7 +255,7 @@ def tilt(c, slide):
     for a in (-39, -29):
         c.screw('M4', 16, (PX + a, 377.5, ZC + 52), (0, 0, -1), [k, h], sink=4)
     way = [(PX - 62, 386, ZC + 62), (PX - 62, 528, ZC + 62), (PX - 32, 549, ZC + 44), (PX - 15, 554, ZC + 25)]
-    q = c.buy('Coolant nozzle', m, [rod('y', PX - 62, ZC + 62, 6.85, 376, 386), *(('rod', *a, *b, r, 0) for a, b, r in zip(way, way[1:], (7.5, 7.5, 4)))], 'segment hose', note='plastic segments that stay as a person bends them. Drawn as it must stand: above the work and left of the wheel')  # fmt: skip
+    q = c.buy('Coolant nozzle', m, [rod('y', PX - 62, ZC + 62, 6.85, 376, 386), *(('rod', *a, *b, r, 0) for a, b, r in zip(way, way[1:], (7.5, 7.5, 4)))], 'segment hose', note='plastic segments that stay as a person bends them. Its nozzle of 1/8 inch is bored up to 5 mm. Drawn as it must stand: above the work and left of the wheel')  # fmt: skip
     c.hold(q, k, 'thread NPT 1/4')
     # arm: a plate behind the wheel that carries the spindle in two clamps beside it
     arm = c.add('Spindle arm', g, [rod('y', PX, ZC, 27, y1 + 2, PY - 79), box(PX, PX + 146, y1 + 2, PY - 79, ZC - 26, ZC + 40)], 'mill', ST, note='plate 13 mm')  # fmt: skip
@@ -678,8 +678,9 @@ def supply(c, tray):
         c.screw('M4', 10, (x + 10, 431, 1450), (0, 0, -1), [pan, q])
     k = c.add('Coolant tank', g, box(4720, 5400, 640, 850, 1388, 1450), 'sheet', SHEET, cut=[box(4722, 5398, 642, 848, 1390, 1451), box(4722, 5398, 639, 643, 1440.5, 1451)], note='8 litres at 60 mm, water with 4 % of synthetic concentrate')  # fmt: skip
     c.hold(k, tray, 'stands on it, comes out to the aisle when the front is off')
-    p, at = c.pump('Coolant pump', g, (5466, 735, 1419), '+x', '+z', note='1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9')
-    q = c.add('Pump bracket', g, [box(5430, 5472, 706, 764, 1394, 1396), box(5430, 5472, 704, 706, 1386, 1396), box(5430, 5472, 764, 766, 1386, 1396), box(5430, 5472, 688, 704, 1386, 1388), box(5430, 5472, 766, 782, 1386, 1388)], 'sheet', AL, cut=rod('z', 5447.8, 735, 6, 1393, 1397), note='folded from 2 mm. The hole in its middle lets coolant of a torn diaphragm drip into the tray')
+    p, at = c.pump('Coolant pump', g, (5466, 735, 1419), '+x', '+z', note='One of two side by side for the wheel, 1,400 rpm. Together they give 2.3 litres a minute through the filter and the nozzle. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9')
+    # one bracket for both pumps: 44 mm from one to the other leave 4 mm between them. The second pump comes at the end, see more_pumps()
+    q = c.add('Pump bracket', g, [box(5430, 5472, 662, 764, 1394, 1396), box(5430, 5472, 660, 662, 1386, 1396), box(5430, 5472, 764, 766, 1386, 1396), box(5430, 5472, 644, 660, 1386, 1388), box(5430, 5472, 766, 782, 1386, 1388)], 'sheet', AL, cut=[rod('z', 5447.8, y, 6, 1393, 1397) for y in (735, 691)], note='folded from 2 mm, carries both pumps. The holes in its middle let coolant of a torn diaphragm drip into the tray')  # fmt: skip
     c.pump_screws(p, at, q, 12, 2)
     # A person unscrews its bowl downwards and takes it out to the aisle with the cartridge in it
     xf, yf = 5826.5, 776  # in the middle between two webs of the shelf, which leave 139 mm
@@ -830,13 +831,13 @@ def last(c, tray):
         c.through(q, 'M4', 'z', [(x, 674)], 1385, 1389)
         c.hold(q, tray, 'stands on it, its stud pulls it down')
     q = 'Pump bracket'
-    for y in (696, 774):
+    for y in (652, 774):
         i = c.buy('Pump stud', g, rod('z', 5451, y, 2, 1384, 1398), 'clinch stud M4x12')
         c.names[tray]['cut'].append(rod('z', 5451, y, 2, 1383, 1387))
         c.hold(i, tray, 'pressed in from below, its head flush and sealed')
         n = c.buy('Pump nut', g, rod('z', 5451, y, 4, 1388, 1391.2, 2), 'nut M4')
         c.hold(n, i, 'thread M4, with a washer')
-    c.through(q, 'M4', 'z', [(5451, 696), (5451, 774)], 1385, 1389)
+    c.through(q, 'M4', 'z', [(5451, 652), (5451, 774)], 1385, 1389)
     c.hold(q, tray, 'stands on it, its two studs pull it down')
     # over the rim of the tank and down into the coolant
     h = c.buy('Suction hose', g, [rod('x', 737, 1459.9, 4.5, 5380.5, 5410.5), rod('z', 5380.5, 737, 4.5, 1400, 1459.9)], 'silicone hose 6 x 9', note='100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out')
@@ -847,6 +848,29 @@ def last(c, tray):
         c.hold(q, 'shelf', 'two M6 into the shelf panel')
         for y in (200, 620):  # from inside, before the plate comes in
             c.screw('M6', 16, (x, y, 1401.5), (0, 0, -1), ['Cabinet', q], sink=0)
+
+
+def more_pumps(c, tray):
+    """Grinding the ways of our linear units puts 222 W into the coolant: one pump gives 1.4 litres a minute, 2.3 are needed. So two of them feed the wheel, and the tools
+    of the turret have a pump of their own: no valve has to divide the coolant. Last of all parts, so that no other one got a new number."""
+    g, soft = 'base', '100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out'
+    p, at = c.pump('Coolant pump', g, (5466, 691, 1419), '+x', '+z', note='The second one for the wheel. Both hoses meet in front of the filter. Its tongues of rubber let nothing back, so there is no other valve')
+    c.pump_screws(p, at, 'Pump bracket', 12, 2)
+    h = c.buy('Suction hose', g, [rod('x', 693, 1459.9, 4.5, 5380.5, 5410.5), rod('z', 5380.5, 693, 4.5, 1400, 1459.9)], 'silicone hose 6 x 9', note=soft)
+    c.hold(h, p, 'pushed on its hose tail')
+    p, at = c.pump('Tool coolant pump', g, (4654, 735, 1419), '-x', '+z', note='For the tools of the turret alone, 1,400 rpm, without a filter. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9')
+    q = c.add('Tool pump bracket', g, [box(4648, 4690, 706, 764, 1394, 1396), box(4648, 4690, 704, 706, 1386, 1396), box(4648, 4690, 764, 766, 1386, 1396), box(4648, 4690, 688, 704, 1386, 1388), box(4648, 4690, 766, 782, 1386, 1388)], 'sheet', AL, cut=rod('z', 4672.2, 735, 6, 1393, 1397), note='folded from 2 mm. The hole in its middle lets coolant of a torn diaphragm drip into the tray')  # fmt: skip
+    c.pump_screws(p, at, q, 12, 2)
+    for y in (696, 774):
+        i = c.buy('Tool pump stud', g, rod('z', 4669, y, 2, 1384, 1398), 'clinch stud M4x12')
+        c.names[tray]['cut'].append(rod('z', 4669, y, 2, 1383, 1387))
+        c.hold(i, tray, 'pressed in from below, its head flush and sealed')
+        n = c.buy('Tool pump nut', g, rod('z', 4669, y, 4, 1388, 1391.2, 2), 'nut M4')
+        c.hold(n, i, 'thread M4, with a washer')
+    c.through(q, 'M4', 'z', [(4669, 696), (4669, 774)], 1385, 1389)
+    c.hold(q, tray, 'stands on it, its two studs pull it down')
+    h = c.buy('Suction hose', g, [rod('x', 733, 1459.9, 4.5, 4709.5, 4739.5), rod('z', 4739.5, 733, 4.5, 1400, 1459.9)], 'silicone hose 6 x 9', note=soft)
+    c.hold(h, p, 'pushed on its hose tail')
 
 
 def build():
@@ -868,6 +892,7 @@ def build():
     c.hold(q, 'Snout', 'slides in it')
     c.hold('Tail centre', q, 'its cone MT1, pushed in by hand and by the work')
     c.cabinet_rest('Cabinet', 'base', FOLDED, -1, (210, 640), [box(4430, 4445, 87, 140, 1680, 1769)])
+    more_pumps(c, tray)
     return c
 
 

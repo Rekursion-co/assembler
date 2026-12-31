@@ -55,6 +55,9 @@ Mill,two pins 5 x 24,dowel pin 5x24,1,pieces,1,,
 Mill,four rubber feet,rubber foot 20 x 10 mm,4,pieces,1,,
 Mill,stands on rubber feet,rubber foot 20 x 10 mm,0,pieces,1,,the same four
 Mill,soft one of silicone,silicone hose 6 x 9,0,pieces,1,,the first 300 mm and four rubber washers come with our pump M36A
+Mill,^Chip hatch pad.*glued,"contact glue, 30 ml",0.5,ml,30,,
+Mill,one cable tie,"cable ties 2.5 x 100, 100 pieces",1,pieces,100,Motors,
+Mill,two countersunk M2.5,screw ISO 10642 M2.5 x 10,2,pieces,1,,
 Mill,glass fibre|wound round,"glass fibre roving, 20 m",2.5,m,20,,
 Mill,nut on the springs,nut M12,1,pieces,1,,
 Lathe,retaining compound|^Work pulley:.*glue it,"retaining compound 638, 10 ml",0.3,ml,10,Motors,
@@ -71,6 +74,8 @@ Lathe,lock nut below,nut M10,1,pieces,1,,
 Lathe,^Filter nut.*with a washer,washer M6,1,pieces,1,,
 Lathe,^Radiator nut.*with a washer,washer M4,1,pieces,1,,
 Lathe,^Pump nut.*with a washer,washer M4,1,pieces,1,,
+Lathe,^Tool pump nut.*with a washer,washer M4,1,pieces,1,,
+Lathe,Both hoses meet,Y piece for hose 6 mm,1,pieces,1,,"in front of the filter, behind the flow switches"
 Lathe,soft one of silicone,silicone hose 6 x 9,0,pieces,1,,the first 300 mm and four rubber washers come with our pump M36A
 Lathe,on foam rubber,"foam rubber 3 mm, 200 x 300",0.3,sheets,1,,
 Lathe,^Cabinet seal:.*glued,"contact glue, 30 ml",0.5,ml,30,Motors,"the strip has glue of its own, this is for its two ends"

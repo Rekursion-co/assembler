@@ -37,6 +37,16 @@ gauge_mm,0.001,mm,"two probes against a master of the same size, one sigma 0.000
 scale_mm,0.005,mm,"glass scale, plus or minus over its length of 1 m, as makers write"
 angle_deg,0.25,deg,"angle of the work: sensor of the motor and belt 4:1, plus or minus. Guess"
 warm_K,3,K,"bar against bed while one thread is ground, plus or minus. The coolant runs over both"
+coolant_grind,10.2,l/min,"for each kW at the wheel: 2 US gallons a minute for each horsepower. Two makers of advice say 2, one says 1.5 to 2: https://www.ctemag.com/news/articles/factors-affecting-proper-coolant-application-when-grinding and https://mmsonline.com/articles/more-effective-cooling-lubrication-for-grinding read 31 December 2026"
+coolant_cut,2.5,l/min,"for each kW at a turning tool or drill: 0.5 US gallons a minute for each horsepower, a quarter of it reserve. https://productionmachining.com/articles/the-science-of-high-pressure-coolant read 31 December 2026"
+coolant_pumps,2,pieces,"M36A side by side for the wheel. The tools of the turret have one more of their own"
+coolant_nozzle_mm,5,mm,"bore of the nozzle at the wheel. The nozzle of 1/8 inch out of the kit, bored up"
+coolant_tool_mm,6.35,mm,"bore of the nozzle at the tools, the one of 1/4 inch out of the kit"
+coolant_hose_m,2.5,m,"PU hose 12 x 8 from the filter to the wheel, and 8 x 5.5 from the pump to the tools. Estimate"
+coolant_lift_mm,300,mm,"from the coolant in the tank up to the nozzles"
+coolant_filter_bar,0.1,bar,"what cartridge and housing take at 1 l/min just before a person changes the cartridge. Assumption, a clean one takes much less"
+coolant_radiator_bar,0.005,bar,"what the radiator of 120 mm takes at 1 l/min, four times as much at 2. Assumption"
+air_layer_mm,8,mm,"air that turns with the wheel, as thick as on a flat plate as long as the round of the wheel: 0.37 x length / Re^0.2. The coolant has to bring at least its momentum, thesis of A. Jackson, https://researchonline.ljmu.ac.uk/id/eprint/5860/1/445674.pdf"
 cut_steel_mm,0.36,mm,depth of cut when steel is turned
 cut_alu_mm,1.0,mm,depth of cut when aluminium is turned
 feed_mm,0.08,mm,for each turn

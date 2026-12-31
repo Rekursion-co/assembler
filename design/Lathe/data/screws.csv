@@ -362,3 +362,11 @@ M4,8,4432.5,217.5,1740.0,1 0 0,0.0,Cabinet plate + Cabinet strip
 M4,8,4432.5,647.5,1460.0,1 0 0,0.0,Cabinet plate + Cabinet strip 2
 M4,8,4432.5,647.5,1600.0,1 0 0,0.0,Cabinet plate + Cabinet strip 2
 M4,8,4432.5,647.5,1740.0,1 0 0,0.0,Cabinet plate + Cabinet strip 2
+M4,12,5440.5,706.5,1394.0,0 0 1,0.0,Pump bracket + Coolant pump 2
+M4,12,5460.5,706.5,1394.0,0 0 1,0.0,Pump bracket + Coolant pump 2
+M4,12,5440.5,675.5,1394.0,0 0 1,0.0,Pump bracket + Coolant pump 2
+M4,12,5460.5,675.5,1394.0,0 0 1,0.0,Pump bracket + Coolant pump 2
+M4,12,4679.5,719.5,1394.0,0 0 1,0.0,Tool pump bracket + Tool coolant pump
+M4,12,4659.5,719.5,1394.0,0 0 1,0.0,Tool pump bracket + Tool coolant pump
+M4,12,4679.5,750.5,1394.0,0 0 1,0.0,Tool pump bracket + Tool coolant pump
+M4,12,4659.5,750.5,1394.0,0 0 1,0.0,Tool pump bracket + Tool coolant pump

@@ -1,6 +1,6 @@
 no,step,marked_from,bought,holes_in,how_many,screw,long_mm,hole,drill_mm,hole_deep_mm,thread_mm,free_behind_mm,behind,torque_Nm,face,area,holes_already_there,measure_after
-1,305,Turret lock,yes,Turret housing,2,M4,,thread,3.3,7.9,6.5,14.51,metal,2.4,across z at 67.5,x 0 to 18; y 28 to 56,1,"the pin of the lock goes into all six holes of the disc by hand, without a scrape"
-2,185,Cabinet foot,no,shelf panel 82,1,M6,20,thread,5,14,12,20,"end bar, 20 mm of steel",9.5,x 4342 y 50,,,the cabinet stands level within 1 mm
-3,185,Cabinet foot,no,shelf panel 82,1,M6,20,rivet nut,9,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",8.2,x 4342 y 778,,,the cabinet stands level within 1 mm
-4,165,Cabinet foot 2,no,shelf panel 82,1,M6,20,thread,5,14,12,20,"end bar, 20 mm of steel",9.5,x 4434 y 50,,,the cabinet stands level within 1 mm
-5,165,Cabinet foot 2,no,shelf panel 82,1,M6,20,rivet nut,9,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",8.2,x 4434 y 778,,,the cabinet stands level within 1 mm
+1,315,Turret lock,yes,Turret housing,2,M4,,thread,3.3,7.9,6.5,14.51,metal,2.4,across z at 67.5,x 0 to 18; y 28 to 56,1,"the pin of the lock goes into all six holes of the disc by hand, without a scrape"
+2,191,Cabinet foot,no,shelf panel 82,1,M6,20,thread,5,14,12,20,"end bar, 20 mm of steel",9.5,x 4342 y 50,,,the cabinet stands level within 1 mm
+3,191,Cabinet foot,no,shelf panel 82,1,M6,20,rivet nut,9,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",8.2,x 4342 y 778,,,the cabinet stands level within 1 mm
+4,167,Cabinet foot 2,no,shelf panel 82,1,M6,20,thread,5,14,12,20,"end bar, 20 mm of steel",9.5,x 4434 y 50,,,the cabinet stands level within 1 mm
+5,167,Cabinet foot 2,no,shelf panel 82,1,M6,20,rivet nut,9,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",8.2,x 4434 y 778,,,the cabinet stands level within 1 mm

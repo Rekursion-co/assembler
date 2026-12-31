@@ -3,6 +3,7 @@ M1,CAN,CAN,1,1,both,can,Work motor,speed
 M1,CAN,CAN,1,2,both,can,Spindle motor,speed
 M2,ENC2,RS485 line 3,2,1,in,ttl,Glass scale,um
 M3,RL8,RS485 line 3,3,1,out,rl,Turret lock,pin out
+M3,RL8,RS485 line 3,3,2,out,rl,Work light,light
 M3,RL8,RS485 line 3,3,9,in,di,Touch probe,touched
 M3,RL8,RS485 line 3,3,10,in,di,Coolant pump,turns
 M3,RL8,RS485 line 3,3,11,in,di,Radiator fan,turns
@@ -14,12 +15,15 @@ M3,RL8,RS485 line 3,3,16,in,di,Tray code 2,1 when the tray for turning aluminium
 M4,AI8,RS485 line 3,4,1,in,ai,Gauge,"diameter against the master, um"
 M4,AI8,RS485 line 3,4,2,in,ai,Cabinet thermometer,C
 M5,DIO8,RS485 line 3,5,1,in,di,Coolant flow,1 while coolant flows
-M5,DIO8,RS485 line 3,5,2,in,di,Coolant level,1 while there is enough coolant
-M5,DIO8,RS485 line 3,5,3,in,di,Turret pin sensor,1 when the pin stands in its hole
+M5,DIO8,RS485 line 3,5,2,in,di,Coolant flow 2,1 while coolant flows
+M5,DIO8,RS485 line 3,5,3,in,di,Tool coolant flow,1 while coolant flows
+M5,DIO8,RS485 line 3,5,4,in,di,Coolant level,1 while there is enough coolant
+M5,DIO8,RS485 line 3,5,5,in,di,Turret pin sensor,1 when the pin stands in its hole
 M5,DIO8,RS485 line 3,5,9,out,do,Coolant pump,run
 M5,DIO8,RS485 line 3,5,10,out,do,Radiator fan,run
-M5,DIO8,RS485 line 3,5,11,out,do,Stack light,"red, stopped by a fault"
-M5,DIO8,RS485 line 3,5,12,out,do,Stack light,"yellow, wants a person"
-M5,DIO8,RS485 line 3,5,13,out,do,Stack light,"green, works"
-M5,DIO8,RS485 line 3,5,14,out,do,Seal air,open
-M5,DIO8,RS485 line 3,5,15,out,do,Work light,light
+M5,DIO8,RS485 line 3,5,11,out,do,Coolant pump 2,run
+M5,DIO8,RS485 line 3,5,12,out,do,Tool coolant pump,run
+M5,DIO8,RS485 line 3,5,13,out,do,Stack light,"red, stopped by a fault"
+M5,DIO8,RS485 line 3,5,14,out,do,Stack light,"yellow, wants a person"
+M5,DIO8,RS485 line 3,5,15,out,do,Stack light,"green, works"
+M5,DIO8,RS485 line 3,5,16,out,do,Seal air,open

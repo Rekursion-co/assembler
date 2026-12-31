@@ -27,8 +27,8 @@ Mill,Air pressure,pressure switch,,Air valves,pressure switch 0 to 10 bar with c
 Mill,Air vent,valve,,Air vent,valve 3/2 G1/4 24 V,24,3,0.13,"switched","shut and vented: the hose side stays full, the side of the mill is empty",yes,"a stop takes the air from the valves of the mill, but not from the motor cell"
 Mill,Suction switch,pressure switch,,Suction filter,pressure switch 20-200 Pa,24,0,0.01,"di:1 while air flows through the filter",0: no cut,no,finding F112: the suction keeps the dust thin
 Mill,Filter thermostat,thermometer,,Suction filter,thermostat 70 C,24,0,0.01,"di:1 while the filter is cooler than 70 C",open: stop of spindle and suction,no,a spark in the filter. The fan must not feed a fire
-Mill,Bin code 1,limit,,Chip bin,micro switch SS-01GL,24,0,0.01,"di:1 when the bin for aluminium stands in",,no,"finding F112: a bin for each metal. A tab at the bin works one of two switches"
-Mill,Bin code 2,limit,,Chip bin,micro switch SS-01GL,24,0,0.01,"di:1 when the bin for steel stands in",,no,"both 0: no bin. Both 1: a fault"
+Mill,Bin code 1,limit,,Bin code 1,metal switch I1,24,0.5,0.022,"di:1 when the bin for aluminium stands in",,no,"finding F112: a bin for each metal. A tab at the bin stands in front of one of two switches without contact, electronics/I1"
+Mill,Bin code 2,limit,,Bin code 2,metal switch I1,24,0.5,0.022,"di:1 when the bin for steel stands in",,no,"both 0: no bin. Both 1: a fault"
 Mill,Tool released,limit,,Cylinder wall,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the drawbar is pushed down",,no,the disc must not pull a tool that is still held
 Mill,Tool held,limit,,Cylinder wall,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the drawbar stands high and holds a tool",0: the spindle must not turn,no,a loose tool at 24000 rpm flies away
 Mill,Pallet sensor,limit,,Store yoke,inductive sensor E2S-W15,24,0.3,0.013,"di:1 while a pallet lies on the level in front of the arm",,no,a pallet that is not there or lies crooked
@@ -47,13 +47,15 @@ Lathe,Wheel speed sensor 2,encoder,,Grinding spindle,inductive sensor for safe s
 Lathe,Small wheel switch,lock,,Small wheel switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: the limit of the large wheel counts,yes,"the small wheel may turn at 16000 rpm, the large one bursts there. Its magnet sits in the cover of the small wheel"
 Lathe,Tray code 1,limit,,Tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for grinding steel stands in",,no,"finding F145: aluminium and steel dust must not meet"
 Lathe,Tray code 2,limit,,Tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for turning aluminium stands in",,no,"both 0: no tray. Both 1: a fault"
-Lathe,Coolant flow,pressure switch,,Coolant pump,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no grinding,no,dry grinding burns the steel
+Lathe,Coolant flow,pressure switch,,Coolant pump,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no grinding,no,"dry grinding burns the steel. It hangs in the hose of the first pump, in front of the Y piece"
+Lathe,Coolant flow 2,pressure switch,,Coolant pump 2,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no grinding,no,"the ways need both pumps. It hangs in the hose of the second pump, in front of the Y piece, so each of the two shows its own fault"
+Lathe,Tool coolant flow,pressure switch,,Tool coolant pump,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no cut,no,"drills and turning tools get their coolant from a pump of their own"
 Lathe,Coolant level,limit,,Coolant tank,float switch,24,0,0.01,"di:1 while there is enough coolant",,no,the pump must not run dry
 Lathe,Turret pin sensor,limit,,Turret lock,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 when the pin stands in its hole",0: no cut,no,the turret is held by this pin
 Lathe,Turret lock diode,other,,control,coil diode 3 A,24,0,,none,,no,"takes the spark of the solenoid, so the contact of the relay does not burn (F210). The line on it belongs to the contact. Turned round it is a short circuit and the fuse opens. The pin comes a little later, its sensor waits for it"
 Lathe,Seal air,valve,,Seal air valve,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"0.1 bar keeps coolant out of the spindle. It stands still beside the cabinet with its filter and its throttle, only a hose of 4 mm goes to the spindle. Its air comes from the tank of the motor cell"
 Lathe,Wheel brake resistor,other,,control,brake resistor of an ODrive,48,10,0.2,none,cold,no,"the wheel gives back 180 J in 2 s. The supply cannot take it"
-Lathe,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
+Lathe,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"rl:light",dark,no,"window in the hatch. It hangs on a relay: the eight outputs of the other module are taken by pumps, fan, lamps and seal air"
 Lathe,Seal air switch,pressure switch,,Seal air switch,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 while the seal air is there in front of its throttle",0: the wheel does not start,no,"without this air coolant runs into the bearings of the spindle"
 Gauge,Open button,button,,front,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,asks for a stop and then opens the lock while it is held
 Gauge,Puff valve,valve,,Puff valve,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"in inputs/more.csv: air bottle and valves"
