@@ -247,14 +247,15 @@ MOTOR = dict(  # motor of Motors/inputs -> what it is
 
 
 def own_motors(B):
-    """There is no shop drawing of a motor: all sizes of its sheets, shaft and caps stand in the table that the motor cell reads."""
+    """The sheets of a kind are drawn by ownmotors.py. A kind without them has only the table of sizes that the motor cell reads."""
     out = []
     for mk, n in B.motors.items():
         m = mk.replace('A15', 'M15')
         core = m if m in MOTOR else m[:-1]
         kind = 'gripper: actuator A15 with a rack to each side and two jaws' if mk == 'A15G' else MOTOR[core] + ('' if core == m else MORE[m[-1]])  # fmt: skip
         file = next(p for p in ('Motors/inputs/step_motors.csv', 'Motors/inputs/magnet_motors.csv') if core in {r['motor'] for r in table(p)})  # fmt: skip
-        out.append(dict(motor=mk, pieces=say(n), kind=kind, sizes_of=core, drawing=file))
+        sheet = f'Motors/made/{mk}.pdf'
+        out.append(dict(motor=mk, pieces=say(n), kind=kind, sizes_of=core, drawing=sheet if there(sheet) else file))
     return sorted(out, key=lambda r: r['motor'])
 
 

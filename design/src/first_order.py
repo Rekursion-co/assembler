@@ -18,6 +18,7 @@ import first_own
 import first_wire
 import joinparts
 import lightframe
+import ownmotors
 import slidein
 import supply
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
@@ -364,7 +365,6 @@ def left(B, i):
 def motors(B):
     """Motors that the motor cell makes are not bought. In their place stand steel, wire, magnets and bearings, and the cell itself."""
     P, M = B.P, 'Motors/'
-    par = {r['made']: r for r in table(M + 'inputs/motor_parts.csv')}
     usd = {r['item']: f(r['usd_per_kg']) for r in table(M + 'inputs/material.csv') if r['usd_per_kg']}
     own = {r['motor']: r for r in table(M + 'data/motors.csv')}
     step = {r['motor']: r for r in table(M + 'inputs/step_motors.csv')}
@@ -433,11 +433,8 @@ def motors(B):
     src = {r['item']: r['source'] for r in table(M + 'inputs/material.csv')}
     for k, kg in S.items():
         B.add('motors', kg, usd[k], CELL, who=f'motor cell: {who}, with {pc["scrap"]:.0%} waste', group='own motors', item=text[k][0], unit='kg', what=text[k][1], how='list', file='Motors/inputs/material.csv Motors/inputs/step_motors.csv Motors/inputs/magnet_motors.csv', source=link(src[k]), specification=src[k], price_is='similar', note=f'{T[k]:.1f} kg more for the motors of the other cells: that money stands in their lines')  # fmt: skip
-    for mk, n in count.items():
-        q = par[mk]
-        for c in ('bearings', 'magnets', 'shaft', 'caps', 'electronics', 'brake', 'other'):
-            if f(q[c]):
-                B.add('motors', n * good, f(q[c]), CELL, who=f'motor cell: {say(n)} x {mk}, with {pc["scrap"]:.0%} waste', group='own motors', item=f'{c} for motor {mk}', unit='sets', what=q['how'], how='list', file='Motors/inputs/motor_parts.csv Motors/README.md', specification=f"{c} of one motor {mk}: {q['how']}", price_is='guess', note='price of a set, single part numbers are not chosen yet')  # fmt: skip
+    for n, usd_, k in ownmotors.order(count, good):  # every part with its number or its sheet
+        B.add('motors', n, usd_, CELL, **(k | dict(who=f"motor cell: {k['who']}", group='own motors')))
     # the cell itself
     st = {r['motor']: r for r in table(M + 'inputs/starters.csv')}
     parts = C.OrderedDict()
@@ -977,7 +974,9 @@ def cabinet_stock(B, T, M):
         if not n:
             continue
         if f'ferrule {q} mm2' in study_:
-            exactly(f'ferrule {q} mm2', 100 * k, f'{say_(n)} wire ends in cabinets and machines, 15 % spare, bags of 100')
+            exactly(
+                f'ferrule {q} mm2', 100 * k, f'{say_(n)} wire ends in cabinets and machines, 15 % spare, bags of 100'
+            )
             continue
         r = next((r for r in M['cabinet ferrule'] if r['item'] == f'ferrule {q} mm2'), None)
         if not r:
@@ -985,9 +984,15 @@ def cabinet_stock(B, T, M):
         new(r, k, f'bags of 100. {say_(n)} wire ends in cabinets and machines, 15 % spare')
     P_ = {r['item']: r for r in M['cabinet terminal']}
     new(P_['rail terminal 10 mm2'], need['terminal', '10', ''] + 1, 'the mains strips X400 and X230N, one spare')
-    new(P_['bridge 2.5 mm2, 10 poles'], need['bridge', '2.5', ''] + 2, 'joins the terminals of a strip, cut to length, two spare')
+    new(
+        P_['bridge 2.5 mm2, 10 poles'],
+        need['bridge', '2.5', ''] + 2,
+        'joins the terminals of a strip, cut to length, two spare',
+    )
     new(P_['bridge 10 mm2, 5 poles'], need['bridge', '10', ''] + 1, 'joins the neutral X230N, cut to length, one spare')
-    new(M['cabinet gland'][0], need['gland', 'M32', ''], 'the supply of the building and the cable to the cells cabinet')
+    new(
+        M['cabinet gland'][0], need['gland', 'M32', ''], 'the supply of the building and the cable to the cells cabinet'
+    )
     for r, n in zip(M['cabinet fuse'], (1, 2)):
         new(r, n, 'in the plus lead of the batteries of G9')
     m = math.ceil(need['bus', first_cabinet.BUS_CABLE, ''] * SPARE / 10) * 10
@@ -1090,7 +1095,9 @@ def order(P, T):
 
 # ---------------------------------------------------------------- the list that somebody orders from
 
-SAYS = {'one runs the line, one all USB cameras, one is the spare for both': 'one runs the line, one all USB cameras. The spare for both is paid from the money for spare parts: Papers/Handover/Spares.csv'}  # the study orders three
+SAYS = {
+    'one runs the line, one all USB cameras, one is the spare for both': 'one runs the line, one all USB cameras. The spare for both is paid from the money for spare parts: Papers/Handover/Spares.csv'
+}  # the study orders three
 NOT_HERE = (
     'Used lathe',
     'Turning holders and inserts',
