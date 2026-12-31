@@ -812,7 +812,8 @@ def make(args, r=None, d=None):
                     j['key']
                     + ':'
                     + q['type']
-                    + (f" {q['n']}xM{q['M']}x{q['L']} {TORQUE[q['M']] if m == 'FRAME' else tight(q)} Nm" if 'M' in q else '')
+                    + (f" {q['n']}xM{q['M']}x{q['L']} {tight(q)} Nm" if 'M' in q else '')
+                    + (' (gone, see brackets.csv)' if j['key'] in gone else '')
                     for j, q in ch
                 ),
                 minutes=round(mn, 1),
