@@ -241,9 +241,10 @@ class Bench:
                     k = s.bus.small[d]['how']
                     far = hi if hi > -lo else lo
                     z = round(far - 0.02 * (1 if far > 0 else -1), 3)
-                    T = abs(z) / a.get('speed', 8.0) + 0.5
+                    # a gear motor has its own speed: 295 mm of a shutter take 8 s
+                    T = abs(z) / a.get('speed', 8.0) + 0.5 if k == 'follow' else max(5.0, abs(z) / a.get('rate', 1e9) * 1.3 + 2.0)
                     p0 = s.bus.position(d)
-                    ok = s.go(d, a, z * u, T if k == 'follow' else 5.0)
+                    ok = s.go(d, a, z * u, T)
                     S_ = a.get('stroke', 50.0)
                     r = s.person('moved', d, z if k != 'grip' else None)
                     tol = 0.3 * S_ / 50 + a.get('inpos', 0.3) if k == 'follow' else 2.0
@@ -251,7 +252,7 @@ class Bench:
                         s.fault(n, f'{d} does not arrive')
                     elif k != 'grip' and (r is None or abs(r - z) > tol):
                         s.fault(n, f'{d}: told {z:g}, moved {r}')
-                    s.go(d, a, p0, T if k == 'follow' else 5.0)
+                    s.go(d, a, p0, T)
 
     def brakes(s):
         for n, a, d in s.servos():
