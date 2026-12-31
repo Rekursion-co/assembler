@@ -462,7 +462,7 @@ class Flow(Shop):
         s.took = {}  # (list, chunk, leg) -> (s, does it end with a step for a person), timed on the motors before
         s.legs = {}  # (nr, chunk) -> [leg, since when, does it wait for a person now]
         s.told = None  # when words() looked for the next visit, and what it found
-        s.cell.together, s.cell.calls = True, lambda: s.now - s.now_ > s.CALM
+        s.cell.together, s.cell.calls = True, s.calm  # a method and no lambda: a copy of the list has to ask its own clock
         s.port = False  # a finished stator lies in the port
         s.works = C.Counter()  # seconds that each unit worked
         # (nr, chunk) -> when it began. After a new start of the program a wait begins again, and so does its time here
@@ -562,6 +562,10 @@ class Flow(Shop):
         h = s.cell.m['hand']
         return set(h.spec.get('near', ())) if h.job and h.spec else set()
 
+    def calm(s):
+        """Nothing began or ended in the last moment: so nothing else can go on."""
+        return s.now - s.now_ > s.CALM
+
     def near(s):
         """Is somebody here, or can nothing else go on? Only then the hand goes to the port and waits there for a person, because the other stations need it too."""
         if s.now - s.here < s.STAYS:
@@ -639,7 +643,8 @@ class Flow(Shop):
         leg = s.legs.setdefault((r['nr'], int(k)), [0, s.now, False])
         asks = not over and s.cell.asking(m)
         if over or asks and not leg[2]:
-            s.took[r['spec']['list'], int(k), leg[0]] = s.now - leg[1], not over
+            if m.unit != 'cut' or r['spec'].get('par', {}).get('only') != 'rotor':  # it cuts fewer sheets for a rotor alone
+                s.took[r['spec']['list'], int(k), leg[0]] = s.now - leg[1], not over
             leg[2] = asks
         elif leg[2] and not asks:
             leg[:] = leg[0] + 1, s.now, False
