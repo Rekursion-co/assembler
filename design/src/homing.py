@@ -9,6 +9,7 @@ import numpy as np
 import bodies, sweep
 from homeswitch import FAST, INDUCTIVE, LEVER, PLUNGER, near
 from control import trace
+from rewrite import changed
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'Control'))
 from ethercat import swing
@@ -202,7 +203,7 @@ def main(seed=False):
     if turn:
         f_.write_text(json.dumps({**fixed, **turn}, indent=0))
         print('switch moved to the other side of home, run Control/build_plant.py again:', turn)
-    with open(H / 'Electrical/home_switches.csv', 'w', newline='', encoding='utf-8') as f:
+    with changed(H / 'Electrical/home_switches.csv') as f:
         w = csv.DictWriter(f, rows[0], lineterminator='\n')
         w.writeheader()
         w.writerows(rows)

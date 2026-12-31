@@ -7,6 +7,7 @@ import csv, json, pathlib, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 import numpy as np
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
@@ -178,7 +179,7 @@ if __name__ == '__main__':
     t = time.time()
     R = main()
     (H / 'Stages').mkdir(exist_ok=True)
-    with open(H / 'Stages/moments.csv', 'w', newline='', encoding='utf-8') as f:
+    with changed(H / 'Stages/moments.csv') as f:
         w = csv.DictWriter(f, R[0], lineterminator='\n')
         w.writeheader()
         w.writerows(R)

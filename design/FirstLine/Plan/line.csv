@@ -10,170 +10,170 @@ day,place,task,start_day,end_day,person_until_day,parts_ready_day
 3,control,into the line,2.38,2.42,2.42,
 3,S-Utility-witness,assemble,2.42,2.62,2.62,2.4
 3,Bench,into the line,2.5,2.67,2.67,
-3,L-Lot-gate,assemble,2.54,2.72,2.72,2.54
-3,N02-12,assemble,2.62,2.71,2.71,2.61
-3,N02-15,assemble,2.67,2.76,2.76,2.66
+3,L-Lot-gate,assemble,2.53,2.71,2.71,2.53
+3,N02-12,assemble,2.67,2.76,2.76,2.67
 3,N12,test on bench,2.67,2.81,2.75,
-3,N02-12,test on bench,2.71,2.91,2.82,
-3,N02-16,assemble,2.72,2.81,2.81,2.71
-3,N02-15,test on bench,2.76,2.83,2.83,
-3,N12,into the line,2.81,2.9,2.9,
-3,S-Utility-witness,test on bench,2.82,3.38,3.27,
-3,N02-16,test on bench,2.83,2.89,2.89,
-3,L-Lot-gate,test on bench,2.89,3.41,3.32,
-3,N02-15,into the line,2.9,3.25,3.25,
-4,N02-12,into the line,3.25,3.27,3.27,
-4,N02-16,into the line,3.27,3.29,3.29,
-4,S-Reference-witness,assemble,3.27,3.56,3.56,2.85
-4,L-Issue-rack,assemble,3.29,3.78,3.78,2.91
-4,N02-17,assemble,3.29,3.39,3.39,2.85
-4,N02-18,assemble,3.32,3.42,3.42,2.86
-4,N02-17,test on bench,3.39,3.45,3.45,
-4,N02-18,test on bench,3.42,3.48,3.48,
-4,N02-21,assemble,3.45,3.55,3.55,2.88
-4,N02-3,assemble,3.48,3.58,3.58,2.93
-4,N02-21,test on bench,3.55,3.61,3.61,
-4,N02-30,assemble,3.56,3.65,3.65,2.98
-4,N02-3,test on bench,3.58,3.64,3.64,
-4,N02-33,assemble,3.61,3.71,3.71,3.06
-4,N02-34,assemble,3.64,3.74,3.74,3.14
+3,N02-15,assemble,2.72,2.82,2.82,2.72
+3,N02-12,test on bench,2.76,3.3,2.87,
+3,S-Utility-witness,test on bench,2.78,3.34,2.9,
+3,N12,into the line,2.82,2.9,2.9,
+3,N02-15,test on bench,2.87,3.26,3.26,
+3,N02-16,assemble,2.9,3.33,3.33,2.86
+3,S-Reference-witness,assemble,2.9,3.52,3.52,2.85
+3,N02-17,assemble,2.9,3.34,3.34,2.87
+4,L-Lot-gate,test on bench,3.26,3.45,3.36,
+4,N02-16,test on bench,3.33,3.39,3.39,
+4,L-Issue-rack,assemble,3.34,3.82,3.82,2.91
+4,N02-17,test on bench,3.36,3.43,3.43,
+4,N02-18,assemble,3.39,3.49,3.49,2.88
+4,N02-21,assemble,3.43,3.52,3.52,2.93
+4,N02-18,test on bench,3.49,3.56,3.56,
+4,N02-3,assemble,3.52,3.61,3.61,2.99
+4,N02-21,test on bench,3.52,3.59,3.59,
+4,N02-30,assemble,3.56,3.65,3.65,3.03
+4,N02-33,assemble,3.59,3.68,3.68,3.08
+4,N02-3,test on bench,3.61,3.68,3.68,
 4,N02-30,test on bench,3.65,3.72,3.72,
-4,N02-33,test on bench,3.71,3.77,3.77,
-4,N02-35,assemble,3.72,3.81,3.81,3.22
-4,S-Reference-witness,test on bench,3.74,4.33,3.88,
+4,N02-34,assemble,3.68,3.77,3.77,3.14
+4,S-Reference-witness,test on bench,3.68,4.28,3.83,
+4,N02-33,test on bench,3.72,3.78,3.78,
 4,N02-34,test on bench,3.77,3.84,3.84,
-4,N02-36,assemble,3.78,3.88,3.88,3.29
-4,N02-35,test on bench,3.81,3.88,3.88,
-4,N02-39,assemble,3.84,4.27,4.27,3.37
-4,N02-4,assemble,3.88,4.31,4.31,3.45
-4,N02-36,test on bench,3.88,4.27,4.27,
-4,N02-40,assemble,3.88,4.31,4.31,3.53
-5,L-Issue-rack,test on bench,4.27,4.53,4.38,
-5,N02-39,test on bench,4.27,4.33,4.33,
-5,N02-41,assemble,4.31,4.41,4.41,3.61
-5,N02-42,assemble,4.31,4.41,4.41,3.69
-5,N02-4,test on bench,4.33,4.4,4.4,
-5,N02-40,test on bench,4.38,4.44,4.44,
-5,N02-45,assemble,4.4,4.5,4.5,3.76
-5,N02-41,test on bench,4.41,4.47,4.47,
-5,N02-46,assemble,4.41,4.51,4.51,3.84
-5,N02-42,test on bench,4.44,4.5,4.5,
-5,N02-47,assemble,4.47,4.57,4.57,3.92
-5,N02-45,test on bench,4.5,4.56,4.56,
-5,N02-48,assemble,4.5,4.6,4.6,4
-5,N02-46,test on bench,4.51,4.57,4.57,
-5,N02-5,assemble,4.56,4.66,4.66,4.08
-5,N02-47,test on bench,4.57,4.63,4.63,
-5,N02-6,assemble,4.57,4.67,4.67,4.16
-5,N02-48,test on bench,4.6,4.66,4.66,
-5,N02-9,assemble,4.63,4.73,4.73,4.23
-5,N02-5,test on bench,4.66,4.72,4.72,
-5,N07,assemble,4.66,5.91,5.91,4.3
-5,N02-6,test on bench,4.67,4.73,4.73,
-5,N08,assemble,4.72,5.65,5.65,4.31
-5,N02-9,test on bench,4.73,4.79,4.79,
-5,L-Lot-gate,into the line,4.79,4.87,4.87,
-5,S-Reference-witness,into the line,4.87,5.29,5.29,
-6,S-Utility-witness,into the line,5.29,5.37,5.37,
-6,L-Issue-rack,into the line,5.37,5.46,5.46,
-6,N02-17,into the line,5.46,5.48,5.48,
-6,N02-18,into the line,5.48,5.5,5.5,
-6,N02-21,into the line,5.5,5.52,5.52,
-6,N02-3,into the line,5.52,5.54,5.54,
-6,N02-30,into the line,5.54,5.56,5.56,
-6,N02-33,into the line,5.56,5.58,5.58,
-6,N02-34,into the line,5.58,5.6,5.6,
-6,N02-35,into the line,5.6,5.62,5.62,
-6,N02-36,into the line,5.62,5.64,5.64,
-6,N02-39,into the line,5.64,5.66,5.66,
-6,N09,assemble,5.65,6.68,6.68,4.89
-6,N02-4,into the line,5.66,5.68,5.68,
-6,N02-40,into the line,5.68,5.71,5.71,
-6,N02-41,into the line,5.71,5.73,5.73,
-6,N02-42,into the line,5.73,5.75,5.75,
-6,N02-45,into the line,5.75,5.77,5.77,
-6,N02-46,into the line,5.77,5.79,5.79,
-6,N02-47,into the line,5.79,5.81,5.81,
-6,N02-48,into the line,5.81,5.83,5.83,
-6,N02-5,into the line,5.83,5.85,5.85,
-6,N02-6,into the line,5.85,5.87,5.87,
-6,N02-9,into the line,5.87,5.89,5.89,
-6,N08,test on bench,5.89,6.59,6.39,
-6,N10,assemble,5.89,6.88,6.88,5.22
-7,N16,assemble,6.25,7.71,7.71,5.96
-7,N07,test on bench,6.39,6.77,6.53,
-7,N08,into the line,6.68,6.76,6.76,
-7,N07,into the line,6.77,6.85,6.85,
-7,N09,test on bench,6.85,7.61,7.39,
-8,N01,assemble,7.25,8.64,8.64,6.95
-8,N10,test on bench,7.25,7.56,7.37,
-8,N04,assemble,7.37,7.82,7.82,7.16
-8,N14,assemble,7.46,8.35,8.35,7.46
-8,N03,assemble,7.71,8.47,8.47,7.61
-8,N17,assemble,7.82,9.41,9.41,7.74
-9,N16,test on bench,8.35,8.74,8.51,
-9,N04,test on bench,8.47,8.71,8.58,
-9,A-Datum-press,assemble,8.51,8.91,8.91,7.83
-9,N14,test on bench,8.58,8.83,8.69,
-9,A-Lead-comb,assemble,8.64,9.47,9.47,7.93
-9,A-Service-holder,assemble,8.69,9.46,9.46,8.48
-9,N01,test on bench,8.91,9.79,9.51,
-10,N03,test on bench,9.41,9.62,9.51,
-10,N17,test on bench,9.46,10.27,9.69,
-10,C-Board-production,assemble,9.47,10.35,10.35,8.68
-10,C-Passive-scanner,assemble,9.51,10.53,10.53,8.78
-10,E-Drive,assemble,9.51,9.82,9.82,8.68
-10,A-Datum-press,test on bench,9.69,9.9,9.78,
-10,E-Harness,assemble,9.78,10.57,10.57,8.75
-10,A-Lead-comb,test on bench,9.82,10.4,10.26,
-11,A-Service-holder,test on bench,10.26,10.55,10.39,
-11,E-Drive,test on bench,10.35,10.52,10.43,
-11,H-Assembly-jig,assemble,10.39,10.91,10.91,8.98
-11,H-Finger-jig,assemble,10.43,10.67,10.67,9.04
-11,C-Board-production,test on bench,10.53,10.8,10.65,
-11,H-Form-press,assemble,10.57,11.3,11.3,9.64
-11,H-Polymer,assemble,10.65,12.3,12.3,10.03
-11,H-Stock-saw,assemble,10.67,11.57,11.57,10.05
-11,C-Passive-scanner,test on bench,10.91,11.65,11.43,
-12,E-Harness,test on bench,11.3,11.53,11.4,
-12,H-Assembly-jig,test on bench,11.4,11.69,11.53,
-12,N11,assemble,11.43,11.89,11.89,10.27
-12,N13,assemble,11.53,11.78,11.78,10.1
-12,H-Finger-jig,test on bench,11.57,11.76,11.65,
-12,H-Form-press,test on bench,11.65,11.9,11.77,
-12,H-Stock-saw,test on bench,11.77,12.36,11.88,
-12,N13,test on bench,11.78,12.3,11.87,
-12,N18,assemble,11.87,14.33,14.33,10.39
-12,N19,assemble,11.88,12.84,12.84,10.95
-12,L-Dispatch-station,assemble,11.89,12.39,12.39,11.07
-13,N11,test on bench,12.3,12.53,12.4,
-13,N09,into the line,12.4,12.48,12.48,
-13,N10,into the line,12.48,12.56,12.56,
-13,N16,into the line,12.56,12.65,12.65,
-13,N01,into the line,12.65,12.73,12.73,
-13,N03,into the line,12.73,12.81,12.81,
-13,N04,into the line,12.81,12.9,12.9,
-13,H-Polymer,test on bench,12.84,13.52,13.31,
-13,N14,into the line,12.9,13.31,13.31,
-14,N19,test on bench,13.31,13.6,13.43,
-14,N17,into the line,13.31,13.4,13.4,
-14,A-Datum-press,into the line,13.4,13.48,13.48,
-14,L-Dispatch-station,test on bench,13.43,13.6,13.51,
-14,A-Lead-comb,into the line,13.48,13.56,13.56,
-14,A-Service-holder,into the line,13.56,13.65,13.65,
-14,C-Board-production,into the line,13.65,13.73,13.73,
-14,C-Passive-scanner,into the line,13.73,13.81,13.81,
-14,E-Drive,into the line,13.81,13.9,13.9,
-14,E-Harness,into the line,13.9,14.31,14.31,
-15,H-Assembly-jig,into the line,14.31,14.4,14.4,
-15,H-Finger-jig,into the line,14.33,14.42,14.42,
+4,N02-35,assemble,3.78,3.88,3.88,3.22
+4,N02-36,assemble,3.82,4.25,4.25,3.29
+4,N02-39,assemble,3.83,4.26,4.26,3.37
+4,N02-4,assemble,3.84,4.27,4.27,3.45
+4,N02-35,test on bench,3.88,4.27,4.27,
+5,L-Issue-rack,test on bench,4.25,4.51,4.36,
+5,N02-40,assemble,4.26,4.35,4.35,3.53
+5,N02-41,assemble,4.27,4.37,4.37,3.61
+5,N02-36,test on bench,4.27,4.33,4.33,
+5,N02-39,test on bench,4.33,4.4,4.4,
+5,N02-4,test on bench,4.35,4.42,4.42,
+5,N02-42,assemble,4.36,4.46,4.46,3.69
+5,N02-45,assemble,4.37,4.46,4.46,3.76
+5,N02-40,test on bench,4.4,4.46,4.46,
+5,N02-41,test on bench,4.42,4.48,4.48,
+5,N02-46,assemble,4.46,4.56,4.56,3.84
+5,N02-42,test on bench,4.46,4.52,4.52,
+5,N02-47,assemble,4.46,4.56,4.56,3.92
+5,N02-45,test on bench,4.48,4.54,4.54,
+5,N02-48,assemble,4.52,4.62,4.62,4
+5,N02-5,assemble,4.54,4.64,4.64,4.08
+5,N02-46,test on bench,4.56,4.62,4.62,
+5,N02-47,test on bench,4.56,4.62,4.62,
+5,N02-6,assemble,4.62,4.72,4.72,4.16
+5,N02-48,test on bench,4.62,4.68,4.68,
+5,N02-9,assemble,4.62,4.72,4.72,4.23
+5,N02-5,test on bench,4.64,4.7,4.7,
+5,N07,assemble,4.68,6.26,6.26,4.3
+5,N08,assemble,4.7,5.64,5.64,4.31
+5,N02-6,test on bench,4.72,4.78,4.78,
+5,N02-9,test on bench,4.72,4.78,4.78,
+5,L-Lot-gate,into the line,4.78,4.87,4.87,
+5,S-Reference-witness,into the line,4.87,5.28,5.28,
+6,S-Utility-witness,into the line,5.28,5.37,5.37,
+6,L-Issue-rack,into the line,5.37,5.45,5.45,
+6,N02-12,into the line,5.45,5.47,5.47,
+6,N02-15,into the line,5.47,5.49,5.49,
+6,N02-16,into the line,5.49,5.51,5.51,
+6,N02-17,into the line,5.51,5.53,5.53,
+6,N02-18,into the line,5.53,5.56,5.56,
+6,N02-21,into the line,5.56,5.58,5.58,
+6,N02-3,into the line,5.58,5.6,5.6,
+6,N02-30,into the line,5.6,5.62,5.62,
+6,N02-33,into the line,5.62,5.64,5.64,
+6,N09,assemble,5.64,6.67,6.67,4.91
+6,N02-34,into the line,5.64,5.66,5.66,
+6,N02-35,into the line,5.66,5.68,5.68,
+6,N02-36,into the line,5.68,5.7,5.7,
+6,N02-39,into the line,5.7,5.72,5.72,
+6,N02-4,into the line,5.72,5.74,5.74,
+6,N02-40,into the line,5.74,5.76,5.76,
+6,N02-41,into the line,5.76,5.78,5.78,
+6,N02-42,into the line,5.78,5.81,5.81,
+6,N02-45,into the line,5.81,5.83,5.83,
+6,N02-46,into the line,5.83,5.85,5.85,
+6,N02-47,into the line,5.85,5.87,5.87,
+6,N02-48,into the line,5.87,5.89,5.89,
+6,N02-5,into the line,5.89,5.91,5.91,
+6,N02-6,into the line,5.91,6.26,6.26,
+7,N08,test on bench,6.26,6.63,6.43,
+7,N02-9,into the line,6.26,6.28,6.28,
+7,N10,assemble,6.28,7.27,7.27,5.24
+7,N16,assemble,6.28,7.75,7.75,5.98
+7,N07,test on bench,6.43,6.8,6.56,
+7,N08,into the line,6.67,6.75,6.75,
+7,N07,into the line,6.8,6.89,6.89,
+7,N09,test on bench,6.89,7.65,7.43,
+8,N01,assemble,7.25,8.64,8.64,6.99
+8,N04,assemble,7.27,7.72,7.72,7.21
+8,N10,test on bench,7.44,7.75,7.56,
+8,N14,assemble,7.56,8.45,8.45,7.48
+8,N03,assemble,7.72,8.48,8.48,7.64
+8,N17,assemble,7.77,9.36,9.36,7.77
+9,N16,test on bench,8.45,8.84,8.61,
+9,N04,test on bench,8.48,8.72,8.58,
+9,A-Datum-press,assemble,8.58,9.32,9.32,7.85
+9,A-Lead-comb,assemble,8.61,9.44,9.44,7.95
+9,N14,test on bench,8.64,8.89,8.75,
+9,N03,test on bench,8.75,9.29,8.85,
+9,N01,test on bench,8.85,9.73,9.45,
+10,A-Service-holder,assemble,9.32,9.75,9.75,8.5
+10,N17,test on bench,9.36,9.84,9.6,
+10,C-Board-production,assemble,9.44,10.32,10.32,8.73
+10,C-Passive-scanner,assemble,9.45,10.47,10.47,8.83
+10,A-Datum-press,test on bench,9.6,9.81,9.69,
+10,E-Drive,assemble,9.69,10.32,10.32,8.73
+10,A-Lead-comb,test on bench,9.75,10.33,9.86,
+10,E-Harness,assemble,9.86,10.65,10.65,8.8
+11,A-Service-holder,test on bench,10.32,10.61,10.45,
+11,H-Assembly-jig,assemble,10.32,10.84,10.84,9.05
+11,H-Finger-jig,assemble,10.45,10.69,10.69,9.11
+11,H-Form-press,assemble,10.47,10.87,10.87,9.7
+11,C-Board-production,test on bench,10.65,11.26,10.78,
+11,C-Passive-scanner,test on bench,10.69,11.43,10.88,
+11,E-Drive,test on bench,10.78,11.28,10.86,
+11,H-Polymer,assemble,10.84,12.48,12.48,10.3
+11,H-Stock-saw,assemble,10.86,11.76,11.76,10.32
+11,N11,assemble,10.87,11.67,11.67,10.37
+11,N13,assemble,10.88,11.46,11.46,10.38
+12,E-Harness,test on bench,11.46,11.69,11.56,
+12,H-Assembly-jig,test on bench,11.56,11.85,11.68,
+12,H-Finger-jig,test on bench,11.67,11.85,11.75,
+12,N18,assemble,11.68,13.81,13.81,10.45
+12,H-Form-press,test on bench,11.75,12.34,11.87,
+12,N19,assemble,11.76,12.71,12.71,11.01
+12,N11,test on bench,11.87,12.43,12.3,
+13,H-Stock-saw,test on bench,12.3,12.56,12.41,
+13,N13,test on bench,12.41,12.6,12.51,
+13,L-Dispatch-station,assemble,12.48,12.65,12.65,11.13
+13,N09,into the line,12.65,12.73,12.73,
+13,H-Polymer,test on bench,12.71,13.4,12.85,
+13,N10,into the line,12.73,12.82,12.82,
+13,N16,into the line,12.82,12.9,12.9,
+13,L-Dispatch-station,test on bench,12.85,13.35,13.27,
+13,N01,into the line,12.9,13.32,13.32,
+14,N19,test on bench,13.27,13.56,13.39,
+14,N03,into the line,13.32,13.4,13.4,
+14,N04,into the line,13.4,13.48,13.48,
+14,N14,into the line,13.48,13.57,13.57,
+14,N17,into the line,13.57,13.65,13.65,
+14,A-Datum-press,into the line,13.65,13.73,13.73,
+14,A-Lead-comb,into the line,13.73,13.82,13.82,
+14,A-Service-holder,into the line,13.81,13.89,13.89,
+14,C-Board-production,into the line,13.82,13.9,13.9,
+14,C-Passive-scanner,into the line,13.89,14.31,14.31,
+14,E-Drive,into the line,13.9,14.32,14.32,
+15,E-Harness,into the line,14.31,14.39,14.39,
+15,H-Assembly-jig,into the line,14.32,14.4,14.4,
+15,H-Finger-jig,into the line,14.39,14.48,14.48,
 15,H-Form-press,into the line,14.4,14.48,14.48,
-15,H-Polymer,into the line,14.42,14.5,14.5,
-15,H-Stock-saw,into the line,14.48,14.56,14.56,
-15,N11,into the line,14.5,14.58,14.58,
-15,N13,into the line,14.56,14.65,14.65,
-15,N19,into the line,14.58,14.67,14.67,
+15,H-Polymer,into the line,14.48,14.56,14.56,
+15,H-Stock-saw,into the line,14.48,14.57,14.57,
+15,N11,into the line,14.56,14.64,14.64,
+15,N13,into the line,14.57,14.65,14.65,
+15,N19,into the line,14.64,14.73,14.73,
 15,L-Dispatch-station,into the line,14.65,14.73,14.73,
-15,N18,test on bench,14.67,15.5,14.85,
-16,N18,into the line,15.5,15.58,15.58,
-16,line,dry run,15.58,16.92,16.92,
+15,N18,test on bench,14.73,15.56,14.91,
+16,N18,into the line,15.56,15.64,15.64,
+16,line,dry run,15.64,17.31,17.31,

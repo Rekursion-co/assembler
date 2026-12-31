@@ -222,6 +222,9 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x10,-2,-0.16,-0.19,only for S-Dry-exchange
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x12,-14,-1.09,-1.31,"only for H-Turning, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M5x16,-10,-0.78,-0.93,only for H-Turning
+"19 places wait whose job a cell does, or that nothing uses",material,S275JR,-0.284,-0.55,-0.65,"only for H-Turning, N05, N06"
+"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-122.769,-588.97,-706.77,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,steel,-4.207,-19.25,-23.10,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 6 options that only other products need are left out,order,Actuonix L12-30-50-12-I,-4,-320.00,-437.76,"only for C-Dry-pattern-bench, E-Storage"
 6 options that only other products need are left out,order,CA2-B0-34-650-322-C,-2,-37.60,-51.44,only for E-Distribution
 6 options that only other products need are left out,order,P19-0121,-26,-97.93,-133.97,"only for C-Receiver-adapter, E-Distribution"
@@ -334,6 +337,9 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 6 options that only other products need are left out,material,ISO 4762 M5x16,-58,-4.51,-5.41,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,ISO 4762 M5x20,-32,-2.49,-2.99,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,ISO 7380-1 M3x8,-4,-0.31,-0.37,only for C-Receiver-adapter
+6 options that only other products need are left out,material,S275JR,-0.01,-0.02,-0.02,only for E-Distribution
+6 options that only other products need are left out,material,aluminium bar,-40.527,-194.42,-233.31,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
+6 options that only other products need are left out,material,steel,-0.069,-0.32,-0.38,"only for C-Receiver-adapter, L-Recovery-bench"
 "Motor cell, and the motors that it makes",control,42CME06,-28,-626.08,-830.18,the motor cell makes M42
 "Motor cell, and the motors that it makes",control,42CME08-BZ,-63,-3346.56,-4437.54,the motor cell makes M42B
 "Motor cell, and the motors that it makes",control,17HS19-2004-ME1K,-28,-525.00,-696.15,the motor cell makes M42
@@ -789,7 +795,7 @@ Mill cell,cell Mill,cutter H10M,1,34.00,45.08,
 Mill cell,cell Mill,cutter H10X,1,38.00,50.39,
 Mill cell,cell Mill,cutter E6,2,16.00,21.22,
 Mill cell,cell Mill,cutter E6X,2,24.00,31.82,
-Mill cell,cell Mill,cutter E4,2,14.00,18.56,
+Mill cell,cell Mill,cutter E4,1,7.00,9.28,
 Mill cell,cell Mill,cutter E4X,1,10.00,13.26,
 Mill cell,cell Mill,cutter E3X,2,18.00,23.87,
 Mill cell,cell Mill,cutter E2X,1,9.00,11.93,
@@ -1674,8 +1680,7 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,ceramic,-0.027,-2.59,-3.11,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,copper,-4.269,-160.42,-192.50,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-2377.57,-37.09,-44.51,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Conversion, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-197.678,-948.34,-1138.01,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-14.107,-64.57,-77.48,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Distribution, E-Linear, E-Storage, E-Winder, H-Datum-fixture, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-31.522,-151.22,-181.47,"only for A-Regrip-cradle, C-Forge-verification, C-Receiver-adapter, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, L-Recovery-bench, N06, N15, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-15.88,-76.18,-91.42,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-24.899,-113.96,-136.75,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Receiver-adapter, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-94.564,-1.48,-1.77,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Winder, N06, N15, N20"
@@ -2328,8 +2333,10 @@ correction: every line in cents: the price list has whole dollars,material,ISO 7
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x8,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M5x16,0,-0.22,-0.27,cents
 correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.14,-0.16,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.08,0.10,cents
-correction: every line in cents: the price list has whole dollars,material,steel,0,0.00,0.00,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.03,0.04,cents
+correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.23,0.28,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.30,0.36,cents
+correction: every line in cents: the price list has whole dollars,material,steel,0,0.08,0.10,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.04,0.05,cents
 correction: every line in cents: the price list has whole dollars,material,steel,0,-0.25,-0.30,cents
 correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.41,-0.49,cents

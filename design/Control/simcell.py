@@ -344,6 +344,11 @@ class World:
         s.raised = None  # the long mill: mm of the second strips that lie on its bed. None: nobody has touched them yet
         s.longer = {}  # cutter -> mm that its holder is longer than the table says, where it is not as at the beginning
         s.hangs = s.table = False
+        s.turns = (
+            'lost',
+            -9.0,
+        )  # the turntable in the pit of the long mill: lost, there, moves or done, and since when. It has a control of its own
+        s.turned, s.left = 0, None  # how often it has moved, and where the cutter stood when it began
         s.beside, s.empty = (
             {},
             set(),
@@ -472,6 +477,8 @@ class World:
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
         if s.name in ('Mill', 'LongMill'):
             s._tool()
+        if s.name == 'LongMill':
+            s._table()
         if s.name == 'Lift' and 'Axis' not in s.bus.w:
             s._axis_cell(dt)
         if s.name == 'Axis':
@@ -1096,7 +1103,32 @@ class World:
         j = next((x for x, q in enumerate(L) if x > i and 'Lathe/Tail' in q['to']), len(L))
         return i < m.k <= j
 
+    def _table(s):
+        """The turntable answers to go: it moves, and says ready when it stands at its angle or turns evenly. Without the voltage behind the contactors it cuts its own motor. After that it goes back to where it was."""
+        (now, since), go = s.turns, s.out.get('Turntable go', False) and 'Turntable go' not in s.dead
+        long = s.bus.now - since
+        new = now
+        if not s.power() or 'table' in s.gone:
+            new = 'lost'
+        elif now == 'lost':
+            new = 'there' if long > 2.0 else now
+        elif go and now == 'there':
+            new, s.turned = 'moves', s.turned + 1
+        elif now == 'moves' and long > 4.0:
+            new = 'done'
+        elif now == 'done' and not go:
+            new = 'there'
+        if new != now or new == 'lost' and not s.power():
+            s.turns = new, s.bus.now
+        at = [round(s.z(f'LongMill/{n}'), 2) for n in 'XYZ']
+        if new != 'moves':
+            s.left = at
+        elif max(abs(a - b) for a, b in zip(at, s.left)) > 0.02:
+            s.harm = 'the cutter moves while the turntable turns the part'
+
     def _LongMill(s, n):
+        if n == 'Turntable ready':
+            return s.turns[0] in ('there', 'done')
         if n.startswith('Tray ') and ' code ' in n:
             return s.trays[int(n.split()[1]) - 1] == int(n[-1])
         return s._Mill(n)

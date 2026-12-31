@@ -622,24 +622,29 @@ pub fn prove(d: &Design, folder: &str) {
         } else {
             0.15
         };
-        let old = play(&d.text(&format!("Outlines/{n}")), grid, &|_| None, None, false);
         let text = d.text(&file(&format!("proof/{n}")));
+        // A program that takes a layer off first, leaves metal below or leaves out what the other side has cut has no equal in the line.
+        // Its loads count here all the same, and outlineproof.py --new judges its shape
+        let own = n.contains("_f_") || row.f("face") > 0.0 || row.f("extra") > 0.0 || text.contains("(AFTER ");
+        let old = (!own).then(|| play(&d.text(&format!("Outlines/{n}")), grid, &|_| None, None, false));
         let new = play(&text, grid, &deepest, None, false);
         let mut new = play(&text, grid, &deepest, Some(&new), false);
         if !new.faults.is_empty() {
             new.faults = play(&text, if grid > 0.2 { 0.1 } else { 0.05 }, &deepest, None, true).faults; // a closer look
         }
-        let (over, left) = differ(&old, &new);
-        let cut: f64 = old.deep.iter().sum::<f64>() * grid * grid;
-        let line = format!(
-            "{},{},{:.0},{over:.1},{left:.1},{:.0},{},{}\n",
-            &row["program"],
-            &row["metal"],
-            cut,
-            new.seconds + new.hops / fast - new.hops / 200.0,
-            &row["seconds"],
-            new.faults.join(" and ")
-        );
+        let line = old.map_or(String::new(), |old| {
+            let (over, left) = differ(&old, &new);
+            let cut: f64 = old.deep.iter().sum::<f64>() * grid * grid;
+            format!(
+                "{},{},{:.0},{over:.1},{left:.1},{:.0},{},{}\n",
+                &row["program"],
+                &row["metal"],
+                cut,
+                new.seconds + new.hops / fast - new.hops / 200.0,
+                &row["seconds"],
+                new.faults.join(" and ")
+            )
+        });
         let mut loads = Loads::new();
         for l in &new.loads {
             let key = (
@@ -671,6 +676,7 @@ pub fn prove(d: &Design, folder: &str) {
     got.sort_by_key(|g| g.0);
     let mut lines = String::from("program,metal,cut_mm3,over_mm3,left_mm3,played_s,plan_s,faults\n");
     let mut all = Loads::new();
+    let judged = got.iter().filter(|g| !g.1.0.is_empty()).count();
     for (_, (line, loads)) in got {
         lines += &line;
         loads.into_iter().for_each(|(k, way)| *all.entry(k).or_default() += way);
@@ -686,7 +692,7 @@ pub fn prove(d: &Design, folder: &str) {
         );
     }
     std::fs::write(d.path(&file("data/loads.csv")), text).expect("loads.csv");
-    println!("{} programs played, {} kinds of load", names.len(), all.len());
+    println!("{} programs played, {judged} of them judged, {} kinds of load", names.len(), all.len());
 }
 
 /// What `prove` saw: same shape, no pass too deep, no fast move into the metal, no cutter overloaded.
@@ -717,7 +723,10 @@ pub fn programs(d: &Design, k: Work) -> Vec<Finding> {
         if !r["faults"].is_empty() {
             bad.push(format!("{n}: {}", &r["faults"]));
         }
-        let now = work.iter().find(|w| &w["program"] == *n).map_or(f64::NAN, |w| w.f("seconds"));
+        let row = work.iter().find(|w| &w["program"] == *n);
+        let now = row.map_or(f64::NAN, |w| w.f("seconds"));
+        // each cutter comes down from 50 to 10 mm over the blank and goes up again. The plan counts that in change_s, and not in the program
+        let change = row.map_or(0.0, |w| w["cutters"].split(' ').count() as f64) * 2.0 * 40.0 / process(d, "fast");
         let same = (now / r.f("plan_s") - 1.0).abs() < 0.01; // false too if the program is gone
         if !same {
             bad.push(format!("{n} was planned again after the proof"));
@@ -725,7 +734,7 @@ pub fn programs(d: &Design, k: Work) -> Vec<Finding> {
         over.see(r.f("over_mm3"), *n);
         // less than 20 mm3 may stay, as in plan.py
         left.see(if r.f("left_mm3") > 20.0 { r.f("left_mm3") / r.f("cut_mm3") } else { 0.0 }, *n);
-        time.see(r.f("played_s") / now, *n);
+        time.see((r.f("played_s") - change) / now, *n);
     }
     // loads of each cutter in each metal
     let loads = k.rows(d, "loads");
@@ -787,7 +796,7 @@ pub fn programs(d: &Design, k: Work) -> Vec<Finding> {
             .basis("the same. Less than 20 mm³ does not count. The planner gives a part to the cell below 0.03"),
         most(&id("time"), "Way over feed of a converted program over its time in the plan", time.value(), "x", 1.0)
             .worst(time.at)
-            .basis("the plan also counts starts, stops and corners, so it must be the longer one"),
+            .basis("the plan also counts starts, stops and corners, so it must be the longer one. Without the way of each cutter down to the blank and up again, which belongs to its change"),
         most(&id("calm"), "Depth of a pass over the depth at which chatter begins, as wide as it really is", calm.value(), "x", 1.0)
             .worst(calm.at)
             .basis("data/loads.csv, limits of data/depths.csv. 2 % of the way of each cutter, the hardest corners, left out")

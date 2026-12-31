@@ -5,6 +5,7 @@ and bearings, each with a part number and a source, or marked as made here. Chec
 import csv, json, math, pathlib, re, sys, collections as C
 import slidein
 from restage import SMALL
+from rewrite import changed
 
 sys.dont_write_bytecode = True
 FRAME = {
@@ -1016,7 +1017,7 @@ def main():
         t[0] += a_
         t[1] += b_
         t[2] += c_
-    with open(H / 'Stages/time.csv', 'w', newline='', encoding='utf-8') as f:
+    with changed(H / 'Stages/time.csv') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['machine', 'fit_h', 'bought_parts', 'made_parts'])
         w.writerows([m, round(t[0] / 60, 2), t[1], t[2]] for m, t in sorted(T.items()))
@@ -1033,9 +1034,10 @@ def main():
             else:
                 seen.add(r['axis'])
     F = list(out[0])
-    w = csv.DictWriter(open(H / 'Parts/mechanics.csv', 'w', newline='', encoding='utf-8'), F, lineterminator='\n')
-    w.writeheader()
-    w.writerows(out)
+    with changed(H / 'Parts/mechanics.csv') as f:
+        w = csv.DictWriter(f, F, lineterminator='\n')
+        w.writeheader()
+        w.writerows(out)
     return out, miss
 
 

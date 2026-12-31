@@ -1,0 +1,91 @@
+place,line,kg,blanks
+A-Datum-press,aluminium bar,2.827,13
+A-Datum-press,steel,0.593,1
+A-Lead-comb,aluminium bar,2.576,16
+A-Lead-comb,steel,2.41,3
+A-Regrip-cradle,aluminium bar,10.174,12
+A-Service-holder,aluminium bar,9.936,9
+C-Board-production,aluminium bar,18.204,24
+C-Board-production,steel,0.02,1
+C-Dry-pattern-bench,aluminium bar,1.576,10
+C-Forge-verification,aluminium bar,5.039,21
+C-Forge-verification,steel,0.02,1
+C-Offline-controls,aluminium bar,4.5,25
+C-Offline-controls,steel,0.468,2
+C-Passive-scanner,aluminium bar,3.937,20
+C-Passive-scanner,steel,0.04,2
+C-Receiver-adapter,aluminium bar,9.303,17
+C-Receiver-adapter,steel,0.04,2
+E-Distribution,S275JR,0.009,1
+E-Distribution,aluminium bar,11.373,11
+E-Distribution,steel,0.079,1
+E-Drive,aluminium bar,2.398,11
+E-Harness,aluminium bar,2.586,16
+E-Harness,steel,2.445,3
+E-Linear,aluminium bar,4.555,15
+E-Linear,steel,0.04,2
+E-Metrology,aluminium bar,7.69,11
+E-Rotary,aluminium bar,2.504,10
+E-Storage,aluminium bar,8.269,10
+E-Winder,aluminium bar,0.562,2
+H-Assembly-jig,S275JR,0.009,1
+H-Assembly-jig,aluminium bar,2.465,8
+H-Assembly-jig,steel,0.156,2
+H-Datum-fixture,aluminium bar,5.493,10
+H-Datum-fixture,steel,0.099,2
+H-Finishing,aluminium bar,12.838,22
+H-Form-press,aluminium bar,4.887,8
+H-Mill-drill,aluminium bar,5.455,46
+H-Polymer,S275JR,0.009,1
+H-Polymer,aluminium bar,12.164,38
+H-Polymer,steel,1.015,5
+H-Stock-saw,aluminium bar,21.27,24
+H-Stock-saw,steel,0.02,1
+H-Turning,S275JR,0.235,1
+H-Turning,aluminium bar,1.59,12
+L-Dispatch-station,aluminium bar,3.833,4
+L-Issue-rack,aluminium bar,14.501,17
+L-Lot-gate,aluminium bar,3.839,3
+L-Recovery-bench,aluminium bar,6.996,8
+L-Recovery-bench,steel,0.02,1
+N01,S275JR,20.294,2
+N01,aluminium bar,8.109,39
+N01,steel,1.138,3
+N03,aluminium bar,4.749,14
+N03,steel,0.085,1
+N04,aluminium bar,4.835,17
+N04,steel,0.561,1
+N05,S275JR,0.009,1
+N05,aluminium bar,4.485,8
+N05,steel,0.02,1
+N06,S275JR,0.017,2
+N06,aluminium bar,12.815,28
+N06,steel,3.958,4
+N07,S275JR,1.596,1
+N07,aluminium bar,3.872,10
+N07,steel,0.445,1
+N08,aluminium bar,18.053,12
+N08,steel,0.02,1
+N09,S275JR,0.026,3
+N09,aluminium bar,8.012,21
+N09,steel,2.244,7
+N10,aluminium bar,11.573,20
+N10,steel,0.142,3
+N11,aluminium bar,1.948,12
+N11,steel,0.02,1
+N14,S275JR,0.017,2
+N14,aluminium bar,17.891,19
+N14,steel,3.28,6
+N15,aluminium bar,8.184,19
+N15,steel,0.685,3
+N16,S275JR,29.961,1
+N16,aluminium bar,8.772,47
+N16,steel,3.101,7
+N18,aluminium bar,10.619,38
+N19,aluminium bar,4.362,24
+S-Dry-exchange,aluminium bar,20.905,14
+S-Dry-exchange,steel,0.06,3
+S-Reference-witness,aluminium bar,0.912,8
+S-Service-cassette,aluminium bar,6.847,20
+S-Service-cassette,steel,0.04,2
+S-Utility-witness,aluminium bar,1.536,3

@@ -3,6 +3,7 @@ lost messages and stuck sensors at any moment, and (2) writes the same tables ou
 """
 
 import csv, json, math, trace, pathlib, re, sys, itertools, collections as C
+from rewrite import changed
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -506,7 +507,7 @@ def moves():
         if rows:
             D = H / 'Machines' / m
             D.mkdir(parents=True, exist_ok=True)
-            with open(D / 'moves.csv', 'w', newline='', encoding='utf-8') as f:
+            with changed(D / 'moves.csv') as f:
                 w = csv.DictWriter(f, rows[0], lineterminator='\n')
                 w.writeheader()
                 w.writerows(rows)

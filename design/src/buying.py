@@ -13,6 +13,7 @@ import csv, datetime as dt, glob, math, pathlib, re, sys, collections as C, func
 
 sys.dont_write_bytecode = True
 import finish, joinparts, sheets, watches
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig')))
@@ -29,7 +30,7 @@ STYLE = {
 
 
 def wr(p, rows, head=None):
-    with open(H / p, 'w', newline='', encoding='utf-8') as f:
+    with changed(H / p) as f:
         w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
@@ -590,21 +591,6 @@ def plan(R, D, suppliers, trials):
         ),
     ]
     return out, [dict(date=a, what=b, needs=c) for a, b, c in sorted(M, key=lambda m: m[0])], lost
-
-
-def stage_metal():
-    """{machine: {price line: kg}} of the blanks for the brackets, the sensor holders and the made stage parts, as Parts/cut_list.csv saws them, with 15 % for the saw and the ends of the bars."""
-    home = {f'bracket {r["no"]}': r['machine'] for r in rd('Stages/adapters.csv')}
-    home |= {f'holder {r["no"]}': r['machine'] for r in rd('Holders/holders.csv')}
-    names = sorted((p.name for p in (H / 'Machines').iterdir() if p.is_dir()), key=len, reverse=True)
-    out = C.defaultdict(C.Counter)
-    for r in rd('Parts/cut_list.csv'):
-        G = r['for'].split('; ')
-        for w in G:
-            m = home.get(w) or next((m for m in names if re.match(re.escape(m) + r'_[A-Z]\d*_', w)), None)
-            if m and r['material'].startswith(('EN AW', 'S2', 'S3', 'C45')):
-                out[m]['aluminium bar' if r['material'].startswith('EN AW') else 'steel'] += float(r['kg']) / len(G) * 1.15
-    return out
 
 
 def main():

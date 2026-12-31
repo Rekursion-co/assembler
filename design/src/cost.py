@@ -176,9 +176,20 @@ def main():
         cm('printed') * 1.27,
         'g',
     )
-    blanks = sum(buying.stage_metal().values(), C.Counter())
-    for k in ('aluminium bar', 'steel'):
-        add('Material and fasteners', 'material', k, 'sensor holders, brackets and made stage parts, cut from solid', blanks[k], 'kg')
+    add(
+        'Material and fasteners',
+        'material',
+        'aluminium bar',
+        'sensor holders, cut from solid',
+        cm('alum') * 0.0027 * 2,
+        'kg',
+    )
+    import stagemetal
+
+    metal = C.Counter()
+    for x in rd(stagemetal.TABLE):
+        metal[x['line']] += float(x['kg']) * stagemetal.SAWN
+    [add('Material and fasteners', 'material', k, stagemetal.WHAT, v, 'kg') for k, v in sorted(metal.items())]
     import slidein
 
     G = slidein.parts()[1]

@@ -21,6 +21,7 @@ import joinparts
 import lightframe
 import ownmotors
 import slidein
+import stagemetal
 import supply
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
 
@@ -167,6 +168,8 @@ def uses():
         a, b, g = nums(r['blank']), nums(r['finished']), grade[r['machine'], r['part']]
         n, k = metal(g, a)
         take('material', n, r['machine'], (math.prod(a) - math.prod(b)) * (2.7e-6 if g.startswith('EN AW') else 7.85e-6) * k)  # fmt: skip
+    for r in table(stagemetal.TABLE):
+        U[find('material', r['line'], stagemetal.WHAT)][r['place']] += f(r['kg']) * stagemetal.SAWN
     for p in glob('Machines/*/screws.csv'):
         for r in filter(buying.real, table(p)):
             take('material', f"{buying.STYLE[r['style']]} M{r['M']}x{r['L']}", p.split('/')[1], 1)
@@ -239,11 +242,11 @@ def more(V):
                 n = 'aluminium cut to size' if m.startswith(('EN AW', 'alu')) else 'S275JR' if m[:1] == 'S' and 'x' not in m else m  # fmt: skip
                 V[first[n]][who] += f(r['kg_each']) * (f(r['quantity']) or 1) * (1.08 if 'cut to' in n else 1.25)
     for r in table('Holders/holders.csv'):
+        cm = f(r['volume_cm3']) * f(r['quantity'])
         if 'printed' in r['material']:
-            at('printed holders', HOLDERS, 'material')[r['machine']] += f(r['volume_cm3']) * f(r['quantity']) * 1.27
-    for m, K in buying.stage_metal().items():
-        for k, kg in K.items():
-            at(k, HOLDERS, 'material')[m] += kg
+            at('printed holders', HOLDERS, 'material')[r['machine']] += cm * 1.27
+        elif r['material'].startswith('alum'):
+            at('aluminium bar', HOLDERS, 'material')[r['machine']] += 2 * cm * 0.0027
 
 
 def small_parts():

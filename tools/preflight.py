@@ -255,6 +255,11 @@ def command(*args, cwd=ROOT):
     return run
 
 
+def faulty(lines):
+    """Without the lines of checks that pass, or they push the one that fails out of the list."""
+    return [x for x in lines if not x.startswith('PASS ')]
+
+
 def cargo(*args):
     """Rust code: cargo stands in the path, or where rustup puts it."""
     at = shutil.which('cargo') or shutil.which('cargo', path=pathlib.Path.home() / '.cargo/bin')
@@ -267,7 +272,7 @@ def cargo(*args):
         )
         if p.returncode and REFUSED.search(p.stderr) and 'GITHUB_ACTIONS' not in os.environ:
             return None
-        return [] if p.returncode == 0 else (p.stdout + p.stderr).splitlines()[-60:]
+        return [] if p.returncode == 0 else faulty((p.stdout + p.stderr).splitlines())[-60:]
 
     return run
 
@@ -328,10 +333,10 @@ def step(name, f):
         return True
     print(f"{'FAIL' if bad else 'ok':8}{name} ({time.time() - t:.0f} s)")
     most = len(bad) if 'GITHUB_ACTIONS' in os.environ else 40  # all of it there, for people without the tool
-    for b in bad[:most]:
-        print('        ' + b)
     if len(bad) > most:
-        print(f'        and {len(bad) - most} more')
+        print(f'        {len(bad) - most} lines before these')
+    for b in bad[-most:]:  # the end, where programs say what is wrong
+        print('        ' + b)
     return not bad
 
 

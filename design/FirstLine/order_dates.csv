@@ -2,7 +2,7 @@ date,what,needs
 2026-12-28,Ask for quotes with Papers/Quotes,permission to send them
 2027-01-04,"Order the trial pieces of Papers/trials.csv by air, and the lines with a long delivery time","11 suppliers for the trials. trial_order.csv has every piece, those of P12 to P35 as well"
 2027-01-04,Consultant starts on Papers/hazards.csv and the safety concept,contract
-2027-01-11,Order everything that waits for no trial,"718 lines, about US$80,478, and used machines and tools for about US$42,100"
+2027-01-11,Order everything that waits for no trial,"720 lines, about US$80,186, and used machines and tools for about US$42,100"
 2027-01-16,"Last day for the lines from China that wait for no trial: ordered later, they leave after the holiday",column before_the_holiday of Parts/order_plan.csv gives the day of each supplier
 2027-01-30,Factories in China stop,"30 January to 25 February taken; the guides differ, ask each maker"
 2027-02-06,Chinese New Year,public holiday 5 to 13 February 2027
@@ -12,7 +12,7 @@ date,what,needs
 2027-02-23,Main order of everything that waited for a trial,"78 lines, about US$7,969"
 2027-02-24,"Workshop machines tested, one part each",machines in place and connected
 2027-02-25,Factories in China work again,orders of the weeks between wait in line until now
-2027-03-05,Order the rest of the cell Mill,"trials P16 P31 P33 have passed. 149 lines, about US$7,831"
+2027-03-05,Order the rest of the cell Mill,"trials P16 P31 P33 have passed. 149 lines, about US$7,824"
 2027-03-11,Order the rest of the cell Lathe,"trials P21 P22 have passed. 111 lines, about US$4,827"
 2027-03-25,Order the rest of the cell Gauge,"trials P24 P25 have passed. 90 lines, about US$2,339"
 2027-04-05,"Goods-in: count, measure the first piece of each kind",all deliveries
