@@ -22,9 +22,9 @@ Join X,Join tool,Join head,slide,1 0 0,0 0 0,-0.0,64.0,0,M42P,4.0,100.0,500.0,1.
 Join driver,Driver bit,Join tool,turn,0 0 1,5631 430 0,-1000000000.0,1000000000.0,0,M42,36,360,5000,10,no,0.85,screws up to M4 with 2 Nm,0.02
 Test load,load,base,turn,0 0 1,5787 430 0,-1000000000.0,1000000000.0,0,M57,360,14400,20000,1.0,no,1.0,brakes or drives the motor under test,0.039
 Test contacts,contacts,base,slide,0 1 0,0 0 0,0,28,0,A15,0.4,8,100,1.0,no,0.25,presses on the plug of the motor,0.018
-Runner X,runner,base,slide,1 0 0,0 0 0,-50,1010,743.5,M42,60,800,1500,1.0,no,0.92,"belt GT3, pulley with 20 teeth",6.715
-Runner Z,runner lift,runner,slide,0 0 -1,0 0 0,-0.0,150.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,lifts the arm,3.078
-Runner arm,arm,runner lift,turn,0 0 1,4720 770 0,-180,0,-169.4,M42,36,120,240,10,no,0.85,"drawn along the aisle, turns over the stations",1.056
-Runner wrist,hand,arm,turn,0 0 1,5100 770 0,-175,85,-10.6,M42P,360,360,1500,1.0,no,1.0,keeps the hand square to the stations,0.38
-Runner finger 1,finger 1,hand,slide,-1 0 0,0 0 0,-22,7.8,0,A15,0.4,14,200,1.0,no,0.25,both fingers on one drive with two racks and a pinion,0.085
+Runner X,runner,base,slide,1 0 0,0 0 0,-50,1010,743.5,M42,60,800,1500,1.0,no,0.92,"belt GT3, pulley with 20 teeth",6.712
+Runner Z,runner lift,runner,slide,0 0 -1,0 0 0,-0.0,150.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,lifts the arm,3.076
+Runner arm,arm,runner lift,turn,0 0 1,4720 770 0,-180,0,-169.4,M42,36,120,240,10,no,0.85,"drawn along the aisle, turns over the stations",1.054
+Runner wrist,hand,arm,turn,0 0 1,5100 770 0,-175,85,-10.6,M42P,360,360,1500,1.0,no,1.0,keeps the hand square to the stations,0.378
+Runner finger 1,finger 1,hand,slide,-1 0 0,0 0 0,-22,7.8,0,A15,0.4,14,200,1.0,no,0.25,both fingers on one drive with two racks and a pinion,0.082
 Runner finger 2,finger 2,hand,slide,1 0 0,0 0 0,-22,7.8,0,A15,0.4,14,200,1.0,no,0.25,both fingers on one drive with two racks and a pinion,0.074

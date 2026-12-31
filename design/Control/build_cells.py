@@ -253,7 +253,8 @@ def axes(t):
         if r['follow']:  # it may lag less than the other axes
             c['follow'] = float(r['follow'])
         if kind == 'small':
-            can = LITTLE.get(a['motor'])  # the whole stroke of its rod, in mm of the axis: this is what 4 to 20 mA stand for
+            # the whole stroke of its rod, in mm of the axis: this is what 4 to 20 mA stand for. Those of the axis cell wait for their drawing, src/motorfit.py
+            can = LITTLE.get(a['motor']) if t.cell != 'Axis' else None
             all_ = float(can['stroke_mm']) * float(a['per_turn']) / float(can['lead_mm']) if can else hi - lo
             if hi - lo > all_ + 0.001:
                 t.wrong(f"axis {r['axis']} goes {hi - lo:g} mm, and its small actuator reaches {all_:g}")

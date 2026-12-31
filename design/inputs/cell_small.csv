@@ -1,6 +1,6 @@
 cell,words,item,each,unit,holds,from,note
 Motors,retaining compound,"retaining compound 638, 10 ml",0.15,ml,10,,
-Motors,thread lock of low,"thread lock 222, low strength, 10 ml",0.05,ml,10,,
+Motors,thread lock (of low|222),"thread lock 222, low strength, 10 ml",0.05,ml,10,,
 Motors,which has thread lock,"thread lock 243, middle strength, 10 ml",0.05,ml,10,,
 Motors,^Door magnet bar.*(epoxy|glue on the knot)|^Wind riser magnet.*epoxy|^(Load|Wire) pad.*epoxy|^Wire eye.*glued,"epoxy with steel, 283 g",4,g,283,,
 Motors,^Ring magnet.*epoxy,"epoxy with steel, 283 g",0.2,g,283,,a drop round a magnet of 6 mm
