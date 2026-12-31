@@ -1755,7 +1755,7 @@ def errors(m, rows, play=None):
     # two brackets that the calculation has as one block, and that are made as two
     made = {p.split('_')[0] for p in M_(m)}
     joined = {frozenset((r['part'], r['onto'])) for r in R}
-    for a, b in json_table('Stages/one_piece.json'):
+    for a, b, *_ in json_table('Stages/one_piece.json'):
         if {a, b} <= made and frozenset((a, b)) not in joined:
             say(
                 f'{a} and {b} are one piece in Stages/one_piece.json, and FirstLine/Making/parts.csv makes two. Nothing joins them'
