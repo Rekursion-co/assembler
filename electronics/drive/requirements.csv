@@ -1,0 +1,33 @@
+board,what,value,unit,source,answer
+A15,pieces of the first line,40,pieces,"design/FirstLine/Making/own_motors.csv: A15 31, A15G 4, A15L 5",48 on six panels
+A15,supply,12,V,"electronics/R1 plugs J7 to J9 pin 1, self-resetting fuse 0.8 A at 50 C for two actuators",board takes 9 to 28 V. The program keeps the current from the supply below 0.38 A
+A15,place wanted,4 to 20,mA,"design/Control/build_plant.py AO8: 4 mA is rod in, 20 mA is full stroke","120 Ohm to 0 V, read by the processor"
+A15,"place wanted, below 3.9 mA",hold,,"design/Control/bus.py and build_plant.py: outputs go to 0 mA at the end, the bought actuator then stays where it is",the same
+A15,place back,0 to 3.3,V,design/Control/build_plant.py FULL = 3300 mV over the stroke; R1 loads it with 94 kOhm,"pulses through two filters, 0.94 kOhm: reads 1.0 % low, taken out by the calibration on the bench as today"
+A15,stroke,30 (A15L 10),mm,design/src/ownparts.py actuator(),the same
+A15,speed,4.3 to 17,mm/s,design/Control/build_plant.py SPEED of the three gears of the bought one,"up to 17 mm/s, one value for each use"
+A15,slack,0.2,mm,design/Control/build_plant.py,calculated in sim.py
+A15,repeat,"0.1 (10 mm stroke), 0.2 (30 mm)",mm,design/Control/build_plant.py AGAIN,calculated in sim.py
+A15,load while moving,30 (A15L 45),N,design/src/ownmotors.py,sim.py
+A15,load while off,30 (A15L 45),N,same,"the screw M3 x 0.5 holds by itself: slope 3.4 degrees, friction angle 5.7 degrees and more (0.10 greased)"
+A15,place known when power comes back,yes,,the bought actuator has a potentiometer,four Hall sensors along the rod and a pair of magnets on the nut. No drive to a stop
+A15,current of a phase,1.7 (A15L 2.4),A peak,design/Motors/data/motors.csv,3.3 A peak
+A15,size asked,14 x 70 x 2.3,mm,design/Motors/inputs/own_bought.csv,"14 x 75.5 x 3.8. Not met: our panels are 2.0 mm thick and the parts stand up to 1.8 mm high. It fits when the body gets a pocket and the rear cap is lowered, the outside of the actuator stays"
+A15,wires,"12 V, 0 V, place wanted, place back",,electronics/R1 pins 1 to 4 of an actuator,the same four. The fifth wire of the bought one (switch of its end) is not used by R1
+M36,pieces of the first line,17,pieces,"design/FirstLine/Making/own_motors.csv: M36G 4, M36P 13",24 on two panels
+M36,supply,24,V,design/Electrical/drives.csv and electronics/R1: on and off only,"24 V, at most 28 V"
+M36,current of a phase,3.3,A peak,design/Motors/data/motors.csv: 0.0943 Nm,3.3 A peak
+M36,current from R1,"1.3 for ever, cut at 1.65",A,electronics/R1 half bridges,"limit in the program: 1.2 A on R1, 2.0 A where a cell feeds it"
+M36,both directions,swap of the two wires,,"electronics/R1: a pair of half bridges, up A high B low, down the other way round, brake both low",the board takes 24 V in either polarity and turns the other way
+M36,speed,once for each use,,task,"stored value, or 0 to 5 V on the wire RUN as in the cells"
+M36,run and turns in the cells,"24 V in, one pulse of 24 V for each turn",,design/inputs/cell_items.csv and design/cells: motor drive with run and turns,wires RUN and TURNS
+M36,size asked,34 x 34 x 6,mm,design/Motors/inputs/own_bought.csv,34 x 34 x 4.4
+M36,locked for hours,must not burn,,task,"sim.py: trial, pause, trial"
+M20,pieces of the first line,2,pieces,design/FirstLine/Making/own_motors.csv,cut from the panel of the A15
+M20,what arrives today,two phase currents (A+ A- B+ B-),,"design/Electrical/drives.csv D1-13.3: CS-20H on a step drive, cable C081. No machine sends step and direction to a small motor","place wanted 4 to 20 mA and place back 0 to 3.3 V from a free place of the rail board, as for an A15"
+M20,current of a phase,0.7 (task: 1),A peak,design/Motors/data/motors.csv,3.3 A peak
+M20,accuracy at N08/R5,0.2,degrees,"estimate: two counts of the encoder of the bought motor, 1,000 lines a turn","not met with Hall sensors when the temperature changes: see sim.py. N08/R5 keeps the bought motor until a trial says otherwise"
+M20,size asked,"round, 19",mm,design/Motors/inputs/own_bought.csv,"not met: 14 x 41.5 beside the motor. All parts need 270 mm2 with their pads, a disc of 19 mm with a hole of 6 mm has 215 mm2 inside its edge"
+all,panel,"160 x 120 x 2.0, four layers, parts on top",,electronics/rules.csv,the same
+all,heat of the oven,260 C for 10 s,,electronics/rules.csv,column oven_C of parts.csv
+all,wrong polarity,must live,,task,"diode in the supply of the A15 and M20, rectifier in the M36"
