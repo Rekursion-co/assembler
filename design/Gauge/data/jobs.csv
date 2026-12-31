@@ -2296,8 +2296,8 @@ J388,S2f9632ea,-y +x +z,N14,1,1,72x60x24,partly,"97 mm of edges in corners, slot
 J389,S30b54f2a,-y +x +z,N14,1,1,32x28x24,partly,"34 mm of edges in corners, slots and beside steps",469,34,0,0,,403,90.0,6.6
 J390,,,N14,1,1,49x100x76,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 J391,S2ab6a80a,+y +z +x,N14,1,1,58x37x133,partly,"256 mm of edges in corners, slots and beside steps, 117 mm of upright corners",1258,373,0,0,,505,90.0,26.7
-J392,S794e904a,+x +y +z,N14,1,1,61x79x28,partly,"16 mm of rims of holes in its sides, 508 mm of edges in corners, slots and beside steps, 128 mm of upright corners",1542,652,0,0,,583,90.0,38.1
-J393,Sd336875a,-z +y +x,N14,1,1,21x24x126,partly,"22 mm of edges in corners, slots and beside steps",788,22,0,0,,484,90.0,2.5
+J392,S4ba96d3a,+x +y +z,N14,1,1,61x79x32,partly,"815 mm of edges in corners, slots and beside steps, 220 mm of upright corners, no flat ends for the pads, so only one side",1502,1035,0,0,,308,90.0,62.1
+J393,Sedb4a45a,-z +y +x,N14,1,1,23x24x126,partly,"22 mm of edges in corners, slots and beside steps",798,22,0,0,,486,90.0,2.5
 J394,Sacedf89a,+z +x +y,N14,1,1,44x48x38,partly,"88 mm of rims of holes in its sides, 489 mm of edges in corners, slots and beside steps, 168 mm of upright corners, no flat ends for the pads, so only one side",979,744,0,0,,267,90.0,68.4
 J395,S1ba3612a,+x +y +z,N14,1,1,26x58x38,partly,"92 mm of rims of holes in its sides, 54 mm of edges in corners, slots and beside steps, 30 mm of upright corners",745,177,0,0,,506,90.0,21.3
 J396,S6e0679ca,+y +z +x,N14,1,1,40x66x54,partly,"82 mm of rims of holes in its sides, 192 mm of edges in corners, slots and beside steps, 196 mm of upright corners",1152,470,0,0,,521,90.0,36.7
@@ -3003,8 +3003,8 @@ J222,Sfea7231a,+z +x +y,H-Turning,0,1,36x30x42,partly,"107 mm of rims of holes i
 J223,S9c45bc3a,-x +z +y,H-Turning,0,1,29x36x68,partly,"106 mm of rims of holes in its sides, 254 mm of edges in corners, slots and beside steps, 52 mm of upright corners",1014,412,0,0,,524,90.0,36.5
 J224,Se3d031aa,-z +y +x,H-Turning,0,1,38x28x32,partly,"119 mm of edges in corners, slots and beside steps, 46 mm of upright corners",678,165,0,0,,470,90.0,22.0
 J225,Sa9f7c6fa,-y +x +z,H-Turning,0,1,20x8x12,yes,,215,0,0,0,,381,90.0,0
-J226,S1610b61a,+y +z +x,H-Turning,0,1,48x38x107,partly,"228 mm of rims of holes in its sides, 83 mm of edges in corners, slots and beside steps, 88 mm of upright corners",1144,398,0,0,,486,90.0,31.3
-J227,S1f35295s,+y +z +x,H-Turning,0,1,18x22x68,partly,"26 mm of rims of holes in its sides, 28 mm of edges in corners, slots and beside steps, 8 mm of upright corners",581,63,0,0,,473,90.0,9.7
+J226,S3ce9dc4a,+y +z +x,H-Turning,0,1,48x38x93,partly,"228 mm of rims of holes in its sides, 83 mm of edges in corners, slots and beside steps, 88 mm of upright corners",1088,399,0,0,,484,90.0,33.0
+J227,S391f9fds,+y +z +x,H-Turning,0,1,18x22x68,partly,"26 mm of rims of holes in its sides, 28 mm of edges in corners, slots and beside steps, 8 mm of upright corners",581,63,0,0,,473,90.0,9.7
 J249,Sacbbc77a,+x +y +z,L-Recovery-bench,0,1,94x82x58,partly,"714 mm of edges in corners, slots and beside steps, 234 mm of upright corners, no flat ends for the pads, so only one side",1465,948,0,0,,337,90.0,58.2
 J250,S670719ea,-z +y +x,L-Recovery-bench,0,1,10x82x33,partly,"15 mm of edges in corners, slots and beside steps, 16 mm of upright corners",672,31,0,0,,435,90.0,4.1
 J251,,,L-Recovery-bench,0,1,139x77x96,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,

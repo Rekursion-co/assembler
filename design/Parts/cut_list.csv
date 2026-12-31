@@ -430,9 +430,9 @@ C0428,EN AW-6082-T6,flat,20,60,125,1,0.405,"sawn to size, 0/+0.5",Jigs J17
 C0429,EN AW-6082-T6,flat,20,60,203,1,0.658,"sawn to size, 0/+0.5",Jigs J10
 C0430,EN AW-6082-T6,flat,20,60,272,1,0.881,"sawn to size, 0/+0.5",E-Conversion 033
 C0431,EN AW-6082-T6,flat,25,25,58,1,0.098,"sawn to size, 0/+0.5, finished size 17x24x58, more to hold it, faced off last",bracket J427
-C0432,EN AW-6082-T6,flat,25,25,126,1,0.213,"sawn to size, 0/+0.5, finished size 21x24x126, more to hold it, faced off last",bracket J393
-C0433,EN AW-6082-T6,flat,25,25,285,1,0.481,"sawn to size, 0/+0.5",H-Form-press 026
-C0434,EN AW-6082-T6,flat,25,26,78,2,0.274,"sawn to size, 0/+0.5, finished size 23.8x26x78, more to hold it, faced off last",feeds_N07_F12_a_table; feeds_N07_F12_b_table
+C0432,EN AW-6082-T6,flat,25,25,285,1,0.481,"sawn to size, 0/+0.5",H-Form-press 026
+C0433,EN AW-6082-T6,flat,25,26,78,2,0.274,"sawn to size, 0/+0.5, finished size 23.8x26x78, more to hold it, faced off last",feeds_N07_F12_a_table; feeds_N07_F12_b_table
+C0434,EN AW-6082-T6,flat,25,27,126,1,0.23,"sawn to size, 0/+0.5, finished size 23x24x126, more to hold it, faced off last",bracket J393
 C0435,EN AW-6082-T6,flat,25,27,202.5,1,0.369,"sawn to size, 0/+0.5, finished size 16x19x202, more to hold it, faced off last",bracket J267
 C0436,EN AW-6082-T6,flat,25,28,50,1,0.095,"sawn to size, 0/+0.5, finished size 20x22x50, more to hold it, faced off last",holder H103
 C0437,EN AW-6082-T6,flat,25,28,76.8,1,0.145,"sawn to size, 0/+0.5, finished size 22x28x77, more to hold it, faced off last",bracket J398
@@ -584,8 +584,8 @@ C0582,EN AW-6082-T6,flat,50,48,116,10,7.517,"sawn to size, 0/+0.5, finished size
 C0583,EN AW-6082-T6,flat,50,50,75.5,1,0.51,"sawn to size, 0/+0.5, finished size 40x48x76, more to hold it, faced off last",bracket J006
 C0584,EN AW-6082-T6,flat,50,50,76,2,1.026,"sawn to size, 0/+0.5, finished size 48x48x76, more to hold it, faced off last",N20 030; N20 031
 C0585,EN AW-6082-T6,flat,50,50,92,1,0.621,"sawn to size, 0/+0.5, finished size 40x47x92, more to hold it, faced off last",bracket J213
-C0586,EN AW-6082-T6,flat,50,50,102,2,1.377,"sawn to size, 0/+0.5, finished size 50x50x85, more to hold it, faced off last",feeds_N12_jacks_tube_L; feeds_N12_jacks_tube_R
-C0587,EN AW-6082-T6,flat,50,50,107,1,0.722,"sawn to size, 0/+0.5, finished size 38x48x107, more to hold it, faced off last",bracket J226
+C0586,EN AW-6082-T6,flat,50,50,93,1,0.628,"sawn to size, 0/+0.5, finished size 38x48x93, more to hold it, faced off last",bracket J226
+C0587,EN AW-6082-T6,flat,50,50,102,2,1.377,"sawn to size, 0/+0.5, finished size 50x50x85, more to hold it, faced off last",feeds_N12_jacks_tube_L; feeds_N12_jacks_tube_R
 C0588,EN AW-6082-T6,flat,50,50,116,2,1.566,"sawn to size, 0/+0.5",E-Metrology 026; E-Rotary 040
 C0589,EN AW-6082-T6,flat,50,50,172,1,1.161,"sawn to size, 0/+0.5, finished size 48x48x172, more to hold it, faced off last",bracket J269
 C0590,EN AW-6082-T6,flat,50,50,319.5,1,2.157,"sawn to size, 0/+0.5",E-Storage 001/9
@@ -1109,7 +1109,7 @@ C1107,EN AW-6082-T6,plate,40,68,98.8,1,0.725,"sawn to size, 0/+0.5, finished siz
 C1108,EN AW-6082-T6,plate,40,70,76,1,0.575,"sawn to size, 0/+0.5",N13 026
 C1109,EN AW-6082-T6,plate,40,70,316,1,2.389,"sawn to size, 0/+0.5, finished size 38x70x316, more to hold it, faced off last",N07 040
 C1110,EN AW-6082-T6,plate,40,72,98,1,0.762,"sawn to size, 0/+0.5, finished size 37.8x64x98, more to hold it, faced off last",units_E-Metrology_R3_housing
-C1111,EN AW-6082-T6,plate,40,74,79,1,0.631,"sawn to size, 0/+0.5, finished size 28x61x79, more to hold it, faced off last",bracket J392
+C1111,EN AW-6082-T6,plate,40,74,79,1,0.631,"sawn to size, 0/+0.5, finished size 32x61x79, more to hold it, faced off last",bracket J392
 C1112,EN AW-6082-T6,plate,40,74,93.5,2,1.495,"sawn to size, 0/+0.5, finished size 28x74x94, more to hold it, faced off last",bracket J187; bracket J193
 C1113,EN AW-6082-T6,plate,40,75,122.8,1,0.994,"sawn to size, 0/+0.5, finished size 32x75x123, more to hold it, faced off last",bracket J085
 C1114,EN AW-6082-T6,plate,40,80,98.8,1,0.854,"sawn to size, 0/+0.5, finished size 28x80x99, more to hold it, faced off last",bracket J380

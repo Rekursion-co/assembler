@@ -443,7 +443,7 @@ J386,J386_N14_X_motor,N14,1,EN AW-6082-T6,C1215,382x64x43,Outlines,second used m
 J387,J387_N14_X_motor,N14,1,EN AW-6082-T6,C1302,124x111x98,Outlines,second used mill,with clamps on the table,too big,4,0.66,0.26,Stages/brackets.pdf
 J389,J389_N14_X_motor,N14,1,EN AW-6082-T6,C0927,32x28x24.25,Outlines,second used mill,in the vice,newer than the plan of the mills,2,0.11,0.04,Stages/brackets.pdf
 J390,J390_N14_-408_linear_motor,N14,1,EN AW-6082-T6,C1236,100x76x49,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,3,0.95,0.38,Stages/brackets.pdf
-J392,J392_N14_408_linear_motor,N14,1,EN AW-6082-T6,C1111,79x61x28,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,4,1.63,0.65,Stages/brackets.pdf
+J392,J392_N14_408_linear_motor,N14,1,EN AW-6082-T6,C1111,79x61x28,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,4,1.18,0.47,Stages/brackets.pdf
 J399,J399_N14_brake_drive,N14,1,EN AW-6082-T6,C1237,94x78.85x42,Outlines,second used mill,in the vice,too high with the metal that the bars need,5,1.27,0.51,Stages/brackets.pdf
 J400,J400_N14_brake_drive,N14,1,EN AW-6082-T6,C1201,152.54x72x49.05,Outlines,second used mill,in the vice,newer than the plan of the mills,3,0.56,0.22,Stages/brackets.pdf
 J402,J402_N14_brake_drive,N14,1,EN AW-6082-T6,C0993,59.73x46x21,Outlines,second used mill,"in the vice, turned over twice",needs more metal along two axes,2,0.44,0.18,Stages/brackets.pdf

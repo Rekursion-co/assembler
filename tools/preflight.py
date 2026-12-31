@@ -259,6 +259,7 @@ def python_checks(tiers):
     rows = lambda f: list(csv.DictReader(open(ROOT / f, encoding='utf-8', newline='')))  # noqa: E731
     known = {r['id']: r['status'] for r in rows('evals/baseline.csv')}
     todo = [r for r in rows('evals/registry.csv') if r['tier'] in tiers and r['needs'] == 'python']
+    todo.append(dict(id='stages', command='src/stagecheck.py'))  # the older reader of the same collisions, in Python
     todo.sort(key=lambda r: r['id'] not in SLOW)
     built = pathlib.Path(os.environ.get('CARGO_TARGET_DIR', ROOT / 'target')) / 'release'
     lib = next((p for p in (built / x for x in ('factory.dll', 'libfactory.so', 'libfactory.dylib')) if p.exists()), '')

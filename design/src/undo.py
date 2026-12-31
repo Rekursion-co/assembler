@@ -32,6 +32,12 @@ BITS = 50.0, 100.0, 200.0  # how far the bit stands out of the body
 
 
 REP = bodies.replaced()
+# This program looks at keys, not at the way of the parts. Where a key gets in and the part does not,
+# these joints open only after that one.
+# N10: with the nest lift under it the gantry gets in neither from above nor from the front,
+# so all joints of the gantry are made first
+GANTRY = ('unit of servo rail0', 'J372'), ('unit of servo rail0', 'J373'), ('J372', 'J369+J370'), ('J367', 'J373')
+AFTER = {'N10': dict.fromkeys(GANTRY, ('J371', 'carriage of servo rail0'))}
 
 
 def ends(m, j):
@@ -326,9 +332,10 @@ def machine(m, plant=None):
         K = comps()
         done = []
         keys = []
+        shut = {j[2:] for j in open_}
         for j in open_:
             why[j], tool[j] = look(j, K[f(j[0])])
-            if not why[j]:
+            if not why[j] and AFTER.get(m, {}).get(j[2:]) not in shut:
                 (done if all(tool[j]) else keys).append(j)
         for hub in sorted({f(b) for j in done for b in j[:2] if any(s[0][2] > HIGH for s in J[j])}):
             hold = whole(hub, done, K[hub])

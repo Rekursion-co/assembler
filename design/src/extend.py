@@ -210,7 +210,7 @@ MORE = {
     # the plate beside the rail touched the bracket of the rail on 6 x 8 mm only: 453 MPa. The wall of that bracket goes up behind it now
     ('H-Turning/Z4', 'Guided electric lift', 'rail'): (
         [949.0, 2207.0, 475.0, 981.0, 2215.0, 521.93],
-        [941.0, 2207.0, 475.0, 955.0, 2215.0, 582.07],
+        [941.0, 2207.0, 475.0, 955.0, 2215.0, 568.0],  # the nut of the lift comes down to 572
     ),
 }  # a box of a bracket, and the box it gets beside it
 

@@ -22,9 +22,9 @@ sum,The plan: planning/price_plan.csv,149874,149874.18,0.18,,
 correction,Short actuators taken away at the price of long ones,,26.52,26.52,1,line by line in changes.csv
 correction,"Bought motors, units and screws taken away with the freight share of a cell",,-536.55,-536.55,74,line by line in changes.csv
 correction,Terminals of the rails that wait taken away twice,,204.34,204.34,1,line by line in changes.csv
-correction,"Small parts, belts, holders and bands that only a waiting place needs",,-3260.68,-3260.68,141,line by line in changes.csv
+correction,"Small parts, belts, holders and bands that only a waiting place needs",,-3260.44,-3260.44,141,line by line in changes.csv
 correction,"Whole bars, whole pieces",,276.97,276.97,74,line by line in changes.csv
 correction,Control parts counted again for the circuits of the first line,,-1176.86,-1176.86,42,line by line in changes.csv
 correction,Every line in cents: the price list has whole dollars,,11.96,11.96,799,line by line in changes.csv
 correction,What no list of the study has: plugs and whole reels for the motor cables of 10 m,,70.28,70.28,7,line by line in changes.csv
-sum,To order: order.csv,149874,145490.15,-4383.85,,"with freight, spares and reserve, in US$"
+sum,To order: order.csv,149874,145490.39,-4383.61,,"with freight, spares and reserve, in US$"

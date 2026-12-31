@@ -12,8 +12,8 @@ J191,J191_H-Polymer_transfer_drive-1_second_stage,H-Polymer,1,EN AW-6082-T6,C105
 J197,J197_H-Polymer_transfer_drive1_second_stage,H-Polymer,1,EN AW-6082-T6,C1059,32x58x37,shop with a wire,deep narrow hole or slot: start hole and wire,Stages/brackets.pdf
 J245,J245_L-Issue-rack_braked_Z_track,L-Issue-rack,1,EN AW-6082-T6,C1035,34x50x32,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
 J364,J364_N09_Servo_wedge_liftR,N09,1,EN AW-6082-T6,C0461,28x29x40,shop with a wire,corner that no cutter fills: wire,Stages/brackets.pdf
-feeds_N12_jacks_tube_L,feeds_N12_jacks_tube_L,N12,1,EN AW-6082-T6,C0586,50x50x85,shop with a wire,corner that no cutter fills: wire,Units/feeds.pdf
-feeds_N12_jacks_tube_R,feeds_N12_jacks_tube_R,N12,1,EN AW-6082-T6,C0586,50x50x85,shop with a wire,corner that no cutter fills: wire,Units/feeds.pdf
+feeds_N12_jacks_tube_L,feeds_N12_jacks_tube_L,N12,1,EN AW-6082-T6,C0587,50x50x85,shop with a wire,corner that no cutter fills: wire,Units/feeds.pdf
+feeds_N12_jacks_tube_R,feeds_N12_jacks_tube_R,N12,1,EN AW-6082-T6,C0587,50x50x85,shop with a wire,corner that no cutter fills: wire,Units/feeds.pdf
 N13_X1_Index_actuator_housing,N13_X1_Index_actuator_housing,N13,1,EN AW-6082-T6,C0986,56x25.4x40,shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",Slides/drawings.pdf
 feeds_N13_toggle_0_body,feeds_N13_toggle_0_body,N13,1,S235 bright flat,C1490,30x50x64.1,shop with a wire,deep narrow hole or slot: start hole and wire,Units/feeds.pdf
 feeds_N13_toggle_1_body,feeds_N13_toggle_1_body,N13,1,S235 bright flat,C1490,30x50x64.1,shop with a wire,deep narrow hole or slot: start hole and wire,Units/feeds.pdf

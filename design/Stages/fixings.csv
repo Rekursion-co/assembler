@@ -1088,8 +1088,8 @@ H-Turning,H-Turning/Z4,Guided electric lift,machine,Bed,J226,5,z,1,945.5,2210.5,
 H-Turning,H-Turning/Z4,Guided electric lift,machine,Bed,J226,5,z,1,984.5,2181.5,475.0,11.0,4.0,8.0,16,0.0,8.0,1.9,new
 H-Turning,H-Turning/Z4,Guided electric lift,body,J227,rail of Guided electric lift,4,x,1,955.0,2219.0,525.07,10.0,8.0,7.9,16,0.0,6.5,0.6,new
 H-Turning,H-Turning/Z4,Guided electric lift,body,J227,rail of Guided electric lift,4,x,1,955.0,2219.0,578.07,10.0,8.0,7.9,16,0.0,6.5,0.6,new
-H-Turning,H-Turning/Z4,Guided electric lift,piece,J225+J226,J227,5,y,1,945.5,2215.0,570.57,8.0,0.0,10.1,16,0.0,8.5,1.0,new
-H-Turning,H-Turning/Z4,Guided electric lift,piece,J225+J226,J227,5,y,1,950.5,2215.0,518.57,8.0,0.0,10.1,16,0.0,8.5,1.0,new
+H-Turning,H-Turning/Z4,Guided electric lift,piece,J225+J226,J227,5,y,1,945.5,2215.0,562.57,8.0,0.0,10.1,16,0.0,8.5,0.9,new
+H-Turning,H-Turning/Z4,Guided electric lift,piece,J225+J226,J227,5,y,1,950.5,2215.0,518.57,8.0,0.0,10.1,16,0.0,8.5,0.9,new
 H-Turning,H-Turning/Z4,Guided electric lift,direct,rail of Guided electric lift,fixed block of Guided electric lift,5,y,-1,959.5,2215.0,566.5,7.0,1.0,7.0,12,0.0,5.4,2.2,new
 H-Turning,H-Turning/Z4,Guided electric lift,direct,rail of Guided electric lift,fixed block of Guided electric lift,5,y,-1,970.5,2215.0,555.5,7.0,1.0,7.1,12,0.0,5.5,2.2,new
 L-Dispatch-station,L-Dispatch-station/Y1,Belt servo axis,body,J228,carriage of Belt servo axis,5,z,1,959.0,2404.0,734.0,12.3,7.7,8.0,20,0.0,8.0,22.0,maker's threads
@@ -1774,20 +1774,20 @@ N14,N14/Y2,-408 linear motor,direct,rail of -408 linear motor,Land 11 -408 Y tra
 N14,N14/Y2,-408 linear motor,direct,rail of -408 linear motor,Land 11 -408 Y track,5,z,-1,583.5,2486.68,754.0,8.0,0.0,10.1,16,0.0,8.5,0.5,new
 N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1374.5,2540.0,773.0,7.3,20.7,3.0,10,0.0,3.0,5.9,maker's threads
 N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1374.5,2590.0,773.0,8.0,0.0,3.0,10,0.0,3.0,5.9,maker's threads
-N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1389.5,2540.0,773.0,7.3,20.7,3.0,10,0.0,3.0,5.9,maker's threads
-N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1389.5,2590.0,773.0,7.3,15.7,3.0,10,0.0,3.0,5.9,maker's threads
+N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1389.5,2540.0,773.0,7.3,24.7,3.0,10,0.0,3.0,5.9,maker's threads
+N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1389.5,2590.0,773.0,8.0,0.0,3.0,10,0.0,3.0,5.9,maker's threads
 N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1374.5,2550.0,773.0,9.3,18.7,3.0,12,0.0,3.0,5.9,maker's threads
 N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1374.5,2600.0,773.0,8.0,0.0,3.0,10,0.0,3.0,5.9,maker's threads
-N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1389.5,2550.0,773.0,9.3,18.7,3.0,12,0.0,3.0,5.9,maker's threads
-N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1389.5,2600.0,773.0,7.3,15.7,3.0,10,0.0,3.0,5.9,maker's threads
+N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1389.5,2550.0,773.0,9.3,22.7,3.0,12,0.0,3.0,5.9,maker's threads
+N14,N14/Y2,408 linear motor,body,J392,carriage of 408 linear motor,3,z,-1,1389.5,2600.0,773.0,8.0,0.0,3.0,10,0.0,3.0,5.9,maker's threads
 N14,N14/Y2,408 linear motor,direct,rack of 408 linear motor,Land 17 408 Y track,5,x,1,1392.0,2213.32,693.5,12.0,0.0,10.1,20,0.0,8.5,28.8,new
 N14,N14/Y2,408 linear motor,direct,rack of 408 linear motor,Land 17 408 Y track,5,x,1,1392.0,2252.32,694.5,12.0,0.0,10.1,20,0.0,8.5,28.8,new
 N14,N14/Y2,408 linear motor,direct,rack of 408 linear motor,Land 17 408 Y track,5,x,1,1392.0,2447.68,693.5,12.0,0.0,10.1,20,0.0,8.5,28.8,new
 N14,N14/Y2,408 linear motor,direct,rack of 408 linear motor,Land 17 408 Y track,5,x,1,1392.0,2486.68,694.5,12.0,0.0,10.1,20,0.0,8.5,28.8,new
 N14,N14/Y2,408 linear motor,direct,rack of 408 linear motor,408 post -272,5,x,1,1392.0,2076.5,693.5,12.0,0.0,10.1,20,0.0,8.5,28.8,new
 N14,N14/Y2,408 linear motor,direct,rack of 408 linear motor,408 post -272,5,x,1,1392.0,2099.5,694.5,12.0,0.0,10.1,20,0.0,8.5,28.8,new
-N14,N14/Y2,408 linear motor,piece,J393,J392,3,x,1,1370.0,2534.9,775.9,7.5,13.5,6.0,12,0.0,5.0,10.2,new
-N14,N14/Y2,408 linear motor,piece,J393,J392,3,x,1,1370.0,2544.9,777.9,7.5,13.5,6.0,12,0.0,5.0,10.2,new
+N14,N14/Y2,408 linear motor,piece,J393,J392,3,x,1,1372.0,2534.9,775.9,7.5,15.5,6.0,12,0.0,5.0,10.2,new
+N14,N14/Y2,408 linear motor,piece,J393,J392,3,x,1,1372.0,2544.9,777.9,7.5,15.5,6.0,12,0.0,5.0,10.2,new
 N14,N14/Y2,408 linear motor,body,rail of 408 linear motor,J394,5,z,-1,1376.5,2108.43,755.0,7.0,1.0,8.0,12,0.0,8.0,1.0,new
 N14,N14/Y2,408 linear motor,body,rail of 408 linear motor,J394,5,z,-1,1387.5,2147.43,755.0,7.0,1.0,8.0,12,0.0,8.0,1.0,new
 N14,N14/Y2,408 linear motor,body,rail of 408 linear motor,J394,5,z,-1,1376.5,2147.43,755.0,7.0,1.0,8.0,12,0.0,8.0,1.0,new
