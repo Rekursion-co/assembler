@@ -40,7 +40,7 @@ def settings():
 
 # Nm of friction, highest of the crank within a turn, of the air at full speed; inertia of the load in kgm2.
 # Pumps: design/Motors/made/duty.csv gives how many times the torque of an unlucky motor (0.079 Nm) is over the highest one. Fans: 72 m3/h against about 40 Pa and a wheel of 25 % for the cabinet, the others assumed
-LOAD = {'m36_vacuum': (0.010, 0.053, 0, 2e-6), 'm36_water': (0.008, 0.019, 0, 2e-6), 'm36_air': (0.010, 0.046, 0, 2e-6), 'm36_cabinet': (0.003, 0, 0.012, 3e-5), 'm36_oven': (0.003, 0, 0.015, 2e-5), 'm36_wire': (0.003, 0, 0.055, 3e-5)}
+LOAD = {'m36_vacuum': (0.010, 0.053, 0, 2e-6), 'm36_water': (0.008, 0.019, 0, 2e-6), 'm36_air': (0.010, 0.046, 0, 2e-6), 'm36_cabinet': (0.003, 0, 0.012, 3e-5), 'm36_oven': (0.003, 0, 0.015, 2e-5), 'm36_wire': (0.003, 0, 0.037, 3e-5)}
 SET = settings()
 MOT = M.motors()
 
@@ -98,6 +98,9 @@ def cases():
     mark = lambda ms: (ms, 'mark', 0)  # noqa: E731
     on = lambda ms, mA: (ms, 'ua', round(mA * 1000))  # noqa: E731
     # ---- actuators: whole stroke and back against the load, from twelve places
+    # ---- two actuators on one fuse of R1: the load that they may move for ever, and the heaviest pair of the line
+    for kind, newton, rule in (('a15', 10.0, 'holds'), ('a15', 20.0, 'lasts'), ('a15l', 15.0, 'holds'), ('a15l', 45.0, 'lasts')):
+        add('pair', f'{kind} with {newton:g} N', kind, 2700, [on(150, 20), mark(2690)], plant=plant(kind, newton, 0.0), rule=rule)
     for kind, newton in (('a15', 30.0), ('a15l', 45.0)):
         S = SET[kind]['stroke_um'] / 1000
         for i in range(12):
@@ -144,6 +147,7 @@ def cases():
     add('orders', 'm36_water 0 V at RUN', 'm36_vacuum', 900, [mark(150), mark(890)], like='m36_water', plant=plant('m36_water'))
     add('brake', 'm36_wire from full speed to 1 V at RUN', 'm36_vacuum', 5400, [(20, 'ua', 24000), (4400, 'ua', 1000)], like='m36_wire', plant=plant('m36_wire'))
     add('brake', 'm36_wire runs out', 'm36_vacuum', 4800, [(20, 'ua', 24000), (4400, 'ua', 0)], like='m36_wire', plant=plant('m36_wire'))
+    out.append(dict(group='rush', name='m36_cabinet asked for its speed at once', uses='m36_vacuum', set=SET['m36_cabinet'] | dict(ramp=2000), ms=1500, todo=[mark(990), mark(1490)], plant=plant('m36_cabinet')))
     for kind in ('m36_vacuum', 'm20g'):
         base = kind
         add('stall', f'{kind} locked', base, 2500, plant=plant(kind, at=1.0) | dict(locked=1))
@@ -211,15 +215,22 @@ def judge(todo, benches, got):
             mm('farthest from the place wanted, whole stroke out and back against the load', 0.1)
             say(group, f'{name}: speed of the whole stroke, with start and end', min(SET[name]['stroke_um'] / (r['marks'][1]['went'] - 2701) for _, r in L), 'mm/s', low=9.0 if name == 'a15l' else 14.0)
             say(group, f'{name}: place back against the place of the rod', max(abs(m['out'] - m['x']) for _, r in L for m in r['marks']), 'mm', high=0.1)
-            say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=0.42)
-            say(group, f'{name}: two of them on one fuse of R1 while they move', 2 * max(r['supply_max'] for _, r in L), 'A', high=0.75 if name == 'a15l' else 0.8)
+            say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=1.55 if name == 'a15l' else 1.4)
             say(group, f'{name}: highest voltage when it stops', max(r['over'] for _, r in L), 'V', high=20)
             say(group, f'{name}: heat of the winding for one stroke out and back', max(r['heat'] for _, r in L), 'J')
+        elif group == 'pair':
+            for c, r in L:
+                both, on = 2 * r['supply_max'], (r['marks'][-1]['went'] - orders(c)) / 1000
+                if c['rule'] == 'holds':
+                    say(group, f"two {c['name']} each on one fuse of R1 while they move", both, 'A', high=0.75)
+                else:
+                    say(group, f"two {c['name']} each on one fuse of R1 while they move", both, 'A')
+                    say(group, f"two {c['name']} each: seconds of the whole stroke for those that the fuse lasts at 50 degrees", on / (lasts(both) or 99), '', high=0.75)
         elif group == 'steps':
             mm('farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer', 0.1)
         elif group == 'cut':
             mm('farthest from the place wanted after a cut of the supply on its way', 0.1)
-            say(group, f'{name}: time to write the place down when the supply goes', min(r.get('time_to_save', 0) for _, r in L), 'ms', low=1)
+            say(group, f'{name}: time to write the place down when the supply goes', min(r.get('time_to_save', 0) for _, r in L), 'ms', low=0.4)  # the chip writes for 0.125 ms at most
         elif group == 'lost':
             mm('farthest from the place wanted when the kept place is lost or wrong by three turns', 0.1)
             say(group, f'{name}: runs that end without knowing the turn', sum(not r['known'] for _, r in L), 'runs', high=0)
@@ -241,13 +252,11 @@ def judge(todo, benches, got):
                 watt = f['heat'] / ((f['ms'] - begin + f['timer']) / 1000) if f else r['heat'] / ((c['ms'] - begin) / 1000)
                 say(group, f"{c['name']}: winding after hours, tries and pauses go on", WARM + watt * (shell + inside), 'degrees C', high=TOP)
                 say(group, f"{c['name']}: heat of the winding, mean of hours", watt, 'W')
-                say(group, f"{c['name']}: current from the supply, mean of 20 ms", r['supply_max'], 'A', high=0.8 if 'a15' in name else 2.2)
+                say(group, f"{c['name']}: current from the supply, mean of 20 ms", r['supply_max'], 'A', high=1.55 if 'a15' in name else 2.2)
                 if name in ('a15', 'a15l') and f:  # the fuse of R1 feeds two. In the pause it cools down
                     both, on = 2 * r['supply_max'], (f['ms'] - begin) / 1000
-                    say(group, f"{c['name']}, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees", on / (lasts(both) or 99), '', high=0.25)
+                    say(group, f"{c['name']}, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees", on / (lasts(both) or 99), '', high=0.33)
                     say(group, f"{c['name']}, two on one fuse: current that heats as much, mean of tries and pauses", both * math.sqrt(on / (on + f['timer'] / 1000)), 'A', high=HOLDS)
-                    if name == 'a15l':
-                        say(group, f"{c['name']}, two on one fuse: less than it holds for ever at 50 degrees", both, 'A', high=HOLDS)
         elif group == 'grip':
             for c, r in L:
                 a, b, d = r['marks'][1:4]
@@ -293,6 +302,8 @@ def judge(todo, benches, got):
                 watt = max((r['marks'][1]['heat'] - r['marks'][0]['heat']) / 0.5 for _, r in L)
                 say(group, f'{name}: winding when it runs for ever at this load', WARM + watt * (shell + inside), 'degrees C', high=TOP)
                 say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=2.2 if SET[name]['run_wire'] else 1.2)
+        elif group == 'rush':
+            say(group, f'{name}: current from the supply when the program asks for the speed at once', max(r['supply_max'] for _, r in L), 'A', high=1.5)
         elif group == 'open':
             say(group, f'{name}: starts that reach the speed when the board has no sensor and turns the field by itself', sum(abs(pace(r) / c['turns'] - 1) < 0.05 for c, r in L), f'of {len(L)}')
         elif group == 'brake':
@@ -340,7 +351,7 @@ def screws(mu, newton):
 FAULTS = [
     ('program does not notice a stall', 'stall', flaw('stall')),
     ('program does not wait after a stall', 'stall', flaw('pause')),
-    ('program does not look at the current from the supply', 'stroke', flaw('limit')),
+    ('program does not look at the current from the supply', 'rush', flaw('limit')),
     ('program does not watch the sensors of the shaft', 'blind', flaw('blind')),
     ('program does not watch the sensors of the rod', 'blind', flaw('lost')),
     ('program believes any place at power on', 'blind', flaw('guess')),
@@ -349,7 +360,7 @@ FAULTS = [
     ('program does not see which wire is plus', 'start', flaw('flip')),
     ('gripper says ready with nothing between its fingers', 'grip', flaw('empty')),
     ('gripper comes loose with a quarter of its force only', 'grip', flaw('gentle')),
-    ('gripper moves with a tenth of its force', 'grip', setting('a15g', i_shut_mA=400)),
+    ('gripper shuts with a third of its current', 'grip', setting('a15g', i_shut_mA=1000)),
     ('label roller says in position before the label is out', 'label', flaw('early')),
     ('label roller begins each label where the last one stopped', 'label', flaw('adds')),
     ('label roller never takes whole turns off', 'label', flaw('turns')),

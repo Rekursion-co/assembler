@@ -149,7 +149,7 @@ export class Drive {
     const w = this.w >> 10, place = this.place(); // um
     // ---- what forbids to go on
     this.low = vm < set.v_min_mV ? 100 : max(this.low - 1, 0);
-    this.blind = this.size < 2600 || this.size > 9000 ? this.blind + 1 : 0;
+    this.blind = this.size < 2600 || this.size > 7500 ? this.blind + 1 : 0;
     const inside = this.turn >= 0 && this.turn <= this.cal.turns;
     this.lost = set.rods && this.known && inside && this.misfit(rods, this.turn) > 60000 ? this.lost + 1 : 0;
     let stop = FINE;

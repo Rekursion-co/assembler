@@ -22,10 +22,12 @@ def rows(path):
 def motors():
     """R of a phase, L, flux of the magnets, pairs of poles, inertia."""
     poles = {'M36': 8, 'M20': 8, 'M15': 4, 'M15L': 4}
+    # hold_Nm belongs to peak_A of this table and not to amps_rms, which is the current that the winding stands for ever (verify/src/magnetics/made.rs)
+    peak = {r['motor']: float(r['peak_A']) for r in rows(ROOT / 'design/Motors/inputs/magnet_motors.csv') if r['motor'] in poles}
     out = {}
     for r in rows(ROOT / 'design/Motors/data/motors.csv'):
         if r['motor'] in poles:
-            pp, amp = poles[r['motor']] // 2, float(r['amps_rms']) * math.sqrt(2)
+            pp, amp = poles[r['motor']] // 2, peak[r['motor']]
             out[r['motor']] = dict(R=float(r['ohm']), L=float(r['mH']) * 1e-3, psi=float(r['hold_Nm']) / (1.5 * pp * amp), pp=pp, J=float(r['rotor_kgcm2']) * 1e-4, copper=float(r['copper_g']))  # fmt: skip
     return out
 

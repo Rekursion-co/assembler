@@ -409,7 +409,7 @@ impl Slow {
         let place = cal.place(set, turn, f.est);
         // ---- what forbids to go on
         self.low = if i.vm < set.v_min_mV { 100 } else { (self.low - 1).max(0) };
-        self.blind = if f.size < 2600 || f.size > 9000 { self.blind + 1 } else { 0 };
+        self.blind = if f.size < 2600 || f.size > 7500 { self.blind + 1 } else { 0 };
         let inside = (0..=cal.turns).contains(&turn);
         let odd = set.rods != 0 && self.known && inside && cal.misfit(set, &i.rods, turn, f.est) > 60_000;
         self.lost = if odd { self.lost + 1 } else { 0 };

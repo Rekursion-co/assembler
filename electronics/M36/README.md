@@ -25,7 +25,7 @@ Prices and their sources: [parts.csv](parts.csv), read on 31 December 2026. The 
 | pump for air M36A | 3,600 rpm | 2 |
 | filter fan M36C | 5,000 rpm | 1 and 2 |
 | oven fan M36H | 2,600 rpm | 3 |
-| any with a wire for the speed: 0 to 5 V | up to 5,000 rpm | 1 and 3 |
+| any with a wire for the speed: 0 to 5 V | up to 6,500 rpm | 1 and 3 |
 
 One program serves all. The three bridges lie at the edge beside the wires, bridge 1 is next to them.
 
@@ -45,10 +45,11 @@ The wires of the machine stay as they are. Relay RL8 of R1 gives 24 V and at mos
 | Starts of the vacuum pump against its load, from 24 angles | 24 | 24 |
 | Starts of the filter fan | 24 | 24 |
 | The same without Hall sensors, 8 angles | 0 and 0 | |
-| Current of the vacuum pump, of the filter fan | 0.62 and 0.48 A | 1.2 A |
-| Winding of the vacuum pump that runs for ever, room of 45 °C | 53 °C | 110 °C |
-| The hottest use, bridges 1 and 3 at full speed | 75 °C | 110 °C |
-| Locked for hours: winding | 53 °C | 110 °C |
+| Current of the vacuum pump, of the filter fan | 0.66 and 0.51 A | 1.2 A |
+| Winding of the vacuum pump that runs for ever, room of 45 °C | 63 °C | 110 °C |
+| The hottest use, bridges 1 and 3 at 6,500 rpm with 0.04 Nm | 87 °C | 110 °C |
+| Locked for hours: winding | 59 °C | 110 °C |
+| Fastest turn on 24 V, on 22.8 V, with 0.03 Nm | 7,300 and 6,900 rpm | 6,500 rpm |
 | Highest voltage when it slows down | 23.6 V | 26 V |
 
 The load of pumps and fans is taken from their sheets in [design/Motors](../../design/Motors/README.md), the resistance to heat of the motor is assumed.
@@ -71,5 +72,5 @@ The load of pumps and fans is taken from their sheets in [design/Motors](../../d
 ## What is open
 
 - The first of everything: whether the program starts on a chip, how hot the board gets, what the bridges do to the Hall sensors 5 mm away.
-- **Bridges 1 and 3 at full speed: 1.36 A from the supply.** That is more than a relay of R1 gives a pump. Use it only on a supply of its own.
+- **Bridges 1 and 3 at full speed: 1.6 A from the supply.** That is more than a relay of R1 gives a pump. Use it only on a supply of its own.
 - The first line buys the oven fan as long as the oven gives it 230 V. Seven boards of the three panels are spares.
