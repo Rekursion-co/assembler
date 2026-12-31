@@ -1,152 +1,148 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H160 of camera,H160,1,camera,,,,,,,,,,,,0.02,,Holders/shapes.json,H160,3.0,thread 2
-2,bench: sensors,sensor into its holder,holder H161 of tray sensor,H161,1,tray sensor,,,,,,,,,,,,0.01,,Holders/shapes.json,H161,3.0,thread 2
-3,bench: drive X servo rail,lay down,linear unit of X servo rail,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
-4,bench: drive X servo rail,fit,motor plate of X servo rail,N11_X1_X_servo_rail_motor_plate,1,linear unit of X servo rail,,,,,,,,,,,,0.07,,Stages/drives.pdf,378,3.0,"aluminium 8 mm, bore 28 H7 for the bearing sleeve, four holes for M4x10 on a 40 mm circle, 45 degrees from the base. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
-5,bench: drive X servo rail,glue in,bearing sleeve of X servo rail,N11_X1_X_servo_rail_bearing_sleeve,1,linear unit of X servo rail,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.02,,Stages/drives.pdf,376,5.0,"aluminium, turned: 28 h6 for the motor plate, 28 g6 for the housing of the unit, bore 16 H7 x 14.2 mm for two 688 bearings with a 4.2 mm ring between them. Glued in"
-6,bench: drive X servo rail,press in,pulley bearing of X servo rail,688ZZ,2,linear unit of X servo rail,,,,,,,,,,,,,,,,4.0,"8x16x5 mm, for the pulley shaft"
-7,bench: drive X servo rail,fit,pulley shaft of X servo rail,N11_X1_X_servo_rail_pulley_shaft,1,linear unit of X servo rail,,,,,,,,,,,,0.02,,Stages/drives.pdf,379,3.0,"steel, ground rod 8 h6, both ends chamfered. Carries the pulley"
-8,bench: drive X servo rail,fit,motor of X servo rail,CS-42 (42CME06),1,linear unit of X servo rail,,,,,,,,,,,,,,Motors/README.md,,2.0,
-9,bench: drive X servo rail,fit,coupling of X servo rail,CXJH-C-D19-d8-e8,1,linear unit of X servo rail,,,,,,,,,,,,,,,,2.0,pulley shaft 8 mm to screw 8 mm
-10,bench: drive X servo rail,fit,pulley of X servo rail,CBTH-AH1-S3M100-20-d5,1,linear unit of X servo rail,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
-11,bench: drive X servo rail,fit,pulley of X servo rail,CBTH-AH1-S3M100-20-d8,1,linear unit of X servo rail,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 8 mm bore, on the pulley shaft"
-12,bench: drive X servo rail,put the belt on,belt of X servo rail,CDTC-P1-S3M-100-174,1,linear unit of X servo rail,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.4 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 57 mm, the model has 57.0 mm"
-13,bench: drive X servo rail,fit,belt cover of X servo rail,N11_X1_X_servo_rail_belt_cover,1,linear unit of X servo rail,,,,,,,,,,,,0.02,,Stages/drives.pdf,377,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
-14,bench: drive X servo rail,screw together,small part of X servo rail: screw M4x10 ISO 4762,screw M4x10 ISO 4762,4,bench: drive X servo rail,,,4 x M4x10 ISO 4762,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,standard part of the motor end
-15,bench: drive X servo rail,screw together,small part of X servo rail: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive X servo rail,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
-16,bench: drive X servo rail,screw together,small part of X servo rail: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive X servo rail,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-17,bench: drive X servo rail,drive complete,drive X servo rail,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-18,bench: drive Z servo guide,lay down,rail bar of Z servo guide,N11_Z3_Z_servo_guide_rail,1,,,,,,,,,,,,,0.04,,Stages/drives.pdf,384,3.0,"aluminium 6082, 5 threads M3 every 20 mm for the rail, first at 5.0 mm"
-19,bench: drive Z servo guide,fit,rail of Z servo guide,MGN9 rail 94 mm,1,rail bar of Z servo guide,,,,,,,,,,,,,,,,2.0,94 mm
-20,bench: drive Z servo guide,fit,carriage of Z servo guide,MGN9C carriage,1,rail bar of Z servo guide,,,,,,,,,,,,,,,,2.0,
-21,bench: drive Z servo guide,fit,fixed block of Z servo guide,N11_Z3_Z_servo_guide_fixed_block,1,rail bar of Z servo guide,,,,,,,,,,,,0.04,,Stages/drives.pdf,381,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners"
-22,bench: drive Z servo guide,press in,screw bearing of Z servo guide,BCUC-706-DF,2,rail bar of Z servo guide,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
-23,bench: drive Z servo guide,fit,ball screw and nut of Z servo guide,"own screw S30, 8 x 5, 142 mm",1,rail bar of Z servo guide,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
-24,bench: drive Z servo guide,fit,nut of Z servo guide,N11_Z3_Z_servo_guide_nut,1,rail bar of Z servo guide,,,,,,,,,,,,0.03,,Stages/drives.pdf,383,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 25 degrees from the corners"
-25,bench: drive Z servo guide,fit,motor plate of Z servo guide,N11_Z3_Z_servo_guide_motor_plate,1,rail bar of Z servo guide,,,,,,,,,,,,0.05,,Stages/drives.pdf,382,3.0,"aluminium 8 mm, closes the bearing pocket: hole 15 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
-26,bench: drive Z servo guide,fit,motor of Z servo guide,CS-42 (42CME08-BZ),1,rail bar of Z servo guide,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
-27,bench: drive Z servo guide,fit,pulley of Z servo guide,CBTH-AH1-S3M100-20-d5,1,rail bar of Z servo guide,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
-28,bench: drive Z servo guide,fit,pulley of Z servo guide,CBTH-AH1-S3M100-20-d5,1,rail bar of Z servo guide,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the screw"
-29,bench: drive Z servo guide,put the belt on,belt of Z servo guide,CDTC-P1-S3M-100-144,1,rail bar of Z servo guide,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.1 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 42 mm, the model has 42.0 mm"
-30,bench: drive Z servo guide,fit,small part of Z servo guide: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of Z servo guide,,,,,,,,,,,,,,,,2.0,standard part of the motor end
-31,bench: drive Z servo guide,fit,belt cover of Z servo guide,N11_Z3_Z_servo_guide_belt_cover,1,rail bar of Z servo guide,,,,,,,,,,,,0.02,,Stages/drives.pdf,380,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
-32,bench: drive Z servo guide,screw together,small part of Z servo guide: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive Z servo guide,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
-33,bench: drive Z servo guide,screw together,small part of Z servo guide: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive Z servo guide,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-34,bench: drive Z servo guide,screw together,small part of Z servo guide: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive Z servo guide,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-35,bench: drive Z servo guide,screw together,nut of Z servo guide,,,bench: drive Z servo guide,,,4 x M3,4,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of the ball nut onto its block. The length depends on the rail or nut that is delivered. These screws are not on the order
-36,bench: drive Z servo guide,screw together,rail bar of Z servo guide,,,bench: drive Z servo guide,,,5 x M3,5,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.8,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
-37,bench: drive Z servo guide,drive complete,drive Z servo guide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-38,bench: drive torque spindle,lay down,gearbox of torque spindle,EG17-G10,1,,,,,,,,,,,,,,,,,2.0,10:1
-39,bench: drive torque spindle,fit,motor of torque spindle,CS-42S (17HS19-2004-ME1K),1,gearbox of torque spindle,,,,,,,,,,,,,,Motors/README.md,,2.0,
-40,bench: drive torque spindle,drive complete,drive torque spindle,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-41,bench: unit N11_R4,lay down,angle,units_N11_R4_angle,1,,,,,,,,,,,,,0.15,,Units/units.pdf,93,3.0,
-42,bench: unit N11_R4,fit,nose,units_N11_R4_nose,1,angle,,,,,,,,,,,,0.09,,Units/units.pdf,87,3.0,
-43,bench: unit N11_R4,fit,spindle,units_N11_R4_spindle,1,angle,,,,,,,,,,,,0.03,,Units/units.pdf,88,3.0,
-44,bench: unit N11_R4,fit,sleeve 2,units_N11_R4_sleeve_2,1,angle,,,,,,,,,,,,0.01,,Units/units.pdf,91,3.0,
-45,bench: unit N11_R4,fit,sleeve 1,units_N11_R4_sleeve_1,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,90,3.0,
-46,bench: unit N11_R4,fit,end washer,units_N11_R4_end_washer,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,92,3.0,
-47,bench: unit N11_R4,fit,hexagon,units_N11_R4_hexagon,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,89,3.0,
-48,bench: unit N11_R4,fit,bearing 688,bearing 688,2,angle,,,,,,,,,,,,,,,,2.0,
-49,bench: unit N11_R4,fit,hexagon key 2.5 mm,hexagon key 2.5 mm,1,angle,,,,,,,,,,,,,,,,2.0,
-50,bench: unit N11_R4,fit,"pulley S3M 20T, belt 10 mm, bore 8","pulley S3M 20T, belt 10 mm, bore 8",2,angle,,,,,,,,,,,,,,,,2.0,
-51,bench: unit N11_R4,put the belt on,belt S3M 153x10,belt S3M 153x10,1,angle,,,,,,,,,,,50 N in each run,,,,,2.0,
-52,bench: unit N11_R4,screw together,M3x22 countersunk,M3x22 countersunk,4,bench: unit N11_R4,,,4 x M3x22 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
-53,bench: unit N11_R4,screw together,M4x16 countersunk,M4x16 countersunk,4,bench: unit N11_R4,,,4 x M4x16 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
-54,bench: unit N11_R4,screw together,M4x10 countersunk,M4x10 countersunk,1,bench: unit N11_R4,,,1 x M4x10 countersunk,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.3,
-55,bench: unit N11_R4,screw together,M4x12 countersunk,M4x12 countersunk,4,bench: unit N11_R4,,,4 x M4x12 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
-56,bench: unit N11_R4,unit complete,unit N11_R4,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-57,bench: unit N11_Y2_a,lay down,motor of powered conveyor-1,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-58,bench: unit N11_Y2_a,fit,side free,feeds_N11_Y2_a_side_free,1,motor of powered conveyor-1,,,,,,,,,,,,0.11,,Units/feeds.pdf,171,3.0,
-59,bench: unit N11_Y2_a,fit,side motor,feeds_N11_Y2_a_side_motor,1,motor of powered conveyor-1,,,,,,,,,,,,0.11,,Units/feeds.pdf,170,3.0,
-60,bench: unit N11_Y2_a,fit,bed,feeds_N11_Y2_a_bed,1,motor of powered conveyor-1,,,,,,,,,,,,0.07,,Units/feeds.pdf,169,3.0,
-61,bench: unit N11_Y2_a,fit,leg 1,feeds_N11_Y2_a_leg_1,1,motor of powered conveyor-1,,,,,,,,,,,,0.05,,Units/feeds.pdf,172,3.0,
-62,bench: unit N11_Y2_a,fit,leg 2,feeds_N11_Y2_a_leg_2,1,motor of powered conveyor-1,,,,,,,,,,,,0.04,,Units/feeds.pdf,173,3.0,
-63,bench: unit N11_Y2_a,fit,tail axle,feeds_N11_Y2_a_tail_axle,1,motor of powered conveyor-1,,,,,,,,,,,,0.00,,Units/feeds.pdf,175,3.0,
-64,bench: unit N11_Y2_a,fit,tail roller,feeds_N11_Y2_a_tail_roller,1,motor of powered conveyor-1,,,,,,,,,,,,0.00,,Units/feeds.pdf,174,3.0,
-65,bench: unit N11_Y2_a,fit,bearing MR106,bearing MR106,2,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
-66,bench: unit N11_Y2_a,fit,shim 6x8 between bearing and side plate,shim 6x8 between bearing and side plate,2,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
-67,bench: unit N11_Y2_a,fit,dowel pin 5x20,dowel pin 5x20,1,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
-68,bench: unit N11_Y2_a,fit,"pulley T5 10T, belt 16 mm, bore 5","pulley T5 10T, belt 16 mm, bore 5",1,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
-69,bench: unit N11_Y2_a,fit,bearing 625,bearing 625,1,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
-70,bench: unit N11_Y2_a,put the belt on,"belt T5 endless, 16 mm wide, about 510 mm","belt T5 endless, 16 mm wide, about 510 mm",1,motor of powered conveyor-1,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
-71,bench: unit N11_Y2_a,screw together,M4x10,M4x10,4,bench: unit N11_Y2_a,,,4 x M4x10,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
-72,bench: unit N11_Y2_a,screw together,M3x10,M3x10,4,bench: unit N11_Y2_a,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
-73,bench: unit N11_Y2_a,screw together,M5x12,M5x12,8,bench: unit N11_Y2_a,,,8 x M5x12,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
-74,bench: unit N11_Y2_a,screw together,M5x16 countersunk,M5x16 countersunk,2,bench: unit N11_Y2_a,,,2 x M5x16 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.7,
-75,bench: unit N11_Y2_a,screw together,M4x14 countersunk,M4x14 countersunk,2,bench: unit N11_Y2_a,,,2 x M4x14 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.7,
-76,bench: unit N11_Y2_a,unit complete,unit N11_Y2_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-77,bench: unit N11_Y2_b,lay down,motor of powered conveyor1,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-78,bench: unit N11_Y2_b,fit,side free,feeds_N11_Y2_b_side_free,1,motor of powered conveyor1,,,,,,,,,,,,0.11,,Units/feeds.pdf,177,3.0,
-79,bench: unit N11_Y2_b,fit,side motor,feeds_N11_Y2_b_side_motor,1,motor of powered conveyor1,,,,,,,,,,,,0.11,,Units/feeds.pdf,178,3.0,
-80,bench: unit N11_Y2_b,fit,bed,feeds_N11_Y2_b_bed,1,motor of powered conveyor1,,,,,,,,,,,,0.07,,Units/feeds.pdf,176,3.0,
-81,bench: unit N11_Y2_b,fit,leg 1,feeds_N11_Y2_b_leg_1,1,motor of powered conveyor1,,,,,,,,,,,,0.05,,Units/feeds.pdf,179,3.0,
-82,bench: unit N11_Y2_b,fit,leg 2,feeds_N11_Y2_b_leg_2,1,motor of powered conveyor1,,,,,,,,,,,,0.04,,Units/feeds.pdf,180,3.0,
-83,bench: unit N11_Y2_b,fit,tail axle,feeds_N11_Y2_b_tail_axle,1,motor of powered conveyor1,,,,,,,,,,,,0.00,,Units/feeds.pdf,182,3.0,
-84,bench: unit N11_Y2_b,fit,tail roller,feeds_N11_Y2_b_tail_roller,1,motor of powered conveyor1,,,,,,,,,,,,0.00,,Units/feeds.pdf,181,3.0,
-85,bench: unit N11_Y2_b,fit,bearing MR106,bearing MR106,2,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
-86,bench: unit N11_Y2_b,fit,shim 6x8 between bearing and side plate,shim 6x8 between bearing and side plate,2,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
-87,bench: unit N11_Y2_b,fit,dowel pin 5x20,dowel pin 5x20,1,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
-88,bench: unit N11_Y2_b,fit,"pulley T5 10T, belt 16 mm, bore 5","pulley T5 10T, belt 16 mm, bore 5",1,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
-89,bench: unit N11_Y2_b,fit,bearing 625,bearing 625,1,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
-90,bench: unit N11_Y2_b,put the belt on,"belt T5 endless, 16 mm wide, about 510 mm","belt T5 endless, 16 mm wide, about 510 mm",1,motor of powered conveyor1,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
-91,bench: unit N11_Y2_b,screw together,M4x10,M4x10,4,bench: unit N11_Y2_b,,,4 x M4x10,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
-92,bench: unit N11_Y2_b,screw together,M3x10,M3x10,4,bench: unit N11_Y2_b,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
-93,bench: unit N11_Y2_b,screw together,M5x12,M5x12,8,bench: unit N11_Y2_b,,,8 x M5x12,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
-94,bench: unit N11_Y2_b,screw together,M5x16 countersunk,M5x16 countersunk,2,bench: unit N11_Y2_b,,,2 x M5x16 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.7,
-95,bench: unit N11_Y2_b,screw together,M4x14 countersunk,M4x14 countersunk,2,bench: unit N11_Y2_b,,,2 x M4x14 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.7,
-96,bench: unit N11_Y2_b,unit complete,unit N11_Y2_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-97,machine,take from the bench,drive Z servo guide,,,,,,,,,,,,,,,0.50,,,,3.0,
-98,machine,put in place,rail of Z servo guide,,,drive Z servo guide,,above,,,,,,,,,,0.05,,,,3.0,
-99,machine,put in place,motor of Z servo guide,,,drive Z servo guide,,above,,,,,,,,,,0.05,,,,3.0,
-100,machine,take from the bench,drive X servo rail,,,,,,,,,,,,,,,3.99,,,,3.0,
-101,machine,put in place,motor of X servo rail,,,drive X servo rail,,above,,,,,,,,,,0.11,,,,3.0,
-102,machine,put in place,cover of X servo rail,,,drive X servo rail,,above,,,,,,,,,,0.02,,,,3.0,
-103,machine,take from the bench,unit N11_R4,,,,,,,,,,,,,,,1.12,,,,3.0,
-104,machine,put in place,N11_R4 hexagon,,,unit N11_R4,,above,,,,,,,,,,0.03,,,,3.0,
-105,machine,screw on,bracket J382 (carriage of Z servo guide),J382,1,carriage of Z servo guide,,above,2 x M3x10,2,brackets 1,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.02,,Stages/brackets.pdf,386,1.7,threads of the bought part
-106,machine,more screws,J382,,,carriage of Z servo guide,,,2 x M3x12,2,brackets 1,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,threads of the bought part
-107,machine,glue,Z slide body 3,N11_025,1,bracket J382 (carriage of Z servo guide),,above,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.28,,Machines/N11/drawings.pdf,11,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 12x24 mm. Leave it overnight"
-108,machine,"drill, ream and press in the dowels",J382,dowel pin 3 mm,2,Z slide body 1,,,,,brackets 2,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. No list has the length: take it from the two drawings"
-109,machine,lay down,bed,N11_001,1,,,,,,,,,,,,,11.50,,Parts/weldments.pdf,32,5.0,
-110,machine,screw on,Sole plate,N11_024,1,bed,,the front,12 x M5x16,12,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,4.40,,Machines/N11/drawings.pdf,10,5.2,
-111,machine,screw on,bracket J381 (carriage of X servo rail),J381,1,carriage of X servo rail,,above,1 x M5x20,1,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.17,,Stages/brackets.pdf,384,1.4,threads of the bought part
-112,machine,more screws,J381,,,carriage of X servo rail,,,1 x M5x16 with washers 1 mm,1,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,threads of the bought part
-113,machine,screw on,X truck,N11_022,1,bracket J381 (carriage of X servo rail),,the front,1 x M4x16,1,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.09,,Machines/N11/drawings.pdf,9,1.4,
-114,machine,more screws,J381,,,X truck,,,1 x M4x12,1,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
-115,machine,screw on,bracket J502 (unit of X servo rail),J502,1,unit of X servo rail,,the front,2 x M5x10,2,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.04,,Stages/brackets.pdf,385,1.7,threads of the bought part
-116,machine,screw on,bracket J502 (unit of X servo rail),,,bed,"X truck, bracket J381 (carriage of X servo rail), drive X servo rail",above,2 x M3x10,2,brackets 7,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,4.42,,,,1.7,
-117,machine,screw on,bracket J383 (nut of Z servo guide),J383,1,nut of Z servo guide,,above,2 x M4x16,2,brackets 8,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.09,,Stages/brackets.pdf,387,1.7,
-118,machine,screw on,bracket J383 (nut of Z servo guide),,,N11_R4 nose,"Z slide body 3, bracket J382 (carriage of Z servo guide), drive Z servo guide",the front,2 x M4x12,2,brackets 9,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.01,,,,1.7,
-119,machine,screw on,bracket J384 (rail of Z servo guide),J384,1,rail of Z servo guide,,above,2 x M5x16 with washers 1 mm,2,brackets 10,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,Stages/brackets.pdf,388,0.7,
-120,machine,screw on,bracket J385 (fixed block of Z servo guide),J385,1,fixed block of Z servo guide,,above,2 x M4x16,2,brackets 11,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.23,,Stages/brackets.pdf,389,1.7,
-121,machine,put in place,cover of Z servo guide,,,drive Z servo guide,,above,,,,,,,,,,0.02,,,,3.0,
-122,machine,screw on,bracket J385 (fixed block of Z servo guide),,,bracket J381 (carriage of X servo rail),"Z slide body 3, bracket J382 (carriage of Z servo guide), bracket J383 (nut of Z servo guide), bracket J384 (rail of Z servo guide), drive Z servo guide, unit N11_R4",above,2 x M4x16,2,brackets 12,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,2.40,,,,1.7,
-123,machine,screw on,datum,N11_009,1,bed,,the front,2 x M4x20,2,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.87,,Machines/N11/drawings.pdf,3,1.7,
-124,machine,screw on,edge guide1,N11_008,1,bed,,the front,2 x M4x20,2,brackets 14,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.34,,Machines/N11/drawings.pdf,2,1.7,
-125,machine,screw on,edge guide-1,N11_007,1,bed,,the front,2 x M4x20,2,brackets 15,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.34,,Machines/N11/drawings.pdf,2,1.7,
-126,machine,screw on,camera,IMX335-USB,1,Z slide body 3,,the back,2 x M2x8,2,brackets 16,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.18,222 (low),,,0.03,,,,2.0,
-127,machine,screw on,tray sensor,E2S-W15 1M,1,datum,,above,2 x M4x12,2,brackets 17,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,,,,0.02,,,,1.7,
-128,machine,fit after its drawing,vacuum switch,DPS-301,1,,,,,,,,,,,,,0.01,,,,3.0,
-129,tools and test pieces,lay in,fixture,N11_010,1,,,,,,,,,,,,,0.84,,Machines/N11/drawings.pdf,4,3.0,not fastened to the machine
-130,tools and test pieces,lay in,slot-1,N11_011,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,5,3.0,not fastened to the machine
-131,tools and test pieces,lay in,jaw-1,N11_012,1,,,,,,,,,,,,,0.02,,Machines/N11/drawings.pdf,6,3.0,not fastened to the machine
-132,tools and test pieces,lay in,slot1,N11_013,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,5,3.0,not fastened to the machine
-133,tools and test pieces,lay in,jaw1,N11_014,1,,,,,,,,,,,,,0.02,,Machines/N11/drawings.pdf,7,3.0,not fastened to the machine
-134,tools and test pieces,lay in,M3 root envelope,N11_015,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,8,3.0,not fastened to the machine
-135,tools and test pieces,lay in,Belt carrier plate,N11_026,1,,,,,,,,,,,,,0.99,,Machines/N11/drawings.pdf,12,3.0,not fastened to the machine
-136,tools and test pieces,lay in,Carrier riser 1,N11_027,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,13,3.0,not fastened to the machine
-137,tools and test pieces,lay in,Carrier riser 2,N11_028,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,13,3.0,not fastened to the machine
-138,tools and test pieces,lay in,Carrier riser 3,N11_029,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,14,3.0,not fastened to the machine
-139,tools and test pieces,lay in,Carrier riser 4,N11_030,1,,,,,,,,,,,,,0.03,,Machines/N11/drawings.pdf,14,3.0,not fastened to the machine
-140,tools and test pieces,glue,fixture,,,thread coupon,,,,,joint N11-L23-28,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
-141,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 1,,,2 x M3x16,2,not in brackets.csv 0,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-142,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 2,,,2 x M3x16,2,not in brackets.csv 1,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-143,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 3,,,1 x M4x20,1,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-144,tools and test pieces,screw together,Belt carrier plate,,,Carrier riser 4,,,1 x M4x20,1,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-145,tools and test pieces,screw together,Carrier riser 1,,,fixture,,,1 x M4x16,1,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-146,tools and test pieces,screw together,Carrier riser 2,,,fixture,,,1 x M4x16,1,not in brackets.csv 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-147,tools and test pieces,screw together,fixture,,,jaw-1,,,1 x M4x16,1,not in brackets.csv 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-148,tools and test pieces,screw together,fixture,,,jaw1,,,1 x M4x16,1,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-149,tools and test pieces,screw together,fixture,,,slot-1,,,1 x M2x16,1,not in brackets.csv 8,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.093,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
-150,tools and test pieces,screw together,fixture,,,slot1,,,1 x M2x16,1,not in brackets.csv 9,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.093,,,,,,,,0.5,"tool or test piece, not in the order of the machine"
-151,wiring,run and connect the wires,N11,,,,,,,,,,,,,,,,,Machines/N11/schematic.pdf,1,0,wire by wire after Machines/N11/wires.csv. Pull and prove each one
+1,bench: sensors,sensor into its holder,holder H159 of camera,H159,1,camera,,,,,,,,,,,,0.02,,Holders/holders.pdf,150,3.0,thread 2
+2,bench: sensors,sensor into its holder,holder H160 of tray sensor,H160,1,tray sensor,,,,,,,,,,,,0.01,,Holders/holders.pdf,151,3.0,thread 2
+3,bench: sensors,sensor into its holder,holder I1-I10,I1-I10,1,holder I1-I10,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,10,3.0,"own sensor head, see its README"
+4,bench: sensors,sensor into its holder,holder I1-I6,I1-I6,1,holder I1-I6,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,6,3.0,"own sensor head, see its README"
+5,bench: sensors,sensor into its holder,tray I1-tray-I10,I1-tray-I10,1,tray I1-tray-I10,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,1,3.0,"own sensor head, see its README"
+6,bench: sensors,sensor into its holder,tray I1-tray-I6,I1-tray-I6,1,tray I1-tray-I6,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,1,3.0,"own sensor head, see its README"
+7,bench: drive X servo rail,lay down,linear unit of X servo rail,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
+8,bench: drive X servo rail,fit,motor plate of X servo rail,N11_X1_X_servo_rail_motor_plate,1,linear unit of X servo rail,,,,,,,,,,,,0.07,,Stages/drives.pdf,378,3.0,"aluminium 8 mm, bore 28 H7 for the bearing sleeve, four holes for M4x10 on a 40 mm circle, 45 degrees from the base. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
+9,bench: drive X servo rail,glue in,bearing sleeve of X servo rail,N11_X1_X_servo_rail_bearing_sleeve,1,linear unit of X servo rail,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.02,,Stages/drives.pdf,376,5.0,"aluminium, turned: 28 h6 for the motor plate, 28 g6 for the housing of the unit, bore 16 H7 x 14.2 mm for two 688 bearings with a 4.2 mm ring between them. Glued in"
+10,bench: drive X servo rail,press in,pulley bearing of X servo rail,688ZZ,2,linear unit of X servo rail,,,,,,,,,,,,,,,,4.0,"8x16x5 mm, for the pulley shaft"
+11,bench: drive X servo rail,fit,pulley shaft of X servo rail,N11_X1_X_servo_rail_pulley_shaft,1,linear unit of X servo rail,,,,,,,,,,,,0.02,,Stages/drives.pdf,379,3.0,"steel, ground rod 8 h6, both ends chamfered. Carries the pulley"
+12,bench: drive X servo rail,fit,motor of X servo rail,own M42,1,linear unit of X servo rail,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
+13,bench: drive X servo rail,fit,coupling of X servo rail,CXJH-C-D19-d8-e8,1,linear unit of X servo rail,,,,,,,,,,,,,,,,2.0,pulley shaft 8 mm to screw 8 mm
+14,bench: drive X servo rail,fit,pulley of X servo rail,CBTH-AH1-S3M100-20-d5,1,linear unit of X servo rail,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
+15,bench: drive X servo rail,fit,pulley of X servo rail,CBTH-AH1-S3M100-20-d8,1,linear unit of X servo rail,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 8 mm bore, on the pulley shaft"
+16,bench: drive X servo rail,put the belt on,belt of X servo rail,CDTC-P1-S3M-100-174,1,linear unit of X servo rail,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.4 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 57 mm, the model has 57.0 mm"
+17,bench: drive X servo rail,fit,belt cover of X servo rail,N11_X1_X_servo_rail_belt_cover,1,linear unit of X servo rail,,,,,,,,,,,,0.02,,Stages/drives.pdf,377,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
+18,bench: drive X servo rail,screw together,small part of X servo rail: screw M4x10 ISO 4762,screw M4x10 ISO 4762,4,bench: drive X servo rail,,,4 x M4x10 ISO 4762,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,standard part of the motor end
+19,bench: drive X servo rail,screw together,small part of X servo rail: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive X servo rail,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
+20,bench: drive X servo rail,screw together,small part of X servo rail: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive X servo rail,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+21,bench: drive X servo rail,drive complete,drive X servo rail,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+22,bench: drive Z servo guide,lay down,rail bar of Z servo guide,N11_Z3_Z_servo_guide_rail,1,,,,,,,,,,,,,0.04,,Stages/drives.pdf,384,3.0,"aluminium 6082, 5 threads M3 every 20 mm for the rail, first at 5.0 mm"
+23,bench: drive Z servo guide,fit,rail of Z servo guide,MGN9 rail 94 mm,1,rail bar of Z servo guide,,,,,,,,,,,,,,,,2.0,94 mm
+24,bench: drive Z servo guide,fit,fixed block of Z servo guide,N11_Z3_Z_servo_guide_fixed_block,1,rail bar of Z servo guide,,,,,,,,,,,,0.04,,Stages/drives.pdf,381,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners"
+25,bench: drive Z servo guide,press in,screw bearing of Z servo guide,BCUC-706-DF,2,rail bar of Z servo guide,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
+26,bench: drive Z servo guide,fit,nut of Z servo guide,N11_Z3_Z_servo_guide_nut,1,rail bar of Z servo guide,,,,,,,,,,,,0.03,,Stages/drives.pdf,383,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 25 degrees from the corners"
+27,bench: drive Z servo guide,fit,motor plate of Z servo guide,N11_Z3_Z_servo_guide_motor_plate,1,rail bar of Z servo guide,,,,,,,,,,,,0.05,,Stages/drives.pdf,382,3.0,"aluminium 8 mm, closes the bearing pocket: hole 15 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
+28,bench: drive Z servo guide,fit,motor of Z servo guide,own M42B,1,rail bar of Z servo guide,,,,,,,,,,,,,,Motors/made/M42B.pdf,,2.0,"with brake, in the place of a 42CME08-BZ"
+29,bench: drive Z servo guide,fit,pulley of Z servo guide,CBTH-AH1-S3M100-20-d5,1,rail bar of Z servo guide,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
+30,bench: drive Z servo guide,fit,pulley of Z servo guide,CBTH-AH1-S3M100-20-d5,1,rail bar of Z servo guide,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the screw"
+31,bench: drive Z servo guide,screw together,small part of Z servo guide: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive Z servo guide,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
+32,bench: drive Z servo guide,screw together,small part of Z servo guide: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive Z servo guide,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+33,bench: drive Z servo guide,screw together,small part of Z servo guide: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive Z servo guide,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
+34,bench: drive Z servo guide,screw together,nut of Z servo guide,,,bench: drive Z servo guide,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,"flange of the ball nut onto its block. Take M3x10. Where it touches the bottom of the thread, take M3x8: both are on the order"
+35,MGN9,screw together,rail bar of Z servo guide,,,MGN9,,,5 x M3x8,5,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,1.8,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar, with screws of class 12.9"
+36,bench: drive torque spindle,lay down,gearbox of torque spindle,EG17-G10,1,,,,,,,,,,,,,,,,,2.0,10:1
+37,bench: drive torque spindle,fit,motor of torque spindle,own M42,1,gearbox of torque spindle,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
+38,bench: drive torque spindle,drive complete,drive torque spindle,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+39,bench: unit N11_R4,lay down,angle,units_N11_R4_angle,1,,,,,,,,,,,,,0.15,,Units/units.pdf,97,3.0,
+40,bench: unit N11_R4,fit,nose,units_N11_R4_nose,1,angle,,,,,,,,,,,,0.09,,Units/units.pdf,90,3.0,
+41,bench: unit N11_R4,fit,spindle,units_N11_R4_spindle,1,angle,,,,,,,,,,,,0.03,,Units/units.pdf,91,3.0,
+42,bench: unit N11_R4,fit,sleeve 2,units_N11_R4_sleeve_2,1,angle,,,,,,,,,,,,0.01,,Units/units.pdf,94,3.0,
+43,bench: unit N11_R4,fit,sleeve 1,units_N11_R4_sleeve_1,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,93,3.0,
+44,bench: unit N11_R4,fit,home flag,units_N11_R4_home_flag,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,96,3.0,
+45,bench: unit N11_R4,fit,end washer,units_N11_R4_end_washer,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,95,3.0,
+46,bench: unit N11_R4,fit,hexagon,units_N11_R4_hexagon,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,92,3.0,
+47,bench: unit N11_R4,fit,bearing 688,bearing 688,2,angle,,,,,,,,,,,,,,,,2.0,
+48,bench: unit N11_R4,fit,hexagon key 2.5 mm,hexagon key 2.5 mm,1,angle,,,,,,,,,,,,,,,,2.0,
+49,bench: unit N11_R4,fit,"pulley S3M 20T, belt 10 mm, bore 8","pulley S3M 20T, belt 10 mm, bore 8",2,angle,,,,,,,,,,,,,,,,2.0,
+50,bench: unit N11_R4,put the belt on,belt S3M 153x10,belt S3M 153x10,1,angle,,,,,,,,,,,50 N in each run,,,,,2.0,
+51,bench: unit N11_R4,fit,"spacer M3 x 12, 6 mm","spacer M3 x 12, 6 mm",2,angle,,,,,,,,,,,,,,,,2.0,
+52,bench: unit N11_R4,screw together,M2x10 countersunk,M2x10 countersunk,2,bench: unit N11_R4,,,2 x M2x10 countersunk,2,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,1.0,
+53,bench: unit N11_R4,screw together,M3x22 countersunk,M3x22 countersunk,4,bench: unit N11_R4,,,4 x M3x22 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
+54,bench: unit N11_R4,screw together,M4x16 countersunk,M4x16 countersunk,4,bench: unit N11_R4,,,4 x M4x16 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
+55,bench: unit N11_R4,screw together,M4x10 countersunk,M4x10 countersunk,1,bench: unit N11_R4,,,1 x M4x10 countersunk,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.3,
+56,bench: unit N11_R4,screw together,M4x12 countersunk,M4x12 countersunk,4,bench: unit N11_R4,,,4 x M4x12 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
+57,bench: unit N11_R4,unit complete,unit N11_R4,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+58,bench: unit N11_Y2_a,lay down,motor of powered conveyor-1,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
+59,bench: unit N11_Y2_a,fit,side free,feeds_N11_Y2_a_side_free,1,motor of powered conveyor-1,,,,,,,,,,,,0.11,,Units/feeds.pdf,171,3.0,
+60,bench: unit N11_Y2_a,fit,side motor,feeds_N11_Y2_a_side_motor,1,motor of powered conveyor-1,,,,,,,,,,,,0.11,,Units/feeds.pdf,170,3.0,
+61,bench: unit N11_Y2_a,fit,bed,feeds_N11_Y2_a_bed,1,motor of powered conveyor-1,,,,,,,,,,,,0.07,,Units/feeds.pdf,169,3.0,
+62,bench: unit N11_Y2_a,fit,leg 1,feeds_N11_Y2_a_leg_1,1,motor of powered conveyor-1,,,,,,,,,,,,0.05,,Units/feeds.pdf,172,3.0,
+63,bench: unit N11_Y2_a,fit,leg 2,feeds_N11_Y2_a_leg_2,1,motor of powered conveyor-1,,,,,,,,,,,,0.04,,Units/feeds.pdf,173,3.0,
+64,bench: unit N11_Y2_a,fit,tail axle,feeds_N11_Y2_a_tail_axle,1,motor of powered conveyor-1,,,,,,,,,,,,0.00,,Units/feeds.pdf,175,3.0,
+65,bench: unit N11_Y2_a,fit,tail roller,feeds_N11_Y2_a_tail_roller,1,motor of powered conveyor-1,,,,,,,,,,,,0.00,,Units/feeds.pdf,174,3.0,
+66,bench: unit N11_Y2_a,fit,bearing MR106,bearing MR106,2,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
+67,bench: unit N11_Y2_a,fit,shim 6x8 between bearing and side plate,shim 6x8 between bearing and side plate,2,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
+68,bench: unit N11_Y2_a,fit,dowel pin 5x20,dowel pin 5x20,1,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
+69,bench: unit N11_Y2_a,fit,"pulley T5 10T, belt 16 mm, bore 5","pulley T5 10T, belt 16 mm, bore 5",1,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
+70,bench: unit N11_Y2_a,fit,bearing 625,bearing 625,1,motor of powered conveyor-1,,,,,,,,,,,,,,,,2.0,
+71,bench: unit N11_Y2_a,put the belt on,"belt T5 endless, 16 mm wide, about 510 mm","belt T5 endless, 16 mm wide, about 510 mm",1,motor of powered conveyor-1,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
+72,bench: unit N11_Y2_a,screw together,M4x10,M4x10,4,bench: unit N11_Y2_a,,,4 x M4x10,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+73,bench: unit N11_Y2_a,screw together,M3x10,M3x10,4,bench: unit N11_Y2_a,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+74,bench: unit N11_Y2_a,screw together,M5x12,M5x12,8,bench: unit N11_Y2_a,,,8 x M5x12,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
+75,bench: unit N11_Y2_a,screw together,M5x16 countersunk,M5x16 countersunk,2,bench: unit N11_Y2_a,,,2 x M5x16 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.7,
+76,bench: unit N11_Y2_a,screw together,M4x14 countersunk,M4x14 countersunk,2,bench: unit N11_Y2_a,,,2 x M4x14 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.7,
+77,bench: unit N11_Y2_a,unit complete,unit N11_Y2_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+78,bench: unit N11_Y2_b,lay down,motor of powered conveyor1,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
+79,bench: unit N11_Y2_b,fit,side free,feeds_N11_Y2_b_side_free,1,motor of powered conveyor1,,,,,,,,,,,,0.11,,Units/feeds.pdf,177,3.0,
+80,bench: unit N11_Y2_b,fit,side motor,feeds_N11_Y2_b_side_motor,1,motor of powered conveyor1,,,,,,,,,,,,0.11,,Units/feeds.pdf,178,3.0,
+81,bench: unit N11_Y2_b,fit,bed,feeds_N11_Y2_b_bed,1,motor of powered conveyor1,,,,,,,,,,,,0.07,,Units/feeds.pdf,176,3.0,
+82,bench: unit N11_Y2_b,fit,leg 1,feeds_N11_Y2_b_leg_1,1,motor of powered conveyor1,,,,,,,,,,,,0.05,,Units/feeds.pdf,179,3.0,
+83,bench: unit N11_Y2_b,fit,leg 2,feeds_N11_Y2_b_leg_2,1,motor of powered conveyor1,,,,,,,,,,,,0.04,,Units/feeds.pdf,180,3.0,
+84,bench: unit N11_Y2_b,fit,tail axle,feeds_N11_Y2_b_tail_axle,1,motor of powered conveyor1,,,,,,,,,,,,0.00,,Units/feeds.pdf,182,3.0,
+85,bench: unit N11_Y2_b,fit,tail roller,feeds_N11_Y2_b_tail_roller,1,motor of powered conveyor1,,,,,,,,,,,,0.00,,Units/feeds.pdf,181,3.0,
+86,bench: unit N11_Y2_b,fit,bearing MR106,bearing MR106,2,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
+87,bench: unit N11_Y2_b,fit,shim 6x8 between bearing and side plate,shim 6x8 between bearing and side plate,2,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
+88,bench: unit N11_Y2_b,fit,dowel pin 5x20,dowel pin 5x20,1,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
+89,bench: unit N11_Y2_b,fit,"pulley T5 10T, belt 16 mm, bore 5","pulley T5 10T, belt 16 mm, bore 5",1,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
+90,bench: unit N11_Y2_b,fit,bearing 625,bearing 625,1,motor of powered conveyor1,,,,,,,,,,,,,,,,2.0,
+91,bench: unit N11_Y2_b,put the belt on,"belt T5 endless, 16 mm wide, about 510 mm","belt T5 endless, 16 mm wide, about 510 mm",1,motor of powered conveyor1,,,,,,,,,,,tight enough not to skip under the full load by hand: no force is calculated,,,,,2.0,
+92,bench: unit N11_Y2_b,screw together,M4x10,M4x10,4,bench: unit N11_Y2_b,,,4 x M4x10,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+93,bench: unit N11_Y2_b,screw together,M3x10,M3x10,4,bench: unit N11_Y2_b,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+94,bench: unit N11_Y2_b,screw together,M5x12,M5x12,8,bench: unit N11_Y2_b,,,8 x M5x12,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
+95,bench: unit N11_Y2_b,screw together,M5x16 countersunk,M5x16 countersunk,2,bench: unit N11_Y2_b,,,2 x M5x16 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.7,
+96,bench: unit N11_Y2_b,screw together,M4x14 countersunk,M4x14 countersunk,2,bench: unit N11_Y2_b,,,2 x M4x14 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,0.7,
+97,bench: unit N11_Y2_b,unit complete,unit N11_Y2_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+98,machine,lay down,fixture,N11_010,1,,,,,,,,,,,,,0.84,,Machines/N11/drawings.pdf,4,3.0,
+99,machine,glue,jaw-1,N11_012,1,fixture,,above,,,joint N11-L23-28,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/N11/drawings.pdf,6,5.0,
+100,machine,take from the bench,unit N11_R4,,,,,,,,,,,,,,,1.12,,,,3.0,
+101,machine,put in place,N11_R4 hexagon,,,unit N11_R4,,above,,,,,,,,,,0.03,,,,3.0,
+102,machine,lay down,bracket J382 (carriage of Z servo guide),J382,1,,,,,,,,,,,,,0.02,,Stages/brackets.pdf,363,3.0,
+103,machine,screw on,carriage of Z servo guide,,,bracket J382 (carriage of Z servo guide),,above,2 x M3x10,2,brackets 1,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.01,,,,1.7,threads of the bought part
+104,machine,more screws,J382,,,carriage of Z servo guide,,,2 x M3x12,2,brackets 1,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,threads of the bought part
+105,machine,glue,Z slide body 3,N11_025,1,bracket J382 (carriage of Z servo guide),,above,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.28,,Machines/N11/drawings.pdf,11,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 12x24 mm. Leave it overnight"
+106,machine,"drill, ream and press in the dowels",J382,dowel pin 3 mm,2,Z slide body 1,,,,,brackets 2,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. The order has the dowel pin 3x16: grind it flush where it stands out"
+107,machine,take from the bench,rail of drive Z servo guide,,,,,,,,,,,,,,,0.04,,,,3.0,
+108,machine,screw on,bracket J384 (rail of Z servo guide),J384,1,rail of Z servo guide,,above,2 x M5x16 with washers 1 mm,2,brackets 3,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,Stages/brackets.pdf,365,0.7,
+109,machine,put the drive together,Z servo guide,,,,"belt cover of Z servo guide, carriage of Z servo guide, ball screw and nut of Z servo guide, small part of Z servo guide: nut M6x0.75 DIN 934, belt of Z servo guide",the left,,,brackets 4,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.1 mm,,,Stages/drives.pdf,380,10,"the carriage goes onto the rail and the screw or the belt goes in; until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+110,machine: drive Z servo guide,lay down,carriage of Z servo guide,MGN9C carriage,1,,,,,,,,,,,,,,,,,2.0,
+111,machine: drive Z servo guide,fit,ball screw and nut of Z servo guide,"own screw S30, 8 x 5, 142 mm",1,carriage of Z servo guide,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
+112,machine: drive Z servo guide,put the belt on,belt of Z servo guide,CDTC-P1-S3M-100-144,1,carriage of Z servo guide,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.1 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 42 mm, the model has 42.0 mm"
+113,machine: drive Z servo guide,fit,small part of Z servo guide: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,carriage of Z servo guide,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+114,machine: drive Z servo guide,fit,belt cover of Z servo guide,N11_Z3_Z_servo_guide_belt_cover,1,carriage of Z servo guide,,,,,,,,,,,,0.02,,Stages/drives.pdf,380,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
+115,machine: drive Z servo guide,drive complete,drive Z servo guide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly
+116,machine,screw on,camera,IMX335-USB,1,Z slide body 3,,the left,2 x M2x8,2,brackets 5,from above,"hex key 1.5 mm by hand, no room for a torque tool",0.18,222 (low),,,0.03,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+117,machine,lay down,bed,N11_001,1,,,,,,,,,,,,,11.50,,Parts/weldments.pdf,32,5.0,
+118,machine,screw on,Sole plate,N11_024,1,bed,,the front,12 x M5x16,12,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,4.40,,Machines/N11/drawings.pdf,10,5.2,"parts of the machine: joints.csv, screws.csv"
+119,machine,screw on,datum,N11_009,1,bed,,above,2 x M4x20,2,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.87,,Machines/N11/drawings.pdf,3,1.7,"parts of the machine: joints.csv, screws.csv"
+120,machine,screw on,edge guide-1,N11_007,1,bed,,above,2 x M4x20,2,brackets 8,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.34,,Machines/N11/drawings.pdf,2,1.7,"parts of the machine: joints.csv, screws.csv"
+121,machine,screw on,bracket J502 (unit of X servo rail),J502,1,bed,,above,2 x M4x12,2,brackets 9,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.04,,Stages/brackets.pdf,362,1.7,
+122,machine,screw on,bracket J383 (nut of Z servo guide),J383,1,nut of Z servo guide,,the right,2 x M4x16,2,brackets 10,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.09,,Stages/brackets.pdf,364,1.7,
+123,machine,screw on,bracket J385 (fixed block of Z servo guide),J385,1,fixed block of Z servo guide,,the right,2 x M4x16,2,brackets 11,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.23,,Stages/brackets.pdf,366,1.7,
+124,machine,screw on,edge guide1,N11_008,1,bed,,above,2 x M4x20,2,brackets 12,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.34,,Machines/N11/drawings.pdf,2,1.7,"parts of the machine: joints.csv, screws.csv"
+125,machine,lay down,Belt carrier plate,N11_026,1,,,,,,,,,,,,,0.99,,Machines/N11/drawings.pdf,12,3.0,
+126,machine,screw on,Carrier riser 1,N11_027,1,Belt carrier plate,,above,2 x M3x16,2,brackets 13,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.03,,Machines/N11/drawings.pdf,13,1.7,"a carrier or a piece of the work, on a bench of its own"
+127,machine,screw on,Carrier riser 2,N11_028,1,Belt carrier plate,,above,2 x M3x16,2,brackets 14,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.03,,Machines/N11/drawings.pdf,13,1.7,"a carrier or a piece of the work, on a bench of its own"
+128,machine,screw on,Carrier riser 3,N11_029,1,Belt carrier plate,,above,1 x M4x20,1,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N11/drawings.pdf,14,1.4,"a carrier or a piece of the work, on a bench of its own"
+129,machine,screw on,Carrier riser 4,N11_030,1,Belt carrier plate,,above,1 x M4x20,1,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,Machines/N11/drawings.pdf,14,1.4,"a carrier or a piece of the work, on a bench of its own"
+130,machine,take from the bench,drive X servo rail,,,,,,,,,,,,,,,4.13,,,,3.0,
+131,machine,screw on,bracket J381 (carriage of X servo rail),J381,1,carriage of X servo rail,,above,1 x M5x20,1,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.17,,Stages/brackets.pdf,361,1.4,threads of the bought part
+132,machine,more screws,J381,,,carriage of X servo rail,,,1 x M5x16 with washers 1 mm,1,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,threads of the bought part
+133,machine,screw on,X truck,N11_022,1,bracket J381 (carriage of X servo rail),,the front,1 x M4x16,1,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.09,,Machines/N11/drawings.pdf,9,1.4,
+134,machine,more screws,J381,,,X truck,,,1 x M4x12,1,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
+135,machine,screw on,unit of X servo rail,,,bracket J502 (unit of X servo rail),"X truck, bracket J381 (carriage of X servo rail)",above,2 x M5x10,2,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,4.39,,,,1.7,threads of the bought part
+136,machine,screw on,N11_R4 nose,,,bracket J383 (nut of Z servo guide),,the right,2 x M4x12,2,brackets 20,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.16,,,,1.7,
+137,machine,screw on,bracket J385 (fixed block of Z servo guide),,,bracket J381 (carriage of X servo rail),"Z slide body 3, bracket J382 (carriage of Z servo guide), bracket J383 (nut of Z servo guide), bracket J384 (rail of Z servo guide), camera, carriage of drive Z servo guide, cover of drive Z servo guide, fixed block of drive Z servo guide, motor of drive Z servo guide, nut of drive Z servo guide, rail of drive Z servo guide, screw line of drive Z servo guide, unit N11_R4",above,2 x M4x16,2,brackets 21,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,2.44,,,,1.7,
+138,machine,screw on,jaw1,N11_014,1,fixture,,above,1 x M4x16,1,brackets 22,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.02,,Machines/N11/drawings.pdf,7,1.4,"a carrier or a piece of the work, on a bench of its own"
+139,machine,more screws,fixture,,,jaw-1,,,1 x M4x16,1,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,"a carrier or a piece of the work, on a bench of its own"
+140,machine,screw on,tray sensor,own head I1,1,datum,,above,2 x M4x12,2,brackets 24,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,,,,0.03,,../electronics/I1/README.md,,1.7,"parts of the machine: joints.csv, screws.csv"
+141,machine,screw on,slot-1,N11_011,1,fixture,,above,1 x M2x16,1,brackets 25,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.093,222 (low),,,,,Machines/N11/drawings.pdf,5,0.5,"a carrier or a piece of the work, on a bench of its own"
+142,machine,screw on,slot1,N11_013,1,fixture,,above,1 x M2x16,1,brackets 26,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.093,222 (low),,,,,Machines/N11/drawings.pdf,5,0.5,"a carrier or a piece of the work, on a bench of its own"
+143,machine,screw on,fixture,,,Carrier riser 1,"jaw-1, jaw1, slot-1, slot1",above,1 x M4x16,1,brackets 27,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.88,,,,1.4,"a carrier or a piece of the work, on a bench of its own"
+144,machine,more screws,Carrier riser 2,,,fixture,,,1 x M4x16,1,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,"a carrier or a piece of the work, on a bench of its own"
+145,machine,fit after its drawing,vacuum switch,DPS-301,1,,,,,,,,,,,,,0.01,,,,3.0,
+146,tools and test pieces,lay in,M3 root envelope,N11_015,1,,,,,,,,,,,,,0.00,,Machines/N11/drawings.pdf,8,3.0,not fastened to the machine
+147,wiring,run and connect the wires,N11,,,,,,,,,,,,,,,,,Machines/N11/schematic.pdf,1,0,wire by wire after Machines/N11/wires.csv. Pull and prove each one

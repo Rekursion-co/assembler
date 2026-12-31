@@ -150,6 +150,17 @@ def limit():
     }
 
 
+def rail_torque(r):
+    """What the maker of the rails allows on steel for the screws of this row, or None. It counts only while the order asks for screws of class 12.9."""
+    k = r['screws'].split(' x ')[-1]
+    if r['screw_rows'] != 'rails and nuts' or not r['note'].startswith('rail onto its bar'):
+        return None
+    rule = next((q for q in table('inputs/buy_as.csv', 'group', 'match', 'specification') if q['group'] == 'material' and re.fullmatch(q['match'], f'ISO 4762 {k}')), None)
+    if not rule or 'class 12.9 only' not in rule['specification']:
+        return None
+    return max((v[3] for v in joinparts.RAIL.values() if v[1] == k), default=None)
+
+
 def tool(M, torque, head='cap', hand=''):
     """Key size and the tool that gives the torque. hand: what brackets.csv says about the room for the tool."""
     key = KEY[head].get(M)
@@ -186,6 +197,11 @@ def time(kg, n, M, do):
 # ---------------------------------------------------------------- drawings
 
 
+def fastened(m):
+    """Names that brackets.csv screws on. A part called loose in parts.csv whose screws stand in the order of the build is not laid in at the end."""
+    return {n for r in table(f'Machines/{m}/brackets.csv', optional=True) if r['screws'] for n in (r['part'], r['onto'])}
+
+
 @functools.lru_cache(maxsize=None)
 def pages(pdf):
     """Part -> page of a drawing file that data/sheets.csv does not have."""
@@ -211,9 +227,13 @@ def pages(pdf):
             if v:
                 out.setdefault(f'{v[1]}_{v[2]}', n)
         elif pdf.startswith('../electronics'):
-            v = re.search(r'\b([TG]\d)\b', t)
+            v = re.search(r'^([TGI]\d+), (tray)?', t, re.M)  # one tray for all places, or a holder for its own place
             if v:
-                out.setdefault(f'{pathlib.Path(pdf).parts[2]}-{v[1]}', n)
+                out.setdefault(f"{pathlib.Path(pdf).parts[2]}-{v[2] or v[1]}", n)
+        elif pdf == 'Programs/jigs.pdf':
+            v = re.search(r'^(J\d+) drill jig$', t, re.M)
+            if v:
+                out.setdefault(f'Jigs_{v[1]}', n)
         else:
             v = re.search(r'^(.+?) / (\w+)  (.*)$', t, re.M)
             if v:
@@ -239,7 +259,7 @@ def drawing(r):
     part, f = r['part'], r['drawing']
     if not f.endswith('.pdf'):
         return f, ''
-    page = sheet_index().get((part, f)) or pages(f).get(part)
+    page = sheet_index().get((part, f)) or pages(f).get(re.sub(r'-tray-\w+$', '-tray', part))
     if not page and r['place'] == 'frame':
         name = next(q['name'] for q in table('Frame/parts.csv', 'no', 'name') if q['no'] == part[6:])
         page = pages(f).get(name)
@@ -390,6 +410,7 @@ def things(m, X=None):
     units = [dict(e, source=f) for f in ('units', 'feeds') for e in json_table(f'Units/{f}.json') if e['machine'] == m]
     inside = {i: u['name'] for u in units for i in u['replaces']}
     first = {}
+    screwed = fastened(m)
     for r in table(f'Machines/{m}/parts.csv', 'no', 'name', 'ids', 'make', 'kg', 'role'):
         node = 'p' + (r['ids'].split() or ['?'])[0]
         first[r['name']] = node
@@ -401,7 +422,7 @@ def things(m, X=None):
                 num(r['kg']),
                 f"{m}_{r['no']}",
                 node,
-                'loose' if 'loose' in r['role'] else '',
+                'loose' if 'loose' in r['role'] and r['name'] not in screwed else '',
                 r['role'],
             )
         elif r['make'] == 'BUY':
@@ -904,7 +925,7 @@ def bench(name, T, row):
         v = small_torque(size(M))
         if t.role == 'rail bar':
             n, name, M, v = joinparts.rail(t.note)
-            what = 'rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar'
+            what = 'rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar, with screws of class 12.9'
             if name in joinparts.PACKED:
                 what += '. The screws come in the bag of the rail: their heads are flat'
         else:
@@ -1584,6 +1605,7 @@ def frame():
                 item=p,
                 pieces=int(r['pieces']),
                 drawing=r['drawing'],
+                page=pages(r['drawing']).get(p, ''),
                 note='stays with the frame, not fastened',
             )
     return rows
@@ -1683,7 +1705,7 @@ def errors(m, rows, play=None):
             t = num(r['torque_Nm'])
             if not t:
                 say(f"{at}: {r['screws']} without a torque")
-            elif t > limit().get(M, 1e9) + 1e-6:
+            elif t > limit().get(M, 1e9) + 1e-6 and t != rail_torque(r):
                 say(f"{at}: {r['screws']} gets {t:g} Nm, a thread in steel may get {limit()[M]:g}")
             if not r['tool']:
                 say(f'{at}: screws without a tool')
@@ -2382,6 +2404,22 @@ def test():
         ],
     )
     expect('a torque above the value for steel', 'a thread in steel may get', step(1, torque_Nm='9'))
+    expect(
+        'a post called loose that the order screws on',
+        '',
+        lambda Y: [r.update(role='loose tool or test piece') for r in Y[f'Machines/{m}/parts.csv'] if r['name'] == 'Post'],
+        good=True,
+    )
+    for what, k, want in (
+        ('screws of the rail with the torque of the maker', {}, 1.86),
+        ('the same torque on another screw', dict(screw_rows='small parts'), None),
+        ('the same torque on the ball nut', dict(note='flange of the ball nut onto its block'), None),
+        ('a rail screw that may be stainless', dict(screws='24 x M3x12'), None),
+    ):
+        n += want is None
+        got = rail_torque(dict(dict(screws='24 x M3x8', screw_rows='rails and nuts', note='rail onto its bar, x'), **k))
+        if got != want:
+            missed.append(f'{what}: {got} and not {want}')
     expect(
         'the lid in front of the last screw',
         'is in the way',

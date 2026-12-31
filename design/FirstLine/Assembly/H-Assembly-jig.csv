@@ -3,21 +3,21 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 2,bench: sensors,sensor into its holder,holder H079 of load cell120,H079,1,load cell120,,,,,,,,,,,,0.00,,Holders/holders.pdf,76,3.0,bore 2
 3,bench: sensors,sensor into its holder,holder H080 of magnetic holder-25,H080,1,magnetic holder-25,,,,,,,,,,,,0.03,,Holders/holders.pdf,77,3.0,thread 1
 4,bench: sensors,sensor into its holder,holder H081 of magnetic holder25,H081,1,magnetic holder25,,,,,,,,,,,,0.03,,Holders/holders.pdf,78,3.0,thread 1
-5,bench: sensors,sensor into its holder,holder I1-I9,I1-I9,1,holder I1-I9,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,,3.0,"own sensor head, see its README"
-6,bench: sensors,sensor into its holder,tray I1-tray-I9,I1-tray-I9,2,tray I1-tray-I9,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,,3.0,"own sensor head, see its README"
+5,bench: sensors,sensor into its holder,holder I1-I9,I1-I9,1,holder I1-I9,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,9,3.0,"own sensor head, see its README"
+6,bench: sensors,sensor into its holder,tray I1-tray-I9,I1-tray-I9,2,tray I1-tray-I9,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,1,3.0,"own sensor head, see its README"
 7,bench: sensors,sensor into its holder,holder T1-T1,T1-T1,1,holder T1-T1,,,,,,,,,,,,0.05,,../electronics/T1/holders/holders.pdf,1,3.0,"own sensor head, see its README"
 8,bench: sensors,sensor into its holder,holder T1-T2,T1-T2,1,holder T1-T2,,,,,,,,,,,,0.05,,../electronics/T1/holders/holders.pdf,2,3.0,"own sensor head, see its README"
 9,bench: drive Z servo,lay down,rail bar of Z servo,H-Assembly-jig_Z5_Z_servo_rail,1,,,,,,,,,,,,,0.03,,Stages/drives.pdf,179,3.0,"aluminium 6082, 3 threads M3 every 20 mm for the rail, first at 5.0 mm"
 10,bench: drive Z servo,fit,rail of Z servo,MGN9 rail 65 mm,1,rail bar of Z servo,,,,,,,,,,,,,,,,2.0,65 mm
 11,bench: drive Z servo,fit,carriage of Z servo,MGN9H carriage,1,rail bar of Z servo,,,,,,,,,,,,,,,,2.0,
 12,bench: drive Z servo,fit,gearbox of Z servo,MGL17-G5,1,rail bar of Z servo,,,,,,,,,,,,,,,,2.0,5:1
-13,bench: drive Z servo,fit,motor of Z servo,CS-42 (42CME08-BZ),1,rail bar of Z servo,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+13,bench: drive Z servo,fit,motor of Z servo,own M42B,1,rail bar of Z servo,,,,,,,,,,,,,,Motors/made/M42B.pdf,,2.0,"with brake, in the place of a 42CME08-BZ"
 14,bench: drive Z servo,fit,rack of Z servo,H-Assembly-jig_Z5_Z_servo_rack,1,rail bar of Z servo,,,,,,,,,,,,0.04,,Stages/drives.pdf,178,3.0,"module 1 rack, cut to length, mounting holes drilled"
 15,bench: drive Z servo,fit,rack of Z servo,CALB-C2-JQ-1.0-500-GA,1,rail bar of Z servo,,,,,,,,,,,,,,,,2.0,"module 1, cut to 41 mm, own mounting holes"
 16,bench: drive Z servo,fit,pinion of Z servo,CCLU-C2-C-1.0-20-B8-B-P8,1,rail bar of Z servo,,,,,,,,,,,,,,,,2.0,"20 teeth hardened and ground, 8 mm bore"
-17,MGN9,screw together,rail bar of Z servo,,,MGN9,,,3 x M3x8,3,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,1.0,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
+17,MGN9,screw together,rail bar of Z servo,,,MGN9,,,3 x M3x8,3,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,1.0,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar, with screws of class 12.9"
 18,bench: drive Z servo,drive complete,drive Z servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-19,bench: drive end guide,lay down,whole actuator of end guide,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
+19,bench: drive end guide,lay down,whole actuator of end guide,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
 20,bench: drive end guide,fit,slider end of end guide,H-Assembly-jig_X1_end_guide_slider_end,1,whole actuator of end guide,,,,,,,,,,,,0.06,,Slides/drawings.pdf,55,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 21,bench: drive end guide,fit,housing of end guide,H-Assembly-jig_X1_end_guide_housing,1,whole actuator of end guide,,,,,,,,,,,,0.04,,Slides/drawings.pdf,53,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 22,bench: drive end guide,fit,saddle of end guide,H-Assembly-jig_X1_end_guide_saddle,1,whole actuator of end guide,,,,,,,,,,,,0.00,,Slides/drawings.pdf,56,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
@@ -28,18 +28,18 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 27,bench: drive linear motor,fit,carriage of linear motor,MGN9C carriage,1,rail bar of linear motor,,,,,,,,,,,,,,,,2.0,
 28,bench: drive linear motor,fit,gearbox of linear motor,MGL17-G5,1,rail bar of linear motor,,,,,,,,,,,,,,,,2.0,5:1
 29,bench: drive linear motor,glue in,reducing bush of linear motor,H-Assembly-jig_Y2_linear_motor_reducing_bush_1,1,rail bar of linear motor,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.00,,Stages/drives.pdf,177,5.0,"steel, 8 to 10 mm, 12 long, slit 0.5 mm"
-30,bench: drive linear motor,fit,motor of linear motor,CS-42 (42CME06),1,rail bar of linear motor,,,,,,,,,,,,,,Motors/README.md,,2.0,
+30,bench: drive linear motor,fit,motor of linear motor,own M42,1,rail bar of linear motor,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
 31,bench: drive linear motor,fit,rack of linear motor,H-Assembly-jig_Y2_linear_motor_rack,1,rail bar of linear motor,,,,,,,,,,,,0.12,,Stages/drives.pdf,175,3.0,"module 1 rack, cut to length, mounting holes drilled"
 32,bench: drive linear motor,fit,rack of linear motor,CALB-C2-JQ-1.0-500-GA,1,rail bar of linear motor,,,,,,,,,,,,,,,,2.0,"module 1, cut to 124 mm, own mounting holes"
 33,bench: drive linear motor,fit,pinion of linear motor,CCLD-S1W-DF-1.0-20-B10-B10,1,rail bar of linear motor,,,,,,,,,,,,,,,,2.0,"20 teeth, 10 mm bore"
-34,MGN9,screw together,rail bar of linear motor,,,MGN9,,,7 x M3x8,7,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,2.4,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
+34,MGN9,screw together,rail bar of linear motor,,,MGN9,,,7 x M3x8,7,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,2.4,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar, with screws of class 12.9"
 35,bench: drive linear motor,drive complete,drive linear motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-36,bench: drive servo guide-120,lay down,whole actuator of servo guide-120,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
+36,bench: drive servo guide-120,lay down,whole actuator of servo guide-120,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
 37,bench: drive servo guide-120,fit,slider jaw-120 of servo guide-120,H-Assembly-jig_Y3_servo_guide-120_slider_jaw-120,1,whole actuator of servo guide-120,,,,,,,,,,,,0.09,,Slides/drawings.pdf,68,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 38,bench: drive servo guide-120,fit,housing of servo guide-120,H-Assembly-jig_Y3_servo_guide-120_housing,1,whole actuator of servo guide-120,,,,,,,,,,,,0.06,,Slides/drawings.pdf,67,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 39,bench: drive servo guide-120,fit,saddle of servo guide-120,H-Assembly-jig_Y3_servo_guide-120_saddle,1,whole actuator of servo guide-120,,,,,,,,,,,,0.00,,Slides/drawings.pdf,69,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
 40,bench: drive servo guide-120,drive complete,drive servo guide-120,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-41,bench: drive servo guide120,lay down,whole actuator of servo guide120,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
+41,bench: drive servo guide120,lay down,whole actuator of servo guide120,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
 42,bench: drive servo guide120,fit,slider jaw120 of servo guide120,H-Assembly-jig_Y4_servo_guide120_slider_jaw120,1,whole actuator of servo guide120,,,,,,,,,,,,0.09,,Slides/drawings.pdf,80,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 43,bench: drive servo guide120,fit,housing of servo guide120,H-Assembly-jig_Y4_servo_guide120_housing,1,whole actuator of servo guide120,,,,,,,,,,,,0.06,,Slides/drawings.pdf,79,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 44,bench: drive servo guide120,fit,saddle of servo guide120,H-Assembly-jig_Y4_servo_guide120_saddle,1,whole actuator of servo guide120,,,,,,,,,,,,0.00,,Slides/drawings.pdf,81,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
@@ -47,14 +47,14 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 46,bench: small parts of the actuators,screw together,M3x10,M3x10,6,bench: small parts of the actuators,,,6 x M3x10,6,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,2.1,
 47,bench: small parts of the actuators,screw together,M3x8 countersunk,M3x8 countersunk,2,bench: small parts of the actuators,,,2 x M3x8 countersunk,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.7,
 48,bench: small parts of the actuators,screw together,grub screw M3x4,grub screw M3x4,3,bench: small parts of the actuators,,,3 x grub screw M3x4,3,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,1.0,
-49,bench: unit H-Assembly-jig_R7_-25,lay down,motor of feed spindle-25,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-50,bench: unit H-Assembly-jig_R7_-25,fit,plate,units_H-Assembly-jig_R7_-25_plate,1,motor of feed spindle-25,,,,,,,,,,,,0.16,,Units/units.pdf,46,3.0,
-51,bench: unit H-Assembly-jig_R7_-25,fit,spindle,units_H-Assembly-jig_R7_-25_spindle,1,motor of feed spindle-25,,,,,,,,,,,,0.03,,Units/units.pdf,43,3.0,
-52,bench: unit H-Assembly-jig_R7_-25,fit,body,units_H-Assembly-jig_R7_-25_body,1,motor of feed spindle-25,,,,,,,,,,,,0.03,,Units/units.pdf,40,3.0,
-53,bench: unit H-Assembly-jig_R7_-25,fit,home flag,units_H-Assembly-jig_R7_-25_home_flag,1,motor of feed spindle-25,,,,,,,,,,,,0.01,,Units/units.pdf,,3.0,
-54,bench: unit H-Assembly-jig_R7_-25,fit,sleeve 2,units_H-Assembly-jig_R7_-25_sleeve_2,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,44,3.0,
-55,bench: unit H-Assembly-jig_R7_-25,fit,sleeve,units_H-Assembly-jig_R7_-25_sleeve,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,42,3.0,
-56,bench: unit H-Assembly-jig_R7_-25,fit,spacer,units_H-Assembly-jig_R7_-25_spacer,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,41,3.0,
+49,bench: unit H-Assembly-jig_R7_-25,lay down,motor of feed spindle-25,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
+50,bench: unit H-Assembly-jig_R7_-25,fit,plate,units_H-Assembly-jig_R7_-25_plate,1,motor of feed spindle-25,,,,,,,,,,,,0.16,,Units/units.pdf,49,3.0,
+51,bench: unit H-Assembly-jig_R7_-25,fit,spindle,units_H-Assembly-jig_R7_-25_spindle,1,motor of feed spindle-25,,,,,,,,,,,,0.03,,Units/units.pdf,46,3.0,
+52,bench: unit H-Assembly-jig_R7_-25,fit,body,units_H-Assembly-jig_R7_-25_body,1,motor of feed spindle-25,,,,,,,,,,,,0.03,,Units/units.pdf,43,3.0,
+53,bench: unit H-Assembly-jig_R7_-25,fit,home flag,units_H-Assembly-jig_R7_-25_home_flag,1,motor of feed spindle-25,,,,,,,,,,,,0.01,,Units/units.pdf,48,3.0,
+54,bench: unit H-Assembly-jig_R7_-25,fit,sleeve 2,units_H-Assembly-jig_R7_-25_sleeve_2,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,47,3.0,
+55,bench: unit H-Assembly-jig_R7_-25,fit,sleeve,units_H-Assembly-jig_R7_-25_sleeve,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,45,3.0,
+56,bench: unit H-Assembly-jig_R7_-25,fit,spacer,units_H-Assembly-jig_R7_-25_spacer,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,44,3.0,
 57,bench: unit H-Assembly-jig_R7_-25,fit,bearing MR128,bearing MR128,2,motor of feed spindle-25,,,,,,,,,,,,,,,,2.0,
 58,bench: unit H-Assembly-jig_R7_-25,fit,"pulley S3M 40T, belt 10 mm, bore 8","pulley S3M 40T, belt 10 mm, bore 8",1,motor of feed spindle-25,,,,,,,,,,,,,,,,2.0,
 59,bench: unit H-Assembly-jig_R7_-25,fit,"pulley S3M 20T, belt 10 mm, bore 5","pulley S3M 20T, belt 10 mm, bore 5",1,motor of feed spindle-25,,,,,,,,,,,,,,,,2.0,
@@ -65,13 +65,13 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 64,bench: unit H-Assembly-jig_R7_-25,screw together,M3x12,M3x12,4,bench: unit H-Assembly-jig_R7_-25,,,4 x M3x12,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
 65,bench: unit H-Assembly-jig_R7_-25,screw together,M3x30,M3x30,4,bench: unit H-Assembly-jig_R7_-25,,,4 x M3x30,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
 66,bench: unit H-Assembly-jig_R7_-25,unit complete,unit H-Assembly-jig_R7_-25,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-67,bench: unit H-Assembly-jig_R7_25,lay down,motor of feed spindle25,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-68,bench: unit H-Assembly-jig_R7_25,fit,spindle,units_H-Assembly-jig_R7_25_spindle,1,motor of feed spindle25,,,,,,,,,,,,0.03,,Units/units.pdf,50,3.0,
-69,bench: unit H-Assembly-jig_R7_25,fit,body,units_H-Assembly-jig_R7_25_body,1,motor of feed spindle25,,,,,,,,,,,,0.03,,Units/units.pdf,47,3.0,
-70,bench: unit H-Assembly-jig_R7_25,fit,home flag,units_H-Assembly-jig_R7_25_home_flag,1,motor of feed spindle25,,,,,,,,,,,,0.01,,Units/units.pdf,,3.0,
-71,bench: unit H-Assembly-jig_R7_25,fit,sleeve 2,units_H-Assembly-jig_R7_25_sleeve_2,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,51,3.0,
-72,bench: unit H-Assembly-jig_R7_25,fit,sleeve,units_H-Assembly-jig_R7_25_sleeve,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,49,3.0,
-73,bench: unit H-Assembly-jig_R7_25,fit,spacer,units_H-Assembly-jig_R7_25_spacer,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,48,3.0,
+67,bench: unit H-Assembly-jig_R7_25,lay down,motor of feed spindle25,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
+68,bench: unit H-Assembly-jig_R7_25,fit,spindle,units_H-Assembly-jig_R7_25_spindle,1,motor of feed spindle25,,,,,,,,,,,,0.03,,Units/units.pdf,53,3.0,
+69,bench: unit H-Assembly-jig_R7_25,fit,body,units_H-Assembly-jig_R7_25_body,1,motor of feed spindle25,,,,,,,,,,,,0.03,,Units/units.pdf,50,3.0,
+70,bench: unit H-Assembly-jig_R7_25,fit,home flag,units_H-Assembly-jig_R7_25_home_flag,1,motor of feed spindle25,,,,,,,,,,,,0.01,,Units/units.pdf,55,3.0,
+71,bench: unit H-Assembly-jig_R7_25,fit,sleeve 2,units_H-Assembly-jig_R7_25_sleeve_2,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,54,3.0,
+72,bench: unit H-Assembly-jig_R7_25,fit,sleeve,units_H-Assembly-jig_R7_25_sleeve,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,52,3.0,
+73,bench: unit H-Assembly-jig_R7_25,fit,spacer,units_H-Assembly-jig_R7_25_spacer,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,51,3.0,
 74,bench: unit H-Assembly-jig_R7_25,fit,bearing MR128,bearing MR128,2,motor of feed spindle25,,,,,,,,,,,,,,,,2.0,
 75,bench: unit H-Assembly-jig_R7_25,fit,"pulley S3M 40T, belt 10 mm, bore 8","pulley S3M 40T, belt 10 mm, bore 8",1,motor of feed spindle25,,,,,,,,,,,,,,,,2.0,
 76,bench: unit H-Assembly-jig_R7_25,fit,"pulley S3M 20T, belt 10 mm, bore 5","pulley S3M 20T, belt 10 mm, bore 5",1,motor of feed spindle25,,,,,,,,,,,,,,,,2.0,
@@ -135,5 +135,5 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 134,tools and test pieces,lay in,keyed splice,H-Assembly-jig_022,1,,,,,,,,,,,,,0.10,,Machines/H-Assembly-jig/drawings.pdf,10,3.0,not fastened to the machine
 135,tools and test pieces,lay in,captive M3 head-25,H-Assembly-jig_023,1,,,,,,,,,,,,,0.00,,Machines/H-Assembly-jig/drawings.pdf,11,3.0,not fastened to the machine
 136,tools and test pieces,lay in,captive M3 head25,H-Assembly-jig_024,1,,,,,,,,,,,,,0.00,,Machines/H-Assembly-jig/drawings.pdf,11,3.0,not fastened to the machine
-137,tools and test pieces,lay in,jig J03,Jigs_J03,1,,,,,,,,,,,,,,,Programs/jigs.pdf,,2.0,"stays with the machine, not fastened"
+137,tools and test pieces,lay in,jig J03,Jigs_J03,1,,,,,,,,,,,,,,,Programs/jigs.pdf,3,2.0,"stays with the machine, not fastened"
 138,wiring,run and connect the wires,H-Assembly-jig,,,,,,,,,,,,,,,,,Machines/H-Assembly-jig/schematic.pdf,1,0,wire by wire after Machines/H-Assembly-jig/wires.csv. Pull and prove each one

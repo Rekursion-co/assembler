@@ -174,6 +174,7 @@ material,EN 1.4310 spring strip,list,merchant for this material,EN 10151 1.4310 
 material,film|ceramic,list,merchant for this material,see list,sizes and pieces in the list,Parts/cut_list.csv,,page,,
 material,steel,list,merchant for this material,EN 10277 S235JR+C or C45+C bright steel,sizes and pieces in the list,Parts/cut_list.csv,,page,,
 material,printed holders|plastic,list,any,"ISO/ASTM 52900 filament PETG and ASA, 1.75 mm",printed here; weights of all pieces in the list,Holders/holders.csv Slides/slides.csv,,page,,
+material,ISO 4762 M3 ?x ?(8|10),standard,any screw shop,ISO 4762,"M3 x \1, property class 12.9 only, no stainless: the bars of the rails take 1.86 Nm, by the box",Machines,,page,,
 material,(ISO \d+(?:-\d)?|DIN \d+) M([\d.]+) ?x ?([\d.]+),standard,any screw shop,\1,"M\2 x \3, property class 12.9 or stainless A2-70, by the box",Machines,,page,,
 slides,"M(\d[\d.]*) ?x ?(\d+)(?: +|, )?(?:with .*|, stainless.*|stainless)?",standard,any screw shop,ISO 4762,"M\1 x \2, stainless A2-70, with the nuts or caps named in the line",,,page,,
 slides,M(\d[\d.]*)x(\d+) countersunk(.*),standard,any screw shop,ISO 10642,"M\1 x \2 countersunk with hexagon socket\3, class 10.9 or A2",,,page,,

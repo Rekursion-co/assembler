@@ -6,11 +6,11 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,827 lines, **US$147,746** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,827 lines, **US$147,563** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Not in this price | The workshop, US$65,136, the first fill of materials, US$1,215, both on the order list, and the work of people |
 | Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 103 places in the cabinets are empty |
 | Before the clock | 2027-01-26 to 2027-09-08: trials, workshop, frame, guard, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
-| Days on the clock | 26.1 in 19 of 20 simulated runs with 4 people, 20.8 without any fault. The days in which cells and people inside the guard would meet are counted twice |
+| Days on the clock | 26.2 in 19 of 20 simulated runs with 4 people, 20.7 without any fault. The days in which cells and people inside the guard would meet are counted twice |
 | Cables and cabinets | 124 and 101 hours of work, assumed minutes in design/inputs/first_hours.csv |
 
 ## From an empty hall to a running line
@@ -38,7 +38,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 - **Empty places.** 25 places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.
 - **The trials come before the cells.** 88 lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P35, for about US$4,152. US$2,030 of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: Motors 2027-02-22, Mill 2027-03-05, Lathe 2027-03-11, Gauge 2027-03-25. Who sets `cells_before_trials` in design/inputs/first_hours.csv to yes orders the cells on 2027-01-11: the clock then starts on 2027-09-06 and not on 2027-09-13, but a trial that fails costs parts that nobody needs. The owner decides.
 - **Parts that leave the workshop.** No cutter of ours finishes 20 parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire. 1 of them is plastic, which no wire cuts: the mill cell cuts it and a person squares its corners. Nobody has quoted yet.
-- **Parts for the used mills.** The mill cell leaves 632 parts that a person clamps on a used mill: 214 h at the machine by calculation, and they are in the days above. The reasons met most often: 431 x too big, 65 x no place for the clamps, 38 x too thin to be turned over, 31 x needs more metal along two axes. [used_mill.csv](Making/used_mill.csv) says why each part leaves the cell, which mill makes it and how it is held.
+- **Parts for the used mills.** The mill cell leaves 633 parts that a person clamps on a used mill: 202 h at the machine by calculation, and they are in the days above. The reasons met most often: 432 x too big, 65 x no place for the clamps, 38 x too thin to be turned over, 31 x needs more metal along two axes. [used_mill.csv](Making/used_mill.csv) says why each part leaves the cell, which mill makes it and how it is held.
 - **No used lathe.** The lathe cell takes its place, and a bench lathe turns what the cell cannot: 82 parts of the line, and the turned parts of the four cells. It is on the list of the workshop, with a hand folder for the housings. If trial P21 or P22 fails, [the list of the whole line](../Parts/to_order.csv) has a used one.
 - **Our own boards have other plugs than the bought ones.** 17 drives are our D4: [connections.csv](Electrical/connections.csv) names plug and pins, and says so in the last column. The rails carry our R1 ([rails.csv](Electrical/rails.csv)), and [own_sensors.csv](Electrical/own_sensors.csv) says where each core of our gap sensors and light gates goes. `--check` compares every end with the board that is bought.
 - **The drives are on a ring.** The network goes from the computer over all 44 drives and back to its second port, so one open cable stops nothing. [leads.csv](Electrical/leads.csv) has every lead with its length, its way and the number for both ends, [dark.csv](Electrical/dark.csv) says what one breaker or one drive takes away. `python ring.py` in `design/Control` is the test with a person.

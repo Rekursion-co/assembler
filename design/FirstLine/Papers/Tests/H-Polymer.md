@@ -2,11 +2,11 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Limits come from the design data. Empty means: not tested. The same lines stand in [tests.csv](tests.csv).
 
-46.46 kg, 7 axes, 79 screws, 42 steps to build. [Text](../../../Machines/H-Polymer/README.md), [drawings](../../../Machines/H-Polymer/drawings.pdf), [wires](../../../Machines/H-Polymer/wires.csv).
+43.18 kg, 7 axes, 77 screws, 42 steps to build. [Text](../../../Machines/H-Polymer/README.md), [drawings](../../../Machines/H-Polymer/drawings.pdf), [wires](../../../Machines/H-Polymer/wires.csv).
 
 | No | Group | What | Limit | Tool | Result | Name | Date |
 |---|---|---|---|---|---|---|---|
-| 1 | Before power | Parts measured, sizes of Parts/inspection.csv and Machines/H-Polymer/drawings.pdf | inside the limits of the sheet, 28 sizes | as the sheet says |  |  |  |
+| 1 | Before power | Parts measured, sizes of Parts/inspection.csv and Machines/H-Polymer/drawings.pdf | inside the limits of the sheet, 29 sizes | as the sheet says |  |  |  |
 | 2 | Before power | All screws with their torque, thread lock where the list says so, a mark of paint on each | complete | torque screwdriver |  |  |  |
 | 3 | Before power | Every plug against the list of wires, core by core | no wrong core, no loose one | continuity tester |  |  |  |
 | 4 | Before power | Protective conductor from each metal part to the earth bar | below 0.1 ohm | low ohm tester |  |  |  |

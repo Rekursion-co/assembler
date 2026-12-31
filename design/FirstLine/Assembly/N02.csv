@@ -2,53 +2,44 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 1,bench: sensors,sensor into its holder,holder G1-G1,G1-G1,1,holder G1-G1,,,,,,,,,,,,0.05,,../electronics/G1/holders/holders.pdf,1,3.0,"own sensor head, see its README"
 2,bench: sensors,sensor into its holder,holder G1-G2,G1-G2,1,holder G1-G2,,,,,,,,,,,,0.05,,../electronics/G1/holders/holders.pdf,2,3.0,"own sensor head, see its README"
 3,bench: sensors,sensor into its holder,holder G1-G3,G1-G3,1,holder G1-G3,,,,,,,,,,,,0.05,,../electronics/G1/holders/holders.pdf,3,3.0,"own sensor head, see its README"
-4,bench: sensors,sensor into its holder,holder H127 of Dock code,H127,1,Dock code,,,,,,,,,,,,0.00,,Holders/shapes.json,H127,3.0,bore 2
-5,bench: sensors,sensor into its holder,holder H128 of Left seat switch,H128,1,Left seat switch,,,,,,,,,,,,0.00,,Holders/shapes.json,H128,3.0,bore 1 thread 1
-6,bench: sensors,sensor into its holder,holder H129 of Lock prox,H129,1,Lock prox,,,,,,,,,,,,0.00,,Holders/shapes.json,H129,3.0,sunk 1
-7,bench: sensors,sensor into its holder,holder H130 of Rear seat switch,H130,1,Rear seat switch,,,,,,,,,,,,0.00,,Holders/shapes.json,H130,3.0,bore 1 thread 1
-8,bench: sensors,sensor into its holder,holder H131 of Release prox,H131,1,Release prox,,,,,,,,,,,,0.00,,Holders/shapes.json,H131,3.0,sunk 1
-9,bench: sensors,sensor into its holder,holder H132 of Right seat switch,H132,1,Right seat switch,,,,,,,,,,,,0.00,,Holders/shapes.json,H132,3.0,bore 1 thread 1
-10,bench: sensors,sensor into its holder,holder H133 of Spring return push solenoid,H133,1,Spring return push solenoid,,,,,,,,,,,,0.02,,Holders/shapes.json,H133,3.0,sunk 2
+4,bench: sensors,sensor into its holder,holder H124 of Beam receiver,H124,1,Beam receiver,,,,,,,,,,,,0.01,,Holders/holders.pdf,115,3.0,sunk 1
+5,bench: sensors,sensor into its holder,holder H127 of Left seat switch,H127,1,Left seat switch,,,,,,,,,,,,0.00,,Holders/holders.pdf,118,3.0,bore 1 thread 1
+6,bench: sensors,sensor into its holder,holder H128 of Lock prox,H128,1,Lock prox,,,,,,,,,,,,0.00,,Holders/holders.pdf,119,3.0,sunk 1
+7,bench: sensors,sensor into its holder,holder H129 of Rear seat switch,H129,1,Rear seat switch,,,,,,,,,,,,0.00,,Holders/holders.pdf,120,3.0,bore 1 thread 1
+8,bench: sensors,sensor into its holder,holder H130 of Release prox,H130,1,Release prox,,,,,,,,,,,,0.00,,Holders/holders.pdf,121,3.0,sunk 1
+9,bench: sensors,sensor into its holder,holder H131 of Right seat switch,H131,1,Right seat switch,,,,,,,,,,,,0.00,,Holders/holders.pdf,122,3.0,bore 1 thread 1
+10,bench: sensors,sensor into its holder,holder H132 of Spring return push solenoid,H132,1,Spring return push solenoid,,,,,,,,,,,,0.02,,Holders/holders.pdf,123,3.0,sunk 2
 11,machine,lay down,West wing,N02_014,1,,,,,,,,,,,,,0.19,,Machines/N02/drawings.pdf,10,3.0,
 12,machine,press in,West socket,N02_020,1,West wing,,above,,,joint N02-E021,,,,,,,0.02,,Machines/N02/drawings.pdf,12,5.0,press spigot
-13,machine,put in place,Left seat switch,D2MQ-1,1,West wing,,above,,,,,,,,,,,,,,2.0,
-14,machine,lay down,Rear pad,N02_016,1,,,,,,,,,,,,,0.03,,Machines/N02/drawings.pdf,11,3.0,
-15,machine,put in place,Rear seat switch,D2MQ-1,1,Rear pad,,above,,,,,,,,,,,,,,2.0,
-16,machine,lay down,East wing,N02_015,1,,,,,,,,,,,,,0.19,,Machines/N02/drawings.pdf,10,3.0,
-17,machine,put in place,Right seat switch,D2MQ-1,1,East wing,,above,,,,,,,,,,,,,,2.0,
-18,machine,press in,East socket,N02_021,1,East wing,,above,,,joint N02-E022,,,,,,,0.02,,Machines/N02/drawings.pdf,13,5.0,press spigot
-19,machine,lay down,Foot plate,N02_001,1,,,,,,,,,,,,,2.43,,Machines/N02/drawings.pdf,1,3.0,
-20,machine,put in place,Beam receiver,EX-19B-PN,0,Foot plate,,above,,,,,,,,,,0.01,,,,3.0,
-21,machine,put in place,Beam sender,EX-19B-PN,0,Foot plate,,above,,,,,,,,,,0.01,,,,3.0,
-22,machine,put in place,Dock code,D2MQ-1,4,Foot plate,,above,,,,,,,,,,0.01,,,,3.0,
-23,machine,put in place,Release prox,D2MQ-1,1,Foot plate,,above,,,,,,,,,,,,,,2.0,
-24,machine,put in place,Lock prox,D2MQ-1,1,Foot plate,,above,,,,,,,,,,,,,,2.0,
-25,machine,screw on,Guide foot,N02_003,1,Foot plate,,above,2 x M4x20,2,brackets 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.01,,Machines/N02/drawings.pdf,3,1.7,
-26,machine,screw on,Guide base,N02_004,1,Guide foot,,above,1 x M5x16,1,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.6,,,,0.01,,Machines/N02/drawings.pdf,4,1.4,
-27,machine,screw on,West rib,N02_011,1,Foot plate,,above,2 x M4x20,2,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.51,,Machines/N02/drawings.pdf,7,1.7,
-28,machine,screw on,East rib,N02_012,1,Foot plate,,above,2 x M4x20,2,brackets 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.51,,Machines/N02/drawings.pdf,8,1.7,
-29,machine,screw on,Guide cap,N02_010,1,Guide base,,above,1 x M2.5x12,1,brackets 5,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N02/drawings.pdf,6,0.5,
-30,machine,more screws,Guide right,,,Guide cap,,,1 x M2.5x12,1,brackets 6,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,,,0.5,
-31,machine,screw on,Sole plate,N02_029,1,Foot plate,,the front,14 x M4x10,14,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,3.28,,Machines/N02/drawings.pdf,17,5.9,
-32,machine,screw on,West wing,,,West rib,"Left seat switch, West socket",above,3 x M4x16,3,brackets 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.21,,,,2.0,
-33,machine,screw on,East wing,,,East rib,"East socket, Right seat switch",above,3 x M4x16,3,brackets 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.21,,,,2.0,
-34,machine,lay down,Latch arm,N02_027,1,,,,,,,,,,,,,0.06,,Machines/N02/drawings.pdf,15,3.0,
-35,machine,screw on,Plunger,N02_006,1,Latch arm,,above,1 x M2.5x6,1,brackets 10,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.03,,Machines/N02/drawings.pdf,5,1.5,
-36,machine,screw on,Rear bridge,N02_013,1,West rib,,above,2 x M4x20,2,brackets 11,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.17,,Machines/N02/drawings.pdf,9,1.7,
-37,machine,more screws,East rib,,,Rear bridge,,,2 x M4x20,2,brackets 12,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-38,machine,screw on,Latch mount,N02_002,1,Foot plate,,above,4 x M4x20,4,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.05,,Machines/N02/drawings.pdf,2,2.4,
-39,machine,put in place,Spring return push solenoid,ITS-LS2924B-D-24VDC,1,Latch mount,,above,,,,,,,,,,0.05,,,,3.0,
-40,machine,screw on,Rear pad,,,Rear bridge,Rear seat switch,above,2 x M4x16,2,brackets 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.03,,,,1.7,
-41,machine,screw on,Keeper tongue,N02_028,1,Latch arm,,above,1 x M2.5x8,1,brackets 15,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.01,,Machines/N02/drawings.pdf,16,1.5,
-42,machine,screw on,Rear button,N02_024,1,Rear seat switch,,above,1 x M3x6,1,brackets 16,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.59,,,,,,Machines/N02/drawings.pdf,14,0.3,
-43,machine,screw on,Left button,N02_022,1,Left seat switch,,above,1 x M3x6,1,brackets 17,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.59,,,,,,Machines/N02/drawings.pdf,14,0.3,
-44,machine,screw on,Right button,N02_023,1,Right seat switch,,above,1 x M3x6,1,brackets 18,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.59,,,,,,Machines/N02/drawings.pdf,14,0.3,
-45,machine,more screws,Foot plate,,,Beam receiver,,,1 x M4x10,1,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-46,machine,more screws,Foot plate,,,Beam sender,,,1 x M4x10,1,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-47,machine,more screws,Foot plate,,,Dock code,,,2 x M2.5x8,2,not in brackets.csv 2,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,1.0,brackets.csv has no row for these screws
-48,machine,more screws,East wing,,,Right seat switch,,,1 x M4x10,1,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-49,machine,more screws,Foot plate,,,Lock prox,,,1 x M2.5x8,1,not in brackets.csv 4,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,0.5,brackets.csv has no row for these screws
-50,machine,more screws,Foot plate,,,Release prox,,,1 x M2.5x8,1,not in brackets.csv 5,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,0.5,brackets.csv has no row for these screws
-51,machine,more screws,Latch mount,,,Spring return push solenoid,,,2 x M4x10,2,not in brackets.csv 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-52,machine,more screws,West wing,,,Left seat switch,,,1 x M4x10,1,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-53,machine,more screws,Rear pad,,,Rear seat switch,,,1 x M4x10,1,not in brackets.csv 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
+13,machine,lay down,East wing,N02_015,1,,,,,,,,,,,,,0.19,,Machines/N02/drawings.pdf,10,3.0,
+14,machine,press in,East socket,N02_021,1,East wing,,above,,,joint N02-E022,,,,,,,0.02,,Machines/N02/drawings.pdf,13,5.0,press spigot
+15,machine,lay down,Foot plate,N02_001,1,,,,,,,,,,,,,2.43,,Machines/N02/drawings.pdf,1,3.0,
+16,machine,screw on,Guide foot,N02_003,1,Foot plate,,above,2 x M4x20,2,brackets 1,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.01,,Machines/N02/drawings.pdf,3,1.7,"parts of the machine: joints.csv, screws.csv"
+17,machine,screw on,Guide base,N02_004,1,Guide foot,,above,1 x M5x16,1,brackets 2,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.6,,,,0.01,,Machines/N02/drawings.pdf,4,1.4,"parts of the machine: joints.csv, screws.csv"
+18,machine,screw on,West rib,N02_011,1,Foot plate,,above,2 x M4x20,2,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.51,,Machines/N02/drawings.pdf,7,1.7,"parts of the machine: joints.csv, screws.csv"
+19,machine,screw on,East rib,N02_012,1,Foot plate,,above,2 x M4x20,2,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.51,,Machines/N02/drawings.pdf,8,1.7,"parts of the machine: joints.csv, screws.csv"
+20,machine,screw on,Guide cap,N02_010,1,Guide base,,above,1 x M2.5x12,1,brackets 5,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N02/drawings.pdf,6,0.5,"parts of the machine: joints.csv, screws.csv"
+21,machine,more screws,Guide right,,,Guide cap,,,1 x M2.5x12,1,brackets 6,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,,,0.5,"parts of the machine: joints.csv, screws.csv"
+22,machine,screw on,Latch mount,N02_002,1,Foot plate,,above,4 x M4x20,4,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.05,,Machines/N02/drawings.pdf,2,2.4,"parts of the machine: joints.csv, screws.csv"
+23,machine,lay down,Rear pad,N02_016,1,,,,,,,,,,,,,0.03,,Machines/N02/drawings.pdf,11,3.0,
+24,machine,screw on,Rear seat switch,D2MQ-1,1,Rear pad,,above,1 x M4x10,1,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+25,machine,screw on,Left seat switch,D2MQ-1,1,West wing,,above,1 x M4x10,1,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+26,machine,screw on,Right seat switch,D2MQ-1,1,East wing,,above,1 x M4x10,1,brackets 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+27,machine,screw on,Sole plate,N02_029,1,Foot plate,,the front,14 x M4x10,14,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,3.28,,Machines/N02/drawings.pdf,17,5.9,"parts of the machine: joints.csv, screws.csv"
+28,machine,screw on,West wing,,,West rib,"Left seat switch, West socket",above,3 x M4x16,3,brackets 12,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.21,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+29,machine,screw on,East wing,,,East rib,"East socket, Right seat switch",above,3 x M4x16,3,brackets 13,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.21,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+30,machine,lay down,Latch arm,N02_027,1,,,,,,,,,,,,,0.06,,Machines/N02/drawings.pdf,15,3.0,
+31,machine,screw on,Plunger,N02_006,1,Latch arm,,above,1 x M2.5x6,1,brackets 14,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.03,,Machines/N02/drawings.pdf,5,1.5,"parts of the machine: joints.csv, screws.csv"
+32,machine,screw on,Rear bridge,N02_013,1,West rib,,above,2 x M4x20,2,brackets 15,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.17,,Machines/N02/drawings.pdf,9,1.7,"parts of the machine: joints.csv, screws.csv"
+33,machine,more screws,East rib,,,Rear bridge,,,2 x M4x20,2,brackets 16,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+34,machine,screw on,Rear pad,,,Rear bridge,Rear seat switch,above,2 x M4x16,2,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+35,machine,screw on,Spring return push solenoid,ITS-LS2924B-D-24VDC,1,Latch mount,,above,2 x M4x10,2,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.06,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+36,machine,screw on,Keeper tongue,N02_028,1,Latch arm,,above,1 x M2.5x8,1,brackets 19,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.01,,Machines/N02/drawings.pdf,16,1.5,"parts of the machine: joints.csv, screws.csv"
+37,machine,screw on,Beam sender,EX-19B-PN,0,Foot plate,,above,1 x M4x10,1,brackets 20,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.01,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+38,machine,screw on,Beam receiver,EX-19B-PN,0,Foot plate,,above,1 x M4x10,1,brackets 21,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.02,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+39,machine,screw on,Dock code,D2MQ-1,4,Foot plate,,above,2 x M2.5x8,2,brackets 22,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,1.0,"parts of the machine: joints.csv, screws.csv"
+40,machine,screw on,Rear button,N02_024,1,Rear seat switch,,above,1 x M3x6,1,brackets 23,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.59,,,,,,Machines/N02/drawings.pdf,14,0.3,"parts of the machine: joints.csv, screws.csv"
+41,machine,screw on,Left button,N02_022,1,Left seat switch,,above,1 x M3x6,1,brackets 24,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.59,,,,,,Machines/N02/drawings.pdf,14,0.3,"parts of the machine: joints.csv, screws.csv"
+42,machine,screw on,Right button,N02_023,1,Right seat switch,,above,1 x M3x6,1,brackets 25,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.59,,,,,,Machines/N02/drawings.pdf,14,0.3,"parts of the machine: joints.csv, screws.csv"
+43,machine,screw on,Lock prox,D2MQ-1,1,Foot plate,,above,1 x M2.5x8,1,brackets 26,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,0.5,"parts of the machine: joints.csv, screws.csv"
+44,machine,screw on,Release prox,D2MQ-1,1,Foot plate,,above,1 x M2.5x8,1,brackets 27,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,0.5,"parts of the machine: joints.csv, screws.csv"

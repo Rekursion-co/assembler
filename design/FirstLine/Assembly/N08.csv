@@ -1,20 +1,20 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H149 of electropermanent coupler with seat sensor,H149,1,electropermanent coupler with seat sensor,,,,,,,,,,,,0.02,,Holders/holders.pdf,140,3.0,bore 2
-2,bench: sensors,sensor into its holder,holder H150 of fiducial camera,H150,1,fiducial camera,,,,,,,,,,,,0.03,,Holders/holders.pdf,141,3.0,bonded or clamped with its part
-3,bench: sensors,sensor into its holder,holder H151 of uplook,H151,1,uplook,,,,,,,,,,,,0.01,,Holders/holders.pdf,142,3.0,bond 1
+1,bench: sensors,sensor into its holder,holder H148 of electropermanent coupler with seat sensor,H148,1,electropermanent coupler with seat sensor,,,,,,,,,,,,0.02,,Holders/holders.pdf,139,3.0,bore 2
+2,bench: sensors,sensor into its holder,holder H149 of fiducial camera,H149,1,fiducial camera,,,,,,,,,,,,0.03,,Holders/holders.pdf,140,3.0,bonded or clamped with its part
+3,bench: sensors,sensor into its holder,holder H150 of uplook,H150,1,uplook,,,,,,,,,,,,0.01,,Holders/holders.pdf,141,3.0,bond 1
 4,bench: drive X linear motor,lay down,linear unit of X linear motor,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 5,bench: drive X linear motor,fit,motor plate of X linear motor,"flange for a 42 mm step motor, comes with the unit",1,linear unit of X linear motor,,,,,,,,,,,,,,,,2.0,name this flange in the order
-6,bench: drive X linear motor,fit,motor of X linear motor,CS-42 (42CME06),1,linear unit of X linear motor,,,,,,,,,,,,,,Motors/README.md,,2.0,
+6,bench: drive X linear motor,fit,motor of X linear motor,own M42,1,linear unit of X linear motor,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
 7,bench: drive X linear motor,fit,coupling of X linear motor,CXJH-C-D25-d5-e8,1,linear unit of X linear motor,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 8,bench: drive X linear motor,drive complete,drive X linear motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 9,bench: drive Y linear motor-1,lay down,linear unit of Y linear motor-1,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 10,bench: drive Y linear motor-1,fit,motor plate of Y linear motor-1,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Y linear motor-1,,,,,,,,,,,,,,,,2.0,name this flange in the order
-11,bench: drive Y linear motor-1,fit,motor of Y linear motor-1,CS-42 (42CME06),1,linear unit of Y linear motor-1,,,,,,,,,,,,,,Motors/README.md,,2.0,
+11,bench: drive Y linear motor-1,fit,motor of Y linear motor-1,own M42,1,linear unit of Y linear motor-1,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
 12,bench: drive Y linear motor-1,fit,coupling of Y linear motor-1,CXJH-C-D25-d5-e8,1,linear unit of Y linear motor-1,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 13,bench: drive Y linear motor-1,drive complete,drive Y linear motor-1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 14,bench: drive Y linear motor1,lay down,linear unit of Y linear motor1,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 15,bench: drive Y linear motor1,fit,motor plate of Y linear motor1,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Y linear motor1,,,,,,,,,,,,,,,,2.0,name this flange in the order
-16,bench: drive Y linear motor1,fit,motor of Y linear motor1,CS-42 (42CME06),1,linear unit of Y linear motor1,,,,,,,,,,,,,,Motors/README.md,,2.0,
+16,bench: drive Y linear motor1,fit,motor of Y linear motor1,own M42,1,linear unit of Y linear motor1,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
 17,bench: drive Y linear motor1,fit,coupling of Y linear motor1,CXJH-C-D25-d5-e8,1,linear unit of Y linear motor1,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 18,bench: drive Y linear motor1,drive complete,drive Y linear motor1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 19,bench: drive Z servo,lay down,whole actuator of Z servo,Actuonix L12-50-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
@@ -27,7 +27,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 26,bench: drive draw servo,glue in,bearing sleeve of draw servo,N08_Y2_draw_servo_bearing_sleeve,1,linear unit of draw servo,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.02,,Stages/drives.pdf,350,5.0,"aluminium, turned: 28 h6 for the motor plate, 28 g6 for the housing of the unit, bore 16 H7 x 14.2 mm for two 688 bearings with a 4.2 mm ring between them. Glued in"
 27,bench: drive draw servo,press in,pulley bearing of draw servo,688ZZ,2,linear unit of draw servo,,,,,,,,,,,,,,,,4.0,"8x16x5 mm, for the pulley shaft"
 28,bench: drive draw servo,fit,pulley shaft of draw servo,N08_Y2_draw_servo_pulley_shaft,1,linear unit of draw servo,,,,,,,,,,,,0.02,,Stages/drives.pdf,353,3.0,"steel, ground rod 8 h6, both ends chamfered. Carries the pulley"
-29,bench: drive draw servo,fit,motor of draw servo,CS-42 (42CME06),1,linear unit of draw servo,,,,,,,,,,,,,,Motors/README.md,,2.0,
+29,bench: drive draw servo,fit,motor of draw servo,own M42,1,linear unit of draw servo,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
 30,bench: drive draw servo,fit,coupling of draw servo,CXJH-C-D19-d8-e8,1,linear unit of draw servo,,,,,,,,,,,,,,,,2.0,pulley shaft 8 mm to screw 8 mm
 31,bench: drive draw servo,fit,pulley of draw servo,CBTH-AH1-S3M100-20-d5,1,linear unit of draw servo,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the motor"
 32,bench: drive draw servo,fit,pulley of draw servo,CBTH-AH1-S3M100-20-d8,1,linear unit of draw servo,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 8 mm bore, on the pulley shaft"
@@ -37,7 +37,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 36,bench: drive draw servo,screw together,small part of draw servo: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive draw servo,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
 37,bench: drive draw servo,screw together,small part of draw servo: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive draw servo,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
 38,bench: drive draw servo,drive complete,drive draw servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-39,bench: drive index peel and waste cassette 7,lay down,whole drive of index peel and waste cassette 7,own M20G,1,,,,,,,,,,,,,,,Motors/made/M20G.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
+39,bench: drive index peel and waste cassette 7,lay down,whole drive of index peel and waste cassette 7,own M20G,1,,,,,,,,,,,,,,,Motors/made/M20G.pdf,,2.0,"from the motor cell, with its board inside"
 40,bench: drive index peel and waste cassette 7,drive complete,drive index peel and waste cassette 7,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 41,bench: small parts of the actuators,lay down,bush 6x10x10,bush 6x10x10,4,,,,,,,,,,,,,,,,,2.0,
 42,bench: small parts of the actuators,fit,pin 6h6x62,pin 6h6x62,2,bush 6x10x10,,,,,,,,,,,,,,,,2.0,
@@ -71,8 +71,8 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 70,bench: unit N08_F6,screw together,M4x12,M4x12,2,bench: unit N08_F6,,,2 x M4x12,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
 71,bench: unit N08_F6,unit complete,unit N08_F6,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 72,bench: unit N08_R5,lay down,motor of theta drive,CS-20H (NEMA 8 hollow shaft),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-73,bench: unit N08_R5,fit,bracket,units_N08_R5_bracket,1,motor of theta drive,,,,,,,,,,,,0.03,,Units/units.pdf,85,3.0,
-74,bench: unit N08_R5,fit,elbow,units_N08_R5_elbow,1,motor of theta drive,,,,,,,,,,,,0.00,,Units/units.pdf,86,3.0,
+73,bench: unit N08_R5,fit,bracket,units_N08_R5_bracket,1,motor of theta drive,,,,,,,,,,,,0.03,,Units/units.pdf,88,3.0,
+74,bench: unit N08_R5,fit,elbow,units_N08_R5_elbow,1,motor of theta drive,,,,,,,,,,,,0.00,,Units/units.pdf,89,3.0,
 75,bench: unit N08_R5,fit,O-ring 5x1,O-ring 5x1,1,motor of theta drive,,,,,,,,,,,,,,,,2.0,
 76,bench: unit N08_R5,fit,"suction nozzle Juki 502, 503, 504 with holder for a 5 mm hollow shaft","suction nozzle Juki 502, 503, 504 with holder for a 5 mm hollow shaft",1,motor of theta drive,,,,,,,,,,,,,,,,2.0,
 77,bench: unit N08_R5,screw together,M2x5 countersunk,M2x5 countersunk,4,bench: unit N08_R5,,,4 x M2x5 countersunk,4,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,2.1,
@@ -87,7 +87,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 86,machine,glue,reel stand 2,N08_011,1,reel rack,,above,,,joint N08-L33-41,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
 87,machine,glue,reel stand 1,N08_010,1,reel rack,,above,,,joint N08-L33-38,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
 88,machine,glue,reel stand 0,N08_009,1,reel rack,,above,,,joint N08-L33-35,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-89,machine,take from the bench,brace1,,,,,,,,,,,,,,,0.08,,,,3.0,
+89,machine,lay down,brace1,N08_022,1,,,,,,,,,,,,,0.08,,Machines/N08/drawings.pdf,11,3.0,
 90,machine,glue,steel target,,,brace1,,above,,,joint N08-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
 91,machine,take from the bench,unit N08_R5,,,,,,,,,,,,,,,0.08,,,,3.0,
 92,machine,put in place,N08_R5 elbow,,,unit N08_R5,,above,,,,,,,,,,,,,,2.0,
@@ -113,10 +113,10 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 112,machine,screw on,bracket J344 (unit of Y linear motor1),J344,1,bracket J345 (unit of Y linear motor1),,above,2 x M3x12,2,brackets 13,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.13,,Stages/brackets.pdf,325,1.7,
 113,machine,screw on,runner base1,N08_008,1,ground plate,,above,2 x M4x20,2,brackets 14,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.94,,Machines/N08/drawings.pdf,7,1.7,"parts of the machine: joints.csv, screws.csv"
 114,machine,screw on,runner base-1,N08_007,1,ground plate,,above,2 x M4x20,2,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.94,,Machines/N08/drawings.pdf,7,1.7,"parts of the machine: joints.csv, screws.csv"
-115,machine,take from the bench,lug-1,,,,,,,,,,,,,,,0.14,,,,3.0,
-116,machine,screw on,skid-1,,,lug-1,,above,3 x M3x12,3,brackets 16,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.13,,,,2.0,"a carrier or a piece of the work, on a bench of its own"
-117,machine,take from the bench,lug1,,,,,,,,,,,,,,,0.14,,,,3.0,
-118,machine,screw on,skid1,,,lug1,,above,3 x M3x12,3,brackets 17,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.13,,,,2.0,"a carrier or a piece of the work, on a bench of its own"
+115,machine,lay down,lug-1,N08_023,1,,,,,,,,,,,,,0.14,,Machines/N08/drawings.pdf,12,3.0,
+116,machine,screw on,skid-1,N08_026,1,lug-1,,above,3 x M3x12,3,brackets 16,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.13,,Machines/N08/drawings.pdf,14,2.0,"a carrier or a piece of the work, on a bench of its own"
+117,machine,lay down,lug1,N08_024,1,,,,,,,,,,,,,0.14,,Machines/N08/drawings.pdf,13,3.0,
+118,machine,screw on,skid1,N08_027,1,lug1,,above,3 x M3x12,3,brackets 17,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.13,,Machines/N08/drawings.pdf,15,2.0,"a carrier or a piece of the work, on a bench of its own"
 119,machine,screw on,uplook mount,N08_005,1,ground plate,,above,2 x M4x20,2,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.23,,Machines/N08/drawings.pdf,5,1.7,"parts of the machine: joints.csv, screws.csv"
 120,machine,screw on,bracket J336 (carriage of X linear motor),,,carriage of X linear motor,X linear motor,the front,2 x M5x16 with washers 1 mm,2,brackets 19,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,1.47,,,,1.7,threads of the bought part
 121,machine,screw on,bracket J337 (carriage of draw servo),J337,1,carriage of draw servo,,above,2 x M5x16 with washers 1 mm,2,brackets 20,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.18,,Stages/brackets.pdf,318,1.7,threads of the bought part
@@ -164,7 +164,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 163,machine,screw on,pasted PCB,WORK PIECE,1,skid1,,above,2 x M2.5x6,2,brackets 52,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,222 (low),,,0.07,,,,2.0,"a carrier or a piece of the work, on a bench of its own"
 164,machine,screw on,skid-1,,,pasted PCB,lug-1,the front,2 x M2.5x6,2,brackets 53,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,222 (low),,,0.27,,,,2.0,"a carrier or a piece of the work, on a bench of its own"
 165,machine,screw on,fiducial camera,IMX335-USB,1,X linear motor,,the front,2 x M4x8,2,brackets 54,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,0.12,,,,1.7,"parts of the machine: joints.csv, screws.csv"
-166,machine,screw on,brace-1,,,skid1,,above,1 x M4x16,1,brackets 55,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.08,,,,1.4,"a carrier or a piece of the work, on a bench of its own"
+166,machine,screw on,brace-1,N08_021,1,skid1,,above,1 x M4x16,1,brackets 55,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.08,,Machines/N08/drawings.pdf,11,1.4,"a carrier or a piece of the work, on a bench of its own"
 167,machine,screw on,brace1,,,skid-1,steel target,above,1 x M4x16,1,brackets 56,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.08,,,,1.4,"a carrier or a piece of the work, on a bench of its own"
 168,machine,more screws,brace1,,,skid1,,,1 x M4x16,1,brackets 57,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,"a carrier or a piece of the work, on a bench of its own"
 169,machine,more screws,brace-1,,,skid-1,,,1 x M4x16,1,brackets 58,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,"a carrier or a piece of the work, on a bench of its own"
@@ -172,11 +172,5 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 171,machine,screw on,slide-1,N08_019,1,runner base-1,,the front,6 x M4x12,6,brackets 60,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.09,,Machines/N08/drawings.pdf,10,3.1,"parts of the machine: joints.csv, screws.csv"
 172,machine,screw on,uplook,IMX335-USB,1,uplook mount,,the front,1 x M4x10,1,brackets 61,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,,,1.4,"parts of the machine: joints.csv, screws.csv"
 173,machine,fit after its drawing,R1,WORK PIECE,1,,,,,,,,,,,,,,,,,2.0,
-174,tools and test pieces,lay in,brace-1,N08_021,1,,,,,,,,,,,,,0.08,,Machines/N08/drawings.pdf,11,3.0,not fastened to the machine
-175,tools and test pieces,lay in,brace1,N08_022,1,,,,,,,,,,,,,0.08,,Machines/N08/drawings.pdf,11,3.0,not fastened to the machine
-176,tools and test pieces,lay in,lug-1,N08_023,1,,,,,,,,,,,,,0.14,,Machines/N08/drawings.pdf,12,3.0,not fastened to the machine
-177,tools and test pieces,lay in,lug1,N08_024,1,,,,,,,,,,,,,0.14,,Machines/N08/drawings.pdf,13,3.0,not fastened to the machine
-178,tools and test pieces,lay in,skid-1,N08_026,1,,,,,,,,,,,,,0.13,,Machines/N08/drawings.pdf,14,3.0,not fastened to the machine
-179,tools and test pieces,lay in,skid1,N08_027,1,,,,,,,,,,,,,0.13,,Machines/N08/drawings.pdf,15,3.0,not fastened to the machine
-180,tools and test pieces,lay in,steel target,N08_028,1,,,,,,,,,,,,,0.00,,Machines/N08/drawings.pdf,16,3.0,not fastened to the machine
-181,wiring,run and connect the wires,N08,,,,,,,,,,,,,,,,,Machines/N08/schematic.pdf,1,0,wire by wire after Machines/N08/wires.csv. Pull and prove each one
+174,tools and test pieces,lay in,steel target,N08_028,1,,,,,,,,,,,,,0.00,,Machines/N08/drawings.pdf,16,3.0,not fastened to the machine
+175,wiring,run and connect the wires,N08,,,,,,,,,,,,,,,,,Machines/N08/schematic.pdf,1,0,wire by wire after Machines/N08/wires.csv. Pull and prove each one

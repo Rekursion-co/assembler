@@ -1,6 +1,6 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H147 of -1vision,H147,1,-1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,138,3.0,bonded or clamped with its part
-2,bench: sensors,sensor into its holder,holder H148 of 1vision,H148,1,1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,139,3.0,bonded or clamped with its part
+1,bench: sensors,sensor into its holder,holder H146 of -1vision,H146,1,-1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,137,3.0,bonded or clamped with its part
+2,bench: sensors,sensor into its holder,holder H147 of 1vision,H147,1,1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,138,3.0,bonded or clamped with its part
 3,bench: drive -1servo,lay down,gearbox of -1servo,EG23-G5-D8,1,,,,,,,,,,,,,,,,,2.0,5:1
 4,bench: drive -1servo,fit,motor of -1servo,own M57,1,gearbox of -1servo,,,,,,,,,,,,,,Motors/made/M57.pdf,,2.0,in the place of a 23HS30-5004-ME1K
 5,bench: drive -1servo,drive complete,drive -1servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
@@ -31,7 +31,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 30,bench: drive Y servo rail second stage,fit,belt clamp of Y servo rail second stage,N07_Y2_Y_servo_rail_second_stage_belt_clamp,1,rail bar of Y servo rail second stage,,,,,,,,,,,,0.01,,Stages/drives.pdf,347,3.0,"aluminium, teeth 3 mm pitch pressed on a piece of the belt, two halves with two M3"
 31,bench: drive Y servo rail second stage,fit,small part of Y servo rail second stage: pin 5h6x24,pin 5h6x24,2,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
 32,bench: drive Y servo rail second stage,fit,small part of Y servo rail second stage: shim 5x8x0.5,shim 5x8x0.5,6,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
-33,MGN9,screw together,rail bar of Y servo rail second stage,,,MGN9,,,17 x M3x8,17,rails and nuts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.86,,,,,,,,5.9,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
+33,MGN9,screw together,rail bar of Y servo rail second stage,,,MGN9,,,17 x M3x8,17,rails and nuts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.86,,,,,,,,5.9,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar, with screws of class 12.9"
 34,bench: drive grip beam,lay down,whole actuator of grip beam,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
 35,bench: drive grip beam,fit,own N07 Y3 beam of grip beam,own_N07_Y3_beam,1,whole actuator of grip beam,,,,,,,,,,,,0.14,,Slides/drawings.pdf,191,3.0,"Beam, open below. M4 thread for the long screw through the quill, bores 5H7 for the two rods right through both walls."
 36,bench: drive grip beam,fit,own N07 Y3 bar front of grip beam,own_N07_Y3_bar_front,1,whole actuator of grip beam,,,,,,,,,,,,0.03,,Slides/drawings.pdf,192,3.0,"Bar with two tabs. Glue a rubber pad 12x23x2 to the inside of each tab. Polish the two 5 mm bores, they run dry on the rods."
@@ -62,7 +62,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 61,bench: drive payoff cartridge,drive complete,drive payoff cartridge,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 62,bench: drive shear drive,lay down,linear unit of shear drive,JKK60-5-C-150-A1-F4,1,,,,,,,,,,,,,,,,,2.0,"150.0 mm rail, 60.0 mm stroke, 5.0 mm lead"
 63,bench: drive shear drive,fit,motor plate of shear drive,"flange for a 57 mm step motor, comes with the unit",1,linear unit of shear drive,,,,,,,,,,,,,,,,2.0,name this flange in the order
-64,bench: drive shear drive,fit,motor of shear drive,own M57B,1,linear unit of shear drive,,,,,,,,,,,,,,Motors/made/M57B.pdf,,2.0,with brake in the place of a 57 mm 2 Nm with brake
+64,bench: drive shear drive,fit,motor of shear drive,own M57B,1,linear unit of shear drive,,,,,,,,,,,,,,Motors/made/M57B.pdf,,2.0,"with brake, in the place of a 57 mm 2 Nm with brake"
 65,bench: drive shear drive,fit,coupling of shear drive,CXJH-C-D25-d8-e8,1,linear unit of shear drive,,,,,,,,,,,,,,,,2.0,"motor shaft 8 mm to screw 8 mm, at least 28 mm long"
 66,bench: drive shear drive,drive complete,drive shear drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 67,bench: small parts of the actuators,lay down,dowel pin 3x8 with clip,dowel pin 3x8 with clip,2,,,,,,,,,,,,,,,,,2.0,
@@ -119,7 +119,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 118,bench: unit N07_F13,screw together,M4x20,M4x20,2,bench: unit N07_F13,,,2 x M4x20,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
 119,bench: unit N07_F13,screw together,set screw M5x16,set screw M5x16,1,bench: unit N07_F13,,,1 x set screw M5x16,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.9,243 (medium),,,,,,,0.3,
 120,bench: unit N07_F13,unit complete,unit N07_F13,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-121,bench: unit N07_R11,lay down,mandrel hub,units_N07_R11_mandrel_hub,1,,,,,,,,,,,,,0.42,,Units/units.pdf,84,3.0,
+121,bench: unit N07_R11,lay down,mandrel hub,units_N07_R11_mandrel_hub,1,,,,,,,,,,,,,0.42,,Units/units.pdf,87,3.0,
 122,bench: unit N07_R11,fit,"washer 8x40, large","washer 8x40, large",1,mandrel hub,,,,,,,,,,,,,,,,2.0,
 123,bench: unit N07_R11,fit,key 5x5x28,key 5x5x28,1,mandrel hub,,,,,,,,,,,,,,,,2.0,
 124,bench: unit N07_R11,screw together,M8x25,M8x25,1,bench: unit N07_R11,,,1 x M8x25,1,small parts,,"torque wrench, hex bit 6 mm",14.0,,,,,,,,0.3,

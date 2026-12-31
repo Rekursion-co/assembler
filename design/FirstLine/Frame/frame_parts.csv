@@ -1,6 +1,6 @@
 name,pieces,kg,stays,can_be_left_out,USD,why
 Edge standard,18,117.2,18,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
-Shelf panel,108,1302.5,108,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
+Shelf panel,108,1301.9,108,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
 Deck beam,8,558.5,8,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
 Roof tie,9,88.8,9,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
 Rear anchor,4,2.6,4,0,0,stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold
