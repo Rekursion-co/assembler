@@ -228,6 +228,7 @@ def cable_entry(c, wall, place, wide, layers, thick, through=()):
 class Cell:
     def __init__(self):
         self.parts, self.screws, self.held, self.axes, self.names = [], [], [], [], {}
+        self.fronts = {}  # own motors: along which axis, where their front face lies, and how deep a screw may go into it
         self.prices = {r['item']: r for r in table('inputs/prices.csv')}
 
     def add(self, name, group, shapes, make, material, cut=(), item='', kg=None, note=''):
@@ -285,6 +286,7 @@ class Cell:
         if shaft:
             S.append(rod(axis, *mid, float(r['shaft']) / 2, *sorted((face, face + out * shaft))))
         cut = f'its shaft cut to {shaft:g} mm' if 0 < shaft < full else ''
+        self.fronts[name] = k, face, float(r['screw_in'])
         return self.buy(name, group, S, item or kind, note='. '.join(t for t in (cut, note) if t))
 
     def pump(self, name, group, at, along, up, inlet=True, note=''):
@@ -311,6 +313,10 @@ class Cell:
 
     def screw(self, size, long, at, way, parts, sink=0.0):
         """at: where the head sits before it is sunk. way: direction of the screw. parts: in the order that it meets them."""
+        if parts[-1] in self.fronts:  # a longer one runs into the winding of the motor
+            k, face, most = self.fronts[parts[-1]]
+            deep = long + sink - abs(face - at[k])
+            assert deep <= most + 0.05, f'{parts[-1]}: a screw {size}x{long} goes {deep:.1f} mm into it, {most:g} are allowed'
         self.screws.append(
             dict(size=size, long=long, at=[round(float(v), 3) for v in at], way=way, parts=parts, sink=sink)
         )
@@ -361,7 +367,7 @@ class Cell:
         """Printed wheel of an M36F round the axis y, y: its lowest place, the side where the air comes in. Each blade is a row of bars that grow
         into each other: what is drawn is what the printer gets.
         Axial: seven twisted blades of 108 mm, for much air and little pressure. radial: six blades that lean back, between a disc and a ring,
-        for a hose and a filter. The sums stand in verify/src/models/fast.rs."""
+        for a hose and a filter. The sums of the radial one stand in verify/src/models/fast.rs, duty gauge."""
         S, bar = [rod('y', x, z, 17, y, y + 12, 2.5)], 1.2
         if radial:
             S = [rod('y', x, z, 54, y, y + 2, 26), rod('y', x, z, 54, y + 12, y + 14.5, 2.5), rod('y', x, z, 9, y + 4, y + 12, 2.5)]

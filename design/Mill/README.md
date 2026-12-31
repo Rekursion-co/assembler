@@ -110,7 +110,7 @@ The motor cell makes its motor, the M60S. The spindle has the outside of a bough
 | Does it hold the tool? | 2,160 N from disc springs. Two air pistons push 1.7 times harder and let it go |
 | Cheaper? | No. About US$1,650 with drive and supply, against US$1,600 for a bought one with its converter |
 
-Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an M36F and an M36P.
+Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an M36F and an M36A, our own pump.
 
 ## Before anybody builds it
 

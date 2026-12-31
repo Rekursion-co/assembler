@@ -18,7 +18,7 @@ Mill,MI-4,safety,Run-down of the spindle,"Highest speed with the largest cutter,
 Mill,MI-5,safety,Strength of housing and window,"A competent person looks at the calculation, the sheets and the finished housing with its 38 screws",Signed. Without a signature the spindle stays off,none,Mill/README.md#38 screws M5
 Mill,MI-6,safety,Bins and suction,"Give a job for aluminium with the bin for steel, then a job for steel with the bin for aluminium, then no bin. Then switch the suction off",No start with the wrong bin or without one. The cut stops without suction,none,Mill/electrical/README.md#1 while air flows through the filter
 Mill,MI-7,function,Signals that the program asks for,"Take each of the nine signals away in turn, see the table in electrical/README.md","The program does not start, or stops, and names the signal",none,Mill/electrical/README.md#What the program has to ask
-Mill,MI-8,function,Water of the spindle,Pinch the hose while the spindle turns without a cutter,The spindle stops,none,Mill/electrical/README.md#Spindle water
+Mill,MI-8,function,Water of the spindle,"Let the pump run for an hour and look under it. Then pinch the hose while the spindle turns without a cutter","No drop under the pump and its hoses. The spindle stops",none,Mill/electrical/README.md#Spindle water
 Mill,MI-9,safety,Test finger,Try every gap of the closed cell with a jointed test finger and a hand,No moving part and no live part is reached,test finger 12 x 80 mm,
 Mill,P17,trial,,On the finished cell,,,
 Mill,P18,trial,,On the finished cell,,,
