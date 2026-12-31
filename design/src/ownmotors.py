@@ -142,7 +142,8 @@ def words(M):
     pull = {r['motor']: r for r in rd('Control/cells/pull.csv')}.get(core)
     pc = {r['name']: r['value'] for r in rd('Motors/inputs/process.csv')}
     s = M.said
-    w = dict(sheets=s['sheets'], stack=g(s['stack']), turns=g(m['turns']), wire=g(m['wire']), ohm=g(f(own['ohm']), 3), head=g(ownparts.HEAD[core] + 0.5), pull=pull['load_cell_N'] if pull else '?', test=pc['test_s'], shaft=g(m['shaft']))  # fmt: skip
+    x, y = ownparts.body_places(core)[0] if core in ownparts.FRONT else (1, 1)
+    w = dict(angle=g(math.degrees(math.atan2(y, x))), claw=ownparts.claw(s['stack']) if core not in ('M36', 'M20') else '', sheets=s['sheets'], stack=g(s['stack']), turns=g(m['turns']), wire=g(m['wire']), ohm=g(f(own['ohm']), 3), head=g(ownparts.HEAD[core] + 0.5), pull=pull['load_cell_N'] if pull else '?', test=pc['test_s'], shaft=g(m['shaft']))  # fmt: skip
     if core in ownparts.STEP:
         cup, n = round(m['cap'] * ownparts.FILL / ownparts.SHEET), int(2 * m['units'])
         w |= dict(cups=n, cup=cup, foils=n - 1, cap=g(m['cap']), bore=g(2 * (m['rotor'] + m['gap'])), rotor=g(2 * m['rotor']), play=g(2 * m['gap']), place=g(s['front'] + q['shaft']), fewer=s['sheets'] - n * cup)  # fmt: skip
@@ -150,7 +151,7 @@ def words(M):
         w['poles'] = 'The north faces of the two magnets look at each other' if m['units'] > 1 else 'One magnet between two cups, any way round'  # fmt: skip
         front = k == 'M42P'
         w |= dict(frontwave=', the wave washer first' if front else '', rearwave='' if front else 'wave washer into its seat, ')  # fmt: skip
-        w |= dict(screw=g(M['body_screws']['screw']['long']), torque=g(M['body_screws']['torque']), brakepins=', 7 and 8 brake' if hasattr(M, 'said_brake') else '')  # fmt: skip
+        w |= dict(screw=g(M['body_screws']['screw']['long']), torque=g(M['body_screws']['torque']), brakepins='. MOTOR: 7 and 8 brake' if hasattr(M, 'said_brake') else '', brakecable=' and put the wires of the brake into the motor plug' if hasattr(M, 'said_brake') else '')  # fmt: skip
     else:
         r = math.hypot(m['flat'], m['block'] / 2) + m.get('band', 0)
         rows = M['magnet']['n'] / (m['poles'] * m['split'])

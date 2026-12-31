@@ -7,7 +7,28 @@ beyond the end of an axis. The order is the order of one motor. In the shop the 
 import math
 import sys
 
-from cell import ARBOR, ARM, AT, BLOCK, BLOCK_HALF, BLOCK_HIGH, CARRIERS, HEAD_Y, JOINED, NEST, PADS, RISER, STUB, TESTS, WIND, PIVOT, RACK_Y, STRIP, Y, frame
+from cell import (
+    ARBOR,
+    ARM,
+    AT,
+    BLOCK,
+    BLOCK_HALF,
+    BLOCK_HIGH,
+    CARRIERS,
+    HEAD_Y,
+    JOINED,
+    NEST,
+    PADS,
+    RISER,
+    STUB,
+    TESTS,
+    WIND,
+    PIVOT,
+    RACK_Y,
+    STRIP,
+    Y,
+    frame,
+)
 from kit import table, write
 import ownparts
 
@@ -271,6 +292,7 @@ class Program:
         if k != 'M42':  # that one is drawn
             m = ownparts.MOTORS[k]
             fit('Grind stub M42', ring(AT['grind'], Y, NEST, NEST + STUB, m['half'] - m['yoke'] + 0.6))
+            fit('Wind riser', ring(AT['wind'], Y, NEST, WIND, m['half'] - m['yoke'] + 0.6))
         if k != 'M42' and k in JOINED:
             f, x, top = frame(k), AT['join'], NEST + RISER
             r, deep = f['pilot'][0] / 2 + 0.05, f['pilot'][1] + 0.7
@@ -340,9 +362,7 @@ class Program:
         self.wind()
         if self.cups > 1:
             self.grind('rotor', self.stator, self.rotor_r + wheel)
-        self.visit(
-            'cut', AT['rotor'], 455.0, core_low, self.rotor_r, q, 'take', across=True, beside=self.rotor_r + 13
-        )
+        self.visit('cut', AT['rotor'], 455.0, core_low, self.rotor_r, q, 'take', across=True, beside=self.rotor_r + 13)
         self.do('doors shut', {'Door': 0}, station='cut')
         self.visit('press', AT['press'], Y, self.low(NEST, self.core_high), self.rotor_r, q, 'put')
         self.bond(q, self.core_high)
@@ -359,7 +379,8 @@ class Program:
         else:  # no driver reaches its screws, or it has none: a person puts it together
             self.do('port is empty for the stator', act='gone', piece=q, station='port')
             self.visit('wind', AT['wind'], Y, self.low(WIND, self.stator), self.half, 'wound', 'take')
-            self.visit('port', x, y, self.low(z, self.stator), self.half, 'wound', 'put', up=40)
+            # it stands on its coils until a person takes it
+            self.visit('port', x, y, self.low(z + self.head, self.stator), self.half, 'wound', 'put', up=40)
         return self.rows
 
     def finish(self):
@@ -485,8 +506,36 @@ def main():
                 inner=0,
                 kg=round(float(sizes[base]['kg']) * 0.3, 3),
             ),
-            *([dict(motor=name, piece='cups', shape='round', half=r, high=p.core_high, inner=0, kg=round(float(sizes[base]['kg']) * 0.3, 3))] if p.cups > 1 else []),
-            *([dict(motor=name, piece='shaft', shape='round', half=ownparts.MOTORS[base]['shaft'] / 2, high=ownparts.FRONT[base]['shaft'], inner=0, kg=0.02)] if driven(base) else []),
+            *(
+                [
+                    dict(
+                        motor=name,
+                        piece='cups',
+                        shape='round',
+                        half=r,
+                        high=p.core_high,
+                        inner=0,
+                        kg=round(float(sizes[base]['kg']) * 0.3, 3),
+                    )
+                ]
+                if p.cups > 1
+                else []
+            ),
+            *(
+                [
+                    dict(
+                        motor=name,
+                        piece='shaft',
+                        shape='round',
+                        half=ownparts.MOTORS[base]['shaft'] / 2,
+                        high=ownparts.FRONT[base]['shaft'],
+                        inner=0,
+                        kg=0.02,
+                    )
+                ]
+                if driven(base)
+                else []
+            ),
             dict(motor=name, piece='cap', shape=kind, half=half, high=9, inner=round(bottom + 0.6, 2), kg=0.05),
             dict(
                 motor=name,

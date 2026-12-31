@@ -5,12 +5,13 @@ python src/ownmotorcheck.py --order <folder>   takes order.csv and own_motors.cs
 python src/ownmotorcheck.py --test             plants faults, each has to be noticed
 
 It takes sizes from the text of the PDF and from the DXF, not from ownparts.py that drew them. The cell, the magnets and the bought motors come from their own tables.
+motorfit.py asks whether the cell has the loose parts, the moves and the stops that these motors need.
 """
 
 import ast, collections as C, copy, csv, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
-import fits
+import fits, motorfit
 
 H = pathlib.Path(__file__).resolve().parents[1]
 MADE = H / 'Motors/made'
@@ -75,6 +76,7 @@ def read(order=None):
     X = {n: rd(MADE / f'{n}.csv') for n in ('parts', 'steps', 'open', 'front', 'work', 'brakes', 'cost', 'index')}
     I = H / 'Motors/inputs'
     X |= {n: rd(I / f'{n}.csv') for n in ('own_bought', 'own_glue', 'motor_parts', 'replaces')}
+    X |= motorfit.read() | dict(prices=rd(I / 'prices.csv'), core=CORE)
     X['magnetic'] = {r['motor']: r for n in ('step', 'magnet') for r in rd(I / f'{n}_motors.csv')}
     X['cell'] = {(r['motor'], r['piece']): r for r in rd(H / 'Motors/data/pieces.csv')}
     X['motors'] = {r['motor']: r for r in rd(H / 'Motors/data/motors.csv')}
@@ -150,6 +152,7 @@ def check(X):
         fit(k, c, m, P[k], X, cell, say)
         lamination(k, c, m, P[k], X, say)
         work(k, c, P[k], X, say)
+    motorfit.cells(X, say)
     order(P, X, say)
     return bad
 
@@ -349,7 +352,9 @@ def work(k, c, L, X, say):
         if i == len(cell) and cell:
             say(k, f'the program of the cell does not come to the station {s} in this order')
             break
-    for s in ('cut', 'press', 'coat', 'grind', 'wind') + (() if k in ('A15', 'A15L', 'M60S') else ('test',)):
+    for s in ('cut', 'press', 'coat', 'grind', 'wind') + (
+        () if k in ('A15', 'A15L', 'M60S', 'M36', 'M20') else ('test',)
+    ):
         if s not in way:
             say(k, f'no step at the station {s}')
     WORD = dict(stator='stator', rotor='rotor|core', magnet='magnet', winding='wind', front_cap='front cap|caps|first cap', rear_cap='rear cap|caps', shaft='shaft|screw', front_bearing='bearing', rear_bearing='bearing', wave_washer='wave washer', body_screws='screws|tie rods', encoder='board', sensor_magnet='magnet of the (encoder|sensor)|sensor', holder='holder|sensor', cover='cover', leads='wires|cable', plugs='plug', counter_plate='counter plate', hub='hub', disc='disc', sleeve='sleeve', armature='armature', magnet_body='magnet body', coil='coil', springs='spring', body='body', bush='bush', nut='nut', rod='rod', board='board|sensor', band='band', casting='cast')  # fmt: skip
@@ -522,6 +527,7 @@ def test(X):
         plant('no retaining compound', lambda Y: Y.update(order=[r for r in Y['order'] if not r['item'].startswith('retaining compound 638, 50')]), 'missing')  # fmt: skip
     plant('a kind that nobody has drawn', lambda Y: Y['count'].update(M99=3) or Y['replaces'].append(dict(Y['replaces'][0], made='M99')), 'nobody has drawn')  # fmt: skip
     plant('another price in the sum of the line', lambda Y: Y['motor_parts'][0].update(magnets='1.00'), 'by its parts')
+    motorfit.plants(plant)
     print(f'ownmotorcheck --test: {tried} planted faults, {tried - len(missed)} noticed' + ('; missed: ' + '; '.join(missed) if missed else ''))  # fmt: skip
     return bool(missed)
 

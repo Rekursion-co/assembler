@@ -1643,15 +1643,17 @@ class Unit(trays.Orders, R.Machine):
         par = s.spec.get('par', {})
         old = par.get('sheet', [])
         if s.unit == 'cut' and 'high' in par and (not old or old[-1][1] != c.coil):
-            n = (
-                sum(q['what'].endswith('strip moves on') for q in s.cfg['moves'][s.job][: s.k]) + 1
-            ) // 2  # it moves twice for each sheet
+            n = sum(
+                q['what'].endswith('sheet down on the stators') for q in s.cfg['moves'][s.job][: s.k]
+            )  # so many lie in the stator, and the next one comes from the new coil
             s.fit(s.job, s.spec | dict(par=par | dict(sheet=[q for q in old if q[0] < n] + [[n, c.coil]])))
         return True
 
     def _count(s, r, new):
-        T = jobs.sheets(s.q, s.spec['par'])
-        s.results.append(dict(what=r['what'], off=0.0, ok=True, n=len(T), high=round(sum(T), 3)))
+        p = s.spec['par']
+        T = [t for _, t in jobs.rotor_sheets(s.q, p)] if r['what'].startswith('rotor') else jobs.sheets(s.q, p)
+        foils = p['rotor_high'] - p['cups'] * p['cup_high'] if r['what'].startswith('rotor') and p.get('cups', 1) > 1 else 0.0  # fmt: skip
+        s.results.append(dict(what=r['what'], off=0.0, ok=True, n=len(T), high=round(sum(T) + foils, 3)))
         return True
 
     def _person(s, r, new):

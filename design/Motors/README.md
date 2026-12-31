@@ -11,10 +11,10 @@ It stands on the free shelf in the north-east of the line, 1.6 m long, with its 
 1. **Cut.** A 300 W laser cuts thin steel sheet (0.35 mm) from a coil. Its fibre stands still, and three mirrors guide the beam to the moving head. A magnet lifts each sheet onto its stack. Scrap falls into a drawer that a person pulls out at the front.
 2. **Press.** Two hot plates bond the stack with 2.6 kN at 225 °C. The sheet comes with a varnish that glues.
 3. **Coat.** The hot stator dips into epoxy powder, which becomes the insulation of the slots. The oven cures it for 30 minutes.
-4. **Grind.** A small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even.
+4. **Grind.** A small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even. A person scrapes the epoxy off both rims first and sets the stator true with a plug.
 5. **Wind.** A hollow needle lays the wire from slot to slot.
-6. **Join.** Shaft, magnets, bearings, caps and screws.
-7. **Test.** Resistance, insulation and torque against a second motor.
+6. **Join.** A person puts in the rotor with its magnets, the bearings and the caps. The cell turns the four screws. The motor stands on a riser with its shaft down.
+7. **Test.** Resistance, insulation and torque against a second motor. A loose lead joins the plug of the motor to the six pins of the station.
 
 One hand on a rail carries the pieces. A person refills material and changes needle, wheel and wire between two kinds of motor.
 
@@ -53,7 +53,9 @@ What a builder should know first:
 
 - **The first line buys its worm gear motors, pumps, grippers and motors with a hollow shaft.** Their drive boards, pump heads and gears are not drawn. The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
 - **The actuators A15 cannot be finished yet.** Nobody has drawn their drive board.
-- **The cell presses the rotor of a step motor as one stack.** It needs separate cups with ring magnets between them. Foils between the cups are the proposal. The program has to stop for them, and today it does not.
+- **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits for its rotor.
+- **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them. M36 and M20 have none, because the first line buys those motors.
+- **The epoxy on the rims is scraped, not masked.** A mask would go by hand onto a stack of 200 °C.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
 - **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
 - **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
@@ -64,7 +66,7 @@ What a builder should know first:
 |---|---|
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
-| Does anything in the cell collide? | No, in 11,069 moves for thirteen motors, with the other stations at work |
+| Does anything in the cell collide? | No, in 7,392 moves for thirteen motors, with the other stations at work |
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |

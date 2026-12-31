@@ -16,7 +16,9 @@ import build_cells, cellbench, cells, jobs, lie, longbed, panel, runtime as R, s
 
 DT = 0.05
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
-SMALL = dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)
+SMALL = dict(
+    sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8, cups=2, foils=1, cup_high=0.365, rotor_high=0.83
+)
 NC = """(TEST PLATE)
 (OUTLINE, BLOCK 100 X 60 X 20)
 G17 G21 G40 G49 G80 G90

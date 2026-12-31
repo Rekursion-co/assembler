@@ -713,4 +713,28 @@ no,name,group,make,material,size,kg,usd,note
 712,Cup pin M42,base,buy,parallel pin 5x20,5x5x20,0.003,0.1,
 713,Cup pin M42P,base,buy,parallel pin 5x8,5x5x8,0.0012,0.1,
 714,Cup pin M57,base,buy,parallel pin 8x45,8x8x45,0.018,0.3,
-715,Claw set,base,buy,claw set M4,60x50x15,0.05,1.5,"two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57. A wide washer under each head"
+715,Cup foil M42,base,sheet,PTFE,26.8x26.8x0.1,0.0001,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+716,Cup foil M42 2,base,sheet,PTFE,26.8x26.8x0.1,0.0001,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+717,Cup foil M42 3,base,sheet,PTFE,26.8x26.8x0.1,0.0001,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+718,Cup foil M42 4,base,sheet,PTFE,26.8x26.8x0.1,0.0001,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+719,Cup foil M42 5,base,sheet,PTFE,26.8x26.8x0.1,0.0001,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+720,Cup foil M42 6,base,sheet,PTFE,26.8x26.8x0.1,0.0001,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+721,Cup foil M57,base,sheet,PTFE,38x38x0.1,0.0002,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+722,Cup foil M57 2,base,sheet,PTFE,38x38x0.1,0.0002,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+723,Cup foil M57 3,base,sheet,PTFE,38x38x0.1,0.0002,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+724,Cup foil M57 4,base,sheet,PTFE,38x38x0.1,0.0002,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+725,Cup foil M57 5,base,sheet,PTFE,38x38x0.1,0.0002,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+726,Cup foil M57 6,base,sheet,PTFE,38x38x0.1,0.0002,,"a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+727,Wind riser M57,base,mill,EN AW-6082,88x88x16,0.1766,,"holds the stator by its rim, so that the needle can pass below it"
+728,Ring magnet 19,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+729,Ring magnet 20,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+730,Wind riser M60,base,mill,EN AW-6082,88x88x16,0.1638,,"holds the stator by its rim, so that the needle can pass below it"
+731,Ring magnet 21,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+732,Ring magnet 22,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+733,Wind riser M60F,base,mill,EN AW-6082,88x88x16,0.1859,,"holds the stator by its rim, so that the needle can pass below it"
+734,Ring magnet 23,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+735,Ring magnet 24,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+736,Wind riser M15,base,mill,EN AW-6082,88x88x16,0.2568,,"holds the stator by its rim, so that the needle can pass below it"
+737,Ring magnet 25,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+738,Ring magnet 26,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+739,Claw set,base,buy,claw set M4,60x50x15,0.05,1.5,"two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57. A wide washer under each head"

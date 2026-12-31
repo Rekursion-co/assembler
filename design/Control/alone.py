@@ -28,8 +28,9 @@ def block(cell):
 
     if cell != 'Motors':
         return {}
-    c, floor = cellclash.Cell(cell), build_cells.own(cell, 'cell').NEST
-    return {n: round(float(c.by[p].lo[2]) - floor, 3) for n, p in PUSH.items()}
+    c, m = cellclash.Cell(cell), build_cells.own(cell, 'cell')
+    floor = {'Join Z': m.NEST + m.RISER}  # there it stands on the riser
+    return {n: round(float(c.by[p].lo[2]) - floor.get(n, m.NEST), 3) for n, p in PUSH.items()}
 
 
 def ranges(cell):

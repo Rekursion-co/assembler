@@ -42,7 +42,10 @@ def part(q, spec, c):
     A = q['units'][c['unit']]
     par = spec.get('par', {})
     if c['unit'] == 'press':
-        par = par | dict(piece=jobs.lies(q, spec['list'], c['a'], 'press') + ' stack')
+        piece = jobs.lies(q, spec['list'], c['a'], 'press')
+        par = par | dict(piece=piece + ' stack')
+        if piece != 'stator' and 'rotor_high' in par:
+            par['high'] = par['rotor_high']
     return dict(list=spec['list'], rows=[c['a'], c['b']], par=par, at={n: z for n, z in jobs.pose(q, spec['list'], c['a']).items() if n in A})  # fmt: skip
 
 
@@ -440,7 +443,7 @@ class Flow(Shop):
     MOST = 4  # motors on the way
 
     def found(s):
-        s.port = False  # a finished motor lies in the port
+        s.port = False  # a finished stator lies in the port
         s.works = C.Counter()  # seconds that each unit worked
         for r in s.L:
             has = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')]  # fmt: skip
@@ -573,7 +576,10 @@ class Flow(Shop):
         if 'high' in par and c['unit'] in ('press', 'join'):
             if 'sheets' not in got:
                 return 'nobody knows how high this stack is, because the thickness of its sheets was not typed: drop this job'
-            high = got.get('stator stack', got['sheets']) if c['unit'] == 'join' else got['sheets']
+            if c['unit'] == 'join':
+                high = got.get('stator stack', got['sheets'])
+            else:
+                high = got['sheets'] if par['piece'] == 'stator stack' else got['rotor sheets']
             par['tall'] = round(high - par['high'], 3)
         spec |= dict(par=par, nr=r['nr'], chunk=i, near=sorted(c['at']) if c['unit'] == 'hand' else [])
         return s.begin(m, f"{r['nr']}.{i} {r['spec']['list']}", spec)

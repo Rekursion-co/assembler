@@ -426,4 +426,28 @@ Rotor arbor M57,Change box,lies in it
 Cup pin M42,Change box,lies in it
 Cup pin M42P,Change box,lies in it
 Cup pin M57,Change box,lies in it
+Cup foil M42,Change box,lies in it
+Cup foil M42 2,Cup foil M42,lies on it
+Cup foil M42 3,Cup foil M42 2,lies on it
+Cup foil M42 4,Cup foil M42 3,lies on it
+Cup foil M42 5,Cup foil M42 4,lies on it
+Cup foil M42 6,Cup foil M42 5,lies on it
+Cup foil M57,Change box,lies in it
+Cup foil M57 2,Cup foil M57,lies on it
+Cup foil M57 3,Cup foil M57 2,lies on it
+Cup foil M57 4,Cup foil M57 3,lies on it
+Cup foil M57 5,Cup foil M57 4,lies on it
+Cup foil M57 6,Cup foil M57 5,lies on it
+Ring magnet 19,Wind riser M57,"epoxy, 0.1 mm below its face"
+Ring magnet 20,Wind riser M57,"epoxy, 0.1 mm below its face"
+Wind riser M57,Change box,lies on it
+Ring magnet 21,Wind riser M60,"epoxy, 0.1 mm below its face"
+Ring magnet 22,Wind riser M60,"epoxy, 0.1 mm below its face"
+Wind riser M60,Wind riser M57,lies on it
+Ring magnet 23,Wind riser M60F,"epoxy, 0.1 mm below its face"
+Ring magnet 24,Wind riser M60F,"epoxy, 0.1 mm below its face"
+Wind riser M60F,Wind riser M60,lies on it
+Ring magnet 25,Wind riser M15,"epoxy, 0.1 mm below its face"
+Ring magnet 26,Wind riser M15,"epoxy, 0.1 mm below its face"
+Wind riser M15,Wind riser M60F,lies on it
 Claw set,Change box,lies in it

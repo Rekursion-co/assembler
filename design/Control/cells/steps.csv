@@ -335,6 +335,8 @@ Motors,cut,,cut,sheet down on the .*,,,,after,wait,the magnet lets go,0.3,,,,
 Motors,cut,,cut,strip moves on,,,,after,prove,Strip sensor,1,,,,
 Motors,cut,,cut,strip moves on,,,,after,coil,Strip sensor,sheet,sheet*0.915,sheet*1.085,,"Measure the sheet of the coil that is in now with a micrometer at three places, type the middle value, and write it on the coil"
 Motors,cut,,cut,stator stack is complete,make,,,before,count,sheets,,,,,
+Motors,cut,,cut,rotor stack is complete,make,,,before,count,rotor sheets,,,,,
+Motors,cut,,cut,foils go between the cups,,,,before,person,,,,,,"The rotor of {motor} lies in the cutter as {cups} cups, and each one steps 2.5 mm to the side. Put them on the cup pin of this motor, all teeth in line, with a ring of PTFE foil between two cups: {foils} in all. Stand the pile back in the middle of its nest, then shut the cell"
 Motors,press,,start,,,,,,prove,Press thermostat,1,,,,
 Motors,press,,start,,,,,,guard,Press thermostat,1,,,,
 Motors,press,,start,,,,,,prove,Heaters are cut,0,,,,
@@ -366,6 +368,9 @@ Motors,coat,,coat,cures,,,,before,guard,Oven thermocouple,,bond_C-30,bond_C+20,,
 Motors,coat,,coat,cures,,,,before,wait,the powder cures,{cure_s},,,,
 Motors,grind,,start,,,,,,prove,Suction switch,1,,,,
 Motors,grind,,start,,,,,,guard,Suction switch,1,,,,
+Motors,grind,,grind,stator stands true,,,,before,person,,,,,,"Let the stack on the grinding table cool until a hand can hold it. Scrape the epoxy off both rims, bare steel where the caps sit, and drill the screw holes free with 3.2 if it has some. Push the centring plug of {motor} through the bore into the ring, tighten the two claws, then pull the plug out. Then shut the cell"
+Motors,grind,M42.*|M57.*,grind,stator goes to the winding table,gone,,,before,person,,,,,,Take the claws off and stand the ground stator on the winding table. Put a glued rotor of {motor} on its arbor into the ring of the grinder and tighten the screw at its side. Then shut the cell
+Motors,grind,M[136].*|M20,grind,stator goes to the winding table,gone,,,before,person,,,,,,Take the claws off and stand the ground stator on the winding table. Then shut the cell
 Motors,grind,,grind,wheel in|wheel beside the rotor,,,,before,spin,Spindle motor speed,18000,,,,
 Motors,grind,,grind,along the bore,,,,before,turns,Grind C,{grind_turns},,,,
 Motors,grind,,grind,along the bore,,,,before,time,,{grind_s},,,,
@@ -387,7 +392,7 @@ Motors,wind,,wind,needle up,,,,after,dial,Wire brake,0,,,,
 Motors,wind,,wind,needle up,,,,after,within,Wire load cell,,-0.5,1.5,,"The wire is still pulled although the brake is off: the brake sticks, or the arm of the load cell is not free"
 Motors,join,,start,,,,,,prove,Join spring switch,0,,,,
 Motors,join,,start,,,,,,guard,Join spring switch,0,,,,
-Motors,join,,join,glue over the middle,,,,before,person,,,,,,"Put the rotor with its bearings and the second cap into the stator on the joining table, then shut the cell"
+Motors,join,,join,rotor stands in the stator,make,,,before,person,,,,,,"Put a rotor of {motor} with shaft and bearings into the stator on the joining table, and the second cap on it. Take the ground rotor out of the grinder if one stands there: it gets its shaft next. Then shut the cell"
 Motors,join,,join,glue down,,,,after,on,Air dryer and valves glue air,,,,,
 Motors,join,,join,glue down,,,,after,wait,glue,1,,,,
 Motors,join,,join,glue down,,,,after,off,Air dryer and valves glue air,,,,,
@@ -404,6 +409,7 @@ Motors,join,force block,join,pin off the block,,,,after,guard,Join spring switch
 Motors,join,,join,screws,,,,after,squeeze,Driver motor current,360,2,,,
 Motors,join,,join,driver up,,,,after,within,Driver motor current,,-0.2,0.4,,The driver shows a torque although it is free
 Motors,join,,join,head home,,,,after,wait,the glue sets,{glue_s},,,,
+Motors,test,,join,motor goes to the test nest,gone,,,before,person,,,,,,"Take the motor of the joining table, or one of the same kind that has its plug already. Stand it on the test nest with its shaft in the coupling, an M60 or M60F on the test ring. Push its plug into the test lead, with the adapter if it has three phases, and set the two clips on two of its screws. Then shut the cell"
 Motors,test,,test,contacts,,,,before,on,Leak test puts,,,,,
 Motors,test,,test,contacts,,,,before,wait,the relay closes,0.3,,,,
 Motors,test,,test,contacts,,,,before,within,Leak test volts,,-0.5,1,,The leak test gets a voltage back although its contacts touch nothing: two of its wires touch each other
@@ -417,6 +423,7 @@ Motors,test,,test,contacts,,,,after,within,Load cell,,-0.6,0.6,,The load cell sh
 Motors,test,,test,runs,,,,before,time,,{test_s},,,,
 Motors,test,,test,runs,,,,before,watch,Load cell,,2,17.7,,
 Motors,test,,test,contacts back,,,,after,within,Contact drive lag,,-0.05,0.1,,The contacts hang behind: look for something in their way
+Motors,test,,test,motor leaves the test nest,gone,,,before,person,,,,,,"Take the clips and the plug off and the motor out of the test nest, then shut the cell"
 Motors,hand,,,grip,,Runner finger 1,,after,squeeze,Hand drive lag,1.5,0.3,,,
 Motors,hand,,,grip,,Runner finger 1,,after,guard,Hand drive lag,,0.12,,,The piece has slipped out of the hand: take it out by hand
 Motors,hand,,,open,,Runner finger 1,,before,free,Hand drive lag,,,,,
@@ -424,11 +431,11 @@ Motors,hand,,,open,,Runner finger 1,,after,within,Hand drive lag,,-0.05,0.1,,The
 Motors,hand,,coat,down,,,powder,before,on,Air dryer and valves powder air,,,,,
 Motors,hand,,coat,down,,,powder,after,wait,the powder sticks,dip_s,,,,
 Motors,hand,,coat,down,,,powder,after,off,Air dryer and valves powder air,,,,,
-Motors,hand,,port,hand waits,,,new_kind,before,person,,,,,,"Put the needle, the needle bar, the grinding wheels, the carriers and the sheet strip for {motor} into the stations, then shut the cell"
+Motors,hand,,port,hand waits,,,new_kind,before,person,,,,,,"Put the needle, the needle bar, the grinding wheels, the carriers and the sheet strip for {motor} into the stations, and its rings out of the change box on the tables of grinder and joiner, then shut the cell"
 Motors,hand,,port,hand waits,,,,before,coil,Strip sensor,sheet,sheet*0.915,sheet*1.085,,"Measure the sheet of the coil that is in now with a micrometer at three places, type the middle value, and write it on the coil"
-Motors,hand,,port,lift,,,port_full,before,ask,,,,,,"Take the last motor out of the port"
-Motors,hand,,port,caps come from the port,make,,,before,ask,,,,,,"Lay a cap for {motor} into the port and take the last motor out"
-Motors,hand,,grind,rotor waits in the port,gone,,,before,person,,,,,,"Take the rotor out of the hand and lay it aside, then shut the cell"
+Motors,hand,,port,lift,,,port_full,before,ask,,,,,,Take the last stator out of the port
+Motors,hand,,port,caps come from the port,make,,,before,ask,,,,,,"Take the pressed rotor out of the port, it is hot, and lay the front cap for {motor} on the rest"
+Motors,hand,,port,port is empty for the stator,gone,,,before,ask,,,,,,"Take the pressed rotor out of the port, it is hot"
 Motors,hand,,port,down,,,,before,prove,Cell may run,1,,,,
 Axis,,,start,,,,,,prove,Shutter shut switch,1,,,,
 Axis,,,start,,,,,,prove,Shutter open switch,0,,,,

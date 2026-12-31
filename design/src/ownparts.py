@@ -157,6 +157,11 @@ def body_places(kind):
     return [(p, p), (-p, p), (-p, -p), (p, -p)]
 
 
+def claw(stack):
+    """Length of the two screws M4 that hold a stator on the ring of the grinding table: a washer of 1, then 4 to 14 mm of thread."""
+    return next(v for v in (20, 35, 55, 60) if 4 <= v - stack - 1 <= 14)
+
+
 def body_holes(kind):
     return [(x, y, CLEAR[3]) for x, y in body_places(kind)] if core(kind) in STEP else []
 

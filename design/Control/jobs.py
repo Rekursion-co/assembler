@@ -768,6 +768,23 @@ def sheets(q, par):
     return out
 
 
+def rotor_sheets(q, par):
+    """(cup, height) of each sheet of the rotor. The rotor of a step motor is a pile of cups, and the magnets take the rest of its length: so it gets fewer sheets than the stator.
+    A cup is full when one sheet more would miss its height by more than half a sheet."""
+    T = sheets(q, par)
+    if par.get('cups', 1) < 2:
+        return [(0, t) for t in T]
+    out, cup, high = [], 0, 0.0
+    for t in T:
+        if high and high + t / 2 > par['cup_high']:
+            cup, high = cup + 1, 0.0
+            if cup == par['cups']:
+                break
+        out.append((cup, t))
+        high += t
+    return out
+
+
 def lies(q, name, row, station):
     """The piece that lies in this station before this row of the played list."""
     L = [r[5] for r in q['lists'][name][:row] if r[1] == station and r[4] == 'put' and not r[5].startswith('carrier')]
@@ -784,15 +801,24 @@ def motors(q, unit, spec):
     way = [[0, 'way', 'along played ways', dict(to), '', '', '', unit] for to in spec.get('route', ())]
     if unit == 'cut' and p.get('sheets') and any(r[2] == 'head over the strip' for r in L):
         i = next(i for i, r in enumerate(L) if r[2] == 'stacker aside')
-        e = max(i for i, r in enumerate(L) if r[2] == 'strip moves on') + 1
-        out, T = L[:i], sheets(q, p)
-        for k in range(len(T)):  # the stacks grow, so each sheet stops a little higher
-            for r in L[i:e]:
+        ends = [k + 1 for k, r in enumerate(L) if r[2] == 'strip moves on']
+        G = [
+            L[a:b] for a, b in zip([i, *ends], ends)
+        ]  # one sheet for the stator, one for the rotor, one for its next cup
+        out, T, R = L[:i], sheets(q, p), rotor_sheets(q, p)
+
+        def lay(rows, high):  # the stacks grow, so each sheet stops a little higher
+            for r in rows:
                 r = [*r[:3], dict(r[3]), *r[4:]]
                 if r[2].startswith('sheet down'):
-                    r[3]['cut/Stacker lift'] = round(r[3]['cut/Stacker lift'] - sum(T[:k]), 3)
+                    r[3]['cut/Stacker lift'] = round(r[3]['cut/Stacker lift'] - high, 3)
                 out.append(r)
-        L = out + L[e:]
+
+        for k in range(len(T)):
+            lay(G[0], sum(T[:k]))
+            if k < len(R):
+                lay(G[1 + R[k][0] % (len(G) - 1)], sum(t for _, t in R[:k]))
+        L = out + L[ends[-1] :]
     if unit == 'wind' and p.get('turns'):
         i = next(i for i, r in enumerate(L) if r[2] == 'down through the slot')
         e = next(i for i, r in enumerate(L) if r[2] == 'round the tooth above') + 1
@@ -825,6 +851,10 @@ def pose(q, name, row):
     return q['poses'][key]
 
 
+# here the hand waits until a person has cleared the port
+CLEARS, OUT = ('caps come from the port', 'port is empty for the stator'), 'pressed rotor is out of the port'
+
+
 def phases(q, name):
     """The played list of a motor cut into pieces that one unit does without a break: a trip of the hand from empty to empty, or the work of one station.
 
@@ -834,10 +864,11 @@ def phases(q, name):
         return q['phases'][name]
     L, cut, holds = q['lists'][name], [], set()
     for i, r in enumerate(L):
-        if not cut or cut[-1]['unit'] != r[7] or r[7] == 'hand' and not holds and r[1] != L[i - 1][1] and r[2] in ('lift', 'caps come from the port') and L[i - 1][2] != 'caps come from the port':  # fmt: skip
+        trip = r[2] in CLEARS or r[2] == 'lift' and r[1] != L[i - 1][1] and L[i - 1][2] not in (*CLEARS, OUT)
+        if not cut or cut[-1]['unit'] != r[7] or r[7] == 'hand' and not holds and trip:
             cut.append(dict(unit=r[7], a=i, at=set()))
         cut[-1]['b'] = i + 1
-        cut[-1]['at'].add('port' if r[2] == 'rotor waits in the port' else 'cut' if r[1] == 'contour' else r[1])
+        cut[-1]['at'].add('cut' if r[1] == 'contour' else r[1])
         if r[4] == 'take' and r[6] == 'hand':
             holds.add(r[5])
         elif r[4] in ('put', 'gone'):
@@ -875,7 +906,7 @@ def phases(q, name):
                 c['free'].append(s)
     cut[-1]['free'] = sorted(
         {*cut[-1]['free'], *cut[-1]['at']}
-    )  # the finished motor waits in the port: the queue asks for it
+    )  # a finished stator waits in the port: the queue asks for it
     q['phases'][name] = cut
     return cut
 
