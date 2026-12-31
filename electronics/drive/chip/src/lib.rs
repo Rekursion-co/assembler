@@ -4,8 +4,8 @@
 //! |---|---|---|---|---|
 //! | PA0, PA1 | currents of two phases, 0.2 V for 1 A around 1.2 V | same | same | same |
 //! | PA2, PA3 | Hall sensors of the shaft | same | same | same |
-//! | PA4 to PA6, PB7 | Hall sensors of the rod | PA4 ready, PA5 in position, PA6 direction | | PA4 to PA6 solder bridges |
-//! | PA11 | place wanted | start | polarity | RUN |
+//! | PA4 to PA6, PB7 | Hall sensors of the rod | PA4 ready, PA5 in position, PA6 direction | PA6 polarity | PA4 to PA6 solder bridges |
+//! | PA11 | place wanted | start | | RUN |
 //! | PA12 | voltage of the bridges, 1/21 | same | same | same |
 //! | PB4 | place back, pulses | | | one pulse each turn |
 //! | PA8, PB3, PB6 | upper transistors, timer 1 | same | same | same |
@@ -114,7 +114,8 @@ fn wires(p: &Peripherals, kind: Wires) {
     let free = match kind {
         Wires::Place => [(4, 3), (5, 3), (6, 3)],
         Wires::Grip => [(4, 1), (5, 1), (6, 0)],
-        Wires::Gear | Wires::Fan => [(4, 0), (5, 0), (6, 0)],
+        Wires::Gear => [(4, 3), (5, 3), (6, 0)],
+        Wires::Fan => [(4, 0), (5, 0), (6, 0)],
     };
     let (a, b, c) = (&p.GPIOA, &p.GPIOB, &p.GPIOC);
     unsafe {
@@ -122,9 +123,9 @@ fn wires(p: &Peripherals, kind: Wires) {
         a.afrh().modify(|r, w| w.bits(four(r.bits(), &[(8, 2)])));
         b.afrl().modify(|r, w| w.bits(four(r.bits(), &[(0, 2), (1, 2), (3, 1), (4, 1), (6, 1)])));
         c.afrh().modify(|r, w| w.bits(four(r.bits(), &[(14, 2)])));
-        // PC14 has no resistor on the board. Free pins and the solder bridges get one here
+        // PC14 has no resistor on the board, and the solder bridges have none
         c.pupdr().modify(|r, w| w.bits(two(r.bits(), &[(14, 1)])));
-        if matches!(kind, Wires::Gear | Wires::Fan) {
+        if kind == Wires::Fan {
             a.pupdr().modify(|r, w| w.bits(two(r.bits(), &[(4, 1), (5, 1), (6, 1)])));
         }
         a.moder().modify(|r, w| w.bits(two(r.bits(), &[(0, 3), (1, 3), (2, 3), (3, 3), (7, 2), (8, 2), (11, 3), (12, 3)])));
@@ -499,7 +500,7 @@ pub fn work(name: Option<&str>) -> ! {
             }
         }
         alive(&p);
-        let i = Input { vm: place.vm(), ua: input(kind, place.input()), warm: place.warm(), trip, rods: place.rods(), flip: flip(&p, kind, place.input()) };
+        let i = Input { vm: place.vm(), ua: input(kind, place.input()), warm: place.warm(), trip, rods: place.rods(), flip: flip(&p, kind) };
         let o: Order = slow.step(&now, &table, &set, &i);
         all(&mut |r| {
             r.fast.take(&o);
@@ -538,10 +539,10 @@ fn input(kind: Wires, v: i32) -> i32 {
     }
 }
 
-fn flip(p: &Peripherals, kind: Wires, v: i32) -> bool {
+fn flip(p: &Peripherals, kind: Wires) -> bool {
     match kind {
         Wires::Grip => p.GPIOA.idr().read().bits() >> 6 & 1 == 1,
-        Wires::Gear => input(kind, v) < 8000,
+        Wires::Gear => p.GPIOA.idr().read().bits() >> 6 & 1 == 0,
         _ => false,
     }
 }
