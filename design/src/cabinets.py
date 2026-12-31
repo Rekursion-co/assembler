@@ -58,7 +58,7 @@ SIZE = {
     'breaker C32 3P+N': (72, 81, 78, 5, 5, 10, 'Chint data sheet of the NXB-63'),
     'breaker C25 3P+N': (72, 81, 78, 5, 5, 8, 'Chint data sheet of the NXB-63'),
     'main switch 63 A': (90, 102, 128, 5, 5, 6, 'Eaton P3-63/EA/SVB/N, built into the door'),
-    'filter fan': (150, 150, 70, 5, 5, 8, 'Leipole FK5522.024, page of the shop, opening 124 x 124. Depth is an assumption'),
+    'filter fan': (150, 150, 70, 5, 5, 8, 'our own fan M36C: 148 x 148, 57.5 deep behind the door, opening 124 x 124 and four holes, see fan_holes(). The bought Leipole FK5522.024 has the same opening, its depth is an assumption'),
     'exhaust filter': (150, 150, 30, 5, 5, 0, 'the one that belongs to the fan, opening 124 x 124. Depth is an assumption'),
     'residual current breaker': (36, 85, 70, 5, 5, 3, 'usual size of a rail breaker'),
     'LC1D25BD': (45, 85, 130, 10, 10, 6, 'Schneider data sheet'),
@@ -77,6 +77,17 @@ SIZE = {
     'DDR-60G-12': (52.5, 90, 54.5, 10, 10, 5, 'Mean Well data sheet'),
     'network switch 16 ports': (100, 180, 30, 10, 10, 12, 'assumption'),
 }
+
+
+FAN_AT = ((1, 150), (2, 500))  # number and x of the left edge of each fan in a door
+FAN_Y, OUT_Y = 60, 990  # their lower edges: fans at the bottom, filters at the top
+FAN_SQUARE, FAN_HOLE = 132, 4.5  # mm: the four screws M4 x 12 of our own fan M36C, Motors/made/M36C.pdf
+
+
+def fan_holes(x, y):
+    """Middles of the four holes round the opening of a fan with its middle at x, y. The frame of a bought fan is 150 wide and covers them."""
+    a = FAN_SQUARE / 2
+    return [(x + i, y + j) for j in (-a, a) for i in (-a, a)]
 
 
 class Cabinet:
@@ -138,8 +149,8 @@ class Cabinet:
 
     def air(s):
         """Fans blow in at the bottom, filters let out at the top."""
-        for i, x in ((1, 150), (2, 500)):
-            s.door([(f'{s.name} fan {i}', 'filter fan', x, 60), (f'{s.name} outlet {i}', 'exhaust filter', x, 990)])
+        for i, x in FAN_AT:
+            s.door([(f'{s.name} fan {i}', 'filter fan', x, FAN_Y), (f'{s.name} outlet {i}', 'exhaust filter', x, OUT_Y)])
 
 
 class Strip:

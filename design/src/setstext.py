@@ -4,7 +4,7 @@ import collections as C
 
 import celldevices
 import cellsets
-from celltext import SIGN, buying, loops, replaced, table
+from celltext import SIGN, buying, fan_door, loops, replaced, table
 
 OPEN = {  # what a person still has to do, by cell
     'Lift': (
@@ -160,6 +160,7 @@ def shared(B):
         *table([(h['cabinet'], h['loss_W'], h['fans'], h['inside_C'], h['limit_C']) for h in B['heat']], ('cabinet', 'loss, W', 'fans', '°C inside at 30 °C outside', 'limit, °C')),
         '',
         f'The {S.cabinet} has {heat["fans"]} fan(s) of 55 m³/h.',
+        *fan_door(heat['fans']),
         '',
         '## What it costs',
         '',

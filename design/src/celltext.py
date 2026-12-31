@@ -3,6 +3,7 @@
 import collections as C
 import re
 
+import cabinets
 import celldevices
 import leads
 
@@ -183,6 +184,16 @@ def replaced(B):
         each = float(B['prices'][item]['usd'])
         out.append(dict(cell=cell, table=table, item=item, pieces=n, usd_each=each, usd=round(n * each, 2), why=why))  # fmt: skip
     return out
+
+
+def fan_door(n):
+    """What the door of a big cabinet needs for its n fans."""
+    x = ' and '.join(f'{x + cabinets.SIZE["filter fan"][0] / 2:g}' for _, x in cabinets.FAN_AT[:n])
+    return [
+        '',
+        f'Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x {x} and y {cabinets.FAN_Y + cabinets.SIZE["filter fan"][1] / 2:g} mm. '
+        f'Round it go four holes of {cabinets.FAN_HOLE:g} mm on a square of {cabinets.FAN_SQUARE} mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.',
+    ]
 
 
 def doors():
@@ -484,6 +495,7 @@ def shared(B):
         *table([(h['cabinet'], h['loss_W'], h['fans'], h['inside_C'], h['limit_C']) for h in B['heat']], ('cabinet', 'loss, W', 'fans', '°C inside at 30 °C outside', 'limit, °C')),
         '',
         f'The cells cabinet has {heat["fans"]} fans of 55 m³/h.',
+        *fan_door(heat['fans']),
         '',
         '## What it costs',
         '',

@@ -91,9 +91,10 @@ M20G,40,hand,"Cut both bushes to 8, press them into case and lid",vice,flush,the
 M20G,50,hand,"Wheel on its shaft, both into the case, grease on the teeth, lid, three screws","grease for plastic, NLGI 2",1.0 Nm,the shaft can be moved 0.1 to 0.3 along itself,3
 M20G,60,hand,"Run it in for 10 minutes each way, then hang 1.7 kg on a drum of 12 mm","scale, drum","0.1 Nm, 60 rpm","it lifts, and it stands still for 10 minutes without current",5
 M20F,10,hand,Look at the finished motor: it has passed its test,papers of the M20,shaft turns freely,,1
-M20F,20,hand,"Cheek on the motor, three screws from the side of the roller",thread lock 243,0.25 Nm,the two countersunk screws M3 of the cheek lie flush below the motor: put them in first,2
-M20F,30,hand,"Core with its rubber glued on the shaft, 2.5 from the cheek",retaining compound 638 with activator,24 hours,rubber runs true within 0.05,2
-M20F,40,hand,Put it into the label head and pull a strip of labels with a spring balance,spring balance,2 N,"the motor pulls 2 N, the strip does not slip",3
+M20F,20,hand,"Cheek on the block of the label head, two countersunk screws from the side where the motor will stand",,0.6 Nm,"heads flush, because the motor covers them. The left cheek of the label head is still off",1
+M20F,30,hand,"Motor on the cheek, three screws from the side of the roller",thread lock 243,0.25 Nm,the shaft stands in the middle of its hole,2
+M20F,40,hand,"Core with its rubber glued on the shaft, 2.5 from the cheek",retaining compound 638 with activator,24 hours,rubber runs true within 0.05,2
+M20F,50,hand,Put the left cheek over the journal of the roller and pull a strip of labels with a spring balance,spring balance,2 N,"the motor pulls 2 N, the strip does not slip",3
 M36F,10,hand,"Nut into the hub, wheel on the shaft of the motor, set screw",key 1.5,0.5 Nm,the wheel runs true within 0.5,2
 M36F,20,hand,"Balance the wheel, then run it for 5 minutes behind a cover",two edges,"5,000 rpm",no shaking that can be felt,3
 M36C,10,hand,"Motor on the arms of the frame, four countersunk screws",thread lock 243,0.6 Nm,flat,2

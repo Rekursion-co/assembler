@@ -1,0 +1,6 @@
+axis,drive,drum_mm,mm_s,start_s,bought,bought_mm_s,why
+H-Polymer/Z4,M20G,12,37.7,0.2,JGY-370,18.8,60 turns a minute at the drum. The tape makes the drum thicker on the way and so a little faster
+N17/Z2,M20G,12,37.7,0.2,JGY-370,18.8,the same
+N17/Z3,M20G,12,37.7,0.2,JGY-370,18.8,the same
+A-Lead-comb/Y2,A15G,,10.0,0.05,EPG02,,12 turns of the screw at 2400 rpm close both jaws by 3 mm
+E-Harness/Y2,A15G,,10.0,0.05,EPG02,,the same

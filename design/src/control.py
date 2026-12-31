@@ -379,7 +379,7 @@ def recorded(note=None):
     lists = {}
     from safety import top
 
-    TOP, SOFT = top(), gentle()
+    TOP, SOFT, SLOW = top(), gentle(), slow()
     FEED = feeding()
     SPIN = {s['machine']: s for s in csv.DictReader(open(H / 'inputs/spindles.csv', encoding='utf-8'))}
     for x in csv.DictReader(open(H / 'data/axes.csv', encoding='utf-8')):
@@ -417,6 +417,7 @@ def recorded(note=None):
                     q = TOP.get(a)
                     t0 += t
                     t = max(t, 1.875 * d / q) if q else t
+                    t = max(t, steady(SLOW, a, d))
                     t1 += t
                     rows.append(
                         dict(sequence=name, step=n, axis=a, start=round(p, 3), target=round(v, 3), seconds=round(t, 3))
@@ -443,7 +444,7 @@ def recorded(note=None):
         ]
     if note is not None:
         note.update(out=out, t0=t0, t1=t1, machines=len(X))
-    return lists, Speed(TOP, SOFT)
+    return lists, Speed(TOP, SOFT, SLOW)
 
 
 def gentle():
@@ -454,16 +455,25 @@ def gentle():
     return {x['axis']: GENTLE[x['machine'], x['group']] for x in X if (x['machine'], x['group']) in GENTLE}
 
 
+def slow():
+    """Shutters and grippers: their drive turns at one speed, so the way takes as long as it takes. inputs/drive_times.csv: axis -> (mm/s, s until it turns)."""
+    return {r['axis']: (float(r['mm_s']), float(r['start_s'])) for r in csv.DictReader(open(H / 'inputs/drive_times.csv', encoding='utf-8'))}  # fmt: skip
+
+
+def steady(slow, a, d):
+    return d / slow[a][0] + slow[a][1] if a in slow and d else 0.0
+
+
 class Speed:
     """Seconds an axis needs for a way."""
 
-    def __init__(s, top, soft={}):
-        s.top, s.soft = top, soft
+    def __init__(s, top, soft={}, slow={}):
+        s.top, s.soft, s.slow = top, soft, slow
 
     def __call__(s, a, d):
         soft = s.soft.get(a, 20)
         t = math.sqrt(5.7735 * d / 500) if '/R' not in a else max(0.4, math.sqrt(5.7735 * math.radians(d) / soft))
-        return round(max(t, 1.875 * d / s.top[a]) if s.top.get(a) else t, 3)
+        return round(max(t, 1.875 * d / s.top[a] if s.top.get(a) else 0.0, steady(s.slow, a, d)), 3)
 
 
 def moves():
