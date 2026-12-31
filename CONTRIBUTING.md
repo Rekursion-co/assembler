@@ -61,6 +61,8 @@ flowchart LR
 
 A failing model does not always stop you. Known faults are listed in [evals/baseline.csv](evals/baseline.csv), and your push fails only if something gets **worse**. If you fixed one, run `cargo run --release -- run --accept`.
 
+Some computers, often those of a company, do not start a program that was just built. Do not try to go round that rule. The preflight then marks these steps `LATER`, runs all checks that need no Rust, and still stops your push if one of them fails. GitHub runs the rest for your pull request, and the job `tables` there has a fresh `verify/results.csv` to download. Such a pull request may only be merged when all checks on GitHub are green.
+
 ## Rules that protect people
 
 - Read *Before you start* in the trial. If something is missing there, stop and tell us.
