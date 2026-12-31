@@ -39,6 +39,24 @@ def m36(unit, stuff):
     return Panel(unit, places, rails, 2, c.TAIL, stuff, 'R1K', (76.8, 0.0), (0.0, 54.0))
 
 
+def e1(unit, stuff):
+    """26 encoder boards in four rows, two rows on each of the two rails that carry their wires. The rows in the middle hold each other. Two corners stay full, for the round marks."""
+    from circuit_of import E1 as c
+
+    w, gap = c.W, c.W + 2.0
+    m, half = 28.0, 7.0  # mm: middle and half width of a rail
+    places = []
+    for y in (-m, m):
+        for i in range(7):
+            up, down = (-66.3 + gap * i + w, y + half + 2.0, 90, 'E1'), (-66.3 + gap * i, y - half - 2.0, 270, 'E1')
+            places += [q for q in (up, down) if i < 6 or abs(q[1]) < m]
+    b = m + half + w + 4.0
+    x = -66.3 + 7 * gap
+    rails = [G.box(-80, -60, -68.3, 60), G.box(-69, m - half, 80, m + half), G.box(-69, -m - half, 80, half - m), G.box(x, -60, 80, 60), G.box(-80, b, 80, 60), G.box(-80, -60, 80, -b)]
+    rails += [G.box(x - gap, m + half - 0.1, 80, 60), G.box(x - gap, -60, 80, 0.1 - m - half)]
+    return Panel(unit, places, rails, 3, c.TAIL, stuff, 'R100', (76.4, m), (0.0, 0.0), ('V5', 'GND', 'SCK', 'MOSI', 'MISO'), 'CSN')
+
+
 def amps(width, q, heat=HEAT):
     """IPC-2221B: what a track of this width may carry in A."""
     k = 0.048 if q in (0, 3) else 0.024
@@ -99,7 +117,7 @@ def main():
         got = [place.run(circuit.unit(), circuit.NEAR, steps, seed) for seed in seeds]
         print([(round(g[1], 2), round(g[2], 1)) for g in got], flush=True)
         place.write(here / 'places.csv', min(got, key=lambda r: (r[1] > 0.3, r[2]))[0])
-    u = circuit.unit(here / 'places.csv')
+    u = circuit.unit(here / 'places.csv') if name != 'E1' else circuit.unit()  # there every part has its fixed place
     if 'route' in todo or 'place' in todo:
         u.route(here / 'tracks.json', 420)
     u.load(here / 'tracks.json')
@@ -107,10 +125,10 @@ def main():
         bad, least = kit.check(name, u.shapes(), None, [])
         print(f'{least:.3f}', *bad[:30], sep='\n')
         return
-    p = a15(u, circuit.STUFF) if name == 'A15' else m36(u, circuit.STUFF)
-    p.field = {n: 'GND' for n in (3, 4, 5, 6)} | {7: 'P24', 8: 'P24', 16: 'SWCLK', 19: 'TYPE'}
+    p = {'A15': a15, 'M36': m36, 'E1': e1}[name](u, circuit.STUFF)
+    p.field = {n: 'GND' for n in (3, 4, 5, 6)} | ({12: 'V5', 16: 'SCK', 17: 'MOSI', 18: 'MISO'} if name == 'E1' else {7: 'P24', 8: 'P24', 16: 'SWCLK'}) | {19: 'TYPE'}
     pad = lambda k: circuit.PADS[k]  # noqa: E731
-    p.field |= {pad(k): f'SWDIO{k + 1}' for k, q in enumerate(p.places) if q[3]}
+    p.field |= {pad(k): f'{p.own}{k + 1}' for k, q in enumerate(p.places) if q[3]}
     if {'route', 'rails', 'place'} & set(todo):
         p.route(here / 'rails.json')
     p.load(here / 'rails.json')

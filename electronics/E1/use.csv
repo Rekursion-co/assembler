@@ -1,0 +1,3 @@
+machine,item,old,quantity,sensors,use,why
+first line,"encoder of the motors M42, M57 and M60",,168,E1,yes,"design/FirstLine/Making/own_motors.csv: one for each motor with an encoder, with 5 to 8 % waste"
+gauge cell,angle sensor of the wrist,,1,E1,yes,"in place of the ready board AS5048A-TS_EK_AB. Its line PWM has the same 4,119 parts in 1 ms"

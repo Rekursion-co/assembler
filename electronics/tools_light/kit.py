@@ -121,6 +121,7 @@ class Unit:
         s.bare, s.pours, s.stitch = [], [], []
         s.tall = {}  # part: boxes where it finds no room below the board
         s.air = {}  # part: mm of free room around it, for the tracks that leave it
+        s.gap = GAP  # mm: copper to copper. A crowded board takes the 0.15 of rules.csv, then three steps of the grid lie between two tracks and not four
         s.cut, s.short = None, ()  # x where a shorter board breaks off, and the variants that are shorter
 
     def add(s, ref, kind, shape, x=None, y=None, turn=0, **nets):
@@ -138,7 +139,7 @@ class Unit:
         )
 
     def key(s):
-        text = repr((s.w, s.d, s.tab, s.ports, s.planes, s.wide, s.holes, s.nest, STEP, GAP))
+        text = repr((s.w, s.d, s.tab, s.ports, s.planes, s.wide, s.holes, s.nest, STEP, s.gap))
         text += repr([(p['ref'], p['shape'], p['x'], p['y'], p['turn'], p['nets']) for p in s.parts])
         text += repr([LAND[p['shape']] for p in s.parts])
         if s.bare or s.pours or s.stitch:
@@ -156,7 +157,7 @@ class Unit:
         out += [(f'N{i + 1}.1', net, 3, ('s', x, y, x, y, r)) for i, (x, y, net) in enumerate(s.nest)]
         out += [(f'W{i + 1}.1', net, q, sh) for i, (net, q, sh) in enumerate(s.bare)]
         out += [(f'Z{i + 1}.1', net, q, sh) for i, (net, q, sh) in enumerate(s.pours)]
-        out += [(f'X{i + 1}.1', net, 0, ('r', -2.75, s.tab + v, 0.4, 0.2)) for i, (v, net) in enumerate(zip(SLOTS, s.ports))]
+        out += [(f'X{i + 1}.1', net, 3 * (i // 4), ('r', -2.75, s.tab + SLOTS[i % 4], 0.4, 0.2)) for i, net in enumerate(s.ports)]  # more than four go on below
         return out
 
     def held(s, pads):
@@ -279,7 +280,7 @@ class Unit:
                 )
         items.sort(key=lambda i: (i['kind'] != 'drop', -max(i['widths']), len(i.get('pads', []))))
         return dict(
-            W=W, D=s.d, STEP=STEP, GAP=GAP, EDGE=e, VIA=RING, pads=pads, fixed=fixed, zones={n: zone for n in s.planes}, inner=zone, items=items
+            W=W, D=s.d, STEP=STEP, GAP=s.gap, EDGE=e, VIA=RING, pads=pads, fixed=fixed, zones={n: zone for n in s.planes}, inner=zone, items=items
         ), (mx, my)  # fmt: skip
 
     def route(s, file, seconds=240):

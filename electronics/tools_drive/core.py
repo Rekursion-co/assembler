@@ -48,9 +48,9 @@ def two(u, ref, a, b, kind, shape='0402', at=(None, None, 0)):
     u.add(ref, kind, shape, *at, p1=a, p2=b)
 
 
-def out24(u, ref, series, pin, wire):
+def out24(u, ref, series, pin, wire, plus='VM'):
     """An output of 24 V: two transistors with their resistors inside switch the plus side to the wire. 2.2 kOhm keep a short circuit cool."""
-    u.add(ref, 'NPNP', 'SOT-363', p1='GND', p2=pin, p3=f'{ref}O', p4='VM', p5=f'{ref}B', p6=f'{ref}B')
+    u.add(ref, 'NPNP', 'SOT-363', p1='GND', p2=pin, p3=f'{ref}O', p4=plus, p5=f'{ref}B', p6=f'{ref}B')
     two(u, series, f'{ref}O', wire, 'R2K2', '1206')
 
 

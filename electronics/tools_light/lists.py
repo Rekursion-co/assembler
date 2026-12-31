@@ -75,24 +75,25 @@ def write(name, here, circuit, p, least, drill, pad):
             a, b = kit.LAND[q['shape']][1]
             big.append([ref, shop[k]['maker_number'], round(x, 3), round(y, 3), round(turn, 3), max(a, b), min(a, b), shop[k]['height_mm'], shop[k]['mass_g'], 505, where[k][1], where[k][2], circuit.FEED[k][0], circuit.FEED[k][1]])  # fmt: skip
     kit.table(here / 'big.csv', 'ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies'.split(','), sorted(big, key=lambda r: (r[10], r[11], r[0])))  # fmt: skip
-    what = {'GND': '0 V', 'P24': '24 V of all sensors on the panel, switched on last', 'SWCLK': 'clock of all sensors', 'TYPE': f'resistor of {circuit.TYPE} kOhm to 0 V'}  # fmt: skip
+    what = {'GND': '0 V', 'P24': '24 V of all sensors on the panel, switched on last', 'SWCLK': 'clock of all sensors', 'TYPE': f'resistor of {circuit.TYPE} kOhm to 0 V'} | getattr(circuit, 'FIELD', {})  # fmt: skip
     out = []
     for n, net in sorted(p.field.items()):
-        k = int(net[5:]) if net.startswith('SWDIO') else 0
-        note = f'data of sensor {k}, {p.places[k - 1][3] or "empty place"}' if k else what[net]
+        k = int(net[len(p.own) :]) if net.startswith(p.own) else 0
+        note = f'{"data" if p.own == "SWDIO" else p.own} of sensor {k}, {p.places[k - 1][3] or "empty place"}' if k else what[net]
         out.append([n, net, note, *(round(v, 3) for v in kit.r1.c.field(n))])
     kit.table(here / 'field.csv', ['pad', 'net', 'what', 'x_mm', 'y_mm'], named(circuit, out))
-    kit.table(here / 'panel.csv', ['sensor', 'variant', 'x_mm', 'y_mm', 'turn_deg', 'swdio_pad'], [[k + 1, q[3], *q[:3], pad(k) if q[3] else ''] for k, q in enumerate(p.places)])  # fmt: skip
+    kit.table(here / 'panel.csv', ['sensor', 'variant', 'x_mm', 'y_mm', 'turn_deg', f'{p.own.lower()}_pad'], [[k + 1, q[3], *q[:3], pad(k) if q[3] else ''] for k, q in enumerate(p.places)])  # fmt: skip
     kit.table(here / 'nest.csv', ['variant', 'what', 'x_mm', 'y_mm', 'z_mm', 'note'], circuit.nest())
     programs = iter(circuit.PROGRAMS)
-    kit.table(here / 'programs.csv', ['panel', 'sensor', 'swdio_pad', 'program', 'becomes'], [
-        [n + 1, k + 1, pad(k), *(next(programs) if name == 'T1' else circuit.PROGRAMS[q[3]])] for n in range(circuit.PANELS) for k, q in enumerate(p.places) if q[3]
-    ])  # fmt: skip
+    if circuit.PROGRAMS:
+        kit.table(here / 'programs.csv', ['panel', 'sensor', 'swdio_pad', 'program', 'becomes'], [
+            [n + 1, k + 1, pad(k), *(next(programs) if name == 'T1' else circuit.PROGRAMS[q[3]])] for n in range(circuit.PANELS) for k, q in enumerate(p.places) if q[3]
+        ])  # fmt: skip
     n = len(placed)
-    kit.table(here / 'made/checks.csv', ['what', 'value', 'unit'], [
+    kit.table(here / 'made/checks.csv', ['what', 'value', 'unit'], named(circuit, [
         ['smallest gap between two nets', round(least, 3), 'mm'], ['sensors on a panel', len(p.places), ''], ['of them with parts', sum(1 for q in p.places if q[3]), ''],
         ['parts on a panel', n, ''], *[[f'holes of {d} mm', c, ''] for d, c in sorted(drill.items())],
-    ])  # fmt: skip
+    ]))  # fmt: skip
     money(name, here, circuit, p, shop)
     return bad
 
