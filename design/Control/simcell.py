@@ -383,6 +383,7 @@ class World:
         s.slow = 1.0  # tests: share of the warming time
         s.short = 1.0  # tests: share of all waiting times
         s.stator = None  # °C of the one on the grinding table
+        s.lag = 1.0  # tests: how much longer it takes to cool than calculated
         s.leaky, s.loose = (
             0.0,
             False,
@@ -509,7 +510,7 @@ class World:
             if u == 'hand' and w == 'grind: open':
                 s.stator = s.hot['Oven heater']
             elif u == 'grind' and s.stator is not None:
-                need = s.q['cools'][m.spec['list']] * s.short
+                need = s.q['cools'][m.spec['list']] * s.short * s.lag
                 P = s.q['values']
                 s.stator += (P['cell_C'] - s.stator) * min(1.0, dt / need * math.log((P['bond_C'] - P['cell_C']) / (P['grind_C'] - P['cell_C'])))  # fmt: skip
                 if m.moving and s.rpm['Spindle motor speed'] > 1000 and s.stator > P['grind_C'] + 1.0 and w.endswith('along the bore'):

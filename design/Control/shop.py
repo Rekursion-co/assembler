@@ -448,9 +448,8 @@ class Flow(Shop):
     def found(s):
         s.port = False  # a finished stator lies in the port
         s.works = C.Counter()  # seconds that each unit worked
-        s.begun = (
-            {}
-        )  # (nr, chunk) -> when it began. After a new start of the program a wait begins again, and so does its time here
+        # (nr, chunk) -> when it began. After a new start of the program a wait begins again, and so does its time here
+        s.begun = {}
         for r in s.L:
             has = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')]  # fmt: skip
             if r['state'] == 'waits' and has:
