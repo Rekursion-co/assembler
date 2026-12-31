@@ -328,7 +328,7 @@ SHORT = dict(
     Lathe=('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1),
     Mill=('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2),  # fmt: skip
     LongMill=('one load', dict(list='bed at 60 mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=['E10', 'D3.3'], programs=[])), 1),  # fmt: skip
-    Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=6.17) | test_cells.SMALL), 1),  # fmt: skip
+    Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=6.17) | test_cells.SMALL | test_cells.torque.par('M42B')), 1),  # fmt: skip
 )
 
 
