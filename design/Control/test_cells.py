@@ -1369,7 +1369,7 @@ def more_lathe(film):
     return out + [
         ('the person reads 0.05 mm too much', misread, 0.0, ['good is']),
         ('the last cut is corrected the wrong way', other_way, 0.0, ['good is']),
-        ('the list forgets the pump', recipe(lambda r: r['what'] not in ('Pump motor run', 'Pump motor turns', 'Coolant flow')), 0.0, ['cuts without coolant']),  # fmt: skip
+        ('the list forgets the pump', recipe(lambda r: r['what'] not in ('Coolant pump run', 'Coolant pump turns', 'Coolant flow')), 0.0, ['cuts without coolant']),  # fmt: skip
         ('the list takes the measured size for nothing', recipe(lambda r: r['do'] != 'typed' or r['judge']), 0.0, ['good is']),  # fmt: skip
         ('the program forgets to turn the bar', still, 0.0, ['the bar does not turn']),
     ]

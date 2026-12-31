@@ -4,7 +4,7 @@ Lathe: Cabinet,U2,D4 flat,155,200.0,120,160,30
 Lathe: Cabinet,U4,ODrive Pro,280,205.0,70,100,45
 Lathe: Cabinet,U3,ODrive S1,355,205.0,70,80,40
 Lathe: Cabinet,Wheel brake resistor,brake resistor,430,205.0,50,100,30
-Lathe: Cabinet,Pump motor drive,small drive,485,195.0,76,118,35
+Lathe: Cabinet,Coolant pump drive,small drive,485,195.0,76,118,35
 Lathe: Cabinet,M1,module,566,195.0,71,91,60
 Lathe: Cabinet,Turret lock diode,coil diode,30,115.0,12,30,15
 Lathe: Cabinet,F1:1,fuse terminal,30,4,8.2,62,57

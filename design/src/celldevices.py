@@ -18,8 +18,8 @@ rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')
 # bought parts that never have a wire
 DEAD = re.compile(
     r'(strip coil|feed rolls|straightener|belt|coupling|ball screw|own screw|screw \d|bearing|rail |block |nut |porous|powder|ceramic|grinding wheel|wire spool|wire guide'
-    r'|planetary|bit$|syringe|load coupling|pulley|crossed roller|air pump head|air tank|levelling|tie rod|magnet$|disc springs|suction nozzle|worm|tool clip|radiator|rubber foot'
-    r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
+    r'|planetary|bit$|syringe|PTFE foil|pulley|crossed roller|air pump head|air tank|levelling|tie rod|magnet$|disc springs|suction nozzle|worm|tool clip|radiator|rubber foot'
+    r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|silencer|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$|parallel pin|brass screws|claw set|box 400x300x120$|test lead set$'
@@ -68,7 +68,7 @@ OWNER = {  # motors that have another name than their axis
     },
     'LongMill': {'Y motor left': 'Y', 'Y motor right': 'Y'},
 }
-NO_AXIS = re.compile(r'(Spindle|Suction|Cutter|Brush|Air pump|Pump) motor|Cutter drive|fan$|Water pump', re.I)
+NO_AXIS = re.compile(r'(Spindle|Suction|Cutter|Brush|Air pump|Pump) motor|Cutter drive|fan$|(Water|Coolant|Air) pump$', re.I)
 # axes that may run against nothing: they need no home place
 ENDLESS = {'Motors': {'Cut feed', 'Test load', 'Join driver', 'Grind spindle'}, 'Lathe': {'C'}, 'Axis': {'Upright turn', 'Side turn'}}  # fmt: skip
 # motors that a person plugs in, with their encoder, brake and home switch: the axis that is tested

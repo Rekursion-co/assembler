@@ -89,8 +89,8 @@ M36,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
 M36,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
 M36F,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
 M36F,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
-M36P,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
-M36P,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
+M36A,,[UVW],takes,12,24,DC,,,own,"design/Motors, own winding"
+M36A,,5 V,bears,4.5,5.5,DC,,,own,sensors in the motor
 A15,,\+,takes,11,13,DC,,,search,"Actuonix L12-I with 12 V, design/inputs/analog.csv"
 in the motor,encoder,5 V,takes,4.5,5.5,DC,,,own,"design/Motors, chip on its board"
 in the motor,encoder,[AB][+-],bears,0,5.5,DC,,,own,signals

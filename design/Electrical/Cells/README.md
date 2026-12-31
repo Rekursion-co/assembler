@@ -65,9 +65,9 @@ Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from t
 |---|---|---|---|
 | Motors | 3,449 | 1,528 | 1,921 |
 | Mill | 2,329 | 1,554 | 775 |
-| Lathe | 2,135 | 1,438 | 697 |
-| Gauge | 1,574 | 631 | 944 |
+| Lathe | 2,134 | 1,438 | 697 |
+| Gauge | 1,575 | 631 | 944 |
 | all four | 4,515 | 0 | 4,515 |
-| **sum** | **14,002** | 5,151 | **8,850** |
+| **sum** | **14,002** | 5,151 | **8,851** |
 
 [buying.csv](buying.csv) has every line. 19 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

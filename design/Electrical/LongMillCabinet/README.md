@@ -38,8 +38,8 @@ Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from t
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| LongMill | 2,451 | 2,033 | 418 |
+| LongMill | 2,451 | 2,033 | 419 |
 | all | 1,612 | 0 | 1,612 |
-| **sum** | **4,063** | 2,033 | **2,031** |
+| **sum** | **4,064** | 2,033 | **2,031** |
 
 [buying.csv](buying.csv) has every line. 18 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

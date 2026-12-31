@@ -103,12 +103,12 @@ Stop nut,Stop foot,"thread M3, locks the stop screw on it. Flat spanner 5.5, at 
 Spring shim,Stop nut,"lies on it, the lift spring keeps it down"
 Spring shim 2,Spring shim,"lies on it, the lift spring keeps it down"
 Spring seat,Spring shim 2,"lies on it, the lift spring keeps it down"
-Lift spring,Spring seat,"stands on it, in the bore of the holder, 22.5 long instead of 38.1: 4.7 N"
+Lift spring,Spring seat,"stands on it, in the bore of the holder, 21.9 long instead of 38.1: 4.8 N"
 Stop screw,Stop foot,"thread M3, locked by the stop nut"
 Stop cover,Cutter holder,pressed in by hand until it is flush
 Cutter collet,Cutter motor,clamped on the shaft from one side
 Cutter,Cutter collet,clamped from one side
-Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out, then a drop of thread lock of low strength"
+Ring holder,Cutter holder,"thread M32 x 1, sets how far the cone stands out, then a drop of thread lock of low strength"
 Ring,Ring holder,pressed in
 Brush collet,Brush motor,clamped on the shaft from one side
 Brush,Brush collet,its shank clamped from one side
@@ -145,8 +145,7 @@ Hose,Hose clip,pressed into its open ring of 40.1 mm
 Hose,Hose clip 2,pressed into its open ring of 40.1 mm
 Nozzle,Hose,plugged in
 Brush nozzle,Nozzle,plugged in
-Air pump,Tool plate,"on foam rubber, glued on both sides with contact glue"
-Air pump motor,Air pump,four M3
+Air pump silencer,Air pump,"thread G1/8, turned in by hand"
 Puff valve,Tool plate,two M3 through its body into the plate
 Cutter air valve,Tool plate,two M3 through its body into the plate
 Shake sensor,Tool plate,glued flat on the plate: on a soft stand it would feel itself
@@ -241,7 +240,8 @@ Cable foam 2,Cable foam,clamped between the two bars
 Cable foam 3,Cable foam 2,clamped between the two bars
 Cable foam 4,Cable foam 3,clamped between the two bars
 Hose,Hose clip low,pushed through its ring of 40.1 mm
-Fan shroud,Filter box,four M3 into brass inserts of the printed box
+Fan inlet,Fan shroud,"lies in the step of its two feet, which press it on the box"
+Fan shroud,Filter box,four M3x12 into brass inserts of the printed box
 Fan wheel,Fan,pushed on the shaft with retaining compound
 Collet screw,Cutter collet,"thread M3 in its side, 0.6 Nm, with thread lock of low strength"
 Collet screw 2,Cutter collet,"thread M3 in its side, 0.6 Nm, with thread lock of low strength"

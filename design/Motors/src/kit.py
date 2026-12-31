@@ -23,6 +23,19 @@ def table(path):
         return list(csv.DictReader(f))
 
 
+# sizes of our own motors from their drawings: src/ownmotors.py writes this table
+FRONT = {r['motor']: r for r in table('made/front.csv')}
+PUMP = [(v, w) for v in (-15.5, 15.5) for w in (-25.5, -5.5)]  # the four threads M4 below our own pump, src/ownheads.py
+SHAFT = 20.0  # mm that a stage takes of the shaft of its motor, a longer one meets the ball screw in the coupling
+BOARD = 17.0, 7.0  # half width of the drive board on the back of an M36, and how deep it is with the air below it
+
+
+def corners(kind):
+    """The four threads in the front of one of our own motors, from its shaft."""
+    a = float(FRONT[kind]['half_pitch'])
+    return [(a, 0), (-a, 0), (0, a), (0, -a)] if 'axes' in FRONT[kind]['holes'] else [(u, w) for u in (-a, a) for w in (-a, a)]
+
+
 def write(path, rows, head=None):
     f = io.StringIO()
     w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
@@ -216,6 +229,7 @@ def cable_entry(c, wall, place, wide, layers, thick, through=()):
 class Cell:
     def __init__(self):
         self.parts, self.screws, self.held, self.axes, self.names = [], [], [], [], {}
+        self.fronts = {}  # own motors: along which axis, where their front face lies, and how deep a screw may go into it
         self.prices = {r['item']: r for r in table('inputs/prices.csv')}
 
     def add(self, name, group, shapes, make, material, cut=(), item='', kg=None, note=''):
@@ -253,8 +267,57 @@ class Cell:
         r = self.prices[item]
         return self.add(name, group, shapes, 'buy', r['item'], cut, item, float(r['kg']) if kg is None else kg, note)
 
+    def motor(self, name, group, kind, axis, mid, face, out, shaft=None, item='', note=''):
+        """One of our own motors as it is drawn in Motors/made. mid: its shaft in the two other directions. face: where its front lies.
+        out: +1 or -1, the way its shaft points. shaft: mm that are left of it where the place is too short, 0 if it ends in a gearbox."""
+        r, k = FRONT[kind], 'xyz'.index(axis)
+        half, back, full = float(r['wide']) / 2, face - out * float(r['long']), float(r['shaft_out'])
+        shaft = full if shaft is None else shaft
+        assert shaft <= full, f'{name}: the shaft of an {kind} is {full:g} mm long'
+
+        def body(h, a, b):
+            lo, hi = [m - h for m in mid], [m + h for m in mid]
+            lo.insert(k, min(a, b))
+            hi.insert(k, max(a, b))
+            return box(*(v for q in zip(lo, hi) for v in q))
+
+        S = [body(half, back, face)]
+        if kind == 'M36':
+            S.append(body(BOARD[0], back - out * BOARD[1], back))
+        if shaft:
+            S.append(rod(axis, *mid, float(r['shaft']) / 2, *sorted((face, face + out * shaft))))
+        cut = f'its shaft cut to {shaft:g} mm' if 0 < shaft < full else ''
+        self.fronts[name] = k, face, float(r['screw_in'])
+        return self.buy(name, group, S, item or kind, note='. '.join(t for t in (cut, note) if t))
+
+    def pump(self, name, group, at, along, up, inlet=True, note=''):
+        """Our own pump M36A, motor and head as one unit, sizes from src/ownheads.py. at: middle of the shaft at the front face of the motor.
+        along: from there to the back of the motor. up: from the shaft to the cover with the two ports. The four rubber washers of 3 mm below it, and
+        25 mm of hose straight before each port, belong to its shape: so nothing else can stand there. Returns its number and its place in the world."""
+        i, k = 'xyz'.index(along[1]), 'xyz'.index(up[1])
+        j = 3 - i - k
+        turn = 1 if (i, k, j) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)) else -1
+        turn *= (1 if along[0] == '+' else -1) * (1 if up[0] == '+' else -1)
+        p = Place(at, up, ('+' if turn > 0 else '-') + 'xyz'[j], along)
+        r = FRONT['M36']
+        half, long = float(r['wide']) / 2, float(r['long'])
+        S = [p.box(-20, 47.5, -20, 20, -30.5, 0), p.box(18.6, 47.5, -20, 20, 0, 9.5), p.box(-half, half, -half, half, 0, long), p.box(-BOARD[0], BOARD[0], -BOARD[0], BOARD[0], long, long + BOARD[1])]
+        S += [p.rod('u', v, w, 2.75, 47.5, 51) for v in (-16.5, 16.5) for w in (-27, 6)] + [p.rod('u', v, w, 6, -23, -20) for v, w in PUMP]
+        S += [p.rod('w', 40.9, 4, 4.5, 9.5, 34.5)] + ([p.rod('w', 40.9, -2, 4.5, -55.5, -30.5)] if inlet else [])
+        return self.buy(name, group, S, 'M36A', note=note), p
+
+    def pump_screws(self, pump, place, under, long, thick, sink=0.0):
+        """Four M4 from below through the part under a pump and its rubber washers. thick: of that part. The brass inserts in the pump are 8 deep."""
+        assert 6 <= long - (thick - sink) - 3 <= 7.5, f'{long} mm are not right for {thick} mm'
+        for v, w in PUMP:
+            self.screw('M4', long, place.point(-23 - thick, v, w), place.way('u'), [under, pump], sink=sink)
+
     def screw(self, size, long, at, way, parts, sink=0.0):
         """at: where the head sits before it is sunk. way: direction of the screw. parts: in the order that it meets them."""
+        if parts[-1] in self.fronts:  # a longer one runs into the winding of the motor
+            k, face, most = self.fronts[parts[-1]]
+            deep = long + sink - abs(face - at[k])
+            assert deep <= most + 0.05, f'{parts[-1]}: a screw {size}x{long} goes {deep:.1f} mm into it, {most:g} are allowed'
         self.screws.append(
             dict(size=size, long=long, at=[round(float(v), 3) for v in at], way=way, parts=parts, sink=sink)
         )
@@ -301,23 +364,56 @@ class Cell:
         self.hold(first, second, f'{len(pts)} blind rivets 3.2 x {long}')
         return n
 
-    def shroud(self, group, behind, fan, x, y, z, screws, high=60, how=None):
-        """Printed ring round the wheel of a fan M36F that blows along +y, with a bar across it that carries the motor. y: the face it lies on, x and z:
-        the middle of the wheel. screws: from there to each of its four screws M3. high: from there to its upper edge. how: None if they turn into
-        threads of the part behind it."""
+    def wheel(self, name, group, x, z, y, radial=False):
+        """Printed wheel of an M36F round the axis y, y: its lowest place, the side where the air comes in. Each blade is a row of bars that grow
+        into each other: what is drawn is what the printer gets.
+        Axial: seven twisted blades of 108 mm, for much air and little pressure. radial: six blades that lean back, between a disc and a ring,
+        for a hose and a filter. The sums of the radial one stand in verify/src/models/fast.rs, duty gauge."""
+        S, bar = [rod('y', x, z, 17, y, y + 12, 2.5)], 1.2
+        if radial:
+            S = [rod('y', x, z, 54, y, y + 2, 26), rod('y', x, z, 54, y + 12, y + 14.5, 2.5), rod('y', x, z, 9, y + 4, y + 12, 2.5)]
+        for k in range(6 if radial else 7):
+            a = 2 * math.pi * k / (6 if radial else 7)
+            if radial:  # from a radius of 27 to 52.5, at every place 45 degrees behind the radius
+                for i in range(16):
+                    r = 27 + 1.7 * i
+                    t = a - math.log(r / 27)
+                    S.append(rod('y', x + r * math.cos(t), z + r * math.sin(t), bar, y + 1, y + 13))
+                continue
+            u, w = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+            for i in range(16):  # chord of 15 mm at 40 degrees on the hub, 26 mm at 22 degrees at the tip
+                f = i / 15 - 0.5
+                p = [(r, f * c * math.cos(math.radians(b)), f * c * math.sin(math.radians(b))) for r, c, b in ((15, 15, 40), (52.6, 26, 22))]
+                S.append(('rod', *(v for r, t, h in p for v in (x + u[0] * r + w[0] * t, y + 6 + h, z + u[1] * r + w[1] * t)), bar, 0))
+        how = 'its open ring towards the filter. The outer end of a blade is the last to come' if radial else 'the board of the motor says which way it turns'
+        return self.add(name, group, S, 'print', 'PETG', kg=0.058 if radial else 0.029, note=f'100 % filled, {"disc side down" if radial else "lying flat, supported from below"}. Balance it on two edges. It goes on after the screws of the motor, {how}')  # fmt: skip
+
+    def shroud(self, group, behind, fan, x, y, z, screws, high=60, how=None, radial=False):
+        """Printed holder of a fan M36F in front of a radiator or a filter, with a bar across it that carries the motor, 26 mm from y. y: the face it
+        lies on, x and z: the middle of the wheel. screws: from there to each of its four screws M3. high: from there to its upper edge. how: None if
+        they turn into threads of the part behind it. radial: the air leaves the wheel at its rim, so two posts take the place of the ring. The heads of the screws of the motor stand 1 mm behind the wheel."""
         ring = lambda r, a, b, inner=0: rod('y', x, z, r, y + a, y + b, inner)  # noqa: E731
-        q = self.add('Fan shroud', group, [box(x - 60, x + 60, y, y + 4, z - high, z + high), ring(58, 4, 24, 56), box(x - 58, x + 58, y + 20, y + 24, z - 5, z + 5), ring(18, 20, 24)], 'print', 'PETG', cut=[ring(56, -1, 19), ring(3.6, 18, 25)])  # fmt: skip
+        bar = [box(x - 58, x + 58, y + 22, y + 26, z - 5, z + 5), ring(18, 22, 26)]
+        if radial:  # two feet, two posts and the bar. The wheel goes in from the front, then the plate with the inlet closes it
+            front = self.add('Fan inlet', group, box(x - 47.8, x + 47.8, y, y + 2, z - high, z + high), 'print', 'PETG', cut=[ring(24, -1, 3)], note='put it in after the wheel')
+            S = [box(a, b, y, y + 6, z - high, z + high) for a, b in ((x - 60, x - 44), (x + 44, x + 60))]
+            S += [box(a, b, y + 5, y + 26, z - 8, z + 8) for a, b in ((x - 60, x - 55.5), (x + 55.5, x + 60))]
+            cut = [ring(56, -1, 21), box(x - 48, x + 48, y - 1, y + 2, z - high - 1, z + high + 1)]
+        else:
+            S, cut = [box(x - 60, x + 60, y, y + 4, z - high, z + high), ring(58, 4, 26, 56)], [ring(56, -1, 21)]
+        q = self.add('Fan shroud', group, [*S, *bar], 'print', 'PETG', cut=[*cut, ring(3.6, 20, 27)], kg=0.029 if radial else 0.05)
+        if radial:
+            self.hold(front, q, 'lies in the step of its two feet, which press it on the box')
         for u, w in screws:
             if how:
-                self.names[q]['cut'].append(rod('y', x + u, z + w, 1.7, y - 1, y + 5))
+                self.names[q]['cut'].append(rod('y', x + u, z + w, 1.7, y - 1, y + 7))
             else:
                 self.screw('M3', 10, (x + u, y + 4, z + w), (0, -1, 0), [q, behind])
         if how:
             self.hold(q, behind, how)
-        wheel = self.add(f'{fan} wheel', group, ring(54, 5, 17, 3), 'buy', 'PETG', kg=0.04, note='printed, part of the M36F. It goes on after the screws of the motor')  # fmt: skip
-        self.hold(wheel, fan, 'pushed on the shaft with retaining compound')
-        for u, w in ((14, 0), (-14, 0), (0, 14), (0, -14)):
-            self.screw('M3', 8, (x + u, y + 20, z + w), (0, 1, 0), [q, fan])
+        self.hold(self.wheel(f'{fan} wheel', group, x, z, y + (3.5 if radial else 5.5), radial), fan, 'pushed on the shaft with retaining compound')
+        for u, w in corners('M36'):
+            self.screw('M3', 8, (x + u, y + 22, z + w), (0, 1, 0), [q, fan])
         return q
 
     def sleeve(
@@ -442,7 +538,7 @@ class Cell:
         size, long = {
             'M42': (21.15, 51.2),
             'M42B': (21.15, 81.2),
-            'M42P': (21.15, 24.0),
+            'M42P': (21.15, 24.0),  # the plate stands 24 in front of the end of the base. The motor is longer and stands out there
             'M57': (28.2, 75.0),
             'M57B': (28.2, 111.0),
         }[motor]
@@ -455,12 +551,19 @@ class Cell:
         mid = 27.5
         T = lambda s: f'{name} {s}'
         base = self.add(T('base plate'), fixed, p.box(um, end, -half, half, 0, 12), 'mill', 'EN AW-6082')
+        r = FRONT[motor]
+        shaft = f'its shaft cut to {SHAFT:g} mm' if float(r['shaft_out']) > SHAFT else ''
         m = self.buy(
             T('motor'),
             fixed,
-            [p.box(0, um, -size, size, mid - size, mid + size), p.rod('u', 0, mid, 4 if big else 2.5, um, um + 20)],
+            [p.box(um - float(r['long']), um, -size, size, mid - size, mid + size), p.rod('u', 0, mid, 4 if big else 2.5, um, um + SHAFT)],
             motor,
+            note=shaft,
         )
+        k = next(i for i, c in enumerate(p.way('u')) if c)
+        self.fronts[m] = k, p.point(um, 0, 0)[k], float(r['screw_in'])
+        # length and how deep the head is sunk, so that as much thread carries as the motor has
+        long_, sunk = (12, 3) if big else (12, 0) if float(r['screw_in']) >= 4 else (10, 1)
         top = mid + size + 1
         hole = 19.2 if big else 11.1
         plate = self.add(
@@ -518,10 +621,11 @@ class Cell:
                 if w > 14:  # the lower two would lie in the base plate, the pilot of the motor takes the load
                     self.screw(
                         'M5' if big else 'M3',
-                        16 if big else 12,
+                        long_,
                         p.point(um + 8, v, w),
                         [-c for c in p.way('u')],
                         [plate, m],
+                        sink=sunk,
                     )
         car = self.add(T('carriage'), moving, p.box(c0, c0 + carriage, -half, half, 43, 53), 'mill', 'EN AW-6082')
         long_block = carriage >= 91 if long_block is None else long_block

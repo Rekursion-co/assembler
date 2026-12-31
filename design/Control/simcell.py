@@ -448,7 +448,7 @@ class World:
         if s.name == 'Gauge' and s.plant:
             s._probe()
         if s.name == 'Gauge':
-            s.bar = min(s.bar + (0.25 * dt if s.on('Air pump motor run') else 0.0), 2.5)
+            s.bar = min(s.bar + (max(0.0, 3.33 - 1.42 * s.bar) / 114 * dt if s.on('Air pump run') else 0.0), 2.3)  # litres a minute of our own pump at that pressure, into 1.9 litres
             s.bar = max(0.0, s.bar - 0.05 * dt * (s.on('Puff valve') + s.on('Cutter air valve')) - s.leak * dt)
         if s.name == 'Motors':
             s.bar += (
@@ -999,7 +999,7 @@ class World:
         if n == 'Turret pin sensor':
             return not s.on('Turret lock', 0.1) and abs(math.remainder(s.z('Lathe/Turret'), 60)) < 1.0
         if n == 'Coolant flow':
-            return s.on('Pump motor run', 1.0) and not {'hose', 'coolant'} & s.gone
+            return s.on('Coolant pump run', 1.0) and not {'hose', 'coolant'} & s.gone
         if n == 'Seal air switch':
             return s.on('Seal air', 0.1) and s.air() > 2.0
         if n == 'Coolant level':

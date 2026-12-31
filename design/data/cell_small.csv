@@ -44,7 +44,7 @@ Mill,key 5 x 5 x 12,1,pieces,Mill,1,Arm worm wheel
 Mill,dowel pin 3x20,4,pieces,Mill,4,Clamp cam (4)
 Mill,dowel pin 5x24,4,pieces,Mill,4,Clamp bar (2)
 Mill,rubber foot 20 x 10 mm,4,pieces,Mill,4,"Supply tray, Oil mist unit"
-Mill,rubber washer M4,2,pieces,Mill,2,Water pump
+Mill,silicone hose 6 x 9,0,pieces,Mill,1,Water pump
 Mill,"glass fibre roving, 20 m",5,m,Mill,1,Spindle magnets
 Mill,nut M12,1,pieces,Mill,1,Drawbar
 Lathe,"retaining compound 638, 10 ml",2.1,ml,Motors,1,"Work pulley, Tilt wheel, Turret wheel, Rest coupling, Rest screw, Radiator fan wheel"
@@ -58,9 +58,10 @@ Lathe,wave spring 32,1,pieces,Lathe,1,Spindle rear bearing
 Lathe,key 5 x 5 x 12,2,pieces,Lathe,2,"Tilt wheel, Turret wheel"
 Lathe,nut M10,9,pieces,Lathe,9,"Bed, Console"
 Lathe,washer M6,2,pieces,Lathe,2,Filter nut (2)
-Lathe,washer M4,2,pieces,Lathe,2,Radiator nut (2)
-Lathe,"foam rubber 3 mm, 200 x 300",0.6,sheets,Lathe,1,"Pump head, Radiator"
-Lathe,"contact glue, 30 ml",3.5,ml,Motors,1,"Pump head, Cabinet seal"
+Lathe,washer M4,4,pieces,Lathe,4,"Radiator nut (2), Pump nut (2)"
+Lathe,silicone hose 6 x 9,0,pieces,Lathe,1,Coolant pump
+Lathe,"foam rubber 3 mm, 200 x 300",0.3,sheets,Lathe,1,Radiator
+Lathe,"contact glue, 30 ml",0.5,ml,Motors,1,Cabinet seal
 Lathe,"glass fibre roving, 20 m",2.5,m,Mill,1,Spindle magnets
 Gauge,"retaining compound 638, 10 ml",1.4,ml,Motors,1,"Wrist wheel, Gripper plate, Wrist pin (2), Probe cap, Pad bearing, Fan wheel"
 Gauge,"thread lock 222, low strength, 10 ml",0.35,ml,Motors,1,"X nut ring, Ring holder, Collet screw (5)"
@@ -68,7 +69,7 @@ Gauge,"thread lock 270, high strength, 10 ml",0.1,ml,Motors,1,Lock bar knob
 Gauge,"black silicone for 260 °C, 95 ml",1,ml,Motors,1,Wrist slip ring
 Gauge,"epoxy with steel, 283 g",6,g,Motors,1,"Slip ring holder, Shake sensor, Bridge board (4)"
 Gauge,glue and steel sheet for the probe,0.4,sets,Gauge,1,"Probe hub plate (2), Probe gauges"
-Gauge,"contact glue, 30 ml",8,ml,Gauge,1,"Jaw pad (2), Front pad, Back pad face, Air pump"
+Gauge,"contact glue, 30 ml",6,ml,Gauge,1,"Jaw pad (2), Front pad, Back pad face"
 Gauge,"tin solder, 50 g",2,g,Gauge,1,Contact board (4)
 Gauge,rivet nuts M4 and felt,1,sets,Gauge,1,"Housing left, Housing right, Housing back, Housing front"
 Gauge,key 5 x 5 x 12,1,pieces,Gauge,1,Wrist wheel
@@ -76,14 +77,13 @@ Gauge,dowel pin 3x10,2,pieces,Gauge,4,Gripper plate
 Gauge,dowel pin 5x16,4,pieces,Gauge,4,"Tray in, Tray out"
 Gauge,nut M8,6,pieces,Gauge,6,"Bed, Tool plate"
 Gauge,washer M5,8,pieces,Gauge,8,"Dock leg in (2), Dock leg out (2)"
-Gauge,"foam rubber 3 mm, 200 x 300",0.3,sheets,Gauge,1,Air pump
 Gauge,"rubber mat 1.5 mm, 400 x 500",2,pieces,Gauge,2,"Tray in, Tray out"
 Mill,O-ring 60 x 3.5,2,pieces,Mill,2,Piston (2)
 Mill,O-ring 20 x 2.5,2,pieces,Mill,2,Piston (2)
 Mill,wave spring 30,2,pieces,Mill,2,Piston (2)
 Mill,ring magnet of the angle sensor,1,pieces,Mill,1,Spindle sensor
 Mill,wire mesh 230 x 176,1,pieces,Mill,1,Suction filter
-Mill,wire ring 12 mm,2,pieces,Mill,2,Chip bin flap
+Mill,wire ring 12 mm,2,pieces,Mill,4,Chip bin flap
 Mill,"coolant with inhibitor, 1 l",0.5,l,Mill,1,Water tank
 Mill,"black silicone for 260 °C, 95 ml",6,ml,Motors,1,"Cylinder wall, Cylinder lid"
 Lathe,"coolant concentrate, 1 l",0.32,l,Lathe,1,Coolant tank
@@ -120,7 +120,7 @@ LongMill,O-ring 8 x 2,1,pieces,LongMill,1,Spindle connections
 LongMill,wave spring 35,1,pieces,LongMill,1,Spindle rear bearing (2)
 LongMill,band clip 80 to 100,1,pieces,LongMill,1,Spindle connections
 LongMill,rubber foot 20 x 10 mm,4,pieces,LongMill,4,"Supply tray, Oil mist unit"
-LongMill,rubber washer M4,2,pieces,LongMill,2,Water pump
+LongMill,silicone hose 6 x 9,0,pieces,LongMill,1,Water pump
 LongMill,"glass fibre roving, 20 m",5,m,LongMill,1,Spindle magnets
 LongMill,nut M12,1,pieces,LongMill,1,Drawbar
 LongMill,O-ring 60 x 3.5,2,pieces,LongMill,2,Piston (2)

@@ -7,8 +7,8 @@ Gauge,,,start,,,,,,prove,Cassette code {other},0,,,,
 Gauge,,,start,,,,,,guard,Cassette code {code},1,,,,
 Gauge,,,start,,,,,,within,Part thermometer,,,,,
 Gauge,,,start,,,,,,within,Master thermometer,,,,,
-Gauge,,,start,,,,,,prove,Air pump motor turns,0,,,3,The air pump shows turns although it is off: somebody has to check its wire
-Gauge,,,start,,,,,,keep,Air pump motor run,Air pressure,,,,
+Gauge,,,start,,,,,,prove,Air pump turns,0,,,3,The air pump shows turns although it is off: somebody has to check its wire
+Gauge,,,start,,,,,,keep,Air pump run,Air pressure,,,,
 Gauge,,,start,,,,,,prove,Air pressure,1,,,,
 Gauge,,plate with .*,start,,,,,,on,Puff valve,,,,,
 Gauge,,plate with .*,start,,,,,,prove,Air pressure,0,,,30,"The air bottle does not get empty although the puff valve is open: the valve is stuck or its hose is blocked, so no air cleans the part. Or the pressure switch is stuck"
@@ -29,6 +29,7 @@ Gauge,,,turner,pads close,,,,after,squeeze,Pad motor current,3,60*0.8,,,
 Gauge,,,turner,pads close,,,,after,guard,Pad motor current,,60*0.4,,,The part has slipped out of the pads: take it out by hand
 Gauge,,,turner,pads open,,,,before,free,Pad motor current,,,,,
 Gauge,,,turner,pads open,,,,after,within,Pad motor current,,-5,15,4,The pads do not open: look for something that is stuck
+Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,prove,Air pressure,1,,,,
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,on,Puff valve,,,,,
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,wait,the air cleans the part,puff_s,,,,
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,off,Puff valve,,,,,
@@ -80,7 +81,7 @@ Lathe,,,.*,,,Turret,,before,prove,Turret pin sensor,0,,,,
 Lathe,,,.*,,,Turret,,after,off,Turret lock,,,,,
 Lathe,,,.*,,,Turret,,after,prove,Turret pin sensor,1,,,,
 Lathe,,,grind,to the .*|between the ways,,,,before,spin,Spindle motor,{wheel_rpm},,,,
-Lathe,,,grind,to the .*|between the ways,,,,before,on,Pump motor run,,,,,
+Lathe,,,grind,to the .*|between the ways,,,,before,on,Coolant pump run,,,,,
 Lathe,,,grind,thread|seats|seat at the end,,C,,before,feed,,{grind_feed},,,,
 Lathe,,,grind,along the way,,,,before,feed,,way_ms*1000,,,,
 Lathe,,,grind,thread|seats|seat at the end,,C,,before,lift,X,-2,,,,
@@ -90,14 +91,14 @@ Lathe,,,turn,turn to the work|drill to the work|bore to the work|thread to the w
 Lathe,,,turn,along the bar|drills|bores|turns round.*|bores out.*,,,,before,least,Work motor current,,0.05,,,"The work motor shows no current although it turns the work: its drive does not report it, so a jam would stay hidden. Look at the settings of the drive"
 Lathe,,,turn,along the bar,,,,before,feed,,{turn_feed},,,,
 Lathe,,,turn,drills|bores,,,,before,feed,,{turn_feed},,,,
-Lathe,,,turn,along the bar|drills|bores,,,,before,on,Pump motor run,,,,,
+Lathe,,,turn,along the bar|drills|bores,,,,before,on,Coolant pump run,,,,,
 Lathe,,,load,all away|away,,,,before,spin,Spindle motor,0,,,,
-Lathe,,,load,all away|away,,,,before,off,Pump motor run,,,,,
+Lathe,,,load,all away|away,,,,before,off,Coolant pump run,,,,,
 Lathe,,(?!turned ).*,load,taken out.*,gone,,,before,person,,,,,,"Take {work} out of the machine and measure it, then shut the hatches"
 Lathe,,turned .*,load,bar in the collet|other end into the collet|measured by hand|taken out,,,,before,person,,,,,,"{ask}. Then shut the hatches"
 Lathe,,turned .*,load,measured by hand,,,,before,typed,{of},{size},{size}-0.3,{size}+0.3,,"How many mm has {of}"
 Lathe,,turned .*,load,size at the end,,,,before,judged,{of},{size},{low},{high},,"How many mm has {of}"
-Lathe,,turned .*,turn,turns round.*|bores out.*|drills in|reams|countersinks,,,,before,on,Pump motor run,,,,,
+Lathe,,turned .*,turn,turns round.*|bores out.*|drills in|reams|countersinks,,,,before,on,Coolant pump run,,,,,
 Lathe,,,end,,,,,,off,Radiator fan run,,,,,
 Lift,,,start,,,,,,prove,Axis lift gap switch,1,,,,
 Lift,,,start,,,,,,guard,Axis lift gap switch,1,,,,

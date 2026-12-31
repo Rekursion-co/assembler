@@ -98,7 +98,7 @@ def carriage_drive(c, end, cap):
     for y in (YZ - 32, YZ + 32):
         for z in (1444, 1490):
             c.screw('M6', 30, (x + 20, y, z), (-1, 0, 0), [b, end])
-    m = c.buy('Z motor', g, [box(x + 62, x + 137, YZ - 28.2, YZ + 28.2, ZS - 28.2, ZS + 28.2), rod('x', YZ, ZS, 4, x + 42, x + 62)], 'M57')  # fmt: skip
+    m = c.motor('Z motor', g, 'M57', 'x', (YZ, ZS), x + 62, -1)
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
             c.screw('M5', 10, (x + 54, YZ + a, ZS + d), (1, 0, 0), [k, m], sink=5)
@@ -170,9 +170,7 @@ def cross(c, car):
                 for e in (-13, 13):
                     c.screw('M4', 16, (PX + u + a, PY + d + e, SLIDE + 16), (0, 0, -1), [p, q], sink=4.5)
             c.hold(q, r, 'runs on it')
-    mo = c.buy(
-        'X motor', m, [box(x - 21.2, x + 21.2, 58, 109, z - 21.2, z + 21.2), rod('y', x, z, 2.5, 109, 131)], 'M42'
-    )
+    mo = c.motor('X motor', m, 'M42', 'y', (x, z), 109, 1)
     b = c.add('X motor plate', m, [box(x - 22, x + 22, 109, 117, DECK - 14, z + 21.5)], 'mill', AL, cut=[rod('y', x, z, 11.2, 108, 118)])  # fmt: skip
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
@@ -246,10 +244,10 @@ def tilt(c, slide):
     b = c.add('Tilt motor plate', m, [box(PX + 45, PX + 53, y0 - 41, y0 + 18, SLIDE + 17, zw + 21.5)], 'mill', AL, cut=[rod('x', yw, zw, 11.2, PX + 44, PX + 54)])  # fmt: skip
     for d in (-18, 8, 34):
         c.screw('M4', 16, (PX + 53, y0 + 10, ZC + d), (-1, 0, 0), [b, h], sink=2)
-    mo = c.buy('Tilt motor', m, [box(PX + 53, PX + 104, yw - 21.2, yw + 21.2, zw - 21.2, zw + 21.2), rod('x', yw, zw, 2.5, PX + 32, PX + 53)], 'M42')  # fmt: skip
+    mo = c.motor('Tilt motor', m, 'M42', 'x', (yw, zw), PX + 53, -1)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
-            c.screw('M3', 10, (PX + 45, yw + a, zw + d), (1, 0, 0), [b, mo], sink=3)
+            c.screw('M3', 8, (PX + 45, yw + a, zw + d), (1, 0, 0), [b, mo], sink=3)
     k = c.buy('Tilt worm', m, rod('x', yw, zw, 6.5, PX - 20, PX + 42, 2.5), 'worm of the set')
     c.hold(k, mo, 'pinned on the shaft')
     # The nozzle stands here and not on the spindle: the wheel sits on the axis of the tilt, so the place where it cuts never moves
@@ -412,10 +410,10 @@ def turret(c, slide):
     b = c.add('Turret motor plate', m, [box(xw - 22, xw + 22, y - 35, y - 28, SLIDE + 16, zw + 21.5)], 'mill', AL, cut=[rod('y', xw, zw, 11.2, y - 36, y - 27)])  # fmt: skip
     for a in (-16, 16):
         c.screw('M4', 25, (xw + a, y - 31.5, SLIDE), (0, 0, 1), [slide, b], sink=4)
-    mo = c.buy('Turret motor', m, [box(xw - 21.2, xw + 21.2, y - 86, y - 35, zw - 21.2, zw + 21.2), rod('y', xw, zw, 2.5, y - 35, y - 14)], 'M42')  # fmt: skip
+    mo = c.motor('Turret motor', m, 'M42', 'y', (xw, zw), y - 35, 1)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
-            c.screw('M3', 10, (xw + a, y - 28, zw + d), (0, -1, 0), [b, mo], sink=3)
+            c.screw('M3', 8, (xw + a, y - 28, zw + d), (0, -1, 0), [b, mo], sink=3)
     k = c.buy('Turret worm', m, rod('y', xw, zw, 6.5, y - 24, y + 20, 2.5), 'worm of the set')
     c.hold(k, mo, 'pinned on the shaft')
     e = c.buy('Turret lock', m, [box(PX - 116, PX - 84, y - 14, y + 14, ZC + 37.5, ZC + 65), rod('x', y, ZC + 50, 4, PX - 119.5, PX - 116)], 'lock solenoid', note='its pin goes into a hole of the disc')  # fmt: skip
@@ -491,10 +489,10 @@ def rest(c, car):
     w = c.add('Rest motor plate', m, [box(x - 22, x + 22, 649, 655, TOP + 0.5, TOP + 44), box(x - 30, x + 30, 649, 655, TOP + 0.5, TOP + 13)], 'mill', AL, cut=[rod('y', x, z, 11.2, 648, 656)])  # fmt: skip
     for a in (-26, 26):  # beside the motor
         c.screw('M3', 16, (x + a, 649, TOP + 6.5), (0, 1, 0), [w, b], sink=0)
-    mo = c.buy('Rest motor', m, [box(x - 21.2, x + 21.2, 625, 649, z - 21.2, z + 21.2), rod('y', x, z, 2.5, 649, 661.3)], 'M42P', note='under a cover against coolant. Its shaft is cut to 12.3 mm')  # fmt: skip
+    mo = c.motor('Rest motor', m, 'M42P', 'y', (x, z), 649, 1, shaft=12.3, note='Under a cover against coolant')
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):  # before the plate is fixed
-            c.screw('M3', 8, (x + a, 655, z + d), (0, -1, 0), [w, mo], sink=3)
+            c.screw('M3', 6, (x + a, 655, z + d), (0, -1, 0), [w, mo], sink=3)
     # rigid, because only the motor holds the screw. There is no room for a bought coupling of 19 x 19
     k = c.add('Rest coupling', m, rod('y', x, z, 6, 656, 667.5), 'turn', HARD, cut=[rod('y', x, z, 2.5, 655, 661.5), rod('y', x, z, 4, 661.5, 668)], note='both bores in one clamping: Ø5 H7 for the motor, Ø8 H7 for the screw')  # fmt: skip
     c.hold(k, mo, 'pushed on the shaft with retaining compound')
@@ -583,7 +581,7 @@ def headstock(c, con):
     c.hold(n, sp, 'thread M50 x 1.5, pulled with 170 Nm on the collet')
     p = c.buy('Work pulley', w, rod('x', YC, ZC, 38, 4472, 4492, 24), 'pulley GT3 80', note='sold with a bore of 8 mm. Turn it out to 48 H7 and glue it to the spindle')  # fmt: skip
     c.hold(p, sp, 'glued with retaining compound')
-    m = c.buy('Work motor', g, [rod('x', YC, ZM, 29.8, 4508, 4585), rod('x', YC, ZM, 7, 4470, 4508)], 'M60F', note='push it up until the belt gives way by 2 mm under 5 N of a finger, then turn its screws')  # fmt: skip
+    m = c.motor('Work motor', g, 'M60F', 'x', (YC, ZM), 4508, -1, note='push it up until the belt gives way by 2 mm under 5 N of a finger, then turn its screws')  # fmt: skip
     for a in (-15.6, 15.6):
         for d in (-15.6, 15.6):
             c.screw('M4', 12, (4500, YC + a, ZM + d), (1, 0, 0), [rear, m])
@@ -634,7 +632,7 @@ def tail(c, end):
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 12, (xp + a, yb + d, 1516), (0, 0, -1), [e, n])
-    mo = c.buy('Tail motor', g, box(xp - 21.2, xp + 21.2, yb - 21.2, yb + 21.2, 1409, 1460), 'M42')
+    mo = c.motor('Tail motor', g, 'M42', 'z', (xp, yb), 1460, 1, shaft=0)
     c.hold(mo, n, 'four M3')
     q = c.buy('Tail pulley', g, rod('z', xp, yb, 12, 1518, 1538, 4), 'pulley GT3 24')
     c.hold(q, n, 'clamped')
@@ -680,8 +678,9 @@ def supply(c, tray):
         c.screw('M4', 10, (x + 10, 431, 1450), (0, 0, -1), [pan, q])
     k = c.add('Coolant tank', g, box(4720, 5400, 640, 850, 1388, 1450), 'sheet', SHEET, cut=[box(4722, 5398, 642, 848, 1390, 1451), box(4722, 5398, 639, 643, 1440.5, 1451)], note='8 litres at 60 mm, water with 4 % of synthetic concentrate')  # fmt: skip
     c.hold(k, tray, 'stands on it, comes out to the aisle when the front is off')
-    p = c.buy('Pump head', g, box(5420, 5500, 700, 770, 1390, 1450), 'pump head')
-    m = c.buy('Pump motor', g, rod('x', 735, 1420, 18, 5500, 5527), 'M36P')
+    p, at = c.pump('Coolant pump', g, (5466, 735, 1419), '+x', '+z', note='1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9')
+    q = c.add('Pump bracket', g, [box(5430, 5472, 706, 764, 1394, 1396), box(5430, 5472, 704, 706, 1386, 1396), box(5430, 5472, 764, 766, 1386, 1396), box(5430, 5472, 688, 704, 1386, 1388), box(5430, 5472, 766, 782, 1386, 1388)], 'sheet', AL, cut=rod('z', 5447.8, 735, 6, 1393, 1397), note='folded from 2 mm. The hole in its middle lets coolant of a torn diaphragm drip into the tray')
+    c.pump_screws(p, at, q, 12, 2)
     # A person unscrews its bowl downwards and takes it out to the aisle with the cartridge in it
     xf, yf = 5826.5, 776  # in the middle between two webs of the shelf, which leave 139 mm
     f = c.buy('Coolant filter', g, [rod('z', xf, yf, 65, 1512, 1812), box(xf - 40, xf + 40, 705, 740, 1772, 1802)], 'coolant filter', note='housing of 10 inch with a cartridge of 20 um')  # fmt: skip
@@ -699,10 +698,8 @@ def supply(c, tray):
     for x in (xf - 25, xf + 25):
         c.screw('M6', 20, (x, 697, 1787), (0, 1, 0), [back, f], sink=0)
     r = c.buy('Radiator', g, box(5600, 5720, 690, 718, 1390, 1510), 'radiator 120 mm')
-    v = c.buy('Radiator fan', g, [rod('y', 5660, 1450, 3, 723, 742), rod('y', 5660, 1450, 18, 742, 769)], 'M36F', note='four holes M3 on a circle of 28 mm in its face')  # fmt: skip
-    c.hold(p, tray, 'on foam rubber, glued on both sides with contact glue')
+    v = c.motor('Radiator fan', g, 'M36', 'y', (5660, 1450), 744, -1, item='M36F')
     c.hold(r, tray, 'on foam rubber')
-    c.hold(m, p, 'four M3')
     cab = c.cabinet(
         'Cabinet',
         g,
@@ -832,6 +829,18 @@ def last(c, tray):
         c.hold(n, i, 'thread M4, with a washer')
         c.through(q, 'M4', 'z', [(x, 674)], 1385, 1389)
         c.hold(q, tray, 'stands on it, its stud pulls it down')
+    q = 'Pump bracket'
+    for y in (696, 774):
+        i = c.buy('Pump stud', g, rod('z', 5451, y, 2, 1384, 1398), 'clinch stud M4x12')
+        c.names[tray]['cut'].append(rod('z', 5451, y, 2, 1383, 1387))
+        c.hold(i, tray, 'pressed in from below, its head flush and sealed')
+        n = c.buy('Pump nut', g, rod('z', 5451, y, 4, 1388, 1391.2, 2), 'nut M4')
+        c.hold(n, i, 'thread M4, with a washer')
+    c.through(q, 'M4', 'z', [(5451, 696), (5451, 774)], 1385, 1389)
+    c.hold(q, tray, 'stands on it, its two studs pull it down')
+    # over the rim of the tank and down into the coolant
+    h = c.buy('Suction hose', g, [rod('x', 737, 1459.9, 4.5, 5380.5, 5410.5), rod('z', 5380.5, 737, 4.5, 1400, 1459.9)], 'silicone hose 6 x 9', note='100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out')
+    c.hold(h, 'Coolant pump', 'pushed on its hose tail')
     for x in (4342, 4434):
         q = c.add('Cabinet foot', g, box(x - 8, x + 8, 42, 790, 1384, 1400), 'bar', AL, note='flat bar 16 x 16')
         c.through(q, 'M6', 'z', [(x, 50), (x, 778)], 1383, 1401, head=(1393, 1401))

@@ -1,8 +1,8 @@
 axis,group,on,kind,way,at,low,high,home,motor,per_turn,speed,accel,gear,brake,eff,note,moved_kg
 Coil,coil,base,turn,1 0 0,0 690 1190,-360,360,0,none,360,120,400,1.0,no,0.9,"pulled by the strip, two felt shoes keep it tight",24.76
 Cut feed,rolls,base,turn,1 0 0,0 520 1030.1,-1000000.0,1000000.0,0,M42,360,1200,3000.0,1.0,no,0.9,one turn feeds 59.7 mm of strip. A slow start: the coil of 24 kg hangs on it,0.176
-Cut Y,Cut bridge,base,slide,0 1 0,0 0 0,-0.0,124.0,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser and way out of the light,5.298
-Cut X,Cut head,Cut bridge,slide,-1 0 0,0 0 0,-32,32,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser,2.74
+Cut Y,Cut bridge,base,slide,0 1 0,0 0 0,-0.0,124.0,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser and way out of the light,5.292
+Cut X,Cut head,Cut bridge,slide,-1 0 0,0 0 0,-32,32,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser,2.733
 Stacker turn,Stacker,base,turn,0 0 1,4485 300 0,-40,40,-33.18,M42,360,240,1200,1.0,no,1.0,+33.2 degrees: over the strip. 0: rotors. -33.2: stators,0.696
 Stacker lift,Stacker lift,Stacker,slide,0 0 -1,0 0 0,0,58,0,A15,2.0,60,1000,1.0,no,0.5,"downwards, with a steep screw",0.469
 Door,door,base,slide,0 0 1,0 0 0,0,160,0,M20,25.1,150,500,1.0,no,0.8,"cord on a drum of 7.5 mm. The leaf hangs on a motor of 20 mm, so the drum is small",0.233
