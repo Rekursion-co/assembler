@@ -1,3 +1,3 @@
 jet,bore_mm,l_min,m_s,falls_mm,beside_mm,meets,planned_holes,least_met
-turn,3.3,0.778,1.9,81.0,2.8,Tool thread and Tool turn,,
-drill,3.2,0.732,1.9,64.5,0.8,Tool bore and Tool drill,101,0.96
+turn,3.1,0.775,2.14,81.0,1.7,Tool thread and Tool turn,,
+drill,3.0,0.725,2.14,64.5,0.5,Tool bore and Tool drill,101,0.96

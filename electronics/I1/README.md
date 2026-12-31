@@ -14,7 +14,7 @@ A flat board of 14 x 42.5 mm that switches 24 V when metal comes near. It takes 
 | Saving of one factory | US$486 from a board house, US$581 made here |
 | Share of the price that is a guess | 1.8 %. Another 65 % is the price of a similar thing |
 
-Freight, tax, work and seven nylon screws are not in it. The lines are in [savings.csv](savings.csv) and [parts.csv](parts.csv).
+Freight, tax, work and the screws are not in it. The lines are in [savings.csv](savings.csv) and [parts.csv](parts.csv).
 
 ## What it does
 
@@ -41,11 +41,12 @@ The bottom of the board, the side with the five round pads, looks at the metal. 
 | Place | Part | How |
 |---|---|---|
 | 20 places of the E2S-W15 | `tray.step` | The board goes in with its coil end under two lips and snaps down behind two noses. Two countersunk screws M2.5 x 10 through its tongue, one cable tie. The bought switch is 19 x 5.5 x 5.5 mm and this one is longer, so each holder has to be drawn again. Six are, see below |
-| 7 places of the PR08-2DP | `carrier.step` | The same tray with the head of a nylon screw M8 x 16 behind the coil. It takes the hole of 8.2 mm in the bracket of today. The board lies across the axis of the hole, with its face where the nose was |
+| 6 places of the PR08-2DP, at four turning axes | brackets I7 to I10, see below | A half disc sits on the shaft, and the board lies flat before its face |
+| 1 place of the PR08-2DP, in the option E-Winder | `carrier.step` | The same tray with the head of a nylon screw M8 x 16 behind the coil. It takes the hole of 8.2 mm in the bracket of today. The board lies across the axis of the hole, with its face where the nose was |
 
 [holder.pdf](holder.pdf) has the drawings, [fit.csv](fit.csv) each place. Wires go stripped by 5 mm into the three terminals: `+`, `0`, `S`.
 
-**The first line uses six of them.** Their heads are drawn in [holders/](holders/holders.pdf), made and checked by `python src/switchholder.py` in `design/`. The coil stands 1.2 mm in front of the part, nothing meets the head in any pose of the machine, and no metal lies within 8 mm behind the coil.
+**The first line uses twelve of them.** Six see that a part has arrived. Their heads are drawn in [holders/](holders/holders.pdf), made and checked by `python src/switchholder.py` in `design/`. The coil stands 1.2 mm in front of the part, nothing meets the head in any pose of the machine, and no metal lies within 8 mm behind the coil.
 
 | Head | Place | Sees | What it says | The part is this far away otherwise |
 |---|---|---|---|---:|
@@ -58,7 +59,20 @@ The bottom of the board, the side with the five round pads, looks at the metal. 
 
 At five of these places the bought switch, where the study put it, would not have seen its part at all: it stood 3 to 47 mm away and sees 1.6 mm ([F301](../../planning/findings.csv)).
 
-Six places of the first line keep the bought E2S-W15 because our board does not fit: four fingers of A-Service-holder are 10 mm wide, two hooks of H-Finger-jig 8 x 5 mm. The PR08-2DP at the turning axes stay bought too: nobody has drawn their brackets in the machine. [first_sensors.csv](../../planning/first_sensors.csv) has every place with its reason.
+**Six more give four turning axes their zero.** Half a disc of aluminium turns with the shaft. Its straight edge switches the board once in each turn. Bracket and disc are checked against every pose of the machine like the heads. The board lies 0.8 mm from the disc, so 0.5 mm of air stay above its cover. Set that with a feeler gauge.
+
+| Bracket | Axis | Disc | Middle of the coil | The place moves by |
+|---|---|---|---:|---:|
+| I7, two boards | A-Service-holder R7 | on the shaft of each gearhead, below the pulley, radius 14 mm | 10 mm from the shaft | 0.20° |
+| I8 | E-Drive R2 | on the spindle above its bearing tube, radius 24 mm | 20 mm | 0.22° |
+| I9, two boards | H-Assembly-jig R7 | on top of each spindle, radius 14 mm | 10 mm | 0.23° |
+| I10 | N11 R4 | below the pulley of the motor, radius 12 mm | 8 mm | 0.16° |
+
+The last column is simulated: 10 degrees warmer or colder, 1 % of supply, the bracket grows, and three times the noise. The control allows 0.5° (`SLIP` in [ethercat.py](../../design/Control/ethercat.py)). At N11 a column stands 13 mm beside the shaft, so its disc cannot be larger. Its bracket hangs on two steel sleeves of 12 mm, because printed plastic grows five times as much as steel.
+
+**The board goes off later than it goes on**, 1 to 2 degrees at these discs. Every inductive switch does that. So the control counts only the moment when it comes on, on the way home.
+
+Six places of the first line keep the bought E2S-W15 because our board does not fit: four fingers of A-Service-holder are 10 mm wide, two hooks of H-Finger-jig 8 x 5 mm. [first_sensors.csv](../../planning/first_sensors.csv) has every place with its reason.
 
 ## How it is made
 

@@ -81,6 +81,7 @@ set screw M3x4,2
 set screw M4x5,2
 shaft ring 6x0.7,2
 shaft ring 8x0.8,1
+"spacer M3 x 12, 6 mm",2
 "spacer M3 x 13.5, 5 mm",4
 "spacer M3 x 16, 6 mm",4
 "spacer M3 x 40, 5.5 mm",4
