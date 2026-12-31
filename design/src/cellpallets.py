@@ -778,7 +778,9 @@ def test(cell):
     plant('the lowest blank is 60 mm higher than the list says', higher)
     plant('a blank stands 250 mm further right', aside)
     plant('a program that nobody has read', gone)
-    plant('all bars and clamps are 12 mm higher', bars)
+    # on the bed that harms only where a cutter comes low, and which loads the test has chosen changes with every plan
+    deep = clean if cell == 'Mill' else sorted(L, key=lambda q: (low(q), q['no']))[:4]
+    plant('all bars and clamps are 12 mm higher', bars, on=deep)
     bars_ = (look.m if cell == 'Mill' else look.m.mill).bars
     most = max(
         bars_, key=lambda n: len(bars_[n])

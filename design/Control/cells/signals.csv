@@ -104,6 +104,8 @@ LongMill,Tray 3 code 1,di,,,,,,,,2,,Chip tray 3 for aluminium is missing: put it
 LongMill,Tray 3 code 2,di,,,,,,,,2,,Chip tray 3 for steel is missing: put it in. The trays of aluminium stay outside,"Chip tray 3 for steel shows although aluminium is on the list: take it out, clean its place and put in the one for aluminium. If it is out the switch is broken",
 LongMill,Tray 4 code 1,di,,,,,,,,2,,Chip tray 4 for aluminium is missing: put it in. The trays of steel stay outside,"Chip tray 4 for aluminium shows although steel is on the list: take it out, clean its place and put in the one for steel. If it is out the switch is broken",
 LongMill,Tray 4 code 2,di,,,,,,,,2,,Chip tray 4 for steel is missing: put it in. The trays of aluminium stay outside,"Chip tray 4 for steel shows although aluminium is on the list: take it out, clean its place and put in the one for aluminium. If it is out the switch is broken",
+LongMill,Turntable ready,di,,,,,,,,60,,The turntable is not ready: look at its own control and at its plug beside the pit,The turntable does not say that it moves. Turntable go does not reach it or its ready hangs: look at its plug beside the pit and at its own control,
+LongMill,Turntable go,do,,,,,,,off,,,,,
 Motors,Laser source power,dial,3.74,,3.76,,,,off,,,The laser was asked for more than 300 W: the job must not run. Somebody has to correct laser_W in the tables,,
 Motors,Laser source beam,do,,,,,,,off,,,,,
 Motors,Laser source ready,di,,,,,,,,10,,The laser is not ready: look at its own display,,

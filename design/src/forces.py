@@ -6,6 +6,7 @@ import csv, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
 from drives import MOTOR, MOTOR2, GEAR, RACK, MICRO, avail
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 g = 9.81
@@ -141,7 +142,7 @@ def main():
                 first_run='raise the current limit in steps from 30% and record the force where the job is done',
             )
         )
-    with open(H / 'data/forces.csv', 'w', newline='', encoding='utf-8') as f:
+    with changed(H / 'data/forces.csv') as f:
         w = csv.DictWriter(f, out[0], lineterminator='\n')
         w.writeheader()
         w.writerows(out)

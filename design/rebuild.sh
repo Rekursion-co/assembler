@@ -14,5 +14,5 @@ run cables python -B src/cables.py                                              
 run chain bash chain.sh "$L/chain"; run threadwall "$FC" -B -W ignore src/threadwall.py; run outlines "$FC" -B -W ignore src/outlines.py
 run welds python -B src/welds.py; run weldments python -B src/weldments.py; run guard python -B src/guard.py; run clamping python -B src/clamping.py; run weldtime python -B src/weldtime.py
 run sheets python -B src/sheets.py; run sheetcheck python -B src/sheetcheck.py; run inspection python -B src/inspection.py      # a sheet for each bracket, drive part, holder, slide, unit and feed, read back, then the plan of what is measured
-run cutlist python -B src/cutlist.py; run schedule2 python -B src/schedule.py; run late2 python -B src/late_additions.py      # now with the real hours at the mill and the welding bench
+run cutlist python -B src/cutlist.py; run stagemetal python -B src/stagemetal.py; run schedule2 python -B src/schedule.py; run late2 python -B src/late_additions.py      # now with the real hours at the mill and the welding bench
 [ ! -e "$L/failed" ] && echo "now: bash verify.sh, python -B src/cost.py, python -B src/buying.py, python -B src/papers.py" || { echo "failed:"; cat "$L/failed"; exit 1; }

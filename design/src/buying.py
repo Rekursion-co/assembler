@@ -10,6 +10,7 @@ seen: page or sheet = read there      search = seen in a search result only, the
 """
 
 import csv, datetime as dt, glob, math, pathlib, re, sys, collections as C, functools, watches
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig')))
@@ -26,7 +27,7 @@ STYLE = {
 
 
 def wr(p, rows, head=None):
-    with open(H / p, 'w', newline='', encoding='utf-8') as f:
+    with changed(H / p) as f:
         w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(rows)

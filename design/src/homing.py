@@ -9,6 +9,7 @@ import numpy as np
 import bodies
 from homeswitch import FAST, NEAR
 from control import trace
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 FAR = 2.2
@@ -150,7 +151,7 @@ def main(seed=False):
     if turn:
         f_.write_text(json.dumps({**fixed, **turn}, indent=0))
         print('switch moved to the other side of home, run Control/build_plant.py again:', turn)
-    with open(H / 'Electrical/home_switches.csv', 'w', newline='', encoding='utf-8') as f:
+    with changed(H / 'Electrical/home_switches.csv') as f:
         w = csv.DictWriter(f, rows[0], lineterminator='\n')
         w.writeheader()
         w.writerows(rows)

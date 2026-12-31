@@ -5,6 +5,7 @@ parts() counts what is made and bought for the clock and the price. Run alone: p
 """
 
 import sys, json, csv, math, pathlib, re, collections as C
+from rewrite import changed
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -239,7 +240,7 @@ def places():
             )
     out.sort(key=lambda r: r['axis'])
     F = list(R[0])
-    with open(H / 'data/motor_space.csv', 'w', newline='', encoding='utf-8') as f:
+    with changed(H / 'data/motor_space.csv') as f:
         w = csv.DictWriter(f, F, lineterminator='\n')
         w.writeheader()
         w.writerows(out)

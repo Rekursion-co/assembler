@@ -96,6 +96,8 @@ strap 20 x 2 mm,own,"EN AW-5754, 20 x 2 mm, bent here",1.5,guess,"cut from sheet
 soft wire silicone 4 mm2,any,"12 AWG, 680 x 0.08 mm, silicone, 600 V, 200 C, 4.5 mm",3.15,similar,"GBP 2.48 a metre. https://www.switchelectronics.co.uk/black-silicone-lead-wire-12awg-680-0-08mm-price-per-metre, read in a search result, seen 28 December 2026",
 "soft cable silicone, thin",any,"soft silicone wires in one jacket, cores and size in the note",4,guess,not looked up,ask: Please quote 1 m of the soft silicone cable in the note.
 "plug and socket, 3 wires 40 A",any,"three poles, 40 A, 60 V, with a bracket",12,guess,not looked up,
+"socket M12, 8 poles, with a lid",any,"A coded, for a wall, with 0.5 m of wire",15,guess,not looked up,
+input relay of the table,comes with the table,belongs to the table,0,exact,the long mill only brings the voltage,
 network lead 0.5 m,any,network lead Cat 6 0.5 m,1.8736,similar,"AUD 2.89 without tax. https://www.accesscomms.com.au/patch-cables/slim-cat6-u-utp-patch-cable-0-50m-orange/ read in a search result, seen 29 December 2026",
 network lead 1.5 m,any,network lead Cat 6 1.5 m,2.4311,similar,"AUD 3.75 without tax. https://www.accesscomms.com.au/patch-cables/slim-cat6-u-utp-patch-cable-1-5m-blue/ read in a search result, seen 29 December 2026",
 network lead 5 m,any,network lead Cat 6 5 m,4.7261,exact,AUD 7.29 without tax. https://www.accesscomms.com.au/patch-cables/slim-cable-cat6-utp-patch-cable-5m-red/ seen 28 December 2026,

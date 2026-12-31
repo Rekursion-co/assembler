@@ -311,6 +311,12 @@ def folder():
         (d / f'bar_{end}.txt').write_text(text, encoding='utf-8')
         (d / f'deep_{end}.txt').write_text(text.replace('Z-20', 'Z-35'), encoding='utf-8')
         (d / f'other_{end}.txt').write_text(text.replace('H4.2', 'H2.5').replace('DRILL 4.2', 'DRILL 2.5').replace('Z-20', 'Z-15'), encoding='utf-8')  # fmt: skip
+    # a part that a turntable turns between the cuts
+    cut = lambda x: f'M21\nG0 X{x}. Y5.\nG0 Z0.5\nG1 Z-3. F500\nG1 Y20. F1500\nG1 Z10. F2000\n'  # noqa: E731
+    text = '(RING)\n(HOLES, BLOCK 100 X 60 X 40)\nG17 G21 G40 G49 G80 G90 G94\n(T1 MILL 10 E10)\nT1 M6\nS9000 M3\nG0 G54 X50. Y5.\nG43 H1 Z10. M8\n' + cut(50) + cut(50) + cut(70) + 'G0 Z50. M5\n(T2 DRILL 3.3 D3.3)\nT2 M6\nS8000 M3\nG0 G54 X20. Y20.\nG43 H2 Z10. M8\n' + 'M21\nG98 G81 X20. Y20. Z-8. R2. F229\n' * 3 + 'M21\nG80\nG0 Z50. M5\nG91 G28 Z0\nM30\n'  # fmt: skip
+    (d / 'ring.txt').write_text(text, encoding='utf-8')
+    (d / 'early.txt').write_text(text.replace('M8\nM21\n', 'M8\n', 1), encoding='utf-8')
+    (d / 'low.txt').write_text(text.replace('G1 Z10. F2000\nM21', 'M21', 1), encoding='utf-8')
     holes = ''.join(f'G98 G81 X{x}. Y16. Z-8. R2. F229\n' for x in LONG)
     (d / 'long.txt').write_text(f'(LONG BAR)\n(HOLES, BLOCK 2760 X 32 X 40)\nG17 G21 G40 G49 G80 G90 G94\n(T1 DRILL 3.3 D3.3)\nT1 M6\nS9000 M3\nG0 G54 X{LONG[0]}. Y16.\nG43 H1 Z10. M8\n{holes}G80\nM9\nG0 Z50. M5\nG91 G28 Z0\nM30\n', encoding='utf-8')  # fmt: skip
     return d
@@ -340,6 +346,11 @@ def blanks(d, **more):
     """A load of the long mill: a blank with its long side across the bed, one along it, and one on a pallet of the mill cell."""
     at = ['block.txt@100,20,100,60', 'block.txt@300,1500,60,100', 'block.txt@10,10@250,800,340,400']
     return dict(metal='alu', load='load 1', stops=1, cutters=['P', 'E10', 'D3.3'], order=['P', 'E10', 'D3.3'], programs=at, thicker=[0.0] * 3, touch=['30:6:0;30:6:0;50:6:0;50:6:0;50:30;0'] * 3, nc=d) | more  # fmt: skip
+
+
+def ring(d, name='ring.txt', **more):
+    """The same load, and a turntable with a control of its own holds its first blank. It has to turn seven times."""
+    return blanks(d, programs=[f'{name}@100,20,100,60', *blanks(d)['programs'][1:]]) | more
 
 
 def tips(d, **more):
@@ -385,6 +396,7 @@ def kinds(cell, long):
         # at each height, because the bridge comes back to the disc in another way over high blanks
         out += [(f'from programs at {h} mm', dict(list=f'bed at {h} mm', par=blanks(d)), 1) for h in longbed.heights(q)]
         out.append(('ends of bars', dict(list='ends at 130 mm', par=tips(d)), 1))
+        out.append(('a part on a turntable', dict(list='bed at 60 mm', par=ring(d)), 1))
         return out
     if cell == 'Mill':
         B = list(jobs.blocks(q)['tool'])
@@ -841,7 +853,14 @@ ALSO = {  # another signal shows it, or the axis itself is named
 ONLY = {  # jobs that show only what no other job shows: the names of the faults that are planted there
     ('Motors', 'force block'): '.*force block.*|the springs under .*|(Press|Join) spring switch.*',
     ('Gauge', 'plate with the master rings'): '(Puff|Cutter air) valve.*|Air pressure stuck at 1',
+    ('LongMill', 'turntable'): 'Turntable (go|ready) .*',
 }
+
+
+def few(film):
+    """The names of the faults that this job is there for, or None when it gets all of them."""
+    turns = 'ring.txt' in str(film.spec['par'].get('programs'))  # its list is that of other loads
+    return ONLY.get((film.cell, 'turntable' if turns else film.spec['list']))
 
 
 LEFT = {(r['cell'], r['channel']) for r in rd(H / 'cells/left.csv')}
@@ -1503,7 +1522,7 @@ def faults(film, share=1):
     film.said = {}
     out, F = [], []
     film.blind, film.none = [], []
-    only = ONLY.get((film.cell, film.spec['list']))
+    only = few(film)
     for f in plan(film):
         if only:
             if re.fullmatch(only, f[0]):
@@ -2560,6 +2579,60 @@ def rods():
     return n, bad
 
 
+def table():
+    """A turntable in the pit turns a part between the cuts (finding F237). The two controls only have two signals, and every stop may come between them."""
+    d, bad, n = str(folder()), [], 0
+    turns = 7
+
+    def case(name, par, want='', then=lambda rig: None, until=None, cut=None, count=turns):
+        nonlocal n
+        n += 1
+        rig, high = Rig('LongMill'), []
+        rig.S.going = True
+        then(rig)
+
+        def watch():
+            if rig.w.turns[0] == 'moves':  # the cutter has to be all the way up
+                m = rig.cell.m['LongMill']
+                w = next((q['way'] for q in m.cfg['moves'].get(m.job, ())[m.k :] if 'way' in q), None)
+                high.append(w is None or abs(rig.w.z('LongMill/Z') - w['points'][0][2]) < 0.01)
+            return until and until(rig)
+
+        why = rig.add('x', dict(list='bed at 60 mm', par=par)) or rig.run(until=watch)
+        if cut and not why:
+            why = cut(rig) or rig.run(until=lambda: watch() and False)
+        why = why or rig.w.harm or ('' if all(high) and high else 'the table turns while the cutter is not up')
+        why = why or ('' if count is None or rig.w.turned == count else f'the table has turned {rig.w.turned} times')
+        if (want not in why) if want else why:
+            bad.append(f'LongMill, turntable, {name}: {why or "nobody noticed it"}')
+
+    def halt(rig):
+        """Somebody presses Stop, waits and goes on."""
+        m = rig.cell.m['LongMill']
+        m.stop = True
+        t = rig.B.now
+        while rig.B.now < t + 6.0:
+            rig.tick()
+        m.hold = ''
+        return '' if rig.go_on() is True else 'it does not go on after a stop'
+
+    gone = lambda rig: rig.w.gone.add('table')  # noqa: E731
+    waits = lambda rig: rig.w.turns[0] == 'moves' and rig.w.turned == 2  # noqa: E731
+    case('from start to end', ring(d))
+    case('its blank lies a little beside its place', ring(d), then=lambda rig: rig.w.beside.update({('load 1', 0): (0.6, -0.5, 0.3, 0.2)}))  # fmt: skip
+    case('a stop while it turns', ring(d), until=waits, cut=halt, count=None)
+    case('there is no table', ring(d), 'The turntable is not ready', then=gone)
+    case('its wire says ready all the time', ring(d), 'does not say that it moves', then=lambda rig: rig.w.stuck.update({'Turntable ready': True}))  # fmt: skip
+    case('nobody hears go', ring(d), 'does not say that it moves', then=lambda rig: rig.w.dead.add('Turntable go'))
+    case('it slips while the cutter is in the part', ring(d), 'has stopped or slipped', until=lambda rig: rig.w.turned == 2 and rig.w.turns[0] == 'there' and (gone(rig) or False))  # fmt: skip
+    case('a program cuts before the table is ready', ring(d, 'early.txt'), 'cuts before the turntable')
+    case('a program lets it turn too low', ring(d, 'low.txt'), 'may only turn while a cutter stands')
+    n += 1
+    if 'only the long mill has a socket' not in (why := Rig('Mill').add('x', dict(list='mill', pieces=1, par=dict(metal='alu', pallets=[plates(d, programs=['ring.txt@20,20', 'plate.txt@200,30,90'])]))) or ''):  # fmt: skip
+        bad.append(f'Mill, a program for a turntable: {why or "nobody noticed it"}')
+    return n, bad
+
+
 def programs():
     """What the control program of the mill cell makes of milling programs as the planner writes them (finding F214): cycles for holes, a thicker block, a high neighbour,
     the order of the cutters. Small programs in the real way of writing. The real ones are not in the repository, pallets.py runs those.
@@ -2836,6 +2909,7 @@ FILM = dict(
         ('one load of steel', dict(list='bed at 60 mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=['E10', 'D3.3'], programs=[])), 1, 2.0),  # fmt: skip
         ('blanks that the probe finds', lambda: dict(list='bed at 60 mm', par=blanks(str(folder()))), 2, 3.0),
         ('holes in the ends of bars', lambda: dict(list='ends at 130 mm', par=tips(str(folder()))), 2, 3.0),
+        ('a part on a turntable', lambda: dict(list='bed at 60 mm', par=ring(str(folder()))), 1, 3.0),
     ],
     Motors=[
         (
@@ -2889,6 +2963,8 @@ def work(job):
         out['n'], out['bad'] = programs()
     elif what == 'rods':
         out['n'], out['bad'] = rods()
+    elif what == 'table':
+        out['n'], out['bad'] = table()
     elif what == 'finding':
         out['n'], out['bad'] = finding(cell)
     elif what == 'clips':
@@ -2921,7 +2997,7 @@ def work(job):
         out.update(
             n=n,
             plan=[f[0] for f in film.plan],
-            none=None if (cell, film.spec['list']) in ONLY else film.none,
+            none=None if few(film) else film.none,
             blind=[n for n, _ in film.blind],
             stops=a,
             edges=e,
@@ -2948,7 +3024,7 @@ def main():
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
     J += [('Mill', 'programs', long, bool(show))] * ('Mill' in names)
     J += [(c, k, long, bool(show)) for k in ('finding', 'clips') for c in ('Mill', 'LongMill') if c in names]
-    J += [('LongMill', k, long, bool(show)) for k in ('metals', 'rods')] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
+    J += [('LongMill', k, long, bool(show)) for k in ('metals', 'rods', 'table')] * ('LongMill' in names) + [(c, 'cutters', long, bool(show)) for c in ('Mill', 'LongMill') if c in names]  # fmt: skip
     J += [(c, k, long, bool(show)) for c in names for k in ('queue', 'road', 'homing')] + [('Motors', k, long, bool(show)) for k in ('coils', 'wire')] * ('Motors' in names) + [('Axis', k, long, bool(show)) for k in ('both', 'finds', 'swaps')] * ('Axis' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
@@ -2971,6 +3047,8 @@ def main():
                 print(f"LongMill: {r['n']} ways through the change between aluminium and steel, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'programs':
                 print(f"Mill: {r['n']} looks at how milling programs are read, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'] == 'table':
+                print(f"LongMill: {r['n']} looks at a part that a turntable turns, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'rods':
                 print(f"LongMill: {r['n']} looks at the ends of bars, second strips and bars that come twice, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'finding':

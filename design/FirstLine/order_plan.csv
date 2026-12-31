@@ -21,7 +21,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-03-19,2027-01-20,2027-01-28,67,Boards and stencils,China,,,4,640,10,7,"assumed, ask in the quote","Circuit boards; First fill: bare boards SB8, 160 x 120 x; Trial board for the paste printer, 5 pie"
 2027-01-11,2027-01-22,2027-01-20,2027-01-28,11,Boards from a board maker,China,,,11,2482,10,7,"assumed, ask in the quote",step drive D4; rail board R1-M; gap sensor T1
 2027-01-11,2027-01-22,,2027-01-28,11,Shops in Europe,Europe,,,2,488,7,10,"assumed, ask in the quote",the same ReeR MOSAIC M1S for EUR 337.04 ; SINO KA200-220 1 um TTL
-2027-01-11,2027-03-20,,2027-01-27,68,"Steel, aluminium and plastic",Australia,,,32,21938,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; S275JR
+2027-01-11,2027-03-20,,2027-01-27,68,"Steel, aluminium and plastic",Australia,,,35,22401,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; S275JR
 2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,6,1319,14,2,"assumed, ask in the quote","Paint and oil for the steel; Clear anodising; crimp die and punch for the terminal, on"
 2027-01-11,2027-01-23,,2027-01-27,12,Metal merchant,Australia,,,3,195,14,2,"assumed, ask in the quote","relay for the oven fan, spacers and scre; plate and bar of the bench N22; crimped terminals and plugs for the boar"
 2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,3,102,5,10,"assumed, ask in the quote","Modbus RTU Relay 16CH; USB to 8 x RS485, isolated; extra input and output module"
@@ -63,7 +63,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-03-05,2027-11-07,,2027-03-22,247,Shops in the USA,USA,P16 P31 P33,,14,2346,7,10,"assumed, ask in the quote",tool holder ISO 20 ER16; lifting table at the hatch; ODrive Pro
 2027-03-05,2027-03-07,,2027-03-27,2,Small parts of our own motors,China,P16 P31 P33,,7,326,10,12,assumed. Single numbers are not chosen yet,material for our own motor M57; material for our own motor M42; material for our own motor M42B
 2027-03-05,2027-03-21,,2027-03-13,16,Shops in Australia,Australia,P16 P31 P33,,84,2240,5,3,"assumed, ask in the quote",supply 48 V 1500 W; supply 48 V 500 W; Spindle: grinding
-2027-03-05,2027-10-29,,2027-03-31,238,No shop chosen,Australia,P16 P31 P33,,59,1647,21,5,"assumed: a week to find a shop, then its time",spindle shaft; cutter H10; cutter P
+2027-03-05,2027-10-29,,2027-03-31,238,No shop chosen,Australia,P16 P31 P33,,59,1640,21,5,"assumed: a week to find a shop, then its time",spindle shaft; cutter H10; cutter P
 2027-03-05,2027-11-07,,2027-03-22,247,Bearings from a trader,USA,P16 P31 P33,,2,561,7,10,"assumed, ask in the quote",bearing 7007 hybrid; bearing 7003 hybrid
 2027-03-05,2027-11-07,,2027-03-22,247,Boards from a board maker,China,P16 P31 P33,,1,5,10,7,"assumed, ask in the quote",angle sensor
 2027-03-05,2027-11-07,,2027-03-22,247,Shops in Europe,Europe,P16 P31 P33,,7,675,7,10,"assumed, ask in the quote",hatch with lock; class D fire extinguisher; pressure switch 0 to 10 bar with contact

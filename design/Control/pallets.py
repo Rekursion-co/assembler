@@ -385,9 +385,28 @@ def test():
     three = next(p for p, n in C.Counter(r['pallet'] for r in clamps).items() if n > 2)
     bar = lambda L, k=1: [r for r in L[1] if r['pallet'] == three][k]  # noqa: E731
     first = lambda text, by: re.sub(r':(\d+)', lambda m: f':{int(m[1]) + by}', text, count=1)  # noqa: E731
+
+    def idle(L):  # a bar without clamps, as a plan has one when the blanks in front of it went to another machine
+        if there := next((r for r in L[1] if not r['clamps']), None):
+            return there
+        q, r = bar(L, 0), next(r for r in L[0] if r['pallet'] == three)
+        places = r['programs'].split('|')
+        keep = [n for n, f in enumerate(places, 1) if float(f.split('@')[1].split(',')[1]) != float(q['row'])]
+        r.update(programs='|'.join(places[n - 1] for n in keep))
+        q.update(clamps='')
+        for c in L[1]:  # the places that stay have other numbers now
+            if c['pallet'] == three and c['clamps']:
+                own = [w.split(':') for w in c['clamps'].split()]
+                c.update(clamps=' '.join(f'{keep.index(int(n)) + 1}:{u}' for n, u in own))
+        return q
+
+    L = copy.deepcopy([rows, clamps, work])
+    idle(L)
+    seen.append(not leaning(*L, thicker))
+    print(f"  {'yes' if seen[-1] else 'NO '} a bar without clamps in front of a row is no mistake")
     for what, change in {
         'a bar taken away in front of a row': lambda L: L[1].remove(bar(L, 0)),
-        'a bar without clamps taken away in front of a row': lambda L: L[1].remove(next(r for r in L[1] if not r['clamps'])),  # fmt: skip
+        'a bar without clamps taken away in front of a row': lambda L: L[1].remove(idle(L)),
         'a bar 2 mm beside its groove': lambda L: bar(L).update(bar=f"{float(bar(L)['bar']) + 2:g}"),
         'a bar that has lost its clamps': lambda L: bar(L).update(clamps=''),
         'the screws of a bar in the columns of another one': lambda L: bar(L).update(screws=' '.join(str(int(u) + 20) for u in bar(L)['screws'].split())),  # fmt: skip

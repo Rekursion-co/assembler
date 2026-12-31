@@ -56,7 +56,9 @@ W Tray 3 code 1,Xsensors,Tray 3 code 1,2,0.34,1.8,,1 when the tray for aluminium
 W Tray 3 code 2,Xsensors,Tray 3 code 2,2,0.34,1.8,,1 when the tray for steel lies in place 3
 W Tray 4 code 1,Xsensors,Tray 4 code 1,2,0.34,2.4,,1 when the tray for aluminium lies in place 4
 W Tray 4 code 2,Xsensors,Tray 4 code 2,2,0.34,2.4,,1 when the tray for steel lies in place 4
+W Turntable,Xoutputs,Turntable,4,0.5,2.1,,"go, 1 while the cutter is clear and the table may move"
 W Air vent,Xvalves,Air vent,2,0.5,1.6,,"open while both contactors are in, vents in a stop"
+W Turntable enable,Xvalves,Turntable enable,2,0.5,2.1,,"tells the table that it may turn its motor, off in a stop"
 WB Door 1 lock,XA,Door 1 lock,5,0.5,3.0,,"Door 1 lock, channel 1"
 WB Door 2 lock,XA,Door 2 lock,5,0.5,6.8,,"Door 2 lock, channel 1"
 WB Hatch lock,XA,Hatch lock,5,0.5,6.4,,"Hatch lock, channel 1"

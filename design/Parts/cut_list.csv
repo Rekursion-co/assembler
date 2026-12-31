@@ -430,9 +430,9 @@ C0428,EN AW-6082-T6,flat,20,60,125,1,0.405,"sawn to size, 0/+0.5",Jigs J17
 C0429,EN AW-6082-T6,flat,20,60,203,1,0.658,"sawn to size, 0/+0.5",Jigs J10
 C0430,EN AW-6082-T6,flat,20,60,272,1,0.881,"sawn to size, 0/+0.5",E-Conversion 033
 C0431,EN AW-6082-T6,flat,25,25,58,1,0.098,"sawn to size, 0/+0.5, finished size 17x24x58, more to hold it, faced off last",bracket J427
-C0432,EN AW-6082-T6,flat,25,25,285,1,0.481,"sawn to size, 0/+0.5",H-Form-press 026
-C0433,EN AW-6082-T6,flat,25,26,78,2,0.274,"sawn to size, 0/+0.5, finished size 23.8x26x78, more to hold it, faced off last",feeds_N07_F12_a_table; feeds_N07_F12_b_table
-C0434,EN AW-6082-T6,flat,25,27,126,1,0.23,"sawn to size, 0/+0.5, finished size 23x24x126, more to hold it, faced off last",bracket J393
+C0432,EN AW-6082-T6,flat,25,25,126,1,0.213,"sawn to size, 0/+0.5, finished size 23x24x126, more to hold it, faced off last",bracket J393
+C0433,EN AW-6082-T6,flat,25,25,285,1,0.481,"sawn to size, 0/+0.5",H-Form-press 026
+C0434,EN AW-6082-T6,flat,25,26,78,2,0.274,"sawn to size, 0/+0.5, finished size 23.8x26x78, more to hold it, faced off last",feeds_N07_F12_a_table; feeds_N07_F12_b_table
 C0435,EN AW-6082-T6,flat,25,27,202.5,1,0.369,"sawn to size, 0/+0.5, finished size 16x19x202, more to hold it, faced off last",bracket J267
 C0436,EN AW-6082-T6,flat,25,28,50,1,0.095,"sawn to size, 0/+0.5, finished size 20x22x50, more to hold it, faced off last",holder H103
 C0437,EN AW-6082-T6,flat,25,28,76.8,1,0.145,"sawn to size, 0/+0.5, finished size 22x28x77, more to hold it, faced off last",bracket J398
@@ -484,18 +484,18 @@ C0482,EN AW-6082-T6,flat,30,32,48.4,1,0.125,"sawn to size, 0/+0.5, finished size
 C0483,EN AW-6082-T6,flat,30,32,80,1,0.207,"sawn to size, 0/+0.5",H-Datum-fixture 025
 C0484,EN AW-6082-T6,flat,30,32,115,1,0.298,"sawn to size, 0/+0.5, finished size 28x32x115",bracket J472
 C0485,EN AW-6082-T6,flat,30,34,66,1,0.182,"sawn to size, 0/+0.5, finished size 28x34x66, more to hold it, faced off last",bracket J278
-C0486,EN AW-6082-T6,flat,30,34,475,1,1.308,"sawn to size, 0/+0.5, finished size 28x34x475",bracket J295
-C0487,EN AW-6082-T6,flat,30,35,310,2,1.758,"sawn to size, 0/+0.5, finished size 28x35x310, more to hold it, faced off last",feeds_E-Conversion_Y1_bar_left; feeds_E-Conversion_Y1_bar_right
-C0488,EN AW-6082-T6,flat,30,36,68,1,0.198,"sawn to size, 0/+0.5, finished size 18x36x68, more to hold it, faced off last",bracket J314
-C0489,EN AW-6082-T6,flat,30,36,72,1,0.21,"sawn to size, 0/+0.5, finished size 28x36x72, more to hold it, faced off last",bracket J025
-C0490,EN AW-6082-T6,flat,30,36,91,1,0.265,"sawn to size, 0/+0.5, finished size 26x36x91",N08 005
-C0491,EN AW-6082-T6,flat,30,38,60.8,1,0.187,"sawn to size, 0/+0.5, finished size 28x30x61, more to hold it, faced off last",bracket J148
-C0492,EN AW-6082-T6,flat,30,38,87,2,0.536,"sawn to size, 0/+0.5",bracket J451; bracket J455
-C0493,EN AW-6082-T6,flat,30,40,78,1,0.253,"sawn to size, 0/+0.5, finished size 30x32x78, more to hold it, faced off last",bracket J173
-C0494,EN AW-6082-T6,flat,30,40,80,2,0.518,"sawn to size, 0/+0.5",C-Forge-verification 025; C-Forge-verification 026
-C0495,EN AW-6082-T6,flat,30,40,86.5,1,0.28,"sawn to size, 0/+0.5, finished size 28x40x86, more to hold it, faced off last",bracket J034
-C0496,EN AW-6082-T6,flat,30,40,293.5,3,2.853,"sawn to size, 0/+0.5",S-Service-cassette 001/2; S-Service-cassette 001/3; S-Service-cassette 001/10
-C0497,EN AW-6082-T6,flat,30,40,293.5,2,1.902,"sawn to size, 0/+0.5, finished size 27x40x293.5",C-Offline-controls 001/2; C-Offline-controls 001/9
+C0486,EN AW-6082-T6,flat,30,35,310,2,1.758,"sawn to size, 0/+0.5, finished size 28x35x310, more to hold it, faced off last",feeds_E-Conversion_Y1_bar_left; feeds_E-Conversion_Y1_bar_right
+C0487,EN AW-6082-T6,flat,30,36,68,1,0.198,"sawn to size, 0/+0.5, finished size 18x36x68, more to hold it, faced off last",bracket J314
+C0488,EN AW-6082-T6,flat,30,36,72,1,0.21,"sawn to size, 0/+0.5, finished size 28x36x72, more to hold it, faced off last",bracket J025
+C0489,EN AW-6082-T6,flat,30,36,91,1,0.265,"sawn to size, 0/+0.5, finished size 26x36x91",N08 005
+C0490,EN AW-6082-T6,flat,30,38,60.8,1,0.187,"sawn to size, 0/+0.5, finished size 28x30x61, more to hold it, faced off last",bracket J148
+C0491,EN AW-6082-T6,flat,30,38,87,2,0.536,"sawn to size, 0/+0.5",bracket J451; bracket J455
+C0492,EN AW-6082-T6,flat,30,40,78,1,0.253,"sawn to size, 0/+0.5, finished size 30x32x78, more to hold it, faced off last",bracket J173
+C0493,EN AW-6082-T6,flat,30,40,80,2,0.518,"sawn to size, 0/+0.5",C-Forge-verification 025; C-Forge-verification 026
+C0494,EN AW-6082-T6,flat,30,40,86.5,1,0.28,"sawn to size, 0/+0.5, finished size 28x40x86, more to hold it, faced off last",bracket J034
+C0495,EN AW-6082-T6,flat,30,40,293.5,3,2.853,"sawn to size, 0/+0.5",S-Service-cassette 001/2; S-Service-cassette 001/3; S-Service-cassette 001/10
+C0496,EN AW-6082-T6,flat,30,40,293.5,2,1.902,"sawn to size, 0/+0.5, finished size 27x40x293.5",C-Offline-controls 001/2; C-Offline-controls 001/9
+C0497,EN AW-6082-T6,flat,30,42,475.4,1,1.617,"sawn to size, 0/+0.5, finished size 28x34x475, more to hold it, faced off last",bracket J295
 C0498,EN AW-6082-T6,flat,30,43.5,116,4,1.636,"sawn to size, 0/+0.5, finished size 29.24x43.52x116",E-Conversion 035; E-Conversion 036; E-Conversion 037; E-Conversion 038
 C0499,EN AW-6082-T6,flat,30,44,68,1,0.242,"sawn to size, 0/+0.5, finished size 20x44x68, more to hold it, faced off last",N11 025
 C0500,EN AW-6082-T6,flat,30,46,204.2,1,0.761,"sawn to size, 0/+0.5, finished size 20x38x204, more to hold it, faced off last",bracket J273
@@ -515,7 +515,7 @@ C0513,EN AW-6082-T6,flat,35,38,58,1,0.208,"sawn to size, 0/+0.5, finished size 2
 C0514,EN AW-6082-T6,flat,35,38,68,1,0.244,"sawn to size, 0/+0.5, finished size 26x38x68, more to hold it, faced off last",bracket J308
 C0515,EN AW-6082-T6,flat,35,38,120,2,0.862,"sawn to size, 0/+0.5, finished size 34x38x120, more to hold it, faced off last",holder H178; holder H179
 C0516,EN AW-6082-T6,flat,35,38,138.5,1,0.497,"sawn to size, 0/+0.5, finished size 30x32x138, more to hold it, faced off last",bracket J268
-C0517,EN AW-6082-T6,flat,35,38,146,1,0.524,"sawn to size, 0/+0.5, finished size 26x30x146, more to hold it, faced off last",bracket J064
+C0517,EN AW-6082-T6,flat,35,38,146.4,1,0.526,"sawn to size, 0/+0.5, finished size 26x30x146, more to hold it, faced off last",bracket J064
 C0518,EN AW-6082-T6,flat,35,39.1,234,4,3.458,"sawn to size, 0/+0.5, finished size 32.3x39.1x234",N19 041; N19 042; N19 043; N19 044
 C0519,EN AW-6082-T6,flat,35,40,106,1,0.401,"sawn to size, 0/+0.5, finished size 32x34x106, more to hold it, faced off last",bracket J093
 C0520,EN AW-6082-T6,flat,35,40,293.5,1,1.109,"sawn to size, 0/+0.5, finished size 33x40x293.5",S-Service-cassette 001/9
@@ -526,571 +526,571 @@ C0524,EN AW-6082-T6,flat,35,48,116,4,2.105,"sawn to size, 0/+0.5, finished size 
 C0525,EN AW-6082-T6,flat,35,48,294,4,5.334,"sawn to size, 0/+0.5, finished size 32x48x294",N14 039; N14 040; N14 041; N14 042
 C0526,EN AW-6082-T6,flat,35,50,78,1,0.369,"sawn to size, 0/+0.5",bracket J499
 C0527,EN AW-6082-T6,flat,35,50,480,1,2.268,"sawn to size, 0/+0.5, finished size 32x50x480",N13 007
-C0528,EN AW-6082-T6,flat,35,54,86,1,0.439,"sawn to size, 0/+0.5, finished size 28x54x78, more to hold it, faced off last",bracket J146
-C0529,EN AW-6082-T6,flat,35,55,316.5,4,6.58,"sawn to size, 0/+0.5, finished size 33x55x316.5",E-Distribution 001/2; E-Distribution 001/3; E-Distribution 001/7; E-Distribution 001/8
-C0530,EN AW-6082-T6,flat,35,59,546,1,3.044,"sawn to size, 0/+0.5, finished size 26x59x546, more to hold it, faced off last",bracket J363
-C0531,EN AW-6082-T6,flat,35,60,121,1,0.686,"sawn to size, 0/+0.5, finished size 24x60x121, more to hold it, faced off last",bracket J221
-C0532,EN AW-6082-T6,flat,40,36,500,2,3.888,"sawn to size, 0/+0.5, finished size 36x36x500",H-Finishing 016; H-Finishing 017
-C0533,EN AW-6082-T6,flat,40,38,93.5,1,0.384,"sawn to size, 0/+0.5, finished size 28x38x78, more to hold it, faced off last",bracket J358
-C0534,EN AW-6082-T6,flat,40,40,62,1,0.268,"sawn to size, 0/+0.5, finished size 28x38x62, more to hold it, faced off last",bracket J024
-C0535,EN AW-6082-T6,flat,40,40,68,1,0.294,"sawn to size, 0/+0.5, finished size 29x36x68, more to hold it, faced off last",bracket J223
-C0536,EN AW-6082-T6,flat,40,40,68,3,0.881,"sawn to size, 0/+0.5, finished size 36x36x68, more to hold it, faced off last",holder H087; holder H088; holder H089
-C0537,EN AW-6082-T6,flat,40,40,119,1,0.514,"sawn to size, 0/+0.5, finished size 29x38x119, more to hold it, faced off last",bracket J061
-C0538,EN AW-6082-T6,flat,40,40,200,2,1.728,"sawn to size, 0/+0.5, finished size 36x40x200, more to hold it, faced off last",N01 017; N01 018
-C0539,EN AW-6082-T6,flat,40,40,303.5,4,5.244,"sawn to size, 0/+0.5",N03 001/7; N03 001/8; N03 001/15; N03 001/16
-C0540,EN AW-6082-T6,flat,40,40,310,4,5.357,"sawn to size, 0/+0.5",N08 049; N08 050; N08 051; N08 052
-C0541,EN AW-6082-T6,flat,40,40,335.5,4,5.797,"sawn to size, 0/+0.5",N19 001/2; N19 001/3; N19 002/7; N19 002/8
-C0542,EN AW-6082-T6,flat,40,40,338,4,5.841,"sawn to size, 0/+0.5",L-Issue-rack 014; L-Issue-rack 015; L-Issue-rack 016; L-Issue-rack 017
-C0543,EN AW-6082-T6,flat,40,41,68,1,0.301,"sawn to size, 0/+0.5, finished size 28x40x68, more to hold it, faced off last",bracket J058
-C0544,EN AW-6082-T6,flat,40,41.1,94,1,0.417,"sawn to size, 0/+0.5, finished size 28x41.1x94, more to hold it, faced off last",N04_Y5_Y_cam_box_housing
-C0545,EN AW-6082-T6,flat,40,42,113,1,0.513,"sawn to size, 0/+0.5, finished size 28x42x113, more to hold it, faced off last",bracket J098
-C0546,EN AW-6082-T6,flat,40,44,83,1,0.394,"sawn to size, 0/+0.5, finished size 34x44x75, more to hold it, faced off last",bracket J133
-C0547,EN AW-6082-T6,flat,40,45,90,2,0.875,"sawn to size, 0/+0.5, finished size 30x45x90, more to hold it, faced off last",own_H-Polymer_Z6_1_housing; own_H-Polymer_Z6_-1_housing
-C0548,EN AW-6082-T6,flat,40,45,334,1,1.623,"sawn to size, 0/+0.5, finished size 38x45x334",N03 029
-C0549,EN AW-6082-T6,flat,40,45,344.5,2,3.349,"sawn to size, 0/+0.5, finished size 36x45x344.5",N16 027/3; N16 027/14
-C0550,EN AW-6082-T6,flat,40,45,470,2,4.568,"sawn to size, 0/+0.5, finished size 36x45x470, more to hold it, faced off last",N03 024; N03 025
-C0551,EN AW-6082-T6,flat,40,46,81.7,1,0.406,"sawn to size, 0/+0.5, finished size 32x46x68, more to hold it, faced off last",bracket J321
-C0552,EN AW-6082-T6,flat,40,48,90,2,0.933,"sawn to size, 0/+0.5",holder H033; holder H034
-C0553,EN AW-6082-T6,flat,40,48,116,2,1.203,"sawn to size, 0/+0.5",N10 032; N10 033
-C0554,EN AW-6082-T6,flat,40,48,116,4,2.405,"sawn to size, 0/+0.5, finished size 37.4x48x116",A-Service-holder 036; A-Service-holder 037; A-Service-holder 038; A-Service-holder 039
-C0555,EN AW-6082-T6,flat,40,48,130,1,0.675,"sawn to size, 0/+0.5, finished size 38x48x130, more to hold it, faced off last",bracket J343
-C0556,EN AW-6082-T6,flat,40,49.5,89,1,0.476,"sawn to size, 0/+0.5, finished size 32x50x89, more to hold it, faced off last",bracket J159
-C0557,EN AW-6082-T6,flat,40,50,276.5,1,1.493,"sawn to size, 0/+0.5",C-Board-production 001/20
-C0558,EN AW-6082-T6,flat,40,53,276.5,1,1.583,"sawn to size, 0/+0.5",C-Board-production 001/10
-C0559,EN AW-6082-T6,flat,40,59,92.5,1,0.589,"sawn to size, 0/+0.5, finished size 30x59x92, more to hold it, faced off last",bracket J013
-C0560,EN AW-6082-T6,flat,40,60,148,1,0.959,"sawn to size, 0/+0.5, finished size 30x60x148, more to hold it, faced off last",N07 042
-C0561,EN AW-6082-T6,flat,40,60,390,1,2.527,"sawn to size, 0/+0.5",N04 027
-C0562,EN AW-6082-T6,flat,45,44,110,1,0.588,"sawn to size, 0/+0.5, finished size 33x44x110, more to hold it, faced off last",bracket J307
-C0563,EN AW-6082-T6,flat,45,44,116,1,0.62,"sawn to size, 0/+0.5, finished size 44x44x116",A-Regrip-cradle 037
-C0564,EN AW-6082-T6,flat,45,45,86,2,0.94,"sawn to size, 0/+0.5, finished size 44x44x86, more to hold it, faced off last",N07 002; N07 003
-C0565,EN AW-6082-T6,flat,45,45,231,1,1.263,"sawn to size, 0/+0.5, finished size 41x45x231",L-Issue-rack 020/11
-C0566,EN AW-6082-T6,flat,45,46,74,2,0.827,"sawn to size, 0/+0.5, finished size 33x46x74, more to hold it, faced off last",bracket J349; bracket J353
-C0567,EN AW-6082-T6,flat,45,46,75,2,0.838,"sawn to size, 0/+0.5, finished size 38x41x62, more to hold it, faced off last",bracket J309; bracket J315
-C0568,EN AW-6082-T6,flat,45,47,75,1,0.428,"sawn to size, 0/+0.5, finished size 39x42x62, more to hold it, faced off last",bracket J289
-C0569,EN AW-6082-T6,flat,45,48,100,1,0.583,"sawn to size, 0/+0.5, finished size 35x48x100, more to hold it, faced off last",bracket J164
-C0570,EN AW-6082-T6,flat,45,48,100,1,0.583,"sawn to size, 0/+0.5, finished size 44x48x100",N16_F8_Pressure_servo_housing
-C0571,EN AW-6082-T6,flat,45,48,110,2,1.283,"sawn to size, 0/+0.5, finished size 44x48x110",A-Lead-comb 041; A-Lead-comb 042
-C0572,EN AW-6082-T6,flat,45,48,116,4,2.706,"sawn to size, 0/+0.5, finished size 40.8x48x116",N06 024; N06 025; N06 026; N06 027
-C0573,EN AW-6082-T6,flat,45,58,153,1,1.078,"sawn to size, 0/+0.5, finished size 44x48x153, more to hold it, faced off last",bracket J494
-C0574,EN AW-6082-T6,flat,45,58.5,133,1,0.945,"sawn to size, 0/+0.5, finished size 37x58x133, more to hold it, faced off last",bracket J391
-C0575,EN AW-6082-T6,flat,45,60,94,2,1.371,"sawn to size, 0/+0.5, finished size 34x60x94, more to hold it, faced off last",bracket J012; bracket J105
-C0576,EN AW-6082-T6,flat,45,60,94,1,0.685,"sawn to size, 0/+0.5, finished size 36x60x94, more to hold it, faced off last",bracket J496
-C0577,EN AW-6082-T6,flat,45,60,132,1,0.962,"sawn to size, 0/+0.5, finished size 36x60x132, more to hold it, faced off last",bracket J299
-C0578,EN AW-6082-T6,flat,45,60,220,1,1.604,"sawn to size, 0/+0.5",E-Winder 030
-C0579,EN AW-6082-T6,flat,50,48,106,4,2.748,"sawn to size, 0/+0.5, finished size 48x48x106",H-Finishing 019; H-Finishing 020; H-Finishing 021; H-Finishing 022
-C0580,EN AW-6082-T6,flat,50,48,116,4,3.007,"sawn to size, 0/+0.5, finished size 46.92x48x116",S-Utility-witness 034; S-Utility-witness 035; S-Utility-witness 036; S-Utility-witness 037
-C0581,EN AW-6082-T6,flat,50,48,116,2,1.503,"sawn to size, 0/+0.5, finished size 47.6x48x116",H-Form-press 038; H-Form-press 039
-C0582,EN AW-6082-T6,flat,50,48,116,10,7.517,"sawn to size, 0/+0.5, finished size 48x48x116",E-Linear 024; E-Linear 025; L-Dispatch-station 023; L-Dispatch-station 024; L-Dispatch-station 025; L-Dispatch-station 026; N14 035; N14 036; N14 037; N14 038
-C0583,EN AW-6082-T6,flat,50,50,75.5,1,0.51,"sawn to size, 0/+0.5, finished size 40x48x76, more to hold it, faced off last",bracket J006
-C0584,EN AW-6082-T6,flat,50,50,76,2,1.026,"sawn to size, 0/+0.5, finished size 48x48x76, more to hold it, faced off last",N20 030; N20 031
-C0585,EN AW-6082-T6,flat,50,50,92,1,0.621,"sawn to size, 0/+0.5, finished size 40x47x92, more to hold it, faced off last",bracket J213
-C0586,EN AW-6082-T6,flat,50,50,93,1,0.628,"sawn to size, 0/+0.5, finished size 38x48x93, more to hold it, faced off last",bracket J226
-C0587,EN AW-6082-T6,flat,50,50,102,2,1.377,"sawn to size, 0/+0.5, finished size 50x50x85, more to hold it, faced off last",feeds_N12_jacks_tube_L; feeds_N12_jacks_tube_R
-C0588,EN AW-6082-T6,flat,50,50,116,2,1.566,"sawn to size, 0/+0.5",E-Metrology 026; E-Rotary 040
-C0589,EN AW-6082-T6,flat,50,50,172,1,1.161,"sawn to size, 0/+0.5, finished size 48x48x172, more to hold it, faced off last",bracket J269
-C0590,EN AW-6082-T6,flat,50,50,319.5,1,2.157,"sawn to size, 0/+0.5",E-Storage 001/9
-C0591,EN AW-6082-T6,flat,50,52,161.2,1,1.132,"sawn to size, 0/+0.5, finished size 38x52x161, more to hold it, faced off last",bracket J369
-C0592,EN AW-6082-T6,flat,50,53,319.5,1,2.286,"sawn to size, 0/+0.5",E-Storage 001/6
-C0593,EN AW-6082-T6,flat,50,56,88,1,0.665,"sawn to size, 0/+0.5, finished size 48x50x88, more to hold it, faced off last",bracket J042
-C0594,EN AW-6082-T6,flat,50,58,107,1,0.838,"sawn to size, 0/+0.5, finished size 48x50x107, more to hold it, faced off last",bracket J355
-C0595,EN AW-6082-T6,flat,50,60,110,1,0.891,"sawn to size, 0/+0.5",N08_Z4_Z_servo_housing
-C0596,EN AW-6082-T6,flat,50,60,501.5,1,4.062,"sawn to size, 0/+0.5, finished size 39x60x502, more to hold it, faced off last",bracket J151
-C0597,EN AW-6082-T6,plate,1,20,28.9,6,0.009,"sawn to size, 0/+0.5",bracket J007; bracket J009; bracket J100; bracket J102; bracket J414; bracket J417
-C0598,EN AW-6082-T6,plate,1,140,180,3,0.204,"sawn to size, 0/+0.5",H-Form-press 006; N03 005; N04 012
-C0599,EN AW-6082-T6,plate,1,160,205,1,0.089,"sawn to size, 0/+0.5, finished size 0.05x160x205",C-Dry-pattern-bench 011
-C0600,EN AW-6082-T6,plate,2,50,50,1,0.013,"sawn to size, 0/+0.5",H-Turning 006
-C0601,EN AW-6082-T6,plate,2,76,350,1,0.144,"sawn to size, 0/+0.5",N20 013
-C0602,EN AW-6082-T6,plate,2,95,98,4,0.201,"sawn to size, 0/+0.5",N06 004/16; N06 004/17; N06 005/32; N06 005/33
-C0603,EN AW-6082-T6,plate,2,98,120,4,0.254,"sawn to size, 0/+0.5",N06 004/14; N06 004/15; N06 005/30; N06 005/31
-C0604,EN AW-6082-T6,plate,2.5,60,77,1,0.031,"sawn to size, 0/+0.5, finished size 2x60x77",bracket J303
-C0605,EN AW-6082-T6,plate,2.5,99,120,2,0.16,"sawn to size, 0/+0.5",N06 004/13; N06 005/29
-C0606,EN AW-6082-T6,plate,3,14,16,1,0.002,"sawn to size, 0/+0.5",bracket J207
-C0607,EN AW-6082-T6,plate,3,16,20,1,0.003,"sawn to size, 0/+0.5",C-Offline-controls 016
-C0608,EN AW-6082-T6,plate,3,32,41,4,0.043,"sawn to size, 0/+0.5",A-Lead-comb 030; A-Lead-comb 031; E-Harness 024; E-Harness 025
-C0609,EN AW-6082-T6,plate,3,242,502,24,23.616,"sawn to size, 0/+0.5",Frame 001; Frame 002; Frame 003; Frame 004; Frame 005; Frame 006; Frame 007; Frame 008; Frame 009; Frame 010; Frame 011; Frame 012; Frame 013; Frame 014; Frame 015; Frame 016; Frame 017; Frame 018; Frame 019; Frame 020; Frame 021; Frame 022; Frame 023; Frame 024
-C0610,EN AW-6082-T6,plate,4,47.5,60,2,0.062,"sawn to size, 0/+0.5, finished size 4x48x60",bracket J462; bracket J463
-C0611,EN AW-6082-T6,plate,4,80,100,1,0.086,"sawn to size, 0/+0.5",feeds_N16_projector_lid
-C0612,EN AW-6082-T6,plate,4,102,150,1,0.165,"sawn to size, 0/+0.5",N05 041
-C0613,EN AW-6082-T6,plate,5,50,70,1,0.047,"sawn to size, 0/+0.5",N20 032
-C0614,EN AW-6082-T6,plate,5,78,130,2,0.274,"sawn to size, 0/+0.5",feeds_N07_F12_a_cheek; feeds_N07_F12_b_cheek
-C0615,EN AW-6082-T6,plate,5,80,230,2,0.497,"sawn to size, 0/+0.5",N13 003; N13 005
-C0616,EN AW-6082-T6,plate,5,96,100,1,0.13,"sawn to size, 0/+0.5",N01 050
-C0617,EN AW-6082-T6,plate,5,250,850,1,2.869,"sawn to size, 0/+0.5",N17 001
-C0618,EN AW-6082-T6,plate,5,375,490,1,2.481,"sawn to size, 0/+0.5",H-Mill-drill 002/2
-C0619,EN AW-6082-T6,plate,6,23,30,1,0.011,"sawn to size, 0/+0.5",feeds_N17_X1_head
-C0620,EN AW-6082-T6,plate,6,55,82,1,0.073,"sawn to size, 0/+0.5, finished size 6x55x82",bracket J109
-C0621,EN AW-6082-T6,plate,6,56,74,1,0.067,"sawn to size, 0/+0.5",feeds_E-Conversion_Y1_idler_plate
-C0622,EN AW-6082-T6,plate,6,68,186,1,0.205,"sawn to size, 0/+0.5",N14 015
-C0623,EN AW-6082-T6,plate,6,74,91,1,0.109,"sawn to size, 0/+0.5",feeds_E-Conversion_Y1_motor_plate
-C0624,EN AW-6082-T6,plate,6,105,330,1,0.561,"sawn to size, 0/+0.5",L-Lot-gate 008
-C0625,EN AW-6082-T6,plate,6,120,335,1,0.651,"sawn to size, 0/+0.5",L-Dispatch-station 012
-C0626,EN AW-6082-T6,plate,6,140,280,1,0.635,"sawn to size, 0/+0.5",N13 002
-C0627,EN AW-6082-T6,plate,6,170,212,1,0.584,"sawn to size, 0/+0.5",N03 003
-C0628,EN AW-6082-T6,plate,6,300,760,1,3.694,"sawn to size, 0/+0.5",N12 005
-C0629,EN AW-6082-T6,plate,6,393,580,1,3.693,"sawn to size, 0/+0.5",H-Polymer 001/6
-C0630,EN AW-6082-T6,plate,8,14,19,2,0.011,"sawn to size, 0/+0.5",A-Regrip-cradle 042; A-Regrip-cradle 043
-C0631,EN AW-6082-T6,plate,8,14,20,8,0.048,"sawn to size, 0/+0.5",H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp; H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp_2; H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp; H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp_2; N03_Z2_brakedZ_second_stage_belt_clamp; N03_Z2_brakedZ_second_stage_belt_clamp_2; N07_Y2_Y_servo_rail_second_stage_belt_clamp; N07_Y2_Y_servo_rail_second_stage_belt_clamp_2
-C0632,EN AW-6082-T6,plate,8,16,18,1,0.006,"sawn to size, 0/+0.5, finished size 7x16x18",C-Dry-pattern-bench 033
-C0633,EN AW-6082-T6,plate,8,16,20,2,0.014,"sawn to size, 0/+0.5, finished size 7x16x20",N20_Z3_Lift_slide-1_housing; N20_Z3_Lift_slide1_housing
-C0634,EN AW-6082-T6,plate,8,23,24,1,0.012,"sawn to size, 0/+0.5",H-Finishing 011
-C0635,EN AW-6082-T6,plate,8,28,36,1,0.022,"sawn to size, 0/+0.5",holder H134
-C0636,EN AW-6082-T6,plate,8,36,36.5,1,0.028,"sawn to size, 0/+0.5",feeds_N19_F8_block
-C0637,EN AW-6082-T6,plate,8,45,46,2,0.089,"sawn to size, 0/+0.5",N01 071; N01 074
-C0638,EN AW-6082-T6,plate,8,54,56,2,0.131,"sawn to size, 0/+0.5",feeds_N20_Y2_a_motor_plate; feeds_N20_Y2_b_motor_plate
-C0639,EN AW-6082-T6,plate,8,60,60,1,0.078,"sawn to size, 0/+0.5",N05 046
-C0640,EN AW-6082-T6,plate,8,60,68,2,0.176,"sawn to size, 0/+0.5",N11 022; bracket J420
-C0641,EN AW-6082-T6,plate,8,60,80,1,0.104,"sawn to size, 0/+0.5",feeds_N18_X1_motor_plate
-C0642,EN AW-6082-T6,plate,8,66,280,1,0.399,"sawn to size, 0/+0.5",L-Dispatch-station 021
-C0643,EN AW-6082-T6,plate,8,70,388,2,1.173,"sawn to size, 0/+0.5",H-Mill-drill 027; H-Mill-drill 028
-C0644,EN AW-6082-T6,plate,8,80,196,1,0.339,"sawn to size, 0/+0.5",C-Offline-controls 022
-C0645,EN AW-6082-T6,plate,8,82,210,2,0.744,"sawn to size, 0/+0.5",N18 012; N18 013
-C0646,EN AW-6082-T6,plate,8,89,590,1,1.134,"sawn to size, 0/+0.5, finished size 7x89x590",N16 027/1b
-C0647,EN AW-6082-T6,plate,8,110,110,1,0.261,"sawn to size, 0/+0.5",units_E-Winder_F11_plate
-C0648,EN AW-6082-T6,plate,8,114,140,1,0.345,"sawn to size, 0/+0.5",N03 017
-C0649,EN AW-6082-T6,plate,8,120,120,1,0.311,"sawn to size, 0/+0.5",E-Winder 008
-C0650,EN AW-6082-T6,plate,8,156,200,1,0.674,"sawn to size, 0/+0.5",N17 014
-C0651,EN AW-6082-T6,plate,8,173,572.2,1,2.138,"sawn to size, 0/+0.5, finished size 7x173x572.25",N16 027/1c
-C0652,EN AW-6082-T6,plate,8,200,480,2,4.147,"sawn to size, 0/+0.5",N01 032; N18 025
-C0653,EN AW-6082-T6,plate,8,230,490,32,77.898,"sawn to size, 0/+0.5",N02 001
-C0654,EN AW-6082-T6,plate,8,320,540,1,3.732,"sawn to size, 0/+0.5",N16 044
-C0655,EN AW-6082-T6,plate,8,360,460,1,3.577,"sawn to size, 0/+0.5, finished size 7x360x460",S-Utility-witness 001
-C0656,EN AW-6082-T6,plate,8,500,760,1,8.208,"sawn to size, 0/+0.5, finished size 7x500x760",L-Issue-rack 001
-C0657,EN AW-6082-T6,plate,8,540,620,1,7.232,"sawn to size, 0/+0.5",N18 001
-C0658,EN AW-6082-T6,plate,8,570,810,1,9.973,"sawn to size, 0/+0.5",N07 001
-C0659,EN AW-6082-T6,plate,8,600,640,1,8.294,"sawn to size, 0/+0.5",C-Passive-scanner 001
-C0660,EN AW-6082-T6,plate,8,600,760,1,9.85,"sawn to size, 0/+0.5",N04 001
-C0661,EN AW-6082-T6,plate,8,600,880,1,11.405,"sawn to size, 0/+0.5",N08 001
-C0662,EN AW-6082-T6,plate,8,620,1055,1,14.129,"sawn to size, 0/+0.5",N18 002
-C0663,EN AW-6082-T6,plate,10,12,15,2,0.01,"sawn to size, 0/+0.5",N20 001; N20 002
-C0664,EN AW-6082-T6,plate,10,22,25,14,0.208,"sawn to size, 0/+0.5, finished size 6x22x25, more to hold it, faced off last",feeds_belt_clamp_toothed_plate
-C0665,EN AW-6082-T6,plate,10,22,28,1,0.017,"sawn to size, 0/+0.5, finished size 10x20x22, more to hold it, faced off last",H-Finger-jig_Y4_servo_rail_housing
-C0666,EN AW-6082-T6,plate,10,27,28,1,0.02,"sawn to size, 0/+0.5, finished size 9x27x28, more to hold it, faced off last",bracket J404
-C0667,EN AW-6082-T6,plate,10,28,28,1,0.021,"sawn to size, 0/+0.5, finished size 9.6x28x28, more to hold it, faced off last",feeds_A-Datum-press_cell_seat_housing
-C0668,EN AW-6082-T6,plate,10,28,40,1,0.03,"sawn to size, 0/+0.5",holder H169
-C0669,EN AW-6082-T6,plate,10,31,31,22,0.571,"sawn to size, 0/+0.5",A-Lead-comb_Y1_-1_Y_drive_free_block; A-Lead-comb_Y1_1_Y_drive_free_block; C-Dry-pattern-bench_X1_linear_stage_free_block; C-Forge-verification_Y2_Y_servo_-145_free_block; C-Forge-verification_Y2_Y_servo_115_free_block; C-Offline-controls_Y1_Brake_belt_axis1_free_block; C-Offline-controls_Z2_Braked_vertical_guide_free_block; E-Drive_Y1_Brake_screw_stage_free_block; E-Harness_Y1_-1telescopic_servo_free_block; E-Harness_Y1_1telescopic_servo_free_block; H-Finishing_X1_X_screw_stage_free_block; H-Mill-drill_X1_X_servo_way-1_free_block; H-Mill-drill_X1_X_servo_way1_free_block; N01_X2_jaw_drive-1_free_block; N01_X3_jaw_drive1_free_block; N01_Y5_linear_motor-1_free_block; N01_Y5_linear_motor1_free_block; N06_Z3_Lift_screw-1_free_block; N06_Z3_Lift_screw1_free_block; N16_Y4_Print_rail_free_block; N19_Z3_Cascade_1_0_free_block; N19_Z4_Cascade_0_0_free_block
-C0670,EN AW-6082-T6,plate,10,31,34,2,0.057,"sawn to size, 0/+0.5",feeds_N20_Y2_a_lift_block; feeds_N20_Y2_b_lift_block
-C0671,EN AW-6082-T6,plate,10,34,34,4,0.125,"sawn to size, 0/+0.5",N01 057; N01 058; N01 065; N01 066
-C0672,EN AW-6082-T6,plate,10,40,40,5,0.216,"sawn to size, 0/+0.5",A-Datum-press_Y2_Linear_motor_free_block; N04_Y3_encoded_belt_brake_free_block; N15_Y2_belt_axis_free_block; N16_X1_X_drive_L_free_block; N16_X1_X_drive_R_free_block
-C0673,EN AW-6082-T6,plate,10,40,52,2,0.112,"sawn to size, 0/+0.5, finished size 8.5x40x52, more to hold it, faced off last",N01 061; N01 069
-C0674,EN AW-6082-T6,plate,10,50,50,1,0.068,"sawn to size, 0/+0.5",H-Turning 004
-C0675,EN AW-6082-T6,plate,10,50,55,2,0.148,"sawn to size, 0/+0.5",N10 013; N10 014
-C0676,EN AW-6082-T6,plate,10,50,70,1,0.095,"sawn to size, 0/+0.5",holder H043
-C0677,EN AW-6082-T6,plate,10,58,86,1,0.135,"sawn to size, 0/+0.5",A-Service-holder 031
-C0678,EN AW-6082-T6,plate,10,62,68,2,0.228,"sawn to size, 0/+0.5",feeds_N07_press_a_motor_plate; feeds_N07_press_b_motor_plate
-C0679,EN AW-6082-T6,plate,10,70,200,2,0.756,"sawn to size, 0/+0.5",N16 027/A21; N16 027/A23
-C0680,EN AW-6082-T6,plate,10,72,80,1,0.156,"sawn to size, 0/+0.5",S-Dry-exchange 003
-C0681,EN AW-6082-T6,plate,10,80,115,2,0.497,"sawn to size, 0/+0.5",holder H145; holder H146
-C0682,EN AW-6082-T6,plate,10,90,520,1,1.264,"sawn to size, 0/+0.5",H-Assembly-jig 035
-C0683,EN AW-6082-T6,plate,10,94,182,4,1.848,"sawn to size, 0/+0.5",S-Dry-exchange 016; S-Dry-exchange 018; S-Dry-exchange 019; S-Dry-exchange 021
-C0684,EN AW-6082-T6,plate,10,94,184,2,0.934,"sawn to size, 0/+0.5",S-Dry-exchange 017; S-Dry-exchange 020
-C0685,EN AW-6082-T6,plate,10,100,100,1,0.27,"sawn to size, 0/+0.5",N01 049
-C0686,EN AW-6082-T6,plate,10,100,160,1,0.432,"sawn to size, 0/+0.5",feeds_E-Conversion_Y1_truck
-C0687,EN AW-6082-T6,plate,10,100,388,1,1.048,"sawn to size, 0/+0.5",H-Mill-drill 029
-C0688,EN AW-6082-T6,plate,10,100,390,1,1.053,"sawn to size, 0/+0.5",H-Datum-fixture 024
-C0689,EN AW-6082-T6,plate,10,104,120,1,0.337,"sawn to size, 0/+0.5",N16 006
-C0690,EN AW-6082-T6,plate,10,106,580,1,1.66,"sawn to size, 0/+0.5",S-Dry-exchange 001/4
-C0691,EN AW-6082-T6,plate,10,109,580,1,1.707,"sawn to size, 0/+0.5",S-Dry-exchange 001/8
-C0692,EN AW-6082-T6,plate,10,120,160,2,1.037,"sawn to size, 0/+0.5",H-Finishing 006; N06 012
-C0693,EN AW-6082-T6,plate,10,130,200,2,1.404,"sawn to size, 0/+0.5",N16 027/A20; N16 027/A22
-C0694,EN AW-6082-T6,plate,10,160,216,1,0.933,"sawn to size, 0/+0.5",E-Drive 009
-C0695,EN AW-6082-T6,plate,10,160,240,1,1.037,"sawn to size, 0/+0.5",S-Reference-witness 012
-C0696,EN AW-6082-T6,plate,10,166,204,1,0.914,"sawn to size, 0/+0.5, finished size 9x166x204",H-Finishing 002
-C0697,EN AW-6082-T6,plate,10,170,220,1,1.01,"sawn to size, 0/+0.5",H-Finger-jig 001
-C0698,EN AW-6082-T6,plate,10,182,232,1,1.14,"sawn to size, 0/+0.5",H-Finger-jig 030
-C0699,EN AW-6082-T6,plate,10,184,338,1,1.679,"sawn to size, 0/+0.5, finished size 9x184x338",L-Dispatch-station 001/1
-C0700,EN AW-6082-T6,plate,10,190,210,1,1.077,"sawn to size, 0/+0.5",C-Dry-pattern-bench 007
-C0701,EN AW-6082-T6,plate,10,192,520,1,2.696,"sawn to size, 0/+0.5",feeds_N17_scale_deck
-C0702,EN AW-6082-T6,plate,10,196,565,1,2.99,"sawn to size, 0/+0.5",L-Dispatch-station 022
-C0703,EN AW-6082-T6,plate,10,220,400,1,2.376,"sawn to size, 0/+0.5, finished size 9x220x400",L-Lot-gate 001/1
-C0704,EN AW-6082-T6,plate,10,232,757,1,4.742,"sawn to size, 0/+0.5",A-Service-holder 035
-C0705,EN AW-6082-T6,plate,10,236,632,1,4.027,"sawn to size, 0/+0.5",L-Lot-gate 017
-C0706,EN AW-6082-T6,plate,10,242,502,56,183.684,"sawn to size, 0/+0.5",N02 029; Frame 793; Frame 794; Frame 795; Frame 796; Frame 797; Frame 798; Frame 799; Frame 800; Frame 801; Frame 802; Frame 803; Frame 804; Frame 805; Frame 806; Frame 807; Frame 808; Frame 809; Frame 810; Frame 811; Frame 812; Frame 813; Frame 814; Frame 815; Frame 816
-C0707,EN AW-6082-T6,plate,10,242,1602,1,10.467,"sawn to size, 0/+0.5",N05 040
-C0708,EN AW-6082-T6,plate,10,252,678,1,4.613,"sawn to size, 0/+0.5",E-Rotary 039
-C0709,EN AW-6082-T6,plate,10,260,638,1,4.479,"sawn to size, 0/+0.5",E-Metrology 025
-C0710,EN AW-6082-T6,plate,10,262,862,1,6.098,"sawn to size, 0/+0.5",N17 024
-C0711,EN AW-6082-T6,plate,10,272,492,1,3.613,"sawn to size, 0/+0.5",S-Reference-witness 029
-C0712,EN AW-6082-T6,plate,10,282,292,1,2.223,"sawn to size, 0/+0.5",C-Receiver-adapter 025
-C0713,EN AW-6082-T6,plate,10,282,362,1,2.756,"sawn to size, 0/+0.5",H-Turning 025
-C0714,EN AW-6082-T6,plate,10,303,580,1,4.745,"sawn to size, 0/+0.5",E-Conversion 034
-C0715,EN AW-6082-T6,plate,10,312,468,1,3.942,"sawn to size, 0/+0.5",E-Linear 023
-C0716,EN AW-6082-T6,plate,10,312,846,1,7.127,"sawn to size, 0/+0.5",N12 032
-C0717,EN AW-6082-T6,plate,10,332,712,1,6.382,"sawn to size, 0/+0.5",E-Distribution 054
-C0718,EN AW-6082-T6,plate,10,340,420,1,3.856,"sawn to size, 0/+0.5",A-Lead-comb 001
-C0719,EN AW-6082-T6,plate,10,340,440,1,4.039,"sawn to size, 0/+0.5",E-Harness 001
-C0720,EN AW-6082-T6,plate,10,342,352,1,3.25,"sawn to size, 0/+0.5",C-Forge-verification 029
-C0721,EN AW-6082-T6,plate,10,350,440,1,4.158,"sawn to size, 0/+0.5, finished size 9.5x350x440",C-Dry-pattern-bench 001/1
-C0722,EN AW-6082-T6,plate,10,352,799.5,1,7.598,"sawn to size, 0/+0.5",N10 027
-C0723,EN AW-6082-T6,plate,10,362,452,1,4.418,"sawn to size, 0/+0.5",C-Dry-pattern-bench 032
-C0724,EN AW-6082-T6,plate,10,377,432,1,4.397,"sawn to size, 0/+0.5",N11 024
-C0725,EN AW-6082-T6,plate,10,392,517,1,5.472,"sawn to size, 0/+0.5",A-Datum-press 027
-C0726,EN AW-6082-T6,plate,10,392,532,1,5.631,"sawn to size, 0/+0.5",C-Offline-controls 026
-C0727,EN AW-6082-T6,plate,10,393,580,1,6.154,"sawn to size, 0/+0.5, finished size 9.5x393x580",H-Polymer 001/17
-C0728,EN AW-6082-T6,plate,10,402,770,1,8.358,"sawn to size, 0/+0.5",H-Finishing 018
-C0729,EN AW-6082-T6,plate,10,412,609,1,6.775,"sawn to size, 0/+0.5",N15 039
-C0730,EN AW-6082-T6,plate,10,422,812,1,9.252,"sawn to size, 0/+0.5",H-Form-press 037
-C0731,EN AW-6082-T6,plate,10,432,574,1,6.695,"sawn to size, 0/+0.5",A-Lead-comb 036
-C0732,EN AW-6082-T6,plate,10,432,612,1,7.138,"sawn to size, 0/+0.5",S-Service-cassette 024
-C0733,EN AW-6082-T6,plate,10,432,732,1,8.538,"sawn to size, 0/+0.5",E-Storage 028
-C0734,EN AW-6082-T6,plate,10,432,799,1,9.32,"sawn to size, 0/+0.5",A-Regrip-cradle 032
-C0735,EN AW-6082-T6,plate,10,440,580,1,6.89,"sawn to size, 0/+0.5, finished size 9x440x580",S-Dry-exchange 001/1
-C0736,EN AW-6082-T6,plate,10,452,517,1,6.309,"sawn to size, 0/+0.5",E-Harness 030
-C0737,EN AW-6082-T6,plate,10,452,592,1,7.225,"sawn to size, 0/+0.5",S-Dry-exchange 030
-C0738,EN AW-6082-T6,plate,10,460,500,1,6.21,"sawn to size, 0/+0.5",E-Drive 001
-C0739,EN AW-6082-T6,plate,10,460,560,1,6.955,"sawn to size, 0/+0.5",E-Winder 001
-C0740,EN AW-6082-T6,plate,10,462,612,1,7.634,"sawn to size, 0/+0.5",N03 028
-C0741,EN AW-6082-T6,plate,10,470,600,1,7.614,"sawn to size, 0/+0.5",N06 001
-C0742,EN AW-6082-T6,plate,10,472,512,1,6.525,"sawn to size, 0/+0.5",E-Drive 026
-C0743,EN AW-6082-T6,plate,10,472,572,1,7.29,"sawn to size, 0/+0.5",E-Winder 031
-C0744,EN AW-6082-T6,plate,10,472,577,1,7.353,"sawn to size, 0/+0.5",S-Utility-witness 033
-C0745,EN AW-6082-T6,plate,10,482,532,1,6.923,"sawn to size, 0/+0.5",H-Datum-fixture 030
-C0746,EN AW-6082-T6,plate,10,482,807,1,10.502,"sawn to size, 0/+0.5",N06 023
-C0747,EN AW-6082-T6,plate,10,490,640,1,8.467,"sawn to size, 0/+0.5",H-Assembly-jig 001
-C0748,EN AW-6082-T6,plate,10,502,652,1,8.837,"sawn to size, 0/+0.5",H-Assembly-jig 034
-C0749,EN AW-6082-T6,plate,10,512,772,1,10.672,"sawn to size, 0/+0.5",L-Issue-rack 021
-C0750,EN AW-6082-T6,plate,10,512,809.5,1,11.191,"sawn to size, 0/+0.5",C-Board-production 022
-C0751,EN AW-6082-T6,plate,10,536,618,1,8.944,"sawn to size, 0/+0.5",N20 023
-C0752,EN AW-6082-T6,plate,10,578,590,1,9.208,"sawn to size, 0/+0.5, finished size 8.5x578x590",N16 027/1a
-C0753,EN AW-6082-T6,plate,10,580,610,1,9.553,"sawn to size, 0/+0.5, finished size 9.5x580x610",H-Polymer 001/1
-C0754,EN AW-6082-T6,plate,10,585,822,1,12.983,"sawn to size, 0/+0.5",N07 041
-C0755,EN AW-6082-T6,plate,10,592,622,1,9.942,"sawn to size, 0/+0.5",H-Polymer 028
-C0756,EN AW-6082-T6,plate,10,592,912,1,14.577,"sawn to size, 0/+0.5",H-Mill-drill 030
-C0757,EN AW-6082-T6,plate,10,597,722,1,11.638,"sawn to size, 0/+0.5",N19 036
-C0758,EN AW-6082-T6,plate,10,600,640,1,10.368,"sawn to size, 0/+0.5, finished size 9.5x600x640",N09 001/1
-C0759,EN AW-6082-T6,plate,10,602,712,1,11.573,"sawn to size, 0/+0.5",H-Stock-saw 027
-C0760,EN AW-6082-T6,plate,10,612,772,1,12.757,"sawn to size, 0/+0.5",N04 030
-C0761,EN AW-6082-T6,plate,10,617,702,1,11.695,"sawn to size, 0/+0.5",L-Recovery-bench 028
-C0762,EN AW-6082-T6,plate,10,620,920,1,15.401,"sawn to size, 0/+0.5",N13 001
-C0763,EN AW-6082-T6,plate,10,632,932,1,15.904,"sawn to size, 0/+0.5",N13 033
-C0764,EN AW-6082-T6,plate,10,652,819.5,2,28.853,"sawn to size, 0/+0.5",C-Passive-scanner 036; N09 038
-C0765,EN AW-6082-T6,plate,10,812,888,1,19.469,"sawn to size, 0/+0.5",N14 030
-C0766,EN AW-6082-T6,plate,10,814.5,852,1,18.737,"sawn to size, 0/+0.5",N16 035
-C0767,EN AW-6082-T6,plate,10,819.5,892,1,19.737,"sawn to size, 0/+0.5",N08 055
-C0768,EN AW-6082-T6,plate,10,1097,1216,1,36.017,"sawn to size, 0/+0.5",N01 035
-C0769,EN AW-6082-T6,plate,10,1601,2147,1,92.808,"sawn to size, 0/+0.5",N18 056
-C0770,EN AW-6082-T6,plate,12,18,20,2,0.023,"sawn to size, 0/+0.5, finished size 7.6x18x20, more to hold it, faced off last",feeds_N20_Y2_a_belt_clamp; feeds_N20_Y2_b_belt_clamp
-C0771,EN AW-6082-T6,plate,12,18,22,4,0.051,"sawn to size, 0/+0.5",L-Lot-gate 018; L-Lot-gate 019; L-Lot-gate 020; L-Lot-gate 021
-C0772,EN AW-6082-T6,plate,12,23.2,30,1,0.023,"sawn to size, 0/+0.5, finished size 5.4x23.2x30, more to hold it, faced off last",feeds_N17_X1_belt_clamp
-C0773,EN AW-6082-T6,plate,12,24,26,1,0.02,"sawn to size, 0/+0.5, finished size 6.4x24x26, more to hold it, faced off last",feeds_N17_X1_roof_clamp
-C0774,EN AW-6082-T6,plate,12,28,36,32,1.045,"sawn to size, 0/+0.5",N02 016
-C0775,EN AW-6082-T6,plate,12,30,40,1,0.039,"sawn to size, 0/+0.5",N04 031
-C0776,EN AW-6082-T6,plate,12,32,44,32,1.46,"sawn to size, 0/+0.5",N02 002
-C0777,EN AW-6082-T6,plate,12,40,44.5,1,0.058,"sawn to size, 0/+0.5, finished size 10.6x40x44.5, more to hold it, faced off last",feeds_E-Conversion_Y1_arm
-C0778,EN AW-6082-T6,plate,12,40,50,1,0.065,"sawn to size, 0/+0.5",units_H-Mill-drill_R5_lug
-C0779,EN AW-6082-T6,plate,12,46,60,1,0.089,"sawn to size, 0/+0.5",E-Conversion 022
-C0780,EN AW-6082-T6,plate,12,60,74,1,0.144,"sawn to size, 0/+0.5",E-Conversion 032
-C0781,EN AW-6082-T6,plate,12,60,79,2,0.307,"sawn to size, 0/+0.5",N01 072; N01 075
-C0782,EN AW-6082-T6,plate,12,64,70,1,0.145,"sawn to size, 0/+0.5",H-Assembly-jig 032
-C0783,EN AW-6082-T6,plate,12,80,260,2,1.348,"sawn to size, 0/+0.5, finished size 11x80x260, more to hold it, faced off last",N13 004; N13 011
-C0784,EN AW-6082-T6,plate,12,81,96,4,1.008,"sawn to size, 0/+0.5",N01 054; N01 055; N01 062; N01 063
-C0785,EN AW-6082-T6,plate,12,94,162,2,0.987,"sawn to size, 0/+0.5",S-Dry-exchange 022; S-Dry-exchange 023
-C0786,EN AW-6082-T6,plate,12,100,100,1,0.324,"sawn to size, 0/+0.5",N01 052
-C0787,EN AW-6082-T6,plate,12,130,200,1,0.842,"sawn to size, 0/+0.5",N11 010
-C0788,EN AW-6082-T6,plate,12,130,236,1,0.994,"sawn to size, 0/+0.5",N11 026
-C0789,EN AW-6082-T6,plate,12,140,240,1,1.089,"sawn to size, 0/+0.5",S-Reference-witness 016
-C0790,EN AW-6082-T6,plate,12,144,159,1,0.742,"sawn to size, 0/+0.5",S-Utility-witness 021
-C0791,EN AW-6082-T6,plate,12,148,150,2,1.439,"sawn to size, 0/+0.5",N01 033; N01 034
-C0792,EN AW-6082-T6,plate,12,168,430,1,2.341,"sawn to size, 0/+0.5",H-Mill-drill 005
-C0793,EN AW-6082-T6,plate,12,200,420,1,2.722,"sawn to size, 0/+0.5",N05 001
-C0794,EN AW-6082-T6,plate,12,220,305,1,2.174,"sawn to size, 0/+0.5",E-Conversion 001/5
-C0795,EN AW-6082-T6,plate,12,220,440,1,3.136,"sawn to size, 0/+0.5, finished size 11.5x220x440",A-Service-holder 009/1
-C0796,EN AW-6082-T6,plate,12,230,1170,1,8.719,"sawn to size, 0/+0.5",N05 039
-C0797,EN AW-6082-T6,plate,12,244,580,2,9.17,"sawn to size, 0/+0.5",N18 049; N18 050
-C0798,EN AW-6082-T6,plate,12,270,280,1,2.449,"sawn to size, 0/+0.5, finished size 11x270x280",C-Receiver-adapter 001/1
-C0799,EN AW-6082-T6,plate,12,280,300,1,2.722,"sawn to size, 0/+0.5, finished size 11x280x300",E-Linear 001/1
-C0800,EN AW-6082-T6,plate,12,320,530,1,5.495,"sawn to size, 0/+0.5, finished size 11.5x320x530",E-Distribution 001/1
-C0801,EN AW-6082-T6,plate,12,330,340,1,3.635,"sawn to size, 0/+0.5",C-Forge-verification 001
-C0802,EN AW-6082-T6,plate,12,380,520,1,6.402,"sawn to size, 0/+0.5, finished size 11x380x520",C-Offline-controls 001/1
-C0803,EN AW-6082-T6,plate,12,390,540,1,6.823,"sawn to size, 0/+0.5, finished size 11.5x390x540",H-Finishing 001/1
-C0804,EN AW-6082-T6,plate,12,420,580,1,7.893,"sawn to size, 0/+0.5, finished size 11.5x420x580",A-Regrip-cradle 001/1
-C0805,EN AW-6082-T6,plate,12,420,600,1,8.165,"sawn to size, 0/+0.5, finished size 11x420x600",S-Service-cassette 001/1
-C0806,EN AW-6082-T6,plate,12,500,580,1,9.396,"sawn to size, 0/+0.5, finished size 11.5x500x580",C-Board-production 001/1
-C0807,EN AW-6082-T6,plate,12,510,700,1,11.567,"sawn to size, 0/+0.5, finished size 11.5x510x700",H-Stock-saw 001/1
-C0808,EN AW-6082-T6,plate,12,580,900,1,16.913,"sawn to size, 0/+0.5",H-Mill-drill 001
-C0809,EN AW-6082-T6,plate,12,600,690,1,13.414,"sawn to size, 0/+0.5, finished size 11x600x690",L-Recovery-bench 001/1
-C0810,EN AW-6082-T6,plate,15,16,20,1,0.013,"sawn to size, 0/+0.5, finished size 14x16x20, more to hold it, faced off last",bracket J459
-C0811,EN AW-6082-T6,plate,15,16,24,1,0.016,"sawn to size, 0/+0.5",E-Winder_Y5_Shear_body_housing
-C0812,EN AW-6082-T6,plate,15,18,26,4,0.076,"sawn to size, 0/+0.5, finished size 10x14x26, more to hold it, faced off last",holder H019; holder H020; holder H021; holder H022
-C0813,EN AW-6082-T6,plate,15,20,20,4,0.065,"sawn to size, 0/+0.5, finished size 15x20x20, more to hold it, faced off last",holder H060; holder H194; holder H195; holder H196
-C0814,EN AW-6082-T6,plate,15,20,28,2,0.045,"sawn to size, 0/+0.5, finished size 12.4x20x28, more to hold it, faced off last",feeds_N17_F5_a_foot_3; feeds_N17_F5_b_foot_1
-C0815,EN AW-6082-T6,plate,15,34,50.8,1,0.07,"sawn to size, 0/+0.5, finished size 7x34x51, more to hold it, faced off last",bracket J366
-C0816,EN AW-6082-T6,plate,15,35.5,40,2,0.115,"sawn to size, 0/+0.5, finished size 13x35.5x40, more to hold it, faced off last",N06_X1_Closing_slide-1_arm; N06_X1_Closing_slide1_arm
-C0817,EN AW-6082-T6,plate,15,40,41,1,0.066,"sawn to size, 0/+0.5",E-Winder 014
-C0818,EN AW-6082-T6,plate,15,40,52,1,0.084,"sawn to size, 0/+0.5",units_E-Winder_R9_block
-C0819,EN AW-6082-T6,plate,15,43,46,2,0.16,"sawn to size, 0/+0.5, finished size 6x43x46, more to hold it, faced off last",feeds_N08_F6_cheek_left; feeds_N08_F6_cheek_right
-C0820,EN AW-6082-T6,plate,15,44,52,1,0.093,"sawn to size, 0/+0.5, finished size 13x44x52",N20 003/30
-C0821,EN AW-6082-T6,plate,15,45,54,2,0.197,"sawn to size, 0/+0.5",N06_X1_Closing_slide-1_housing; N06_X1_Closing_slide1_housing
-C0822,EN AW-6082-T6,plate,15,64,68,1,0.176,"sawn to size, 0/+0.5, finished size 14x64x68, more to hold it, faced off last",H-Assembly-jig 021
-C0823,EN AW-6082-T6,plate,15,70,221.6,10,6.282,"sawn to size, 0/+0.5, finished size 5.6x70x221.6, more to hold it, faced off last",feeds_N17_leaf_leaf
-C0824,EN AW-6082-T6,plate,15,80,380,1,1.231,"sawn to size, 0/+0.5, finished size 14x80x380, more to hold it, faced off last",A-Regrip-cradle 031
-C0825,EN AW-6082-T6,plate,15,82,98,1,0.325,"sawn to size, 0/+0.5, finished size 13x82x98",N16 047
-C0826,EN AW-6082-T6,plate,15,100,110,2,0.891,"sawn to size, 0/+0.5, finished size 14x100x110",N05 004; N05 005
-C0827,EN AW-6082-T6,plate,15,114,450,2,4.155,"sawn to size, 0/+0.5, finished size 14x114x450",N08 007; N08 008
-C0828,EN AW-6082-T6,plate,15,120,740,1,3.596,"sawn to size, 0/+0.5",N12 022
-C0829,EN AW-6082-T6,plate,15,136,320,1,1.763,"sawn to size, 0/+0.5, finished size 14x136x320",N05 009
-C0830,EN AW-6082-T6,plate,15,150,478,1,2.904,"sawn to size, 0/+0.5, finished size 14x150x478",H-Stock-saw 005
-C0831,EN AW-6082-T6,plate,15,160,192,1,1.244,"sawn to size, 0/+0.5, finished size 14.5x160x192",feeds_N08_F6_grooved_plate
-C0832,EN AW-6082-T6,plate,15,192,211,1,1.641,"sawn to size, 0/+0.5",N08 002
-C0833,EN AW-6082-T6,plate,15,205,210,2,3.487,"sawn to size, 0/+0.5, finished size 12.5x205x210",C-Dry-pattern-bench 001/4; C-Dry-pattern-bench 001/7
-C0834,EN AW-6082-T6,plate,15,250,850,1,8.606,"sawn to size, 0/+0.5, finished size 5x250x850, more to hold it, faced off last",N17 025
-C0835,EN AW-6082-T6,plate,15,260,480,1,5.054,"sawn to size, 0/+0.5, finished size 13.5x260x480",S-Reference-witness 001/1
-C0836,EN AW-6082-T6,plate,15,270,385,1,4.21,"sawn to size, 0/+0.5, finished size 13x270x385",E-Conversion 001/1
-C0837,EN AW-6082-T6,plate,15,340,550,1,7.574,"sawn to size, 0/+0.5, finished size 13x340x550",N10 001/1
-C0838,EN AW-6082-T6,plate,15,360,420,1,6.124,"sawn to size, 0/+0.5, finished size 13.5x360x420",N11 001/1
-C0839,EN AW-6082-T6,plate,15,380,505,1,7.772,"sawn to size, 0/+0.5, finished size 14x380x505",A-Datum-press 001
-C0840,EN AW-6082-T6,plate,15,400,560,1,9.072,"sawn to size, 0/+0.5, finished size 13x400x560",N15 001/1
-C0841,EN AW-6082-T6,plate,15,410,600,1,9.963,"sawn to size, 0/+0.5, finished size 13x410x600",H-Form-press 001/1
-C0842,EN AW-6082-T6,plate,15,420,530,1,9.015,"sawn to size, 0/+0.5, finished size 13x420x530",E-Storage 001/1
-C0843,EN AW-6082-T6,plate,15,450,600,1,10.935,"sawn to size, 0/+0.5, finished size 13x450x600",N03 001/1
-C0844,EN AW-6082-T6,plate,16,20,20,1,0.017,"sawn to size, 0/+0.5",H-Turning 007
-C0845,EN AW-6082-T6,plate,16,44,48,1,0.091,"sawn to size, 0/+0.5, finished size 14x44x48, more to hold it, faced off last",bracket J502
-C0846,EN AW-6082-T6,plate,16,56,76,1,0.184,"sawn to size, 0/+0.5",H-Assembly-jig 031
-C0847,EN AW-6082-T6,plate,16,61.5,165.5,1,0.44,"sawn to size, 0/+0.5, finished size 8x61.5x165.5, more to hold it, faced off last",units_H-Assembly-jig_R7_-25_plate
-C0848,EN AW-6082-T6,plate,16,70,84,1,0.254,"sawn to size, 0/+0.5, finished size 8x70x84, more to hold it, faced off last",units_C-Dry-pattern-bench_R4_plate
-C0849,EN AW-6082-T6,plate,16,72,144,1,0.448,"sawn to size, 0/+0.5",H-Finger-jig 004
-C0850,EN AW-6082-T6,plate,16,74,99,1,0.316,"sawn to size, 0/+0.5, finished size 8x74x99, more to hold it, faced off last",units_E-Drive_R2_plate
-C0851,EN AW-6082-T6,plate,16,76,86,1,0.282,"sawn to size, 0/+0.5",A-Datum-press 009
-C0852,EN AW-6082-T6,plate,16,80,240,2,1.659,"sawn to size, 0/+0.5",N14 009; N14 010
-C0853,EN AW-6082-T6,plate,16,80,480,1,1.659,"sawn to size, 0/+0.5",H-Assembly-jig 020
-C0854,EN AW-6082-T6,plate,16,82.7,101.2,1,0.362,"sawn to size, 0/+0.5, finished size 8x82.7x101.2, more to hold it, faced off last",units_H-Mill-drill_R5_plate
-C0855,EN AW-6082-T6,plate,16,90,132.7,1,0.516,"sawn to size, 0/+0.5, finished size 8x90x132.7, more to hold it, faced off last",units_E-Winder_R7_plate
-C0856,EN AW-6082-T6,plate,16,90,240,2,1.866,"sawn to size, 0/+0.5",S-Utility-witness 003; S-Utility-witness 004
-C0857,EN AW-6082-T6,plate,16,110,170,1,0.808,"sawn to size, 0/+0.5",A-Service-holder 010
-C0858,EN AW-6082-T6,plate,16,150,374,1,2.424,"sawn to size, 0/+0.5",H-Datum-fixture 012
-C0859,EN AW-6082-T6,plate,16,220,540,1,5.132,"sawn to size, 0/+0.5",N18 005
-C0860,EN AW-6082-T6,plate,16,240,480,1,4.977,"sawn to size, 0/+0.5, finished size 15.5x240x480",E-Rotary 001/1
-C0861,EN AW-6082-T6,plate,16,248,440,1,4.714,"sawn to size, 0/+0.5, finished size 15.5x248x440",E-Metrology 001/1
-C0862,EN AW-6082-T6,plate,16,270,350,1,4.082,"sawn to size, 0/+0.5",H-Turning 001/1
-C0863,EN AW-6082-T6,plate,20,18,22,2,0.043,"sawn to size, 0/+0.5, finished size 14x18x18, more to hold it, faced off last",own_N17_Z4_anchor_R; own_N17_Z4_anchor_L
-C0864,EN AW-6082-T6,plate,20,20,24,4,0.104,"sawn to size, 0/+0.5",N11 027; N11 028; N11 029; N11 030
-C0865,EN AW-6082-T6,plate,20,20,28,2,0.06,"sawn to size, 0/+0.5, finished size 16.9x20x28, more to hold it, faced off last",feeds_N17_F5_a_foot_2; feeds_N17_F5_b_foot_2
-C0866,EN AW-6082-T6,plate,20,20,28,2,0.06,"sawn to size, 0/+0.5, finished size 17.3x20x28, more to hold it, faced off last",feeds_N20_X1_a_leg_2; feeds_N20_X1_b_leg_1
-C0867,EN AW-6082-T6,plate,20,21.9,28,2,0.066,"sawn to size, 0/+0.5",feeds_N17_F5_a_foot_1; feeds_N17_F5_b_foot_3
-C0868,EN AW-6082-T6,plate,20,22,32,1,0.038,"sawn to size, 0/+0.5, finished size 14x17x32, more to hold it, faced off last",bracket J503
-C0869,EN AW-6082-T6,plate,20,24,32,1,0.041,"sawn to size, 0/+0.5, finished size 18x24x32, more to hold it, faced off last",bracket J290
-C0870,EN AW-6082-T6,plate,20,25,28,2,0.076,"sawn to size, 0/+0.5, finished size 20x20x28, more to hold it, faced off last",feeds_N20_X1_a_leg_1; feeds_N20_X1_b_leg_2
-C0871,EN AW-6082-T6,plate,20,28,28,15,0.635,"sawn to size, 0/+0.5",A-Datum-press_Z3_Brake_servo_press_fixed_block; A-Regrip-cradle_Z6_Z_braked_screw_fixed_block; C-Passive-scanner_Z2_Servo_wedge_liftL_fixed_block; C-Passive-scanner_Z2_Servo_wedge_liftR_fixed_block; C-Receiver-adapter_Z2_linear_forcer_fixed_block; E-Metrology_Z2_guided_Z_drive-46_fixed_block; E-Rotary_Z2_braked_Z_guide-40_fixed_block; H-Finishing_Z3_Braked_plunge_fixed_block; H-Form-press_Z2_Brake_cylinder_fixed_block; H-Mill-drill_X2_Clamp_drive_fixed_block; H-Mill-drill_Y3_Y_servo_way-1_fixed_block; H-Mill-drill_Z4_Braked_servo_Z_fixed_block; H-Turning_X1_Feed_motor_fixed_block; H-Turning_Z4_Guided_electric_lift_fixed_block; N04_Z7_probe_slide_fixed_block
-C0872,EN AW-6082-T6,plate,20,28.9,31,1,0.048,"sawn to size, 0/+0.5, finished size 20x24x29, more to hold it, faced off last",bracket J046
-C0873,EN AW-6082-T6,plate,20,29,42,1,0.066,"sawn to size, 0/+0.5",N09 047
-C0874,EN AW-6082-T6,plate,20,31,31,19,0.986,"sawn to size, 0/+0.5",A-Lead-comb_Y1_-1_Y_drive_fixed_block; A-Lead-comb_Y1_1_Y_drive_fixed_block; C-Board-production_Z3_Brake_lift_stage1_fixed_block; C-Dry-pattern-bench_X1_linear_stage_fixed_block; C-Forge-verification_Y2_Y_servo_-145_fixed_block; C-Forge-verification_Y2_Y_servo_115_fixed_block; C-Offline-controls_Z2_Braked_vertical_guide_fixed_block; E-Harness_Y1_-1telescopic_servo_fixed_block; E-Harness_Y1_1telescopic_servo_fixed_block; E-Linear_Z3_braked_Z_slide_fixed_block; H-Finishing_X1_X_screw_stage_fixed_block; H-Polymer_Z5_Z_screw_module_fixed_block; L-Issue-rack_Z3_braked_Z_track_fixed_block; N01_X2_jaw_drive-1_fixed_block; N06_Z3_Lift_screw-1_fixed_block; N06_Z3_Lift_screw1_fixed_block; N11_Z3_Z_servo_guide_fixed_block; N18_Z5_Origin_wedge-1_fixed_block; N18_Z5_Origin_wedge1_fixed_block
-C0875,EN AW-6082-T6,plate,20,32,32,1,0.055,"sawn to size, 0/+0.5, finished size 18x32x32, more to hold it, faced off last",bracket J362
-C0876,EN AW-6082-T6,plate,20,32,45,1,0.078,"sawn to size, 0/+0.5, finished size 20x24x45, more to hold it, faced off last",bracket J001
-C0877,EN AW-6082-T6,plate,20,34,45,2,0.165,"sawn to size, 0/+0.5, finished size 18x34x45",H-Finger-jig_X1_return_actuator-1_housing; H-Finger-jig_X2_return_actuator1_housing
-C0878,EN AW-6082-T6,plate,20,36,48,1,0.093,"sawn to size, 0/+0.5, finished size 17x36x48, more to hold it, faced off last",bracket J266
-C0879,EN AW-6082-T6,plate,20,38,44,1,0.09,"sawn to size, 0/+0.5, finished size 20x36x38, more to hold it, faced off last",bracket J050
-C0880,EN AW-6082-T6,plate,20,40,40,8,0.691,"sawn to size, 0/+0.5",A-Datum-press_Y2_Linear_motor_fixed_block; A-Service-holder_Z5_Z_electric_slide_fixed_block; C-Board-production_Z3_Brake_lift_stage-1_fixed_block; N04_Y3_encoded_belt_brake_fixed_block; N15_Y2_belt_axis_fixed_block; N16_X1_X_drive_L_fixed_block; N16_X1_X_drive_R_fixed_block; S-Service-cassette_Z3_BrakeLift_fixed_block
-C0881,EN AW-6082-T6,plate,20,40,43,2,0.186,"sawn to size, 0/+0.5, finished size 12x40x43, more to hold it, faced off last",bracket J504; bracket J438
-C0882,EN AW-6082-T6,plate,20,40,50,3,0.324,"sawn to size, 0/+0.5",C-Offline-controls 014; N12 023; N12 024
-C0883,EN AW-6082-T6,plate,20,40,56,1,0.121,"sawn to size, 0/+0.5, finished size 11x40x56, more to hold it, faced off last",H-Assembly-jig_X1_end_guide_housing
-C0884,EN AW-6082-T6,plate,20,40,60,1,0.13,"sawn to size, 0/+0.5, finished size 18x40x60, more to hold it, faced off last",L-Issue-rack 010
-C0885,EN AW-6082-T6,plate,20,60,60,4,0.778,"sawn to size, 0/+0.5",H-Datum-fixture_Z2_Brake_ram_gearhead_ring_2; N16_Z6_Lift_stage_L_gearhead_ring_13; N16_Z6_Lift_stage_R_gearhead_ring_14; Jigs J25
-C0886,EN AW-6082-T6,plate,20,60,87,1,0.282,"sawn to size, 0/+0.5",Jigs J01
-C0887,EN AW-6082-T6,plate,20,61.6,68,1,0.226,"sawn to size, 0/+0.5",bracket J131
-C0888,EN AW-6082-T6,plate,20,63,405,1,1.378,"sawn to size, 0/+0.5",Jigs J23
-C0889,EN AW-6082-T6,plate,20,66,407,1,1.451,"sawn to size, 0/+0.5",Jigs J22
-C0890,EN AW-6082-T6,plate,20,70,106,2,0.801,"sawn to size, 0/+0.5",H-Finger-jig 002; H-Finger-jig 003
-C0891,EN AW-6082-T6,plate,20,72,220,1,0.855,"sawn to size, 0/+0.5",H-Datum-fixture 027
-C0892,EN AW-6082-T6,plate,20,76,580,2,4.761,"sawn to size, 0/+0.5",N18 034; N18 036
-C0893,EN AW-6082-T6,plate,20,77,350,1,1.455,"sawn to size, 0/+0.5, finished size 10x64x350, more to hold it, faced off last",N20 008
-C0894,EN AW-6082-T6,plate,20,78,128,1,0.539,"sawn to size, 0/+0.5",C-Receiver-adapter 019
-C0895,EN AW-6082-T6,plate,20,80,501,1,2.164,"sawn to size, 0/+0.5",A-Datum-press 002
-C0896,EN AW-6082-T6,plate,20,82,365,2,3.232,"sawn to size, 0/+0.5, finished size 12x82x365, more to hold it, faced off last",feeds_N20_Y2_a_wall; feeds_N20_Y2_b_wall
-C0897,EN AW-6082-T6,plate,20,84,225,1,1.021,"sawn to size, 0/+0.5",N04 024
-C0898,EN AW-6082-T6,plate,20,89,240,1,1.153,"sawn to size, 0/+0.5",Jigs J04
-C0899,EN AW-6082-T6,plate,20,90,295,1,1.434,"sawn to size, 0/+0.5",E-Storage 027
-C0900,EN AW-6082-T6,plate,20,90,360,2,3.499,"sawn to size, 0/+0.5",E-Winder 002; E-Winder 003
-C0901,EN AW-6082-T6,plate,20,96,108,2,1.12,"sawn to size, 0/+0.5",S-Service-cassette 002; S-Service-cassette 003
-C0902,EN AW-6082-T6,plate,20,104,330,1,1.853,"sawn to size, 0/+0.5",Jigs J06
-C0903,EN AW-6082-T6,plate,20,106,240,1,1.374,"sawn to size, 0/+0.5",Jigs J05
-C0904,EN AW-6082-T6,plate,20,120,300,1,1.944,"sawn to size, 0/+0.5",S-Service-cassette 019
-C0905,EN AW-6082-T6,plate,20,120,360,1,2.333,"sawn to size, 0/+0.5",holder H112
-C0906,EN AW-6082-T6,plate,20,124,172,1,1.152,"sawn to size, 0/+0.5",Jigs J13
-C0907,EN AW-6082-T6,plate,20,140,180,1,1.361,"sawn to size, 0/+0.5, finished size 19x140x180, more to hold it, faced off last",N03 004
-C0908,EN AW-6082-T6,plate,20,144,332,1,2.582,"sawn to size, 0/+0.5",E-Metrology 023
-C0909,EN AW-6082-T6,plate,20,150,194,1,1.571,"sawn to size, 0/+0.5, finished size 18x150x194, more to hold it, faced off last",N15 004
-C0910,EN AW-6082-T6,plate,20,154,260,1,2.162,"sawn to size, 0/+0.5",Jigs J24
-C0911,EN AW-6082-T6,plate,20,160,214,1,1.849,"sawn to size, 0/+0.5, finished size 18x160x214, more to hold it, faced off last",H-Polymer 004
-C0912,EN AW-6082-T6,plate,20,168,266,1,2.413,"sawn to size, 0/+0.5",H-Mill-drill 008
-C0913,EN AW-6082-T6,plate,20,172,239,1,2.22,"sawn to size, 0/+0.5",Jigs J14
-C0914,EN AW-6082-T6,plate,20,174,756,1,7.103,"sawn to size, 0/+0.5, finished size 12x174x756, more to hold it, faced off last",N01 089
-C0915,EN AW-6082-T6,plate,20,179.9,240,2,4.662,"sawn to size, 0/+0.5",N16 028; N16 029
-C0916,EN AW-6082-T6,plate,20,187.5,485,1,4.911,"sawn to size, 0/+0.5, finished size 18x187.5x485",H-Finishing 001/6
-C0917,EN AW-6082-T6,plate,20,190,190,1,1.949,"sawn to size, 0/+0.5, finished size 10x190x190, more to hold it, faced off last",N15 024
-C0918,EN AW-6082-T6,plate,20,200,207,1,2.236,"sawn to size, 0/+0.5",Jigs J16
-C0919,EN AW-6082-T6,plate,20,206,710,1,7.898,"sawn to size, 0/+0.5, finished size 18x206x710",N19 035
-C0920,EN AW-6082-T6,plate,20,240,425,1,5.508,"sawn to size, 0/+0.5",Jigs J08
-C0921,EN AW-6082-T6,plate,20,305,545,1,8.976,"sawn to size, 0/+0.5",Jigs J09
-C0922,EN AW-6082-T6,plate,20,340,550,1,10.098,"sawn to size, 0/+0.5",Jigs J18
-C0923,EN AW-6082-T6,plate,20,434,770,1,18.046,"sawn to size, 0/+0.5, finished size 18x434x770",N16 033
-C0924,EN AW-6082-T6,plate,20,440,1630,5,193.644,"sawn to size, 0/+0.5",Frame 180; Frame 181; Frame 182; Frame 183; Frame 184
-C0925,EN AW-6082-T6,plate,20,450,520,1,12.636,"sawn to size, 0/+0.5, finished size 17.5x450x520",H-Datum-fixture 001/1
-C0926,EN AW-6082-T6,plate,25,27,30,2,0.109,"sawn to size, 0/+0.5, finished size 24x27x30, more to hold it, faced off last",feeds_N07_scorer_a_body; feeds_N07_scorer_b_body
-C0927,EN AW-6082-T6,plate,25,28,32,1,0.06,"sawn to size, 0/+0.5, finished size 24x28x32",bracket J389
-C0928,EN AW-6082-T6,plate,25,30,34,1,0.069,"sawn to size, 0/+0.5, finished size 24x30x34, more to hold it, faced off last",bracket J060
-C0929,EN AW-6082-T6,plate,25,38,48,1,0.123,"sawn to size, 0/+0.5",bracket J043
-C0930,EN AW-6082-T6,plate,25,40,48,1,0.13,"sawn to size, 0/+0.5, finished size 22x40x48, more to hold it, faced off last",bracket J063
-C0931,EN AW-6082-T6,plate,25,44,53,1,0.157,"sawn to size, 0/+0.5, finished size 14x44x53, more to hold it, faced off last",bracket J500
-C0932,EN AW-6082-T6,plate,25,48,53,1,0.172,"sawn to size, 0/+0.5, finished size 25x40x44, more to hold it, faced off last",bracket J285
-C0933,EN AW-6082-T6,plate,25,50,60,1,0.202,"sawn to size, 0/+0.5",E-Linear 021
-C0934,EN AW-6082-T6,plate,25,51,71,1,0.244,"sawn to size, 0/+0.5, finished size 14x51x71, more to hold it, faced off last",bracket J348
-C0935,EN AW-6082-T6,plate,25,56,60,1,0.227,"sawn to size, 0/+0.5, finished size 14x46x60, more to hold it, faced off last",bracket J439
-C0936,EN AW-6082-T6,plate,25,60,72,1,0.292,"sawn to size, 0/+0.5, finished size 24x60x72, more to hold it, faced off last",bracket J388
-C0937,EN AW-6082-T6,plate,25,60,83.5,1,0.338,"sawn to size, 0/+0.5, finished size 24x60x84, more to hold it, faced off last",bracket J248
-C0938,EN AW-6082-T6,plate,25,60,84,1,0.34,"sawn to size, 0/+0.5, finished size 24x60x84, more to hold it, faced off last",bracket J108
-C0939,EN AW-6082-T6,plate,25,62.2,138,1,0.579,"sawn to size, 0/+0.5, finished size 20x62.2x138, more to hold it, faced off last",N10_X1_force_gripper_housing
-C0940,EN AW-6082-T6,plate,25,62.5,188,1,0.793,"sawn to size, 0/+0.5, finished size 15x62.5x188, more to hold it, faced off last",own_N07_Y3_beam
-C0941,EN AW-6082-T6,plate,25,65,80,1,0.351,"sawn to size, 0/+0.5",E-Linear 020
-C0942,EN AW-6082-T6,plate,25,72,113.2,1,0.55,"sawn to size, 0/+0.5, finished size 20x72x94.2, more to hold it, faced off last",A-Regrip-cradle_X3_Dock_screwnest1_housing
-C0943,EN AW-6082-T6,plate,25,80,100,1,0.54,"sawn to size, 0/+0.5, finished size 24x80x100, more to hold it, faced off last",holder H202
-C0944,EN AW-6082-T6,plate,25,85,420,1,2.41,"sawn to size, 0/+0.5, finished size 24x85x420, more to hold it, faced off last",S-Utility-witness 002
-C0945,EN AW-6082-T6,plate,25,92,210,2,2.608,"sawn to size, 0/+0.5, finished size 24x92x210",N09 007; N09 008
-C0946,EN AW-6082-T6,plate,25,100,172,1,1.161,"sawn to size, 0/+0.5",H-Turning 024
-C0947,EN AW-6082-T6,plate,25,104,104,2,1.46,"sawn to size, 0/+0.5, finished size 24x104x104, more to hold it, faced off last",holder H064; holder H067
-C0948,EN AW-6082-T6,plate,25,120,360,1,2.916,"sawn to size, 0/+0.5, finished size 23x120x360, more to hold it, faced off last",L-Issue-rack 005
-C0949,EN AW-6082-T6,plate,25,187.5,485,1,6.138,"sawn to size, 0/+0.5, finished size 20.5x187.5x485",H-Finishing 001/2
-C0950,EN AW-6082-T6,plate,25,230,540,1,8.383,"sawn to size, 0/+0.5, finished size 14x230x540, more to hold it, faced off last",N16 049
-C0951,EN AW-6082-T6,plate,25,248,540,1,9.04,"sawn to size, 0/+0.5, finished size 14x248x540, more to hold it, faced off last",N09 049
-C0952,EN AW-6082-T6,plate,30,30,30,1,0.073,"sawn to size, 0/+0.5, finished size 28x29x30, more to hold it, faced off last",bracket J119
-C0953,EN AW-6082-T6,plate,30,30,30,1,0.073,"sawn to size, 0/+0.5, finished size 28x30x30, more to hold it, faced off last",bracket J147
-C0954,EN AW-6082-T6,plate,30,30,32,2,0.156,"sawn to size, 0/+0.5, finished size 26x28x32, more to hold it, faced off last",bracket J231; bracket J425
-C0955,EN AW-6082-T6,plate,30,30,32,1,0.078,"sawn to size, 0/+0.5, finished size 27x28x32, more to hold it, faced off last",bracket J434
-C0956,EN AW-6082-T6,plate,30,30,32,2,0.156,"sawn to size, 0/+0.5, finished size 28x28x32, more to hold it, faced off last",bracket J116; bracket J490
-C0957,EN AW-6082-T6,plate,30,30,33.5,1,0.081,"sawn to size, 0/+0.5, finished size 26x28x34, more to hold it, faced off last",bracket J216
-C0958,EN AW-6082-T6,plate,30,30,36,1,0.087,"sawn to size, 0/+0.5, finished size 26x30x36, more to hold it, faced off last",C-Dry-pattern-bench_Z3_depth_servo_housing
-C0959,EN AW-6082-T6,plate,30,30,38,1,0.092,"sawn to size, 0/+0.5, finished size 28x30x38, more to hold it, faced off last",bracket J166
-C0960,EN AW-6082-T6,plate,30,30,40,1,0.097,"sawn to size, 0/+0.5, finished size 28x28x40, more to hold it, faced off last",bracket J016
-C0961,EN AW-6082-T6,plate,30,31,31,16,1.245,"sawn to size, 0/+0.5, finished size 20x31x31, more to hold it, faced off last",C-Offline-controls_Y1_Brake_belt_axis1_fixed_block; E-Drive_Y1_Brake_screw_stage_fixed_block; E-Storage_Z3_Braked_screw_Z_fixed_block; H-Mill-drill_X1_X_servo_way-1_fixed_block; H-Mill-drill_X1_X_servo_way1_fixed_block; H-Stock-saw_Y2_Lock_screw-177_fixed_block; H-Stock-saw_Y2_Lock_screw-234_fixed_block; N01_X3_jaw_drive1_fixed_block; N01_Y5_linear_motor-1_fixed_block; N01_Y5_linear_motor1_fixed_block; N16_Y4_Print_rail_fixed_block; N18_Z4_Cross_wedge-1_fixed_block; N18_Z4_Cross_wedge1_fixed_block; N19_Z3_Cascade_1_0_fixed_block; N19_Z4_Cascade_0_0_fixed_block; S-Reference-witness_X1_Linear_motor_track_fixed_block
-C0962,EN AW-6082-T6,plate,30,32,38,1,0.098,"sawn to size, 0/+0.5",bracket J461
-C0963,EN AW-6082-T6,plate,30,32,38,3,0.295,"sawn to size, 0/+0.5, finished size 26x32x38, more to hold it, faced off last",bracket J062; bracket J298; bracket J469
-C0964,EN AW-6082-T6,plate,30,32,38,1,0.098,"sawn to size, 0/+0.5, finished size 28x32x38, more to hold it, faced off last",bracket J224
-C0965,EN AW-6082-T6,plate,30,32,38,1,0.098,"sawn to size, 0/+0.5, finished size 30x32x38, more to hold it, faced off last",bracket J322
-C0966,EN AW-6082-T6,plate,30,32,46,1,0.119,"sawn to size, 0/+0.5, finished size 28x32x46, more to hold it, faced off last",bracket J274
-C0967,EN AW-6082-T6,plate,30,32,46.4,1,0.12,"sawn to size, 0/+0.5, finished size 28x32x46, more to hold it, faced off last",bracket J466
-C0968,EN AW-6082-T6,plate,30,35.5,46,1,0.132,"sawn to size, 0/+0.5, finished size 28x30x46, more to hold it, faced off last",bracket J189
-C0969,EN AW-6082-T6,plate,30,35.8,52,1,0.151,"sawn to size, 0/+0.5, finished size 26x35.8x52, more to hold it, faced off last",feeds_N17_X1_roof_arm
-C0970,EN AW-6082-T6,plate,30,36,36.5,1,0.106,"sawn to size, 0/+0.5, finished size 26x28x36, more to hold it, faced off last",bracket J110
-C0971,EN AW-6082-T6,plate,30,36,38,1,0.111,"sawn to size, 0/+0.5, finished size 28x36x38, more to hold it, faced off last",bracket J005
-C0972,EN AW-6082-T6,plate,30,36,40,1,0.117,"sawn to size, 0/+0.5, finished size 26x28x40, more to hold it, faced off last",bracket J128
-C0973,EN AW-6082-T6,plate,30,36,42,1,0.122,"sawn to size, 0/+0.5, finished size 26x28x42, more to hold it, faced off last",bracket J293
-C0974,EN AW-6082-T6,plate,30,36,46,1,0.134,"sawn to size, 0/+0.5, finished size 29x36x46, more to hold it, faced off last",bracket J122
-C0975,EN AW-6082-T6,plate,30,36,48,1,0.14,"sawn to size, 0/+0.5, finished size 28x30x48, more to hold it, faced off last",bracket J168
-C0976,EN AW-6082-T6,plate,30,37.5,42,1,0.128,"sawn to size, 0/+0.5, finished size 28x38x42, more to hold it, faced off last",bracket J038
-C0977,EN AW-6082-T6,plate,30,38,38,1,0.117,"sawn to size, 0/+0.5, finished size 26x38x38, more to hold it, faced off last",bracket J056
-C0978,EN AW-6082-T6,plate,30,38,46,1,0.142,"sawn to size, 0/+0.5, finished size 26x38x46, more to hold it, faced off last",bracket J172
-C0979,EN AW-6082-T6,plate,30,39.5,58,1,0.186,"sawn to size, 0/+0.5, finished size 18x40x48, more to hold it, faced off last",bracket J365
-C0980,EN AW-6082-T6,plate,30,40,42,1,0.136,"sawn to size, 0/+0.5, finished size 28x32x42, more to hold it, faced off last",bracket J327
-C0981,EN AW-6082-T6,plate,30,40,42,1,0.136,"sawn to size, 0/+0.5, finished size 30x40x42, more to hold it, faced off last",bracket J383
-C0982,EN AW-6082-T6,plate,30,40,45,1,0.146,"sawn to size, 0/+0.5",E-Winder 027
-C0983,EN AW-6082-T6,plate,30,40,46,1,0.149,"sawn to size, 0/+0.5, finished size 26x38x40, more to hold it, faced off last",bracket J431
-C0984,EN AW-6082-T6,plate,30,40,46,1,0.149,"sawn to size, 0/+0.5, finished size 28x40x46, more to hold it, faced off last",bracket J118
-C0985,EN AW-6082-T6,plate,30,40,46,1,0.149,"sawn to size, 0/+0.5, finished size 30x32x46, more to hold it, faced off last",bracket J471
-C0986,EN AW-6082-T6,plate,30,40,56,1,0.181,"sawn to size, 0/+0.5, finished size 25.4x40x56",N13_X1_Index_actuator_housing
-C0987,EN AW-6082-T6,plate,30,42,44,1,0.15,"sawn to size, 0/+0.5, finished size 30x36x42, more to hold it, faced off last",bracket J222
-C0988,EN AW-6082-T6,plate,30,42,48,2,0.327,"sawn to size, 0/+0.5, finished size 30x34x48, more to hold it, faced off last",bracket J415; bracket J418
-C0989,EN AW-6082-T6,plate,30,44,44,1,0.157,"sawn to size, 0/+0.5, finished size 20x36x44, more to hold it, faced off last",bracket J411
-C0990,EN AW-6082-T6,plate,30,44,64,1,0.228,"sawn to size, 0/+0.5, finished size 18x44x64, more to hold it, faced off last",bracket J002
-C0991,EN AW-6082-T6,plate,30,47,66,1,0.251,"sawn to size, 0/+0.5, finished size 26x47x66, more to hold it, faced off last",bracket J292
-C0992,EN AW-6082-T6,plate,30,48,62,1,0.241,"sawn to size, 0/+0.5, finished size 28x48x62, more to hold it, faced off last",bracket J433
-C0993,EN AW-6082-T6,plate,30,56,59.7,1,0.271,"sawn to size, 0/+0.5, finished size 21x46x60, more to hold it, faced off last",bracket J402
-C0994,EN AW-6082-T6,plate,30,58,58,1,0.272,"sawn to size, 0/+0.5, finished size 29x48x48, more to hold it, faced off last",bracket J135
-C0995,EN AW-6082-T6,plate,30,58,82,1,0.385,"sawn to size, 0/+0.5, finished size 20x58x82, more to hold it, faced off last",E-Metrology 016
-C0996,EN AW-6082-T6,plate,30,60,68,1,0.33,"sawn to size, 0/+0.5, finished size 28x60x68, more to hold it, faced off last",bracket J282
-C0997,EN AW-6082-T6,plate,30,62,68,1,0.341,"sawn to size, 0/+0.5, finished size 30x60x62, more to hold it, faced off last",bracket J026
-C0998,EN AW-6082-T6,plate,30,64,104,2,1.078,"sawn to size, 0/+0.5",A-Datum-press 006; A-Datum-press 007
-C0999,EN AW-6082-T6,plate,30,68,76,1,0.419,"sawn to size, 0/+0.5, finished size 28x68x76, more to hold it, faced off last",bracket J495
-C1000,EN AW-6082-T6,plate,30,68,83,1,0.457,"sawn to size, 0/+0.5, finished size 20x68x83, more to hold it, faced off last",bracket J228
-C1001,EN AW-6082-T6,plate,30,70,195,1,1.106,"sawn to size, 0/+0.5",A-Regrip-cradle 028
-C1002,EN AW-6082-T6,plate,30,70,261.5,1,1.483,"sawn to size, 0/+0.5, finished size 28x70x261.5",C-Receiver-adapter 001/6
-C1003,EN AW-6082-T6,plate,30,70,370.5,2,4.201,"sawn to size, 0/+0.5",L-Recovery-bench 001/2; L-Recovery-bench 001/3
-C1004,EN AW-6082-T6,plate,30,70,700,1,3.969,"sawn to size, 0/+0.5, finished size 25.5x70x700",L-Issue-rack 020/10
-C1005,EN AW-6082-T6,plate,30,72,74,1,0.432,"sawn to size, 0/+0.5, finished size 21x60x74, more to hold it, faced off last",bracket J497
-C1006,EN AW-6082-T6,plate,30,72,113.2,1,0.66,"sawn to size, 0/+0.5, finished size 20x72x94.2, more to hold it, faced off last",A-Regrip-cradle_X3_Dock_screwnest-1_housing
-C1007,EN AW-6082-T6,plate,30,73,261.5,1,1.546,"sawn to size, 0/+0.5, finished size 28x73x261.5",C-Receiver-adapter 001/2
-C1008,EN AW-6082-T6,plate,30,86,184,1,1.282,"sawn to size, 0/+0.5, finished size 28x86x184",N01 023
-C1009,EN AW-6082-T6,plate,30,86,184,1,1.282,"sawn to size, 0/+0.5, finished size 28x86x184, more to hold it, faced off last",N18 020
-C1010,EN AW-6082-T6,plate,30,90,500,1,3.645,"sawn to size, 0/+0.5",A-Service-holder 034
-C1011,EN AW-6082-T6,plate,30,92,327.5,2,4.881,"sawn to size, 0/+0.5",E-Metrology 001/2; E-Metrology 001/3
-C1012,EN AW-6082-T6,plate,30,100,230,1,1.863,"sawn to size, 0/+0.5, finished size 28x100x230",N07 008
-C1013,EN AW-6082-T6,plate,30,100,340.5,2,5.516,"sawn to size, 0/+0.5",H-Datum-fixture 001/2; H-Datum-fixture 001/3
-C1014,EN AW-6082-T6,plate,30,100,490,1,3.969,"sawn to size, 0/+0.5",H-Datum-fixture 029
-C1015,EN AW-6082-T6,plate,30,110,170,2,3.029,"sawn to size, 0/+0.5",C-Passive-scanner 012; C-Passive-scanner 013
-C1016,EN AW-6082-T6,plate,30,110,195,1,1.737,"sawn to size, 0/+0.5",E-Linear 022
-C1017,EN AW-6082-T6,plate,30,119.5,155,1,1.5,"sawn to size, 0/+0.5, finished size 22x118x155, more to hold it, faced off last",bracket J113
-C1018,EN AW-6082-T6,plate,30,120,520,1,5.054,"sawn to size, 0/+0.5",N13 006
-C1019,EN AW-6082-T6,plate,30,130,180,1,1.895,"sawn to size, 0/+0.5, finished size 20x130x180, more to hold it, faced off last",H-Mill-drill 013
-C1020,EN AW-6082-T6,plate,30,140,180,1,2.041,"sawn to size, 0/+0.5",H-Form-press 035
-C1021,EN AW-6082-T6,plate,35,35.8,38,1,0.128,"sawn to size, 0/+0.5, finished size 28x34x38, more to hold it, faced off last",bracket J329
-C1022,EN AW-6082-T6,plate,35,36,40,1,0.136,"sawn to size, 0/+0.5, finished size 28x33x40, more to hold it, faced off last",bracket J423
-C1023,EN AW-6082-T6,plate,35,36,47,1,0.16,"sawn to size, 0/+0.5, finished size 24x36x39, more to hold it, faced off last",bracket J052
-C1024,EN AW-6082-T6,plate,35,37,38,1,0.133,"sawn to size, 0/+0.5, finished size 29x34x38, more to hold it, faced off last",bracket J121
-C1025,EN AW-6082-T6,plate,35,38,42,2,0.302,"sawn to size, 0/+0.5, finished size 26x38x42, more to hold it, faced off last",bracket J460; bracket J482
-C1026,EN AW-6082-T6,plate,35,38,46,1,0.165,"sawn to size, 0/+0.5, finished size 31x38x46, more to hold it, faced off last",bracket J260
-C1027,EN AW-6082-T6,plate,35,38,47,1,0.169,"sawn to size, 0/+0.5, finished size 30x32x47, more to hold it, faced off last",bracket J117
-C1028,EN AW-6082-T6,plate,35,38,48,1,0.172,"sawn to size, 0/+0.5, finished size 32x38x48, more to hold it, faced off last",bracket J375
-C1029,EN AW-6082-T6,plate,35,38,49,1,0.176,"sawn to size, 0/+0.5, finished size 32x38x49, more to hold it, faced off last",bracket J457
-C1030,EN AW-6082-T6,plate,35,39,57,1,0.21,"sawn to size, 0/+0.5, finished size 31x32x57, more to hold it, faced off last",bracket J040
-C1031,EN AW-6082-T6,plate,35,40,40,1,0.151,"sawn to size, 0/+0.5, finished size 33x40x40, more to hold it, faced off last",H-Mill-drill 032
-C1032,EN AW-6082-T6,plate,35,40,44,1,0.166,"sawn to size, 0/+0.5, finished size 32x32x44, more to hold it, faced off last",bracket J066
-C1033,EN AW-6082-T6,plate,35,40,48,2,0.363,"sawn to size, 0/+0.5, finished size 34x40x48, more to hold it, faced off last",bracket J448; bracket J452
-C1034,EN AW-6082-T6,plate,35,40,48,1,0.181,"sawn to size, 0/+0.5, finished size 35x40x40, more to hold it, faced off last",bracket J163
-C1035,EN AW-6082-T6,plate,35,40,50,1,0.189,"sawn to size, 0/+0.5, finished size 32x34x50, more to hold it, faced off last",bracket J245
-C1036,EN AW-6082-T6,plate,35,42,44,1,0.175,"sawn to size, 0/+0.5, finished size 32x36x42, more to hold it, faced off last",bracket J243
-C1037,EN AW-6082-T6,plate,35,42,60,1,0.238,"sawn to size, 0/+0.5, finished size 27x42x60, more to hold it, faced off last",bracket J333
-C1038,EN AW-6082-T6,plate,35,44,48,1,0.2,"sawn to size, 0/+0.5, finished size 34x40x44, more to hold it, faced off last",bracket J323
-C1039,EN AW-6082-T6,plate,35,45,58,1,0.247,"sawn to size, 0/+0.5, finished size 32x44x58, more to hold it, faced off last",bracket J492
-C1040,EN AW-6082-T6,plate,35,46,48,1,0.209,"sawn to size, 0/+0.5, finished size 32x38x48, more to hold it, faced off last",bracket J256
-C1041,EN AW-6082-T6,plate,35,50,74,1,0.35,"sawn to size, 0/+0.5, finished size 26x50x74, more to hold it, faced off last",bracket J379
-C1042,EN AW-6082-T6,plate,35,53,70,1,0.351,"sawn to size, 0/+0.5, finished size 24x44x70, more to hold it, faced off last",bracket J317
-C1043,EN AW-6082-T6,plate,35,59,68,1,0.379,"sawn to size, 0/+0.5, finished size 32x59x68, more to hold it, faced off last",bracket J029
-C1044,EN AW-6082-T6,plate,35,59.2,68,1,0.38,"sawn to size, 0/+0.5, finished size 32x59x68, more to hold it, faced off last",bracket J030
-C1045,EN AW-6082-T6,plate,35,70,76,1,0.503,"sawn to size, 0/+0.5, finished size 24x70x76, more to hold it, faced off last",bracket J142
-C1046,EN AW-6082-T6,plate,35,80,100,1,0.756,"sawn to size, 0/+0.5, finished size 32x80x100, more to hold it, faced off last",N16 034
-C1047,EN AW-6082-T6,plate,35,85,270,1,2.169,"sawn to size, 0/+0.5, finished size 32.5x85x270",N10 001/3
-C1048,EN AW-6082-T6,plate,35,90,327.5,2,5.571,"sawn to size, 0/+0.5, finished size 32x90x327.5",E-Rotary 001/2; E-Rotary 001/3
-C1049,EN AW-6082-T6,plate,35,95,101,1,0.907,"sawn to size, 0/+0.5, finished size 24x95x101, more to hold it, faced off last",bracket J237
-C1050,EN AW-6082-T6,plate,35,100,240,1,2.268,"sawn to size, 0/+0.5",N04 026
-C1051,EN AW-6082-T6,plate,35,129,133,2,3.243,"sawn to size, 0/+0.5, finished size 23x129x133, more to hold it, faced off last",bracket J442; bracket J445
-C1052,EN AW-6082-T6,plate,35,270,310,1,7.91,"sawn to size, 0/+0.5, finished size 34x270x310",N10 001/2
-C1053,EN AW-6082-T6,plate,40,40,46,1,0.199,"sawn to size, 0/+0.5, finished size 36x38x40, more to hold it, faced off last",bracket J255
-C1054,EN AW-6082-T6,plate,40,40,46.7,1,0.202,"sawn to size, 0/+0.5, finished size 28x38x47, more to hold it, faced off last",bracket J144
-C1055,EN AW-6082-T6,plate,40,40,46.9,1,0.203,"sawn to size, 0/+0.5, finished size 32x36x47, more to hold it, faced off last",bracket J096
-C1056,EN AW-6082-T6,plate,40,40,48,1,0.207,"sawn to size, 0/+0.5, finished size 38x40x48, more to hold it, faced off last",bracket J036
-C1057,EN AW-6082-T6,plate,40,40,55,2,0.475,"sawn to size, 0/+0.5, finished size 36x40x55, more to hold it, faced off last",N12 002; N12 004
-C1058,EN AW-6082-T6,plate,40,40,56,1,0.242,"sawn to size, 0/+0.5, finished size 28x38x56, more to hold it, faced off last",bracket J456
-C1059,EN AW-6082-T6,plate,40,40,58,2,0.501,"sawn to size, 0/+0.5, finished size 32x37x58, more to hold it, faced off last",bracket J191; bracket J197
-C1060,EN AW-6082-T6,plate,40,41,41,1,0.182,"sawn to size, 0/+0.5, finished size 30x33x41, more to hold it, faced off last",bracket J174
-C1061,EN AW-6082-T6,plate,40,41,46,1,0.204,"sawn to size, 0/+0.5, finished size 32x41x46, more to hold it, faced off last",bracket J412
-C1062,EN AW-6082-T6,plate,40,42,46,1,0.209,"sawn to size, 0/+0.5, finished size 28x42x46, more to hold it, faced off last",bracket J039
-C1063,EN AW-6082-T6,plate,40,42,50,1,0.227,"sawn to size, 0/+0.5, finished size 34x38x50, more to hold it, faced off last",bracket J137
-C1064,EN AW-6082-T6,plate,40,42.3,42.3,23,4.445,"sawn to size, 0/+0.5",A-Regrip-cradle_Z6_Z_braked_screw_coupling_housing; C-Board-production_Z3_Brake_lift_stage-1_coupling_housing; C-Offline-controls_Y1_Brake_belt_axis1_coupling_housing; E-Drive_Y1_Brake_screw_stage_coupling_housing; E-Storage_Z3_Braked_screw_Z_coupling_housing; H-Mill-drill_X1_X_servo_way-1_coupling_housing; H-Mill-drill_X1_X_servo_way1_coupling_housing; H-Mill-drill_X2_Clamp_drive_coupling_housing; H-Mill-drill_Y3_Y_servo_way-1_coupling_housing; H-Mill-drill_Z4_Braked_servo_Z_coupling_housing; H-Stock-saw_Y2_Lock_screw-177_coupling_housing; H-Stock-saw_Y2_Lock_screw-234_coupling_housing; N01_X3_jaw_drive1_coupling_housing; N01_Y5_linear_motor-1_coupling_housing; N01_Y5_linear_motor1_coupling_housing; N04_Z7_probe_slide_coupling_housing; N16_X1_X_drive_L_coupling_housing; N16_Y4_Print_rail_coupling_housing; N18_Z4_Cross_wedge-1_coupling_housing; N18_Z4_Cross_wedge1_coupling_housing; N19_Z3_Cascade_1_0_coupling_housing; N19_Z4_Cascade_0_0_coupling_housing; S-Reference-witness_X1_Linear_motor_track_coupling_housing
-C1065,EN AW-6082-T6,plate,40,42.5,58,1,0.266,"sawn to size, 0/+0.5, finished size 40x42x48, more to hold it, faced off last",bracket J057
-C1066,EN AW-6082-T6,plate,40,44,49,1,0.233,"sawn to size, 0/+0.5, finished size 28x44x49, more to hold it, faced off last",bracket J294
-C1067,EN AW-6082-T6,plate,40,44,50,1,0.238,"sawn to size, 0/+0.5, finished size 32x44x50, more to hold it, faced off last",bracket J331
-C1068,EN AW-6082-T6,plate,40,44,51,1,0.242,"sawn to size, 0/+0.5, finished size 36x38x51, more to hold it, faced off last",bracket J430
-C1069,EN AW-6082-T6,plate,40,44,51.2,1,0.244,"sawn to size, 0/+0.5, finished size 36x36x51, more to hold it, faced off last",bracket J287
-C1070,EN AW-6082-T6,plate,40,44,63,1,0.299,"sawn to size, 0/+0.5, finished size 28x44x63, more to hold it, faced off last",bracket J374
-C1071,EN AW-6082-T6,plate,40,44.5,48,1,0.231,"sawn to size, 0/+0.5, finished size 36x40x48, more to hold it, faced off last",bracket J211
-C1072,EN AW-6082-T6,plate,40,46,46,2,0.457,"sawn to size, 0/+0.5, finished size 38x40x46, more to hold it, faced off last",bracket J175; bracket J271
-C1073,EN AW-6082-T6,plate,40,46,47,1,0.234,"sawn to size, 0/+0.5, finished size 28x46x47, more to hold it, faced off last",bracket J264
-C1074,EN AW-6082-T6,plate,40,46,60,1,0.298,"sawn to size, 0/+0.5, finished size 38x46x60, more to hold it, faced off last",bracket J340
-C1075,EN AW-6082-T6,plate,40,46,63,1,0.313,"sawn to size, 0/+0.5, finished size 38x46x63, more to hold it, faced off last",bracket J377
-C1076,EN AW-6082-T6,plate,40,46,64,1,0.318,"sawn to size, 0/+0.5, finished size 32x38x64, more to hold it, faced off last",bracket J150
-C1077,EN AW-6082-T6,plate,40,46.3,52,1,0.26,"sawn to size, 0/+0.5, finished size 30x46.3x52, more to hold it, faced off last",feeds_N17_X1_arm
-C1078,EN AW-6082-T6,plate,40,47,66,2,0.67,"sawn to size, 0/+0.5, finished size 39x40x66, more to hold it, faced off last",bracket J258; bracket J263
-C1079,EN AW-6082-T6,plate,40,48,48,1,0.249,"sawn to size, 0/+0.5, finished size 32x48x48, more to hold it, faced off last",bracket J208
-C1080,EN AW-6082-T6,plate,40,48,48,1,0.249,"sawn to size, 0/+0.5, finished size 36x48x48, more to hold it, faced off last",bracket J074
-C1081,EN AW-6082-T6,plate,40,48,52,1,0.27,"sawn to size, 0/+0.5, finished size 32x48x52, more to hold it, faced off last",bracket J055
-C1082,EN AW-6082-T6,plate,40,48,53,1,0.275,"sawn to size, 0/+0.5, finished size 38x40x44, more to hold it, faced off last",bracket J261
-C1083,EN AW-6082-T6,plate,40,48,68,1,0.353,"sawn to size, 0/+0.5, finished size 28x48x68, more to hold it, faced off last",bracket J313
-C1084,EN AW-6082-T6,plate,40,48,68,1,0.353,"sawn to size, 0/+0.5, finished size 32x48x56, more to hold it, faced off last",bracket J018
-C1085,EN AW-6082-T6,plate,40,50,53,1,0.286,"sawn to size, 0/+0.5, finished size 30x50x53, more to hold it, faced off last",bracket J352
-C1086,EN AW-6082-T6,plate,40,50,54,1,0.292,"sawn to size, 0/+0.5",bracket J032
-C1087,EN AW-6082-T6,plate,40,50,56,1,0.302,"sawn to size, 0/+0.5, finished size 30x50x56, more to hold it, faced off last",bracket J084
-C1088,EN AW-6082-T6,plate,40,50,56,1,0.302,"sawn to size, 0/+0.5, finished size 32x50x56, more to hold it, faced off last",bracket J312
-C1089,EN AW-6082-T6,plate,40,50,68,1,0.367,"sawn to size, 0/+0.5, finished size 30x50x68, more to hold it, faced off last",bracket J253
-C1090,EN AW-6082-T6,plate,40,51,64.2,1,0.354,"sawn to size, 0/+0.5, finished size 30x42x64, more to hold it, faced off last",bracket J346
-C1091,EN AW-6082-T6,plate,40,53.3,60,1,0.346,"sawn to size, 0/+0.5, finished size 32x53x60, more to hold it, faced off last",bracket J440
-C1092,EN AW-6082-T6,plate,40,54,58,1,0.338,"sawn to size, 0/+0.5, finished size 37.8x54x58, more to hold it, faced off last",units_E-Rotary_R3_housing
+C0528,EN AW-6082-T6,flat,35,55,316.5,4,6.58,"sawn to size, 0/+0.5, finished size 33x55x316.5",E-Distribution 001/2; E-Distribution 001/3; E-Distribution 001/7; E-Distribution 001/8
+C0529,EN AW-6082-T6,flat,35,59,546,1,3.044,"sawn to size, 0/+0.5, finished size 26x59x546, more to hold it, faced off last",bracket J363
+C0530,EN AW-6082-T6,flat,35,60,121,1,0.686,"sawn to size, 0/+0.5, finished size 24x60x121, more to hold it, faced off last",bracket J221
+C0531,EN AW-6082-T6,flat,40,36,500,2,3.888,"sawn to size, 0/+0.5, finished size 36x36x500",H-Finishing 016; H-Finishing 017
+C0532,EN AW-6082-T6,flat,40,38,93.5,1,0.384,"sawn to size, 0/+0.5, finished size 28x38x78, more to hold it, faced off last",bracket J358
+C0533,EN AW-6082-T6,flat,40,40,62,1,0.268,"sawn to size, 0/+0.5, finished size 28x38x62, more to hold it, faced off last",bracket J024
+C0534,EN AW-6082-T6,flat,40,40,68,1,0.294,"sawn to size, 0/+0.5, finished size 29x36x68, more to hold it, faced off last",bracket J223
+C0535,EN AW-6082-T6,flat,40,40,68,3,0.881,"sawn to size, 0/+0.5, finished size 36x36x68, more to hold it, faced off last",holder H087; holder H088; holder H089
+C0536,EN AW-6082-T6,flat,40,40,119,1,0.514,"sawn to size, 0/+0.5, finished size 29x38x119, more to hold it, faced off last",bracket J061
+C0537,EN AW-6082-T6,flat,40,40,200,2,1.728,"sawn to size, 0/+0.5, finished size 36x40x200",N01 017; N01 018
+C0538,EN AW-6082-T6,flat,40,40,303.5,4,5.244,"sawn to size, 0/+0.5",N03 001/7; N03 001/8; N03 001/15; N03 001/16
+C0539,EN AW-6082-T6,flat,40,40,310,4,5.357,"sawn to size, 0/+0.5",N08 049; N08 050; N08 051; N08 052
+C0540,EN AW-6082-T6,flat,40,40,335.5,4,5.797,"sawn to size, 0/+0.5",N19 001/2; N19 001/3; N19 002/7; N19 002/8
+C0541,EN AW-6082-T6,flat,40,40,338,4,5.841,"sawn to size, 0/+0.5",L-Issue-rack 014; L-Issue-rack 015; L-Issue-rack 016; L-Issue-rack 017
+C0542,EN AW-6082-T6,flat,40,41,68,1,0.301,"sawn to size, 0/+0.5, finished size 28x40x68, more to hold it, faced off last",bracket J058
+C0543,EN AW-6082-T6,flat,40,41.1,94,1,0.417,"sawn to size, 0/+0.5, finished size 28x41.1x94, more to hold it, faced off last",N04_Y5_Y_cam_box_housing
+C0544,EN AW-6082-T6,flat,40,42,113,1,0.513,"sawn to size, 0/+0.5, finished size 28x42x113, more to hold it, faced off last",bracket J098
+C0545,EN AW-6082-T6,flat,40,45,90,2,0.875,"sawn to size, 0/+0.5, finished size 30x45x90, more to hold it, faced off last",own_H-Polymer_Z6_1_housing; own_H-Polymer_Z6_-1_housing
+C0546,EN AW-6082-T6,flat,40,45,334,1,1.623,"sawn to size, 0/+0.5, finished size 38x45x334",N03 029
+C0547,EN AW-6082-T6,flat,40,45,344.5,2,3.349,"sawn to size, 0/+0.5, finished size 36x45x344.5",N16 027/3; N16 027/14
+C0548,EN AW-6082-T6,flat,40,45,470,2,4.568,"sawn to size, 0/+0.5, finished size 36x45x470, more to hold it, faced off last",N03 024; N03 025
+C0549,EN AW-6082-T6,flat,40,46,81.7,1,0.406,"sawn to size, 0/+0.5, finished size 32x46x68, more to hold it, faced off last",bracket J321
+C0550,EN AW-6082-T6,flat,40,48,90,2,0.933,"sawn to size, 0/+0.5",holder H033; holder H034
+C0551,EN AW-6082-T6,flat,40,48,116,2,1.203,"sawn to size, 0/+0.5",N10 032; N10 033
+C0552,EN AW-6082-T6,flat,40,48,116,4,2.405,"sawn to size, 0/+0.5, finished size 37.4x48x116",A-Service-holder 036; A-Service-holder 037; A-Service-holder 038; A-Service-holder 039
+C0553,EN AW-6082-T6,flat,40,48,130,1,0.675,"sawn to size, 0/+0.5, finished size 38x48x130, more to hold it, faced off last",bracket J343
+C0554,EN AW-6082-T6,flat,40,49.5,89,1,0.476,"sawn to size, 0/+0.5, finished size 32x50x89, more to hold it, faced off last",bracket J159
+C0555,EN AW-6082-T6,flat,40,50,276.5,1,1.493,"sawn to size, 0/+0.5",C-Board-production 001/20
+C0556,EN AW-6082-T6,flat,40,53,276.5,1,1.583,"sawn to size, 0/+0.5",C-Board-production 001/10
+C0557,EN AW-6082-T6,flat,40,59,92.5,1,0.589,"sawn to size, 0/+0.5, finished size 30x59x92, more to hold it, faced off last",bracket J013
+C0558,EN AW-6082-T6,flat,40,60,148,1,0.959,"sawn to size, 0/+0.5, finished size 30x60x148, more to hold it, faced off last",N07 042
+C0559,EN AW-6082-T6,flat,40,60,390,1,2.527,"sawn to size, 0/+0.5",N04 027
+C0560,EN AW-6082-T6,flat,45,44,90,1,0.481,"sawn to size, 0/+0.5, finished size 34x44x75, more to hold it, faced off last",bracket J133
+C0561,EN AW-6082-T6,flat,45,44,116,1,0.62,"sawn to size, 0/+0.5, finished size 44x44x116",A-Regrip-cradle 037
+C0562,EN AW-6082-T6,flat,45,45,86,2,0.94,"sawn to size, 0/+0.5, finished size 44x44x86, more to hold it, faced off last",N07 002; N07 003
+C0563,EN AW-6082-T6,flat,45,45,110.3,1,0.603,"sawn to size, 0/+0.5, finished size 33x44x110, more to hold it, faced off last",bracket J307
+C0564,EN AW-6082-T6,flat,45,45,231,1,1.263,"sawn to size, 0/+0.5, finished size 41x45x231",L-Issue-rack 020/11
+C0565,EN AW-6082-T6,flat,45,46,74,2,0.827,"sawn to size, 0/+0.5, finished size 33x46x74, more to hold it, faced off last",bracket J349; bracket J353
+C0566,EN AW-6082-T6,flat,45,46,75,2,0.838,"sawn to size, 0/+0.5, finished size 38x41x62, more to hold it, faced off last",bracket J309; bracket J315
+C0567,EN AW-6082-T6,flat,45,47,75,1,0.428,"sawn to size, 0/+0.5, finished size 39x42x62, more to hold it, faced off last",bracket J289
+C0568,EN AW-6082-T6,flat,45,48,100,1,0.583,"sawn to size, 0/+0.5, finished size 35x48x100, more to hold it, faced off last",bracket J164
+C0569,EN AW-6082-T6,flat,45,48,100,1,0.583,"sawn to size, 0/+0.5, finished size 44x48x100",N16_F8_Pressure_servo_housing
+C0570,EN AW-6082-T6,flat,45,48,110,2,1.283,"sawn to size, 0/+0.5, finished size 44x48x110",A-Lead-comb 041; A-Lead-comb 042
+C0571,EN AW-6082-T6,flat,45,48,116,4,2.706,"sawn to size, 0/+0.5, finished size 40.8x48x116",N06 024; N06 025; N06 026; N06 027
+C0572,EN AW-6082-T6,flat,45,58,153,1,1.078,"sawn to size, 0/+0.5, finished size 44x48x153, more to hold it, faced off last",bracket J494
+C0573,EN AW-6082-T6,flat,45,58.5,133,1,0.945,"sawn to size, 0/+0.5, finished size 37x58x133, more to hold it, faced off last",bracket J391
+C0574,EN AW-6082-T6,flat,45,60,94,2,1.371,"sawn to size, 0/+0.5, finished size 34x60x94, more to hold it, faced off last",bracket J012; bracket J105
+C0575,EN AW-6082-T6,flat,45,60,94,1,0.685,"sawn to size, 0/+0.5, finished size 36x60x94, more to hold it, faced off last",bracket J496
+C0576,EN AW-6082-T6,flat,45,60,132,1,0.962,"sawn to size, 0/+0.5, finished size 36x60x132, more to hold it, faced off last",bracket J299
+C0577,EN AW-6082-T6,flat,45,60,220,1,1.604,"sawn to size, 0/+0.5",E-Winder 030
+C0578,EN AW-6082-T6,flat,50,48,106,4,2.748,"sawn to size, 0/+0.5, finished size 48x48x106",H-Finishing 019; H-Finishing 020; H-Finishing 021; H-Finishing 022
+C0579,EN AW-6082-T6,flat,50,48,116,4,3.007,"sawn to size, 0/+0.5, finished size 46.92x48x116",S-Utility-witness 034; S-Utility-witness 035; S-Utility-witness 036; S-Utility-witness 037
+C0580,EN AW-6082-T6,flat,50,48,116,2,1.503,"sawn to size, 0/+0.5, finished size 47.6x48x116",H-Form-press 038; H-Form-press 039
+C0581,EN AW-6082-T6,flat,50,48,116,10,7.517,"sawn to size, 0/+0.5, finished size 48x48x116",E-Linear 024; E-Linear 025; L-Dispatch-station 023; L-Dispatch-station 024; L-Dispatch-station 025; L-Dispatch-station 026; N14 035; N14 036; N14 037; N14 038
+C0582,EN AW-6082-T6,flat,50,50,75.5,1,0.51,"sawn to size, 0/+0.5, finished size 40x48x76, more to hold it, faced off last",bracket J006
+C0583,EN AW-6082-T6,flat,50,50,76,2,1.026,"sawn to size, 0/+0.5, finished size 48x48x76, more to hold it, faced off last",N20 030; N20 031
+C0584,EN AW-6082-T6,flat,50,50,92,1,0.621,"sawn to size, 0/+0.5, finished size 40x47x92, more to hold it, faced off last",bracket J213
+C0585,EN AW-6082-T6,flat,50,50,93,1,0.628,"sawn to size, 0/+0.5, finished size 38x48x93, more to hold it, faced off last",bracket J226
+C0586,EN AW-6082-T6,flat,50,50,102,2,1.377,"sawn to size, 0/+0.5, finished size 50x50x85, more to hold it, faced off last",feeds_N12_jacks_tube_L; feeds_N12_jacks_tube_R
+C0587,EN AW-6082-T6,flat,50,50,116,2,1.566,"sawn to size, 0/+0.5",E-Metrology 026; E-Rotary 040
+C0588,EN AW-6082-T6,flat,50,50,319.5,1,2.157,"sawn to size, 0/+0.5",E-Storage 001/9
+C0589,EN AW-6082-T6,flat,50,52,161.2,1,1.132,"sawn to size, 0/+0.5, finished size 38x52x161, more to hold it, faced off last",bracket J369
+C0590,EN AW-6082-T6,flat,50,53,319.5,1,2.286,"sawn to size, 0/+0.5",E-Storage 001/6
+C0591,EN AW-6082-T6,flat,50,56,88,1,0.665,"sawn to size, 0/+0.5, finished size 48x50x88, more to hold it, faced off last",bracket J042
+C0592,EN AW-6082-T6,flat,50,58,106.7,1,0.835,"sawn to size, 0/+0.5, finished size 48x50x107, more to hold it, faced off last",bracket J355
+C0593,EN AW-6082-T6,flat,50,58,172,1,1.347,"sawn to size, 0/+0.5, finished size 48x48x172, more to hold it, faced off last",bracket J269
+C0594,EN AW-6082-T6,flat,50,60,110,1,0.891,"sawn to size, 0/+0.5",N08_Z4_Z_servo_housing
+C0595,EN AW-6082-T6,flat,50,60,501.5,1,4.062,"sawn to size, 0/+0.5, finished size 39x60x502, more to hold it, faced off last",bracket J151
+C0596,EN AW-6082-T6,plate,1,20,28.9,6,0.009,"sawn to size, 0/+0.5",bracket J007; bracket J009; bracket J100; bracket J102; bracket J414; bracket J417
+C0597,EN AW-6082-T6,plate,1,140,180,3,0.204,"sawn to size, 0/+0.5",H-Form-press 006; N03 005; N04 012
+C0598,EN AW-6082-T6,plate,1,160,205,1,0.089,"sawn to size, 0/+0.5, finished size 0.05x160x205",C-Dry-pattern-bench 011
+C0599,EN AW-6082-T6,plate,2,50,50,1,0.013,"sawn to size, 0/+0.5",H-Turning 006
+C0600,EN AW-6082-T6,plate,2,76,350,1,0.144,"sawn to size, 0/+0.5",N20 013
+C0601,EN AW-6082-T6,plate,2,95,98,4,0.201,"sawn to size, 0/+0.5",N06 004/16; N06 004/17; N06 005/32; N06 005/33
+C0602,EN AW-6082-T6,plate,2,98,120,4,0.254,"sawn to size, 0/+0.5",N06 004/14; N06 004/15; N06 005/30; N06 005/31
+C0603,EN AW-6082-T6,plate,2.5,60,77,1,0.031,"sawn to size, 0/+0.5, finished size 2x60x77",bracket J303
+C0604,EN AW-6082-T6,plate,2.5,99,120,2,0.16,"sawn to size, 0/+0.5",N06 004/13; N06 005/29
+C0605,EN AW-6082-T6,plate,3,14,16,1,0.002,"sawn to size, 0/+0.5",bracket J207
+C0606,EN AW-6082-T6,plate,3,16,20,1,0.003,"sawn to size, 0/+0.5",C-Offline-controls 016
+C0607,EN AW-6082-T6,plate,3,32,41,4,0.043,"sawn to size, 0/+0.5",A-Lead-comb 030; A-Lead-comb 031; E-Harness 024; E-Harness 025
+C0608,EN AW-6082-T6,plate,3,242,502,24,23.616,"sawn to size, 0/+0.5",Frame 001; Frame 002; Frame 003; Frame 004; Frame 005; Frame 006; Frame 007; Frame 008; Frame 009; Frame 010; Frame 011; Frame 012; Frame 013; Frame 014; Frame 015; Frame 016; Frame 017; Frame 018; Frame 019; Frame 020; Frame 021; Frame 022; Frame 023; Frame 024
+C0609,EN AW-6082-T6,plate,4,47.5,60,2,0.062,"sawn to size, 0/+0.5, finished size 4x48x60",bracket J462; bracket J463
+C0610,EN AW-6082-T6,plate,4,80,100,1,0.086,"sawn to size, 0/+0.5",feeds_N16_projector_lid
+C0611,EN AW-6082-T6,plate,4,102,150,1,0.165,"sawn to size, 0/+0.5",N05 041
+C0612,EN AW-6082-T6,plate,5,50,70,1,0.047,"sawn to size, 0/+0.5",N20 032
+C0613,EN AW-6082-T6,plate,5,78,130,2,0.274,"sawn to size, 0/+0.5",feeds_N07_F12_a_cheek; feeds_N07_F12_b_cheek
+C0614,EN AW-6082-T6,plate,5,80,230,2,0.497,"sawn to size, 0/+0.5",N13 003; N13 005
+C0615,EN AW-6082-T6,plate,5,96,100,1,0.13,"sawn to size, 0/+0.5",N01 050
+C0616,EN AW-6082-T6,plate,5,250,850,1,2.869,"sawn to size, 0/+0.5",N17 001
+C0617,EN AW-6082-T6,plate,5,375,490,1,2.481,"sawn to size, 0/+0.5",H-Mill-drill 002/2
+C0618,EN AW-6082-T6,plate,6,23,30,1,0.011,"sawn to size, 0/+0.5",feeds_N17_X1_head
+C0619,EN AW-6082-T6,plate,6,55,82,1,0.073,"sawn to size, 0/+0.5, finished size 6x55x82",bracket J109
+C0620,EN AW-6082-T6,plate,6,56,74,1,0.067,"sawn to size, 0/+0.5",feeds_E-Conversion_Y1_idler_plate
+C0621,EN AW-6082-T6,plate,6,68,186,1,0.205,"sawn to size, 0/+0.5",N14 015
+C0622,EN AW-6082-T6,plate,6,74,91,1,0.109,"sawn to size, 0/+0.5",feeds_E-Conversion_Y1_motor_plate
+C0623,EN AW-6082-T6,plate,6,105,330,1,0.561,"sawn to size, 0/+0.5",L-Lot-gate 008
+C0624,EN AW-6082-T6,plate,6,120,335,1,0.651,"sawn to size, 0/+0.5",L-Dispatch-station 012
+C0625,EN AW-6082-T6,plate,6,140,280,1,0.635,"sawn to size, 0/+0.5",N13 002
+C0626,EN AW-6082-T6,plate,6,170,212,1,0.584,"sawn to size, 0/+0.5",N03 003
+C0627,EN AW-6082-T6,plate,6,300,760,1,3.694,"sawn to size, 0/+0.5",N12 005
+C0628,EN AW-6082-T6,plate,6,393,580,1,3.693,"sawn to size, 0/+0.5",H-Polymer 001/6
+C0629,EN AW-6082-T6,plate,8,14,19,2,0.011,"sawn to size, 0/+0.5",A-Regrip-cradle 042; A-Regrip-cradle 043
+C0630,EN AW-6082-T6,plate,8,14,20,8,0.048,"sawn to size, 0/+0.5",H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp; H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp_2; H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp; H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp_2; N03_Z2_brakedZ_second_stage_belt_clamp; N03_Z2_brakedZ_second_stage_belt_clamp_2; N07_Y2_Y_servo_rail_second_stage_belt_clamp; N07_Y2_Y_servo_rail_second_stage_belt_clamp_2
+C0631,EN AW-6082-T6,plate,8,16,18,1,0.006,"sawn to size, 0/+0.5, finished size 7x16x18",C-Dry-pattern-bench 033
+C0632,EN AW-6082-T6,plate,8,16,20,2,0.014,"sawn to size, 0/+0.5, finished size 7x16x20",N20_Z3_Lift_slide-1_housing; N20_Z3_Lift_slide1_housing
+C0633,EN AW-6082-T6,plate,8,23,24,1,0.012,"sawn to size, 0/+0.5",H-Finishing 011
+C0634,EN AW-6082-T6,plate,8,28,36,1,0.022,"sawn to size, 0/+0.5",holder H134
+C0635,EN AW-6082-T6,plate,8,36,36.5,1,0.028,"sawn to size, 0/+0.5",feeds_N19_F8_block
+C0636,EN AW-6082-T6,plate,8,45,46,2,0.089,"sawn to size, 0/+0.5",N01 071; N01 074
+C0637,EN AW-6082-T6,plate,8,54,56,2,0.131,"sawn to size, 0/+0.5",feeds_N20_Y2_a_motor_plate; feeds_N20_Y2_b_motor_plate
+C0638,EN AW-6082-T6,plate,8,60,60,1,0.078,"sawn to size, 0/+0.5",N05 046
+C0639,EN AW-6082-T6,plate,8,60,68,2,0.176,"sawn to size, 0/+0.5",N11 022; bracket J420
+C0640,EN AW-6082-T6,plate,8,60,80,1,0.104,"sawn to size, 0/+0.5",feeds_N18_X1_motor_plate
+C0641,EN AW-6082-T6,plate,8,66,280,1,0.399,"sawn to size, 0/+0.5",L-Dispatch-station 021
+C0642,EN AW-6082-T6,plate,8,70,388,2,1.173,"sawn to size, 0/+0.5",H-Mill-drill 027; H-Mill-drill 028
+C0643,EN AW-6082-T6,plate,8,80,196,1,0.339,"sawn to size, 0/+0.5",C-Offline-controls 022
+C0644,EN AW-6082-T6,plate,8,82,210,2,0.744,"sawn to size, 0/+0.5",N18 012; N18 013
+C0645,EN AW-6082-T6,plate,8,89,590,1,1.134,"sawn to size, 0/+0.5, finished size 7x89x590",N16 027/1b
+C0646,EN AW-6082-T6,plate,8,110,110,1,0.261,"sawn to size, 0/+0.5",units_E-Winder_F11_plate
+C0647,EN AW-6082-T6,plate,8,114,140,1,0.345,"sawn to size, 0/+0.5",N03 017
+C0648,EN AW-6082-T6,plate,8,120,120,1,0.311,"sawn to size, 0/+0.5",E-Winder 008
+C0649,EN AW-6082-T6,plate,8,156,200,1,0.674,"sawn to size, 0/+0.5",N17 014
+C0650,EN AW-6082-T6,plate,8,173,572.2,1,2.138,"sawn to size, 0/+0.5, finished size 7x173x572.25",N16 027/1c
+C0651,EN AW-6082-T6,plate,8,200,480,2,4.147,"sawn to size, 0/+0.5",N01 032; N18 025
+C0652,EN AW-6082-T6,plate,8,230,490,32,77.898,"sawn to size, 0/+0.5",N02 001
+C0653,EN AW-6082-T6,plate,8,320,540,1,3.732,"sawn to size, 0/+0.5",N16 044
+C0654,EN AW-6082-T6,plate,8,360,460,1,3.577,"sawn to size, 0/+0.5, finished size 7x360x460",S-Utility-witness 001
+C0655,EN AW-6082-T6,plate,8,500,760,1,8.208,"sawn to size, 0/+0.5, finished size 7x500x760",L-Issue-rack 001
+C0656,EN AW-6082-T6,plate,8,540,620,1,7.232,"sawn to size, 0/+0.5",N18 001
+C0657,EN AW-6082-T6,plate,8,570,810,1,9.973,"sawn to size, 0/+0.5",N07 001
+C0658,EN AW-6082-T6,plate,8,600,640,1,8.294,"sawn to size, 0/+0.5",C-Passive-scanner 001
+C0659,EN AW-6082-T6,plate,8,600,760,1,9.85,"sawn to size, 0/+0.5",N04 001
+C0660,EN AW-6082-T6,plate,8,600,880,1,11.405,"sawn to size, 0/+0.5",N08 001
+C0661,EN AW-6082-T6,plate,8,620,1055,1,14.129,"sawn to size, 0/+0.5",N18 002
+C0662,EN AW-6082-T6,plate,10,12,15,2,0.01,"sawn to size, 0/+0.5",N20 001; N20 002
+C0663,EN AW-6082-T6,plate,10,22,25,14,0.208,"sawn to size, 0/+0.5, finished size 6x22x25, more to hold it, faced off last",feeds_belt_clamp_toothed_plate
+C0664,EN AW-6082-T6,plate,10,22,28,1,0.017,"sawn to size, 0/+0.5, finished size 10x20x22, more to hold it, faced off last",H-Finger-jig_Y4_servo_rail_housing
+C0665,EN AW-6082-T6,plate,10,27,28,1,0.02,"sawn to size, 0/+0.5, finished size 9x27x28, more to hold it, faced off last",bracket J404
+C0666,EN AW-6082-T6,plate,10,28,28,1,0.021,"sawn to size, 0/+0.5, finished size 9.6x28x28, more to hold it, faced off last",feeds_A-Datum-press_cell_seat_housing
+C0667,EN AW-6082-T6,plate,10,28,40,1,0.03,"sawn to size, 0/+0.5",holder H169
+C0668,EN AW-6082-T6,plate,10,31,31,22,0.571,"sawn to size, 0/+0.5",A-Lead-comb_Y1_-1_Y_drive_free_block; A-Lead-comb_Y1_1_Y_drive_free_block; C-Dry-pattern-bench_X1_linear_stage_free_block; C-Forge-verification_Y2_Y_servo_-145_free_block; C-Forge-verification_Y2_Y_servo_115_free_block; C-Offline-controls_Y1_Brake_belt_axis1_free_block; C-Offline-controls_Z2_Braked_vertical_guide_free_block; E-Drive_Y1_Brake_screw_stage_free_block; E-Harness_Y1_-1telescopic_servo_free_block; E-Harness_Y1_1telescopic_servo_free_block; H-Finishing_X1_X_screw_stage_free_block; H-Mill-drill_X1_X_servo_way-1_free_block; H-Mill-drill_X1_X_servo_way1_free_block; N01_X2_jaw_drive-1_free_block; N01_X3_jaw_drive1_free_block; N01_Y5_linear_motor-1_free_block; N01_Y5_linear_motor1_free_block; N06_Z3_Lift_screw-1_free_block; N06_Z3_Lift_screw1_free_block; N16_Y4_Print_rail_free_block; N19_Z3_Cascade_1_0_free_block; N19_Z4_Cascade_0_0_free_block
+C0669,EN AW-6082-T6,plate,10,31,34,2,0.057,"sawn to size, 0/+0.5",feeds_N20_Y2_a_lift_block; feeds_N20_Y2_b_lift_block
+C0670,EN AW-6082-T6,plate,10,34,34,4,0.125,"sawn to size, 0/+0.5",N01 057; N01 058; N01 065; N01 066
+C0671,EN AW-6082-T6,plate,10,40,40,5,0.216,"sawn to size, 0/+0.5",A-Datum-press_Y2_Linear_motor_free_block; N04_Y3_encoded_belt_brake_free_block; N15_Y2_belt_axis_free_block; N16_X1_X_drive_L_free_block; N16_X1_X_drive_R_free_block
+C0672,EN AW-6082-T6,plate,10,40,52,2,0.112,"sawn to size, 0/+0.5, finished size 8.5x40x52, more to hold it, faced off last",N01 061; N01 069
+C0673,EN AW-6082-T6,plate,10,50,50,1,0.068,"sawn to size, 0/+0.5",H-Turning 004
+C0674,EN AW-6082-T6,plate,10,50,55,2,0.148,"sawn to size, 0/+0.5",N10 013; N10 014
+C0675,EN AW-6082-T6,plate,10,50,70,1,0.095,"sawn to size, 0/+0.5",holder H043
+C0676,EN AW-6082-T6,plate,10,58,86,1,0.135,"sawn to size, 0/+0.5",A-Service-holder 031
+C0677,EN AW-6082-T6,plate,10,62,68,2,0.228,"sawn to size, 0/+0.5",feeds_N07_press_a_motor_plate; feeds_N07_press_b_motor_plate
+C0678,EN AW-6082-T6,plate,10,70,200,2,0.756,"sawn to size, 0/+0.5",N16 027/A21; N16 027/A23
+C0679,EN AW-6082-T6,plate,10,72,80,1,0.156,"sawn to size, 0/+0.5",S-Dry-exchange 003
+C0680,EN AW-6082-T6,plate,10,80,115,2,0.497,"sawn to size, 0/+0.5",holder H145; holder H146
+C0681,EN AW-6082-T6,plate,10,90,520,1,1.264,"sawn to size, 0/+0.5",H-Assembly-jig 035
+C0682,EN AW-6082-T6,plate,10,94,182,4,1.848,"sawn to size, 0/+0.5",S-Dry-exchange 016; S-Dry-exchange 018; S-Dry-exchange 019; S-Dry-exchange 021
+C0683,EN AW-6082-T6,plate,10,94,184,2,0.934,"sawn to size, 0/+0.5",S-Dry-exchange 017; S-Dry-exchange 020
+C0684,EN AW-6082-T6,plate,10,100,100,1,0.27,"sawn to size, 0/+0.5",N01 049
+C0685,EN AW-6082-T6,plate,10,100,160,1,0.432,"sawn to size, 0/+0.5",feeds_E-Conversion_Y1_truck
+C0686,EN AW-6082-T6,plate,10,100,388,1,1.048,"sawn to size, 0/+0.5",H-Mill-drill 029
+C0687,EN AW-6082-T6,plate,10,100,390,1,1.053,"sawn to size, 0/+0.5",H-Datum-fixture 024
+C0688,EN AW-6082-T6,plate,10,104,120,1,0.337,"sawn to size, 0/+0.5",N16 006
+C0689,EN AW-6082-T6,plate,10,106,580,1,1.66,"sawn to size, 0/+0.5",S-Dry-exchange 001/4
+C0690,EN AW-6082-T6,plate,10,109,580,1,1.707,"sawn to size, 0/+0.5",S-Dry-exchange 001/8
+C0691,EN AW-6082-T6,plate,10,120,160,2,1.037,"sawn to size, 0/+0.5",H-Finishing 006; N06 012
+C0692,EN AW-6082-T6,plate,10,130,200,2,1.404,"sawn to size, 0/+0.5",N16 027/A20; N16 027/A22
+C0693,EN AW-6082-T6,plate,10,160,216,1,0.933,"sawn to size, 0/+0.5",E-Drive 009
+C0694,EN AW-6082-T6,plate,10,160,240,1,1.037,"sawn to size, 0/+0.5",S-Reference-witness 012
+C0695,EN AW-6082-T6,plate,10,166,204,1,0.914,"sawn to size, 0/+0.5, finished size 9x166x204",H-Finishing 002
+C0696,EN AW-6082-T6,plate,10,170,220,1,1.01,"sawn to size, 0/+0.5",H-Finger-jig 001
+C0697,EN AW-6082-T6,plate,10,182,232,1,1.14,"sawn to size, 0/+0.5",H-Finger-jig 030
+C0698,EN AW-6082-T6,plate,10,184,338,1,1.679,"sawn to size, 0/+0.5, finished size 9x184x338",L-Dispatch-station 001/1
+C0699,EN AW-6082-T6,plate,10,190,210,1,1.077,"sawn to size, 0/+0.5",C-Dry-pattern-bench 007
+C0700,EN AW-6082-T6,plate,10,192,520,1,2.696,"sawn to size, 0/+0.5",feeds_N17_scale_deck
+C0701,EN AW-6082-T6,plate,10,196,565,1,2.99,"sawn to size, 0/+0.5",L-Dispatch-station 022
+C0702,EN AW-6082-T6,plate,10,220,400,1,2.376,"sawn to size, 0/+0.5, finished size 9x220x400",L-Lot-gate 001/1
+C0703,EN AW-6082-T6,plate,10,232,757,1,4.742,"sawn to size, 0/+0.5",A-Service-holder 035
+C0704,EN AW-6082-T6,plate,10,236,632,1,4.027,"sawn to size, 0/+0.5",L-Lot-gate 017
+C0705,EN AW-6082-T6,plate,10,242,502,56,183.684,"sawn to size, 0/+0.5",N02 029; Frame 793; Frame 794; Frame 795; Frame 796; Frame 797; Frame 798; Frame 799; Frame 800; Frame 801; Frame 802; Frame 803; Frame 804; Frame 805; Frame 806; Frame 807; Frame 808; Frame 809; Frame 810; Frame 811; Frame 812; Frame 813; Frame 814; Frame 815; Frame 816
+C0706,EN AW-6082-T6,plate,10,242,1602,1,10.467,"sawn to size, 0/+0.5",N05 040
+C0707,EN AW-6082-T6,plate,10,252,678,1,4.613,"sawn to size, 0/+0.5",E-Rotary 039
+C0708,EN AW-6082-T6,plate,10,260,638,1,4.479,"sawn to size, 0/+0.5",E-Metrology 025
+C0709,EN AW-6082-T6,plate,10,262,862,1,6.098,"sawn to size, 0/+0.5",N17 024
+C0710,EN AW-6082-T6,plate,10,272,492,1,3.613,"sawn to size, 0/+0.5",S-Reference-witness 029
+C0711,EN AW-6082-T6,plate,10,282,292,1,2.223,"sawn to size, 0/+0.5",C-Receiver-adapter 025
+C0712,EN AW-6082-T6,plate,10,282,362,1,2.756,"sawn to size, 0/+0.5",H-Turning 025
+C0713,EN AW-6082-T6,plate,10,303,580,1,4.745,"sawn to size, 0/+0.5",E-Conversion 034
+C0714,EN AW-6082-T6,plate,10,312,468,1,3.942,"sawn to size, 0/+0.5",E-Linear 023
+C0715,EN AW-6082-T6,plate,10,312,846,1,7.127,"sawn to size, 0/+0.5",N12 032
+C0716,EN AW-6082-T6,plate,10,332,712,1,6.382,"sawn to size, 0/+0.5",E-Distribution 054
+C0717,EN AW-6082-T6,plate,10,340,420,1,3.856,"sawn to size, 0/+0.5",A-Lead-comb 001
+C0718,EN AW-6082-T6,plate,10,340,440,1,4.039,"sawn to size, 0/+0.5",E-Harness 001
+C0719,EN AW-6082-T6,plate,10,342,352,1,3.25,"sawn to size, 0/+0.5",C-Forge-verification 029
+C0720,EN AW-6082-T6,plate,10,350,440,1,4.158,"sawn to size, 0/+0.5, finished size 9.5x350x440",C-Dry-pattern-bench 001/1
+C0721,EN AW-6082-T6,plate,10,352,799.5,1,7.598,"sawn to size, 0/+0.5",N10 027
+C0722,EN AW-6082-T6,plate,10,362,452,1,4.418,"sawn to size, 0/+0.5",C-Dry-pattern-bench 032
+C0723,EN AW-6082-T6,plate,10,377,432,1,4.397,"sawn to size, 0/+0.5",N11 024
+C0724,EN AW-6082-T6,plate,10,392,517,1,5.472,"sawn to size, 0/+0.5",A-Datum-press 027
+C0725,EN AW-6082-T6,plate,10,392,532,1,5.631,"sawn to size, 0/+0.5",C-Offline-controls 026
+C0726,EN AW-6082-T6,plate,10,393,580,1,6.154,"sawn to size, 0/+0.5, finished size 9.5x393x580",H-Polymer 001/17
+C0727,EN AW-6082-T6,plate,10,402,770,1,8.358,"sawn to size, 0/+0.5",H-Finishing 018
+C0728,EN AW-6082-T6,plate,10,412,609,1,6.775,"sawn to size, 0/+0.5",N15 039
+C0729,EN AW-6082-T6,plate,10,422,812,1,9.252,"sawn to size, 0/+0.5",H-Form-press 037
+C0730,EN AW-6082-T6,plate,10,432,574,1,6.695,"sawn to size, 0/+0.5",A-Lead-comb 036
+C0731,EN AW-6082-T6,plate,10,432,612,1,7.138,"sawn to size, 0/+0.5",S-Service-cassette 024
+C0732,EN AW-6082-T6,plate,10,432,732,1,8.538,"sawn to size, 0/+0.5",E-Storage 028
+C0733,EN AW-6082-T6,plate,10,432,799,1,9.32,"sawn to size, 0/+0.5",A-Regrip-cradle 032
+C0734,EN AW-6082-T6,plate,10,440,580,1,6.89,"sawn to size, 0/+0.5, finished size 9x440x580",S-Dry-exchange 001/1
+C0735,EN AW-6082-T6,plate,10,452,517,1,6.309,"sawn to size, 0/+0.5",E-Harness 030
+C0736,EN AW-6082-T6,plate,10,452,592,1,7.225,"sawn to size, 0/+0.5",S-Dry-exchange 030
+C0737,EN AW-6082-T6,plate,10,460,500,1,6.21,"sawn to size, 0/+0.5",E-Drive 001
+C0738,EN AW-6082-T6,plate,10,460,560,1,6.955,"sawn to size, 0/+0.5",E-Winder 001
+C0739,EN AW-6082-T6,plate,10,462,612,1,7.634,"sawn to size, 0/+0.5",N03 028
+C0740,EN AW-6082-T6,plate,10,470,600,1,7.614,"sawn to size, 0/+0.5",N06 001
+C0741,EN AW-6082-T6,plate,10,472,512,1,6.525,"sawn to size, 0/+0.5",E-Drive 026
+C0742,EN AW-6082-T6,plate,10,472,572,1,7.29,"sawn to size, 0/+0.5",E-Winder 031
+C0743,EN AW-6082-T6,plate,10,472,577,1,7.353,"sawn to size, 0/+0.5",S-Utility-witness 033
+C0744,EN AW-6082-T6,plate,10,482,532,1,6.923,"sawn to size, 0/+0.5",H-Datum-fixture 030
+C0745,EN AW-6082-T6,plate,10,482,807,1,10.502,"sawn to size, 0/+0.5",N06 023
+C0746,EN AW-6082-T6,plate,10,490,640,1,8.467,"sawn to size, 0/+0.5",H-Assembly-jig 001
+C0747,EN AW-6082-T6,plate,10,502,652,1,8.837,"sawn to size, 0/+0.5",H-Assembly-jig 034
+C0748,EN AW-6082-T6,plate,10,512,772,1,10.672,"sawn to size, 0/+0.5",L-Issue-rack 021
+C0749,EN AW-6082-T6,plate,10,512,809.5,1,11.191,"sawn to size, 0/+0.5",C-Board-production 022
+C0750,EN AW-6082-T6,plate,10,536,618,1,8.944,"sawn to size, 0/+0.5",N20 023
+C0751,EN AW-6082-T6,plate,10,578,590,1,9.208,"sawn to size, 0/+0.5, finished size 8.5x578x590",N16 027/1a
+C0752,EN AW-6082-T6,plate,10,580,610,1,9.553,"sawn to size, 0/+0.5, finished size 9.5x580x610",H-Polymer 001/1
+C0753,EN AW-6082-T6,plate,10,585,822,1,12.983,"sawn to size, 0/+0.5",N07 041
+C0754,EN AW-6082-T6,plate,10,592,622,1,9.942,"sawn to size, 0/+0.5",H-Polymer 028
+C0755,EN AW-6082-T6,plate,10,592,912,1,14.577,"sawn to size, 0/+0.5",H-Mill-drill 030
+C0756,EN AW-6082-T6,plate,10,597,722,1,11.638,"sawn to size, 0/+0.5",N19 036
+C0757,EN AW-6082-T6,plate,10,600,640,1,10.368,"sawn to size, 0/+0.5, finished size 9.5x600x640",N09 001/1
+C0758,EN AW-6082-T6,plate,10,602,712,1,11.573,"sawn to size, 0/+0.5",H-Stock-saw 027
+C0759,EN AW-6082-T6,plate,10,612,772,1,12.757,"sawn to size, 0/+0.5",N04 030
+C0760,EN AW-6082-T6,plate,10,617,702,1,11.695,"sawn to size, 0/+0.5",L-Recovery-bench 028
+C0761,EN AW-6082-T6,plate,10,620,920,1,15.401,"sawn to size, 0/+0.5",N13 001
+C0762,EN AW-6082-T6,plate,10,632,932,1,15.904,"sawn to size, 0/+0.5",N13 033
+C0763,EN AW-6082-T6,plate,10,652,819.5,2,28.853,"sawn to size, 0/+0.5",C-Passive-scanner 036; N09 038
+C0764,EN AW-6082-T6,plate,10,812,888,1,19.469,"sawn to size, 0/+0.5",N14 030
+C0765,EN AW-6082-T6,plate,10,814.5,852,1,18.737,"sawn to size, 0/+0.5",N16 035
+C0766,EN AW-6082-T6,plate,10,819.5,892,1,19.737,"sawn to size, 0/+0.5",N08 055
+C0767,EN AW-6082-T6,plate,10,1097,1216,1,36.017,"sawn to size, 0/+0.5",N01 035
+C0768,EN AW-6082-T6,plate,10,1601,2147,1,92.808,"sawn to size, 0/+0.5",N18 056
+C0769,EN AW-6082-T6,plate,12,18,20,2,0.023,"sawn to size, 0/+0.5, finished size 7.6x18x20, more to hold it, faced off last",feeds_N20_Y2_a_belt_clamp; feeds_N20_Y2_b_belt_clamp
+C0770,EN AW-6082-T6,plate,12,18,22,4,0.051,"sawn to size, 0/+0.5",L-Lot-gate 018; L-Lot-gate 019; L-Lot-gate 020; L-Lot-gate 021
+C0771,EN AW-6082-T6,plate,12,23.2,30,1,0.023,"sawn to size, 0/+0.5, finished size 5.4x23.2x30, more to hold it, faced off last",feeds_N17_X1_belt_clamp
+C0772,EN AW-6082-T6,plate,12,24,26,1,0.02,"sawn to size, 0/+0.5, finished size 6.4x24x26, more to hold it, faced off last",feeds_N17_X1_roof_clamp
+C0773,EN AW-6082-T6,plate,12,28,36,32,1.045,"sawn to size, 0/+0.5",N02 016
+C0774,EN AW-6082-T6,plate,12,30,40,1,0.039,"sawn to size, 0/+0.5",N04 031
+C0775,EN AW-6082-T6,plate,12,32,44,32,1.46,"sawn to size, 0/+0.5",N02 002
+C0776,EN AW-6082-T6,plate,12,40,44.5,1,0.058,"sawn to size, 0/+0.5, finished size 10.6x40x44.5, more to hold it, faced off last",feeds_E-Conversion_Y1_arm
+C0777,EN AW-6082-T6,plate,12,40,50,1,0.065,"sawn to size, 0/+0.5",units_H-Mill-drill_R5_lug
+C0778,EN AW-6082-T6,plate,12,46,60,1,0.089,"sawn to size, 0/+0.5",E-Conversion 022
+C0779,EN AW-6082-T6,plate,12,60,74,1,0.144,"sawn to size, 0/+0.5",E-Conversion 032
+C0780,EN AW-6082-T6,plate,12,60,79,2,0.307,"sawn to size, 0/+0.5",N01 072; N01 075
+C0781,EN AW-6082-T6,plate,12,64,70,1,0.145,"sawn to size, 0/+0.5",H-Assembly-jig 032
+C0782,EN AW-6082-T6,plate,12,80,260,2,1.348,"sawn to size, 0/+0.5, finished size 11x80x260, more to hold it, faced off last",N13 004; N13 011
+C0783,EN AW-6082-T6,plate,12,81,96,4,1.008,"sawn to size, 0/+0.5",N01 054; N01 055; N01 062; N01 063
+C0784,EN AW-6082-T6,plate,12,94,162,2,0.987,"sawn to size, 0/+0.5",S-Dry-exchange 022; S-Dry-exchange 023
+C0785,EN AW-6082-T6,plate,12,100,100,1,0.324,"sawn to size, 0/+0.5",N01 052
+C0786,EN AW-6082-T6,plate,12,130,200,1,0.842,"sawn to size, 0/+0.5",N11 010
+C0787,EN AW-6082-T6,plate,12,130,236,1,0.994,"sawn to size, 0/+0.5",N11 026
+C0788,EN AW-6082-T6,plate,12,140,240,1,1.089,"sawn to size, 0/+0.5",S-Reference-witness 016
+C0789,EN AW-6082-T6,plate,12,144,159,1,0.742,"sawn to size, 0/+0.5",S-Utility-witness 021
+C0790,EN AW-6082-T6,plate,12,148,150,2,1.439,"sawn to size, 0/+0.5",N01 033; N01 034
+C0791,EN AW-6082-T6,plate,12,168,430,1,2.341,"sawn to size, 0/+0.5",H-Mill-drill 005
+C0792,EN AW-6082-T6,plate,12,200,420,1,2.722,"sawn to size, 0/+0.5",N05 001
+C0793,EN AW-6082-T6,plate,12,220,305,1,2.174,"sawn to size, 0/+0.5",E-Conversion 001/5
+C0794,EN AW-6082-T6,plate,12,220,440,1,3.136,"sawn to size, 0/+0.5, finished size 11.5x220x440",A-Service-holder 009/1
+C0795,EN AW-6082-T6,plate,12,230,1170,1,8.719,"sawn to size, 0/+0.5",N05 039
+C0796,EN AW-6082-T6,plate,12,244,580,2,9.17,"sawn to size, 0/+0.5",N18 049; N18 050
+C0797,EN AW-6082-T6,plate,12,270,280,1,2.449,"sawn to size, 0/+0.5, finished size 11x270x280",C-Receiver-adapter 001/1
+C0798,EN AW-6082-T6,plate,12,280,300,1,2.722,"sawn to size, 0/+0.5, finished size 11x280x300",E-Linear 001/1
+C0799,EN AW-6082-T6,plate,12,320,530,1,5.495,"sawn to size, 0/+0.5, finished size 11.5x320x530",E-Distribution 001/1
+C0800,EN AW-6082-T6,plate,12,330,340,1,3.635,"sawn to size, 0/+0.5",C-Forge-verification 001
+C0801,EN AW-6082-T6,plate,12,380,520,1,6.402,"sawn to size, 0/+0.5, finished size 11x380x520",C-Offline-controls 001/1
+C0802,EN AW-6082-T6,plate,12,390,540,1,6.823,"sawn to size, 0/+0.5, finished size 11.5x390x540",H-Finishing 001/1
+C0803,EN AW-6082-T6,plate,12,420,580,1,7.893,"sawn to size, 0/+0.5, finished size 11.5x420x580",A-Regrip-cradle 001/1
+C0804,EN AW-6082-T6,plate,12,420,600,1,8.165,"sawn to size, 0/+0.5, finished size 11x420x600",S-Service-cassette 001/1
+C0805,EN AW-6082-T6,plate,12,500,580,1,9.396,"sawn to size, 0/+0.5, finished size 11.5x500x580",C-Board-production 001/1
+C0806,EN AW-6082-T6,plate,12,510,700,1,11.567,"sawn to size, 0/+0.5, finished size 11.5x510x700",H-Stock-saw 001/1
+C0807,EN AW-6082-T6,plate,12,580,900,1,16.913,"sawn to size, 0/+0.5",H-Mill-drill 001
+C0808,EN AW-6082-T6,plate,12,600,690,1,13.414,"sawn to size, 0/+0.5, finished size 11x600x690",L-Recovery-bench 001/1
+C0809,EN AW-6082-T6,plate,15,16,20,1,0.013,"sawn to size, 0/+0.5, finished size 14x16x20, more to hold it, faced off last",bracket J459
+C0810,EN AW-6082-T6,plate,15,16,24,1,0.016,"sawn to size, 0/+0.5",E-Winder_Y5_Shear_body_housing
+C0811,EN AW-6082-T6,plate,15,18,26,4,0.076,"sawn to size, 0/+0.5, finished size 10x14x26, more to hold it, faced off last",holder H019; holder H020; holder H021; holder H022
+C0812,EN AW-6082-T6,plate,15,20,20,4,0.065,"sawn to size, 0/+0.5, finished size 15x20x20, more to hold it, faced off last",holder H060; holder H194; holder H195; holder H196
+C0813,EN AW-6082-T6,plate,15,20,28,2,0.045,"sawn to size, 0/+0.5, finished size 12.4x20x28, more to hold it, faced off last",feeds_N17_F5_a_foot_3; feeds_N17_F5_b_foot_1
+C0814,EN AW-6082-T6,plate,15,34,50.8,1,0.07,"sawn to size, 0/+0.5, finished size 7x34x51, more to hold it, faced off last",bracket J366
+C0815,EN AW-6082-T6,plate,15,35.5,40,2,0.115,"sawn to size, 0/+0.5, finished size 13x35.5x40, more to hold it, faced off last",N06_X1_Closing_slide-1_arm; N06_X1_Closing_slide1_arm
+C0816,EN AW-6082-T6,plate,15,40,41,1,0.066,"sawn to size, 0/+0.5",E-Winder 014
+C0817,EN AW-6082-T6,plate,15,40,52,1,0.084,"sawn to size, 0/+0.5",units_E-Winder_R9_block
+C0818,EN AW-6082-T6,plate,15,43,46,2,0.16,"sawn to size, 0/+0.5, finished size 6x43x46, more to hold it, faced off last",feeds_N08_F6_cheek_left; feeds_N08_F6_cheek_right
+C0819,EN AW-6082-T6,plate,15,44,52,1,0.093,"sawn to size, 0/+0.5, finished size 13x44x52",N20 003/30
+C0820,EN AW-6082-T6,plate,15,45,54,2,0.197,"sawn to size, 0/+0.5",N06_X1_Closing_slide-1_housing; N06_X1_Closing_slide1_housing
+C0821,EN AW-6082-T6,plate,15,64,68,1,0.176,"sawn to size, 0/+0.5, finished size 14x64x68, more to hold it, faced off last",H-Assembly-jig 021
+C0822,EN AW-6082-T6,plate,15,70,221.6,10,6.282,"sawn to size, 0/+0.5, finished size 5.6x70x221.6, more to hold it, faced off last",feeds_N17_leaf_leaf
+C0823,EN AW-6082-T6,plate,15,80,380,1,1.231,"sawn to size, 0/+0.5, finished size 14x80x380, more to hold it, faced off last",A-Regrip-cradle 031
+C0824,EN AW-6082-T6,plate,15,82,98,1,0.325,"sawn to size, 0/+0.5, finished size 13x82x98",N16 047
+C0825,EN AW-6082-T6,plate,15,100,110,2,0.891,"sawn to size, 0/+0.5, finished size 14x100x110",N05 004; N05 005
+C0826,EN AW-6082-T6,plate,15,114,450,2,4.155,"sawn to size, 0/+0.5, finished size 14x114x450",N08 007; N08 008
+C0827,EN AW-6082-T6,plate,15,120,740,1,3.596,"sawn to size, 0/+0.5",N12 022
+C0828,EN AW-6082-T6,plate,15,136,320,1,1.763,"sawn to size, 0/+0.5, finished size 14x136x320",N05 009
+C0829,EN AW-6082-T6,plate,15,150,478,1,2.904,"sawn to size, 0/+0.5, finished size 14x150x478",H-Stock-saw 005
+C0830,EN AW-6082-T6,plate,15,160,192,1,1.244,"sawn to size, 0/+0.5, finished size 14.5x160x192",feeds_N08_F6_grooved_plate
+C0831,EN AW-6082-T6,plate,15,192,211,1,1.641,"sawn to size, 0/+0.5",N08 002
+C0832,EN AW-6082-T6,plate,15,205,210,2,3.487,"sawn to size, 0/+0.5, finished size 12.5x205x210",C-Dry-pattern-bench 001/4; C-Dry-pattern-bench 001/7
+C0833,EN AW-6082-T6,plate,15,250,850,1,8.606,"sawn to size, 0/+0.5, finished size 5x250x850, more to hold it, faced off last",N17 025
+C0834,EN AW-6082-T6,plate,15,260,480,1,5.054,"sawn to size, 0/+0.5, finished size 13.5x260x480",S-Reference-witness 001/1
+C0835,EN AW-6082-T6,plate,15,270,385,1,4.21,"sawn to size, 0/+0.5, finished size 13x270x385",E-Conversion 001/1
+C0836,EN AW-6082-T6,plate,15,340,550,1,7.574,"sawn to size, 0/+0.5, finished size 13x340x550",N10 001/1
+C0837,EN AW-6082-T6,plate,15,360,420,1,6.124,"sawn to size, 0/+0.5, finished size 13.5x360x420",N11 001/1
+C0838,EN AW-6082-T6,plate,15,380,505,1,7.772,"sawn to size, 0/+0.5, finished size 14x380x505",A-Datum-press 001
+C0839,EN AW-6082-T6,plate,15,400,560,1,9.072,"sawn to size, 0/+0.5, finished size 13x400x560",N15 001/1
+C0840,EN AW-6082-T6,plate,15,410,600,1,9.963,"sawn to size, 0/+0.5, finished size 13x410x600",H-Form-press 001/1
+C0841,EN AW-6082-T6,plate,15,420,530,1,9.015,"sawn to size, 0/+0.5, finished size 13x420x530",E-Storage 001/1
+C0842,EN AW-6082-T6,plate,15,450,600,1,10.935,"sawn to size, 0/+0.5, finished size 13x450x600",N03 001/1
+C0843,EN AW-6082-T6,plate,16,20,20,1,0.017,"sawn to size, 0/+0.5",H-Turning 007
+C0844,EN AW-6082-T6,plate,16,44,48,1,0.091,"sawn to size, 0/+0.5, finished size 14x44x48, more to hold it, faced off last",bracket J502
+C0845,EN AW-6082-T6,plate,16,56,76,1,0.184,"sawn to size, 0/+0.5",H-Assembly-jig 031
+C0846,EN AW-6082-T6,plate,16,61.5,165.5,1,0.44,"sawn to size, 0/+0.5, finished size 8x61.5x165.5, more to hold it, faced off last",units_H-Assembly-jig_R7_-25_plate
+C0847,EN AW-6082-T6,plate,16,70,84,1,0.254,"sawn to size, 0/+0.5, finished size 8x70x84, more to hold it, faced off last",units_C-Dry-pattern-bench_R4_plate
+C0848,EN AW-6082-T6,plate,16,72,144,1,0.448,"sawn to size, 0/+0.5",H-Finger-jig 004
+C0849,EN AW-6082-T6,plate,16,74,99,1,0.316,"sawn to size, 0/+0.5, finished size 8x74x99, more to hold it, faced off last",units_E-Drive_R2_plate
+C0850,EN AW-6082-T6,plate,16,76,86,1,0.282,"sawn to size, 0/+0.5",A-Datum-press 009
+C0851,EN AW-6082-T6,plate,16,80,240,2,1.659,"sawn to size, 0/+0.5",N14 009; N14 010
+C0852,EN AW-6082-T6,plate,16,80,480,1,1.659,"sawn to size, 0/+0.5",H-Assembly-jig 020
+C0853,EN AW-6082-T6,plate,16,82.7,101.2,1,0.362,"sawn to size, 0/+0.5, finished size 8x82.7x101.2, more to hold it, faced off last",units_H-Mill-drill_R5_plate
+C0854,EN AW-6082-T6,plate,16,90,132.7,1,0.516,"sawn to size, 0/+0.5, finished size 8x90x132.7, more to hold it, faced off last",units_E-Winder_R7_plate
+C0855,EN AW-6082-T6,plate,16,90,240,2,1.866,"sawn to size, 0/+0.5",S-Utility-witness 003; S-Utility-witness 004
+C0856,EN AW-6082-T6,plate,16,110,170,1,0.808,"sawn to size, 0/+0.5",A-Service-holder 010
+C0857,EN AW-6082-T6,plate,16,150,374,1,2.424,"sawn to size, 0/+0.5",H-Datum-fixture 012
+C0858,EN AW-6082-T6,plate,16,220,540,1,5.132,"sawn to size, 0/+0.5",N18 005
+C0859,EN AW-6082-T6,plate,16,240,480,1,4.977,"sawn to size, 0/+0.5, finished size 15.5x240x480",E-Rotary 001/1
+C0860,EN AW-6082-T6,plate,16,248,440,1,4.714,"sawn to size, 0/+0.5, finished size 15.5x248x440",E-Metrology 001/1
+C0861,EN AW-6082-T6,plate,16,270,350,1,4.082,"sawn to size, 0/+0.5",H-Turning 001/1
+C0862,EN AW-6082-T6,plate,20,18,22,2,0.043,"sawn to size, 0/+0.5, finished size 14x18x18, more to hold it, faced off last",own_N17_Z4_anchor_R; own_N17_Z4_anchor_L
+C0863,EN AW-6082-T6,plate,20,20,24,4,0.104,"sawn to size, 0/+0.5",N11 027; N11 028; N11 029; N11 030
+C0864,EN AW-6082-T6,plate,20,20,28,2,0.06,"sawn to size, 0/+0.5, finished size 16.9x20x28, more to hold it, faced off last",feeds_N17_F5_a_foot_2; feeds_N17_F5_b_foot_2
+C0865,EN AW-6082-T6,plate,20,20,28,2,0.06,"sawn to size, 0/+0.5, finished size 17.3x20x28, more to hold it, faced off last",feeds_N20_X1_a_leg_2; feeds_N20_X1_b_leg_1
+C0866,EN AW-6082-T6,plate,20,21.9,28,2,0.066,"sawn to size, 0/+0.5",feeds_N17_F5_a_foot_1; feeds_N17_F5_b_foot_3
+C0867,EN AW-6082-T6,plate,20,22,32,1,0.038,"sawn to size, 0/+0.5, finished size 14x17x32, more to hold it, faced off last",bracket J503
+C0868,EN AW-6082-T6,plate,20,24,32,1,0.041,"sawn to size, 0/+0.5, finished size 18x24x32, more to hold it, faced off last",bracket J290
+C0869,EN AW-6082-T6,plate,20,25,28,2,0.076,"sawn to size, 0/+0.5, finished size 20x20x28, more to hold it, faced off last",feeds_N20_X1_a_leg_1; feeds_N20_X1_b_leg_2
+C0870,EN AW-6082-T6,plate,20,28,28,15,0.635,"sawn to size, 0/+0.5",A-Datum-press_Z3_Brake_servo_press_fixed_block; A-Regrip-cradle_Z6_Z_braked_screw_fixed_block; C-Passive-scanner_Z2_Servo_wedge_liftL_fixed_block; C-Passive-scanner_Z2_Servo_wedge_liftR_fixed_block; C-Receiver-adapter_Z2_linear_forcer_fixed_block; E-Metrology_Z2_guided_Z_drive-46_fixed_block; E-Rotary_Z2_braked_Z_guide-40_fixed_block; H-Finishing_Z3_Braked_plunge_fixed_block; H-Form-press_Z2_Brake_cylinder_fixed_block; H-Mill-drill_X2_Clamp_drive_fixed_block; H-Mill-drill_Y3_Y_servo_way-1_fixed_block; H-Mill-drill_Z4_Braked_servo_Z_fixed_block; H-Turning_X1_Feed_motor_fixed_block; H-Turning_Z4_Guided_electric_lift_fixed_block; N04_Z7_probe_slide_fixed_block
+C0871,EN AW-6082-T6,plate,20,28.9,31,1,0.048,"sawn to size, 0/+0.5, finished size 20x24x29, more to hold it, faced off last",bracket J046
+C0872,EN AW-6082-T6,plate,20,29,42,1,0.066,"sawn to size, 0/+0.5",N09 047
+C0873,EN AW-6082-T6,plate,20,31,31,19,0.986,"sawn to size, 0/+0.5",A-Lead-comb_Y1_-1_Y_drive_fixed_block; A-Lead-comb_Y1_1_Y_drive_fixed_block; C-Board-production_Z3_Brake_lift_stage1_fixed_block; C-Dry-pattern-bench_X1_linear_stage_fixed_block; C-Forge-verification_Y2_Y_servo_-145_fixed_block; C-Forge-verification_Y2_Y_servo_115_fixed_block; C-Offline-controls_Z2_Braked_vertical_guide_fixed_block; E-Harness_Y1_-1telescopic_servo_fixed_block; E-Harness_Y1_1telescopic_servo_fixed_block; E-Linear_Z3_braked_Z_slide_fixed_block; H-Finishing_X1_X_screw_stage_fixed_block; H-Polymer_Z5_Z_screw_module_fixed_block; L-Issue-rack_Z3_braked_Z_track_fixed_block; N01_X2_jaw_drive-1_fixed_block; N06_Z3_Lift_screw-1_fixed_block; N06_Z3_Lift_screw1_fixed_block; N11_Z3_Z_servo_guide_fixed_block; N18_Z5_Origin_wedge-1_fixed_block; N18_Z5_Origin_wedge1_fixed_block
+C0874,EN AW-6082-T6,plate,20,32,32,1,0.055,"sawn to size, 0/+0.5, finished size 18x32x32, more to hold it, faced off last",bracket J362
+C0875,EN AW-6082-T6,plate,20,32,45,1,0.078,"sawn to size, 0/+0.5, finished size 20x24x45, more to hold it, faced off last",bracket J001
+C0876,EN AW-6082-T6,plate,20,34,45,2,0.165,"sawn to size, 0/+0.5, finished size 18x34x45",H-Finger-jig_X1_return_actuator-1_housing; H-Finger-jig_X2_return_actuator1_housing
+C0877,EN AW-6082-T6,plate,20,36,48,1,0.093,"sawn to size, 0/+0.5, finished size 17x36x48, more to hold it, faced off last",bracket J266
+C0878,EN AW-6082-T6,plate,20,38,44,1,0.09,"sawn to size, 0/+0.5, finished size 20x36x38, more to hold it, faced off last",bracket J050
+C0879,EN AW-6082-T6,plate,20,40,40,8,0.691,"sawn to size, 0/+0.5",A-Datum-press_Y2_Linear_motor_fixed_block; A-Service-holder_Z5_Z_electric_slide_fixed_block; C-Board-production_Z3_Brake_lift_stage-1_fixed_block; N04_Y3_encoded_belt_brake_fixed_block; N15_Y2_belt_axis_fixed_block; N16_X1_X_drive_L_fixed_block; N16_X1_X_drive_R_fixed_block; S-Service-cassette_Z3_BrakeLift_fixed_block
+C0880,EN AW-6082-T6,plate,20,40,43,2,0.186,"sawn to size, 0/+0.5, finished size 12x40x43, more to hold it, faced off last",bracket J504; bracket J438
+C0881,EN AW-6082-T6,plate,20,40,50,3,0.324,"sawn to size, 0/+0.5",C-Offline-controls 014; N12 023; N12 024
+C0882,EN AW-6082-T6,plate,20,40,56,1,0.121,"sawn to size, 0/+0.5, finished size 11x40x56, more to hold it, faced off last",H-Assembly-jig_X1_end_guide_housing
+C0883,EN AW-6082-T6,plate,20,40,60,1,0.13,"sawn to size, 0/+0.5, finished size 18x40x60, more to hold it, faced off last",L-Issue-rack 010
+C0884,EN AW-6082-T6,plate,20,60,60,4,0.778,"sawn to size, 0/+0.5",H-Datum-fixture_Z2_Brake_ram_gearhead_ring_2; N16_Z6_Lift_stage_L_gearhead_ring_13; N16_Z6_Lift_stage_R_gearhead_ring_14; Jigs J25
+C0885,EN AW-6082-T6,plate,20,60,87,1,0.282,"sawn to size, 0/+0.5",Jigs J01
+C0886,EN AW-6082-T6,plate,20,61.6,68,1,0.226,"sawn to size, 0/+0.5",bracket J131
+C0887,EN AW-6082-T6,plate,20,63,405,1,1.378,"sawn to size, 0/+0.5",Jigs J23
+C0888,EN AW-6082-T6,plate,20,66,407,1,1.451,"sawn to size, 0/+0.5",Jigs J22
+C0889,EN AW-6082-T6,plate,20,70,106,2,0.801,"sawn to size, 0/+0.5",H-Finger-jig 002; H-Finger-jig 003
+C0890,EN AW-6082-T6,plate,20,72,220,1,0.855,"sawn to size, 0/+0.5",H-Datum-fixture 027
+C0891,EN AW-6082-T6,plate,20,76,580,2,4.761,"sawn to size, 0/+0.5",N18 034; N18 036
+C0892,EN AW-6082-T6,plate,20,77,350,1,1.455,"sawn to size, 0/+0.5, finished size 10x64x350, more to hold it, faced off last",N20 008
+C0893,EN AW-6082-T6,plate,20,78,128,1,0.539,"sawn to size, 0/+0.5",C-Receiver-adapter 019
+C0894,EN AW-6082-T6,plate,20,80,501,1,2.164,"sawn to size, 0/+0.5",A-Datum-press 002
+C0895,EN AW-6082-T6,plate,20,82,365,2,3.232,"sawn to size, 0/+0.5, finished size 12x82x365, more to hold it, faced off last",feeds_N20_Y2_a_wall; feeds_N20_Y2_b_wall
+C0896,EN AW-6082-T6,plate,20,84,225,1,1.021,"sawn to size, 0/+0.5",N04 024
+C0897,EN AW-6082-T6,plate,20,89,240,1,1.153,"sawn to size, 0/+0.5",Jigs J04
+C0898,EN AW-6082-T6,plate,20,90,295,1,1.434,"sawn to size, 0/+0.5",E-Storage 027
+C0899,EN AW-6082-T6,plate,20,90,360,2,3.499,"sawn to size, 0/+0.5",E-Winder 002; E-Winder 003
+C0900,EN AW-6082-T6,plate,20,96,108,2,1.12,"sawn to size, 0/+0.5",S-Service-cassette 002; S-Service-cassette 003
+C0901,EN AW-6082-T6,plate,20,104,330,1,1.853,"sawn to size, 0/+0.5",Jigs J06
+C0902,EN AW-6082-T6,plate,20,106,240,1,1.374,"sawn to size, 0/+0.5",Jigs J05
+C0903,EN AW-6082-T6,plate,20,120,300,1,1.944,"sawn to size, 0/+0.5",S-Service-cassette 019
+C0904,EN AW-6082-T6,plate,20,120,360,1,2.333,"sawn to size, 0/+0.5",holder H112
+C0905,EN AW-6082-T6,plate,20,124,172,1,1.152,"sawn to size, 0/+0.5",Jigs J13
+C0906,EN AW-6082-T6,plate,20,140,180,1,1.361,"sawn to size, 0/+0.5, finished size 19x140x180, more to hold it, faced off last",N03 004
+C0907,EN AW-6082-T6,plate,20,144,332,1,2.582,"sawn to size, 0/+0.5",E-Metrology 023
+C0908,EN AW-6082-T6,plate,20,150,194,1,1.571,"sawn to size, 0/+0.5, finished size 18x150x194, more to hold it, faced off last",N15 004
+C0909,EN AW-6082-T6,plate,20,154,260,1,2.162,"sawn to size, 0/+0.5",Jigs J24
+C0910,EN AW-6082-T6,plate,20,160,214,1,1.849,"sawn to size, 0/+0.5, finished size 18x160x214, more to hold it, faced off last",H-Polymer 004
+C0911,EN AW-6082-T6,plate,20,168,266,1,2.413,"sawn to size, 0/+0.5",H-Mill-drill 008
+C0912,EN AW-6082-T6,plate,20,172,239,1,2.22,"sawn to size, 0/+0.5",Jigs J14
+C0913,EN AW-6082-T6,plate,20,174,756,1,7.103,"sawn to size, 0/+0.5, finished size 12x174x756, more to hold it, faced off last",N01 089
+C0914,EN AW-6082-T6,plate,20,179.9,240,2,4.662,"sawn to size, 0/+0.5",N16 028; N16 029
+C0915,EN AW-6082-T6,plate,20,187.5,485,1,4.911,"sawn to size, 0/+0.5, finished size 18x187.5x485",H-Finishing 001/6
+C0916,EN AW-6082-T6,plate,20,190,190,1,1.949,"sawn to size, 0/+0.5, finished size 10x190x190, more to hold it, faced off last",N15 024
+C0917,EN AW-6082-T6,plate,20,200,207,1,2.236,"sawn to size, 0/+0.5",Jigs J16
+C0918,EN AW-6082-T6,plate,20,206,710,1,7.898,"sawn to size, 0/+0.5, finished size 18x206x710",N19 035
+C0919,EN AW-6082-T6,plate,20,240,425,1,5.508,"sawn to size, 0/+0.5",Jigs J08
+C0920,EN AW-6082-T6,plate,20,305,545,1,8.976,"sawn to size, 0/+0.5",Jigs J09
+C0921,EN AW-6082-T6,plate,20,340,550,1,10.098,"sawn to size, 0/+0.5",Jigs J18
+C0922,EN AW-6082-T6,plate,20,434,770,1,18.046,"sawn to size, 0/+0.5, finished size 18x434x770",N16 033
+C0923,EN AW-6082-T6,plate,20,440,1630,5,193.644,"sawn to size, 0/+0.5",Frame 180; Frame 181; Frame 182; Frame 183; Frame 184
+C0924,EN AW-6082-T6,plate,20,450,520,1,12.636,"sawn to size, 0/+0.5, finished size 17.5x450x520",H-Datum-fixture 001/1
+C0925,EN AW-6082-T6,plate,25,27,30,2,0.109,"sawn to size, 0/+0.5, finished size 24x27x30, more to hold it, faced off last",feeds_N07_scorer_a_body; feeds_N07_scorer_b_body
+C0926,EN AW-6082-T6,plate,25,28,32,1,0.06,"sawn to size, 0/+0.5, finished size 24x28x32, more to hold it, faced off last",bracket J389
+C0927,EN AW-6082-T6,plate,25,30,34,1,0.069,"sawn to size, 0/+0.5, finished size 24x30x34, more to hold it, faced off last",bracket J060
+C0928,EN AW-6082-T6,plate,25,38,48,1,0.123,"sawn to size, 0/+0.5",bracket J043
+C0929,EN AW-6082-T6,plate,25,40,48,1,0.13,"sawn to size, 0/+0.5, finished size 22x40x48, more to hold it, faced off last",bracket J063
+C0930,EN AW-6082-T6,plate,25,44,53,1,0.157,"sawn to size, 0/+0.5, finished size 14x44x53, more to hold it, faced off last",bracket J500
+C0931,EN AW-6082-T6,plate,25,48,53,1,0.172,"sawn to size, 0/+0.5, finished size 25x40x44, more to hold it, faced off last",bracket J285
+C0932,EN AW-6082-T6,plate,25,50,60,1,0.202,"sawn to size, 0/+0.5",E-Linear 021
+C0933,EN AW-6082-T6,plate,25,51,71,1,0.244,"sawn to size, 0/+0.5, finished size 14x51x71, more to hold it, faced off last",bracket J348
+C0934,EN AW-6082-T6,plate,25,56,60,1,0.227,"sawn to size, 0/+0.5, finished size 14x46x60, more to hold it, faced off last",bracket J439
+C0935,EN AW-6082-T6,plate,25,60,72,1,0.292,"sawn to size, 0/+0.5, finished size 24x60x72, more to hold it, faced off last",bracket J388
+C0936,EN AW-6082-T6,plate,25,60,83.5,1,0.338,"sawn to size, 0/+0.5, finished size 24x60x84, more to hold it, faced off last",bracket J248
+C0937,EN AW-6082-T6,plate,25,60,84,1,0.34,"sawn to size, 0/+0.5, finished size 24x60x84, more to hold it, faced off last",bracket J108
+C0938,EN AW-6082-T6,plate,25,62.2,138,1,0.579,"sawn to size, 0/+0.5, finished size 20x62.2x138, more to hold it, faced off last",N10_X1_force_gripper_housing
+C0939,EN AW-6082-T6,plate,25,62.5,188,1,0.793,"sawn to size, 0/+0.5, finished size 15x62.5x188, more to hold it, faced off last",own_N07_Y3_beam
+C0940,EN AW-6082-T6,plate,25,65,80,1,0.351,"sawn to size, 0/+0.5",E-Linear 020
+C0941,EN AW-6082-T6,plate,25,72,113.2,1,0.55,"sawn to size, 0/+0.5, finished size 20x72x94.2, more to hold it, faced off last",A-Regrip-cradle_X3_Dock_screwnest1_housing
+C0942,EN AW-6082-T6,plate,25,80,100,1,0.54,"sawn to size, 0/+0.5, finished size 24x80x100, more to hold it, faced off last",holder H202
+C0943,EN AW-6082-T6,plate,25,85,420,1,2.41,"sawn to size, 0/+0.5, finished size 24x85x420, more to hold it, faced off last",S-Utility-witness 002
+C0944,EN AW-6082-T6,plate,25,92,210,2,2.608,"sawn to size, 0/+0.5, finished size 24x92x210",N09 007; N09 008
+C0945,EN AW-6082-T6,plate,25,100,172,1,1.161,"sawn to size, 0/+0.5",H-Turning 024
+C0946,EN AW-6082-T6,plate,25,104,104,2,1.46,"sawn to size, 0/+0.5, finished size 24x104x104, more to hold it, faced off last",holder H064; holder H067
+C0947,EN AW-6082-T6,plate,25,120,360,1,2.916,"sawn to size, 0/+0.5, finished size 23x120x360, more to hold it, faced off last",L-Issue-rack 005
+C0948,EN AW-6082-T6,plate,25,187.5,485,1,6.138,"sawn to size, 0/+0.5, finished size 20.5x187.5x485",H-Finishing 001/2
+C0949,EN AW-6082-T6,plate,25,230,540,1,8.383,"sawn to size, 0/+0.5, finished size 14x230x540, more to hold it, faced off last",N16 049
+C0950,EN AW-6082-T6,plate,25,248,540,1,9.04,"sawn to size, 0/+0.5, finished size 14x248x540, more to hold it, faced off last",N09 049
+C0951,EN AW-6082-T6,plate,30,30,30,1,0.073,"sawn to size, 0/+0.5, finished size 28x29x30, more to hold it, faced off last",bracket J119
+C0952,EN AW-6082-T6,plate,30,30,30,1,0.073,"sawn to size, 0/+0.5, finished size 28x30x30, more to hold it, faced off last",bracket J147
+C0953,EN AW-6082-T6,plate,30,30,32,2,0.156,"sawn to size, 0/+0.5, finished size 26x28x32, more to hold it, faced off last",bracket J231; bracket J425
+C0954,EN AW-6082-T6,plate,30,30,32,1,0.078,"sawn to size, 0/+0.5, finished size 27x28x32, more to hold it, faced off last",bracket J434
+C0955,EN AW-6082-T6,plate,30,30,32,2,0.156,"sawn to size, 0/+0.5, finished size 28x28x32, more to hold it, faced off last",bracket J116; bracket J490
+C0956,EN AW-6082-T6,plate,30,30,33.5,1,0.081,"sawn to size, 0/+0.5, finished size 26x28x34, more to hold it, faced off last",bracket J216
+C0957,EN AW-6082-T6,plate,30,30,36,1,0.087,"sawn to size, 0/+0.5, finished size 26x30x36, more to hold it, faced off last",C-Dry-pattern-bench_Z3_depth_servo_housing
+C0958,EN AW-6082-T6,plate,30,30,38,1,0.092,"sawn to size, 0/+0.5, finished size 28x30x38, more to hold it, faced off last",bracket J166
+C0959,EN AW-6082-T6,plate,30,30,40,1,0.097,"sawn to size, 0/+0.5, finished size 28x28x40, more to hold it, faced off last",bracket J016
+C0960,EN AW-6082-T6,plate,30,31,31,16,1.245,"sawn to size, 0/+0.5, finished size 20x31x31, more to hold it, faced off last",C-Offline-controls_Y1_Brake_belt_axis1_fixed_block; E-Drive_Y1_Brake_screw_stage_fixed_block; E-Storage_Z3_Braked_screw_Z_fixed_block; H-Mill-drill_X1_X_servo_way-1_fixed_block; H-Mill-drill_X1_X_servo_way1_fixed_block; H-Stock-saw_Y2_Lock_screw-177_fixed_block; H-Stock-saw_Y2_Lock_screw-234_fixed_block; N01_X3_jaw_drive1_fixed_block; N01_Y5_linear_motor-1_fixed_block; N01_Y5_linear_motor1_fixed_block; N16_Y4_Print_rail_fixed_block; N18_Z4_Cross_wedge-1_fixed_block; N18_Z4_Cross_wedge1_fixed_block; N19_Z3_Cascade_1_0_fixed_block; N19_Z4_Cascade_0_0_fixed_block; S-Reference-witness_X1_Linear_motor_track_fixed_block
+C0961,EN AW-6082-T6,plate,30,32,38,1,0.098,"sawn to size, 0/+0.5",bracket J461
+C0962,EN AW-6082-T6,plate,30,32,38,3,0.295,"sawn to size, 0/+0.5, finished size 26x32x38, more to hold it, faced off last",bracket J062; bracket J298; bracket J469
+C0963,EN AW-6082-T6,plate,30,32,38,1,0.098,"sawn to size, 0/+0.5, finished size 28x32x38, more to hold it, faced off last",bracket J224
+C0964,EN AW-6082-T6,plate,30,32,38,1,0.098,"sawn to size, 0/+0.5, finished size 30x32x38, more to hold it, faced off last",bracket J322
+C0965,EN AW-6082-T6,plate,30,32,46,1,0.119,"sawn to size, 0/+0.5, finished size 28x32x46, more to hold it, faced off last",bracket J274
+C0966,EN AW-6082-T6,plate,30,32,46.4,1,0.12,"sawn to size, 0/+0.5, finished size 28x32x46, more to hold it, faced off last",bracket J466
+C0967,EN AW-6082-T6,plate,30,35.5,46,1,0.132,"sawn to size, 0/+0.5, finished size 28x30x46, more to hold it, faced off last",bracket J189
+C0968,EN AW-6082-T6,plate,30,35.8,52,1,0.151,"sawn to size, 0/+0.5, finished size 26x35.8x52, more to hold it, faced off last",feeds_N17_X1_roof_arm
+C0969,EN AW-6082-T6,plate,30,36,36.5,1,0.106,"sawn to size, 0/+0.5, finished size 26x28x36, more to hold it, faced off last",bracket J110
+C0970,EN AW-6082-T6,plate,30,36,38,1,0.111,"sawn to size, 0/+0.5, finished size 28x36x38, more to hold it, faced off last",bracket J005
+C0971,EN AW-6082-T6,plate,30,36,40,1,0.117,"sawn to size, 0/+0.5, finished size 26x28x40, more to hold it, faced off last",bracket J128
+C0972,EN AW-6082-T6,plate,30,36,42,1,0.122,"sawn to size, 0/+0.5, finished size 26x28x42, more to hold it, faced off last",bracket J293
+C0973,EN AW-6082-T6,plate,30,36,46,1,0.134,"sawn to size, 0/+0.5, finished size 29x36x46, more to hold it, faced off last",bracket J122
+C0974,EN AW-6082-T6,plate,30,36,48,1,0.14,"sawn to size, 0/+0.5, finished size 28x30x48, more to hold it, faced off last",bracket J168
+C0975,EN AW-6082-T6,plate,30,37.5,42,1,0.128,"sawn to size, 0/+0.5, finished size 28x38x42, more to hold it, faced off last",bracket J038
+C0976,EN AW-6082-T6,plate,30,38,38,1,0.117,"sawn to size, 0/+0.5, finished size 26x38x38, more to hold it, faced off last",bracket J056
+C0977,EN AW-6082-T6,plate,30,38,46,1,0.142,"sawn to size, 0/+0.5, finished size 26x38x46, more to hold it, faced off last",bracket J172
+C0978,EN AW-6082-T6,plate,30,39.5,58,1,0.186,"sawn to size, 0/+0.5, finished size 18x40x48, more to hold it, faced off last",bracket J365
+C0979,EN AW-6082-T6,plate,30,40,42,1,0.136,"sawn to size, 0/+0.5, finished size 28x32x42, more to hold it, faced off last",bracket J327
+C0980,EN AW-6082-T6,plate,30,40,42,1,0.136,"sawn to size, 0/+0.5, finished size 30x40x42, more to hold it, faced off last",bracket J383
+C0981,EN AW-6082-T6,plate,30,40,45,1,0.146,"sawn to size, 0/+0.5",E-Winder 027
+C0982,EN AW-6082-T6,plate,30,40,46,1,0.149,"sawn to size, 0/+0.5, finished size 26x38x40, more to hold it, faced off last",bracket J431
+C0983,EN AW-6082-T6,plate,30,40,46,1,0.149,"sawn to size, 0/+0.5, finished size 28x40x46, more to hold it, faced off last",bracket J118
+C0984,EN AW-6082-T6,plate,30,40,46,1,0.149,"sawn to size, 0/+0.5, finished size 30x32x46, more to hold it, faced off last",bracket J471
+C0985,EN AW-6082-T6,plate,30,40,56,1,0.181,"sawn to size, 0/+0.5, finished size 25.4x40x56",N13_X1_Index_actuator_housing
+C0986,EN AW-6082-T6,plate,30,42,44,1,0.15,"sawn to size, 0/+0.5, finished size 30x36x42, more to hold it, faced off last",bracket J222
+C0987,EN AW-6082-T6,plate,30,42,48,2,0.327,"sawn to size, 0/+0.5, finished size 30x34x48, more to hold it, faced off last",bracket J415; bracket J418
+C0988,EN AW-6082-T6,plate,30,44,44,1,0.157,"sawn to size, 0/+0.5, finished size 20x36x44, more to hold it, faced off last",bracket J411
+C0989,EN AW-6082-T6,plate,30,44,64,1,0.228,"sawn to size, 0/+0.5, finished size 18x44x64, more to hold it, faced off last",bracket J002
+C0990,EN AW-6082-T6,plate,30,47,66,1,0.251,"sawn to size, 0/+0.5, finished size 26x47x66, more to hold it, faced off last",bracket J292
+C0991,EN AW-6082-T6,plate,30,48,62,1,0.241,"sawn to size, 0/+0.5, finished size 28x48x62, more to hold it, faced off last",bracket J433
+C0992,EN AW-6082-T6,plate,30,56,59.7,1,0.271,"sawn to size, 0/+0.5, finished size 21x46x60, more to hold it, faced off last",bracket J402
+C0993,EN AW-6082-T6,plate,30,58,58,1,0.272,"sawn to size, 0/+0.5, finished size 29x48x48, more to hold it, faced off last",bracket J135
+C0994,EN AW-6082-T6,plate,30,58,82,1,0.385,"sawn to size, 0/+0.5, finished size 20x58x82, more to hold it, faced off last",E-Metrology 016
+C0995,EN AW-6082-T6,plate,30,60,68,1,0.33,"sawn to size, 0/+0.5, finished size 28x60x68, more to hold it, faced off last",bracket J282
+C0996,EN AW-6082-T6,plate,30,62,68,1,0.341,"sawn to size, 0/+0.5, finished size 30x60x62, more to hold it, faced off last",bracket J026
+C0997,EN AW-6082-T6,plate,30,64,104,2,1.078,"sawn to size, 0/+0.5",A-Datum-press 006; A-Datum-press 007
+C0998,EN AW-6082-T6,plate,30,68,76,1,0.419,"sawn to size, 0/+0.5, finished size 28x68x76, more to hold it, faced off last",bracket J495
+C0999,EN AW-6082-T6,plate,30,68,83,1,0.457,"sawn to size, 0/+0.5, finished size 20x68x83, more to hold it, faced off last",bracket J228
+C1000,EN AW-6082-T6,plate,30,70,195,1,1.106,"sawn to size, 0/+0.5",A-Regrip-cradle 028
+C1001,EN AW-6082-T6,plate,30,70,261.5,1,1.483,"sawn to size, 0/+0.5, finished size 28x70x261.5",C-Receiver-adapter 001/6
+C1002,EN AW-6082-T6,plate,30,70,370.5,2,4.201,"sawn to size, 0/+0.5",L-Recovery-bench 001/2; L-Recovery-bench 001/3
+C1003,EN AW-6082-T6,plate,30,70,700,1,3.969,"sawn to size, 0/+0.5, finished size 25.5x70x700",L-Issue-rack 020/10
+C1004,EN AW-6082-T6,plate,30,72,74,1,0.432,"sawn to size, 0/+0.5, finished size 21x60x74, more to hold it, faced off last",bracket J497
+C1005,EN AW-6082-T6,plate,30,72,113.2,1,0.66,"sawn to size, 0/+0.5, finished size 20x72x94.2, more to hold it, faced off last",A-Regrip-cradle_X3_Dock_screwnest-1_housing
+C1006,EN AW-6082-T6,plate,30,73,261.5,1,1.546,"sawn to size, 0/+0.5, finished size 28x73x261.5",C-Receiver-adapter 001/2
+C1007,EN AW-6082-T6,plate,30,86,184,1,1.282,"sawn to size, 0/+0.5, finished size 28x86x184",N01 023
+C1008,EN AW-6082-T6,plate,30,86,184,1,1.282,"sawn to size, 0/+0.5, finished size 28x86x184, more to hold it, faced off last",N18 020
+C1009,EN AW-6082-T6,plate,30,90,500,1,3.645,"sawn to size, 0/+0.5",A-Service-holder 034
+C1010,EN AW-6082-T6,plate,30,92,327.5,2,4.881,"sawn to size, 0/+0.5",E-Metrology 001/2; E-Metrology 001/3
+C1011,EN AW-6082-T6,plate,30,100,230,1,1.863,"sawn to size, 0/+0.5, finished size 28x100x230",N07 008
+C1012,EN AW-6082-T6,plate,30,100,340.5,2,5.516,"sawn to size, 0/+0.5",H-Datum-fixture 001/2; H-Datum-fixture 001/3
+C1013,EN AW-6082-T6,plate,30,100,490,1,3.969,"sawn to size, 0/+0.5",H-Datum-fixture 029
+C1014,EN AW-6082-T6,plate,30,110,170,2,3.029,"sawn to size, 0/+0.5",C-Passive-scanner 012; C-Passive-scanner 013
+C1015,EN AW-6082-T6,plate,30,110,195,1,1.737,"sawn to size, 0/+0.5",E-Linear 022
+C1016,EN AW-6082-T6,plate,30,119.5,155,1,1.5,"sawn to size, 0/+0.5, finished size 22x118x155, more to hold it, faced off last",bracket J113
+C1017,EN AW-6082-T6,plate,30,120,520,1,5.054,"sawn to size, 0/+0.5",N13 006
+C1018,EN AW-6082-T6,plate,30,130,180,1,1.895,"sawn to size, 0/+0.5, finished size 20x130x180, more to hold it, faced off last",H-Mill-drill 013
+C1019,EN AW-6082-T6,plate,30,140,180,1,2.041,"sawn to size, 0/+0.5",H-Form-press 035
+C1020,EN AW-6082-T6,plate,35,35.8,38,1,0.128,"sawn to size, 0/+0.5, finished size 28x34x38, more to hold it, faced off last",bracket J329
+C1021,EN AW-6082-T6,plate,35,36,40,1,0.136,"sawn to size, 0/+0.5, finished size 28x33x40, more to hold it, faced off last",bracket J423
+C1022,EN AW-6082-T6,plate,35,36,47,1,0.16,"sawn to size, 0/+0.5, finished size 24x36x39, more to hold it, faced off last",bracket J052
+C1023,EN AW-6082-T6,plate,35,37,38,1,0.133,"sawn to size, 0/+0.5, finished size 29x34x38, more to hold it, faced off last",bracket J121
+C1024,EN AW-6082-T6,plate,35,38,42,2,0.302,"sawn to size, 0/+0.5, finished size 26x38x42, more to hold it, faced off last",bracket J460; bracket J482
+C1025,EN AW-6082-T6,plate,35,38,46,1,0.165,"sawn to size, 0/+0.5, finished size 31x38x46, more to hold it, faced off last",bracket J260
+C1026,EN AW-6082-T6,plate,35,38,47,1,0.169,"sawn to size, 0/+0.5, finished size 30x32x47, more to hold it, faced off last",bracket J117
+C1027,EN AW-6082-T6,plate,35,38,48,1,0.172,"sawn to size, 0/+0.5, finished size 32x38x48, more to hold it, faced off last",bracket J375
+C1028,EN AW-6082-T6,plate,35,38,49,1,0.176,"sawn to size, 0/+0.5, finished size 32x38x49, more to hold it, faced off last",bracket J457
+C1029,EN AW-6082-T6,plate,35,39,57,1,0.21,"sawn to size, 0/+0.5, finished size 31x32x57, more to hold it, faced off last",bracket J040
+C1030,EN AW-6082-T6,plate,35,40,40,1,0.151,"sawn to size, 0/+0.5, finished size 33x40x40, more to hold it, faced off last",H-Mill-drill 032
+C1031,EN AW-6082-T6,plate,35,40,44,1,0.166,"sawn to size, 0/+0.5, finished size 32x32x44, more to hold it, faced off last",bracket J066
+C1032,EN AW-6082-T6,plate,35,40,48,2,0.363,"sawn to size, 0/+0.5, finished size 34x40x48, more to hold it, faced off last",bracket J448; bracket J452
+C1033,EN AW-6082-T6,plate,35,40,48,1,0.181,"sawn to size, 0/+0.5, finished size 35x40x40, more to hold it, faced off last",bracket J163
+C1034,EN AW-6082-T6,plate,35,40,50,1,0.189,"sawn to size, 0/+0.5, finished size 32x34x50, more to hold it, faced off last",bracket J245
+C1035,EN AW-6082-T6,plate,35,42,44,1,0.175,"sawn to size, 0/+0.5, finished size 32x36x42, more to hold it, faced off last",bracket J243
+C1036,EN AW-6082-T6,plate,35,42,60,1,0.238,"sawn to size, 0/+0.5, finished size 27x42x60, more to hold it, faced off last",bracket J333
+C1037,EN AW-6082-T6,plate,35,44,48,1,0.2,"sawn to size, 0/+0.5, finished size 34x40x44, more to hold it, faced off last",bracket J323
+C1038,EN AW-6082-T6,plate,35,45,58,1,0.247,"sawn to size, 0/+0.5, finished size 32x44x58, more to hold it, faced off last",bracket J492
+C1039,EN AW-6082-T6,plate,35,46,48,1,0.209,"sawn to size, 0/+0.5, finished size 32x38x48, more to hold it, faced off last",bracket J256
+C1040,EN AW-6082-T6,plate,35,50,74,1,0.35,"sawn to size, 0/+0.5, finished size 26x50x74, more to hold it, faced off last",bracket J379
+C1041,EN AW-6082-T6,plate,35,53,70,1,0.351,"sawn to size, 0/+0.5, finished size 24x44x70, more to hold it, faced off last",bracket J317
+C1042,EN AW-6082-T6,plate,35,59,68,1,0.379,"sawn to size, 0/+0.5, finished size 32x59x68, more to hold it, faced off last",bracket J029
+C1043,EN AW-6082-T6,plate,35,59.2,68,1,0.38,"sawn to size, 0/+0.5, finished size 32x59x68, more to hold it, faced off last",bracket J030
+C1044,EN AW-6082-T6,plate,35,70,76,1,0.503,"sawn to size, 0/+0.5, finished size 24x70x76, more to hold it, faced off last",bracket J142
+C1045,EN AW-6082-T6,plate,35,80,100,1,0.756,"sawn to size, 0/+0.5, finished size 32x80x100, more to hold it, faced off last",N16 034
+C1046,EN AW-6082-T6,plate,35,85,270,1,2.169,"sawn to size, 0/+0.5, finished size 32.5x85x270",N10 001/3
+C1047,EN AW-6082-T6,plate,35,90,327.5,2,5.571,"sawn to size, 0/+0.5, finished size 32x90x327.5",E-Rotary 001/2; E-Rotary 001/3
+C1048,EN AW-6082-T6,plate,35,95,101,1,0.907,"sawn to size, 0/+0.5, finished size 24x95x101, more to hold it, faced off last",bracket J237
+C1049,EN AW-6082-T6,plate,35,100,240,1,2.268,"sawn to size, 0/+0.5",N04 026
+C1050,EN AW-6082-T6,plate,35,129,133,2,3.243,"sawn to size, 0/+0.5, finished size 23x129x133, more to hold it, faced off last",bracket J442; bracket J445
+C1051,EN AW-6082-T6,plate,35,270,310,1,7.91,"sawn to size, 0/+0.5, finished size 34x270x310",N10 001/2
+C1052,EN AW-6082-T6,plate,40,40,46,1,0.199,"sawn to size, 0/+0.5, finished size 36x38x40, more to hold it, faced off last",bracket J255
+C1053,EN AW-6082-T6,plate,40,40,46.7,1,0.202,"sawn to size, 0/+0.5, finished size 28x38x47, more to hold it, faced off last",bracket J144
+C1054,EN AW-6082-T6,plate,40,40,46.9,1,0.203,"sawn to size, 0/+0.5, finished size 32x36x47, more to hold it, faced off last",bracket J096
+C1055,EN AW-6082-T6,plate,40,40,48,1,0.207,"sawn to size, 0/+0.5, finished size 38x40x48, more to hold it, faced off last",bracket J036
+C1056,EN AW-6082-T6,plate,40,40,55,2,0.475,"sawn to size, 0/+0.5, finished size 36x40x55, more to hold it, faced off last",N12 002; N12 004
+C1057,EN AW-6082-T6,plate,40,40,56,1,0.242,"sawn to size, 0/+0.5, finished size 28x38x56, more to hold it, faced off last",bracket J456
+C1058,EN AW-6082-T6,plate,40,40,58,2,0.501,"sawn to size, 0/+0.5, finished size 32x37x58, more to hold it, faced off last",bracket J191; bracket J197
+C1059,EN AW-6082-T6,plate,40,41,41,1,0.182,"sawn to size, 0/+0.5, finished size 30x33x41, more to hold it, faced off last",bracket J174
+C1060,EN AW-6082-T6,plate,40,41,46,1,0.204,"sawn to size, 0/+0.5, finished size 32x41x46, more to hold it, faced off last",bracket J412
+C1061,EN AW-6082-T6,plate,40,42,46,1,0.209,"sawn to size, 0/+0.5, finished size 28x42x46, more to hold it, faced off last",bracket J039
+C1062,EN AW-6082-T6,plate,40,42,50,1,0.227,"sawn to size, 0/+0.5, finished size 34x38x50, more to hold it, faced off last",bracket J137
+C1063,EN AW-6082-T6,plate,40,42.3,42.3,23,4.445,"sawn to size, 0/+0.5",A-Regrip-cradle_Z6_Z_braked_screw_coupling_housing; C-Board-production_Z3_Brake_lift_stage-1_coupling_housing; C-Offline-controls_Y1_Brake_belt_axis1_coupling_housing; E-Drive_Y1_Brake_screw_stage_coupling_housing; E-Storage_Z3_Braked_screw_Z_coupling_housing; H-Mill-drill_X1_X_servo_way-1_coupling_housing; H-Mill-drill_X1_X_servo_way1_coupling_housing; H-Mill-drill_X2_Clamp_drive_coupling_housing; H-Mill-drill_Y3_Y_servo_way-1_coupling_housing; H-Mill-drill_Z4_Braked_servo_Z_coupling_housing; H-Stock-saw_Y2_Lock_screw-177_coupling_housing; H-Stock-saw_Y2_Lock_screw-234_coupling_housing; N01_X3_jaw_drive1_coupling_housing; N01_Y5_linear_motor-1_coupling_housing; N01_Y5_linear_motor1_coupling_housing; N04_Z7_probe_slide_coupling_housing; N16_X1_X_drive_L_coupling_housing; N16_Y4_Print_rail_coupling_housing; N18_Z4_Cross_wedge-1_coupling_housing; N18_Z4_Cross_wedge1_coupling_housing; N19_Z3_Cascade_1_0_coupling_housing; N19_Z4_Cascade_0_0_coupling_housing; S-Reference-witness_X1_Linear_motor_track_coupling_housing
+C1064,EN AW-6082-T6,plate,40,42.5,58,1,0.266,"sawn to size, 0/+0.5, finished size 40x42x48, more to hold it, faced off last",bracket J057
+C1065,EN AW-6082-T6,plate,40,44,49,1,0.233,"sawn to size, 0/+0.5, finished size 28x44x49, more to hold it, faced off last",bracket J294
+C1066,EN AW-6082-T6,plate,40,44,50,1,0.238,"sawn to size, 0/+0.5, finished size 32x44x50, more to hold it, faced off last",bracket J331
+C1067,EN AW-6082-T6,plate,40,44,51,1,0.242,"sawn to size, 0/+0.5, finished size 36x38x51, more to hold it, faced off last",bracket J430
+C1068,EN AW-6082-T6,plate,40,44,51.2,1,0.244,"sawn to size, 0/+0.5, finished size 36x36x51, more to hold it, faced off last",bracket J287
+C1069,EN AW-6082-T6,plate,40,44,63,1,0.299,"sawn to size, 0/+0.5, finished size 28x44x63, more to hold it, faced off last",bracket J374
+C1070,EN AW-6082-T6,plate,40,44.5,48,1,0.231,"sawn to size, 0/+0.5, finished size 36x40x48, more to hold it, faced off last",bracket J211
+C1071,EN AW-6082-T6,plate,40,46,46,2,0.457,"sawn to size, 0/+0.5, finished size 38x40x46, more to hold it, faced off last",bracket J175; bracket J271
+C1072,EN AW-6082-T6,plate,40,46,47,1,0.234,"sawn to size, 0/+0.5, finished size 28x46x47, more to hold it, faced off last",bracket J264
+C1073,EN AW-6082-T6,plate,40,46,60,1,0.298,"sawn to size, 0/+0.5, finished size 38x46x60, more to hold it, faced off last",bracket J340
+C1074,EN AW-6082-T6,plate,40,46,63,1,0.313,"sawn to size, 0/+0.5, finished size 38x46x63, more to hold it, faced off last",bracket J377
+C1075,EN AW-6082-T6,plate,40,46,64,1,0.318,"sawn to size, 0/+0.5, finished size 32x38x64, more to hold it, faced off last",bracket J150
+C1076,EN AW-6082-T6,plate,40,46.3,52,1,0.26,"sawn to size, 0/+0.5, finished size 30x46.3x52, more to hold it, faced off last",feeds_N17_X1_arm
+C1077,EN AW-6082-T6,plate,40,47,66,2,0.67,"sawn to size, 0/+0.5, finished size 39x40x66, more to hold it, faced off last",bracket J258; bracket J263
+C1078,EN AW-6082-T6,plate,40,48,48,1,0.249,"sawn to size, 0/+0.5, finished size 32x48x48, more to hold it, faced off last",bracket J208
+C1079,EN AW-6082-T6,plate,40,48,48,1,0.249,"sawn to size, 0/+0.5, finished size 36x48x48, more to hold it, faced off last",bracket J074
+C1080,EN AW-6082-T6,plate,40,48,52,1,0.27,"sawn to size, 0/+0.5, finished size 32x48x52, more to hold it, faced off last",bracket J055
+C1081,EN AW-6082-T6,plate,40,48,53,1,0.275,"sawn to size, 0/+0.5, finished size 38x40x44, more to hold it, faced off last",bracket J261
+C1082,EN AW-6082-T6,plate,40,48,68,1,0.353,"sawn to size, 0/+0.5, finished size 28x48x68, more to hold it, faced off last",bracket J313
+C1083,EN AW-6082-T6,plate,40,48,68,1,0.353,"sawn to size, 0/+0.5, finished size 32x48x56, more to hold it, faced off last",bracket J018
+C1084,EN AW-6082-T6,plate,40,50,53,1,0.286,"sawn to size, 0/+0.5, finished size 30x50x53, more to hold it, faced off last",bracket J352
+C1085,EN AW-6082-T6,plate,40,50,54,1,0.292,"sawn to size, 0/+0.5",bracket J032
+C1086,EN AW-6082-T6,plate,40,50,56,1,0.302,"sawn to size, 0/+0.5, finished size 30x50x56, more to hold it, faced off last",bracket J084
+C1087,EN AW-6082-T6,plate,40,50,56,1,0.302,"sawn to size, 0/+0.5, finished size 32x50x56, more to hold it, faced off last",bracket J312
+C1088,EN AW-6082-T6,plate,40,50,68,1,0.367,"sawn to size, 0/+0.5, finished size 30x50x68, more to hold it, faced off last",bracket J253
+C1089,EN AW-6082-T6,plate,40,51,64.2,1,0.354,"sawn to size, 0/+0.5, finished size 30x42x64, more to hold it, faced off last",bracket J346
+C1090,EN AW-6082-T6,plate,40,53.3,60,1,0.346,"sawn to size, 0/+0.5, finished size 32x53x60, more to hold it, faced off last",bracket J440
+C1091,EN AW-6082-T6,plate,40,54,58,1,0.338,"sawn to size, 0/+0.5, finished size 37.8x54x58, more to hold it, faced off last",units_E-Rotary_R3_housing
+C1092,EN AW-6082-T6,plate,40,54,78,1,0.455,"sawn to size, 0/+0.5, finished size 28x54x78, more to hold it, faced off last",bracket J146
 C1093,EN AW-6082-T6,plate,40,58,58,1,0.363,"sawn to size, 0/+0.5, finished size 28x48x58, more to hold it, faced off last",bracket J488
 C1094,EN AW-6082-T6,plate,40,58,63,1,0.395,"sawn to size, 0/+0.5, finished size 30x58x63, more to hold it, faced off last",bracket J088
 C1095,EN AW-6082-T6,plate,40,60,68,2,0.881,"sawn to size, 0/+0.5, finished size 36x60x68, more to hold it, faced off last",bracket J078; bracket J081
@@ -1180,7 +1180,7 @@ C1178,EN AW-6082-T6,plate,50,50,74,1,0.499,"sawn to size, 0/+0.5, finished size 
 C1179,EN AW-6082-T6,plate,50,52,74,1,0.519,"sawn to size, 0/+0.5, finished size 38x52x74, more to hold it, faced off last",bracket J209
 C1180,EN AW-6082-T6,plate,50,53.3,72,1,0.518,"sawn to size, 0/+0.5, finished size 40x53x60, more to hold it, faced off last",bracket J436
 C1181,EN AW-6082-T6,plate,50,54,66,1,0.481,"sawn to size, 0/+0.5, finished size 40x54x66, more to hold it, faced off last",bracket J396
-C1182,EN AW-6082-T6,plate,50,58,76,1,0.595,"sawn to size, 0/+0.5, finished size 48x50x76, more to hold it, faced off last",bracket J286
+C1182,EN AW-6082-T6,plate,50,56,76,1,0.575,"sawn to size, 0/+0.5, finished size 48x50x76, more to hold it, faced off last",bracket J286
 C1183,EN AW-6082-T6,plate,50,58,78,1,0.611,"sawn to size, 0/+0.5, finished size 48x58x78, more to hold it, faced off last",bracket J240
 C1184,EN AW-6082-T6,plate,50,60,67,1,0.543,"sawn to size, 0/+0.5, finished size 38x60x67, more to hold it, faced off last",bracket J336
 C1185,EN AW-6082-T6,plate,50,60,74,4,2.398,"sawn to size, 0/+0.5, finished size 38x60x74, more to hold it, faced off last",bracket J200; bracket J201; bracket J203; bracket J204
@@ -1192,59 +1192,59 @@ C1190,EN AW-6082-T6,plate,50,62,80,1,0.67,"sawn to size, 0/+0.5, finished size 4
 C1191,EN AW-6082-T6,plate,50,62,530,1,4.436,"sawn to size, 0/+0.5",N04 002
 C1192,EN AW-6082-T6,plate,50,63,92,1,0.782,"sawn to size, 0/+0.5, finished size 38x63x92, more to hold it, faced off last",bracket J485
 C1193,EN AW-6082-T6,plate,50,63,116,1,0.987,"sawn to size, 0/+0.5, finished size 38x63x116, more to hold it, faced off last",bracket J486
-C1194,EN AW-6082-T6,plate,50,64,71,1,0.613,"sawn to size, 0/+0.5, finished size 50x63x64, more to hold it, faced off last",bracket J195
-C1195,EN AW-6082-T6,plate,50,64,81,1,0.699,"sawn to size, 0/+0.5, finished size 48x60x81, more to hold it, faced off last",bracket J070
-C1196,EN AW-6082-T6,plate,50,68,74,1,0.679,"sawn to size, 0/+0.5, finished size 46x66x68, more to hold it, faced off last",bracket J489
-C1197,EN AW-6082-T6,plate,50,68,85,2,1.561,"sawn to size, 0/+0.5",N07_X1_-1strip_slide_housing; N07_X1_1strip_slide_housing
-C1198,EN AW-6082-T6,plate,50,68,130,1,1.193,"sawn to size, 0/+0.5, finished size 48x68x130",bracket J107
-C1199,EN AW-6082-T6,plate,50,70,342,1,3.232,"sawn to size, 0/+0.5, finished size 46x70x342",N07 039
-C1200,EN AW-6082-T6,plate,50,70,757,1,7.154,"sawn to size, 0/+0.5, finished size 41x70x757, more to hold it, faced off last",feeds_N17_X1_cover
-C1201,EN AW-6082-T6,plate,50,72,153,1,1.487,"sawn to size, 0/+0.5, finished size 49x72x153, more to hold it, faced off last",bracket J400
-C1202,EN AW-6082-T6,plate,50,73.5,104,1,1.031,"sawn to size, 0/+0.5, finished size 41x60x86, more to hold it, faced off last",bracket J031
-C1203,EN AW-6082-T6,plate,50,74,112,1,1.118,"sawn to size, 0/+0.5, finished size 40x74x112, more to hold it, faced off last",bracket J072
-C1204,EN AW-6082-T6,plate,50,82,160,1,1.771,"sawn to size, 0/+0.5",N09 006
-C1205,EN AW-6082-T6,plate,50,84,116,2,2.631,"sawn to size, 0/+0.5, finished size 47.6x84x116",H-Form-press 040; H-Form-press 041
-C1206,EN AW-6082-T6,plate,50,100,351.5,1,4.745,"sawn to size, 0/+0.5, finished size 48.5x100x351.5",H-Turning 001/2
-C1207,EN AW-6082-T6,plate,50,101,108,2,2.945,"sawn to size, 0/+0.5, finished size 38x84x108, more to hold it, faced off last",bracket J444; bracket J447
-C1208,EN AW-6082-T6,plate,50,102,102,1,1.405,"sawn to size, 0/+0.5",holder H122
-C1209,EN AW-6082-T6,plate,50,102.1,182,1,2.509,"sawn to size, 0/+0.5, finished size 40x102x182, more to hold it, faced off last",bracket J335
-C1210,EN AW-6082-T6,plate,60,58,59,1,0.554,"sawn to size, 0/+0.5, finished size 45x58x59, more to hold it, faced off last",bracket J214
-C1211,EN AW-6082-T6,plate,60,60,64,1,0.622,"sawn to size, 0/+0.5",holder H152
-C1212,EN AW-6082-T6,plate,60,60,88,1,0.855,"sawn to size, 0/+0.5, finished size 48x53x88, more to hold it, faced off last",bracket J171
-C1213,EN AW-6082-T6,plate,60,64,82,1,0.85,"sawn to size, 0/+0.5",holder H208
-C1214,EN AW-6082-T6,plate,60,64,82,1,0.85,"sawn to size, 0/+0.5, finished size 54x64x82, more to hold it, faced off last",holder H207
-C1215,EN AW-6082-T6,plate,60,64,382,1,3.961,"sawn to size, 0/+0.5, finished size 43x64x382, more to hold it, faced off last",bracket J386
-C1216,EN AW-6082-T6,plate,60,64.5,94,1,0.982,"sawn to size, 0/+0.5, finished size 46x64x94, more to hold it, faced off last",bracket J089
-C1217,EN AW-6082-T6,plate,60,68,72,1,0.793,"sawn to size, 0/+0.5, finished size 51x68x71, more to hold it, faced off last",bracket J156
-C1218,EN AW-6082-T6,plate,60,68,294,4,12.955,"sawn to size, 0/+0.5, finished size 56x60x294, more to hold it, faced off last",N14 001; N14 002; N14 003; N14 004
-C1219,EN AW-6082-T6,plate,60,69,70,1,0.782,"sawn to size, 0/+0.5, finished size 48x69x70, more to hold it, faced off last",bracket J305
-C1220,EN AW-6082-T6,plate,60,69,74,2,1.654,"sawn to size, 0/+0.5, finished size 54x69x74, more to hold it, faced off last",holder H051; holder H052
-C1221,EN AW-6082-T6,plate,60,70,81,1,0.919,"sawn to size, 0/+0.5, finished size 48x70x81, more to hold it, faced off last",bracket J304
-C1222,EN AW-6082-T6,plate,60,70,115,1,1.304,"sawn to size, 0/+0.5, finished size 56x58x115, more to hold it, faced off last",bracket J319
-C1223,EN AW-6082-T6,plate,60,72,316,1,3.686,"sawn to size, 0/+0.5, finished size 44x60x316, more to hold it, faced off last",bracket J077
-C1224,EN AW-6082-T6,plate,60,72.5,98,1,1.151,"sawn to size, 0/+0.5, finished size 60x64x98, more to hold it, faced off last",bracket J487
-C1225,EN AW-6082-T6,plate,60,74,103,1,1.235,"sawn to size, 0/+0.5, finished size 46x74x103, more to hold it, faced off last",bracket J004
-C1226,EN AW-6082-T6,plate,60,74,105.5,1,1.265,"sawn to size, 0/+0.5, finished size 47x74x88, more to hold it, faced off last",bracket J244
-C1227,EN AW-6082-T6,plate,60,74,286,1,3.429,"sawn to size, 0/+0.5, finished size 44x61x286, more to hold it, faced off last",bracket J080
-C1228,EN AW-6082-T6,plate,60,79,110,1,1.408,"sawn to size, 0/+0.5, finished size 55x79x110",H-Form-press 002
-C1229,EN AW-6082-T6,plate,60,81.2,100,1,1.315,"sawn to size, 0/+0.5, finished size 44x81x100, more to hold it, faced off last",bracket J373
-C1230,EN AW-6082-T6,plate,60,82,98,2,2.604,"sawn to size, 0/+0.5, finished size 52x74x98, more to hold it, faced off last",bracket J301; bracket J302
-C1231,EN AW-6082-T6,plate,60,83,86.2,1,1.16,"sawn to size, 0/+0.5, finished size 41x69x86, more to hold it, faced off last",bracket J408
-C1232,EN AW-6082-T6,plate,60,84,89,1,1.211,"sawn to size, 0/+0.5, finished size 48x84x89, more to hold it, faced off last",bracket J339
-C1233,EN AW-6082-T6,plate,60,84,138,1,1.878,"sawn to size, 0/+0.5, finished size 48x84x138, more to hold it, faced off last",bracket J239
-C1234,EN AW-6082-T6,plate,60,84,214,1,2.912,"sawn to size, 0/+0.5, finished size 47x70x214, more to hold it, faced off last",bracket J129
-C1235,EN AW-6082-T6,plate,60,86,96,1,1.337,"sawn to size, 0/+0.5, finished size 43x86x96, more to hold it, faced off last",bracket J372
-C1236,EN AW-6082-T6,plate,60,92,100,1,1.49,"sawn to size, 0/+0.5, finished size 49x76x100, more to hold it, faced off last",bracket J390
-C1237,EN AW-6082-T6,plate,60,94.8,113,1,1.736,"sawn to size, 0/+0.5, finished size 42x79x94, more to hold it, faced off last",bracket J399
-C1238,EN AW-6082-T6,plate,60,96,110,1,1.711,"sawn to size, 0/+0.5, finished size 54x96x110, more to hold it, faced off last",S-Dry-exchange 011
-C1239,EN AW-6082-T6,plate,60,99,558,1,8.949,"sawn to size, 0/+0.5, finished size 52x82x558, more to hold it, faced off last",bracket J479
-C1240,EN AW-6082-T6,plate,60,100,2436,2,78.926,"sawn to size, 0/+0.5",N01 005; N01 007
-C1241,EN AW-6082-T6,plate,60,110,128,1,2.281,"sawn to size, 0/+0.5, finished size 56x110x128",H-Turning 008
-C1242,EN AW-6082-T6,plate,60,110,223,1,3.974,"sawn to size, 0/+0.5, finished size 48x110x223, more to hold it, faced off last",bracket J141
-C1243,EN AW-6082-T6,plate,60,116,207.5,1,3.899,"sawn to size, 0/+0.5, finished size 44x116x208, more to hold it, faced off last",bracket J127
-C1244,EN AW-6082-T6,plate,60,136,146,1,3.217,"sawn to size, 0/+0.5, finished size 50x136x146, more to hold it, faced off last",bracket J183
-C1245,EN AW-6082-T6,plate,60,140,266.5,1,6.044,"sawn to size, 0/+0.5, finished size 53x140x266.5",H-Form-press 001/21
-C1246,EN AW-6082-T6,plate,70,65,140,1,1.72,"sawn to size, 0/+0.5, finished size 64x65x140",holder H114
+C1194,EN AW-6082-T6,plate,50,68,74,1,0.679,"sawn to size, 0/+0.5, finished size 46x66x68, more to hold it, faced off last",bracket J489
+C1195,EN AW-6082-T6,plate,50,68,85,2,1.561,"sawn to size, 0/+0.5",N07_X1_-1strip_slide_housing; N07_X1_1strip_slide_housing
+C1196,EN AW-6082-T6,plate,50,68,130,1,1.193,"sawn to size, 0/+0.5, finished size 48x68x130",bracket J107
+C1197,EN AW-6082-T6,plate,50,70,342,1,3.232,"sawn to size, 0/+0.5, finished size 46x70x342",N07 039
+C1198,EN AW-6082-T6,plate,50,70,757,1,7.154,"sawn to size, 0/+0.5, finished size 41x70x757, more to hold it, faced off last",feeds_N17_X1_cover
+C1199,EN AW-6082-T6,plate,50,73.5,104,1,1.031,"sawn to size, 0/+0.5, finished size 41x60x86, more to hold it, faced off last",bracket J031
+C1200,EN AW-6082-T6,plate,50,74,112,1,1.118,"sawn to size, 0/+0.5, finished size 40x74x112, more to hold it, faced off last",bracket J072
+C1201,EN AW-6082-T6,plate,50,82,160,1,1.771,"sawn to size, 0/+0.5",N09 006
+C1202,EN AW-6082-T6,plate,50,84,116,2,2.631,"sawn to size, 0/+0.5, finished size 47.6x84x116",H-Form-press 040; H-Form-press 041
+C1203,EN AW-6082-T6,plate,50,100,351.5,1,4.745,"sawn to size, 0/+0.5, finished size 48.5x100x351.5",H-Turning 001/2
+C1204,EN AW-6082-T6,plate,50,101,108,2,2.945,"sawn to size, 0/+0.5, finished size 38x84x108, more to hold it, faced off last",bracket J444; bracket J447
+C1205,EN AW-6082-T6,plate,50,102,102,1,1.405,"sawn to size, 0/+0.5",holder H122
+C1206,EN AW-6082-T6,plate,50,102.1,182,1,2.509,"sawn to size, 0/+0.5, finished size 40x102x182, more to hold it, faced off last",bracket J335
+C1207,EN AW-6082-T6,plate,60,59,60,1,0.573,"sawn to size, 0/+0.5, finished size 45x58x59, more to hold it, faced off last",bracket J214
+C1208,EN AW-6082-T6,plate,60,60,64,1,0.622,"sawn to size, 0/+0.5",holder H152
+C1209,EN AW-6082-T6,plate,60,60,88,1,0.855,"sawn to size, 0/+0.5, finished size 48x53x88, more to hold it, faced off last",bracket J171
+C1210,EN AW-6082-T6,plate,60,60.5,81,1,0.794,"sawn to size, 0/+0.5, finished size 48x60x81, more to hold it, faced off last",bracket J070
+C1211,EN AW-6082-T6,plate,60,64,76,1,0.788,"sawn to size, 0/+0.5, finished size 50x63x64, more to hold it, faced off last",bracket J195
+C1212,EN AW-6082-T6,plate,60,64,82,1,0.85,"sawn to size, 0/+0.5",holder H208
+C1213,EN AW-6082-T6,plate,60,64,82,1,0.85,"sawn to size, 0/+0.5, finished size 54x64x82, more to hold it, faced off last",holder H207
+C1214,EN AW-6082-T6,plate,60,64,382,1,3.961,"sawn to size, 0/+0.5, finished size 43x64x382, more to hold it, faced off last",bracket J386
+C1215,EN AW-6082-T6,plate,60,64.5,94,1,0.982,"sawn to size, 0/+0.5, finished size 46x64x94, more to hold it, faced off last",bracket J089
+C1216,EN AW-6082-T6,plate,60,68,114.8,1,1.264,"sawn to size, 0/+0.5, finished size 56x58x115, more to hold it, faced off last",bracket J319
+C1217,EN AW-6082-T6,plate,60,68,294,4,12.955,"sawn to size, 0/+0.5, finished size 56x60x294, more to hold it, faced off last",N14 001; N14 002; N14 003; N14 004
+C1218,EN AW-6082-T6,plate,60,69,70,1,0.782,"sawn to size, 0/+0.5, finished size 48x69x70, more to hold it, faced off last",bracket J305
+C1219,EN AW-6082-T6,plate,60,69,74,2,1.654,"sawn to size, 0/+0.5, finished size 54x69x74, more to hold it, faced off last",holder H051; holder H052
+C1220,EN AW-6082-T6,plate,60,70,81,1,0.919,"sawn to size, 0/+0.5, finished size 48x70x81, more to hold it, faced off last",bracket J304
+C1221,EN AW-6082-T6,plate,60,72,152.5,1,1.779,"sawn to size, 0/+0.5, finished size 49x72x153, more to hold it, faced off last",bracket J400
+C1222,EN AW-6082-T6,plate,60,72,316,1,3.686,"sawn to size, 0/+0.5, finished size 44x60x316, more to hold it, faced off last",bracket J077
+C1223,EN AW-6082-T6,plate,60,72.5,98,1,1.151,"sawn to size, 0/+0.5, finished size 60x64x98, more to hold it, faced off last",bracket J487
+C1224,EN AW-6082-T6,plate,60,74,103,1,1.235,"sawn to size, 0/+0.5, finished size 46x74x103, more to hold it, faced off last",bracket J004
+C1225,EN AW-6082-T6,plate,60,74,105.5,1,1.265,"sawn to size, 0/+0.5, finished size 47x74x88, more to hold it, faced off last",bracket J244
+C1226,EN AW-6082-T6,plate,60,74,286,1,3.429,"sawn to size, 0/+0.5, finished size 44x61x286, more to hold it, faced off last",bracket J080
+C1227,EN AW-6082-T6,plate,60,79,110,1,1.408,"sawn to size, 0/+0.5, finished size 55x79x110",H-Form-press 002
+C1228,EN AW-6082-T6,plate,60,81.2,100,1,1.315,"sawn to size, 0/+0.5, finished size 44x81x100, more to hold it, faced off last",bracket J373
+C1229,EN AW-6082-T6,plate,60,82,98,2,2.604,"sawn to size, 0/+0.5, finished size 52x74x98, more to hold it, faced off last",bracket J301; bracket J302
+C1230,EN AW-6082-T6,plate,60,83,86.2,1,1.16,"sawn to size, 0/+0.5, finished size 41x69x86, more to hold it, faced off last",bracket J408
+C1231,EN AW-6082-T6,plate,60,84,89,1,1.211,"sawn to size, 0/+0.5, finished size 48x84x89, more to hold it, faced off last",bracket J339
+C1232,EN AW-6082-T6,plate,60,84,138,1,1.878,"sawn to size, 0/+0.5, finished size 48x84x138, more to hold it, faced off last",bracket J239
+C1233,EN AW-6082-T6,plate,60,84,214,1,2.912,"sawn to size, 0/+0.5, finished size 47x70x214, more to hold it, faced off last",bracket J129
+C1234,EN AW-6082-T6,plate,60,86,96,1,1.337,"sawn to size, 0/+0.5, finished size 43x86x96, more to hold it, faced off last",bracket J372
+C1235,EN AW-6082-T6,plate,60,92,100,1,1.49,"sawn to size, 0/+0.5, finished size 49x76x100, more to hold it, faced off last",bracket J390
+C1236,EN AW-6082-T6,plate,60,94.8,113,1,1.736,"sawn to size, 0/+0.5, finished size 42x79x94, more to hold it, faced off last",bracket J399
+C1237,EN AW-6082-T6,plate,60,96,110,1,1.711,"sawn to size, 0/+0.5, finished size 54x96x110, more to hold it, faced off last",S-Dry-exchange 011
+C1238,EN AW-6082-T6,plate,60,99,558,1,8.949,"sawn to size, 0/+0.5, finished size 52x82x558, more to hold it, faced off last",bracket J479
+C1239,EN AW-6082-T6,plate,60,100,2436,2,78.926,"sawn to size, 0/+0.5",N01 005; N01 007
+C1240,EN AW-6082-T6,plate,60,110,128,1,2.281,"sawn to size, 0/+0.5, finished size 56x110x128",H-Turning 008
+C1241,EN AW-6082-T6,plate,60,110,223,1,3.974,"sawn to size, 0/+0.5, finished size 48x110x223, more to hold it, faced off last",bracket J141
+C1242,EN AW-6082-T6,plate,60,116,207.5,1,3.899,"sawn to size, 0/+0.5, finished size 44x116x208, more to hold it, faced off last",bracket J127
+C1243,EN AW-6082-T6,plate,60,136.5,146.5,1,3.24,"sawn to size, 0/+0.5, finished size 50x136x146, more to hold it, faced off last",bracket J183
+C1244,EN AW-6082-T6,plate,60,140,266.5,1,6.044,"sawn to size, 0/+0.5, finished size 53x140x266.5",H-Form-press 001/21
+C1245,EN AW-6082-T6,plate,70,65,140,1,1.72,"sawn to size, 0/+0.5, finished size 64x65x140",holder H114
+C1246,EN AW-6082-T6,plate,70,68,86,1,1.105,"sawn to size, 0/+0.5, finished size 51x68x71, more to hold it, faced off last",bracket J156
 C1247,EN AW-6082-T6,plate,70,70,77,1,1.019,"sawn to size, 0/+0.5, finished size 56x62x77, more to hold it, faced off last",bracket J406
 C1248,EN AW-6082-T6,plate,70,70,82,3,3.255,"sawn to size, 0/+0.5, finished size 61x64x82, more to hold it, faced off last",holder H206; holder H210; holder H211
 C1249,EN AW-6082-T6,plate,70,70,92,1,1.217,"sawn to size, 0/+0.5, finished size 62x66x92, more to hold it, faced off last",units_H-Stock-saw_R6_housing
@@ -1258,47 +1258,47 @@ C1256,EN AW-6082-T6,plate,70,80,100,1,1.512,"sawn to size, 0/+0.5",C-Offline-con
 C1257,EN AW-6082-T6,plate,70,80,124,2,3.75,"sawn to size, 0/+0.5, finished size 52x66x124, more to hold it, faced off last",bracket J474; bracket J477
 C1258,EN AW-6082-T6,plate,70,92,113,1,1.965,"sawn to size, 0/+0.5, finished size 58x92x94, more to hold it, faced off last",bracket J162
 C1259,EN AW-6082-T6,plate,70,94,108,1,1.919,"sawn to size, 0/+0.5, finished size 58x90x94, more to hold it, faced off last",bracket J161
-C1260,EN AW-6082-T6,plate,70,118,121,1,2.699,"sawn to size, 0/+0.5, finished size 68x113x118, more to hold it, faced off last",bracket J232
-C1261,EN AW-6082-T6,plate,70,120,301.5,1,6.838,"sawn to size, 0/+0.5, finished size 63x120x301.5",E-Linear 001/2
-C1262,EN AW-6082-T6,plate,70,148,350,1,9.79,"sawn to size, 0/+0.5, finished size 63x148x350, more to hold it, faced off last",E-Rotary 035
-C1263,EN AW-6082-T6,plate,70,800,800,1,120.96,"sawn to size, 0/+0.5, finished size 54x800x800, more to hold it, faced off last",N01 040
-C1264,EN AW-6082-T6,plate,80,72,136.9,1,2.13,"sawn to size, 0/+0.5, finished size 60x70x137, more to hold it, faced off last",bracket J367
-C1265,EN AW-6082-T6,plate,80,80,94,1,1.624,"sawn to size, 0/+0.5, finished size 68x76x94, more to hold it, faced off last",bracket J422
-C1266,EN AW-6082-T6,plate,80,80,94,1,1.624,"sawn to size, 0/+0.5, finished size 68x78x94, more to hold it, faced off last",bracket J153
-C1267,EN AW-6082-T6,plate,80,80,97,1,1.676,"sawn to size, 0/+0.5, finished size 69x79x97, more to hold it, faced off last",bracket J044
-C1268,EN AW-6082-T6,plate,80,81,100,1,1.75,"sawn to size, 0/+0.5, finished size 67x78x100, more to hold it, faced off last",bracket J111
-C1269,EN AW-6082-T6,plate,80,82,82,1,1.452,"sawn to size, 0/+0.5, finished size 68x82x82, more to hold it, faced off last",bracket J045
-C1270,EN AW-6082-T6,plate,80,82,94,1,1.665,"sawn to size, 0/+0.5, finished size 68x82x94, more to hold it, faced off last",bracket J229
-C1271,EN AW-6082-T6,plate,80,82,113,1,2.001,"sawn to size, 0/+0.5, finished size 58x82x94, more to hold it, faced off last",bracket J249
-C1272,EN AW-6082-T6,plate,80,84,94,1,1.706,"sawn to size, 0/+0.5, finished size 76x76x94, more to hold it, faced off last",bracket J421
-C1273,EN AW-6082-T6,plate,80,94,101,1,2.051,"sawn to size, 0/+0.5, finished size 78x84x94, more to hold it, faced off last",bracket J152
-C1274,EN AW-6082-T6,plate,80,96,96,1,1.991,"sawn to size, 0/+0.5, finished size 74.8x96x96, more to hold it, faced off last",units_H-Turning_R5_housing
-C1275,EN AW-6082-T6,plate,80,96,121.8,1,2.526,"sawn to size, 0/+0.5, finished size 74x80x122, more to hold it, faced off last",bracket J378
-C1276,EN AW-6082-T6,plate,80,96,130,1,2.696,"sawn to size, 0/+0.5",E-Storage 002
-C1277,EN AW-6082-T6,plate,80,101,152,1,3.316,"sawn to size, 0/+0.5, finished size 72x101x152",H-Mill-drill 031
-C1278,EN AW-6082-T6,plate,80,101.8,142,1,3.121,"sawn to size, 0/+0.5, finished size 59x85x142, more to hold it, faced off last",bracket J017
-C1279,EN AW-6082-T6,plate,80,103.2,139.8,1,3.117,"sawn to size, 0/+0.5, finished size 60x103x140, more to hold it, faced off last",bracket J015
-C1280,EN AW-6082-T6,plate,80,108,237,1,5.529,"sawn to size, 0/+0.5, finished size 76x90x237, more to hold it, faced off last",bracket J114
-C1281,EN AW-6082-T6,plate,80,117,142.5,2,7.203,"sawn to size, 0/+0.5, finished size 63x97x142, more to hold it, faced off last",bracket J475; bracket J478
-C1282,EN AW-6082-T6,plate,80,120,182,1,4.717,"sawn to size, 0/+0.5, finished size 60x106x182, more to hold it, faced off last",bracket J020
-C1283,EN AW-6082-T6,plate,80,124,208,1,5.571,"sawn to size, 0/+0.5, finished size 78x116x208, more to hold it, faced off last",bracket J324
-C1284,EN AW-6082-T6,plate,80,176,192,1,7.299,"sawn to size, 0/+0.5, finished size 75x176x192",N08 003
-C1285,EN AW-6082-T6,plate,90,85,90,1,1.859,"sawn to size, 0/+0.5, finished size 85x85x90",H-Polymer 002
-C1286,EN AW-6082-T6,plate,90,86,123,1,2.57,"sawn to size, 0/+0.5, finished size 71x81x123, more to hold it, faced off last",bracket J409
-C1287,EN AW-6082-T6,plate,90,86.5,170,1,3.573,"sawn to size, 0/+0.5, finished size 72x86x170, more to hold it, faced off last",bracket J220
-C1288,EN AW-6082-T6,plate,90,90,92,1,2.012,"sawn to size, 0/+0.5",holder H171
-C1289,EN AW-6082-T6,plate,90,90,99,1,2.165,"sawn to size, 0/+0.5, finished size 82x82x90, more to hold it, faced off last",bracket J027
-C1290,EN AW-6082-T6,plate,90,93,95,1,2.147,"sawn to size, 0/+0.5, finished size 69x79x93, more to hold it, faced off last",bracket J247
-C1291,EN AW-6082-T6,plate,90,93.2,567,1,12.848,"sawn to size, 0/+0.5, finished size 77x89x567, more to hold it, faced off last",bracket J338
-C1292,EN AW-6082-T6,plate,90,94,104,1,2.376,"sawn to size, 0/+0.5, finished size 66x86x94, more to hold it, faced off last",bracket J014
-C1293,EN AW-6082-T6,plate,90,94,108,1,2.467,"sawn to size, 0/+0.5, finished size 66x90x94, more to hold it, faced off last",bracket J241
-C1294,EN AW-6082-T6,plate,90,94,113,2,5.162,"sawn to size, 0/+0.5, finished size 66x94x94, more to hold it, faced off last",bracket J087; bracket J090
-C1295,EN AW-6082-T6,plate,90,94,174,1,3.975,"sawn to size, 0/+0.5, finished size 82x94x166, more to hold it, faced off last",bracket J021
-C1296,EN AW-6082-T6,plate,90,105,471.5,1,12.03,"sawn to size, 0/+0.5, finished size 73x105x472, more to hold it, faced off last",bracket J218
-C1297,EN AW-6082-T6,plate,90,135,175,1,5.741,"sawn to size, 0/+0.5",H-Form-press 003
-C1298,EN AW-6082-T6,plate,100,96,114,1,2.955,"sawn to size, 0/+0.5, finished size 76x96x114, more to hold it, faced off last",bracket J028
-C1299,EN AW-6082-T6,plate,100,96,139.2,1,3.609,"sawn to size, 0/+0.5, finished size 77x96x139, more to hold it, faced off last",bracket J251
-C1300,EN AW-6082-T6,plate,100,104,104,3,8.761,"sawn to size, 0/+0.5",holder H115; holder H118; holder H120
+C1260,EN AW-6082-T6,plate,70,120,301.5,1,6.838,"sawn to size, 0/+0.5, finished size 63x120x301.5",E-Linear 001/2
+C1261,EN AW-6082-T6,plate,70,148,350,1,9.79,"sawn to size, 0/+0.5, finished size 63x148x350, more to hold it, faced off last",E-Rotary 035
+C1262,EN AW-6082-T6,plate,70,800,800,1,120.96,"sawn to size, 0/+0.5, finished size 54x800x800, more to hold it, faced off last",N01 040
+C1263,EN AW-6082-T6,plate,80,72,136.9,1,2.13,"sawn to size, 0/+0.5, finished size 60x70x137, more to hold it, faced off last",bracket J367
+C1264,EN AW-6082-T6,plate,80,80,94,1,1.624,"sawn to size, 0/+0.5, finished size 68x76x94, more to hold it, faced off last",bracket J422
+C1265,EN AW-6082-T6,plate,80,80,94,1,1.624,"sawn to size, 0/+0.5, finished size 68x78x94, more to hold it, faced off last",bracket J153
+C1266,EN AW-6082-T6,plate,80,80,97,1,1.676,"sawn to size, 0/+0.5, finished size 69x79x97, more to hold it, faced off last",bracket J044
+C1267,EN AW-6082-T6,plate,80,80,99.8,1,1.724,"sawn to size, 0/+0.5, finished size 67x78x100, more to hold it, faced off last",bracket J111
+C1268,EN AW-6082-T6,plate,80,82,82,1,1.452,"sawn to size, 0/+0.5, finished size 68x82x82, more to hold it, faced off last",bracket J045
+C1269,EN AW-6082-T6,plate,80,82,94,1,1.665,"sawn to size, 0/+0.5, finished size 68x82x94, more to hold it, faced off last",bracket J229
+C1270,EN AW-6082-T6,plate,80,82,113,1,2.001,"sawn to size, 0/+0.5, finished size 58x82x94, more to hold it, faced off last",bracket J249
+C1271,EN AW-6082-T6,plate,80,84,94,1,1.706,"sawn to size, 0/+0.5, finished size 76x76x94, more to hold it, faced off last",bracket J421
+C1272,EN AW-6082-T6,plate,80,94,101,1,2.051,"sawn to size, 0/+0.5, finished size 78x84x94, more to hold it, faced off last",bracket J152
+C1273,EN AW-6082-T6,plate,80,96,96,1,1.991,"sawn to size, 0/+0.5, finished size 74.8x96x96, more to hold it, faced off last",units_H-Turning_R5_housing
+C1274,EN AW-6082-T6,plate,80,96,121.8,1,2.526,"sawn to size, 0/+0.5, finished size 74x80x122, more to hold it, faced off last",bracket J378
+C1275,EN AW-6082-T6,plate,80,96,130,1,2.696,"sawn to size, 0/+0.5",E-Storage 002
+C1276,EN AW-6082-T6,plate,80,101,152,1,3.316,"sawn to size, 0/+0.5, finished size 72x101x152",H-Mill-drill 031
+C1277,EN AW-6082-T6,plate,80,101.8,142,1,3.121,"sawn to size, 0/+0.5, finished size 59x85x142, more to hold it, faced off last",bracket J017
+C1278,EN AW-6082-T6,plate,80,103.2,139.8,1,3.117,"sawn to size, 0/+0.5, finished size 60x103x140, more to hold it, faced off last",bracket J015
+C1279,EN AW-6082-T6,plate,80,108,237,1,5.529,"sawn to size, 0/+0.5, finished size 76x90x237, more to hold it, faced off last",bracket J114
+C1280,EN AW-6082-T6,plate,80,117,142.5,2,7.203,"sawn to size, 0/+0.5, finished size 63x97x142, more to hold it, faced off last",bracket J475; bracket J478
+C1281,EN AW-6082-T6,plate,80,120,182,1,4.717,"sawn to size, 0/+0.5, finished size 60x106x182, more to hold it, faced off last",bracket J020
+C1282,EN AW-6082-T6,plate,80,176,192,1,7.299,"sawn to size, 0/+0.5, finished size 75x176x192",N08 003
+C1283,EN AW-6082-T6,plate,90,85,90,1,1.859,"sawn to size, 0/+0.5, finished size 85x85x90",H-Polymer 002
+C1284,EN AW-6082-T6,plate,90,86,123,1,2.57,"sawn to size, 0/+0.5, finished size 71x81x123, more to hold it, faced off last",bracket J409
+C1285,EN AW-6082-T6,plate,90,86.5,170,1,3.573,"sawn to size, 0/+0.5, finished size 72x86x170, more to hold it, faced off last",bracket J220
+C1286,EN AW-6082-T6,plate,90,90,92,1,2.012,"sawn to size, 0/+0.5",holder H171
+C1287,EN AW-6082-T6,plate,90,90,99,1,2.165,"sawn to size, 0/+0.5, finished size 82x82x90, more to hold it, faced off last",bracket J027
+C1288,EN AW-6082-T6,plate,90,93,95,1,2.147,"sawn to size, 0/+0.5, finished size 69x79x93, more to hold it, faced off last",bracket J247
+C1289,EN AW-6082-T6,plate,90,93.2,567,1,12.848,"sawn to size, 0/+0.5, finished size 77x89x567, more to hold it, faced off last",bracket J338
+C1290,EN AW-6082-T6,plate,90,94,104,1,2.376,"sawn to size, 0/+0.5, finished size 66x86x94, more to hold it, faced off last",bracket J014
+C1291,EN AW-6082-T6,plate,90,94,108,1,2.467,"sawn to size, 0/+0.5, finished size 66x90x94, more to hold it, faced off last",bracket J241
+C1292,EN AW-6082-T6,plate,90,94,113,2,5.162,"sawn to size, 0/+0.5, finished size 66x94x94, more to hold it, faced off last",bracket J087; bracket J090
+C1293,EN AW-6082-T6,plate,90,105,471.5,1,12.03,"sawn to size, 0/+0.5, finished size 73x105x472, more to hold it, faced off last",bracket J218
+C1294,EN AW-6082-T6,plate,90,113.2,118,1,3.247,"sawn to size, 0/+0.5, finished size 68x113x118, more to hold it, faced off last",bracket J232
+C1295,EN AW-6082-T6,plate,90,135,175,1,5.741,"sawn to size, 0/+0.5",H-Form-press 003
+C1296,EN AW-6082-T6,plate,100,96,114,1,2.955,"sawn to size, 0/+0.5, finished size 76x96x114, more to hold it, faced off last",bracket J028
+C1297,EN AW-6082-T6,plate,100,96,139.2,1,3.609,"sawn to size, 0/+0.5, finished size 77x96x139, more to hold it, faced off last",bracket J251
+C1298,EN AW-6082-T6,plate,100,99.5,166,1,4.46,"sawn to size, 0/+0.5, finished size 82x94x166, more to hold it, faced off last",bracket J021
+C1299,EN AW-6082-T6,plate,100,104,104,3,8.761,"sawn to size, 0/+0.5",holder H115; holder H118; holder H120
+C1300,EN AW-6082-T6,plate,100,116.5,208.5,1,6.558,"sawn to size, 0/+0.5, finished size 78x116x208, more to hold it, faced off last",bracket J324
 C1301,EN AW-6082-T6,plate,100,120,380,1,12.312,"sawn to size, 0/+0.5, finished size 100x102x380, more to hold it, faced off last",A-Datum-press 003
 C1302,EN AW-6082-T6,plate,120,118,124,1,4.741,"sawn to size, 0/+0.5, finished size 98x111x124, more to hold it, faced off last",bracket J387
 C1303,EN AW-6082-T6,plate,120,120,293.5,1,11.411,"sawn to size, 0/+0.5, finished size 103x120x293.5",A-Service-holder 009/2
@@ -1701,7 +1701,7 @@ C1699,S275JR,plate,12,100,198,1,1.865,"sawn to size, 0/+0.5",N11 009
 C1700,S275JR,plate,15,20,24,1,0.057,"sawn to size, 0/+0.5, finished size 13.27x20x24, more to hold it, faced off last",E-Linear 014
 C1701,S275JR,plate,15,27,38,2,0.242,"sawn to size, 0/+0.5, finished size 14x27x38, more to hold it, faced off last",N15 025; N15 026
 C1702,S275JR,plate,15,28,40,1,0.132,"sawn to size, 0/+0.5, finished size 13x28x40, more to hold it, faced off last",N17 015
-C1703,S275JR,plate,15,36,36,1,0.153,"sawn to size, 0/+0.5, finished size 13x36x36, more to hold it, faced off last",C-Forge-verification 027
+C1703,S275JR,plate,15,36,36,1,0.153,"sawn to size, 0/+0.5, finished size 13x36x36",C-Forge-verification 027
 C1704,S275JR,plate,15,48,59.8,2,0.676,"sawn to size, 0/+0.5, finished size 6x48x59.8, more to hold it, faced off last",feeds_N07_press_a_ram_plate; feeds_N07_press_b_ram_plate
 C1705,S275JR,plate,15,50,68,1,0.4,"sawn to size, 0/+0.5, finished size 13x50x68, more to hold it, faced off last",C-Dry-pattern-bench 030
 C1706,S275JR,plate,16,16,20,2,0.08,"sawn to size, 0/+0.5, finished size 14x16x16, more to hold it, faced off last",feeds_C-Receiver_matrix_angle_1; feeds_C-Receiver_matrix_angle_2
@@ -1744,8 +1744,8 @@ C1742,S275JR,plate,50,54,75,1,1.59,"sawn to size, 0/+0.5, finished size 50x50x75
 C1743,S275JR,plate,50,91,98.5,1,3.518,"sawn to size, 0/+0.5, finished size 41x91x98.5, more to hold it, faced off last",units_A-Service-holder_R7_jaw-1_hanger
 C1744,S275JR,plate,60,75,130.5,1,4.61,"sawn to size, 0/+0.5, finished size 58x62x130, more to hold it, faced off last",bracket J259
 C1745,S275JR,plate,80,150,600,1,56.52,"sawn to size, 0/+0.5, finished size 77x150x600",N12 027
-C1746,S275JR,plate,100,120,166,1,15.637,"sawn to size, 0/+0.5, finished size 76x117x166, more to hold it, faced off last",bracket J265
-C1747,S275JR,plate,100,162,236,1,30.012,"sawn to size, 0/+0.5, finished size 81x162x236, more to hold it, faced off last",bracket J428
+C1746,S275JR,plate,100,120,166.5,1,15.684,"sawn to size, 0/+0.5, finished size 76x117x166, more to hold it, faced off last",bracket J265
+C1747,S275JR,plate,100,161.8,235.9,1,29.961,"sawn to size, 0/+0.5, finished size 81x162x236, more to hold it, faced off last",bracket J428
 C1748,S275JR,plate,100,220,220,1,37.994,"sawn to size, 0/+0.5, finished size 94x220x220",feeds_H-Polymer_F7_dry_box
 C1749,S275JR,round,3,,14.1,2,0.002,"sawn, 2 mm longer to turn",feeds_N13_toggle_0_stop_pin; feeds_N13_toggle_1_stop_pin
 C1750,S275JR,round,5,,42,1,0.006,"sawn, 2 mm longer to turn",feeds_N19_F8_roll_pin

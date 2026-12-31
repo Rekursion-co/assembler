@@ -8,6 +8,7 @@ Low blanks for short cutters stand on second strips (finding F211). No switch se
 The touch probe finds every blank before anything cuts, as in the mill cell. The order of the cutters comes from the milling programs (disc.py).
 A load is either blanks on the bed or bars whose ends an angle head drills (ends.py). The angle heads hang in a rack at the front. No sensor sees which head hangs where, so a person
 confirms the rack before each load of bars. A bar that is longer than the bed comes twice, the second time turned end for end. The plates over the pit stay in (finding F155).
+A turntable with a control of its own can hold a blank. Then the milling program has M21 wherever the part has to turn: the cutter goes up, Turntable go is on until the table has moved and says that it is ready (finding F237).
 """
 
 import math, re
@@ -23,6 +24,7 @@ OWN = (
     'heads looked at',
 )  # steps without a move, which no played list has
 METALS = dict(alu='aluminium', steel='steel')
+TABLE = 'lets the table turn', 'waits for the table'  # between two cuts of a program with M21
 HEADS = 'angle heads'  # the played list of the rack and the ends of bars
 
 
@@ -338,7 +340,12 @@ def rows(q, unit, spec):
             else:
                 way, more = jobs.cutting(q, one, c, T[at[0] : at[-1] + 1], unit, B['span'], own)
                 if way:
-                    T[at[0] + 1 : at[-1] + 1] = [[T[at[0]][0], 'mill', 'cuts', way['to'], '', '', '', unit, way]]
+                    cuts = [
+                        [T[at[0]][0], 'mill', 'cuts', w['to'], '', '', '', unit, w]
+                        for w in jobs.parted(q['units'][unit], way)
+                    ]
+                    table = [[T[at[0]][0], 'turn', w, {}, '', '', '', unit] for w in TABLE]
+                    T[at[0] + 1 : at[-1] + 1] = [r for n, c_ in enumerate(cuts) for r in ([*table, c_] if n else [c_])]
                 if p.get('check_again', True):
                     T = jobs.again(T)
             # from the setter the bridge goes to the first place behind it where the disc has turned
