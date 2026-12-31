@@ -1532,7 +1532,10 @@ def eye(c, group, axis, a, b, face, way):
 # and is 5.45 high, so it still goes into both pockets, with a pad without a recess.
 BUTTON, TALL, MOST, FLAT = 'force button F1 44 N', 4.95, 66.0, 0.02
 PAD = 3.0  # mm that the hard pad stands above the button
-PLUNGER = 57.0, 23.5  # N at which its ball gives way, and N for each mm more. The page of the maker says 57 to 104 N over 2 mm
+PLUNGER = (
+    57.0,
+    23.5,
+)  # N at which its ball gives way, and N for each mm more. The page of the maker says 57 to 104 N over 2 mm
 LIP = 0.25  # mm that the arm of the torque disc may go on before it meets the lip of the seat
 PAD_NOTE = 'hardened. Below a recess Ø4.1, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button'
 
@@ -1673,7 +1676,11 @@ def wire_way(c, x):
         BUTTON,
         note='calibrated on the bench N22 before it comes here. Its zero is taken without wire. Then hang 1 kg on the wire behind the second pulley: it has to show 13.7 N within 0.4',
     )
-    c.hold(cell, seat, 'stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail')
+    c.hold(
+        cell,
+        seat,
+        'stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail',
+    )
     top = 1216 + TALL + PAD
     pad = c.add('Wire pad', 'base', pad_on('z', (r - 77, 181), 1216), 'turn', 'C45', cut=rod('z', r - 77, 181, 1.7, top - 1, top + 1), note=PAD_NOTE)  # fmt: skip
     c.hold(pad, cell, 'its recess sits on the button, a thin drop of epoxy')
@@ -2060,7 +2067,9 @@ def test(c):
         BUTTON,
         note='our own button for 44 N, calibrated on the bench N22. It measures the torque of the motor on the nest. The tail of its board lies in the slot towards the post, its three wires are tied to the post',
     )
-    c.hold(lc, seat, 'stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail')
+    c.hold(
+        lc, seat, 'stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail'
+    )
     pad = c.add(
         'Load pad',
         'base',
@@ -2070,7 +2079,11 @@ def test(c):
         cut=rod('x', 371, 1009.5, 1.7, x - 4 + TALL + PAD, x - 2 + TALL + PAD),
         note=PAD_NOTE,
     )
-    c.hold(pad, lc, 'its recess sits on the button, a thin drop of epoxy. The ball of the plunger stands in its centre and does not dent the button')
+    c.hold(
+        pad,
+        lc,
+        'its recess sits on the button, a thin drop of epoxy. The ball of the plunger stands in its centre and does not dent the button',
+    )
     ball = c.buy(
         'Load plunger',
         'base',
@@ -2078,7 +2091,11 @@ def test(c):
         'spring plunger M10',
         note=f'GN 615-M10-KS with the blue coating. Its ball gives way at {PLUNGER[0]:g} N, more than the button measures and less than the {MOST:g} N that it stands',
     )
-    c.hold(ball, td, f'thread M10, turned in until the arm touches the button and a strip of {LIP:g} mm just goes between arm and lip')
+    c.hold(
+        ball,
+        td,
+        f'thread M10, turned in until the arm touches the button and a strip of {LIP:g} mm just goes between arm and lip',
+    )
     c.screw('M5', 25, (x - 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
     c.screw('M5', 25, (x + 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
     t = c.add(
@@ -2088,7 +2105,7 @@ def test(c):
         'buy',
         'resistors of the leak test',
         kg=0.02,
-        note='a small box with two resistors, its price stands with the wiring. Its size is an assumption',
+        note='a small box with two resistors and a capacitor of 10 uF over the 20 kohm, their price stands with the wiring. Its size is an assumption',
     )
     for z in (1005, 1035):
         c.screw('M3', 20, (x + 27, 285, z), (-1, 0, 0), [t, post], sink=3)
@@ -2698,7 +2715,10 @@ def test_plate(c, k, x, y, z, group, by):
     z: the face that lies on the nest."""
     f, seat = frame(k), SEATS[k]
     half, top = f['half'] + 0.1, max(seat, 2.0) + WALL
-    cut = [rod('z', x, y, max(f['shaft'] / 2 + 2, 12.0 if seat > 0 else 0), z - 6, z + top + 1), box(x - half, x + half, y - half, y + half, z + seat, z + top + 1)]
+    cut = [
+        rod('z', x, y, max(f['shaft'] / 2 + 2, 12.0 if seat > 0 else 0), z - 6, z + top + 1),
+        box(x - half, x + half, y - half, y + half, z + seat, z + top + 1),
+    ]
     if f['pilot']:
         cut.append(rod('z', x, y, f['pilot'][0] / 2 + 0.15, z + seat - f['pilot'][1] - 0.5, z + seat + 1))
     cut += [rod('z', x, y + s * 26, 2.1, z - 1, z + 4.5) for s in (-1, 1)]
@@ -2787,7 +2807,9 @@ def loose(c):
     for k in list(SEATS)[1:]:
         last = test_plate(c, k, x0 + 149, y0 + 144, up, 'base', last)
         up += max(SEATS[k], 2.0) + WALL + 5
-    for k, (dx, dy) in dict(M42=(28, 285), M57=(28, 225), M60=(88, 225), M60F=(146, 225), M15=(262, 285), M36=(27, 345), M20=(262, 350)).items():
+    for k, (dx, dy) in dict(
+        M42=(28, 285), M57=(28, 225), M60=(88, 225), M60F=(146, 225), M15=(262, 285), M36=(27, 345), M20=(262, 350)
+    ).items():
         f = frame(k)
         x, y, g = x0 + dx, y0 + dy, f['bore'] - 0.05
         top = z + STUB + f['stack'] + 12

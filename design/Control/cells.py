@@ -896,7 +896,9 @@ class Unit(trays.Orders, R.Machine):
         s.lifted = None
         s.marks = []
         s.peak = {}  # signal -> the most that it has shown since the order 'least'
-        s.means, s.meant = {}, C.defaultdict(list)  # signal -> its readings since the order 'mean', and the means before
+        s.means, s.meant = {}, C.defaultdict(
+            list
+        )  # signal -> its readings since the order 'mean', and the means before
         s.base = {}  # axis -> what its glass scale showed at home, less the place of the motor
         s.wants = s.typed = None  # the size that a person has to type, and what was typed
         s.results = []
@@ -949,6 +951,7 @@ class Unit(trays.Orders, R.Machine):
             s.cooked = [s.k, r.get('order', 0), None]
             s.tau, s.swing = r.get('tau', 0.0), r.get('swing')
             s.marks, s.results, s.base = r.get('marks', []), r.get('results', []), r.get('base', {})
+            s.meant.update(r.get('meant', {}))
             s.faces, s.front, s.unseen = r.get('faces', []), r.get('front'), set(r.get('unseen', ()))
             s.lows, s.sized = r.get('lows', []), r.get('sized', {})
             s.acted = s.k
@@ -1045,6 +1048,7 @@ class Unit(trays.Orders, R.Machine):
             results=s.results,
             swing=s.swing,
             **(dict(base=s.base) if s.base else {}),
+            **(dict(meant=s.meant) if s.meant else {}),
             **(dict(faces=s.faces, front=s.front, unseen=sorted(s.unseen)) if s.faces else {}),
             **(dict(lows=s.lows) if s.lows else {}),
             **(dict(sized=s.sized) if s.sized else {}),
@@ -2211,6 +2215,11 @@ class Unit(trays.Orders, R.Machine):
             back = [dict(do='join', what='', to=dict(zip(w.names, w.place(s.tau))))]
         elif off:
             back = [dict(do='lift', what='', axis=off[0]['axis'], to=s.goal[off[0]['axis']])]
+        Q = s.cfg['recipe'].get(s.job, {}).get(str(s.k), ()) if s.cooked[0] == s.k else ()
+        if means := [r for r in Q[: s.cooked[1]] if r['do'] == 'mean' and r['begin']]:
+            # what is left of the turn may be too short to read anything: back to where it began, and the whole turn once more
+            start = s.planned(s.job, s.k)
+            back = [dict(do='join', what='', to={r['axis']: start[r['axis']] for r in means}), *means]
         return [*first, *off, *put, *turn, *proof, *back, *watch] or None
 
     def _cook(s):

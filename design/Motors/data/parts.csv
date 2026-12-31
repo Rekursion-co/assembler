@@ -561,7 +561,7 @@ no,name,group,make,material,size,kg,usd,note
 560,Load cell,base,buy,force button F1 44 N,4.9x43.5x19,0.005,14.09,"our own button for 44 N, calibrated on the bench N22. It measures the torque of the motor on the nest. The tail of its board lies in the slot towards the post, its three wires are tied to the post"
 561,Load pad,base,turn,C45,3.5x8x8,0.0013,,"hardened. Below a recess Ø4.1, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button"
 562,Load plunger,base,buy,spring plunger M10,20.9x10x10,0.007,4,"GN 615-M10-KS with the blue coating. Its ball gives way at 57 N, more than the button measures and less than the 66 N that it stands"
-563,Leak test,base,buy,resistors of the leak test,15x26x40,0.02,,"a small box with two resistors, its price stands with the wiring. Its size is an assumption"
+563,Leak test,base,buy,resistors of the leak test,15x26x40,0.02,,"a small box with two resistors and a capacitor of 10 uF over the 20 kohm, their price stands with the wiring. Its size is an assumption"
 564,Contact drive,base,buy,A15,15x82x18,0.06,15.8,
 565,Contact block,contacts,print,POM-C,16x10x18,0.0037,,holds the six spring pins. The pocket below is a hexagon 5.5 across for the nut
 566,Spring contacts,contacts,buy,spring contacts,11.8x9x12.8,0.01,5.304,six pins

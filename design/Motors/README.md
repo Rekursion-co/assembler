@@ -14,7 +14,7 @@ It stands on the free shelf in the north-east of the line, 1.6 m long, with its 
 4. **Grind.** A small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even. A person scrapes the epoxy off both rims first and sets the stator true with a plug.
 5. **Wind.** A hollow needle lays the wire from slot to slot.
 6. **Join.** A person puts in the rotor with its magnets, the bearings and the caps. The cell turns the four screws. The motor stands on a riser with its shaft down.
-7. **Test.** Resistance, insulation and torque against a second motor. A loose lead joins the plug of the motor to the six pins of the station.
+7. **Test.** The cell looks for a leak between winding and stack. Then a second motor turns the new one at two speeds, and the cell reads the voltage that it gives. A motor with a fifth less torque gives a fifth less voltage. A force button shows how hard it turns. A loose lead joins the plug of the motor to the six pins of the station.
 
 One hand on a rail carries the pieces. A person refills material and changes needle, wheel and wire between two kinds of motor.
 
@@ -53,7 +53,7 @@ What a builder should know first:
 
 - **The small motors, actuators, pumps and grippers are made here too.** Their drive boards, a pump head, a worm gear stage and a shorter gripper are being drawn ([decision of 31 December 2026](../../docs/decisions.md)). Until they are there, the rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say what stands in for them.
 - **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits for its rotor.
-- **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
+- **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, plates for the test, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
 - **The epoxy on the rims is scraped, not masked.** A mask would go by hand onto a stack of 200 °C.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
 - **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
@@ -95,7 +95,8 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 - **The laser can blind.** Door, roof and scrap drawer have switches that cut its power ([electrical/](electrical/README.md)), and every opening has a light trap. It stays unplugged until a laser safety officer has measured at every seam and signed ([F107](../../planning/findings.csv)).
 - **Which laser?** The plan assumes one that is made for welding. Its maker has not confirmed that it may cut, and has not stated the smallest bend of its fibre (F109). The cell needs 200 mm.
 - Where a person stands: in the bay of the lift N01, with the lift pushed aside, over the loose step at the gate. Sheets, cut lists and open points: [build/](build/README.md). Each open point names the order, the part or the step that waits for its answer.
-- **One part comes late.** The maker of the load cell behind the winder names 36 weeks. The cell is built and wired without it, only winding and the torque test wait. The type for 25 lbf has the same body and can stand in for seven of our ten motors (`../Control/pull.py`). The other three are small ones that the first line buys, so nothing of it waits.
+- **Our own force button F1 for 44 N stands behind the winder and at the test** ([electronics/F1](../../electronics/F1/README.md)). The maker of the bought load cell names 36 weeks for it. By calculation all ten wires stay inside their limits with ours (`../Control/pull.py`). The bought one still fits both seats, with a flat pad. Calibrate each button on the bench N22 first, then once more in its place: 1 kg on the wire shows 9.8 N on the page and is 13.7 N on the button, 1 kg on a lever of 100 mm at the test shows 16.6 N.
+- **The test knows a good motor only by calculation.** Measure the first three of each kind with lever and weights, and type their voltage into [torque_seen.csv](inputs/torque_seen.csv) (`../Control/torque.py`). The cell cannot turn the motor of the small actuators A15. Three checks by hand stand in their steps.
 - Trials P12 to P15 in [trials.csv](../../planning/trials.csv) make two motors of 42 mm. Until they pass, all motors stay on the buying list.
 - **Fast wheels and rotors can burst** (F119). Trial P19 turns them too fast in a closed steel box first. P20 tests the spindle.
 

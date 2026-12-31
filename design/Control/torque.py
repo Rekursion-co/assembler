@@ -24,16 +24,33 @@ M = H.parent / 'Motors'
 SAVED = H / 'cells/torque.csv'
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
 
-KINDS = 'M42', 'M42P', 'M57', 'M60', 'M60F', 'M36', 'M20'  # those that stand on the test nest. A brake or another tail changes nothing here
+KINDS = (
+    'M42',
+    'M42P',
+    'M57',
+    'M60',
+    'M60F',
+    'M36',
+    'M20',
+)  # those that stand on the test nest. A brake or another tail changes nothing here
 BETWEEN, UP, DOWN = 47e3, 180e3, 20e3  # ohm: between the windings, and the divider
 FARAD = 10e-6  # over the 20 kohm
-DIODE, DRIFT = 0.4, 0.03  # V that the diode of the drive takes at some microampere, and how much more at the faster speed. Assumption
+DIODE, DRIFT = (
+    0.4,
+    0.03,
+)  # V that the diode of the drive takes at some microampere, and how much more at the faster speed. Assumption
 INPUT = 5.0, 4096, 1.5  # V and steps of the analog input, and how many steps the mean of its readings may be wrong
 FULL = 50.0  # V behind both windings at the end of the input, cells/signals.csv
 TOP = 2000.0  # turns a minute, the load motor gives 2,160 with the pace of the program
 MOST = 36.0  # V, highest voltage of one winding: far enough below the 48 V of the drive, into which its diodes would let the current go
-STEADY, SETTLE = 4.0, 1.2  # s at the even speed, and how much of it the capacitor gets before the reading counts. After a stop on the way enough is left for another try
-MAGNET_K, WARM = 0.0011, 10.0  # share that a magnet loses for each degree, and how many degrees a motor may be warmer or colder than those that set the number
+STEADY = 4.0  # s at the even speed. After a stop on the way the load goes back and makes the whole turn once more
+SETTLE = next(
+    float(r['value']) for r in rd(M / 'inputs/process.csv') if r['name'] == 'settle_s'
+)  # s of it that the capacitor gets before the reading counts
+MAGNET_K, WARM = (
+    0.0011,
+    10.0,
+)  # share that a magnet loses for each degree, and how many degrees a motor may be warmer or colder than those that set the number
 SPREAD = 0.05  # good motors differ by so much from their mean. Assumption
 LOW, HIGH = 0.88, 1.12  # limits as a share of the wanted number
 LESS, WEAK = 0.80, 0.85  # what has to be found: a fifth less torque, magnets that are 15 % too weak
@@ -41,7 +58,12 @@ LEVER = 0.059  # m from the shaft of the load to the force button, design/Motors
 ZERO_N = 0.6  # the button may show so much without a load
 BEARING = 0.03  # Nm that bearings and grease take at most. Assumption
 RUB = 0.35  # Nm more, when a rotor rubs or a bearing is stuck. Has to be found. With M20 and M36 a hand feels less than that: it turns the shaft first
-IRON = {'M42': 'CS-42S', 'M42P': 'CS-42P', 'M57': 'CS-57S', 'M20': 'CS-20H'}  # lines of design/Motors/data/made.csv. All others count like the M60
+IRON = {
+    'M42': 'CS-42S',
+    'M42P': 'CS-42P',
+    'M57': 'CS-57S',
+    'M20': 'CS-20H',
+}  # lines of design/Motors/data/made.csv. All others count like the M60
 
 
 def motors():
@@ -56,7 +78,9 @@ def motors():
             two = k in step
             # two windings: Nm = V s x A. Three: one and a half times that. Both with peak values
             volt = float(r['hold_Nm']) / (math.sqrt(2) * float(r['amps_rms']) * (1.0 if two else 1.5))
-            out[k] = dict(volt=volt, two=two, iron=made[IRON.get(k, 'A6-400W')], hold=float(r['hold_Nm']), seen=seen.get(k))
+            out[k] = dict(
+                volt=volt, two=two, iron=made[IRON.get(k, 'A6-400W')], hold=float(r['hold_Nm']), seen=seen.get(k)
+            )
     return out
 
 
@@ -70,7 +94,9 @@ def shown(m, rpm, share=1.0, n=720):
         if m['two']:
             x, y = E * math.sin(a), E * math.cos(a)  # of both windings, from their + to their -
             # the current begins at the diode of one of the four ends. The one that lifts the last end highest carries it
-            v.append(max(down / (down + BETWEEN) * (x + y - DIODE), down / (down + BETWEEN) * (y - DIODE), y - DIODE, -DIODE))
+            v.append(
+                max(down / (down + BETWEEN) * (x + y - DIODE), down / (down + BETWEEN) * (y - DIODE), y - DIODE, -DIODE)
+            )
         else:  # the adapter joins U to A+, V to A- and W to both ends of B
             u = [E * math.sin(a + k * 2 * math.pi / 3) for k in range(3)]
             v.append(u[2] - min(u) - DIODE)
@@ -134,7 +160,11 @@ def wrong(T):
         n = r['fast_rpm']
         gives = next(p + (n - a) / (b - a) * (q - p) for (a, p), (b, q) in zip(curve, curve[1:]) if a <= n <= b)
         if (r['drag_N'] - ZERO_N) * LEVER > 0.8 * gives:
-            say(f'the load motor gives {gives:.2f} Nm at {n} turns a minute, and a motor may drag with {(r["drag_N"] - ZERO_N) * LEVER:.2f}')
+            say(
+                f'the load motor gives {gives:.2f} Nm at {n} turns a minute, and a motor may drag with {(r["drag_N"] - ZERO_N) * LEVER:.2f}'
+            )
+        if STEADY < SETTLE + 1.5:
+            say(f'{STEADY} s at the even speed are too short for a reading')
         if RUB / LEVER - ZERO_N <= r['drag_N']:
             say(f"a rotor that rubs with {RUB} Nm stays below {r['drag_N']} N")
     return out
@@ -148,11 +178,23 @@ def text(T):
     return b.getvalue()
 
 
+kind = lambda name: name.removeprefix('test ').removesuffix('B')  # of a list of moves or of a motor with a brake
+
+
 def par(name):
     """What the program of the cell needs for a motor, from the saved table."""
-    k = name.removeprefix('test ').removesuffix('B')
-    r = next((r for r in rd(SAVED) if r['motor'] == k), None)
+    r = next((r for r in rd(SAVED) if r['motor'] == kind(name)), None)
     return {n: float(r[c]) for n, c in dict(slow_deg='slow_deg_s', fast_deg='fast_deg_s', slow_turns='slow_turns', fast_turns='fast_turns', rise_low='rise_low_V', rise_high='rise_high_V', drag_N='drag_N').items()} if r else {}  # fmt: skip
+
+
+def old():
+    """What is wrong with the saved table, for build_cells.py."""
+    T = table()
+    return [f'cells/torque.csv: {x}' for x in wrong(T)] + (
+        ['cells/torque.csv is old: python torque.py']
+        if not SAVED.exists() or SAVED.read_text(encoding='utf-8') != text(T)
+        else []
+    )
 
 
 def plants():
@@ -174,9 +216,9 @@ def plants():
 def test():
     bad, g = [], globals()
     for name, key, v, word in (P := plants()):
-        old, g[key] = g[key], v
+        was, g[key] = g[key], v
         said = wrong(table())
-        g[key] = old
+        g[key] = was
         any(word in x for x in said) or bad.append(f'{name}: {said or "not noticed"}')
     print(*bad, sep='\n') if bad else None
     print(f'torque.py: {len(P)} planted mistakes, {len(bad)} not noticed')
@@ -187,11 +229,8 @@ def main():
     if '--test' in sys.argv:
         return test()
     T = table()
-    bad = wrong(T)
-    if '--check' in sys.argv:
-        old = SAVED.read_text(encoding='utf-8') if SAVED.exists() else ''
-        old == text(T) or bad.append('cells/torque.csv is old: python torque.py')
-    else:
+    bad = old() if '--check' in sys.argv else wrong(T)
+    if '--check' not in sys.argv:
         SAVED.write_text(text(T), encoding='utf-8', newline='\n')
     print(*bad, sep='\n') if bad else None
     print(f'torque.py: {len(T)} kinds of motors, the reading is wrong by {min(r["error_pct"] for r in T)} to {max(r["error_pct"] for r in T)} %, {sum(r["number"] == "measured" for r in T)} numbers are measured, {len(bad)} wrong')  # fmt: skip

@@ -15,7 +15,7 @@ import copy, csv, functools, hashlib, importlib.util, io, json, math, pathlib, r
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, disc, jobs, lie, longbed, loops as cable, probing, pull, trays as tray, turn
+import cells, disc, jobs, lie, longbed, loops as cable, probing, pull, torque, trays as tray, turn
 
 D = H.parent
 CELLS = cells.CELLS
@@ -735,6 +735,9 @@ def motors(t):
         f = lambda k: float(r[k])
         core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')), pull=hold(f('wire')))  # fmt: skip
     played = {r['motor'] for r in t.moves}
+    [t.wrong(x) for x in torque.old()]
+    for k in sorted({torque.kind(r['motor']) for r in t.moves if r['what'] == 'turns fast'}):
+        torque.par(k) or t.wrong(f'the {k} is turned at the test, and cells/torque.csv has no limits for it')
     out, top = [], {}
     rotor = own('Motors', 'program').rotor
     for r in rd(p / 'replaces.csv'):
@@ -756,11 +759,14 @@ def motors(t):
         ]
         par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * jobs.FILL / P['sheet']), high=round(c['stack'], 3), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), pull_N=c['pull'], grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
         n, cup, tall = rotor(key.removesuffix('B'))
-        par |= dict(cups=n, foils=n - 1, cup_high=cup, rotor_high=tall)
+        par |= dict(cups=n, foils=n - 1, cup_high=cup, rotor_high=tall) | torque.par(key)
         for name in {key, key + 'B'} & played:  # first the stator, then the rotor
             down = [to(q['to'])['Press Z'] for q in t.moves if q['motor'] == name and q['what'] == 'hot plate down']
             top.setdefault(key, set()).update(round(z + h, 2) for z, h in zip(down, (c['stack'], tall), strict=True))
         out += [[f"{r['made']} {i + 1} for {r['bought']}", key, par, 0, 0] for i in range(int(r['pieces']))]
+        if f'test {key}' in played:  # a person puts this one together, then it comes back for its test
+            own_ = dict(motor=r['made'], metal='steel') | torque.par(key)
+            out += [[f"Test of {r['made']} {i + 1} for {r['bought']}", f'test {key}', own_, 0, 0] for i in range(int(r['pieces']))]  # fmt: skip
     if (
         len(set().union(*top.values())) > 1
     ):  # the program looks for the force where the stack of step_motors.csv and magnet_motors.csv ends
@@ -1013,7 +1019,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'length', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'length', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'mean', 'rise', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")

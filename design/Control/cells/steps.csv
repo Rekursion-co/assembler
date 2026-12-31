@@ -409,7 +409,7 @@ Motors,join,force block,join,pin off the block,,,,after,guard,Join spring switch
 Motors,join,,join,screws,,,,after,squeeze,Driver motor current,360,2,,,
 Motors,join,,join,driver up,,,,after,within,Driver motor current,,-0.2,0.4,,The driver shows a torque although it is free
 Motors,join,,join,head home,,,,after,wait,the glue sets,{glue_s},,,,
-Motors,test,,join,motor goes to the test nest,gone,,,before,person,,,,,,"Take the motor of the joining table, or one of the same kind that has its plug already. Stand it on the test nest with its shaft in the coupling, an M60 or M60F on the test ring. Push its plug into the test lead, with the adapter if it has three phases, and set the two clips on two of its screws. Then shut the cell"
+Motors,test,,join,motor goes to the test nest,gone,,,before,person,,,,,,"Take the motor of the joining table, or one of the same kind that has its plug already. It has no brake yet: a brake would hold it. Turn its shaft by hand, it has to run free. Put the test plate of this size on the two pins of the test nest and stand the motor in it, its shaft in the coupling with the insert for its diameter. Push its plug into the test lead, with the adapter if it has three phases, and set the two clips on two of its screws. Then shut the cell"
 Motors,test,,test,contacts,,,,before,on,Leak test puts,,,,,
 Motors,test,,test,contacts,,,,before,wait,the relay closes,0.3,,,,
 Motors,test,,test,contacts,,,,before,within,Leak test volts,,-0.5,1,,The leak test gets a voltage back although its contacts touch nothing: two of its wires touch each other
@@ -420,8 +420,15 @@ Motors,test,,test,contacts,,,,after,verdict,Leak test volts,,leak_low_V,leak_hig
 Motors,test,,test,contacts,,,,after,off,Leak test puts,,,,,
 Motors,test,,test,contacts,,,,after,within,Leak test volts,,-0.5,1,,The voltage of the leak test does not go away: its relay sticks
 Motors,test,,test,contacts,,,,after,within,Load cell,,-0.6,0.6,,The load cell shows a load with nothing on it: look at the coupling
-Motors,test,,test,runs,,,,before,time,,{test_s},,,,
-Motors,test,,test,runs,,,,before,watch,Load cell,,2,17.7,,
+Motors,test,test .*,test,motor comes from the bench,,,,before,person,,,,,,"Take a motor of this kind that is put together and has its plug. Turn its shaft by hand, it has to run free. Put its test plate on the two pins of the test nest and stand the motor in it, its shaft in the coupling with the insert for its diameter. Push its plug into the test lead with the adapter, and set the two clips on two of its screws. Then shut the cell"
+Motors,test,,test,turns slowly,,,,before,turns,Test load,{slow_turns},,,,
+Motors,test,,test,turns slowly,,,,,pace,,{slow_deg},,,,
+Motors,test,,test,turns slowly,,Test load,,before,mean,Leak test volts,{slow_deg},settle_s,,,
+Motors,test,,test,turns fast,,,,before,turns,Test load,{fast_turns},,,,
+Motors,test,,test,turns fast,,,,,pace,,{fast_deg},,,,
+Motors,test,,test,turns fast,,Test load,,before,mean,Leak test volts,{fast_deg},settle_s,,,
+Motors,test,,test,turns fast,,,,before,watch,Load cell,,-0.6,{drag_N},,"The motor is hard to turn, or it does not turn at all: its rotor rubs, a bearing is tight, or it has its brake already. Take it out and turn its shaft by hand"
+Motors,test,,test,turns fast,,,,after,rise,Leak test volts,,{rise_low},{rise_high},,"The motor gives another voltage than a good one when it is turned, so its torque is wrong as well. Too little: weak magnets, a gap that is too wide, missing turns, or a phase without contact. Too much: turns or wire of another motor"
 Motors,test,,test,contacts back,,,,after,within,Contact drive lag,,-0.05,0.1,,The contacts hang behind: look for something in their way
 Motors,test,,test,motor leaves the test nest,gone,,,before,person,,,,,,"Take the clips and the plug off and the motor out of the test nest, then shut the cell"
 Motors,hand,,,grip,,Runner finger 1,,after,squeeze,Hand drive lag,1.5,0.3,,,

@@ -344,7 +344,9 @@ def work(k, c, L, X, say):
     if '{' in t or '?' in t:
         say(k, 'a step has an empty place')
     way = [r['where'][6:] for r in S if r['where'].startswith('cell: ')]
-    cell = [s for i, (m, s) in enumerate(X['moves']) if m == c and (not i or X['moves'][i - 1] != (m, s))]
+    cell = [
+        s for i, (m, s) in enumerate(X['moves']) if m in (c, f'test {c}') and (not i or X['moves'][i - 1] != (m, s))
+    ]
     i = 0
     for s in way:  # every station of the steps comes in the same order in the program of the cell
         while i < len(cell) and cell[i] != s:
@@ -352,9 +354,7 @@ def work(k, c, L, X, say):
         if i == len(cell) and cell:
             say(k, f'the program of the cell does not come to the station {s} in this order')
             break
-    for s in ('cut', 'press', 'coat', 'grind', 'wind') + (
-        () if k in ('A15', 'A15L', 'M60S', 'M36', 'M20') else ('test',)
-    ):
+    for s in ('cut', 'press', 'coat', 'grind', 'wind') + (() if k in ('A15', 'A15L', 'M60S') else ('test',)):
         if s not in way:
             say(k, f'no step at the station {s}')
     WORD = dict(stator='stator', rotor='rotor|core', magnet='magnet', winding='wind', front_cap='front cap|caps|first cap', rear_cap='rear cap|caps', shaft='shaft|screw', front_bearing='bearing', rear_bearing='bearing', wave_washer='wave washer', body_screws='screws|tie rods', encoder='board', sensor_magnet='magnet of the (encoder|sensor)|sensor', holder='holder|sensor', cover='cover', leads='wires|cable', plugs='plug', counter_plate='counter plate', hub='hub', disc='disc', sleeve='sleeve', armature='armature', magnet_body='magnet body', coil='coil', springs='spring', body='body', bush='bush', nut='nut', rod='rod', board='board|sensor', band='band', casting='cast')  # fmt: skip

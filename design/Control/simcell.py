@@ -13,7 +13,7 @@ import bisect, copy, json, math, pathlib, random, re, sys, zlib, collections as 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, jobs, pull, runtime as R, simaxis, track, trays, turn
+import cells, jobs, pull, runtime as R, simaxis, torque, track, trays, turn
 
 STAR, CONE = (0.03, -0.02), (
     -0.04,
@@ -381,6 +381,12 @@ class World:
             0.0,
             False,
         )  # kohm from a winding to the stack, 0: none. A pin or a wire of the leak test hangs loose
+        s.strong, s.rubs = (
+            1.0,
+            0.0,
+        )  # the motor under test: its voltage and torque as a share of a good one, and Nm with which it rubs
+        s.turned = 0.0, 0.0, 0.0  # s, degrees and turns a minute of the load when somebody last looked
+        s.motors, s.volts = None, {}  # what a good motor shows, and that for each speed that came up
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
         s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
         s.soft, s.thick, s.most = (
@@ -835,7 +841,9 @@ class World:
         m = s.m(q['axis'])
         L = m.cfg['moves'].get(m.job) or ()
         what, stacks = BLOCK[k] if L and m.spec['list'] == 'force block' else (q['what'], 0)
-        first = m.spec.get('rows', (0,))[0] if L else 0  # the plate goes down twice, and the cups of a rotor are not as high as the stator
+        first = (
+            m.spec.get('rows', (0,))[0] if L else 0
+        )  # the plate goes down twice, and the cups of a rotor are not as high as the stator
         z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']][first:] if x[2] == what), None) if L else None  # fmt: skip
         load = q['load'] * s.soft.get(k, 1.0)
         rest = 0.0 if load else 0.3  # a stack of springs without load stands lower
@@ -1008,6 +1016,29 @@ class World:
             return 3.0 if any(s.bus.d[d]['plan'] for d in s.axis['Lathe/C']['drives']) else 0.2
         return 0.0
 
+    def tested(s):
+        """The motor under test and how fast the load turns it: (its numbers, turns a minute). None: nothing is coupled to the load."""
+        m = s.m('test/Test load')
+        t, z, n = s.turned
+        now = s.bus.now, s.z('test/Test load')
+        if now[0] - t > 0.03:
+            n = abs(now[1] - z) / (now[0] - t) / 6 if now[0] - t < 0.5 else 0.0
+            s.turned = (*now, n)
+        if m.job is None or not m.spec or 'torque' in s.gone:
+            return None, n
+        s.motors = s.motors or torque.motors()
+        return s.motors.get(torque.kind(m.spec['list'])), n
+
+    def turned_by_load(s):
+        """Volts behind both windings that the motor gives when it is turned. A pin or a wire that hangs loose: nothing."""
+        q, n = s.tested()
+        if q is None or s.loose or n < 20:
+            return 0.0
+        k = q['volt'], round(n / 10), s.strong
+        if k not in s.volts:
+            s.volts[k] = max(0.0, torque.shown(q, 10 * k[1], s.strong, 90)[0])
+        return s.volts[k]
+
     def leaks(s):
         """Volts behind both windings: 48 V over 100 kohm, winding A, 47 kohm, winding B, 180 and 20 kohm, stack."""
         z = s.z('test/Test contacts')
@@ -1100,12 +1131,10 @@ class World:
                 0.5 if 'arm' in s.gone else 1.0
             )  # while the needle stands the leaf holds the wire with the same pull
         if n == 'Leak test volts':
-            return s.leaks()
-        if n == 'Load cell':
-            m = s.m('test/Test load')
-            L = m.cfg['moves'].get(m.job, ())
-            run = m.moving and m.k < len(L) and L[m.k]['what'].endswith('runs')
-            return 8.8 if run and 'torque' not in s.gone else 0.0
+            return s.leaks() or s.turned_by_load()
+        if n == 'Load cell':  # what the motor takes to turn. A good one needs half of what it may
+            q, v = s.tested()
+            return 0.0 if q is None or v < 20 else (torque.drag(q, v) / 2 + s.rubs) / torque.LEVER
         return 0.0
 
 

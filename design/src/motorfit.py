@@ -1,7 +1,7 @@
 """Can the motor cell build our own motors? The loose parts, the played moves and the stops of the cell against the papers of the motors.
 
 ownmotorcheck.py asks it. It reads the tables of the cell, not the programs that wrote them, and the motors from their sheets and from the tables of the magnetic calculation.
-Five questions: the cups of a rotor, the riser and the screws, the rings of the grinder, the test lead, and the epoxy on the rims.
+Six questions: the cups of a rotor, the riser and the screws, the rings of the grinder, the test with its plates and its voltage, the epoxy on the rims, and the seats of the two force buttons.
 """
 
 import collections as C, csv, json, math, pathlib, re, sys
@@ -10,7 +10,11 @@ H = pathlib.Path(__file__).resolve().parents[1]
 f = lambda v: float(v or 0)
 SHARES = {'M42P': 'M42', 'M60S': 'M60F', 'M15L': 'M15'}  # these stand on the ring of another frame with the same bore
 STOCK = 0.05  # mm on the radius that the grinder takes
-LOOSE = r'(Grind stub|Join riser|Wind riser|Centring plug|Rotor arbor|Cup pin|Cup foil|Test ring|Claw set)\b.*'
+BUTTON, TALL = (
+    'force button F1 44 N',
+    4.95,
+)  # electronics/F1: its name in the shop list, and mm from its foot to its top
+LOOSE = r'(Grind stub|Join riser|Wind riser|Centring plug|Rotor arbor|Cup pin|Cup foil|Test plate|Claw set)\b.*'
 
 
 def rd(p):
@@ -26,14 +30,15 @@ def read():
         to = {a: f(b) for a, b in (p.split('=') for p in r['to'].split(';') if p)}
         way[r['motor'].removesuffix('B')].append((r['station'], r['what'], to, r['act'], r['piece'], r['by'])) if r['motor'].removesuffix('B') + 'B' != r['motor'] else None  # fmt: skip
     q = json.loads((H / 'Control/cells/Motors.json').read_text(encoding='utf-8'))
+    rules = [r for r in rd('Control/cells/steps.csv') if r['cell'] == 'Motors']
     return dict(
         shapes=dict(shapes),
         cellparts={r['name']: r for r in rd('Motors/data/parts.csv')},
         way=dict(way),
-        stops=[
-            r for r in rd('Control/cells/steps.csv') if r['cell'] == 'Motors' and r['do'] in ('person', 'ask', 'count')
-        ],
-        work={w[2]['motor']: w[2] for w in q['work']},
+        stops=[r for r in rules if r['do'] in ('person', 'ask', 'count')],
+        rules=rules,
+        work={w[2]['motor']: w[2] for w in q['work'] if not w[1].startswith('test ')},
+        torque={r['motor']: r for r in rd('Control/cells/torque.csv')},
         values=q['values'],
         sheets_of_the_cell=(H / 'Motors/build/cut_list.csv').read_text(encoding='utf-8-sig'),
         pieces={(r['motor'], r['piece']): r for r in rd('Motors/data/pieces.csv')},
@@ -61,6 +66,10 @@ def cells(X, say):
     for c, L in W.items():
         if c == 'force block':
             continue
+        if c.startswith('test '):  # a motor that a person puts together, then the cell looks at it
+            at = lambda what, n=0: next((i for i, r in enumerate(L) if r[1] == what and i >= n), None)  # noqa: B023
+            test(X, say, c.removeprefix('test '), L, at, stop, c)
+            continue
         m = {a: f(b) for a, b in X['magnetic'][c].items() if re.fullmatch(r'[\d.]+', b or '')}
         step, k = 'cap' in m, SHARES.get(c, c)
         at = lambda what, n=0: next((i for i, r in enumerate(L) if r[1] == what and i >= n), None)  # noqa: B023
@@ -68,9 +77,8 @@ def cells(X, say):
         # 1 the cups of a rotor
         if step:
             cups(X, say, c, m, L, at, stop)
-        # 3 the grinding table. The first line buys M36 and M20 complete
-        if c not in ('M36', 'M20'):
-            rings(X, say, c, k, step, m, L, at, bore, pocket, stack, grind)
+        # 3 the grinding table
+        rings(X, say, c, k, step, m, L, at, bore, pocket, stack, grind)
         # 5 the epoxy, and 3 again: a person stands there before the wheel comes
         i, j = at('stator stands true'), at('wheel in')
         if i is None or j is None or i > j or not (at('cures') or 1e9) < i:
@@ -85,9 +93,13 @@ def cells(X, say):
         if at('driver over a screw') is not None:
             riser(X, say, c, k, m, L, at, join, stop)
         if at('contacts') is not None:
-            test(X, say, c, L, at, stop)
+            test(X, say, c, L, at, stop, c)
+    for k in X['torque']:
+        if not any(r[1] == 'turns fast' for n in (k, f'test {k}') for r in W.get(n, ())):
+            say(k, 'the cell never tests it')
     pads(X, say)
     store(X, say)
+    buttons(X, say)
     # 5 the steps of every kind that gets caps
     for k in sorted({r['motor'] for r in X['steps']}):
         S = [r for r in X['steps'] if r['motor'] == k]
@@ -97,7 +109,7 @@ def cells(X, say):
         if 'scrape' not in t:
             say(k, 'no step takes the epoxy off the rims before the bore is ground')
         n = [r['with'] for r in S[a:b] if 'claws M4' in r['with']]
-        if k not in ('M36', 'M20') and not (n and 4 <= f(re.search(r'M4 x (\d+)', n[0])[1]) - f(X['pieces'][X['core'](k), 'stator']['high']) - 1 <= 14):  # fmt: skip
+        if not (n and 4 <= f(re.search(r'M4 x (\d+)', n[0])[1]) - f(X['pieces'][X['core'](k), 'stator']['high']) - 1 <= 14):  # fmt: skip
             say(k, 'the claws do not hold the stator on its ring')
 
 
@@ -210,11 +222,15 @@ def riser(X, say, c, k, m, L, at, floor, stop):
         say(c, 'nobody is told to put the rotor into the stator')
 
 
-def test(X, say, c, L, at, stop):
-    a, b, d = at('motor goes to the test nest'), at('contacts'), at('motor leaves the test nest')
-    t = stop(c, 'join', 'motor goes to the test nest') + '|' + stop(c, 'test', 'motor leaves the test nest')
+def test(X, say, c, L, at, stop, job):
+    """job: the list. The large motors come from the joining table, the small ones from the bench of a person."""
+    first = ('test', 'motor comes from the bench') if job != c else ('join', 'motor goes to the test nest')
+    a, b, d = at(first[1]), at('contacts'), at('motor leaves the test nest')
+    t = stop(job, *first) + '|' + stop(job, 'test', 'motor leaves the test nest')
     if a is None or d is None or not a < b < d or not re.search('test lead.*clips.*[|].*plug', t):
         say(c, 'nobody is told to put the test lead on and to take it off')
+    if 'turn its shaft by hand' not in t.lower():
+        say(c, 'nobody turns its shaft by hand before the test')
     pins = X['shapes']['Spring contacts']
     pads = [r for r in X['shapes'].get('Contact pads', []) if r['r'] > 1.5]
     go = L[b][2].get('Test contacts', 0.0)
@@ -222,14 +238,96 @@ def test(X, say, c, L, at, stop):
     if len(met) != 6:
         say(c, f'{len(met)} of the six pins of the test meet a pad')
     made = {r[4]: [f(v) for v in r[5].split()] for r in L if r[3] == 'make' and r[0] == 'test'}
-    if {'motor', 'shaft'} <= set(made):
-        box, nest = max(r['z1'] for r in X['shapes']['Test nest'] if r['what'] == 'add'), made['motor'][2]
-        ring = max((q[3] for q in bar(X, 'Test ring')), default=0.0)
-        k, end = X['shapes']['Load coupling'][0], max(r['z1'] for r in X['shapes']['Load motor'])
-        if min(abs(nest - box), abs(nest - box - ring)) > 0.01:
+    front, k = next(r for r in X['front'] if r['motor'] == c), SHARES.get(c, c)
+    name = f'Test plate {k}'
+    if name not in X['shapes']:
+        say(c, 'no plate carries it over the nest of the test')
+    elif {'motor', 'shaft'} <= set(made):
+        plate = X['shapes'][name]
+        body = next(r for r in plate if r['what'] == 'add' and r['shape'] == 'box')
+        seat = next(r for r in plate if r['what'] == 'cut' and r['shape'] == 'box')
+        spigot = next(r for r in plate if r['what'] == 'add' and r['shape'] == 'rod')
+        nest = X['shapes']['Test nest']
+        face, hole = max(r['z1'] for r in nest if r['what'] == 'add'), max(r['r'] for r in nest if r['what'] == 'cut')
+        half = f(X['magnetic'][c]['half'])
+        if not 0.04 <= (seat['x1'] - seat['x0']) / 2 - half <= 0.2 or body['z1'] - seat['z0'] < 1.5:
+            say(c, 'its plate does not hold it in the middle of the test')
+        if not 0.02 <= hole - spigot['r'] <= 0.1:
+            say(c, 'its plate does not sit in the hole of the test nest')
+        if min((r['r'] for r in plate if r['what'] == 'cut' and r['shape'] == 'rod' and abs(r['y0'] - body['y0'] - (body['y1'] - body['y0']) / 2) < 0.1)) < f(front['shaft']) / 2 + 1:  # fmt: skip
+            say(c, 'its shaft does not pass its plate')
+        pins = [bar(X, f'Test nest pin{i}') for i in ('', ' 2')]
+        holes = [r for r in plate if r['what'] == 'cut' and r['shape'] == 'rod' and r['r'] < 2.5]
+        mid = nest[0]['x0'] + (nest[0]['x1'] - nest[0]['x0']) / 2, nest[0]['y0'] + (nest[0]['y1'] - nest[0]['y0']) / 2
+        own = (body['x0'] + body['x1']) / 2, (body['y0'] + body['y1']) / 2
+        if not all(pins) or any(not any(math.dist((p[0][0] - mid[0], p[0][1] - mid[1]), (q['x0'] - own[0], q['y0'] - own[1])) < 0.02 and 0 < q['r'] - p[0][4] < 0.3 for q in holes) for p in pins):  # fmt: skip
+            say(c, 'no two pins hold its plate against turning')
+        if abs(made['motor'][2] - face - (seat['z0'] - body['z0'])) > 0.01:
             say(c, 'its motor stands in the air at the test')
-        if not end + 1 <= made['shaft'][2] <= k['z1'] - 7:
+        j, end = X['shapes']['Load coupling'][0], max(r['z1'] for r in X['shapes']['Load motor'])
+        if not end + 1 <= made['shaft'][2] <= j['z1'] - 7:
             say(c, 'its shaft does not reach the coupling of the test, or it runs into the load motor')
+    # the voltage at two speeds
+    order = [at(w) for w in ('contacts', 'turns slowly', 'turns fast', 'contacts back')]
+    rule = lambda what, do: [r for r in X['rules'] if r['do'] == do and re.fullmatch(r['what'] or '.*', what) and re.fullmatch(r['job'] or '.*', job)]  # fmt: skip
+    if None in order or order != sorted(order) or not (rule('turns slowly', 'mean') and rule('turns fast', 'mean') and rule('turns fast', 'rise')):  # fmt: skip
+        return say(c, 'the test does not read its voltage at two speeds')
+    if not any('{drag_N}' in r['high'] for r in rule('turns fast', 'watch')):
+        say(c, 'the test does not notice a rotor that rubs')
+    q = X['torque'].get(c)
+    for n, p in X['work'].items():
+        if X['core'](n) != c:
+            continue
+        if not q or 'rise_low' not in p:
+            say(n, 'the test has no limits for its voltage')
+        elif not max(f(q['less_torque_V']), f(q['weak_magnet_V'])) * (1 + f(q['error_pct']) / 100) < p['rise_low'] < f(q['rise_V']) < p['rise_high']:  # fmt: skip
+            say(n, 'the test lets a motor pass that has a fifth less torque')
+
+
+def buttons(X, say):
+    """Our own force button stands in the pull of the wire and in the torque test. The force has to go through it alone."""
+    S = X['shapes']
+    for n, s, p, axis in (
+        ('Wire load cell', 'Load cell seat', 'Wire pad', 'z'),
+        ('Load cell', 'Load seat', 'Load pad', 'x'),
+    ):
+        a, b = axis + '0', axis + '1'
+        other = [i for i in 'xyz' if i != axis]
+        if X['cellparts'][n]['material'] != BUTTON:
+            say(n, 'the bought cell comes after 36 weeks, our own button stands there')
+        ring_ = max((r for r in S[n] if r['shape'] == 'rod'), key=lambda r: r['r'])
+        pocket = max((r for r in S[s] if r['shape'] == 'rod' and r['what'] == 'cut'), key=lambda r: r['r'])
+        floor = min(r[a] for r in S[n])
+        off = math.dist([ring_[i + '0'] for i in other], [pocket[i + '0'] for i in other])
+        if off > 0.01 or not 0.03 <= pocket['r'] - 19.7 / 2 <= 0.2:  # the bought cell of 19.7 mm is the way back
+            say(n, 'the pocket of its seat does not fit our button and the bought one')
+        if (
+            not (pocket[a] <= floor <= pocket[b])
+            or abs(min(ring_[a], ring_[b]) - max(pocket[a], min(r[a] for r in S[n]))) > 0.01
+        ):
+            say(n, 'its ring does not stand on the floor of its seat')
+        slots = [r for r in S[s] if r['what'] == 'cut' and r['shape'] == 'box']
+        for r in (r for r in S[n] if r['shape'] == 'box'):  # neck and tail of the board
+            free = lambda q: q[a] <= r[a] - 0.2 and all(
+                q[i + '0'] <= r[i + '0'] - (0.2 if i != 'y' else 0)
+                and r[i + '1'] + (0.2 if i != 'y' else 0) <= q[i + '1']
+                for i in other
+            )  # noqa: B023
+            far = max(math.dist([r[i + e] for i, e in zip(other, c)], [pocket[i + '0'] for i in other]) for c in ('00', '01', '10', '11'))  # fmt: skip
+            if not any(map(free, slots)) and far > pocket['r'] + 0.6:
+                say(n, 'the neck or the tail of its board has no room in the seat')
+                break
+        solid = min(r[a] for r in S[p] if r['what'] == 'add' and not r['inner'])
+        if abs(solid - floor - TALL) > 0.01:
+            say(n, 'its pad does not lie on the button')
+    # the arm of the load meets the lip before the button gets too much
+    lip = max(r['x1'] for r in S['Load seat'] if r['what'] == 'add')
+    arm = min(r['x0'] - (0 if r['x0'] != r['x1'] else r['r']) for r in S['Load plunger'] if r['r'] > 3)
+    if not 0 < arm - lip or 57.0 + 23.5 * (arm - lip) > 66:
+        say(
+            'Load cell',
+            f'the lip of its seat stops the arm {arm - lip:.2f} mm late: the button gets more than 66 N, or the force goes past it',
+        )
 
 
 def pads(X, say):
@@ -260,7 +358,9 @@ def store(X, say):
         if not re.fullmatch(LOOSE, n) and n not in ('Port rest', 'Pad block', 'Contact pads', 'Test lead'):
             continue
         inside = all(a[0] - 0.01 <= b[0] and b[1] <= a[1] + 0.01 for a, b in zip(box, side(n)))
-        if re.fullmatch(LOOSE, n) and not inside and r['group'] == 'base':
+        if (
+            re.fullmatch(LOOSE, n) and not inside and r['group'] == 'base' and n != 'Test plate M42'
+        ):  # that one lies on the nest
             say('box', f'{n} lies outside of the box')
         if r['make'] == 'buy' and not any(p['item'] == r['material'] and p['source'] for p in X['prices']):
             say('box', f'{n} is in no shop list')
@@ -330,7 +430,11 @@ def plants(plant):
     plant('foils that do not go over the pin', lambda Y: [r.update(inner=2.0) for n in Y['shapes'] if n.startswith('Cup foil M42') for r in Y['shapes'][n]], 'foils that fit')  # fmt: skip
     plant('a pin that stands out of the cups', shape('Cup pin M42', z1=9.0), 'stands out')
     # 2 the joining table
-    plant('45 degrees for the screws of the M57', way('M57', axis('Join C', -12.0), named('next screw')), 'the driver meets')
+    plant(
+        '45 degrees for the screws of the M57',
+        way('M57', axis('Join C', -12.0), named('next screw')),
+        'the driver meets',
+    )
     plant('a motor that stands on the bare table', way('M42', lambda r: (*r[:5], '5610 430 1000') if r[3] == 'make' and r[4] == 'motor' else r), 'another height')  # fmt: skip
     plant('a riser that is lower than the shaft', shape('Join riser M60F', z1=-5.0), 'the riser is')
     plant('no riser for the M57', gone('Join riser M57'), 'no riser')
@@ -338,16 +442,41 @@ def plants(plant):
     # 3 the grinding table
     plant('no plug for the M60', gone('Centring plug M60'), 'no ring and plug')
     plant('a plug 0.1 too thin', shape('Centring plug M42', 1, r=-0.1), 'does not fit')
-    plant('a stator that nobody sets true', unsaid('stator stands true', '(?i)centring plug', 'eye'), 'set the stator true')
+    plant(
+        'a stator that nobody sets true',
+        unsaid('stator stands true', '(?i)centring plug', 'eye'),
+        'set the stator true',
+    )
     plant('the wheel 6 mm too low', way('M42', axis('Grind Z', 6.0)), 'wheel')
     plant('claws that are too short', step('M57', r'M4 x \d+', 'M4 x 20', 'with'), 'claws')
     plant('a rotor without its arbor', gone('Rotor arbor M57'), 'no arbor')
     # 4 the test
     plant('no pads for the six pins', gone('Contact pads'), 'of the six pins')
     plant('pads 2 mm beside the pins', lambda Y: [r.update(x0=r['x0'] + 2, x1=r['x1'] + 2) for r in Y['shapes']['Contact pads']], 'of the six pins')  # fmt: skip
-    plant('a plug with two ways swapped', step('M42', '3 A-, 4 A[+]', '3 A+, 4 A-', 'value'), 'not those of the test lead')
+    plant(
+        'a plug with two ways swapped', step('M42', '3 A-, 4 A[+]', '3 A+, 4 A-', 'value'), 'not those of the test lead'
+    )
     plant('a lead that nobody puts on', unsaid('motor goes to the test nest', '(?i)test lead', 'motor'), 'test lead on')
     plant('no test lead in the cell', lambda Y: Y['cellparts'].pop('Test lead'), 'no test lead')
+    plant('no plate for the M36', gone('Test plate M36'), 'no plate')
+    plant('a plate that is 1 mm too wide inside', shape('Test plate M57', 1, 'cut', x0=-1.0, x1=1.0), 'in the middle of the test')  # fmt: skip
+    plant('a plate for another nest', shape('Test plate M60', r=0.2), 'hole of the test nest')
+    plant('a plate that lies loose', gone('Test nest pin 2'), 'against turning')
+    plant('a motor that floats over its plate', shape('Test plate M20', 1, 'cut', z0=-1.0), 'stands in the air')
+    plant('the M20 is never tested', lambda Y: Y['way'].pop('test M20'), 'never tests it')
+    plant('nobody turns the shaft first', unsaid('motor comes from the bench', '(?i)turn its shaft by hand', 'look at it'), 'shaft by hand')  # fmt: skip
+    plant('one speed in place of two', way('M42', lambda r: None, named('turns slowly')), 'at two speeds')
+    plant('nobody reads the voltage', lambda Y: Y.update(rules=[r for r in Y['rules'] if r['do'] != 'rise']), 'at two speeds')  # fmt: skip
+    plant('nobody looks how hard it turns', lambda Y: [r.update(high='30') for r in Y['rules'] if r['what'] == 'turns fast'], 'rotor that rubs')  # fmt: skip
+    plant('limits that let 25 % less pass', par('M57', rise_low=6.2), 'a fifth less torque')
+    # the two force buttons
+    plant('the bought load cell again', lambda Y: Y['cellparts']['Load cell'].update(material='load cell FX293X-040B-0010-L'), '36 weeks')  # fmt: skip
+    plant('a pocket of 19.3 mm', shape('Load cell seat', 0, 'cut', r=-0.28), 'the pocket of its seat')
+    plant('no way for the neck of its board', shape('Load seat', 1, 'cut', z0=4.0, z1=-4.0), 'neck or the tail')
+    plant('a pocket that is 0.3 deeper', shape('Load cell seat', 0, 'cut', z0=-0.3), 'floor of its seat')
+    plant('a pad 0.5 mm above the button', shape('Wire pad', 1, z0=0.5), 'pad does not lie')
+    plant('a lip 0.5 mm farther away', shape('Load seat', 1, x1=-0.5), 'more than 66 N')
+    plant('a lip that the arm always meets', shape('Load seat', 1, x1=0.3), 'more than 66 N')
     # 5 the epoxy on the rims
     plant('nobody scrapes the epoxy', step('M42', '(?i)scrape', 'look at'), 'takes the epoxy off')
     plant('no stop between oven and wheel', way('M57', lambda r: None, named('stator stands true')), 'between the oven and the wheel')  # fmt: skip
