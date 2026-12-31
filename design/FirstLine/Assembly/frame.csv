@@ -1471,7 +1471,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 1470,frame,splice plate,Shelf panel,,,Shelf panel,,,,,joint FRAME-106-107,,,,,,,,,,,5,"steel plate 80x40x4 under both edges, in the end bars, 2x M5 each side, match drilled"
 1471,frame,splice plate,Shelf panel,,,Shelf tie,,,,,joint FRAME-106-532,,,,,,,,,,,5,"steel plate 72x80x4 under both edges, 2x M5 each side, match drilled"
 1472,frame,splice plate,Shelf panel,,,Shelf tie,,,,,joint FRAME-106-535,,,,,,,,,,,5,"steel plate 72x80x4 under both edges, 2x M5 each side, match drilled"
-1473,frame,put in place,Shelf panel,Frame_106,1,,,moves -z,,,,,,,,,,12.83,,Frame/light_drawings.pdf,83,5.0,
+1473,frame,put in place,Shelf panel,Frame_106,1,,,moves -z,,,,,,,,,,12.24,,Frame/light_drawings.pdf,83,5.0,
 1474,frame,splice plate,Shelf panel,,,Shelf panel,,,,,joint FRAME-105-106,,,,,,,,,,,5,"steel plate 80x40x4 under both edges, in the end bars, 2x M5 each side, match drilled"
 1475,frame,splice plate,Shelf panel,,,Shelf tie,,,,,joint FRAME-105-529,,,,,,,,,,,5,"steel plate 72x80x4 under both edges, 2x M5 each side, match drilled"
 1476,frame,put in place,Shelf panel,Frame_105,1,,,moves -z,,,,,,,,,,12.83,,Frame/light_drawings.pdf,82,5.0,
@@ -2023,4 +2023,4 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 2022,frame,put in place,Roof tie,Frame_159,1,,,moves -z,,,,,,,,,,9.87,,Frame/light_drawings.pdf,20,5.0,
 2023,frame,screw on,Edge standard,,,Roof tie,,,4 x M5x12,4,joint FRAME-24-158,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.4,"into the thread of the wall, head inside the tube, driver through the hole on the other side"
 2024,frame,screw on,Edge standard,,,Roof tie,,,4 x M5x12,4,joint FRAME-33-158,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4,,,,,,,,1.4,"into the thread of the wall, head inside the tube, driver through the hole on the other side"
-2025,tools and test pieces,lay in,jig J26,Jigs_J26,1,,,,,,,,,,,,,,,Programs/jigs.pdf,,2.0,"stays with the frame, not fastened"
+2025,tools and test pieces,lay in,jig J26,Jigs_J26,1,,,,,,,,,,,,,,,Programs/jigs.pdf,26,2.0,"stays with the frame, not fastened"

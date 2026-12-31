@@ -7,7 +7,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 6,bench: drive Brake cylinder,press in,screw bearing of Brake cylinder,BCUC-706-DF,2,fixed block of Brake cylinder,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
 7,bench: drive Brake cylinder,fit,nut of Brake cylinder,H-Form-press_Z2_Brake_cylinder_nut,1,fixed block of Brake cylinder,,,,,,,,,,,,0.02,,Stages/drives.pdf,201,3.0,"aluminium 7075, bore 16.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 21.4 mm circle, turned 30 degrees from the corners"
 8,bench: drive Brake cylinder,fit,motor plate of Brake cylinder,H-Form-press_Z2_Brake_cylinder_motor_plate,1,fixed block of Brake cylinder,,,,,,,,,,,,0.08,,Stages/drives.pdf,200,3.0,"aluminium 8 mm, closes the bearing pocket: hole 15 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 38.1 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
-9,bench: drive Brake cylinder,fit,motor of Brake cylinder,CS-57 (57 mm 2 Nm with brake),1,fixed block of Brake cylinder,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
+9,bench: drive Brake cylinder,fit,motor of Brake cylinder,own M57B,1,fixed block of Brake cylinder,,,,,,,,,,,,,,Motors/made/M57B.pdf,,2.0,"with brake, in the place of a 57 mm 2 Nm with brake"
 10,bench: drive Brake cylinder,fit,pulley of Brake cylinder,CBTH-AH1-S3M100-20-d8,1,fixed block of Brake cylinder,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 8 mm bore, on the motor"
 11,bench: drive Brake cylinder,fit,pulley of Brake cylinder,CBTH-AH1-S3M100-20-d5,1,fixed block of Brake cylinder,,,,,,,,,,,,,,,,2.0,"20 teeth, S3M, 10 mm belt, 5 mm bore, on the screw"
 12,bench: drive Brake cylinder,screw together,small part of Brake cylinder: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive Brake cylinder,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
@@ -15,21 +15,21 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 14,bench: drive Brake cylinder,screw together,small part of Brake cylinder: screw M3x10 ISO 4762,screw M3x10 ISO 4762,4,bench: drive Brake cylinder,,,4 x M3x10 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
 15,bench: drive Brake cylinder,screw together,nut of Brake cylinder,,,bench: drive Brake cylinder,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,"flange of the ball nut onto its block. Take M3x10. Where it touches the bottom of the thread, take M3x8: both are on the order"
 16,bench: drive Brake servo,lay down,gearbox of Brake servo,EG23-G20-D8,1,,,,,,,,,,,,,,,,,2.0,20:1
-17,bench: drive Brake servo,fit,motor of Brake servo,CS-57S (23HS30-5004-ME1K),1,gearbox of Brake servo,,,,,,,,,,,,,,Motors/README.md,,2.0,
+17,bench: drive Brake servo,fit,motor of Brake servo,own M57,1,gearbox of Brake servo,,,,,,,,,,,,,,Motors/made/M57.pdf,,2.0,in the place of a 23HS30-5004-ME1K
 18,bench: drive Brake servo,drive complete,drive Brake servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 19,bench: drive Servo track,lay down,linear unit of Servo track,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 20,bench: drive Servo track,fit,motor plate of Servo track,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Servo track,,,,,,,,,,,,,,,,2.0,name this flange in the order
-21,bench: drive Servo track,fit,motor of Servo track,CS-42 (42CME06),1,linear unit of Servo track,,,,,,,,,,,,,,Motors/README.md,,2.0,
+21,bench: drive Servo track,fit,motor of Servo track,own M42,1,linear unit of Servo track,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
 22,bench: drive Servo track,fit,coupling of Servo track,CXJH-C-D25-d5-e8,1,linear unit of Servo track,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 23,bench: drive Servo track,drive complete,drive Servo track,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-24,bench: drive Z drive,lay down,whole actuator of Z drive,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
+24,bench: drive Z drive,lay down,whole actuator of Z drive,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
 25,bench: drive Z drive,fit,housing of Z drive,H-Form-press_Z3_Z_drive_housing,1,whole actuator of Z drive,,,,,,,,,,,,0.21,,Slides/drawings.pdf,124,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 26,bench: drive Z drive,fit,slider pick of Z drive,H-Form-press_Z3_Z_drive_slider_pick,1,whole actuator of Z drive,,,,,,,,,,,,0.08,,Slides/drawings.pdf,125,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 27,bench: drive Z drive,drive complete,drive Z drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 28,bench: small parts of the actuators,lay down,bush 6x10x10,bush 6x10x10,4,,,,,,,,,,,,,,,,,2.0,
 29,bench: small parts of the actuators,fit,pin 6h6x30,pin 6h6x30,2,bush 6x10x10,,,,,,,,,,,,,,,,2.0,
-30,bench: unit H-Form-press_R4,lay down,plate,units_H-Form-press_R4_plate,1,,,,,,,,,,,,,0.29,,Units/units.pdf,54,3.0,
-31,bench: unit H-Form-press_R4,fit,hub,units_H-Form-press_R4_hub,1,plate,,,,,,,,,,,,0.05,,Units/units.pdf,53,3.0,
+30,bench: unit H-Form-press_R4,lay down,plate,units_H-Form-press_R4_plate,1,,,,,,,,,,,,,0.29,,Units/units.pdf,57,3.0,
+31,bench: unit H-Form-press_R4,fit,hub,units_H-Form-press_R4_hub,1,plate,,,,,,,,,,,,0.05,,Units/units.pdf,56,3.0,
 32,bench: unit H-Form-press_R4,fit,key 5x5x12,key 5x5x12,1,plate,,,,,,,,,,,,,,,,2.0,
 33,bench: unit H-Form-press_R4,screw together,M5x20,M5x20,8,bench: unit H-Form-press_R4,,,8 x M5x20,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
 34,bench: unit H-Form-press_R4,unit complete,unit H-Form-press_R4,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
@@ -103,5 +103,5 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 102,machine,fit after its drawing,Cup-35_-56,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
 103,machine,fit after its drawing,Cup-35_32,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
 104,tools and test pieces,lay in,Web,H-Form-press_006,1,,,,,,,,,,,,,0.07,,Machines/H-Form-press/drawings.pdf,6,3.0,not fastened to the machine
-105,tools and test pieces,lay in,jig J06,Jigs_J06,1,,,,,,,,,,,,,,,Programs/jigs.pdf,,2.0,"stays with the machine, not fastened"
+105,tools and test pieces,lay in,jig J06,Jigs_J06,1,,,,,,,,,,,,,,,Programs/jigs.pdf,6,2.0,"stays with the machine, not fastened"
 106,wiring,run and connect the wires,H-Form-press,,,,,,,,,,,,,,,,,Machines/H-Form-press/schematic.pdf,1,0,wire by wire after Machines/H-Form-press/wires.csv. Pull and prove each one

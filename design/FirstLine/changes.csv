@@ -163,16 +163,16 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",contract,Clear anodising,-8.862,-114.91,-137.89,"only for A-Regrip-cradle, C-Forge-verification, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",contract,"Bench and Winding stations, bought parts",-0.74,-409.27,-491.12,only for Winding
 "19 places wait whose job a cell does, or that nothing uses",contract,Circuit boards,-2,-116.69,-140.03,"only for C-Forge-verification, C-Offline-controls"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium cut to size,-295.822,-1553.42,-1864.10,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-196.37,-942.07,-1130.48,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,aluminium cut to size,-294.882,-1548.48,-1858.18,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-196.268,-941.57,-1129.89,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,S275JR,-24.225,-46.49,-55.78,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,POM-C natural,-7.794,-167.96,-201.56,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Winder, H-Turning, N02-D, N15, N20, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",material,"C45 ground, h6",-6.438,-54.36,-65.23,"only for E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05"
+"19 places wait whose job a cell does, or that nothing uses",material,"C45 ground, h6",-6.575,-55.51,-66.62,"only for E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05"
 "19 places wait whose job a cell does, or that nothing uses",material,G10/FR-4 glass laminate,-0.168,-56.57,-67.88,"only for C-Forge-verification, E-Linear, E-Rotary, E-Winder"
 "19 places wait whose job a cell does, or that nothing uses",material,CW004A half hard,-7.748,-354.04,-424.85,"only for E-Linear, E-Winder, H-Mill-drill, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,NBR 70 Shore A,-0.435,-77.97,-93.57,"only for E-Metrology, H-Finishing, N06, N15, N20, S-Dry-exchange"
+"19 places wait whose job a cell does, or that nothing uses",material,NBR 70 Shore A,-0.436,-78.06,-93.67,"only for E-Metrology, H-Finishing, N06, N15, N20, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",material,"borosilicate, ground edge",-0.007,-2.13,-2.55,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",material,polycarbonate sheet,-6.577,-63.66,-76.39,"only for H-Turning, S-Dry-exchange"
+"19 places wait whose job a cell does, or that nothing uses",material,polycarbonate sheet,-3.157,-30.56,-36.67,"only for H-Turning, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x10,-4,-0.31,-0.37,only for E-Linear
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x5,-16,-1.24,-1.49,"only for E-Rotary, N06, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x6,-8,-0.62,-0.75,only for N20
@@ -305,10 +305,10 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 6 options that only other products need are left out,central,"Rails, ducts, terminals, labels",-6,-101.13,-138.35,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,contract,Clear anodising,-1.878,-24.34,-29.21,"only for C-Dry-pattern-bench, E-Conversion, E-Distribution, E-Storage"
 6 options that only other products need are left out,material,aluminium cut to size,-56.601,-297.22,-356.67,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
-6 options that only other products need are left out,material,aluminium bar,-81.216,-389.63,-467.55,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
+6 options that only other products need are left out,material,aluminium bar,-81.155,-389.33,-467.20,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,S275JR,-8.173,-15.68,-18.82,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Distribution, E-Storage, L-Recovery-bench"
 6 options that only other products need are left out,material,POM-C natural,-6.872,-148.08,-177.70,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Conversion, E-Distribution, E-Storage, L-Recovery-bench"
-6 options that only other products need are left out,material,"C45 ground, h6",-0.307,-2.59,-3.11,"only for C-Dry-pattern-bench, E-Conversion, L-Recovery-bench"
+6 options that only other products need are left out,material,"C45 ground, h6",-0.33,-2.79,-3.35,"only for C-Dry-pattern-bench, E-Conversion, L-Recovery-bench"
 6 options that only other products need are left out,material,G10/FR-4 glass laminate,-0.003,-0.84,-1.01,only for C-Receiver-adapter
 6 options that only other products need are left out,material,CW004A half hard,-0.036,-1.65,-1.97,only for E-Distribution
 6 options that only other products need are left out,material,NBR 70 Shore A,-0.604,-108.23,-129.88,"only for C-Dry-pattern-bench, E-Conversion"
@@ -2021,7 +2021,7 @@ correction: control parts counted again for the circuits of the first line,contr
 correction: control parts counted again for the circuits of the first line,control,ferrule 0.25 mm2,-1300,-14.04,-19.21,supply.py gives 2900 for the places that work: one on each wire end
 correction: control parts counted again for the circuits of the first line,control,ferrule 0.75 mm2,-300,-3.36,-4.60,supply.py gives 800 for the places that work: one on each wire end
 correction: control parts counted again for the circuits of the first line,control,socket 10 A in a box for the wall,-3,-4.41,-6.04,"supply.py gives 4 for the places that work: on the frame beside each hub, wired by the electrician"
-correction: control parts counted again for the circuits of the first line,control,spiral wrap 12 mm,-12,-7.47,-10.22,"supply.py gives 26 for the places that work: metres, one bundle for each moving group, lengths in data/cable_loops.csv"
+correction: control parts counted again for the circuits of the first line,control,spiral wrap 12 mm,-13,-8.09,-11.07,"supply.py gives 26 for the places that work: metres, one bundle for each moving group, lengths in data/cable_loops.csv"
 correction: control parts counted again for the circuits of the first line,control,"flat cable FFC 10 x 1 mm, 254 mm",-4,-11.33,-15.50,"supply.py gives 4 for the places that work: one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv"
 correction: control parts counted again for the circuits of the first line,control,adapter FFC 1 mm to pins,-9,-56.30,-77.03,"supply.py gives 7 for the places that work: one at each end of a flat cable, on the clamp block"
 correction: control parts counted again for the circuits of the first line,control,P-clip 12 mm,-80,-43.52,-59.54,"supply.py gives 152 for the places that work: one before and one behind each loop, sized to the bundle (8 to 20 mm), places in data/cable_loops.csv"
@@ -2542,7 +2542,7 @@ correction: every line in cents: the price list has whole dollars,control,YJ61-1
 correction: every line in cents: the price list has whole dollars,control,socket 10 A in a box for the wall,0,0.30,0.41,cents
 correction: every line in cents: the price list has whole dollars,control,cable gland M20,0,0.34,0.47,cents
 correction: every line in cents: the price list has whole dollars,control,brush entry with comb,0,0.46,0.63,cents
-correction: every line in cents: the price list has whole dollars,control,spiral wrap 12 mm,0,-0.35,-0.48,cents
+correction: every line in cents: the price list has whole dollars,control,spiral wrap 12 mm,0,0.27,0.37,cents
 correction: every line in cents: the price list has whole dollars,control,"flat cable FFC 10 x 1 mm, 254 mm",0,-0.34,-0.46,cents
 correction: every line in cents: the price list has whole dollars,control,adapter FFC 1 mm to pins,0,0.10,0.13,cents
 correction: every line in cents: the price list has whole dollars,control,P-clip 12 mm,0,0.21,0.28,cents
@@ -2584,16 +2584,16 @@ correction: every line in cents: the price list has whole dollars,material,frame
 correction: every line in cents: the price list has whole dollars,material,frame: SHS 100x100x9,0,-0.08,-0.10,cents
 correction: every line in cents: the price list has whole dollars,material,frame: plate 6,0,-0.34,-0.41,cents
 correction: every line in cents: the price list has whole dollars,material,frame: angle 50x50x5,0,0.10,0.12,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium cut to size,0,-0.26,-0.31,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.08,-0.09,cents
-correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.14,0.17,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium cut to size,0,-0.19,-0.23,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.04,-0.04,cents
+correction: every line in cents: the price list has whole dollars,material,S275JR,0,-0.24,-0.29,cents
 correction: every line in cents: the price list has whole dollars,material,POM-C natural,0,-0.32,-0.38,cents
-correction: every line in cents: the price list has whole dollars,material,"C45 ground, h6",0,-0.22,-0.26,cents
+correction: every line in cents: the price list has whole dollars,material,"C45 ground, h6",0,-0.15,-0.18,cents
 correction: every line in cents: the price list has whole dollars,material,G10/FR-4 glass laminate,0,0.46,0.55,cents
 correction: every line in cents: the price list has whole dollars,material,CW004A half hard,0,0.00,0.00,cents
 correction: every line in cents: the price list has whole dollars,material,NBR 70 Shore A,0,0.12,0.14,cents
 correction: every line in cents: the price list has whole dollars,material,"borosilicate, ground edge",0,0.00,0.00,cents
-correction: every line in cents: the price list has whole dollars,material,polycarbonate sheet,0,0.32,0.38,cents
+correction: every line in cents: the price list has whole dollars,material,polycarbonate sheet,0,0.38,0.46,cents
 correction: every line in cents: the price list has whole dollars,material,EN 1.4310 spring strip,0,0.15,0.18,cents
 correction: every line in cents: the price list has whole dollars,material,acetal,0,-0.18,-0.22,cents
 correction: every line in cents: the price list has whole dollars,material,film,0,0.02,0.02,cents
@@ -2614,7 +2614,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 1
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x30,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x6,0,0.47,0.56,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x8,0,0.16,0.19,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x10,0,0.22,0.26,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x10,0,0.28,0.34,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x12,0,-0.19,-0.23,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x16,0,-0.09,-0.10,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M4x20,0,-0.06,-0.07,cents
@@ -2678,7 +2678,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M2.5x6,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M3x10,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M3x8,0,0.31,0.37,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x10,0,-0.20,-0.24,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x10,0,-0.35,-0.43,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x12,0,0.05,0.05,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x6,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x8,0,0.08,0.09,cents

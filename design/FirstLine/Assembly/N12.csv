@@ -1,60 +1,48 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H162 of LPinSwitch,H162,1,LPinSwitch,,,,,,,,,,,,0.00,,Holders/shapes.json,H162,3.0,sunk 1
-2,bench: sensors,sensor into its holder,holder H163 of LScaleHead,H163,1,LScaleHead,,,,,,,,,,,,,,Holders/shapes.json,H163,2.0,1 mm mounting tape to LGuideShoe
-3,bench: sensors,sensor into its holder,holder H164 of RPinSwitch,H164,1,RPinSwitch,,,,,,,,,,,,0.00,,Holders/shapes.json,H164,3.0,sunk 1
-4,bench: sensors,sensor into its holder,holder H165 of RScaleHead,H165,1,RScaleHead,,,,,,,,,,,,,,Holders/shapes.json,H165,2.0,1 mm mounting tape to RGuideShoe
-5,bench: unit N12_jacks,lay down,rod,feeds_N12_jacks_rod,1,,,,,,,,,,,,,0.52,,Units/feeds.pdf,17,3.0,
-6,bench: unit N12_jacks,fit,tube L,feeds_N12_jacks_tube_L,1,rod,,,,,,,,,,,,0.42,,Units/feeds.pdf,15,3.0,
-7,bench: unit N12_jacks,fit,tube R,feeds_N12_jacks_tube_R,1,rod,,,,,,,,,,,,0.42,,Units/feeds.pdf,16,3.0,
-8,bench: unit N12_jacks,fit,hub,feeds_N12_jacks_hub,1,rod,,,,,,,,,,,,0.11,,Units/feeds.pdf,18,3.0,
-9,bench: unit N12_jacks,fit,"screw jack LMK2.5, turning screw Tr14x4 x 110 mm, flange nut","screw jack LMK2.5, turning screw Tr14x4 x 110 mm, flange nut",2,rod,,,,,,,,,,,,,,,,2.0,
-10,bench: unit N12_jacks,fit,rigid clamp coupling 12 mm to the shaft of the jack,rigid clamp coupling 12 mm to the shaft of the jack,2,rod,,,,,,,,,,,,,,,,2.0,
-11,bench: unit N12_jacks,fit,dowel pin 3x16,dowel pin 3x16,1,rod,,,,,,,,,,,,,,,,2.0,
-12,bench: unit N12_jacks,screw together,M5x20 countersunk,M5x20 countersunk,8,bench: unit N12_jacks,,,8 x M5x20 countersunk,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,2.8,
-13,bench: unit N12_jacks,screw together,M5x20,M5x20,8,bench: unit N12_jacks,,,8 x M5x20,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
-14,bench: unit N12_jacks,screw together,M5x16,M5x16,8,bench: unit N12_jacks,,,8 x M5x16,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
-15,bench: unit N12_jacks,screw together,M5x16 countersunk,M5x16 countersunk,1,bench: unit N12_jacks,,,1 x M5x16 countersunk,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.3,
-16,bench: unit N12_jacks,screw together,M4x8,M4x8,1,bench: unit N12_jacks,,,1 x M4x8,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
-17,bench: unit N12_jacks,unit complete,unit N12_jacks,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-18,machine,lay down,LPin14,N12_001,1,,,,,,,,,,,,,0.07,,Machines/N12/drawings.pdf,1,3.0,
-19,machine,put in place,LPinSwitch,D2MQ-1,1,LPin14,,above,,,,,,,,,,,,,,2.0,
-20,machine,lay down,Lever,N12_008,1,,,,,,,,,,,,,0.03,,Machines/N12/drawings.pdf,7,3.0,
-21,machine,glue,Grip,N12_013,1,Lever,,above,,,joint N12-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/N12/drawings.pdf,8,5.0,
-22,machine,lay down,RGuideShoe,N12_024,1,,,,,,,,,,,,,0.06,,Machines/N12/drawings.pdf,12,3.0,
-23,machine,put in place,RScaleHead,DRO-150,1,RGuideShoe,,above,,,,,,,,,,0.01,,,,3.0,
-24,machine,lay down,RPin14,N12_003,1,,,,,,,,,,,,,0.07,,Machines/N12/drawings.pdf,1,3.0,
-25,machine,put in place,RPinSwitch,D2MQ-1,1,RPin14,,above,,,,,,,,,,,,,,2.0,
-26,machine,lay down,LGuideShoe,N12_023,1,,,,,,,,,,,,,0.06,,Machines/N12/drawings.pdf,11,3.0,
-27,machine,put in place,LScaleHead,DRO-150,1,LGuideShoe,,above,,,,,,,,,,0.01,,,,3.0,
-28,machine,take from the bench,unit N12_jacks,,,,,,,,,,,,,,,1.39,,,,3.0,
-29,machine,put in place,N12_jacks hub,,,unit N12_jacks,,above,,,,,,,,,,0.88,,,,3.0,
-30,machine,put in place,N12_jacks tube_R,,,unit N12_jacks,,above,,,,,,,,,,0.82,,,,3.0,
-31,machine,put in place,N12_jacks tube_L,,,unit N12_jacks,,above,,,,,,,,,,0.82,,,,3.0,
-32,machine,lay down,Bed,N12_005,1,,,,,,,,,,,,,3.69,,Machines/N12/drawings.pdf,4,3.0,
-33,machine,screw on,LFoot,N12_006,1,Bed,,above,5 x M5x16,5,brackets 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",2.9,,,,0.25,,Machines/N12/drawings.pdf,5,2.8,
-34,machine,screw on,RFoot,N12_007,1,Bed,,above,4 x M5x16,4,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",2.9,,,,0.25,,Machines/N12/drawings.pdf,6,2.4,
-35,machine,screw on,LAnchor,N12_002,1,LFoot,,above,2 x M4x20,2,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.21,,Machines/N12/drawings.pdf,2,1.7,
-36,machine,lay down,Sole plate,N12_032,1,,,,,,,,,,,,,7.13,,Machines/N12/drawings.pdf,17,5.0,
-37,machine,screw on,Bed,,,Sole plate,"LAnchor, LFoot, RFoot",above,20 x M6x16,20,brackets 4,from below,"torque wrench, hex bit 4 mm",6.5,,,,4.42,,,,8.0,
-38,machine,lay down,Bridge,N12_022,1,,,,,,,,,,,,,3.60,,Machines/N12/drawings.pdf,10,3.0,
-39,machine,screw on,RGuideShoe,,,Bridge,RScaleHead,above,2 x M6x25,2,brackets 5,from the front (towards +y),"torque wrench, hex bit 5 mm",6.5,243 (medium),,,0.06,,,,1.7,
-40,machine,"drill, ream and press in the dowels",Bridge,dowel pin 6 mm,2,RGuideShoe,,,,,brackets 5,,"drill, reamer 6 H7",,,,,,,,,6,"through both parts, after the screws have their torque. No list has the length: take it from the two drawings"
-41,machine,lay down,Ballast,N12_027,1,,,,,,,,,,,,,54.40,crane,Machines/N12/drawings.pdf,13,12.0,
-42,machine,screw on,Bridge,,,Ballast,"RGuideShoe, RScaleHead",the front,24 x M5x25,24,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,243 (medium),,,3.66,,,,9.4,
-43,machine,lay down,RRail,N12_031,1,,,,,,,,,,,,,1.42,,Machines/N12/drawings.pdf,16,3.0,
-44,machine,screw on,RAnchor,N12_004,1,RRail,,above,4 x M5x20,4,brackets 7,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,0.21,,Machines/N12/drawings.pdf,3,2.4,
-45,machine,screw on,RAnchor,,,RFoot,RRail,above,2 x M5x25,2,brackets 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,1.63,,,,1.7,
-46,machine,screw on,LRail,N12_030,1,LAnchor,,above,2 x M4x20,2,brackets 9,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.42,,Machines/N12/drawings.pdf,15,1.7,
-47,machine,more screws,LFoot,,,LRail,,,2 x M4x20,2,brackets 10,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-48,machine,screw on,LGuideShoe,,,Bridge,LScaleHead,above,2 x M4x20,2,brackets 11,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.06,,,,1.7,
-49,machine,screw on,RStop,N12_029,1,RRail,,above,2 x M4x20,2,brackets 12,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.03,,Machines/N12/drawings.pdf,14,1.7,
-50,machine,screw on,LStop,N12_028,1,LRail,,above,2 x M4x20,2,brackets 13,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.03,,Machines/N12/drawings.pdf,14,1.7,
-51,machine,screw on,RPin14,,,RAnchor,RPinSwitch,above,2 x M3x12,2,brackets 14,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.07,,,,1.7,
-52,machine,screw on,LPin14,,,LAnchor,LPinSwitch,above,2 x M3x12,2,brackets 15,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.07,,,,1.7,
-53,machine,fit after its drawing,LForcePad,N12_020,1,,,,,,,,,,,,,0.21,,Machines/N12/drawings.pdf,9,3.0,
-54,machine,fit after its drawing,RForcePad,N12_021,1,,,,,,,,,,,,,0.21,,Machines/N12/drawings.pdf,9,3.0,
-55,machine,more screws,LGuideShoe,,,LScaleHead,,,2 x M4x10,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-56,machine,more screws,LPin14,,,LPinSwitch,,,1 x M3x8,1,not in brackets.csv 1,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.3,brackets.csv has no row for these screws
-57,machine,more screws,RGuideShoe,,,RScaleHead,,,2 x M4x10,2,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-58,machine,more screws,RPin14,,,RPinSwitch,,,1 x M3x8,1,not in brackets.csv 3,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.3,brackets.csv has no row for these screws
-59,wiring,run and connect the wires,N12,,,,,,,,,,,,,,,,,Machines/N12/schematic.pdf,1,0,wire by wire after Machines/N12/wires.csv. Pull and prove each one
+1,bench: sensors,sensor into its holder,holder H163 of RPinSwitch,H163,1,RPinSwitch,,,,,,,,,,,,0.00,,Holders/holders.pdf,153,3.0,sunk 1
+2,bench: unit N12_jacks,lay down,rod,feeds_N12_jacks_rod,1,,,,,,,,,,,,,0.52,,Units/feeds.pdf,17,3.0,
+3,bench: unit N12_jacks,fit,tube L,feeds_N12_jacks_tube_L,1,rod,,,,,,,,,,,,0.42,,Units/feeds.pdf,15,3.0,
+4,bench: unit N12_jacks,fit,tube R,feeds_N12_jacks_tube_R,1,rod,,,,,,,,,,,,0.42,,Units/feeds.pdf,16,3.0,
+5,bench: unit N12_jacks,fit,hub,feeds_N12_jacks_hub,1,rod,,,,,,,,,,,,0.11,,Units/feeds.pdf,18,3.0,
+6,bench: unit N12_jacks,fit,"screw jack LMK2.5, turning screw Tr14x4 x 110 mm, flange nut","screw jack LMK2.5, turning screw Tr14x4 x 110 mm, flange nut",2,rod,,,,,,,,,,,,,,,,2.0,
+7,bench: unit N12_jacks,fit,rigid clamp coupling 12 mm to the shaft of the jack,rigid clamp coupling 12 mm to the shaft of the jack,2,rod,,,,,,,,,,,,,,,,2.0,
+8,bench: unit N12_jacks,fit,dowel pin 3x16,dowel pin 3x16,1,rod,,,,,,,,,,,,,,,,2.0,
+9,bench: unit N12_jacks,screw together,M5x20 countersunk,M5x20 countersunk,8,bench: unit N12_jacks,,,8 x M5x20 countersunk,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,2.8,
+10,bench: unit N12_jacks,screw together,M5x20,M5x20,8,bench: unit N12_jacks,,,8 x M5x20,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
+11,bench: unit N12_jacks,screw together,M5x16,M5x16,8,bench: unit N12_jacks,,,8 x M5x16,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
+12,bench: unit N12_jacks,screw together,M5x16 countersunk,M5x16 countersunk,1,bench: unit N12_jacks,,,1 x M5x16 countersunk,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.3,
+13,bench: unit N12_jacks,screw together,M4x8,M4x8,1,bench: unit N12_jacks,,,1 x M4x8,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
+14,bench: unit N12_jacks,unit complete,unit N12_jacks,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+15,machine,lay down,Lever,N12_008,1,,,,,,,,,,,,,0.03,,Machines/N12/drawings.pdf,7,3.0,
+16,machine,glue,Grip,N12_013,1,Lever,,above,,,joint N12-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/N12/drawings.pdf,8,5.0,
+17,machine,take from the bench,unit N12_jacks,,,,,,,,,,,,,,,1.39,,,,3.0,
+18,machine,put in place,N12_jacks hub,,,unit N12_jacks,,above,,,,,,,,,,0.88,,,,3.0,
+19,machine,put in place,N12_jacks tube_R,,,unit N12_jacks,,above,,,,,,,,,,0.82,,,,3.0,
+20,machine,put in place,N12_jacks tube_L,,,unit N12_jacks,,above,,,,,,,,,,0.82,,,,3.0,
+21,machine,lay down,Bed,N12_005,1,,,,,,,,,,,,,3.69,,Machines/N12/drawings.pdf,4,3.0,
+22,machine,screw on,LFoot,N12_006,1,Bed,,above,5 x M5x16,5,brackets 1,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",2.9,,,,0.25,,Machines/N12/drawings.pdf,5,2.8,"parts of the machine: joints.csv, screws.csv"
+23,machine,screw on,RFoot,N12_007,1,Bed,,above,4 x M5x16,4,brackets 2,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",2.9,,,,0.25,,Machines/N12/drawings.pdf,6,2.4,"parts of the machine: joints.csv, screws.csv"
+24,machine,screw on,RAnchor,N12_004,1,RFoot,,above,2 x M5x25,2,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,0.21,,Machines/N12/drawings.pdf,3,1.7,"parts of the machine: joints.csv, screws.csv"
+25,machine,screw on,LAnchor,N12_002,1,LFoot,,above,2 x M4x20,2,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.21,,Machines/N12/drawings.pdf,2,1.7,"parts of the machine: joints.csv, screws.csv"
+26,machine,lay down,Sole plate,N12_032,1,,,,,,,,,,,,,7.13,,Machines/N12/drawings.pdf,17,5.0,
+27,machine,screw on,Bed,,,Sole plate,"LAnchor, LFoot, RAnchor, RFoot",above,20 x M6x16,20,brackets 5,from above,"torque wrench, hex bit 4 mm",6.5,,,,4.63,,,,8.0,"parts of the machine: joints.csv, screws.csv"
+28,machine,lay down,Bridge,N12_022,1,,,,,,,,,,,,,3.60,,Machines/N12/drawings.pdf,10,3.0,
+29,machine,screw on,RGuideShoe,N12_024,1,Bridge,,above,2 x M6x25,2,brackets 6,from the back (towards -y),"torque wrench, hex bit 5 mm",6.5,243 (medium),,,0.11,,Machines/N12/drawings.pdf,12,1.7,"parts of the machine: joints.csv, screws.csv"
+30,machine,"drill, ream and press in the dowels",Bridge,dowel pin 6 mm,2,RGuideShoe,,,,,brackets 6,,"drill, reamer 6 H7",,,,,,,,,6,"through both parts, after the screws have their torque. The order has the dowel pin 6x30: grind it flush where it stands out"
+31,machine,lay down,Ballast,N12_027,1,,,,,,,,,,,,,54.40,crane,Machines/N12/drawings.pdf,13,12.0,
+32,machine,screw on,Bridge,,,Ballast,RGuideShoe,the front,24 x M5x25,24,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,243 (medium),,,3.70,,,,9.4,"parts of the machine: joints.csv, screws.csv"
+33,machine,screw on,RRail,N12_031,1,RAnchor,,above,4 x M5x20,4,brackets 8,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,1.42,,Machines/N12/drawings.pdf,16,2.4,"parts of the machine: joints.csv, screws.csv"
+34,machine,screw on,LRail,N12_030,1,LAnchor,,above,2 x M4x20,2,brackets 9,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.42,,Machines/N12/drawings.pdf,15,1.7,"parts of the machine: joints.csv, screws.csv"
+35,machine,more screws,LFoot,,,LRail,,,2 x M4x20,2,brackets 10,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+36,machine,screw on,LGuideShoe,N12_023,1,Bridge,,above,2 x M4x20,2,brackets 11,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.11,,Machines/N12/drawings.pdf,11,1.7,"parts of the machine: joints.csv, screws.csv"
+37,machine,screw on,RStop,N12_029,1,RRail,,above,2 x M4x20,2,brackets 12,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.03,,Machines/N12/drawings.pdf,14,1.7,"parts of the machine: joints.csv, screws.csv"
+38,machine,screw on,LStop,N12_028,1,LRail,,above,2 x M4x20,2,brackets 13,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.03,,Machines/N12/drawings.pdf,14,1.7,"parts of the machine: joints.csv, screws.csv"
+39,machine,screw on,RPin14,N12_003,1,RAnchor,,above,2 x M3x12,2,brackets 14,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.07,,Machines/N12/drawings.pdf,1,1.7,"parts of the machine: joints.csv, screws.csv"
+40,machine,screw on,LPin14,N12_001,1,LAnchor,,above,2 x M3x12,2,brackets 15,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.07,,Machines/N12/drawings.pdf,1,1.7,"parts of the machine: joints.csv, screws.csv"
+41,machine,screw on,LScaleHead,DRO-150,1,LGuideShoe,,above,2 x M4x10,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+42,machine,screw on,RScaleHead,DRO-150,1,RGuideShoe,,above,2 x M4x10,2,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+43,machine,screw on,RPinSwitch,D2MQ-1,1,RPin14,,above,1 x M3x8,1,brackets 18,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+44,machine,screw on,LPinSwitch,D2MQ-1,1,LPin14,,above,1 x M3x8,1,brackets 19,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
+45,machine,fit after its drawing,LForcePad,N12_020,1,,,,,,,,,,,,,0.21,,Machines/N12/drawings.pdf,9,3.0,
+46,machine,fit after its drawing,RForcePad,N12_021,1,,,,,,,,,,,,,0.21,,Machines/N12/drawings.pdf,9,3.0,
+47,wiring,run and connect the wires,N12,,,,,,,,,,,,,,,,,Machines/N12/schematic.pdf,1,0,wire by wire after Machines/N12/wires.csv. Pull and prove each one

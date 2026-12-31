@@ -21,11 +21,11 @@ Made by `python design/src/first_papers.py`. Do not edit. Nothing here is signed
 | N12 Lifting legs | 78 |
 | N16 Paste printer | 77 |
 | N08 Placing machine | 65 |
-| N17 Tray port | 64 |
+| N17 Tray port | 60 |
 | H-Form-press Sheet folding press | 56 |
-| H-Polymer 3D printer | 46 |
 | N09 Soldering oven | 46 |
 | N13 Rail setting jig | 44 |
+| H-Polymer 3D printer | 43 |
 | N07 Lead maker | 43 |
 | H-Stock-saw Stock saw | 42 |
 | N19 Tray sealer | 40 |

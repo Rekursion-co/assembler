@@ -1,90 +1,81 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H166 of Gap eye0,H166,1,Gap eye0,,,,,,,,,,,,0.01,,Holders/shapes.json,H166,3.0,bore 1
-2,bench: sensors,sensor into its holder,holder H167 of Gap eye1,H167,1,Gap eye1,,,,,,,,,,,,0.01,,Holders/shapes.json,H167,3.0,bore 1
-3,bench: drive Index actuator,lay down,whole actuator of Index actuator,Actuonix L12-30-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
-4,bench: drive Index actuator,fit,housing of Index actuator,N13_X1_Index_actuator_housing,1,whole actuator of Index actuator,,,,,,,,,,,,0.11,,Slides/drawings.pdf,115,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
-5,bench: drive Index actuator,fit,slider stop of Index actuator,N13_X1_Index_actuator_slider_stop,1,whole actuator of Index actuator,,,,,,,,,,,,0.04,,Slides/drawings.pdf,118,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
-6,bench: drive Index actuator,fit,keeper stop 1 of Index actuator,N13_X1_Index_actuator_keeper_stop_1,1,whole actuator of Index actuator,,,,,,,,,,,,0.01,,Slides/drawings.pdf,116,3.0,Keeper strip. Shim with foil until the slider runs without play.
-7,bench: drive Index actuator,fit,keeper stop 2 of Index actuator,N13_X1_Index_actuator_keeper_stop_2,1,whole actuator of Index actuator,,,,,,,,,,,,0.01,,Slides/drawings.pdf,117,3.0,Keeper strip. Shim with foil until the slider runs without play.
-8,bench: drive Index actuator,drive complete,drive Index actuator,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-9,bench: small parts of the actuators,screw together,M3x8 countersunk,M3x8 countersunk,4,bench: small parts of the actuators,,,4 x M3x8 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
-10,bench: unit N13_cups,lay down,"push-in fitting G1/8 female, 6 mm hose","push-in fitting G1/8 female, 6 mm hose",2,,,,,,,,,,,,,,,,,2.0,
-11,bench: unit N13_cups,fit,sealing washer G1/8,sealing washer G1/8,2,"push-in fitting G1/8 female, 6 mm hose",,,,,,,,,,,,,,,,2.0,
-12,bench: unit N13_cups,unit complete,unit N13_cups,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-13,bench: unit N13_toggle_0,lay down,body,feeds_N13_toggle_0_body,1,,,,,,,,,,,,,0.54,,Units/feeds.pdf,307,3.0,
-14,bench: unit N13_toggle_0,fit,ram,feeds_N13_toggle_0_ram,1,body,,,,,,,,,,,,0.13,,Units/feeds.pdf,311,3.0,
-15,bench: unit N13_toggle_0,fit,cover,feeds_N13_toggle_0_cover,1,body,,,,,,,,,,,,0.04,,Units/feeds.pdf,308,3.0,
-16,bench: unit N13_toggle_0,fit,cam,feeds_N13_toggle_0_cam,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,310,3.0,
-17,bench: unit N13_toggle_0,fit,pin,feeds_N13_toggle_0_pin,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,309,3.0,
-18,bench: unit N13_toggle_0,fit,stop pin,feeds_N13_toggle_0_stop_pin,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,312,3.0,
-19,bench: unit N13_toggle_0,fit,lever M5x45 with ball,lever M5x45 with ball,1,body,,,,,,,,,,,,,,,,2.0,
-20,bench: unit N13_toggle_0,fit,spring 0.4x4.6x25,spring 0.4x4.6x25,1,body,,,,,,,,,,,,,,,,2.0,
-21,bench: unit N13_toggle_0,fit,dowel pin 3x12,dowel pin 3x12,1,body,,,,,,,,,,,,,,,,2.0,
-22,bench: unit N13_toggle_0,fit,dowel pin 6x30,dowel pin 6x30,1,body,,,,,,,,,,,,,,,,2.0,
-23,bench: unit N13_toggle_0,screw together,M4x12,M4x12,3,bench: unit N13_toggle_0,,,3 x M4x12,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.0,
-24,bench: unit N13_toggle_0,screw together,M3x8 countersunk,M3x8 countersunk,4,bench: unit N13_toggle_0,,,4 x M3x8 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
-25,bench: unit N13_toggle_0,screw together,M6x20 with nut and rubber cap,M6x20 with nut and rubber cap,1,bench: unit N13_toggle_0,,,1 x M6x20 with nut and rubber cap,1,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,0.3,
-26,bench: unit N13_toggle_0,unit complete,unit N13_toggle_0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-27,bench: unit N13_toggle_1,lay down,body,feeds_N13_toggle_1_body,1,,,,,,,,,,,,,0.54,,Units/feeds.pdf,313,3.0,
-28,bench: unit N13_toggle_1,fit,ram,feeds_N13_toggle_1_ram,1,body,,,,,,,,,,,,0.13,,Units/feeds.pdf,317,3.0,
-29,bench: unit N13_toggle_1,fit,cover,feeds_N13_toggle_1_cover,1,body,,,,,,,,,,,,0.04,,Units/feeds.pdf,314,3.0,
-30,bench: unit N13_toggle_1,fit,cam,feeds_N13_toggle_1_cam,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,316,3.0,
-31,bench: unit N13_toggle_1,fit,pin,feeds_N13_toggle_1_pin,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,315,3.0,
-32,bench: unit N13_toggle_1,fit,stop pin,feeds_N13_toggle_1_stop_pin,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,318,3.0,
-33,bench: unit N13_toggle_1,fit,lever M5x45 with ball,lever M5x45 with ball,1,body,,,,,,,,,,,,,,,,2.0,
-34,bench: unit N13_toggle_1,fit,spring 0.4x4.6x25,spring 0.4x4.6x25,1,body,,,,,,,,,,,,,,,,2.0,
-35,bench: unit N13_toggle_1,fit,dowel pin 3x12,dowel pin 3x12,1,body,,,,,,,,,,,,,,,,2.0,
-36,bench: unit N13_toggle_1,fit,dowel pin 6x30,dowel pin 6x30,1,body,,,,,,,,,,,,,,,,2.0,
-37,bench: unit N13_toggle_1,screw together,M4x12,M4x12,3,bench: unit N13_toggle_1,,,3 x M4x12,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.0,
-38,bench: unit N13_toggle_1,screw together,M3x8 countersunk,M3x8 countersunk,4,bench: unit N13_toggle_1,,,4 x M3x8 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
-39,bench: unit N13_toggle_1,screw together,M6x20 with nut and rubber cap,M6x20 with nut and rubber cap,1,bench: unit N13_toggle_1,,,1 x M6x20 with nut and rubber cap,1,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,0.3,
-40,bench: unit N13_toggle_1,unit complete,unit N13_toggle_1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-41,machine,lay down,Master,N13_006,1,,,,,,,,,,,,,5.05,,Machines/N13/drawings.pdf,6,5.0,
-42,machine,put in place,Gap eye1,EX-19B-PN,0,Master,,above,,,,,,,,,,0.02,,,,3.0,
-43,machine,take from the bench,unit N13_toggle_1,,,,,,,,,,,,,,,0.63,,,,3.0,
-44,machine,put in place,N13_toggle_1 front_screw,,,unit N13_toggle_1,,above,,,,,,,,,,0.14,,,,3.0,
-45,machine,take from the bench,unit N13_toggle_0,,,,,,,,,,,,,,,0.63,,,,3.0,
-46,machine,put in place,N13_toggle_0 front_screw,,,unit N13_toggle_0,,above,,,,,,,,,,0.14,,,,3.0,
-47,machine,lay down,Adapter insert,N13_001,1,,,,,,,,,,,,,15.40,,Machines/N13/drawings.pdf,1,5.0,
-48,machine,screw on,Cassette,N13_002,1,Adapter insert,,above,12 x M4x12,12,brackets 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.64,,Machines/N13/drawings.pdf,3,5.2,
-49,machine,screw on,Sole plate,N13_033,1,Adapter insert,,the front,24 x M5x12,24,brackets 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,15.90,,Machines/N13/drawings.pdf,18,11.4,
-50,machine,screw on,Master,,,Adapter insert,Gap eye1,above,14 x M4x20,14,brackets 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,5.07,,,,7.9,
-51,machine,put in place,Gap eye0,EX-19B-PN,0,Master,,above,,,,,,,,,,0.02,,,,3.0,
-52,machine,screw on,Index pillar,N13_026,1,Adapter insert,,above,2 x M4x20,2,brackets 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.57,,Machines/N13/drawings.pdf,15,1.7,
-53,machine,screw on,Anchor175,N13_015,1,Adapter insert,,above,2 x M4x20,2,brackets 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.24,,Machines/N13/drawings.pdf,12,1.7,
-54,machine,screw on,Anchor-195,N13_014,1,Adapter insert,,above,2 x M4x20,2,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.24,,Machines/N13/drawings.pdf,12,1.7,
-55,machine,screw on,Splice,N13_010,1,Master,,above,2 x M4x12,2,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.19,,Machines/N13/drawings.pdf,9,1.7,
-56,machine,more screws,Master,,,Index pillar,,,4 x M4x20,4,brackets 8,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,
-57,machine,screw on,Cheek132,N13_017,1,Cassette,,above,2 x M2.5x12,2,brackets 9,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.08,,Machines/N13/drawings.pdf,13,2.0,
-58,machine,screw on,Cheek-140,N13_016,1,Cassette,,above,2 x M2.5x12,2,brackets 10,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.08,,Machines/N13/drawings.pdf,13,2.0,
-59,machine,screw on,Relieved blank,N13_025,1,Master,,above,1 x M3x16,1,brackets 11,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.03,,Machines/N13/drawings.pdf,14,1.4,
-60,machine,screw on,Round,N13_024,1,Master,,above,1 x M3x16,1,brackets 12,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.03,,Machines/N13/drawings.pdf,14,1.4,
-61,machine,more screws,Master,,,Anchor175,,,2 x M4x20,2,brackets 13,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-62,machine,more screws,Master,,,Anchor-195,,,2 x M4x20,2,brackets 14,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-63,machine,screw on,Index actuator,,,Index pillar,,above,1 x M4x16,1,brackets 15,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,0.17,,,,1.4,
-64,machine,fit after its drawing,Index pad,N13_027,1,,,,,,,,,,,,,0.16,,Machines/N13/drawings.pdf,16,3.0,
-65,machine,fit after its drawing,Cup-78,10.01.01.00159,1,,,,,,,,,,,,,0.03,,,,3.0,
-66,machine,fit after its drawing,Cup42,10.01.01.00159,1,,,,,,,,,,,,,0.03,,,,3.0,
-67,machine,fit after its drawing,Vacuum switch,DPS-301,1,,,,,,,,,,,,,0.01,,,,3.0,
-68,machine,fit after its drawing,Gantry wrist,PART OF ANOTHER ITEM,1,,,,,,,,,,,,,0.18,,,,3.0,
-69,machine,more screws,Master,,,Gap eye0,,,1 x M4x10,1,not in brackets.csv 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-70,machine,more screws,Master,,,Gap eye1,,,1 x M4x10,1,not in brackets.csv 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-71,tools and test pieces,lay in,right heel,N13_003,1,,,,,,,,,,,,,0.25,,Machines/N13/drawings.pdf,4,3.0,not fastened to the machine
-72,tools and test pieces,lay in,right web,N13_004,1,,,,,,,,,,,,,0.62,,Machines/N13/drawings.pdf,5,3.0,not fastened to the machine
-73,tools and test pieces,lay in,left heel,N13_005,1,,,,,,,,,,,,,0.25,,Machines/N13/drawings.pdf,4,3.0,not fastened to the machine
-74,tools and test pieces,lay in,Rail,N13_007,1,,,,,,,,,,,,,2.07,,Machines/N13/drawings.pdf,7,3.0,not fastened to the machine
-75,tools and test pieces,lay in,Foot-195,N13_008,1,,,,,,,,,,,,,0.17,,Machines/N13/drawings.pdf,8,3.0,not fastened to the machine
-76,tools and test pieces,lay in,Foot175,N13_009,1,,,,,,,,,,,,,0.17,,Machines/N13/drawings.pdf,8,3.0,not fastened to the machine
-77,tools and test pieces,lay in,left web,N13_011,1,,,,,,,,,,,,,0.62,,Machines/N13/drawings.pdf,10,3.0,not fastened to the machine
-78,tools and test pieces,lay in,Captive stud-195,N13_012,1,,,,,,,,,,,,,0.02,,Machines/N13/drawings.pdf,11,3.0,not fastened to the machine
-79,tools and test pieces,lay in,Captive stud175,N13_013,1,,,,,,,,,,,,,0.02,,Machines/N13/drawings.pdf,11,3.0,not fastened to the machine
-80,tools and test pieces,lay in,Vacuum beam,N13_030,1,,,,,,,,,,,,,0.34,,Machines/N13/drawings.pdf,17,3.0,not fastened to the machine
-81,tools and test pieces,lay in,jig J19,Jigs_J19,1,,,,,,,,,,,,,,,Programs/by_hand.csv,,2.0,"stays with the machine, not fastened"
-82,tools and test pieces,screw together,Foot-195,,,Captive stud-195,,,1 x M4x10,1,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-83,tools and test pieces,screw together,Foot175,,,Captive stud175,,,1 x M4x10,1,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-84,tools and test pieces,screw together,Rail,,,Foot-195,,,2 x M4x20,2,not in brackets.csv 2,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-85,tools and test pieces,screw together,Rail,,,Foot175,,,2 x M4x20,2,not in brackets.csv 3,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-86,tools and test pieces,screw together,Vacuum beam,,,Gantry wrist,,,2 x M4x10,2,not in brackets.csv 4,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"tool or test piece, not in the order of the machine"
-87,tools and test pieces,screw together,left heel,,,left web,,,8 x M4x16,8,not in brackets.csv 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.8,,,,,,,,2.8,"tool or test piece, not in the order of the machine"
-88,tools and test pieces,screw together,right heel,,,right web,,,8 x M4x16,8,not in brackets.csv 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.8,,,,,,,,2.8,"tool or test piece, not in the order of the machine"
-89,wiring,run and connect the wires,N13,,,,,,,,,,,,,,,,,Machines/N13/schematic.pdf,1,0,wire by wire after Machines/N13/wires.csv. Pull and prove each one
+1,bench: sensors,sensor into its holder,holder G1-G8,G1-G8,1,holder G1-G8,,,,,,,,,,,,0.05,,../electronics/G1/holders/holders.pdf,8,3.0,"own sensor head, see its README"
+2,bench: sensors,sensor into its holder,holder G1-G9,G1-G9,1,holder G1-G9,,,,,,,,,,,,0.05,,../electronics/G1/holders/holders.pdf,9,3.0,"own sensor head, see its README"
+3,bench: sensors,sensor into its holder,holder H165 of Gap eye0,H165,1,Gap eye0,,,,,,,,,,,,0.01,,Holders/holders.pdf,154,3.0,bore 1
+4,bench: drive Index actuator,lay down,whole actuator of Index actuator,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
+5,bench: drive Index actuator,fit,housing of Index actuator,N13_X1_Index_actuator_housing,1,whole actuator of Index actuator,,,,,,,,,,,,0.11,,Slides/drawings.pdf,115,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
+6,bench: drive Index actuator,fit,slider stop of Index actuator,N13_X1_Index_actuator_slider_stop,1,whole actuator of Index actuator,,,,,,,,,,,,0.04,,Slides/drawings.pdf,118,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
+7,bench: drive Index actuator,fit,keeper stop 1 of Index actuator,N13_X1_Index_actuator_keeper_stop_1,1,whole actuator of Index actuator,,,,,,,,,,,,0.01,,Slides/drawings.pdf,116,3.0,Keeper strip. Shim with foil until the slider runs without play.
+8,bench: drive Index actuator,fit,keeper stop 2 of Index actuator,N13_X1_Index_actuator_keeper_stop_2,1,whole actuator of Index actuator,,,,,,,,,,,,0.01,,Slides/drawings.pdf,117,3.0,Keeper strip. Shim with foil until the slider runs without play.
+9,bench: drive Index actuator,drive complete,drive Index actuator,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+10,bench: small parts of the actuators,screw together,M3x8 countersunk,M3x8 countersunk,4,bench: small parts of the actuators,,,4 x M3x8 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
+11,bench: unit N13_cups,lay down,"push-in fitting G1/8 female, 6 mm hose","push-in fitting G1/8 female, 6 mm hose",2,,,,,,,,,,,,,,,,,2.0,
+12,bench: unit N13_cups,fit,sealing washer G1/8,sealing washer G1/8,2,"push-in fitting G1/8 female, 6 mm hose",,,,,,,,,,,,,,,,2.0,
+13,bench: unit N13_cups,unit complete,unit N13_cups,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+14,bench: unit N13_toggle_0,lay down,body,feeds_N13_toggle_0_body,1,,,,,,,,,,,,,0.54,,Units/feeds.pdf,316,3.0,
+15,bench: unit N13_toggle_0,fit,ram,feeds_N13_toggle_0_ram,1,body,,,,,,,,,,,,0.13,,Units/feeds.pdf,320,3.0,
+16,bench: unit N13_toggle_0,fit,cover,feeds_N13_toggle_0_cover,1,body,,,,,,,,,,,,0.04,,Units/feeds.pdf,317,3.0,
+17,bench: unit N13_toggle_0,fit,cam,feeds_N13_toggle_0_cam,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,319,3.0,
+18,bench: unit N13_toggle_0,fit,pin,feeds_N13_toggle_0_pin,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,318,3.0,
+19,bench: unit N13_toggle_0,fit,stop pin,feeds_N13_toggle_0_stop_pin,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,321,3.0,
+20,bench: unit N13_toggle_0,fit,lever M5x45 with ball,lever M5x45 with ball,1,body,,,,,,,,,,,,,,,,2.0,
+21,bench: unit N13_toggle_0,fit,spring 0.4x4.6x25,spring 0.4x4.6x25,1,body,,,,,,,,,,,,,,,,2.0,
+22,bench: unit N13_toggle_0,fit,dowel pin 3x12,dowel pin 3x12,1,body,,,,,,,,,,,,,,,,2.0,
+23,bench: unit N13_toggle_0,fit,dowel pin 6x30,dowel pin 6x30,1,body,,,,,,,,,,,,,,,,2.0,
+24,bench: unit N13_toggle_0,screw together,M4x12,M4x12,3,bench: unit N13_toggle_0,,,3 x M4x12,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.0,
+25,bench: unit N13_toggle_0,screw together,M3x8 countersunk,M3x8 countersunk,4,bench: unit N13_toggle_0,,,4 x M3x8 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
+26,bench: unit N13_toggle_0,screw together,M6x20 with nut and rubber cap,M6x20 with nut and rubber cap,1,bench: unit N13_toggle_0,,,1 x M6x20 with nut and rubber cap,1,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,0.3,
+27,bench: unit N13_toggle_0,unit complete,unit N13_toggle_0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+28,bench: unit N13_toggle_1,lay down,body,feeds_N13_toggle_1_body,1,,,,,,,,,,,,,0.54,,Units/feeds.pdf,322,3.0,
+29,bench: unit N13_toggle_1,fit,ram,feeds_N13_toggle_1_ram,1,body,,,,,,,,,,,,0.13,,Units/feeds.pdf,326,3.0,
+30,bench: unit N13_toggle_1,fit,cover,feeds_N13_toggle_1_cover,1,body,,,,,,,,,,,,0.04,,Units/feeds.pdf,323,3.0,
+31,bench: unit N13_toggle_1,fit,cam,feeds_N13_toggle_1_cam,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,325,3.0,
+32,bench: unit N13_toggle_1,fit,pin,feeds_N13_toggle_1_pin,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,324,3.0,
+33,bench: unit N13_toggle_1,fit,stop pin,feeds_N13_toggle_1_stop_pin,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,327,3.0,
+34,bench: unit N13_toggle_1,fit,lever M5x45 with ball,lever M5x45 with ball,1,body,,,,,,,,,,,,,,,,2.0,
+35,bench: unit N13_toggle_1,fit,spring 0.4x4.6x25,spring 0.4x4.6x25,1,body,,,,,,,,,,,,,,,,2.0,
+36,bench: unit N13_toggle_1,fit,dowel pin 3x12,dowel pin 3x12,1,body,,,,,,,,,,,,,,,,2.0,
+37,bench: unit N13_toggle_1,fit,dowel pin 6x30,dowel pin 6x30,1,body,,,,,,,,,,,,,,,,2.0,
+38,bench: unit N13_toggle_1,screw together,M4x12,M4x12,3,bench: unit N13_toggle_1,,,3 x M4x12,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.0,
+39,bench: unit N13_toggle_1,screw together,M3x8 countersunk,M3x8 countersunk,4,bench: unit N13_toggle_1,,,4 x M3x8 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
+40,bench: unit N13_toggle_1,screw together,M6x20 with nut and rubber cap,M6x20 with nut and rubber cap,1,bench: unit N13_toggle_1,,,1 x M6x20 with nut and rubber cap,1,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,0.3,
+41,bench: unit N13_toggle_1,unit complete,unit N13_toggle_1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+42,machine,take from the bench,unit N13_toggle_1,,,,,,,,,,,,,,,0.63,,,,3.0,
+43,machine,put in place,N13_toggle_1 front_screw,,,unit N13_toggle_1,,above,,,,,,,,,,0.14,,,,3.0,
+44,machine,take from the bench,unit N13_toggle_0,,,,,,,,,,,,,,,0.63,,,,3.0,
+45,machine,put in place,N13_toggle_0 front_screw,,,unit N13_toggle_0,,above,,,,,,,,,,0.14,,,,3.0,
+46,machine,lay down,Adapter insert,N13_001,1,,,,,,,,,,,,,15.40,,Machines/N13/drawings.pdf,1,5.0,
+47,machine,screw on,Master,N13_006,1,Adapter insert,,above,14 x M4x20,14,brackets 1,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,5.05,,Machines/N13/drawings.pdf,6,7.9,"parts of the machine: joints.csv, screws.csv"
+48,machine,screw on,Cassette,N13_002,1,Adapter insert,,above,12 x M4x12,12,brackets 2,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.64,,Machines/N13/drawings.pdf,3,5.2,"parts of the machine: joints.csv, screws.csv"
+49,machine,screw on,Sole plate,N13_033,1,Adapter insert,,the front,24 x M5x12,24,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,15.90,,Machines/N13/drawings.pdf,18,11.4,"parts of the machine: joints.csv, screws.csv"
+50,machine,lay down,right web,N13_004,1,,,,,,,,,,,,,0.62,,Machines/N13/drawings.pdf,5,3.0,
+51,machine,screw on,right heel,N13_003,1,right web,,the front,8 x M4x16,8,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.8,243 (medium),,,0.25,,Machines/N13/drawings.pdf,4,3.8,"a carrier or a piece of the work, on a bench of its own"
+52,machine,screw on,Index pillar,N13_026,1,Adapter insert,,above,2 x M4x20,2,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.57,,Machines/N13/drawings.pdf,15,1.7,"parts of the machine: joints.csv, screws.csv"
+53,machine,lay down,left web,N13_011,1,,,,,,,,,,,,,0.62,,Machines/N13/drawings.pdf,10,3.0,
+54,machine,screw on,left heel,N13_005,1,left web,,the front,8 x M4x16,8,brackets 6,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.8,243 (medium),,,0.25,,Machines/N13/drawings.pdf,4,3.8,"a carrier or a piece of the work, on a bench of its own"
+55,machine,lay down,Rail,N13_007,1,,,,,,,,,,,,,2.07,,Machines/N13/drawings.pdf,7,3.0,
+56,machine,screw on,Foot175,N13_009,1,Rail,,above,2 x M4x20,2,brackets 7,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.17,,Machines/N13/drawings.pdf,8,1.7,"a carrier or a piece of the work, on a bench of its own"
+57,machine,screw on,Foot-195,N13_008,1,Rail,,above,2 x M4x20,2,brackets 8,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.17,,Machines/N13/drawings.pdf,8,1.7,"a carrier or a piece of the work, on a bench of its own"
+58,machine,screw on,Anchor175,N13_015,1,Adapter insert,,above,2 x M4x20,2,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.24,,Machines/N13/drawings.pdf,12,1.7,"parts of the machine: joints.csv, screws.csv"
+59,machine,screw on,Anchor-195,N13_014,1,Adapter insert,,above,2 x M4x20,2,brackets 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.24,,Machines/N13/drawings.pdf,12,1.7,"parts of the machine: joints.csv, screws.csv"
+60,machine,lay down,Vacuum beam,N13_030,1,,,,,,,,,,,,,0.34,,Machines/N13/drawings.pdf,17,3.0,
+61,machine,screw on,Gantry wrist,PART OF ANOTHER ITEM,1,Vacuum beam,,above,2 x M4x10,2,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.18,,,,1.7,"a carrier or a piece of the work, on a bench of its own"
+62,machine,screw on,Splice,N13_010,1,Master,,above,2 x M4x12,2,brackets 12,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.19,,Machines/N13/drawings.pdf,9,1.7,"parts of the machine: joints.csv, screws.csv"
+63,machine,more screws,Master,,,Index pillar,,,4 x M4x20,4,brackets 13,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+64,machine,screw on,Cheek132,N13_017,1,Cassette,,above,2 x M2.5x12,2,brackets 14,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.08,,Machines/N13/drawings.pdf,13,2.0,"parts of the machine: joints.csv, screws.csv"
+65,machine,screw on,Cheek-140,N13_016,1,Cassette,,above,2 x M2.5x12,2,brackets 15,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.08,,Machines/N13/drawings.pdf,13,2.0,"parts of the machine: joints.csv, screws.csv"
+66,machine,screw on,Relieved blank,N13_025,1,Master,,above,1 x M3x16,1,brackets 16,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.03,,Machines/N13/drawings.pdf,14,1.4,"parts of the machine: joints.csv, screws.csv"
+67,machine,screw on,Round,N13_024,1,Master,,above,1 x M3x16,1,brackets 17,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,0.03,,Machines/N13/drawings.pdf,14,1.4,"parts of the machine: joints.csv, screws.csv"
+68,machine,more screws,Master,,,Anchor175,,,2 x M4x20,2,brackets 18,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+69,machine,more screws,Master,,,Anchor-195,,,2 x M4x20,2,brackets 19,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
+70,machine,screw on,Captive stud-195,N13_012,1,Foot-195,,above,1 x M4x10,1,brackets 20,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.02,,Machines/N13/drawings.pdf,11,1.4,"a carrier or a piece of the work, on a bench of its own"
+71,machine,screw on,Captive stud175,N13_013,1,Foot175,,above,1 x M4x10,1,brackets 21,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.02,,Machines/N13/drawings.pdf,11,1.4,"a carrier or a piece of the work, on a bench of its own"
+72,machine,screw on,Gap eye1,EX-19B-PN,0,Master,,above,1 x M4x10,1,brackets 22,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.01,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+73,machine,screw on,Gap eye0,EX-19B-PN,0,Master,,above,1 x M4x10,1,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.02,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+74,machine,screw on,Index actuator,,,Index pillar,,above,1 x M4x16,1,brackets 24,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,0.17,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+75,machine,fit after its drawing,Index pad,N13_027,1,,,,,,,,,,,,,0.16,,Machines/N13/drawings.pdf,16,3.0,
+76,machine,fit after its drawing,Cup-78,10.01.01.00159,1,,,,,,,,,,,,,0.03,,,,3.0,
+77,machine,fit after its drawing,Cup42,10.01.01.00159,1,,,,,,,,,,,,,0.03,,,,3.0,
+78,machine,fit after its drawing,Vacuum switch,DPS-301,1,,,,,,,,,,,,,0.01,,,,3.0,
+79,tools and test pieces,lay in,jig J19,Jigs_J19,1,,,,,,,,,,,,,,,Programs/jigs.pdf,19,2.0,"stays with the machine, not fastened"
+80,wiring,run and connect the wires,N13,,,,,,,,,,,,,,,,,Machines/N13/schematic.pdf,1,0,wire by wire after Machines/N13/wires.csv. Pull and prove each one

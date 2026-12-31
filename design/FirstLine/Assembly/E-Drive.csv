@@ -1,11 +1,11 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
 1,bench: sensors,sensor into its holder,holder G1-G4,G1-G4,1,holder G1-G4,,,,,,,,,,,,0.05,,../electronics/G1/holders/holders.pdf,4,3.0,"own sensor head, see its README"
-2,bench: sensors,sensor into its holder,holder I1-I2,I1-I2,1,holder I1-I2,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,,3.0,"own sensor head, see its README"
-3,bench: sensors,sensor into its holder,holder I1-I3,I1-I3,1,holder I1-I3,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,,3.0,"own sensor head, see its README"
-4,bench: sensors,sensor into its holder,holder I1-I8,I1-I8,1,holder I1-I8,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,,3.0,"own sensor head, see its README"
-5,bench: sensors,sensor into its holder,tray I1-tray-I2,I1-tray-I2,1,tray I1-tray-I2,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,,3.0,"own sensor head, see its README"
-6,bench: sensors,sensor into its holder,tray I1-tray-I3,I1-tray-I3,1,tray I1-tray-I3,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,,3.0,"own sensor head, see its README"
-7,bench: sensors,sensor into its holder,tray I1-tray-I8,I1-tray-I8,1,tray I1-tray-I8,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,,3.0,"own sensor head, see its README"
+2,bench: sensors,sensor into its holder,holder I1-I2,I1-I2,1,holder I1-I2,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,2,3.0,"own sensor head, see its README"
+3,bench: sensors,sensor into its holder,holder I1-I3,I1-I3,1,holder I1-I3,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,3,3.0,"own sensor head, see its README"
+4,bench: sensors,sensor into its holder,holder I1-I8,I1-I8,1,holder I1-I8,,,,,,,,,,,,0.05,,../electronics/I1/holders/holders.pdf,8,3.0,"own sensor head, see its README"
+5,bench: sensors,sensor into its holder,tray I1-tray-I2,I1-tray-I2,1,tray I1-tray-I2,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,1,3.0,"own sensor head, see its README"
+6,bench: sensors,sensor into its holder,tray I1-tray-I3,I1-tray-I3,1,tray I1-tray-I3,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,1,3.0,"own sensor head, see its README"
+7,bench: sensors,sensor into its holder,tray I1-tray-I8,I1-tray-I8,1,tray I1-tray-I8,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,1,3.0,"own sensor head, see its README"
 8,bench: drive Brake screw stage,lay down,rail bar of Brake screw stage,E-Drive_Y1_Brake_screw_stage_rail,1,,,,,,,,,,,,,0.08,,Stages/drives.pdf,128,3.0,"aluminium 6082, 10 threads M3 every 20 mm for the rail, first at 5.0 mm"
 9,bench: drive Brake screw stage,fit,rail of Brake screw stage,MGN9 rail 197 mm,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,197 mm
 10,bench: drive Brake screw stage,fit,carriage of Brake screw stage,MGN9C carriage,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,
@@ -17,21 +17,21 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 16,bench: drive Brake screw stage,press in,free screw bearing of Brake screw stage,606ZZ,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,4.0,6 mm journal
 17,bench: drive Brake screw stage,fit,centring ring of Brake screw stage,E-Drive_Y1_Brake_screw_stage_centring_ring,1,rail bar of Brake screw stage,,,,,,,,,,,,0.00,,Stages/drives.pdf,123,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
 18,bench: drive Brake screw stage,fit,coupling housing of Brake screw stage,E-Drive_Y1_Brake_screw_stage_coupling_housing,1,rail bar of Brake screw stage,,,,,,,,,,,,0.11,,Stages/drives.pdf,124,3.0,"aluminium 42x42x40, 4 countersunk M3x10 from inside to the bearing block, four M3x8 in deep holes to the motor, put in before the housing goes on the block, window for the coupling"
-19,bench: drive Brake screw stage,fit,motor of Brake screw stage,CS-42 (42CME06),1,rail bar of Brake screw stage,,,,,,,,,,,,,,Motors/README.md,,2.0,
+19,bench: drive Brake screw stage,fit,motor of Brake screw stage,own M42,1,rail bar of Brake screw stage,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
 20,bench: drive Brake screw stage,fit,coupling of Brake screw stage,CXJH-C-D19-d5-e5,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
 21,bench: drive Brake screw stage,fit,small part of Brake screw stage: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
 22,bench: drive Brake screw stage,fit,small part of Brake screw stage: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of Brake screw stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
 23,bench: drive Brake screw stage,screw together,small part of Brake screw stage: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive Brake screw stage,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
 24,bench: drive Brake screw stage,screw together,small part of Brake screw stage: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive Brake screw stage,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
 25,bench: drive Brake screw stage,screw together,nut of Brake screw stage,,,bench: drive Brake screw stage,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,"flange of the ball nut onto its block. Take M3x10. Where it touches the bottom of the thread, take M3x8: both are on the order"
-26,MGN9,screw together,rail bar of Brake screw stage,,,MGN9,,,10 x M3x8,10,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,3.5,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
+26,MGN9,screw together,rail bar of Brake screw stage,,,MGN9,,,10 x M3x8,10,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,3.5,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar, with screws of class 12.9"
 27,bench: drive Brake screw stage,drive complete,drive Brake screw stage,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-28,bench: unit E-Drive_R2,lay down,motor of M017 servo,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
+28,bench: unit E-Drive_R2,lay down,motor of M017 servo,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
 29,bench: unit E-Drive_R2,fit,tube,units_E-Drive_R2_tube,1,motor of M017 servo,,,,,,,,,,,,0.11,,Units/units.pdf,3,3.0,
 30,bench: unit E-Drive_R2,fit,plate,units_E-Drive_R2_plate,1,motor of M017 servo,,,,,,,,,,,,0.11,,Units/units.pdf,2,3.0,
 31,bench: unit E-Drive_R2,fit,spindle,units_E-Drive_R2_spindle,1,motor of M017 servo,,,,,,,,,,,,0.09,,Units/units.pdf,6,3.0,
 32,bench: unit E-Drive_R2,fit,sleeve 2,units_E-Drive_R2_sleeve_2,1,motor of M017 servo,,,,,,,,,,,,0.03,,Units/units.pdf,5,3.0,
-33,bench: unit E-Drive_R2,fit,home flag,units_E-Drive_R2_home_flag,1,motor of M017 servo,,,,,,,,,,,,0.01,,Units/units.pdf,,3.0,
+33,bench: unit E-Drive_R2,fit,home flag,units_E-Drive_R2_home_flag,1,motor of M017 servo,,,,,,,,,,,,0.01,,Units/units.pdf,7,3.0,
 34,bench: unit E-Drive_R2,fit,end washer,units_E-Drive_R2_end_washer,1,motor of M017 servo,,,,,,,,,,,,0.01,,Units/units.pdf,1,3.0,
 35,bench: unit E-Drive_R2,fit,sleeve 1,units_E-Drive_R2_sleeve_1,1,motor of M017 servo,,,,,,,,,,,,0.00,,Units/units.pdf,4,3.0,
 36,bench: unit E-Drive_R2,fit,"pulley S3M 60T, belt 10 mm, bore 12","pulley S3M 60T, belt 10 mm, bore 12",1,motor of M017 servo,,,,,,,,,,,,,,,,2.0,
@@ -83,7 +83,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 82,machine,screw on,Sole plate,E-Drive_026,1,Bed,,the front,12 x M5x12,12,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,6.52,,Machines/E-Drive/drawings.pdf,17,7.2,"parts of the machine: joints.csv, screws.csv"
 83,machine,screw on,Motor plug,E-Drive_015,1,Keyed pallet,,above,6 x M4x20,6,brackets 12,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,243 (medium),,,0.15,,Machines/E-Drive/drawings.pdf,9,3.1,"parts of the machine: joints.csv, screws.csv"
 84,machine,screw on,Index head,own head G1,1,Tach post,,above,1 x M4x10,1,brackets 13,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,../electronics/G1/README.md,,1.4,"parts of the machine: joints.csv, screws.csv"
-85,machine,lay down,Shield wall-143,E-Drive_022,1,,,,,,,,,,,,,1.27,,Machines/E-Drive/drawings.pdf,13,3.0,
+85,machine,lay down,Shield wall-143,E-Drive_022,1,,,,,,,,,,,,,0.61,,Machines/E-Drive/drawings.pdf,13,3.0,
 86,machine,screw on,Corner block Shield wall-143 Bed 1,E-Drive_028,1,Shield wall-143,,above,2 x M4x12,2,brackets 14,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
 87,machine,screw on,Corner block Shield wall-143 Bed 2,E-Drive_029,1,Shield wall-143,,above,2 x M4x12,2,brackets 15,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
 88,machine,screw on,Corner block Shield37 Bed 1,E-Drive_030,1,Bed,,above,2 x M4x20,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,Machines/E-Drive/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
@@ -100,18 +100,18 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 99,machine,more screws,Bed,,,Seat sensor,,,1 x M4x10,1,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
 100,machine,more screws,Bed,,,Park sensor,,,2 x M3x10,2,brackets 26,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
 101,machine,screw on,Polarizing rib,E-Drive_011,1,Motor plug,,above,2 x M2.5x16,2,brackets 27,from the front (towards +y),"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/E-Drive/drawings.pdf,6,1.0,"parts of the machine: joints.csv, screws.csv"
-102,machine,screw on,Corner block Shield wall-143 Bed 1,,,Bed,"Corner block Shield wall-143 Bed 2, Shield wall-143",above,2 x M4x20,2,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.36,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+102,machine,screw on,Corner block Shield wall-143 Bed 1,,,Bed,"Corner block Shield wall-143 Bed 2, Shield wall-143",above,2 x M4x20,2,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.70,,,,1.7,"parts of the machine: joints.csv, screws.csv"
 103,machine,more screws,Bed,,,Corner block Shield wall-143 Bed 2,,,2 x M4x20,2,brackets 29,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
 104,machine,screw on,Corner block Shield37 Bed 2,E-Drive_031,1,Bed,,above,2 x M4x20,2,brackets 30,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,Machines/E-Drive/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
 105,machine,more screws,Bed,,,Corner block Front Bed 1,,,2 x M4x20,2,brackets 31,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
 106,machine,screw on,Corner block Front Bed 2,E-Drive_033,1,Bed,,above,2 x M4x20,2,brackets 32,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,Machines/E-Drive/drawings.pdf,21,1.7,"parts of the machine: joints.csv, screws.csv"
-107,machine,screw on,Shield37,E-Drive_023,1,Corner block Shield37 Bed 1,,above,2 x M4x12,2,brackets 33,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,1.27,,Machines/E-Drive/drawings.pdf,14,1.7,"parts of the machine: joints.csv, screws.csv"
+107,machine,screw on,Shield37,E-Drive_023,1,Corner block Shield37 Bed 1,,above,2 x M4x12,2,brackets 33,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.61,,Machines/E-Drive/drawings.pdf,14,1.7,"parts of the machine: joints.csv, screws.csv"
 108,machine,more screws,Shield wall137,,,Corner block Shield wall137 Bed 2,,,2 x M4x12,2,brackets 34,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
-109,machine,screw on,Front,E-Drive_024,1,Corner block Front Bed 1,,above,2 x M4x12,2,brackets 35,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.87,,Machines/E-Drive/drawings.pdf,15,1.7,"parts of the machine: joints.csv, screws.csv"
+109,machine,screw on,Front,E-Drive_024,1,Corner block Front Bed 1,,above,2 x M4x12,2,brackets 35,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.42,,Machines/E-Drive/drawings.pdf,15,1.7,"parts of the machine: joints.csv, screws.csv"
 110,machine,more screws,Front,,,Corner block Front Bed 2,,,2 x M4x12,2,brackets 36,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
-111,machine,lay down,Lid,E-Drive_025,1,,,,,,,,,,,,,1.72,,Machines/E-Drive/drawings.pdf,16,3.0,
+111,machine,lay down,Lid,E-Drive_025,1,,,,,,,,,,,,,0.82,,Machines/E-Drive/drawings.pdf,16,3.0,
 112,machine,screw on,Corner block Lid Shield wall-143 1,E-Drive_034,1,Lid,,the front,2 x M4x12,2,brackets 37,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,22,1.7,"parts of the machine: joints.csv, screws.csv"
-113,machine,screw on,Corner block Lid Shield wall-143 1,,,Shield wall-143,Lid,above,2 x M4x12,2,brackets 38,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,1.76,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+113,machine,screw on,Corner block Lid Shield wall-143 1,,,Shield wall-143,Lid,above,2 x M4x12,2,brackets 38,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.87,,,,1.7,"parts of the machine: joints.csv, screws.csv"
 114,machine,screw on,Corner block Lid Shield wall-143 2,E-Drive_035,1,Lid,,the back,2 x M4x12,2,brackets 39,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,0.04,,Machines/E-Drive/drawings.pdf,22,1.7,"parts of the machine: joints.csv, screws.csv"
 115,machine,more screws,Shield wall-143,,,Corner block Lid Shield wall-143 2,,,2 x M4x12,2,brackets 40,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
 116,machine,more screws,Shield wall137,,,Corner block Lid Shield wall137 1,,,2 x M4x12,2,brackets 41,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.47,,,,,,,,0.7,"parts of the machine: joints.csv, screws.csv"
