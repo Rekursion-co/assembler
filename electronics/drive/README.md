@@ -12,6 +12,7 @@ One circuit and one program turn the motors M15, M20 and M36 that the first line
 | [settings.csv](settings.csv) | what the program knows of each motor and use |
 | [core/](core/src/lib.rs), [chip/](chip/src/lib.rs) | the program: logic that a computer tests, and the registers of the chip |
 | [sim.py](sim.py), [made/sim.csv](made/sim.csv) | the simulation and what it gives |
+| [inrush.py](inrush.py), [made/inrush.csv](made/inrush.csv) | what flows into the empty capacitors when a relay or an output of R1 gives a board its 24 V |
 
 ## The circuit
 
@@ -55,7 +56,7 @@ A pump or a fan learns before its pump head or wheel is on, because the shaft ha
 
 ## The simulation
 
-`python sim.py` runs the motor, the screw, the load, the magnets with noise and drift, the supply and the program: 231 runs in about 30 s. It needs Python with numpy and Node. `--check` compares with the saved table, `--test` plants 32 faults, and each has to be noticed.
+`python sim.py` runs the motor, the screw, the load, the magnets with noise and drift, the supply and the program: 233 runs in about a minute. It needs Python with numpy and Node. `--check` compares with the saved table, `--test` plants 34 faults, and each has to be noticed.
 
 | | Calculated | Needed |
 |---|---:|---:|
@@ -63,8 +64,9 @@ A pump or a fan learns before its pump head or wheel is on, because the shaft ha
 | A15L over 10 mm against 45 N | 0.03 mm | 0.1 mm |
 | Speed of the A15 and the A15L | 15 and 12 mm/s | 4.3 mm/s and more |
 | Farthest off after a cut of the supply on its way | 0.03 mm | 0.1 mm |
-| Two on one fuse of R1: A15 with 10 N each, A15L with 15 N each | 0.66 and 0.66 A | 0.75 A |
-| Two on one fuse with all their force: A15L with 45 N each | 2.97 A, over in 0.6 of the time that the fuse lasts | before it opens |
+| Two on one fuse of R1: A15 with 30 N each, A15L with 45 N each | 1.62 and 1.75 A | 1.94 A, a tenth below what the fuse holds for ever |
+| The same with a poor grease (friction 0.20): A15 with 35 N each, A15L with 45 N each | 2.80 and 2.43 A for 2 s and 0.9 s | the fuse lasts longer than 99 s |
+| 1.15 times the largest load of the line at friction 0.20: A15 with 40.3 N, A15L with 51.8 N | they do the whole stroke with 8 and 12 mm/s | 4 mm/s |
 | Gripper: force of each finger | 8.7 N | 6 N |
 | Gripper: time to shut on a lead, on nothing | 0.39 and 0.44 s | 0.5 s |
 | Vacuum pump: starts, current from the 24 V | 24 of 24, 0.66 A | all, 1.2 A |
@@ -80,12 +82,30 @@ A small motor needs its current for force, not for speed: nearly all of it becom
 
 | Load of each | A15, friction 0.10 | 0.15 | 0.20 | A15L, friction 0.10 | 0.15 | 0.20 |
 |---:|---:|---:|---:|---:|---:|---:|
-| 10 N | 0.51 A | 0.65 A | 0.83 A | 0.36 A | 0.45 A | 0.55 A |
-| 20 N | 1.01 A | 1.47 A | 2.03 A | 0.66 A | 0.91 A | 1.22 A |
-| 30 N | 1.73 A | 2.61 A | it stops | 1.06 A | 1.57 A | 2.21 A |
-| 45 N | | | | 1.87 A | 2.97 A | it stops |
+| 10 N | 0.42 A | 0.51 A | 0.60 A | 0.32 A | 0.38 A | 0.43 A |
+| 20 N | 0.73 A | 0.97 A | 1.26 A | 0.51 A | 0.65 A | 0.82 A |
+| 30 N | 1.14 A | 1.62 A | 2.20 A | 0.75 A | 1.02 A | 1.35 A |
+| 35 N | 1.38 A | 2.01 A | 2.80 A | | | |
+| 41 N | 1.71 A | 2.56 A | 3.20 A, slowly | | | |
+| 45 N | | | | 1.21 A | 1.75 A | 2.43 A |
+| 52 N | | | | 1.47 A | 2.18 A | 3.06 A |
+| 57 N | | | | 1.67 A | 2.51 A | 3.18 A, slowly |
 
-The fuse holds 0.83 A for ever at 50 °C. By the curve of its data sheet it lasts longer than 99 s with 1.3 A, 45 s with 1.5 A and 1.5 s with 3 A. An A15L pushes with all its force over a short way only, and one that is blocked lets go after 0.3 s and waits for 9 s. **Two A15L that press for longer than a second at the same time can open the fuse.** Grease of the screw decides: at friction 0.20 the A15L ends at 39 N and the A15 at 25 N.
+**The screw is an M2 x 0.4 and not an M3 x 0.5**, because friction takes three quarters of the torque and grows with the diameter. The thinner one needs half the current for the same force. With friction 0.20 the A15 pushes 41 N and the A15L 57 N; with the M3 they ended at 25 and 39 N. The largest loads of the line are 35 N (N10/Z7, two side by side) and 45 N (squeegee N16/F8).
+
+**The fuse behind the 12 V of R1 holds 2.15 A for ever at 50 °C** ([catalogue](../R1/catalogue.csv), kind PTC2) and lasts longer than 99 s with 4.1 A. The converter gives 3.5 A. Both squeegees of N16 press at the same time: 2.43 A with a poor grease, 1.75 A as a rule, and each of them has a fuse of its own. An actuator that is blocked takes 1.8 A, lets go after 0.3 s and waits for 7 s.
+
+### Empty capacitors
+
+An M36 has six capacitors of 10 µF, an M20G has three. The first contact is nearly a short circuit: 38 A at a relay for about 50 µs, which welds small contacts in time, and an output of R1 lets go 18 times before the board has its voltage. So the M36 has a transistor behind its diode that opens within 50 ms, and one wire of the M20G has a resistor of 10 Ω.
+
+| | Without | With |
+|---|---:|---:|
+| M36 at a relay, highest current | 38 A | 1.8 A |
+| M36 at an output of R1 | it lets go 18 times | it never does |
+| M20G at an output of R1 | it lets go 9 times | it never does, 2.4 A |
+
+**Leave an M36 without 24 V for half a second before it gets them again.** A contact that bounces does no harm. After 0.05 s its transistor is still open and its capacitors are empty: 31 A. After 0.5 s it is 3.7 A, after 2 s 1.6 A.
 
 ### The label roller
 
@@ -93,14 +113,15 @@ Each pulse adds one length to the goal and not to the place where the last label
 
 ### Which turn is it after power on?
 
-The screw M3 x 0.5 turns 60 times for 30 mm, and the magnet on the shaft looks the same in each turn. The board knows the turn in two ways: it wrote the place down when the supply went away, and four Hall sensors along the rod see two magnets on the nut. Calculated over 3,600 places each:
+The screw M2 x 0.4 turns 75 times for 30 mm, and the magnet on the shaft looks the same in each turn. The board knows the turn in two ways: it wrote the place down when the supply went away, and four Hall sensors along the rod see two magnets on the nut. Calculated over 3,600 places each:
 
 | | Place was kept | Kept place is lost |
 |---|---|---|
 | Sensors as on the bench | none wrong | none wrong |
-| Sensors 40 K warmer than on the bench | none wrong | 1 in 3,600 wrong by one turn, 0.5 mm |
+| Sensors 40 K warmer than on the bench | none wrong | none wrong |
+| Sensors 80 K warmer | none wrong in the A15, 2 in 1,200 in the A15L | 1 in 3,600 wrong by one turn, 0.4 mm, and 3 in 1,200 |
 
-Without the kept place about a fifth of the places look like two turns. Then the board is not sure, takes the likelier one and looks again after half a millimetre of way.
+Without the kept place a third of the places look like two turns (two fifths in the A15L). Then the board is not sure, takes the likelier one and looks again after half a millimetre of way.
 
 ## Why the suction tip keeps its bought motor
 

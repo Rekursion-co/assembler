@@ -16,5 +16,5 @@ J17,3025WVS-2x06DP,51.8,-41.0,180,23.45,11.26,12.0,2.805,505,1,L6,16,"assumed: l
 J18,3025WVS-2x06DP,25.2,-41.0,180,23.45,11.26,12.0,2.805,505,1,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
 J19,3025WVS-2x06DP,-1.4,-41.0,180,23.45,11.26,12.0,2.805,505,1,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
 U18,STM32G070CBT6,8.0,-6.5,90,9.0,9.0,1.6,0.17,505,1,P1,11,our own insert for the pocket plate: pin 1 at -x +y
-L1,FXL0630-220-M,-34.6,11.2,0,7.1,6.6,3.0,1.018,505,2,L2,12,ends across the tape: data sheet page 107. Has no right way round
+L1,FXL0630-100-M,-34.6,11.2,0,7.1,6.6,3.0,0.95,505,2,L2,12,ends across the tape: data sheet page 107. Has no right way round
 J1,3025WVS-2x02DP,-62.4,53.5,0,11.45,11.26,12.0,1.0,505,2,L4,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"

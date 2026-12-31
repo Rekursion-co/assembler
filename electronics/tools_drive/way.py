@@ -112,11 +112,11 @@ def way(u, net, start, ends, amp):
     return 1000 * abs(mean(start) - mean(ends)), spot.max(), (round((i + k / 2) * STEP, 1), round((j + k / 2) * STEP, 1))
 
 
-def check(u, amp):
-    """Supply from the diode to the three bridges, and back from the shunts to the wire."""
+def check(u, amp, begin=('D1.1',)):
+    """Supply from the diode (or the transistor behind it) to the three bridges, and back from the shunts to the wire."""
     bad, table = [], []
     ground = [n for n, m, q, _ in u.pads() if n[0] == 'W' and m == 'GND' and q == 0][:1]
-    for net, start, ends in (('VM', ['D1.1'], ['Q1.3', 'Q2.3', 'Q3.3']), ('GND', ['R1.2', 'R2.2', 'Q3.1'], ground)):
+    for net, start, ends in (('VM', list(begin), ['Q1.3', 'Q2.3', 'Q3.3']), ('GND', ['R1.2', 'R2.2', 'Q3.1'], ground)):
         got = way(u, net, start, ends, amp)
         ok = got is not None and got[0] <= DROP and got[1] <= HOT
         text = f'{got[0]:.1f} mV, hottest mm2 {got[1]:.2f} mW at {got[2][0]:g}/{got[2][1]:g}' if got else 'the areas do not hang together'

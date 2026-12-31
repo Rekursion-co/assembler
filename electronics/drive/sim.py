@@ -20,9 +20,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 WARM = 45.0  # degrees around the motor inside a machine, assumed
 TOP = 110.0  # degrees that a winding may have for ever. Its wire is made for 155
 CASE = {'A15': (18.0, 8.0), 'A15L': (15.0, 6.0), 'M36': (12.0, 3.0), 'M20': (28.0, 8.0)}  # K for 1 W: case to air (10 W/m2K on its skin), winding to case. Assumed
-# Fuse F1 to F9 of R1, SMD1812B110TF/33: what it holds at 50 degrees, and A -> s until it opens at 23 degrees, read off curve I of the data sheet (10-Aug-17, page 6, the faster one of the two lines H and I). At 50 degrees its currents are taken smaller, as what it holds: 0.83 against 1.10 A
-HOLDS = 0.83
-OPENS = [(a * HOLDS / 1.10, s) for a, s in ((1.80, 98.9), (1.97, 42.0), (3.0, 4.29), (4.05, 1.32), (10.1, 0.119))]
+# Fuse behind the 12 V of R1 (kind PTC2, groups V12A and V12B), SMD1812P260TF/16: what it holds at 50 degrees, and A -> s until it opens at 23 degrees, read off curve E of the data sheet (22-Jun-17 rev R, page 7). At 50 degrees its currents are taken smaller, as what it holds
+HOLDS = 2.15
+OPENS = [(a * HOLDS / 2.60, s) for a, s in ((5.0, 100), (7.0, 3.3), (8.0, 2.4), (10.0, 1.25), (20.0, 0.2))]
+SMALL = [(a * 0.83 / 1.10, s) for a, s in ((1.80, 98.9), (1.97, 42.0), (3.0, 4.29), (4.05, 1.32), (10.1, 0.119))]  # SMD1812B110TF/33 of the 24 V groups, holds 0.83 A: only for --test
 
 
 def lasts(amps):
@@ -45,9 +46,13 @@ SET = settings()
 MOT = M.motors()
 
 
-def screw(mu, newton):
-    """M3 x 0.5: Nm at the shaft that the load alone gives, and Nm of friction. Flank 60 degrees, middle of the thread 2.675 mm. The bearing adds 0.5 mNm."""
-    r, slope, rub = 1.3375e-3, math.atan(0.5 / (math.pi * 2.675)), math.atan(mu / math.cos(math.radians(30)))
+THREAD = {'a15': (2.0, 0.4), 'a15l': (2.0, 0.4)}  # mm: diameter and pitch of the screw, actuator() in design/src/ownparts.py
+
+
+def screw(mu, newton, d=2.0, pitch=0.4):
+    """Nm at the shaft that the load alone gives, and Nm of friction. Flank 60 degrees. The bearing adds 0.5 mNm."""
+    middle = d - 0.6495 * pitch
+    r, slope, rub = middle / 2000, math.atan(pitch / (math.pi * middle)), math.atan(mu / math.cos(math.radians(30)))
     up, down = newton * r * math.tan(slope + rub), newton * r * math.tan(rub - slope)
     return (up - down) / 2, (up + down) / 2 + 5e-4
 
@@ -59,8 +64,8 @@ def plant(name, newton=0.0, at=0.0, mu=0.15, **more):
     h, _ = M.halls(q['motor'])
     v = dict(R=m['R'] * 1.15, L=m['L'], psi=m['psi'] * 0.95, pp=m['pp'], J=m['J'], a1=h[0], a2=h[1], b1=h[2], b2=h[3], ha0=12, hb0=-9, second=6, V=24.0)
     if q['rods']:
-        push, fric = screw(mu, newton)
-        lead = q['lead_um'] / 1000
+        push, fric = screw(mu, newton, *THREAD[name])
+        lead = THREAD[name][1]
         v |= dict(V=12.0, lead=lead, push=push, fric=fric + 1e-3, low=-0.25, high=q['stroke_um'] / 1000 + 0.25, J=m['J'] + 2e-8, rests=0.05, theta=2 * math.pi * at / lead, rods_=q['rods'], rod0=33.75 if name == 'a15' else 13.75)
     elif name == 'a15g':  # 0 is where the rubber of both fingers meets, the jaws can close 0.8 further
         v |= dict(lead=q['lead_um'] / 1000, fric=1.5e-3, low=-0.8, high=6.2, touch=0.0, J=m['J'] + 2e-8, theta=2 * math.pi * at / 0.5)
@@ -98,9 +103,13 @@ def cases():
     mark = lambda ms: (ms, 'mark', 0)  # noqa: E731
     on = lambda ms, mA: (ms, 'ua', round(mA * 1000))  # noqa: E731
     # ---- actuators: whole stroke and back against the load, from twelve places
-    # ---- two actuators on one fuse of R1: the load that they may move for ever, and the heaviest pair of the line
-    for kind, newton, rule in (('a15', 10.0, 'holds'), ('a15', 20.0, 'lasts'), ('a15l', 15.0, 'holds'), ('a15l', 45.0, 'lasts')):
-        add('pair', f'{kind} with {newton:g} N', kind, 2700, [on(150, 20), mark(2690)], plant=plant(kind, newton, 0.0), rule=rule)
+    # ---- two actuators on one fuse of R1: the load that they may move for ever, and the heaviest pair of the line with a poor grease
+    for kind, newton, mu, rule in (('a15', 30.0, 0.15, 'holds'), ('a15', 35.0, 0.20, 'lasts'), ('a15l', 45.0, 0.15, 'holds'), ('a15l', 45.0, 0.20, 'lasts')):
+        add('pair', f'{kind} with {newton:g} N, friction {mu:.2f}', kind, 2900, [on(150, 20), mark(2890)], plant=plant(kind, newton, 0.0, mu), rule=rule)
+    # ---- 1.15 times the largest load of the line at friction 0.20
+    for kind, newton in (('a15', 40.3), ('a15l', 51.8)):
+        S = SET[kind]['stroke_um'] / 1000
+        add('strong', f'{kind} {newton:g} N', kind, 10000, [on(150, 20), mark(9990)], plant=plant(kind, newton, 0.0, 0.20), goal=[S])
     for kind, newton in (('a15', 30.0), ('a15l', 45.0)):
         S = SET[kind]['stroke_um'] / 1000
         for i in range(12):
@@ -215,17 +224,20 @@ def judge(todo, benches, got):
             mm('farthest from the place wanted, whole stroke out and back against the load', 0.1)
             say(group, f'{name}: speed of the whole stroke, with start and end', min(SET[name]['stroke_um'] / (r['marks'][1]['went'] - 2701) for _, r in L), 'mm/s', low=9.0 if name == 'a15l' else 14.0)
             say(group, f'{name}: place back against the place of the rod', max(abs(m['out'] - m['x']) for _, r in L for m in r['marks']), 'mm', high=0.1)
-            say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=1.55 if name == 'a15l' else 1.4)
+            say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=1.2)
             say(group, f'{name}: highest voltage when it stops', max(r['over'] for _, r in L), 'V', high=20)
             say(group, f'{name}: heat of the winding for one stroke out and back', max(r['heat'] for _, r in L), 'J')
         elif group == 'pair':
             for c, r in L:
                 both, on = 2 * r['supply_max'], (r['marks'][-1]['went'] - orders(c)) / 1000
                 if c['rule'] == 'holds':
-                    say(group, f"two {c['name']} each on one fuse of R1 while they move", both, 'A', high=0.75)
+                    say(group, f"two {c['name']} each on one fuse of R1 while they move", both, 'A', high=0.9 * HOLDS)
                 else:
                     say(group, f"two {c['name']} each on one fuse of R1 while they move", both, 'A')
                     say(group, f"two {c['name']} each: seconds of the whole stroke for those that the fuse lasts at 50 degrees", on / (lasts(both) or 99), '', high=0.75)
+        elif group == 'strong':
+            mm('farthest from the place wanted, 1.15 times the largest load of the line at friction 0.20', 0.1)
+            say(group, f'{name}: speed of the whole stroke with it', min(SET[name]['stroke_um'] / (r['marks'][0]['went'] - 150) for _, r in L), 'mm/s', low=4.0)
         elif group == 'steps':
             mm('farthest from the place wanted, steps of 0.4 and 2 % from both sides, sensors 40 K warmer', 0.1)
         elif group == 'cut':
@@ -252,7 +264,7 @@ def judge(todo, benches, got):
                 watt = f['heat'] / ((f['ms'] - begin + f['timer']) / 1000) if f else r['heat'] / ((c['ms'] - begin) / 1000)
                 say(group, f"{c['name']}: winding after hours, tries and pauses go on", WARM + watt * (shell + inside), 'degrees C', high=TOP)
                 say(group, f"{c['name']}: heat of the winding, mean of hours", watt, 'W')
-                say(group, f"{c['name']}: current from the supply, mean of 20 ms", r['supply_max'], 'A', high=1.55 if 'a15' in name else 2.2)
+                say(group, f"{c['name']}: current from the supply, mean of 20 ms", r['supply_max'], 'A', high=1.85 if 'a15' in name else 2.0)
                 if name in ('a15', 'a15l') and f:  # the fuse of R1 feeds two. In the pause it cools down
                     both, on = 2 * r['supply_max'], (f['ms'] - begin) / 1000
                     say(group, f"{c['name']}, two on one fuse: seconds until they let go for those that the fuse lasts at 50 degrees", on / (lasts(both) or 99), '', high=0.33)
@@ -301,7 +313,7 @@ def judge(todo, benches, got):
             if group == 'start':
                 watt = max((r['marks'][1]['heat'] - r['marks'][0]['heat']) / 0.5 for _, r in L)
                 say(group, f'{name}: winding when it runs for ever at this load', WARM + watt * (shell + inside), 'degrees C', high=TOP)
-                say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=2.2 if SET[name]['run_wire'] else 1.2)
+                say(group, f'{name}: current from the supply, mean of 20 ms', max(r['supply_max'] for _, r in L), 'A', high=2.0 if SET[name]['run_wire'] else 1.2)
         elif group == 'rush':
             say(group, f'{name}: current from the supply when the program asks for the speed at once', max(r['supply_max'] for _, r in L), 'A', high=1.5)
         elif group == 'open':
@@ -368,11 +380,13 @@ FAULTS = [
     ('setting: roller of 9.5 mm instead of 9.4', 'label', setting('m20f', lead_um=29845)),
     ('setting: two pairs of poles instead of four', 'start', setting('m36', pp=2)),
     ('setting: rests 0.3 mm beside the place', 'stroke', setting('a15', near_um=300)),
-    ('setting: pitch of the screw 0.45 instead of 0.5', 'stroke', setting('a15', lead_um=450)),
+    ('setting: pitch of the screw 0.36 instead of 0.4', 'stroke', setting('a15', lead_um=360)),
     ('setting: works down to 5 V', 'weak', setting('a15', v_min_mV=5000)),
     ('setting: gain of the current loop ten times too high', 'stroke', setting('a15', kp_i=590, ki_i=720)),
     ('screw runs dry, friction 0.35', 'stroke', screws(0.35, 45.0)),
     ('load twice as high', 'stroke', screws(0.15, 90.0)),
+    ('currents of the screw M3 x 0.5', 'strong', setting('a15', i_max_mA=2600)),
+    ('the small fuse of the 24 V groups behind the 12 V', 'pair', lambda C, B, F: globals().update(HOLDS=0.83, OPENS=SMALL)),
     ('screw as slippery as a ball screw, friction 0.02', 'hold', screws(0.02, 45.0)),
     ('fan twice as heavy to turn as the motor can', 'start', machine(fan=0.3 / 520**2)),
     ('capacitors of the supply lost nine tenths', 'cut', machine(store=2e-6)),
@@ -407,6 +421,7 @@ def for_the_chip():
 
 def main():
     if '--test' in sys.argv:
+        fuse = HOLDS, OPENS
         missed, only = 0, sys.argv[sys.argv.index('--test') + 1 :]
         for name, group, change in [f for f in FAULTS if not only or any(w in f[0] for w in only)]:
             C, B = [c for c in cases() if c['group'] == group], bench()
@@ -415,6 +430,7 @@ def main():
                 B = [b for b in B if b['name'] in {c['uses'] for c in C}]
             change(C, B, None)
             red = [r[1] for r in judge(C, B, run(C, B)) if r[0] == group and r[-1] == 'no']
+            globals().update(HOLDS=fuse[0], OPENS=fuse[1])
             missed += not red
             print(f"{'found' if red else 'MISSED'}  {name}: {red[0] if red else ''}", flush=True)
         print(f'{missed} planted faults missed')

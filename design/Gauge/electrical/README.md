@@ -2,14 +2,14 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-71 devices, 324 wires, 12 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+71 devices, 323 wires, 12 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
 | FB41 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L3 | 1.16 | 0.56 | C10 | R4 | 1.5 mm², 0.8 m | none, stays on in a stop |
-| FB42 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L3 | 0.58 | 0.47 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
+| FB42 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L3 | 0.58 | 0.5 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
 | FB43 | UHP-500-48: step motors, goes off in a stop | L3 | 2.29 | 0.47 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
 
 In front of them stands FB40, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.

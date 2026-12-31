@@ -18,7 +18,7 @@ pub const FULL: i32 = 1000;
 const KP: i32 = 33_400;
 const KI: i32 = 1_669;
 /// Turns of the longest screw, with one more at each end.
-pub const TURNS: usize = 72;
+pub const TURNS: usize = 84;
 
 /// What a board drives. The lines come from settings.csv, written by `python ../sim.py`.
 #[derive(Clone, Copy, Debug)]

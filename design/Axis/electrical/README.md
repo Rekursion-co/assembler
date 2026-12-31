@@ -9,7 +9,7 @@
 | circuit | what | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|
 | FB71 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on | 0.58 | 0.2 | C10 | R7 | 1.5 mm², 0.8 m | none, stays on in a stop |
-| FB72 | NDR-120-24: brakes, valves and small motors, goes off in a stop | 0.58 | 0.21 | C10 | R7 | 1.5 mm², 0.8 m | K71 and K72 in series |
+| FB72 | NDR-120-24: brakes, valves and small motors, goes off in a stop | 0.58 | 0.18 | C10 | R7 | 1.5 mm², 0.8 m | K71 and K72 in series |
 | FB73 | UHP-500-48: step motors, goes off in a stop | 2.29 | 0.71 | C10 | R7 | 1.5 mm², 0.8 m | K71 and K72 in series |
 
 In front of them stands FB70, C16. Everything is 230 V, 50 Hz, in the [axis cabinet](../../Electrical/AxisCabinet). Residual devices: 30 mA, type A.

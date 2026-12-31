@@ -9,7 +9,7 @@
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
 | FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on. Also 2 temperature controllers over the fuse F4 | L2 | 0.63 | 0.49 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
-| FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 1.03 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
+| FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 1.0 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.45 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 2.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
 | FB15 | servo drive of Air pump motor | L2 | 2.4 | 1.63 | C16 | R1 | 2.5 mm², 5.2 m | K11 and K12 in series |
@@ -23,7 +23,7 @@ In front of them stands FB10, C16. Everything is 230 V, 50 Hz, in the [cells cab
 
 ## Cabinet
 
-Cell cabinet: 63 W of heat, 32.9 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+Cell cabinet: 65 W of heat, 33.0 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
 
 Openings in the door of the bought cabinet, seen from outside, mm from its lower left corner:
 
@@ -34,7 +34,7 @@ Openings in the door of the bought cabinet, seen from outside, mm from its lower
 
 Nobody sells it with these openings, so the workshop cuts them: take the door off, put tape on it, mark both openings and the eight holes, drill the corners, cut with a jigsaw and break the edges. Paint them. Look first that no stiffener and no lock stands behind them: no data sheet shows the inside of the door. Then the cabinet is no longer IP66. The grilles keep every straight wire out, but not water from a hose.
 
-These found no room there and stand in the cells cabinet: Filter fan drive, G1, G2, G3, G4, Heater contactor 1, Heater contactor 2, KB, M1, M10, M2, M3, M4, M8, M9, Oven heater relay, Press heater relay, Q2, Wire brake drive.
+These found no room there and stand in the cells cabinet: Filter fan drive, G1, G2, G3, G4, Heater contactor 1, Heater contactor 2, KB, M1, M10, M2, M3, M4, M8, M9, Oven heater relay, Press heater relay, Q2.
 
 ## Safety circuit
 
