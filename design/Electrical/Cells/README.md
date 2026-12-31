@@ -51,7 +51,7 @@ Which number belongs to which side is a proposal, in the order front, back, left
 |---|---|---|---|---|
 | cells cabinet | 435 | 2 | 39.2 | 45 |
 | Motors: Cell cabinet | 63 | 1 | 32.9 | 45 |
-| Mill: Cabinet | 232 | 1 | 40.1 | 45 |
+| Mill: Cabinet | 232 | 1 | 41.3 | 45 |
 | Lathe: Cabinet | 66 | 1 | 33.1 | 45 |
 | Gauge: Control box | 3 | 0 | 33.9 | 45 |
 
@@ -67,8 +67,8 @@ The air leaves above the fans, at the same x and at y 1065 mm: openings of 125 x
 | Motors | 3,427 | 1,528 | 1,899 |
 | Mill | 2,326 | 1,554 | 772 |
 | Lathe | 2,120 | 1,438 | 682 |
-| Gauge | 1,529 | 631 | 898 |
+| Gauge | 1,525 | 631 | 894 |
 | all four | 4,484 | 0 | 4,484 |
-| **sum** | **13,886** | 5,151 | **8,735** |
+| **sum** | **13,881** | 5,151 | **8,730** |
 
 [buying.csv](buying.csv) has every line. 19 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

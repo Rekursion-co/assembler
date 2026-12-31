@@ -20,7 +20,7 @@ In front of them stands FB20, C16. Everything is 230 V, 50 Hz, in the [cells cab
 
 ## Cabinet
 
-Cabinet: 232 W of heat, 40.1 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+Cabinet: 232 W of heat, 41.3 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
 
 Openings in the narrow end of the cabinet, behind the door in the back wall of the cell, seen from outside, mm from its lower left corner with the lid closed:
 

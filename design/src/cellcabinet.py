@@ -249,6 +249,9 @@ def arrange(cells, front, set_=cellsets.CELLS):
                 continue
             if near == 'front':
                 near = front[c]
+            if near == CF:  # beside the residual current breakers, Control/air.csv
+                at[n] = CF
+                continue
             p = (cell.place(d['part']) if d['part'] else None) or cell.place(near)
             if p is None:
                 raise SystemExit(f'{c}: "{n}" stands near "{near}", and data/shapes.csv has no such part')

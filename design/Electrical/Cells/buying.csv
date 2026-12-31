@@ -233,7 +233,6 @@ Gauge,supply 24 V 240 W,NDR-240-24,1,pieces,55.50,55.5,exact,for one piece. http
 Gauge,supply 48 V 500 W,UHP-500-48,1,pieces,93.89,93.89,exact,"design/Mill/inputs/more.csv. https://www.masterelectronics.com/en/mean-well/uhp50048-50057318.html read in a search result, seen 28 December 2026",
 Gauge,valve 24 V 5 mm hose,V114-5G,2,pieces,31.29,62.58,exact,"design/inputs/prices.csv, valve 24 V. The gauge cell has two of another make in inputs/more.csv",
 Gauge,small drive resistor 249 ohm,MRS25000C2490FCT00,2,pieces,0.2,0.4,guess,"0.6 W, 1 %. The drive BLD70B takes 0 to 5 V as its speed, so 249 ohm and not 500. The number follows the pattern of the maker, its page was not opened",turns the 0 to 20 mA of the module into 0 to 5 V
-Gauge,cable 1 x 0.34 mm2,cable 1 x 0.34 mm2,9.9,m,0.42,4.16,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 1 x 0.5 mm2,cable 1 x 0.5 mm2,13.6,m,0.47,6.41,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 4 x 0.14 mm2,cable 4 x 0.14 mm2,3.4,m,0.5,1.71,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 2 x 0.34 mm2,cable 2 x 0.34 mm2,48.2,m,0.54,26.02,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
@@ -277,7 +276,7 @@ all four,supply 24 V 240 W,NDR-240-24,1,pieces,55.50,55.5,exact,for one piece. h
 all four,own exhaust filter V120,Motors/made/V120.pdf,2,pieces,2.95,5.9,made,"material of our own exhaust filter, column all of design/Motors/made/cost.csv. No wires",above the fans in the same door
 all four,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",R0 of the supply G0
 all four,breaker 1P+N,MX9MN1,22,pieces,5.76,126.72,exact,"design/data/cost_lines.csv, 18 mm wide as in the cabinet. https://www.sparkydirect.com.au/p/clipsal-mx9mn110-max9-10a-mcb-6ka-1p-n-c-curve seen 31 December 2026",one for each circuit and one in front of each cell
-all four,terminal,"terminal 2.5 mm2, two wires",367,pieces,0.6,220.2,guess,not looked up,
+all four,terminal,"terminal 2.5 mm2, two wires",366,pieces,0.6,219.6,guess,not looked up,
 all four,fuse terminal,terminal for a blade fuse with its fuse,55,pieces,5,275.0,guess,not looked up,
 all four,fuse terminal 230 V,"3046032, UT 4-HESI (5X20)",1,pieces,7.87,7.87,similar,"for a glass fuse 5 x 20 mm, with a slow fuse of 1 A, US$0.50 guessed. The terminal: average of US$7.37 at https://thepartsdirect.com/part/ut4hesi5x20~phoenixcontact read in a search result, seen 29 December 2026",
 all four,earth bar 24 screws,NB-24,2,pieces,11.63,23.26,exact,design/data/cost_lines.csv,
