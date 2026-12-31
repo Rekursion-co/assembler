@@ -35,6 +35,9 @@ STRING = 1.0
 AT = -100.0, 642.0 - YS  # axis of the upright driver over the tray, from its middle and from its end at the lift
 DOWN = 32.0  # so far the upright driver goes down: then the lever turns below all other tools
 LEVEL = TIP + 15.6 - DOWN + 1.5 - PALLET  # lower face of the lever on the holder of the upright driver
+WAIST = 50.0, 25.0  # on the lying driver a cable of the upright one hangs over the lever, so its upper edge is lower so far to both sides of the axis
+FOOT = 33.0, 26.0  # and the lower edge loses so much, half its width and its depth, that the lever still balances on its axis
+HOLE = 60.0, -10.0, 20.0  # place and radius of the holes that make it light
 ROLL = 12.0  # from the axis of the roll to the middle of the string
 END = 43.0  # from the axis to where the lever lies on its rest
 
@@ -47,6 +50,26 @@ def grooved(axis, a, b, z0, z1, r, half=0.75):
         rod(axis, a, b, low, mid - half, mid + half),
         rod(axis, a, b, low + DEEP, mid + half, z1),
     ]
+
+
+def plate(step=0.5):
+    """Area of the lever in mm2, and how far it is out of balance about its axis in Nm, with its cap and two screws, while it is lifted by lift_deg."""
+    r, n, area, off = R + DEEP - STRING / 2, 0, 0.0, 0.0
+    for i in range(int(2 * r / step)):
+        for j in range(int(2 * HALF / step)):
+            u, v = -r + (i + 0.5) * step, -HALF + (j + 0.5) * step
+            if not (
+                u * u + v * v > r * r
+                or u * u + v * v < 6.5**2
+                or abs(u) < 17 and v > 0
+                or abs(u) < WAIST[0] and v > WAIST[1]
+                or abs(u) < FOOT[0] and v < -HALF + FOOT[1]
+                or (abs(u) - HOLE[0]) ** 2 + (v - HOLE[1]) ** 2 < HOLE[2] ** 2
+            ):
+                area, off = area + step**2, off + v * step**2
+    cap = 32 * 12.7 * 6.65 - 2 / 3 * 6.5**3  # its half of the bore is missing
+    kgmm = (off + cap) * THICK * 2.7e-6 + 2 * 0.0026 * 6
+    return area, kgmm * G / 1000 * math.sin(math.radians(V['lift_deg']))
 
 
 def build():
@@ -66,16 +89,12 @@ def build():
         bore,
         box(x - 17, x + 17, y, y + HALF + 1, LEVEL - 1, LEVEL + THICK + 1),
     ]  # open towards one edge for the cap
-    cut += [rod('z', x + d * 58, y, 25, LEVEL - 1, LEVEL + THICK + 1) for d in (-1, 1)]
+    lies = LEVEL - 1, LEVEL + THICK + 1
+    cut += [box(x - WAIST[0], x + WAIST[0], y + WAIST[1], y + HALF + 1, *lies), box(x - FOOT[0], x + FOOT[0], y - HALF - 1, y - HALF + FOOT[1], *lies)]  # fmt: skip
+    cut += [rod('z', x + d * HOLE[0], y + HOLE[1], HOLE[2], *lies) for d in (-1, 1)]
     a = math.radians(156)
     cut += [rod('z', x + (R - 8) * math.cos(a), y + (R - 8) * math.sin(a), 1, LEVEL - 1, LEVEL + THICK + 1)]
-    r = R + DEEP - STRING / 2
-    area = (
-        2 * (HALF * math.sqrt(r * r - HALF**2) + r * r * math.asin(HALF / r))
-        - math.pi * (2 * 25**2 + 6.5**2)
-        - 34 * HALF
-        + math.pi * 6.5**2 / 2
-    )
+    area, _ = plate()
     lever = c.add(
         'Bit lever',
         g,
@@ -271,11 +290,13 @@ HANG = V['hang_mm']  # lower face of a weight while its lever lies on its rest
 
 def band(axis, a, b, z0, z1, turn=0.0):
     """The lever as strips, in the frame of the cell. axis z: on the upright driver, y: on the lying one."""
-    r, out, n = R + DEEP - STRING / 2, [], 23
-    for i in range(n):
-        u0, u1 = -HALF + 2 * HALF * i / n, -HALF + 2 * HALF * (i + 1) / n
-        x = math.sqrt(r * r - min(abs(u0), abs(u1)) ** 2)
-        for x0, x1 in ((-x, -7), (7, x)) if abs(u0 + u1) < 16 else ((-x, x),):
+    r, out = R + DEEP - STRING / 2, []
+    low, high = -HALF + FOOT[1], WAIST[1]
+    edges = sorted({-HALF, *(-HALF + 4 * i for i in range(24)), -8.0, 8.0, low, high})
+    for u0, u1 in zip(edges, edges[1:]):
+        x, mid = math.sqrt(r * r - min(abs(u0), abs(u1), 0 if u0 * u1 < 0 else r) ** 2), (u0 + u1) / 2
+        gap = WAIST[0] if mid > high else FOOT[0] if mid < low else 7 if abs(mid) < 8 else 0
+        for x0, x1 in ((-x, -gap), (gap, x)) if gap else ((-x, x),):
             out.append(
                 pr.box(a + x0, a + x1, b + u0, b + u1, z0, z1)
                 if axis == 'z'
@@ -363,7 +384,17 @@ HELD = {False: ('Upright bit holder',), True: ('Side bit holder',)}  # the lever
 
 def test():
     """A lever that turns the wrong way has to meet its rest, one that turns too far the roll or the weight."""
+    global FOOT, WAIST
     seen = []
+    foot, FOOT = FOOT, (FOOT[0], 10.0)
+    seen.append(bool(tilted()))
+    FOOT = foot
+    print('noticed' if seen[-1] else 'MISSED ', 'its lower edge is cut by 10 mm only, so it is out of balance')
+    waist, WAIST = WAIST, (WAIST[0], HALF)
+    found = played(-V['free_deg'], True)
+    seen.append(any('Loop' in h for h in found))
+    WAIST = waist
+    print('noticed' if seen[-1] else 'MISSED ', 'no room for the cable over the lever', found[:1])
     for side in (False, True):
         for name, d in (('turned 3 degrees the wrong way', 3.0), ('turned by 60 degrees', -60.0)):
             found = played(d, side)
@@ -379,6 +410,17 @@ def test():
         )
     print(f'planted faults noticed: {sum(seen)} of {len(seen)}')
     return not all(seen)
+
+
+def tilted():
+    """The lever may add a thousandth of the smaller torque that it shows, as much as an error of 0.1 mm of its length."""
+    off, most = plate()[1], small_torque() / 1000
+    return [f'the big lever is out of balance by {off:.4f} Nm, and {most:.4f} are allowed'] if abs(off) > most else []
+
+
+def small_torque():
+    """Nm of the lighter weight at the big lever."""
+    return V['weight_wide'] * V['weight_high'] * V['weight_1_mm'] * 7.85e-6 * G * R / 1000
 
 
 def small(kg):
@@ -406,6 +448,8 @@ def main():
         f'small lever: it lies {rest:.0f} degrees below level, and gives {nm:.3f} Nm {V["lift_deg"]:.0f} degrees higher'
     )
     bad = played(-V['free_deg']) + played(-V['free_deg'], True) + mounted() + mounted(True)
+    print(f'big lever: {plate()[1]:+.4f} Nm out of balance about its axis')
+    bad += tilted()
     for b in bad:
         print('   ', b)
     print(

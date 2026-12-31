@@ -1,6 +1,6 @@
 no,name,group,make,material,size,kg,usd,note
 1,Tray,base,mill,EN AW-6082,300x690x8,4.4712,,one of the trays of the cell
-2,Bit lever,base,mill,EN AW-6082,203x203x10,0.3364,,for both drivers. The end of the string is tied through the hole of 2 mm
+2,Bit lever,base,mill,EN AW-6082,203x203x10,0.2908,,for both drivers. The end of the string is tied through the hole of 2 mm
 3,Bit lever cap,base,mill,EN AW-6082,32x12.7x10,0.0093,,"bored together with the lever, a sheet of 0.3 mm between them"
 4,Bit lever rest,base,mill,EN AW-6082,90x114x65.1,0.3552,,"its side carries the lever of the upright driver, its low step the one of the lying driver"
 5,Bit lever pin,base,buy,dowel pin 6x14,6x6x14,0.0031,0.15,

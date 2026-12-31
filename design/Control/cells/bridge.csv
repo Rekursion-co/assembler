@@ -5,7 +5,7 @@ dark,soft,0.062,0.025,290.0,260.0,,,"the right motor gets no current any more, a
 dark,stiff,0.048,0.012,280.0,260.0,,,"the right motor gets no current any more, and its drive says nothing"
 slips,soft,0.034,0.012,150.0,260.0,,,"the coupling on the right slips, its motor turns on"
 slips,stiff,0.034,0.006,130.0,260.0,,,"the coupling on the right slips, its motor turns on"
-jams,soft,0.941,0.487,5740.0,3170.0,2.0,the two encoders,the right screw jams at once
+jams,soft,0.941,0.487,5730.0,3170.0,2.0,the two encoders,the right screw jams at once
 jams,stiff,0.814,0.273,6430.0,3890.0,2.0,the two encoders,the right screw jams at once
-"jams, drive on",soft,0.941,0.487,5740.0,3170.0,,,"the same, and the program does nothing"
+"jams, drive on",soft,0.941,0.487,5730.0,3170.0,,,"the same, and the program does nothing"
 "jams, drive on",stiff,0.814,0.273,6430.0,3890.0,,,"the same, and the program does nothing"

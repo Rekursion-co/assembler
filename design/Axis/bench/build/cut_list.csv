@@ -1,5 +1,5 @@
 no,page,parts,pieces,material,form,thickness_or_diameter_mm,width_mm,length_mm,cut,finished_kg,buy_kg,first_line,later_lines,note
-AB001,1,Bit lever,1,EN AW-6082-T6,plate,10,203,203,"sawn to size, 0/+0.5, then turned",0.3343,1.113,bench lathe of the workshop,bench lathe of the workshop,"plate 10 mm, 210 x 100"
+AB001,1,Bit lever,1,EN AW-6082-T6,plate,10,203,203,"sawn to size, 0/+0.5, then turned",0.2887,1.113,bench lathe of the workshop,bench lathe of the workshop,"plate 10 mm, 210 x 100"
 AB002,2,Bit lever cap,1,EN AW-6082-T6,flat,10,12.7,32,"sawn to size, 0/+0.5",0.008196,0.01097,used mill of the workshop,mill cell,plate 10 mm
 AB003,3,Bit lever rest,1,EN AW-6082-T6,plate,70,90,114,"sawn to size, 0/+0.5, finished size 65.1 x 90 x 114",0.3337,1.939,used mill of the workshop,mill cell,block 100 x 120 x 70
 AB004,7,Bit lever roll,1,POM-C,round,28,,8,"sawn, 2 mm longer to turn",0.002877,0.006946,bench lathe of the workshop,bench lathe of the workshop,round bar 30 mm
