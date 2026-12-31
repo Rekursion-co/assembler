@@ -9,6 +9,8 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Rectangle
 
+import cellcabinet
+
 NOTE = 'Calculated, not built. Not released until a licensed electrician has checked it and a competent person for safety has signed.'
 GROUPS = (  # title, what the use of a wire begins with
     ('mains', lambda w: w['volts'] == 230 or 'mains' in w['use']),
@@ -108,6 +110,12 @@ def layout_page(pdf, shelf, n, name):
         x0, x1 = min(i['x'] for i in ii), max(i['x'] + i['width'] for i in ii)
         a.add_patch(Rectangle((20 + x0 * k, 20 + y * k), (x1 - x0) * k, ii[0]['height'] * k, fill=False, lw=0.6, ec='tab:green'))  # fmt: skip
         a.text(20 + (x0 + x1) / 2 * k, 20 + (y + 22) * k, s, ha='center', va='center', fontsize=4, rotation=90)
+    for own, x, y, w, h in cellcabinet.openings(shelf.name):
+        if own == 'M36D':  # in the narrow end, not before the plate
+            continue
+        x, y = x - cellcabinet.MARGIN, y - cellcabinet.MARGIN  # from the corner of the door to the corner of the plate
+        a.add_patch(Rectangle((20 + (x - w / 2) * k, 20 + (y - h / 2) * k), w * k, h * k, fill=False, lw=0.9, ls='--', ec='tab:red'))
+        a.text(20 + x * k, 20 + (y - h / 2) * k + 2, f'{own}: opening {w:g} x {h:g} in the door', ha='center', va='bottom', fontsize=5, color='tab:red')
     pdf.savefig(f)
     plt.close(f)
 
