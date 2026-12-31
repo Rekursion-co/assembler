@@ -455,8 +455,8 @@ no,name,group,make,material,size,kg,usd,note
 454,Wire pulley post,base,mill,EN AW-6082,33.5x44x25,0.0231,,
 455,Wire pulley 2,base,buy,wire pulley,8x28x28,0.008,2,
 456,Wire eye 4,base,buy,ceramic wire eye,7x3.6x7,0.001,1,
-457,Cutter post,base,mill,EN AW-6082,29x53x196,0.2985,,
-458,Cutter blade,base,mill,C45,43x28x9.5,0.0353,,"the edge on the side of the lever is hardened to 58 HRC over 12 mm from its free end, then ground. The ring of 0.3 round the pivot lets the outer ring of the bearing go free"
+457,Cutter post,base,mill,EN AW-6082,29x53x196,0.289,,
+458,Cutter blade,base,mill,C45,42.5x34x9.5,0.0375,,"the edge on the side of the lever is hardened to 58 HRC over 12 mm from its free end, then ground. The ring of 0.3 round the pivot lets the outer ring of the bearing go free"
 459,Cutter lever,base,mill,C45,65.3x17x3.6,0.0193,,"the edge that looks to the fixed blade is hardened to 58 HRC, then ground. Its lower face slides on the blade. The bearing is pressed into Ø8 P7, the slot is 8.04 wide and smooth: a roller of 8 runs in it. Grease"
 460,Lever bearing 2,base,buy,bearing 693,8x8x4,0.0008,0.2,
 461,Cutter pad,base,buy,rubber block NBR 11x6x3.5,11x6x3.5,0.0003,0.1,its front is cut parallel to the closed lever

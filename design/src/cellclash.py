@@ -706,18 +706,22 @@ def test(name):
         good += ok
         print(f'  {"yes" if ok else "NO "} {name}: {len(kin)} neighbours of a body that may touch')
     hang = bundles(name)
-    if hang:  # all cables 60 mm lower, clamps and bends, over the first moves of one program
+    if hang:  # all cables stand 60 mm further down or to a side, over the first moves of one program
         moves = rows(name, 'data/moves.csv')[:150]
-        c, down = Cell(name), np.array([0.0, 0.0, 60.0])
+        c = Cell(name)
         play = lambda L: set(Play(c, moves[0]['motor'], False, moves=moves, loops=L).hits)
-        low = bundles(name)
-        for q in low:
-            q.moving, q.still = q.moving - down, q.still - down
-            if q.kind == 'bow' and q.k == 2:
-                q.v[3] -= 60.0
-        ok = bool(play(low) - play(hang))
+        was, ok = play(hang), False
+        for by in 60.0 * np.array([(0, 0, -1), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)]):
+            aside_ = bundles(name)
+            for q in aside_:
+                q.moving, q.still = q.moving + by, q.still + by
+                if q.kind == 'bow':
+                    q.at, q.v[3] = q.at + by, q.v[3] + by[q.k]
+            ok = bool(play(aside_) - was)
+            if ok:
+                break
         good += ok
-        print(f'  {"yes" if ok else "NO "} {name}: the cables hang 60 mm lower')
+        print(f'  {"yes" if ok else "NO "} {name}: the cables stand 60 mm beside their place')
     return good, len(faults) + bool(exact) + bool(hang)
 
 

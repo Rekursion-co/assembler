@@ -1568,13 +1568,13 @@ def wire_cutter(c, d, x):
     px, z = x + 56, CUT_AT
     rx = px + CUT_ARMS[1]
     bar = lambda x0, x1, v0, v1, z0, z1: box(x0, x1, Y + v0, Y + v1, z0, z1)
-    post = c.add('Cutter post', 'base', [bar(x + 68, x + 82, 2, 38, DECK, z - 4), bar(x + 68, x + 97, 22, 55, z - 18, z - 5.7)], 'mill', AL)  # fmt: skip
+    post = c.add('Cutter post', 'base', [bar(x + 68, x + 81.5, 2, 38, DECK, z - 4), bar(x + 68, x + 97, 22, 55, z - 18, z - 5.7)], 'mill', AL)  # fmt: skip
     for v in (10, 30):
         c.screw('M5', 25, (x + 75, Y + v, FLOOR), (0, 0, 1), [d, post], sink=5)
-    blade = c.add('Cutter blade', 'base', [bar(x + 39, x + 82, 1.5, 22, z - 4, z), bar(x + 50.5, x + 62, -6, 6, z - 6, z), bar(x + 39, x + 50, 10, 14, z, z + 3.5)], 'mill', 'C45',
+    blade = c.add('Cutter blade', 'base', [bar(x + 39, x + 68, 1.5, 22, z - 4, z), bar(x + 68, x + 81.5, 1.5, 28, z - 4, z), bar(x + 50.5, x + 62, -6, 6, z - 6, z), bar(x + 39, x + 50, 10, 14, z, z + 3.5)], 'mill', 'C45',
                   cut=rod('z', px, Y, 4.4, z - 0.3, z + 0.1, 2.6),
                   note='the edge on the side of the lever is hardened to 58 HRC over 12 mm from its free end, then ground. The ring of 0.3 round the pivot lets the outer ring of the bearing go free')  # fmt: skip
-    for v in (7, 18):
+    for v in (12, 22):  # their heads stand 1.5 mm beside the lever
         c.screw('M4', 16, (x + 75, Y + v, z), (0, 0, -1), [blade, post])
     lever = c.add('Cutter lever', 'base', [bar(px - 6, px + 8, -10, 7, z, z + 3.6), bar(x + 38, px - 6, -10, -3, z, z + 3.6), bar(px + 8, rx + 14, -7, 7, z, z + 3.6)], 'mill', 'C45',
                   cut=[rod('z', px, Y, 4, z - 1, z + 5), bar(rx - 4.5, rx + 13, -4.02, 4.02, z - 1, z + 5)],
