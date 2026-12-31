@@ -225,7 +225,7 @@ M36P,60,hand,"Rod into the case from above. Then the eccentric from the open sid
 M36P,70,hand,"Valve plate, valve sheet, cover, washers, four long screws. The tongues lie the same way as on the sheet",key 2.5,0.6 Nm crosswise in two rounds,turn it by hand: air leaves at OUT only,4
 M36P,80,hand,"Lid with a thin bead of silicone, fittings with their seals","silicone, key 13",2 Nm at most in the plastic,no gap,2
 M36P,90,hand,"Foot with four rubber washers below the case, small plate with its screw",key 3,0.8 Nm,it hangs on a piece of rail and does not turn,2
-M36P,100,hand,"Test: 2 minutes free, then against a gauge with the inlet shut, then with a leak of 2 L/min","vacuum gauge, flow meter","4,400 rpm","75 kPa below the air of the room in 30 s with 0.3 L, 58 kPa at 1.9 L/min, less than 1.5 A",6
+M36P,100,hand,"Test: 2 minutes free, then against a gauge with the inlet shut, then with a leak of 2 L/min","vacuum gauge, flow meter","4,400 rpm","75 kPa below the air of the room in 30 s with 0.3 L, 2.0 L/min at 58 kPa, less than 1.2 A. If it gives less: up to 5,500 rpm",6
 M36A,10,hand,Look at the finished motor: it has passed its test,papers of the M36,shaft turns freely,no play that can be felt,1
 M36A,20,hand,"Inserts into the case, nuts into their slots",soldering iron 240 °C,flush +0/-0.2,a screw M4 goes in by hand,3
 M36A,30,hand,"Case on the motor, clamp ring in, four countersunk screws",thread lock 243,0.6 Nm crosswise,the shaft stands in the middle of the collar,2

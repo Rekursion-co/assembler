@@ -11,3 +11,4 @@ used mill|used lathe|used band saw|Forklift|Printer for the holders|TIG welder,1
 nut |pin |ring |screw |shim |bearing|coupling|pulley|belt|cable|entry|brake|resistor|breaker|MCB|LAC|CL57E|SS-01GL|NDR-480-48|GRM60|S3M100|CXJH|BCUC|CBTH|CS-|A6-5M|A6-10M|SL 5000,0,none,belongs to a motor but has none
 Smoke alarm|shaft of the motor|Heat gloves|Trial board|Trials with one|Welding protection|pump head|Bench and Winding stations,0,none,names a machine but has no motor. The stations have a list of their own
 radius actuator,0,none,"the coded key of a hatch lock, Bernstein ACR-1. It has no motor and no wire"
+exhaust filter,0,none,"names the fans that stand below it. It is a grille with a filter mat, STEGO EF 118, without a motor"

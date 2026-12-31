@@ -348,7 +348,7 @@ M20G,6,worm,Worm,1,made,"steel C45, turned",C45 round 10,34,,,,,0.055,similar,Mo
 M20G,7,worm_bearing,"Ball bearing at the end of the worm, takes its thrust",1,bought,,MR85ZZ,,JLCMC,MR85ZZ,"deep groove ball bearing 5 x 8 x 2.5, two steel shields",https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,0.1773,exact,,,,,,
 M20G,8,wheel,"Worm wheel, 40 teeth",1,made,"POM-C, milled",POM-C round 20,14,,,,,0.134,exact,Motors/made/M20G.pdf,5,used mill of the workshop,mill cell,18,4
 M20G,9,out_shaft,Shaft of the gear,1,made,"1.4305, turned and ground",1.4305 round 6 h8,43,,,,,0.211,similar,Motors/made/M20G.pdf,6,used mill of the workshop,mill cell,5,1
-M20G,10,bushes,"Bush 6x10x10, cut to 8",2,bought,,bush 6x10x10,,JLCMC,POM bush 6x10x10,"sliding bush of POM, 6 inside, 10 outside, 10 long, cut to 8 here",https://jlcmc.com,0.1337,exact,,,,,,
+M20G,10,bushes,"Bush 6x10x10, cut to 8",2,bought,,bush 6x10x10,,JLCMC,BWYD-B-d6-L10,"straight sliding bush, copper alloy with graphite, 6 F7 inside, 10 m6 outside, 10 long, cut to 8",https://jlcmc.com/product/s/B01/BWYD/oil-free-bushing-copper-alloy-straight-column-inner-diameter-tolerance-f7-outer-diameter-tolerance-m6,0.9131,similar,,,,,,
 M20F,1,motor,"Motor M20, finished and tested, with its drive board",1,our own motor,M20,,,,,,,17.55,similar,Motors/made/M20.pdf,1,,,,
 M20F,2,cheek,Right cheek of the label head,1,made,"steel S235, sheet 2 mm",S235 flat 50x2,44,,,,,0.090,similar,Motors/made/M20F.pdf,2,used mill of the workshop,mill cell,6,1
 M20F,3,motor_screws,Screws into the motor,3,bought,,DIN 912 M2x4,,any,DIN 912 M2x4,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.04,similar,,,,,,
