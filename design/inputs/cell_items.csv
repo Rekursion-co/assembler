@@ -6,7 +6,7 @@ M36A,,pump,24,35,1.6,do:run;di:turns,no current,no,"M36 with our own pump head. 
 M60,,motor,230,300,2.4,servo,"no current, the pump stands",no,"bought servo A6-EC400H2A1-M17 with its drive on 230 V. 300 W: assumption of design/Motors/src for the pump"
 M60F,,motor,48,500,11.0,"fast","no current, runs down",no,"fan_drive_A in design/Motors/inputs/fast.csv. Watts: most that its supply gives"
 M60S,,motor,48,1400,31.0,"fast","no current, runs down behind a locked hatch",no,"drive_A and supply_W in design/Motors/inputs/fast.csv"
-A15,,motor,12,16,1.3,"ao:place, 4 to 20 mA;ai:place, 0 to 3.3 V","no current, its screw holds",no,"own actuator, takes the place of Actuonix L12-30-50-12-I. Calculated: 1.3 A at 12 V while it pushes with 30 N, 0.33 A with 10 N"
+A15,,motor,12,16,1.3,"ao:place, 4 to 20 mA;av:place, 0 to 3.3 V","no current, its screw holds",no,"own actuator, takes the place of Actuonix L12-30-50-12-I. Calculated: 1.3 A at 12 V while it pushes with 30 N, 0.33 A with 10 N"
 electromagnet.*,,valve,24,12,0.5,"rl:hold","no current, the sheet falls 60 mm at most, inside the laser box",no,"APW EM237-24-212, 24 V. 12 W is the usual figure for 60 mm: assumption"
 heater cartridge,,heater,48,100,2.1,heater,"off",no,"press_heater_W in design/Motors/inputs/process.csv: four of 100 W. A cartridge for 48 V is not on the shelf anywhere: ask, see the README"
 thermocouple,,thermometer,,,,"tc:C","",no,"type K, its leads run uncut to the module"

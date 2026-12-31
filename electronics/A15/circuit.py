@@ -56,7 +56,7 @@ def unit(places=None):
     u.bare += [(n, 0, ('r', x, y, 0.5, 0.5)) for x in (24.2, 28.4) for n, y in JOIN.items()]
     u.nest = [(x, y, n) for (x, y), n in zip([(29.4 + 2.54 * i, MID + 4.6 * k) for k in (1, 0, -1) for i in (0, 1)], ('SWDIO', 'SWCLK', 'OUT', 'IN', 'GND', 'P24'))]
     u.add('F1', 'FUSE2', '1206', p1='P24', p2='VF')
-    u.add('D1', 'SCH', 'SOD-323', p1='VM', p2='VF')  # pin 1 is the cathode
+    u.add('D1', 'SCH3', 'SOD-123FL', p1='VM', p2='VF')  # pin 1 is the cathode. An A15L takes 1.5 A while it pushes with all its force
     u.add('D3', 'TVS', 'SOD-123FL', p1='VM', p2='GND')
     put = lambda ref, a, b, kind, shape='0402', at=(None, None, 0): core.two(u, ref, a, b, kind, shape, at)  # noqa: E731
     put('R19', 'IN', 'GND', 'R120', '0603')
@@ -134,7 +134,7 @@ PROGRAMS = {
 }
 OTHER = {(PANELS, 7): ('m20f.bin', 'label roller')}  # panel and place: the one label roller of the line takes a strip that is stuffed for the gripper
 SHOP, DAY, WORD = core.SHOP, core.DAY, core.WORD
-AMPS = {'P24': 0.65, 'VF': 0.65, 'PA': 2.4, 'PB': 2.4, 'PC': 2.4, 'SA': 2.4, 'SB': 2.4, 'V5': 0.08, 'V33': 0.07}  # A
+AMPS = {'P24': 1.5, 'VF': 1.5, 'PA': 2.6, 'PB': 2.6, 'PC': 2.6, 'SA': 2.6, 'SB': 2.6, 'V5': 0.08, 'V33': 0.07}  # A
 CARRY = {'P24': [('W4.1', 'W16.1', 'F1.1'), ('D4.1', 'D5.1', 'W11.1')]}  # what has to hang together by tracks that are wide enough. The others of this net feed the test and the outputs
 FEED = {}
 
