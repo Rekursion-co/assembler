@@ -460,11 +460,6 @@ def motors(B):
     for r in table(M + 'inputs/material.csv'):
         if r['how'] == 'cell':
             B.add('motors', 1, f(r['usd']), CELL, who='motor cell', group='cell Motors', item=r['item'], unit='set', how='shop', specification=r['source'], source=link(r['source']), price_is='similar')  # fmt: skip
-    for r in table('inputs/first_late.csv'):
-        for x in B.rows.values():
-            if (x['group'], x['item']) == (r['group'], r['item']):  # it can only come from its maker, not from any shop
-                x.update(how='catalogue', maker=r['maker'], part_number=r['item'].split()[-1], source=r['item_link'], seen='search', note=r['basis'])  # fmt: skip
-        B.add('motors', int(r['pieces']), f(r['stand_in_USD']), CELL, who='motor cell, until the finer one is here', group=r['group'], item=r['stand_in'], what=f"stands in for the {r['item']}, which its maker sends late", how='catalogue', maker=r['maker'], part_number=r['part_number'], specification=r['what'], source=r['link'], seen='search', note=r['basis'], price_is=r['price_is'])  # fmt: skip
     drive(B, 'motors', 'Motors', math.ceil(drives / 4), f'{say(drives)} step motors')
     B.motors, B.cell_motors = count, cellneed
 
@@ -973,6 +968,24 @@ def added(B, T):
     line(h, math.ceil(round(n * PLUGS * SPARE, 6)), f'{n} motor cables of 10 m, {PLUGS} each', 'plugs that no list had')
     line(c, math.ceil(round(n * PLUGS * WAYS * SPARE / 100, 6)) * 100, f'{n} motor cables of 10 m, {PLUGS * WAYS} each', 'plugs that no list had')  # fmt: skip
     cabinet_stock(B, T, M)
+    whole_panels(B)
+    i = find('material', 'ISO 10642 M2.5x10')  # two hold the tray of each of our own switches on its head
+    n = 2 * sum(r['kind'] == 'I1' and r['first_line'] == 'ours' for r in table(CHOICE))
+    B.put('added', ('line', i), n, n * f(cost_lines()[i]['each_USD']), factor(cost_lines()[i]), 'screws for the heads of our own switches')
+
+
+def whole_panels(B):
+    """A board house solders whole panels. What the lines of our own sensors do not pay of them gets a line of its own, and the boards that are left are spares."""
+    for q in table('inputs/first_panels.csv'):
+        R = [r for r in B.rows.values() if r['quantity'] > 0 and (r['group'] == 'own boards' or r['group'].startswith('cell ')) and (r.get('part_number') == q['kind'] or re.search(rf"button {q['kind']}\b", r['item']))]  # fmt: skip
+        n = sum(r['quantity'] for r in R)
+        if not n:
+            continue
+        per, sides = int(q['per_panel']), n + int(q['spare_sides'])
+        k = math.ceil(sides / per)
+        rest = k * per * f(q['piece_USD']) + sides * f(q['side_USD']) - sum(r['line_USD'] for r in R)
+        if rest > 0:
+            B.add('added', 1, rest, READY, who='the panels of ' + q['kind'], why='whole panels of our own sensors', group='own boards', item=f"rest of the panels {q['kind']}", unit='set', what=f"{k} x {per} boards are soldered and {say(n)} are fitted: {say(k * per - n)} spare boards, {q['spare_sides']} of them with {q['what_side']}", how='with another line', maker='any board maker, files here', part_number=q['kind'] + ' spares', file=f"../electronics/{q['kind']}/parts.csv", note=q['basis'], price_is=q['price_is'], trial='')  # fmt: skip
 
 
 ENDS = 1.15  # ferrules: some are crimped badly
@@ -1381,11 +1394,6 @@ def waits_for(r):
     return sorted((t['trial'] for t in table('inputs/first_trials.csv') if t['holds_back'] and re.fullmatch(t['holds_back'], label(r))), key=lambda t: int(t[1:]))  # fmt: skip
 
 
-def late(r):
-    """This line takes its maker so long that something stands in for it: inputs/first_late.csv. It is ordered on the first day."""
-    return any(r['group'] == q['group'] and r['item'] == q['item'] for q in table('inputs/first_late.csv'))
-
-
 def seller(r):
     return next((s for s in shops() if re.fullmatch(s['match'], r['maker']) and re.fullmatch(s['part'] or '.*', r['item'])), None)  # fmt: skip
 
@@ -1433,14 +1441,12 @@ def plan(R, fast=None):
     whole = [
         r for r in L if 'P' in r['trial'] and r['first_pieces'] >= r['quantity']
     ]  # nothing is left to be ordered later
-    slow = [r for r in L if late(r)]
-    held = [] if fast else [r for r in L if r not in whole and r not in slow and waits_for(r)]
-    rest = [r for r in L if r not in whole and r not in slow and r not in held]
+    held = [] if fast else [r for r in L if r not in whole and waits_for(r)]
+    rest = [r for r in L if r not in whole and r not in held]
     here = [t for t in T if any(t['trial'] in r['trial'].split() and t['group'] == r['group'] for r in L)]
     left_out = [t for t in T if t not in here]
     G, days, lost = buying.plan(rest, buying.dates(), shops(), [t for t in here if t['trial'].startswith('T')])
     bring(G, whole, first, 'nothing: pieces of the trials P12 to P35')
-    bring(G, slow, first, 'nothing: the maker needs long, and another one stands in')
     return G, days, lost, left_out, held
 
 

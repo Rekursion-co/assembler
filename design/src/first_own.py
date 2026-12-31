@@ -202,7 +202,7 @@ def feed_terminals(rails):
 
 
 def sensors(P):
-    """Each wire of our own gap sensors and light gates, from the terminal of the sensor to the pin of the board on the rail."""
+    """Each wire of our own sensors, from the terminal of the sensor to the pin of the board on the rail."""
     ours = {(r['place'], r['item']): r['kind'] for r in table('../planning/first_sensors.csv') if r['first_line'] == 'ours'}  # fmt: skip
     out = []
     for r in table('../electronics/R1/use.csv'):
@@ -212,13 +212,13 @@ def sensors(P):
         k = ours.get((place, name)) or ours.get((place, 'Beam sender and receiver')) if name.startswith('Beam ') else ours.get((place, name))  # fmt: skip
         if not k:
             continue
-        end, why = {'+': '24 V', '-': '0 V'}.get(r['device_end']), ''
+        end, why = {'+': '5 V' if k == 'F1' else '24 V', '-': '0 V'}.get(r['device_end']), ''
         if not end and k == 'T1':
             end = '0 to 5 V'
             why = 'the program reads this input in mV. The terminal 4 to 20 mA of the sensor stays free'
         elif not end and 'sender' in name:
             end, why = 'none', 'a sender has no output: insulate this core at both ends'
         elif not end:
-            end = 'OUT'
+            end = 'S' if k == 'I1' else 'OUT'
         out.append(dict(place=place, sensor=r['device'], ours=k, wire=r['wire'], core=r['core'], sensor_terminal=end, rail=r['rail'], board=r['board'], plug=r['socket'], pin=r['pin'], why=why))  # fmt: skip
     return out

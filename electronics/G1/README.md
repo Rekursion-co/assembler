@@ -47,7 +47,7 @@ A gate is 32 x 10 x 4.8 mm with its wires, the bought one 14.5 mm long. Each pla
 
 So **34 of 36 pairs and 6 of 13 surface gates.** The other nine keep the bought one.
 
-**The first line uses the 32 pairs of N02 only.** Their two heads and a hood for the receiver are drawn: [holders](holders/holders.csv), made by `python src/gateholder.py` in `design/`. A head stands on the same screw as the one of today. The board lies in a pocket that is open towards the beam, on tape, and two cable ties hold it. For the other places nobody has drawn a head, and each would save about US$20. [first_sensors.csv](../../planning/first_sensors.csv) says which sensors the first line makes and which it buys.
+**The first line uses the pairs of the storage N02, 24 of the 32 because its docks wait, the pair of N13 and four gates that look at a surface: E-Drive, N01, N09 and N10.** All heads and a hood for the receivers of N02 are drawn: [holders](holders/holders.csv), made by `python src/gateholder.py` in `design/`. A head stands on the same screws as the one of the bought gate. The board lies in a pocket that is open towards the beam, on tape, and two cable ties hold it. The boards for the six other pieces are on the panels of N02 already. [first_sensors.csv](../../planning/first_sensors.csv) says which sensors the first line makes and which it buys.
 
 These figures are for the weakest lamp in its data sheet, 3 mm beside the line. [A maker of light gates](https://bannerengineering.com/ca/en/company/expert-insights/what-is-excess-gain-how-to-use.html) advises 5 times for a slightly dirty place and 10 times for a dirty one.
 

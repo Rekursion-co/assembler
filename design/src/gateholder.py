@@ -1,4 +1,5 @@
-"""Heads for our own light gate G1 at the storage N02, in place of H125 and H126 with the bought gate. Writes electronics/G1/holders.
+"""Heads for our own light gate G1 in the first line, in place of the holders with the bought gate. Writes electronics/G1/holders.
+At the storage N02 it takes the place of H125 and H126. Five other places are in MORE below: there the foot and the arm of the old holder stay, and a new pocket goes on it.
 
 A hood of 15 mm goes over the light end of the receiver, so that no lamp under the ceiling shines into the eye.
 The head stands on the same screw. Its pocket is open towards the beam: 32 x 10 x 4.8 mm with the wires, two side walls, light at the top.
@@ -27,6 +28,17 @@ HOOD, BORE, WALL, FIT = (
     0.15,
 )  # mm: length of the hood, its square opening, its walls, room round the head
 MACHINE, HEADS = 'N02', (('Beam sender', 'H126', 1, 'S'), ('Beam receiver', 'H125', -1, 'R'))
+# place, item -> version, way of the light, where it goes through (the two sides) and how high the front of the board stands along the light, all mm of the machine.
+# None: as at the bought gate. The old holder of E-Drive has a floor of 3 mm between gate and disc, and the one of Gap eye1 is open on the side away from Gap eye0
+MORE = {
+    ('E-Drive', 'Index head'): ('X', '-z', (1034.0, 2115.0), 642.2),
+    ('N01', 'Part eye'): ('X', '-x', None, None),
+    ('N09', 'Part eye'): ('X', '+z', None, None),
+    ('N10', 'Part eye'): ('X', '-y', None, None),
+    ('N13', 'Gap eye0'): ('S', '+x', None, None),
+    ('N13', 'Gap eye1'): ('R', '-x', None, 1130.0),
+}
+BACK = 4.0  # mm of plastic behind the board
 
 
 def rd(p):
@@ -34,8 +46,74 @@ def rd(p):
         return list(csv.DictReader(f))
 
 
+def pocket(k, ref, spot, n, u):
+    """Boxes of a head whose board shines along n through the spot, with its light end against u: outer, pocket, board, the grooves of the two ties."""
+    v = np.cross(n, u)
+    bx, by, bz = (float(ref[k, 'beam'][c]) for c in ('x_mm', 'y_mm', 'z_mm'))
+    a, b = ([float(ref[k, w][c]) for c in ('x_mm', 'y_mm', 'z_mm')] for w in ('corner_low', 'corner_high'))
+    o = spot - u * bx - v * by - n * bz
+
+    def at(x0, x1, y0, y1, z0, z1):
+        p, r = (o + u * x + v * y + n * z for x, y, z in ((x0, y0, z0), (x1, y1, z1)))
+        return np.minimum(p, r), np.maximum(p, r)
+
+    s, w = CLEAR, CLEAR + SIDE
+    outer = at(a[0] - s - 1.0, b[0] + s + WIRES, a[1] - w, b[1] + w, -BACK, b[2])
+    hole = at(a[0] - s, b[0] + s + WIRES + 20, a[1] - s, b[1] + s, 0.0, b[2] + 30)
+    ties = [at(x, x + TIE[0], a[1] - w - 1, b[1] + w + 1, -BACK - 1, -BACK + TIE[1]) for x in (a[0] + 9.0, b[0] - 8.0)]
+    return outer, hole, at(a[0], b[0], a[1], b[1], 0.0, b[2]), ties
+
+
+def more(q, nest, old, shapes_old, first):
+    """The heads of MORE: the new pocket on what is left of the old holder."""
+    rows, shapes, bad = [], {}, []
+    for i, ((m, item), (kind, way, spot, front)) in enumerate(MORE.items(), first):
+        r = next((r for r in old.values() if (r['machine'], r['item']) == (m, item)), None)
+        if not r:
+            bad.append(f'{m} {item}: the holder of today is gone')
+            continue
+        s = shapes_old[r['no']]
+        k, d = 'xyz'.index(way[1]), 1 if way[0] == '+' else -1
+        n = np.zeros(3)
+        n[k] = d
+        body = np.array(s['body'][:3]), np.array(s['body'][3:])
+        at = (body[0] + body[1]) / 2
+        for j, c in zip([j for j in range(3) if j != k], spot or ()):
+            at[j] = c
+        at[k] = front if front is not None else (body[1] if d > 0 else body[0])[k]
+        g = next(p['group'] for p in q[m]['parts'] if p['name'] == item)
+        ob = [(p['name'], a, b) for p in q[m]['parts'] if p['name'] != item for a, b in swept(q[m], p, g)]
+        foot = [(np.array(a[:3]), np.array(a[3:])) for a in s['add']]
+        best, why = None, set()
+        for j in (j for j in range(3) if j != k):
+            for e in (1.0, -1.0):
+                u = np.zeros(3)
+                u[j] = e
+                outer, hole, board, ties = pocket(kind, nest, at, n, u)
+                hit = {name for name, a, b in ob if np.all(outer[0] + 0.3 < b) and np.all(a < outer[1] - 0.3)}
+                joint = max(float(np.prod(np.maximum(0, np.minimum(outer[1], b) - np.maximum(outer[0], a)))) for a, b in foot)
+                if hit or joint < 100:
+                    why |= hit or {'the pocket does not hang on the foot'}
+                    continue
+                if best is None or joint > best[0]:
+                    best = joint, outer, hole, board, ties, u
+        if best is None:
+            bad.append(f'{m} {item}: ' + ', '.join(sorted(why)))
+            continue
+        _, outer, hole, board, ties, u = best
+        flat = lambda b: [round(float(v), 3) for v in (*b[0], *b[1])]
+        no = f'G{i}'
+        lo, hi = (f(np.array([v[e] for v in (*foot, outer)]), 0) for e, f in ((0, np.min), (1, np.max)))
+        shapes[no] = dict(add=[*map(flat, foot), flat(outer)], cut=[flat(hole), *map(flat, ties)], holes=[h for h in s['holes'] if h[6] > 2.0], body=flat(board))
+        rows.append(dict(no=no, instead_of=r['no'], machine=m, item=item, variant=kind, result='head with an open pocket', size='x'.join(f'{v:g}' for v in np.round(hi - lo, 1)), fixing=f"{r['fixing']}, as {r['no']}", hold='tape under the board and two cable ties 2.5 mm. First the screw of the foot, then the board', material=r['material'].replace('PETG,', 'PETG black,').replace('ASA,', 'ASA black,'), quantity=1, light_y=round(float(at[1]), 2), light_z=round(float(at[2]), 2)))  # fmt: skip
+        left = [h[0] for h in shapes[no]['holes']]
+        rows[-1]['fixing'] = ' '.join(f'{v} {left.count(v)}' for v in ('bore', 'sunk', 'thread') if v in left) + f", as {r['no']}"
+    return rows, shapes, bad
+
+
 def main(check):
-    q = json.loads((D / 'data/source.json').read_text(encoding='utf-8'))[MACHINE]
+    every = json.loads((D / 'data/source.json').read_text(encoding='utf-8'))
+    q = every[MACHINE]
     old = {r['no']: r for r in rd(D / 'Holders/holders.csv')}
     shapes_old = json.loads((D / 'Holders/shapes.json').read_text(encoding='utf-8'))
     nest = {(r['variant'], r['what']): r for r in rd(D.parent / 'electronics/G1/nest.csv')}
@@ -134,6 +212,10 @@ def main(check):
                 hold=f'{FIT:g} mm of room, one drop of glue',
             )
         )
+    if not bad:
+        R, S, why = more(every, nest, old, shapes_old, len(rows) + 1)
+        rows, bad = rows + R, bad + why
+        shapes.update(S)
     f = io.StringIO()
     w = csv.DictWriter(f, rows[0], lineterminator='\n')
     w.writeheader()
@@ -145,7 +227,7 @@ def main(check):
         else:
             (OUT / file).write_text(text, encoding='utf-8', newline='\n')
     print(
-        f"{len(rows)} heads for G1 at {MACHINE}, {sum(int(r['quantity']) for r in rows)} pieces with the hoods | faults {len(bad)}",
+        f"{len(rows)} heads for G1, {sum(int(r['quantity']) for r in rows)} pieces with the hoods | faults {len(bad)}",
         *bad,
         sep='\n' if bad else ' ',
     )

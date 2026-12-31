@@ -2,3 +2,9 @@ no,instead_of,machine,item,variant,result,size,fixing,hold,material,quantity,lig
 G1,H126,N02,Beam sender,S,head with an open pocket,12x14x86,"sunk 1, as H126",tape under the board and two cable ties 2.5 mm,"PETG black, printed",32,2130.15,549.7
 G2,H125,N02,Beam receiver,R,head with an open pocket,12x14x86,"sunk 1, as H125",tape under the board and two cable ties 2.5 mm,"PETG black, printed",32,2130.15,549.7
 G3,,N02,Beam receiver,R,hood over the light end of G2,28.4x16.7x11.2,pushed over the head from above,"0.15 mm of room, one drop of glue","PETG black, printed",32,2130.15,549.7
+G4,H054,E-Drive,Index head,X,head with an open pocket,44x18x11,"sunk 1, as H054","tape under the board and two cable ties 2.5 mm. First the screw of the foot, then the board","PETG black, printed",1,2115.0,642.2
+G5,H121,N01,Part eye,X,head with an open pocket,18x47.1x20,"bore 2, as H121","tape under the board and two cable ties 2.5 mm. First the screw of the foot, then the board","PETG black, printed",1,2321.0,738.0
+G6,H155,N09,Part eye,X,head with an open pocket,40x42.3x114,"bore 2, as H155","tape under the board and two cable ties 2.5 mm. First the screw of the foot, then the board","ASA black, printed",1,2057.8,581.95
+G7,H156,N10,Part eye,X,head with an open pocket,49.1x170x24,"thread 2, as H156","tape under the board and two cable ties 2.5 mm. First the screw of the foot, then the board","PETG black, printed",1,2410.75,680.0
+G8,H166,N13,Gap eye0,S,head with an open pocket,20x16.8x45.1,"bore 1, as H166","tape under the board and two cable ties 2.5 mm. First the screw of the foot, then the board","PETG black, printed",1,2230.0,516.0
+G9,H167,N13,Gap eye1,R,head with an open pocket,20x16.8x45.1,"bore 1, as H167","tape under the board and two cable ties 2.5 mm. First the screw of the foot, then the board","PETG black, printed",1,2230.0,516.0

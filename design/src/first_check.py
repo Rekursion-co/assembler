@@ -451,29 +451,6 @@ def days(P, X, B):
     return bad
 
 
-def stood_in(P, X, B):
-    """What its maker sends late has something that stands in for it, as many of them, and only the motors that cannot do with it wait."""
-    bad, T = [], {r['task']: r for r in X['Plan/before.csv']}
-    t = (H / 'Control/pull.py').read_text(encoding='utf-8')
-    rough = set(re.findall(r"'(\w+)'", re.search(r'^BRIDGE = (.*)$', t, re.M)[1]))
-    wires = {r['motor'] for r in table('Control/cells/pull.csv')}
-    for q in table('inputs/first_late.csv'):
-        n = {k: sum(f(r['quantity']) for r in X['order.csv'] if (r['group'], r['item']) == (q['group'], q[k])) for k in ('item', 'stand_in')}  # fmt: skip
-        bad += [f"order.csv: {n[k]:g} x {q[k]}, inputs/first_late.csv says {q['pieces']}" for k in n if n[k] != f(q['pieces'])]  # fmt: skip
-        if {r['maker'] for r in X['order.csv'] if (r['group'], r['item']) == (q['group'], q['item'])} != {q['maker']}:
-            bad.append(f"order.csv: the {q['item']} does not come from its maker, so nobody counts the weeks that it takes")
-        if set(q['kinds'].split()) != wires - rough:
-            bad.append(f"first_late.csv: {q['kinds']} wait for the {q['item']}, Control/pull.py says {' '.join(sorted(wires - rough))}")  # fmt: skip
-        here = max((r['there_on'] for r in X['order.csv'] if r['item'] == q['item']), default='')
-        s, make = T.get('Small motors'), {r['motor'].replace('A15', 'M15') for r in X['Making/own_motors.csv']} & set(q['kinds'].split())
-        if bool(s) != bool(make) or s and s['start'] <= here:
-            bad.append(f"before.csv: the small motors start on {s and s['start']}, the {q['item']} comes on {here}")
-        here = max((r['there_on'] for r in X['order.csv'] if r['item'] == q['stand_in']), default='')
-        if not here or T['Motors proof']['start'] <= here:
-            bad.append(f"before.csv: the motor cell runs before the {q['stand_in']} is here")
-    return bad
-
-
 def own_metal(P, X, B):
     """Every linear unit and ground screw has its bar on the saw list, as long as its name says, and the order has the metal of the whole list."""
     bad, own, cut = [], X['Making/own_units.csv'], X['Making/units_cut.csv']
@@ -664,7 +641,7 @@ def trialled(P, X, B):
     fast = first_order.cells_first()
     for r in order.values():
         w = first_order.waits_for(r)
-        if first_order.late(r) or not w or not r['order_on'] or 'P' in r['trial'] and f(r['first_pieces']) >= f(r['quantity']):
+        if not w or not r['order_on'] or 'P' in r['trial'] and f(r['first_pieces']) >= f(r['quantity']):
             continue
         end = max(task[t]['end'] for t in w if t in task)
         if not fast and r['order_on'] <= end:
@@ -678,7 +655,6 @@ def trialled(P, X, B):
 
 RULES = (
     money,
-    stood_in,
     own_metal,
     as_written,
     buyable,
@@ -862,10 +838,6 @@ def plant(P, X, B, build):
         ('a base of our own unit is cut for another length', lambda Y: put(Y, 'Making/units_cut.csv', dict(length_mm='300'), **{'for': 'LI001 Base'})),
         ('no bar for a ground screw', lambda Y: drop(Y, 'Making/units_cut.csv', **{'for': 'S03 '})),
         ('the steel of our own units is not ordered', lambda Y: drop(Y, 'order.csv', item='S275JR, flat 8 x 60')),
-        ('nothing stands in for the late load cell', lambda Y: drop(Y, 'order.csv', item='FX293X-040B-0025-L')),
-        ('small motors are made, and the plan has no day for them', lambda Y: Y['Making/own_motors.csv'].append(dict(Y['Making/own_motors.csv'][0], motor='A15'))),  # fmt: skip
-        ('the late load cell comes from any shop', lambda Y: put(Y, 'order.csv', dict(maker='ask'), item='FX293X-040B-0010-L')),
-        ('the late load cell is ordered once', lambda Y: put(Y, 'order.csv', dict(quantity='1'), item='FX293X-040B-0010-L')),
         ('a cell runs before the guard is closed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Guard$')),  # fmt: skip
         ('nobody closes the guard', lambda Y: drop(Y, 'Plan/before.csv', task='^Guard$')),
         ('no hours for the pallets of the mill cell', lambda Y: drop(Y, 'Plan/before.csv', task='^Pallets$')),

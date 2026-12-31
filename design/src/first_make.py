@@ -26,11 +26,13 @@ def heads():
     """The heads of our own sensors in the first line: number -> its row, with the holder it replaces and its sheet."""
     ours = {(r['place'], r['item']) for r in table('../planning/first_sensors.csv') if r['first_line'] == 'ours'}
     out = {}
-    for k in ('G1', 'T1'):
+    pair = {('N02', 'Beam sender'): 'Beam sender and receiver', ('N02', 'Beam receiver'): 'Beam sender and receiver', ('N13', 'Gap eye0'): 'Gap eye0 and Gap eye1', ('N13', 'Gap eye1'): 'Gap eye0 and Gap eye1'}  # fmt: skip
+    for k in ('G1', 'T1', 'I1'):
         for r in table(f'../electronics/{k}/holders/holders.csv'):
-            item = 'Beam sender and receiver' if r['machine'] == 'N02' else r['item']
-            if (r['machine'], item) in ours:
+            if (r['machine'], pair.get((r['machine'], r['item']), r['item'])) in ours:
                 out[f"{k}-{r['no']}"] = {**r, 'file': f'../electronics/{k}/holders/holders.pdf'}
+                if k == 'I1':  # its board lies in a tray, one drawing for all places
+                    out[f"I1-tray-{r['no']}"] = {**r, 'instead_of': '', 'result': 'tray for the board', 'file': '../electronics/I1/holder.pdf'}  # fmt: skip
     return out
 
 

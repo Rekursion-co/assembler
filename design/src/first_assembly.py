@@ -553,8 +553,8 @@ def things(m, X=None):
                 'holder',
                 r['fixing'],
             )
-        elif re.match(r'[TG]1-', p):
-            add(f'holder {p}', '', left[p], 0.05, p, '', 'sensors', 'holder', 'own sensor head, see its README')
+        elif re.match(r'[TGI]1-', p):
+            add(f"{'tray' if '-tray-' in p else 'holder'} {p}", '', left[p], 0.05, p, '', 'sensors', 'holder', 'own sensor head, see its README')
         elif p.startswith('Jigs_'):
             add(f'jig {p[5:]}', '', left[p], 0.0, p, '', 'loose', 'jig', 'stays with the machine, not fastened')
     lost = {k: v for k, v in left.items() if v}
