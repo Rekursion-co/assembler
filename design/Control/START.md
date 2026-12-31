@@ -454,6 +454,7 @@ From then on the cutter follows the edges that the ball has found. A part that l
 - *Stop:* at 39 °C in the cabinets of the line and in the cells cabinet, at 44 °C in those of the motor cell, the mill, the lathe and the long mill. The step on the way comes to its end, no new one begins. *Go on* works when the air is one degree below the warning, not before.
 - *A broken wire or a stuck thermometer* is a warning. After a day nothing new begins, or a person looks at the fans each day and presses *I looked*.
 - The mats need cleaning every 30 days at the latest. The page asks for it, and for new mats every third time.
+- If the page warns again right after new mats while all fans blow, hang the thermometers of the room and of that cabinet side by side for an hour. If they agree, the cabinet makes more heat than we calculated: raise its `rise_K` in `air.csv` by half a degree at a time, but not its stop.
 - `python run.py Gauge` has to run whenever another cell works: it reads the cells cabinet and the temperature of the hall for all of them.
 
 Try it once with new mats, after two hours of work: cover the grille of one fan of each cabinet with a card. The page has to warn within an hour. A quiet week after each cleaning tells the program how warm the cabinet gets with clean mats, so a dead fan shows also when the line makes less heat than we calculated.
