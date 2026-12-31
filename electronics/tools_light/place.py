@@ -53,6 +53,7 @@ def run(u, near=(), steps=400_000, seed=1, grid=0.125, weight=None):
     keep = [k.bounds for k in u.keep] + [
         (x - d / 2 - 0.3, y - d / 2 - 0.3, x + d / 2 + 0.3, y + d / 2 + 0.3) for x, y, d in u.holes
     ]
+    tall = {at[r]: [b.bounds for b in boxes_] for r, boxes_ in u.tall.items()}
     e = kit.EDGE - 0.1
 
     def spot(i, k):
@@ -80,7 +81,7 @@ def run(u, near=(), steps=400_000, seed=1, grid=0.125, weight=None):
                 w, h = min(c, q[2]) - max(a, q[0]), min(d, q[3]) - max(b, q[1])
                 if w > 1e-9 and h > 1e-9:
                     s += w * h + 0.3 * min(w, h)
-        for q in keep:
+        for q in keep + tall.get(i, []):
             w, h = min(c, q[2]) - max(a, q[0]), min(d, q[3]) - max(b, q[1])
             if w > 1e-9 and h > 1e-9:
                 s += w * h + 0.3 * min(w, h)

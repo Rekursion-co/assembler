@@ -55,6 +55,7 @@ def power(u, x, ys):
         u.bare.append((f'P{n}', 0, ('r', x + 3.6, y, 1.1, 1.2)))
         u.pours.append((f'P{n}', 0, ('r', x + 2.1, y, 2.6, 1.3)))
         u.pours.append(('VM', 0, ('r', x - 2.825, y - 0.325, 1.675, 0.225)))
+        u.keep.append(kit.G.box(x - 9.4, y - 1.2, x - 2, y + 0.55))  # the way of the two gate wires
         u.stitch += [('VM', x - 4.1, y - 0.325), ('VM', x - 3.2, y - 0.325)]
         if i < 2:
             two(u, f'R{i + 1}', source, 'GND', 'SHUNT', '1206', (x - 5.1, y + 1.55, 180))
@@ -72,6 +73,9 @@ def common(u, at, pins, ys, x):
     power(u, x, ys)
     u.add('U1', 'MCU', 'QFN-28', *spot('U1'), p1='BK', p3='V33', p4='GND', p6='IA', p7='IB', p8='HA', p9='HB', p13='LINA', p14='LINB', p15='LINC', p16='HINA', p23='HINB', p26='HINC', p20='SWDIO', p21='SWCLK', p25='SHOW', p19='VMM', **pins)  # fmt: skip
     u.add('U2', 'DRIVER', 'QFN-16', *spot('U2'), p1='HINA', p2='LINC', p3='LINB', p4='LINA', p5='V5', p6='VM', p7='VM', p8='HOA', p9='LOA', p10='HOB', p11='LOB', p12='HOC', p13='LOC', p14='GND', p15='HINC', p16='HINB', p17='GND')  # fmt: skip
+    x, y, _ = at['U2']
+    u.stitch += [('GND', x - 0.4, y - 0.4), ('GND', x + 0.4, y + 0.4)]  # its heat goes into the areas inside
+    u.pours.append(('GND', 0, ('r', x + 0.25, y + 1.0, 0.14, 0.3)))
     u.add('U3', 'LDO', 'SOT-23', *spot('U3'), p1='GND', p2='V33', p3='V5')
     u.add('U4', 'OPAMP', 'MSOP-8', *spot('U4'), p1='IA', p2='NA', p3='PLA', p4='GND', p5='PLB', p6='NB', p7='IB', p8='V33')
     u.add('U5', 'COMP', 'SOT-23-5', *spot('U5'), p1='TRIP', p2='GND', p3='MOST', p4='BK', p5='V33')
@@ -90,6 +94,7 @@ def common(u, at, pins, ys, x):
 
 
 NEAR = [
+    ('U4', '1', 'U1', '6', 0.5), ('U4', '7', 'U1', '7', 0.5),
     ('C6', '1', 'U1', '3', 3), ('C6', '2', 'U1', '4', 3), ('C7', '1', 'U4', '8', 2), ('C8', '1', 'U2', '7', 3), ('C4', '1', 'U2', '5', 2), ('C5', '1', 'U3', '2', 2),
     ('R3', '1', 'R1', '1', 2), ('R4', '1', 'R1', '2', 2), ('R5', '1', 'R2', '1', 2), ('R6', '1', 'R2', '2', 2), ('R8', '1', 'U4', '2', 1), ('R10', '1', 'U4', '6', 1),
     ('C9', '1', 'R13', '1', 1), ('C10', '1', 'U1', '19', 1),

@@ -119,6 +119,7 @@ class Unit:
         s.parts, s.holes, s.nest, s.keep, s.joined = [], [], [], [], []  # joined: pads of a plane that share one hole
         # for boards that carry the current of a motor: bare pads for wires (net, layer, shape), copper areas (net, layer, shape) and fixed holes (net, x, y)
         s.bare, s.pours, s.stitch = [], [], []
+        s.tall = {}  # part: boxes where it finds no room below the board
 
     def add(s, ref, kind, shape, x=None, y=None, turn=0, **nets):
         s.parts.append(

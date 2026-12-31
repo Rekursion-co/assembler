@@ -23,8 +23,7 @@ STUFF = {  # what each kind leaves out
     'M20': {*ROD, 'C15', 'C16', 'C17', 'C18'},
 }
 AT = {
-    'U1': (47.5, MID, 0), 'U2': (54.9, MID, 0),
-    'C1': (54.6, 1.65, 0), 'C2': (54.6, 12.35, 0), 'C3': (49.6, 12.35, 0),
+    'U2': (55.0, MID, 0), 'C1': (54.6, 1.65, 0), 'C2': (54.6, 12.35, 0), 'C3': (49.6, 12.35, 0),
 }  # fmt: skip
 
 
@@ -56,6 +55,7 @@ def unit(places=None):
         put(c, 'V33', 'GND', 'C100N', at=(x + 0.1, MID - 2.6, 0))
     core.keep(u)
     u.keep += [kit.G.box(0, 0, 34.6, D)]  # the strip with the sensors of the rod stays free of the rest
+    u.tall = {r: [kit.G.box(30, MID - 2.6, 70, MID + 2.6)] for r in ('U3', 'U4', 'U5', 'D1', 'D2', 'D3')}  # the stator stands highest in the middle
     if places:
         kit.module(kit.HERE / 'place.py', 'place').read(places, u)
     return u
