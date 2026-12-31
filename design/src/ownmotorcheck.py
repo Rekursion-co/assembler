@@ -6,19 +6,22 @@ python src/ownmotorcheck.py --test             plants faults, each has to be not
 
 headfit.py asks the same of pump head, worm gear, fans, gripper and feed roller.
 It takes sizes from the text of the PDF and from the DXF, not from ownparts.py that drew them. The cell, the magnets and the bought motors come from their own tables.
+motorfit.py asks whether the cell has the loose parts, the moves and the stops that these motors need.
 """
 
 import ast, collections as C, copy, csv, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
-import fits, headfit
+import fits, headfit, motorfit
 
 H = pathlib.Path(__file__).resolve().parents[1]
 MADE = H / 'Motors/made'
 f = lambda v: float(v or 0)
 LINE = re.compile(r'^ *(\d+) ([xyz-]) +((?:[xyz] -?[\d.]+ +)*)(-?[\d.]+) +(-?[\d.]+)  (.*)$')
 WASTE = 0.08
-CORE = lambda k: {'A15': 'M15', 'A15L': 'M15L', **headfit.SAME}.get(k, k if k in ('M42P', 'M60F', 'M60S') else k.rstrip('B'))
+CORE = lambda k: {'A15': 'M15', 'A15L': 'M15L', **headfit.SAME}.get(
+    k, k if k in ('M42P', 'M60F', 'M60S') else k.rstrip('B')
+)
 
 
 def rd(p):
@@ -77,6 +80,7 @@ def read(order=None):
     I = H / 'Motors/inputs'
     X |= {n: rd(I / f'{n}.csv') for n in ('own_bought', 'own_glue', 'motor_parts', 'replaces')}
     X |= headfit.read()
+    X |= motorfit.read() | dict(prices=rd(I / 'prices.csv'), core=CORE)
     X['magnetic'] = {r['motor']: r for n in ('step', 'magnet') for r in rd(I / f'{n}_motors.csv')}
     X['cell'] = {(r['motor'], r['piece']): r for r in rd(H / 'Motors/data/pieces.csv')}
     X['motors'] = {r['motor']: r for r in rd(H / 'Motors/data/motors.csv')}
@@ -156,6 +160,7 @@ def check(X):
         fit(k, c, m, P[k], X, cell, say)
         lamination(k, c, m, P[k], X, say)
         work(k, c, P[k], X, say)
+    motorfit.cells(X, say)
     headfit.heads(X, P, say)
     order(P, X, say)
     return bad
@@ -351,7 +356,9 @@ def work(k, c, L, X, say):
     if '{' in t or '?' in t:
         say(k, 'a step has an empty place')
     way = [r['where'][6:] for r in S if r['where'].startswith('cell: ')]
-    cell = [s for i, (m, s) in enumerate(X['moves']) if m == c and (not i or X['moves'][i - 1] != (m, s))]
+    cell = [
+        s for i, (m, s) in enumerate(X['moves']) if m in (c, f'test {c}') and (not i or X['moves'][i - 1] != (m, s))
+    ]
     i = 0
     for s in way:  # every station of the steps comes in the same order in the program of the cell
         while i < len(cell) and cell[i] != s:
@@ -535,6 +542,7 @@ def test(X):
         plant('no retaining compound', lambda Y: Y.update(order=[r for r in Y['order'] if not r['item'].startswith('retaining compound 638, 50')]), 'missing')  # fmt: skip
     plant('a kind that nobody has drawn', lambda Y: Y['count'].update(M99=3) or Y['replaces'].append(dict(Y['replaces'][0], made='M99')), 'nobody has drawn')  # fmt: skip
     plant('another price in the sum of the line', lambda Y: Y['motor_parts'][0].update(magnets='1.00'), 'by its parts')
+    motorfit.plants(plant)
     headfit.plants(plant, X, (put, word, move, size))
     print(f'ownmotorcheck --test: {tried} planted faults, {tried - len(missed)} noticed' + ('; missed: ' + '; '.join(missed) if missed else ''))  # fmt: skip
     return bool(missed)

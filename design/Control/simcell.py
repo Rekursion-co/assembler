@@ -13,7 +13,7 @@ import bisect, copy, json, math, pathlib, random, re, sys, zlib, collections as 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, jobs, pull, runtime as R, simaxis, track, trays, turn
+import cells, jobs, pull, runtime as R, simaxis, torque, track, trays, turn
 
 STAR, CONE = (0.03, -0.02), (
     -0.04,
@@ -317,10 +317,11 @@ class World:
         s.rpm = C.defaultdict(float)
         s.hot = {}
         s.stuck, s.wire, s.dead = {}, {}, set()  # signal -> value, signal -> uA, outputs without effect
-        s.coil, s.laid = (
+        s.coil, s.laid, s.cups = (
             0.352,
             {},
-        )  # mm, the real sheet of the coil that is in. The sheets that lie in the stack of each motor
+            {},
+        )  # mm, the real sheet of the coil that is in. The sheets that lie in the stator and in the rotor of each motor
         s.cut = [0.0, 0.0]  # seconds along the outline of a sheet, and seconds of them with beam and air
         s.sheet = False  # a sheet hangs at the magnet
         s.slip = {}  # spindle -> share of the speed that it really reaches
@@ -380,6 +381,12 @@ class World:
             0.0,
             False,
         )  # kohm from a winding to the stack, 0: none. A pin or a wire of the leak test hangs loose
+        s.strong, s.rubs = (
+            1.0,
+            0.0,
+        )  # the motor under test: its voltage and torque as a share of a good one, and Nm with which it rubs
+        s.turned = 0.0, 0.0, 0.0  # s, degrees and turns a minute of the load when somebody last looked
+        s.motors, s.volts = None, {}  # what a good motor shows, and that for each speed that came up
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
         s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
         s.soft, s.thick, s.most = (
@@ -480,8 +487,9 @@ class World:
             s.sheet = s.sheet or s.on('Stacker magnet', 0.2) and s.cut[1] > 0.9 * s.cut[0] > 0 and 'sheet' not in s.gone
         elif w == 'stacker over the strip':
             s.sheet = False
-        elif w == 'magnet up' and s.sheet and s.last('cut/Stacker lift')[0].endswith('stators'):
-            s.laid.setdefault(m.spec.get('nr'), {})[m.k] = s.coil
+        elif w == 'magnet up' and s.sheet and s.last('cut/Stacker lift')[0].startswith('sheet down on the'):
+            to = s.laid if s.last('cut/Stacker lift')[0].endswith('stators') else s.cups
+            to.setdefault(m.spec.get('nr'), {})[m.k] = s.coil
 
     def _bar(s, dt):
         """A turned part: chips only with coolant and a bar that turns. The place of the slide in a last cut decides what the part has in the end."""
@@ -833,7 +841,10 @@ class World:
         m = s.m(q['axis'])
         L = m.cfg['moves'].get(m.job) or ()
         what, stacks = BLOCK[k] if L and m.spec['list'] == 'force block' else (q['what'], 0)
-        z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']] if x[2] == what), None) if L else None
+        first = (
+            m.spec.get('rows', (0,))[0] if L else 0
+        )  # the plate goes down twice, and the cups of a rotor are not as high as the stator
+        z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']][first:] if x[2] == what), None) if L else None  # fmt: skip
         load = q['load'] * s.soft.get(k, 1.0)
         rest = 0.0 if load else 0.3  # a stack of springs without load stands lower
         if z is not None and 'beside' in q:
@@ -848,7 +859,10 @@ class World:
         if stacks:
             return s.block(q, s.z(q['axis']) - z, load, rest, stacks)
         par, new = m.spec['par'], s.q['values']['sheet']
-        high = sum(t + new / jobs.FILL - new for t in s.laid.get(m.spec.get('nr'), {}).values())
+        stator = par.get('piece', 'stator stack') == 'stator stack'
+        high = sum(t + new / jobs.FILL - new for t in (s.laid if stator else s.cups).get(m.spec.get('nr'), {}).values())
+        if not stator and par.get('cups', 1) > 1:  # the foils between them
+            high += par['rotor_high'] - par['cups'] * par['cup_high']
         x = max(0.0, s.z(q['axis']) - z + high - par['high'] + s.thick)
         p = min(max((q['bends'] * x - load) / (q['bends'] + q['rate']), rest), q['stop'])
         return p, max(q['bends'] * (x - p), 0.0)
@@ -1002,6 +1016,29 @@ class World:
             return 3.0 if any(s.bus.d[d]['plan'] for d in s.axis['Lathe/C']['drives']) else 0.2
         return 0.0
 
+    def tested(s):
+        """The motor under test and how fast the load turns it: (its numbers, turns a minute). None: nothing is coupled to the load."""
+        m = s.m('test/Test load')
+        t, z, n = s.turned
+        now = s.bus.now, s.z('test/Test load')
+        if now[0] - t > 0.03:
+            n = abs(now[1] - z) / (now[0] - t) / 6 if now[0] - t < 0.5 else 0.0
+            s.turned = (*now, n)
+        if m.job is None or not m.spec or 'torque' in s.gone:
+            return None, n
+        s.motors = s.motors or torque.motors()
+        return s.motors.get(torque.kind(m.spec['list'])), n
+
+    def turned_by_load(s):
+        """Volts behind both windings that the motor gives when it is turned. A pin or a wire that hangs loose: nothing."""
+        q, n = s.tested()
+        if q is None or s.loose or n < 20:
+            return 0.0
+        k = q['volt'], round(n / 10), s.strong
+        if k not in s.volts:
+            s.volts[k] = max(0.0, torque.shown(q, 10 * k[1], s.strong, 90)[0])
+        return s.volts[k]
+
     def leaks(s):
         """Volts behind both windings: 48 V over 100 kohm, winding A, 47 kohm, winding B, 180 and 20 kohm, stack."""
         z = s.z('test/Test contacts')
@@ -1094,12 +1131,10 @@ class World:
                 0.5 if 'arm' in s.gone else 1.0
             )  # while the needle stands the leaf holds the wire with the same pull
         if n == 'Leak test volts':
-            return s.leaks()
-        if n == 'Load cell':
-            m = s.m('test/Test load')
-            L = m.cfg['moves'].get(m.job, ())
-            run = m.moving and m.k < len(L) and L[m.k]['what'].endswith('runs')
-            return 8.8 if run and 'torque' not in s.gone else 0.0
+            return s.leaks() or s.turned_by_load()
+        if n == 'Load cell':  # what the motor takes to turn. A good one needs half of what it may
+            q, v = s.tested()
+            return 0.0 if q is None or v < 20 else (torque.drag(q, v) / 2 + s.rubs) / torque.LEVER
         return 0.0
 
 
@@ -1255,7 +1290,26 @@ def demo(cell):
         return out
     if cell == 'Motors':
         w = next(w for w in q['work'] if w[1] == 'M42B')
-        return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)))]
+        return [
+            (
+                w[0],
+                dict(
+                    list='M42B',
+                    par=w[2]
+                    | dict(
+                        sheets=2,
+                        high=0.73,
+                        turns=1,
+                        grind_bore=8,
+                        grind_rotor=8,
+                        cups=2,
+                        foils=1,
+                        cup_high=0.365,
+                        rotor_high=0.83,
+                    ),
+                ),
+            )
+        ]
     if cell == 'Lift':
         return [(w[0], dict(list=w[1], par=w[2])) for w in q['work']]
     if cell == 'Axis':  # one of each kind of tray

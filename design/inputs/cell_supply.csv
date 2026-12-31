@@ -126,8 +126,8 @@ metal switch I1,,\+,takes,19.2,30,DC,,,own,"electronics/I1: calculated from 19.2
 3290 + SBW PT100 0 to 100 C,,\+,takes,10,30,DC,,,assumed,"two wires, usual transmitter: 8 to 30 V"
 Lathe: Gauge,,\+,takes,20,28,DC,,,ask,own measuring head with an amplifier that nobody has chosen yet
 Lathe: Touch probe,,\d+,bears,0,30,DC,,,own,contact of our own
-load cell FX293X-040B-0010-L,,\+,takes,4.75,5.25,DC,,,search,"FX29 with 0.5 to 4.5 V: 5 V, 24 V destroys it. design/inputs/analog.csv"
-FX293X-040B-0010-L,,\+,takes,4.75,5.25,DC,,,search,"FX29 with 0.5 to 4.5 V: 5 V, 24 V destroys it. design/inputs/analog.csv"
+force button F1 44 N,,\+,takes,4.75,5.25,DC,,,own,electronics/F1: calibrated on N22 with 5 V
+electronics/F1,,\+,takes,4.75,5.25,DC,,,own,electronics/F1: calibrated on N22 with 5 V
 GPO-3,,5 V,takes,4.5,5.5,DC,,,search,"chip AS5047P, 4.5 to 5.5 V. Without its regulator bridge no 3.3 V"
 AS5048A-TS_EK_AB,,5 V,takes,4.5,5.5,DC,,,search,3.3 or 5 V by shop page and electronics/C1/gauge/README.md
 glass scale,,5 V,takes,4.5,5.5,DC,,,assumed,"with 5 V TTL, as ordered"
@@ -164,7 +164,7 @@ D1D40,,\+,bears,3.5,32,DC,,,search,"Sensata: 3.5 to 32 V DC at its input, read i
 D1D40,,1|2,bears,0,100,DC,,,search,Sensata: up to 100 V DC through its output
 D1D40,,2,passes,,,DC,1,,search,its output
 heater cartridge,,1|2,takes,24,48,DC,,,own,ordered for 48 V
-"MFR1WSFTE52-100K, -47K, -180K and -20K",,\+,bears,0,350,DC,,,own,resistors of 100 kohm in series
+"MFR1WSFTE52-100K, -47K, -180K, -20K, with TDK FG20X7R1H106KRT06",,\+,bears,0,350,DC,,,own,resistors of 100 kohm in series
 spring contacts,,.*,bears,0,48,DC,,,own,pins of our own
 MRS25000C3740FCT00,,.*,bears,0,12,DC,,,own,resistor
 "set of 8 brake resistors, 2 ohm, 50 W",,[RS],bears,0,60,DC,,,assumed,resistors

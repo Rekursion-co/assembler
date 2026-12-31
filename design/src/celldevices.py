@@ -18,11 +18,11 @@ rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')
 # bought parts that never have a wire
 DEAD = re.compile(
     r'(strip coil|feed rolls|straightener|belt|coupling|ball screw|own screw|screw \d|bearing|rail |block |nut |porous|powder|ceramic|grinding wheel|wire spool|wire guide'
-    r'|planetary|bit$|syringe|load coupling|pulley|crossed roller|air pump head|air tank|levelling|tie rod|magnet$|disc springs|suction nozzle|worm|tool clip|radiator|rubber foot'
+    r'|planetary|bit$|syringe|PTFE foil|pulley|crossed roller|air pump head|air tank|levelling|tie rod|magnet$|disc springs|suction nozzle|worm|tool clip|radiator|rubber foot'
     r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|silencer|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
-    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
+    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$|parallel pin|brass screws|claw set|box 400x300x120$|test lead set$'
     r'|cable chain|rubber pad|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip |sealing strip '
     r'|bevel gears|bevel wheel|rubber buffer|O-ring|pad board|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
     r'|micro switch$|pane \d|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',

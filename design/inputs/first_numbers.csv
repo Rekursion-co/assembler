@@ -327,6 +327,8 @@ Motors,filter box,,,,"ask: Please quote a filter box for the fume of a laser tha
 Motors,first coil of strip,,,,with the strip of the motors
 Motors,first wire and powder,,,,"ask: Please quote 1 kg of epoxy powder for the slots of electric motors, for a fluidised bed, class F (155 °C) or better, cured at 180 to 200 °C, for example MCP-5260 or 3M Scotchcast 5230N. What is the smallest pack? (The wire comes with the wire of the motors.)"
 Motors,"foam rubber 3 mm, 200 x 300",,,,"any shop: EPDM, black"
+Motors,"PTFE spray, 400 ml",,,,"any shop: a dry film, without silicone oil"
+Motors,"PTFE foil 0.1 mm, disc",,,,"cut by hand from the foil of 300 x 1000 in the list of our own motors, nothing more to order"
 Motors,"grease, 400 g",DIN 51825 KP2K,,,
 Motors,grinding wheels CBN,552820-10,,,"3 mm shank, sizes to be checked"
 Motors,hard washer M10,ISO 7089 M10,,,"20 x 10.5 x 2, 300 HV"
@@ -335,7 +337,6 @@ Motors,"heat paste, 10 g",,,,any shop: a paste that stands 250 °C
 Motors,heater cartridge,CHeater10D80L,,,"110 V and 80 mm long, the drawing has 24 V and 60 mm: ask for the right one"
 Motors,laser cutting head,,,,"ask: Please quote a fibre laser cutting head for 1 kW with QBH input, collimator 50 mm and focus lens 80 mm, whose two halves can be used apart, because three mirrors for 1080 nm stand between them, height sensor with an output of 0 to 10 V, gas up to 10 bar, for steel sheet of 0.35 mm, and ten nozzles of 0.5 mm. Is a collimator of 50 mm possible in your small head? Price, size, weight and time?"
 Motors,laser signs and glasses,"MSE PRO, 900 to 1100 nm, OD 8+",,,two pairs and two labels. The mark of EN 207 must name 1080 nm
-Motors,load coupling set,CXHG,,,the 14 mm shaft needs a larger one
 Motors,lock nut M3,ISO 7040 M3,,,
 Motors,magnet 12x5,,,,"any shop: disc of N35, nickel"
 Motors,"matt black paint, 400 ml",,,,"any shop: its black is soot, stands 200 °C"

@@ -12,11 +12,13 @@ import copy, csv, json, math, multiprocessing, pathlib, random, re, sys, tempfil
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import build_cells, cellbench, cells, jobs, lie, longbed, panel, runtime as R, shop, simcell, trays
+import build_cells, cellbench, cells, jobs, lie, longbed, panel, runtime as R, shop, simcell, torque, trays
 
 DT = 0.05
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
-SMALL = dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)
+SMALL = dict(
+    sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8, cups=2, foils=1, cup_high=0.365, rotor_high=0.83
+)
 NC = """(TEST PLATE)
 (OUTLINE, BLOCK 100 X 60 X 20)
 G17 G21 G40 G49 G80 G90
@@ -506,6 +508,8 @@ def strayed(film, rig):
     if film.n == 1:
         for u in rig.cell.m:
             a, b = ([q for q in x.seen if q[0] == u] for x in (film, rig))
+            if {q[2] for q in a} == {0}:
+                continue  # no move of this list is its own: it goes to its place before its next work
             for x, y in zip(a, b):
                 if x[2] != y[2] or not same(rig.cell.m[u], x[3], y[3]):
                     return f'{u} went to another place after the stop, step {y[2]}'
@@ -675,7 +679,7 @@ def pressed(film):
                         f'{film.cell} at {t:.0f} s: after a stop {m.name} would press on {r["what"]} at {b:.1f} mm, the list pressed at {a:.1f} mm'
                     )
     if (
-        film.cell == 'Motors' and not n and film.spec['list'] != 'force block'
+        film.cell == 'Motors' and not n and not film.spec['list'].startswith(('force ', 'test '))
     ):  # there the press only touches and goes up again
         bad.append('Motors: the hot plate does not get its force back after a stop')
     return n, bad[:3]
@@ -813,6 +817,11 @@ BLIND = [
     ),
     (
         'Motors',
+        'Load cell shows 0 all the time',
+        'a person pushes the arm once a month, cells/care.csv, and turns each motor by hand before its test',
+    ),
+    (
+        'Motors',
         'Heaters are cut stuck at 0',
         'only the signal lies: the plates get cold, and their thermocouples show it',
     ),
@@ -840,6 +849,10 @@ ALSO = {  # another signal shows it, or the axis itself is named
 }
 ONLY = {  # jobs that show only what no other job shows: the names of the faults that are planted there
     ('Motors', 'force block'): '.*force block.*|the springs under .*|(Press|Join) spring switch.*',
+    (
+        'Motors',
+        'test M20',
+    ): 'the motor gives .*|the magnets are .*|a winding of another motor|the shaft of the motor .*|the rotor rubs',
     ('Gauge', 'plate with the master rings'): '(Puff|Cutter air) valve.*|Air pressure stuck at 1',
 }
 
@@ -1061,7 +1074,6 @@ GONE = dict(
         ('the hand grips nothing', 'part', 'Hand drive lag', ['Hand drive lag']),
         ('the wire is torn', 'wire', 'Wire sensor', ['Wire sensor']),
         ('a screw is missing', 'screw', 'Driver motor current', ['Driver']),
-        ('the motor has no torque', 'torque', 'Load cell', ['Load cell']),
     ],
 )
 
@@ -1081,9 +1093,19 @@ def more_motors(film):
                 (f'the force block is not under the {where}', lambda rig: rig.w.gone.add('stack'), t, n),
             ]
         return out
-    beam = used('Laser source beam', ('put',))
     leak = used('Leak test puts', ('put',))
     set_ = lambda k, v: lambda rig: setattr(rig.w, k, v)
+    other_ = ['another voltage than a good one']
+    weak = [
+        ('the motor gives a fifth less torque', set_('strong', torque.LESS), leak, other_),
+        ('the magnets are 15 % too weak', set_('strong', torque.WEAK), leak, other_),
+        ('a winding of another motor', set_('strong', 1.2), leak, other_),
+        ('the shaft of the motor is not coupled', lambda rig: rig.w.gone.add('torque'), leak, other_),
+        ('the rotor rubs', set_('rubs', torque.RUB), leak, ['The motor is hard to turn']),
+    ]
+    if film.spec['list'].startswith('test '):
+        return weak
+    beam = used('Laser source beam', ('put',))
 
     def power(rig):
         """Somebody asks for 500 W in place of 300 W, although the tables of the cell do not allow it."""
@@ -1159,6 +1181,7 @@ def more_motors(film):
             leak - 1,
             ['two of its wires'],
         ),
+        *weak,
         ('only 6.5 bar before a cut', empty, used('Laser head', ('within',)), ['Less than 7 bar']),
         ('the air goes away during the cut', lambda rig: setattr(rig.w, 'leak', 2.0), beam, ['Air pressure']),
         ('the head stands still with the beam on', freeze, beam - 0.2, ['The laser is on but its head stands still']),
@@ -1565,7 +1588,7 @@ def coils(long):
     if rig.run(until=lambda: len(rig.w.laid.get(0, ())) > 1) or not rig.cell.coil or abs(rig.cell.coil - 0.352) > 0.003:
         bad.append(f'after the button for a new coil nobody is asked for its sheet: {rig.cell.coil}')
     q = cells.load('Motors')  # and by counting: every motor with every coil that the page takes
-    for key, p in {w[1]: w[2] for w in q['work']}.items():
+    for key, p in {w[1]: w[2] for w in q['work'] if 'high' in w[2]}.items():  # the tests of small motors cut nothing
         for i in range(320, 381):
             off = sum(jobs.sheets(q, p | dict(sheet=[[0, i / 1000]]))) - p['high']
             if abs(off) > 0.2:
@@ -2842,11 +2865,20 @@ FILM = dict(
     Motors=[
         (
             'M42B',
-            dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=6.17) | SMALL),
+            dict(
+                list='M42B',
+                par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=6.17) | SMALL | torque.par('M42B'),
+            ),
             1,
             12.0,
         ),
         ('force block', dict(list='force block', par={}), 1, 4.0),
+        (
+            'test of a small motor',
+            dict(list='test M20', par=dict(motor='M20', metal='steel') | torque.par('M20')),
+            1,
+            2.0,
+        ),
     ],
 )
 

@@ -11,10 +11,10 @@ It stands on the free shelf in the north-east of the line, 1.6 m long, with its 
 1. **Cut.** A 300 W laser cuts thin steel sheet (0.35 mm) from a coil. Its fibre stands still, and three mirrors guide the beam to the moving head. A magnet lifts each sheet onto its stack. Scrap falls into a drawer that a person pulls out at the front.
 2. **Press.** Two hot plates bond the stack with 2.6 kN at 225 °C. The sheet comes with a varnish that glues.
 3. **Coat.** The hot stator dips into epoxy powder, which becomes the insulation of the slots. The oven cures it for 30 minutes.
-4. **Grind.** A small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even.
+4. **Grind.** A small wheel takes 0.05 mm off the bore and off the rotor, so that the air gap of 0.06 mm is even. A person scrapes the epoxy off both rims first and sets the stator true with a plug.
 5. **Wind.** A hollow needle lays the wire from slot to slot.
-6. **Join.** Shaft, magnets, bearings, caps and screws.
-7. **Test.** Resistance, insulation and torque against a second motor.
+6. **Join.** A person puts in the rotor with its magnets, the bearings and the caps. The cell turns the four screws. The motor stands on a riser with its shaft down.
+7. **Test.** The cell looks for a leak between winding and stack. Then a second motor turns the new one at two speeds, and the cell reads the voltage that it gives. A motor with a fifth less torque gives a fifth less voltage. A force button shows how hard it turns. A loose lead joins the plug of the motor to the six pins of the station.
 
 One hand on a rail carries the pieces. A person refills material and changes needle, wheel and wire between two kinds of motor.
 
@@ -23,7 +23,7 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | Motor | Replaces | Holding torque, unlucky motor | Pieces |
 |---|---|---|---|
 | M42, M42B with brake | step motors of 42 mm | 0.47 Nm | 217 |
-| M42P, 24 mm long | short step motor of 42 mm, winding station | 0.16 Nm | 17 |
+| M42P, 26.4 mm long | short step motor of 42 mm, winding station | 0.16 Nm | 17 |
 | M57, M57B with brake | step motors of 57 mm | 1.49 Nm | 19 |
 | M60, M60B with brake | servos of 100 and 400 W | 1.42 Nm | 6 |
 | M60F, up to 12,000 rpm | motors inside bought extractors | 0.79 Nm | 4 |
@@ -60,12 +60,14 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 What a builder should know first:
 
 - **The first line makes its small motors, pumps and grippers itself.** These stay bought: servos (M60, M60B), the motor with a hollow shaft at N08/R5 (it needs 0.2 degrees), the inlet fan of the oven N09 (ours gives 15 m³/h and 20 are wanted) and the hot air fan of the oven (its circuit gives 230 V, ours needs 24 V). The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
+- **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits for its rotor.
+- **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, plates and half couplings for the test, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
+- **The epoxy on the rims is scraped, not masked.** A mask would go by hand onto a stack of 200 °C.
 - **The vacuum pump has 3 % to spare against the data sheet of the bought one,** 2.05 against 1.99 L/min at 58 kPa. A machine with the leak that we assume needs half of it. Nobody has measured that leak. If the first pump gives less, turn it faster: at 5,500 rpm it gives 2.6 by calculation.
 - **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
-- **The actuators A15 cannot be finished yet.** Nobody has drawn their drive board, and ours do not know their place after a power cut. So the 36 of the first line are bought (F288).
-- **The cell presses the rotor of a step motor as one stack.** It needs separate cups with ring magnets between them. Foils between the cups are the proposal. The program has to stop for them, and today it does not.
+- **The actuators A15 cannot be finished yet.** Their drive board is being drawn ([decision of 31 December 2026](../../docs/decisions.md)). Ours do not know their place after a power cut: they drive against their stop once after power on.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
-- **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
+- **Three motors are longer than the bought ones:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27. The cells draw them in their real size. Still to look at: the extractor (M60F) and three places of the M42P in the machines.
 - **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
 
 ## What the simulation shows
@@ -74,7 +76,7 @@ What a builder should know first:
 |---|---|
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
-| Does anything in the cell collide? | No, in 11,069 moves for thirteen motors, with the other stations at work |
+| Does anything in the cell collide? | No, in 7,427 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work |
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
@@ -121,7 +123,8 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 - **The laser can blind.** Door, roof and scrap drawer have switches that cut its power ([electrical/](electrical/README.md)), and every opening has a light trap. It stays unplugged until a laser safety officer has measured at every seam and signed ([F107](../../planning/findings.csv)).
 - **Which laser?** The plan assumes one that is made for welding. Its maker has not confirmed that it may cut, and has not stated the smallest bend of its fibre (F109). The cell needs 200 mm.
 - Where a person stands: in the bay of the lift N01, with the lift pushed aside, over the loose step at the gate. Sheets, cut lists and open points: [build/](build/README.md). Each open point names the order, the part or the step that waits for its answer.
-- **One part comes late.** The maker of the load cell behind the winder names 36 weeks. The cell is built and wired without it, only winding and the torque test wait. The type for 25 lbf has the same body and can stand in for seven of our ten motors (`../Control/pull.py`). The other three are small ones that the first line buys, so nothing of it waits.
+- **Our own force button F1 for 44 N stands behind the winder and at the test** ([electronics/F1](../../electronics/F1/README.md)). The maker of the bought load cell names 36 weeks for it. By calculation all ten wires stay inside their limits with ours (`../Control/pull.py`). The bought one still fits both seats, with a flat pad. Calibrate each button on the bench N22 first, then once more in its place: 1 kg on the wire shows 9.8 N on the page and is 13.7 N on the button, 1 kg on a lever of 100 mm at the test shows 16.6 N.
+- **The test knows a good motor only by calculation.** Measure the first three of each kind with lever and weights, and type their voltage into [torque_seen.csv](inputs/torque_seen.csv) (`../Control/torque.py`). The cell cannot turn the motor of the small actuators A15. Three checks by hand stand in their steps.
 - Trials P12 to P15 in [trials.csv](../../planning/trials.csv) make two motors of 42 mm. Until they pass, all motors stay on the buying list.
 - **Fast wheels and rotors can burst** (F119). Trial P19 turns them too fast in a closed steel box first. P20 tests the spindle.
 

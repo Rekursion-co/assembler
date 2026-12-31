@@ -3,3 +3,4 @@ Powder,stator,52.5,coat: ,"the stack is dipped into the powder, which is drawn a
 Powder,Carrier,16.5,coat: ,"the plug in the bore, 16 mm thick, is dipped with the stack. Its handle stays 21 mm over the powder"
 Carrier,stator,6.6,plug,"each bore has its own plug, the drawn one fits the M42"
 Force block pin,carrier block,4.1,,"the pin stands in its hole of the block, and the block is played as a full box"
+Riser stop M42,carrier block,4.1,join: ,"the foot of the force block has a hole Ø6, 6.5 deep, for each stop, and the block is played as a full box"
