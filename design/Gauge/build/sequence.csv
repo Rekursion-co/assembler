@@ -36,11 +36,11 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 35,cell,press in,Key arm pin 2,dowel pin 4x10,,Key arm,,,,,,,,Key arm: pressed in,the front,0.001,
 36,cell,press in,Key arm pin,dowel pin 4x10,,Key arm,,,,,,,,Key arm: pressed in,the front,0.001,
 37,cell,mount,Filter box,filter box,,shelf,,,,,,,,"shelf: stands on it, slides out",above,1.6,
-38,bench,lay down,Fan shroud,"drawings.pdf, page 120",,,,,,,,,,,,0.026,"mark the holes of Fan shroud from the part itself, take it off again, drill: marked.csv, line 15"
+38,bench,lay down,Fan shroud,"drawings.pdf, page 120",,,,,,,,,,,,0.029,"mark the holes of Fan shroud from the part itself, take it off again, drill: marked.csv, line 15"
 39,bench,mount,Fan,M36F,,Fan shroud,4 x M3x8,445 446 447 448,1,hex key 2.5,yes,long arm in the screw,,,the back,0.13,
-40,bench,mount,Fan wheel,"drawings.pdf, page 121",,Fan,,,,,,,,Fan: pushed on the shaft with retaining compound,,0.058,"no straight way in along x, y or z: Fan shroud in the way, turn or tilt it"
+40,bench,mount,Fan wheel,"drawings.pdf, page 121",,Fan,,,,,,,,Fan: pushed on the shaft with retaining compound,the front,0.058,
 41,bench,press in,Fan inlet,"drawings.pdf, page 119",,Fan shroud,,,,,,,,"Fan shroud: lies in the step of its two feet, which press it on the box",above,0.0219,
-42,cell,mount the group,Fan shroud,"drawings.pdf, page 120",Fan + Fan inlet + Fan wheel,Filter box,,,,,,,,Filter box: four M3x12 into brass inserts of the printed box,above,0.236,"mark the holes of Fan shroud from the part itself, take it off again, drill: marked.csv, line 15"
+42,cell,mount the group,Fan shroud,"drawings.pdf, page 120",Fan + Fan inlet + Fan wheel,Filter box,,,,,,,,Filter box: four M3x12 into brass inserts of the printed box,above,0.239,"mark the holes of Fan shroud from the part itself, take it off again, drill: marked.csv, line 15"
 43,bench,lay down,Contact block 4,"drawings.pdf, page 112",,,,,,,,,,,,0.0159,
 44,bench,press in,Contact nut 8,nut M3,,Contact block 4,,,,,,,,Contact nut 8: pressed against the front,above,0.0004,
 45,bench,press in,Contact nut 7,nut M3,,Contact block 4,,,,,,,,Contact nut 7: pressed against the front,above,0.0004,
