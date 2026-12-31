@@ -695,7 +695,9 @@ def cut(c):
     )
     for px_ in (4490, 4575, 4660):
         c.screw('M3', 6, (px_, 602.5, 999), (0, 1, 0), [w9, sill])
-    dm = c.motor('Door motor', 'base', 'M20', 'x', (621, 1343), 4669, 1, shaft=10, note='Lifts the leaf with a cord on its drum')
+    dm = c.motor(
+        'Door motor', 'base', 'M20', 'x', (621, 1343), 4669, 1, shaft=10, note='Lifts the leaf with a cord on its drum'
+    )
     q = c.add('Door drum', 'base', [rod('x', 621, 1343, 3.75, 4670, 4679), rod('x', 621, 1343, 6, 4670, 4671), rod('x', 621, 1343, 6, 4678, 4679)], 'turn', AL,
               cut=[rod('x', 621, 1343, 2.5, 4669, 4680)], note='takes seven turns of a braided cord of 0.5 mm in one layer, so one turn lifts 25.1 mm. The cord is knotted through a hole of 0.8 mm in the rim')  # fmt: skip
     c.hold(q, dm, 'glued on the shaft with retaining compound, 250 °C take it off')
@@ -2725,7 +2727,12 @@ def test_hub(c, k, x, y, z, group, by):
     cut += [rod('z', x, y + s * HUB_PINS, 2.5, z - 1, top + 1) for s in (-1, 1)]
     p = c.add(f'Test hub {k}', group, rod('z', x, y, 15, z, top), 'bar', AL, cut=cut, note=f'bore Ø{2 * r:g} H7 for the shaft of the {HUBS[k]}. Bore first, then the screw, the slit last')  # fmt: skip
     c.screw('M3', 12, (x + 9.8, y - 5, z + HUB_HIGH / 2), (0, 1, 0), [p])
-    c.hold(p, by, ('lies on it, two pins Ø4 turn it' if by == 'Load hub' else 'lies on it, its weight keeps the foils flat') + '. Its screw is loose until it is clamped on the shaft of a motor')
+    c.hold(
+        p,
+        by,
+        ('lies on it, two pins Ø4 turn it' if by == 'Load hub' else 'lies on it, its weight keeps the foils flat')
+        + '. Its screw is loose until it is clamped on the shaft of a motor',
+    )
     return p
 
 
