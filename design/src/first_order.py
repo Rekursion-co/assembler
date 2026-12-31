@@ -218,7 +218,6 @@ def more(V):
                     at(k, SMALLS, 'material')[m] += v if 'printed' in k else v / 1000
         finally:
             slidein.rd = keep
-    at('label roll motor')['N19'] += 1
     at('strain gauge')['N01'] += 8
     at('spring plunger M6')['A-Lead-comb'] += 2
     import json

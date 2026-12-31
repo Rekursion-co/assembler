@@ -1687,6 +1687,7 @@ def label_head():
         'Pressed on by a rubber ring at both ends.',
         group='turns',
     )
+    m.screws['label roll motor'] += 1  # Motors/inputs/replaces.csv: our own M20F takes its place
     m.may |= {('press_roller', 'drive_roller')}
     return [m]
 
