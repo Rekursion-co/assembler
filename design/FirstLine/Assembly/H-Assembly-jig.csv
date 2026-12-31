@@ -17,7 +17,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 16,bench: drive Z servo,fit,pinion of Z servo,CCLU-C2-C-1.0-20-B8-B-P8,1,rail bar of Z servo,,,,,,,,,,,,,,,,2.0,"20 teeth hardened and ground, 8 mm bore"
 17,MGN9,screw together,rail bar of Z servo,,,MGN9,,,3 x M3x8,3,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,1.0,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
 18,bench: drive Z servo,drive complete,drive Z servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-19,bench: drive end guide,lay down,whole actuator of end guide,Actuonix L12-30-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+19,bench: drive end guide,lay down,whole actuator of end guide,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
 20,bench: drive end guide,fit,slider end of end guide,H-Assembly-jig_X1_end_guide_slider_end,1,whole actuator of end guide,,,,,,,,,,,,0.06,,Slides/drawings.pdf,55,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 21,bench: drive end guide,fit,housing of end guide,H-Assembly-jig_X1_end_guide_housing,1,whole actuator of end guide,,,,,,,,,,,,0.04,,Slides/drawings.pdf,53,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 22,bench: drive end guide,fit,saddle of end guide,H-Assembly-jig_X1_end_guide_saddle,1,whole actuator of end guide,,,,,,,,,,,,0.00,,Slides/drawings.pdf,56,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
@@ -34,12 +34,12 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 33,bench: drive linear motor,fit,pinion of linear motor,CCLD-S1W-DF-1.0-20-B10-B10,1,rail bar of linear motor,,,,,,,,,,,,,,,,2.0,"20 teeth, 10 mm bore"
 34,MGN9,screw together,rail bar of linear motor,,,MGN9,,,7 x M3x8,7,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,2.4,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
 35,bench: drive linear motor,drive complete,drive linear motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-36,bench: drive servo guide-120,lay down,whole actuator of servo guide-120,Actuonix L12-30-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+36,bench: drive servo guide-120,lay down,whole actuator of servo guide-120,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
 37,bench: drive servo guide-120,fit,slider jaw-120 of servo guide-120,H-Assembly-jig_Y3_servo_guide-120_slider_jaw-120,1,whole actuator of servo guide-120,,,,,,,,,,,,0.09,,Slides/drawings.pdf,68,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 38,bench: drive servo guide-120,fit,housing of servo guide-120,H-Assembly-jig_Y3_servo_guide-120_housing,1,whole actuator of servo guide-120,,,,,,,,,,,,0.06,,Slides/drawings.pdf,67,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 39,bench: drive servo guide-120,fit,saddle of servo guide-120,H-Assembly-jig_Y3_servo_guide-120_saddle,1,whole actuator of servo guide-120,,,,,,,,,,,,0.00,,Slides/drawings.pdf,69,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
 40,bench: drive servo guide-120,drive complete,drive servo guide-120,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-41,bench: drive servo guide120,lay down,whole actuator of servo guide120,Actuonix L12-30-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+41,bench: drive servo guide120,lay down,whole actuator of servo guide120,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
 42,bench: drive servo guide120,fit,slider jaw120 of servo guide120,H-Assembly-jig_Y4_servo_guide120_slider_jaw120,1,whole actuator of servo guide120,,,,,,,,,,,,0.09,,Slides/drawings.pdf,80,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 43,bench: drive servo guide120,fit,housing of servo guide120,H-Assembly-jig_Y4_servo_guide120_housing,1,whole actuator of servo guide120,,,,,,,,,,,,0.06,,Slides/drawings.pdf,79,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 44,bench: drive servo guide120,fit,saddle of servo guide120,H-Assembly-jig_Y4_servo_guide120_saddle,1,whole actuator of servo guide120,,,,,,,,,,,,0.00,,Slides/drawings.pdf,81,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."

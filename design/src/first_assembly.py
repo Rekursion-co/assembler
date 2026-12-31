@@ -284,6 +284,21 @@ def drives(m):
     return D
 
 
+def own_drive(no, axis=''):
+    """The own part that takes the place of a bought motor, actuator or gripper: 'A15', '' for the control board that nobody needs then, or None when it stays bought. Motors/inputs/replaces.csv"""
+    R = [r for r in table('Motors/inputs/replaces.csv', 'made', 'kind', 'price_line', 'note', 'first_line') if r['first_line'] != 'buy']  # fmt: skip
+    if no == 'LAC':
+        return ''
+    if no == '24 V worm gearmotor':
+        no = 'RM-ASMO-05Y'  # the same motor under another name, see fit.py
+    if no.startswith('Actuonix L12'):
+        if 'L12-50-50' in no:
+            return None  # Motors/inputs/still_bought.csv
+        strong = {w.strip(',.()') for r in R if r['made'] == 'A15L' for w in r['note'].split() if '/' in w}
+        return 'A15L' if axis in strong else 'A15'
+    return next((r['made'] for r in R if r['price_line'] == no and r['kind'].startswith(('CS-', 'gripper', 'gear motor 24 V'))), None)
+
+
 def bare(axis):
     return re.sub(r'(?<=\d)[a-z]$', '', axis)
 
@@ -411,15 +426,18 @@ def things(m, X=None):
                 )
             else:
                 work = p.get('vendor_part') == 'WORK PIECE' and node not in bodies
+                no = c.get('part_number') or p.get('vendor_part', '')
+                mk = own_drive(no)
                 add(
                     r['name'],
-                    c.get('part_number') or p.get('vendor_part', ''),
+                    f'own {mk}' if mk else no,
                     int(num(c.get('quantity')) or 1),
                     num(r['kg']),
                     '',
                     node,
                     'loose' if work else '',
                     r['role'],
+                    file=f'Motors/made/{mk}.pdf' if mk else '',
                 )
     with_ = one_part(m)
     for r in of('Stages/adapters.csv', m, 'no', 'item', 'to', 'volume_cm3', 'material', 'role'):
@@ -461,6 +479,11 @@ def things(m, X=None):
             if r['made_here'] or r['part_number'].startswith(('inside the purchased', 'see order')):
                 continue
             role, no, note, file = r['role'], r['part_number'], r['detail'], ''
+            mk = own_drive(no, axis)
+            if mk == '':
+                continue
+            if mk:
+                no, file, note = f'own {mk}', f'Motors/made/{mk}.pdf', 'from the motor cell, with its board inside'
             u = own.get((axis, {'linear unit': 'linear unit', 'ball screw and nut': 'ground screw'}.get(role, '')))
             if u:
                 no = (
@@ -491,17 +514,18 @@ def things(m, X=None):
         item = r['motor_label'].split(' ', 1)[1]
         u = inside.get(item)
         node = next((f'motor of {i}' for a, i in drive if i == item), '')
+        mk = own_drive(r['kit'])
         add(
             f'motor of {item}',
-            f"{r['motor']} ({r['kit']})",
+            f'own {mk}' if mk else f"{r['motor']} ({r['kit']})",
             1,
             0.0,
             '',
             node,
             f'drive {item}' if node or not u else f'unit {u}',
             'motor',
-            'with brake' if r['brake'] == 'yes' else '',
-            'Motors/README.md',
+            ', '.join(filter(None, ('with brake' if r['brake'] == 'yes' else '', f"in the place of a {r['kit']}" if mk else ''))),
+            f'Motors/made/{mk}.pdf' if mk else 'Motors/README.md',
         )
     for u in units:
         for p in u['boxes']:
@@ -1587,15 +1611,32 @@ def differ(what, want, have):
     ]
 
 
+def own_count(lists):
+    """The actuators, grippers and gear motors of the motor cell: as many in the lists of all machines as FirstLine/Making/own_motors.csv has made, and no bought one that ours replaces."""
+    have, bad = C.Counter(), []
+    for m, rows in lists.items():
+        for r in rows:
+            if r['item'].startswith('own ') and int(r['pieces'] or 0):
+                have[r['item'][4:]] += int(r['pieces']) * often(m)
+            if own_drive(r['item']) is not None:
+                bad.append(f"{m}: step {r['step']} fits a bought {r['item']}, and the motor cell makes that part")
+    want = {r['motor']: int(float(r['pieces'])) - int(float(r['for_the_cells'] or 0)) for r in table('FirstLine/Making/own_motors.csv', 'motor', 'pieces', 'for_the_cells')}  # fmt: skip
+    for k in ('A15', 'A15L', 'A15G', 'M20G', 'M42', 'M42B', 'M42P', 'M57', 'M57B'):
+        if have[k] != want.get(k, 0):
+            bad.append(f'{k}: the assembly lists fit {have[k]}, the motor cell makes {want.get(k, 0)} for them')
+    return bad
+
+
 def bought_pieces(m):
     """Bought part -> pieces, straight from the lists. A unit or screw that is made in the cells counts under its role."""
     out = C.Counter()
     D = drives(m)
-    for (_, item), R in D.items():
+    for (axis, item), R in D.items():
         for r in R:
             if not r['made_here'] and not r['part_number'].startswith(('inside the purchased', 'see order')):
-                own = r['role'] in ('linear unit', 'ball screw and nut')
-                out[r['role'] if own else r['part_number']] += int(num(r['quantity']) or 1)
+                own, mk = r['role'] in ('linear unit', 'ball screw and nut'), own_drive(r['part_number'], axis)
+                if mk != '':
+                    out[r['role'] if own else f'own {mk}' if mk else r['part_number']] += int(num(r['quantity']) or 1)
     out['motors'] = len(of('FirstLine/Electrical/drives.csv', m, 'motor_label'))
     for f in ('units', 'feeds'):
         for u in json_table(f'Units/{f}.json'):
@@ -2052,6 +2093,8 @@ def check(names, play=False):
         for m in names
         if m != 'frame' and not link(m, say=True)
     ]
+    if set(names) >= set(places()):
+        bad += own_count({m: disk(m) or [] for m in names})
     p = OUT / 'README.md'
     if not bad and (not p.exists() or p.read_text(encoding='utf-8') != readme([summary(m, disk(m)) for m in places()])):
         bad.append('FirstLine/Assembly/README.md is not the newest one')
@@ -2416,6 +2459,25 @@ def test():
         None,
         lambda rows: rows.insert(0, dict(rows[at(rows, screw_rows='brackets 2')], pieces='', item='')),
     )
+    # our own motors: lists that fit just what the motor cell makes, then each with one fault
+    KINDS = ('A15', 'A15L', 'A15G', 'M20G', 'M42', 'M42B', 'M42P', 'M57', 'M57B')
+    made = {r['motor']: int(float(r['pieces'])) - int(float(r['for_the_cells'] or 0)) for r in table('FirstLine/Making/own_motors.csv', 'motor', 'pieces', 'for_the_cells')}  # fmt: skip
+    good = [dict(step=str(i), item=f'own {k}', pieces=str(made[k])) for i, k in enumerate(KINDS, 1) if made.get(k)]
+    more = lambda item: [*good, dict(step='99', item=item, pieces='1')]
+    if own_count({'TEST': good}):
+        missed.append(f"own motors, no fault planted: {own_count({'TEST': good})}")
+    for what, L in (
+        ('one motor too few', [dict(good[0], pieces=str(int(good[0]['pieces']) - 1)), *good[1:]]),
+        ('one motor too many', more('own M42B')),
+        ('a bought actuator that ours replaces', more('Actuonix L12-30-50-12-I')),
+        ('a bought step motor that ours replaces', more('42CME06')),
+        ('the control board that nobody needs', more('LAC')),
+    ):
+        n += 1
+        if not own_count({'TEST': L}):
+            missed.append(what)
+    if own_count({'TEST': more('Actuonix L12-50-50-12-I')}):
+        missed.append('own motors: the actuator with 50 mm that stays bought is called a fault')
     print(f'{n} faults planted, {n - len(missed)} noticed')
     [print('MISSED', t) for t in missed]
     return not missed

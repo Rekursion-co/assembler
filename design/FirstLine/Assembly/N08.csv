@@ -1,18 +1,18 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H149 of electropermanent coupler with seat sensor,H149,1,electropermanent coupler with seat sensor,,,,,,,,,,,,0.01,,Holders/shapes.json,H149,3.0,bore 2
-2,bench: sensors,sensor into its holder,holder H150 of fiducial camera,H150,1,fiducial camera,,,,,,,,,,,,0.02,,Holders/shapes.json,H150,3.0,bonded or clamped with its part
-3,bench: sensors,sensor into its holder,holder H151 of uplook,H151,1,uplook,,,,,,,,,,,,0.01,,Holders/shapes.json,H151,3.0,bond 1
-4,bench: drive X linear motor,lay down,linear unit of X linear motor,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+1,bench: sensors,sensor into its holder,holder H149 of electropermanent coupler with seat sensor,H149,1,electropermanent coupler with seat sensor,,,,,,,,,,,,0.02,,Holders/holders.pdf,140,3.0,bore 2
+2,bench: sensors,sensor into its holder,holder H150 of fiducial camera,H150,1,fiducial camera,,,,,,,,,,,,0.03,,Holders/holders.pdf,141,3.0,bonded or clamped with its part
+3,bench: sensors,sensor into its holder,holder H151 of uplook,H151,1,uplook,,,,,,,,,,,,0.01,,Holders/holders.pdf,142,3.0,bond 1
+4,bench: drive X linear motor,lay down,linear unit of X linear motor,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 5,bench: drive X linear motor,fit,motor plate of X linear motor,"flange for a 42 mm step motor, comes with the unit",1,linear unit of X linear motor,,,,,,,,,,,,,,,,2.0,name this flange in the order
 6,bench: drive X linear motor,fit,motor of X linear motor,CS-42 (42CME06),1,linear unit of X linear motor,,,,,,,,,,,,,,Motors/README.md,,2.0,
 7,bench: drive X linear motor,fit,coupling of X linear motor,CXJH-C-D25-d5-e8,1,linear unit of X linear motor,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 8,bench: drive X linear motor,drive complete,drive X linear motor,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-9,bench: drive Y linear motor-1,lay down,linear unit of Y linear motor-1,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+9,bench: drive Y linear motor-1,lay down,linear unit of Y linear motor-1,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 10,bench: drive Y linear motor-1,fit,motor plate of Y linear motor-1,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Y linear motor-1,,,,,,,,,,,,,,,,2.0,name this flange in the order
 11,bench: drive Y linear motor-1,fit,motor of Y linear motor-1,CS-42 (42CME06),1,linear unit of Y linear motor-1,,,,,,,,,,,,,,Motors/README.md,,2.0,
 12,bench: drive Y linear motor-1,fit,coupling of Y linear motor-1,CXJH-C-D25-d5-e8,1,linear unit of Y linear motor-1,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 13,bench: drive Y linear motor-1,drive complete,drive Y linear motor-1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-14,bench: drive Y linear motor1,lay down,linear unit of Y linear motor1,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+14,bench: drive Y linear motor1,lay down,linear unit of Y linear motor1,"own unit 10 x 5, 300 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 15,bench: drive Y linear motor1,fit,motor plate of Y linear motor1,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Y linear motor1,,,,,,,,,,,,,,,,2.0,name this flange in the order
 16,bench: drive Y linear motor1,fit,motor of Y linear motor1,CS-42 (42CME06),1,linear unit of Y linear motor1,,,,,,,,,,,,,,Motors/README.md,,2.0,
 17,bench: drive Y linear motor1,fit,coupling of Y linear motor1,CXJH-C-D25-d5-e8,1,linear unit of Y linear motor1,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
@@ -22,7 +22,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 21,bench: drive Z servo,fit,slider z of Z servo,N08_Z4_Z_servo_slider_z,1,whole actuator of Z servo,,,,,,,,,,,,0.12,,Slides/drawings.pdf,83,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 22,bench: drive Z servo,fit,saddle of Z servo,N08_Z4_Z_servo_saddle,1,whole actuator of Z servo,,,,,,,,,,,,0.00,,Slides/drawings.pdf,84,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
 23,bench: drive Z servo,drive complete,drive Z servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-24,bench: drive draw servo,lay down,linear unit of draw servo,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+24,bench: drive draw servo,lay down,linear unit of draw servo,"own unit 10 x 10, 600 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 25,bench: drive draw servo,fit,motor plate of draw servo,N08_Y2_draw_servo_motor_plate,1,linear unit of draw servo,,,,,,,,,,,,0.09,,Stages/drives.pdf,352,3.0,"aluminium 8 mm, bore 28 H7 for the bearing sleeve, four holes for M4x10 on a 40 mm circle, 45 degrees from the base. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
 26,bench: drive draw servo,glue in,bearing sleeve of draw servo,N08_Y2_draw_servo_bearing_sleeve,1,linear unit of draw servo,,,,,,,,,,retaining compound for shafts. Leave it 24 h before it turns,,0.02,,Stages/drives.pdf,350,5.0,"aluminium, turned: 28 h6 for the motor plate, 28 g6 for the housing of the unit, bore 16 H7 x 14.2 mm for two 688 bearings with a 4.2 mm ring between them. Glued in"
 27,bench: drive draw servo,press in,pulley bearing of draw servo,688ZZ,2,linear unit of draw servo,,,,,,,,,,,,,,,,4.0,"8x16x5 mm, for the pulley shaft"
@@ -37,7 +37,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 36,bench: drive draw servo,screw together,small part of draw servo: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive draw servo,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
 37,bench: drive draw servo,screw together,small part of draw servo: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive draw servo,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
 38,bench: drive draw servo,drive complete,drive draw servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-39,bench: drive index peel and waste cassette 7,lay down,whole drive of index peel and waste cassette 7,24 V worm gearmotor,1,,,,,,,,,,,,,,,,,2.0,"part of the bought unit, see purchased.csv"
+39,bench: drive index peel and waste cassette 7,lay down,whole drive of index peel and waste cassette 7,own M20G,1,,,,,,,,,,,,,,,Motors/made/M20G.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
 40,bench: drive index peel and waste cassette 7,drive complete,drive index peel and waste cassette 7,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 41,bench: small parts of the actuators,lay down,bush 6x10x10,bush 6x10x10,4,,,,,,,,,,,,,,,,,2.0,
 42,bench: small parts of the actuators,fit,pin 6h6x62,pin 6h6x62,2,bush 6x10x10,,,,,,,,,,,,,,,,2.0,
@@ -66,7 +66,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 65,bench: unit N08_F6,screw together,M5x70 countersunk,M5x70 countersunk,6,bench: unit N08_F6,,,6 x M5x70 countersunk,6,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,2.1,
 66,bench: unit N08_F6,screw together,M3x6 low head,M3x6 low head,6,bench: unit N08_F6,,,6 x M3x6 low head,6,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,2.1,
 67,bench: unit N08_F6,screw together,M3x12,M3x12,4,bench: unit N08_F6,,,4 x M3x12,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
-68,bench: unit N08_F6,screw together,M3x6,M3x6,4,bench: unit N08_F6,,,4 x M3x6,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+68,bench: unit N08_F6,screw together,M3x8,M3x8,4,bench: unit N08_F6,,,4 x M3x8,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
 69,bench: unit N08_F6,screw together,M3x16,M3x16,2,bench: unit N08_F6,,,2 x M3x16,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 70,bench: unit N08_F6,screw together,M4x12,M4x12,2,bench: unit N08_F6,,,2 x M4x12,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
 71,bench: unit N08_F6,unit complete,unit N08_F6,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
@@ -80,119 +80,103 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 79,bench: unit N08_R5,unit complete,unit N08_R5,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 80,machine,lay down,reel rack,N08_002,1,,,,,,,,,,,,,1.64,,Machines/N08/drawings.pdf,3,3.0,
 81,machine,glue,reel stand 7,N08_016,1,reel rack,,above,,,joint N08-L33-56,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-82,machine,put in place,supply reel 6,WORK PIECE,1,reel rack,,above,,,,,,,,,,0.45,,,,3.0,
-83,machine,glue,reel stand 6,N08_015,1,reel rack,,above,,,joint N08-L33-53,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-84,machine,glue,reel stand 5,N08_014,1,reel rack,,above,,,joint N08-L33-50,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-85,machine,put in place,supply reel 4,WORK PIECE,1,reel rack,,above,,,,,,,,,,0.45,,,,3.0,
-86,machine,glue,reel stand 4,N08_013,1,reel rack,,above,,,joint N08-L33-47,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-87,machine,put in place,supply reel 3,WORK PIECE,1,reel rack,,above,,,,,,,,,,0.45,,,,3.0,
-88,machine,glue,reel stand 3,N08_012,1,reel rack,,above,,,joint N08-L33-44,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-89,machine,glue,reel stand 2,N08_011,1,reel rack,,above,,,joint N08-L33-41,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-90,machine,put in place,supply reel 1,WORK PIECE,1,reel rack,,above,,,,,,,,,,0.45,,,,3.0,
-91,machine,glue,reel stand 1,N08_010,1,reel rack,,above,,,joint N08-L33-38,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-92,machine,glue,reel stand 0,N08_009,1,reel rack,,above,,,joint N08-L33-35,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
-93,machine,take from the bench,X linear motor,,,,,,,,,,,,,,,1.30,,,,3.0,
-94,machine,put in place,fiducial camera,IMX335-USB,1,X linear motor,,above,,,,,,,,,,0.11,,,,3.0,
-95,machine,lay down,cantilever,N08_017,1,,,,,,,,,,,,,0.75,,Machines/N08/drawings.pdf,9,3.0,
-96,machine,put in place,electropermanent coupler with seat sensor,1266205,2,cantilever,,above,,,,,,,,,,0.03,,,,3.0,
-97,machine,take from the bench,drive draw servo,,,,,,,,,,,,,,,7.14,,,,5.0,
-98,machine,put in place,motor of draw servo,,,drive draw servo,,above,,,,,,,,,,0.13,,,,3.0,
-99,machine,take from the bench,drive Y linear motor1,,,,,,,,,,,,,,,3.99,,,,3.0,
-100,machine,put in place,motor of Y linear motor1,,,drive Y linear motor1,,above,,,,,,,,,,0.75,,,,3.0,
-101,machine,take from the bench,drive Y linear motor-1,,,,,,,,,,,,,,,3.99,,,,3.0,
-102,machine,put in place,motor of Y linear motor-1,,,drive Y linear motor-1,,above,,,,,,,,,,0.75,,,,3.0,
-103,machine,take from the bench,drive X linear motor,,,,,,,,,,,,,,,7.14,,,,5.0,
-104,machine,put in place,motor of X linear motor,,,drive X linear motor,,above,,,,,,,,,,0.75,,,,3.0,
-105,machine,put in place,cover of draw servo,,,drive draw servo,,above,,,,,,,,,,0.02,,,,3.0,
-106,machine,take from the bench,unit N08_R5,,,,,,,,,,,,,,,0.08,,,,3.0,
-107,machine,put in place,N08_R5 elbow,,,unit N08_R5,,above,,,,,,,,,,,,,,2.0,
-108,machine,glue,bracket J343 (carriage of Y linear motor1),J343,1,drive X linear motor,,above,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.28,,Stages/brackets.pdf,346,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 15x37 mm. Leave it overnight"
-109,machine,glue,bracket J340 (carriage of Y linear motor-1),J340,1,drive X linear motor,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.12,,Stages/brackets.pdf,343,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 37x39 mm. Leave it overnight"
-110,machine,lay down,ground plate,N08_001,1,,,,,,,,,,,,,11.40,,Machines/N08/drawings.pdf,1,5.0,
-111,machine,screw on,column-1185,N08_050,1,ground plate,,above,2 x M4x10,2,brackets 3,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.34,,Machines/N08/drawings.pdf,18,1.7,
-112,machine,screw on,column1-215,N08_051,1,ground plate,,above,2 x M4x10,2,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.34,,Machines/N08/drawings.pdf,19,1.7,
-113,machine,screw on,column1185,N08_052,1,ground plate,,above,2 x M4x10,2,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.34,,Machines/N08/drawings.pdf,18,1.7,
-114,machine,lay down,Sole plate,N08_055,1,,,,,,,,,,,,,19.74,two people or crane,Machines/N08/drawings.pdf,20,5.0,
-115,machine,screw on,ground plate,,,Sole plate,"column-1185, column1-215, column1185",above,22 x M5x16,22,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.8,,,,15.42,,,,10.7,
-116,machine,screw on,runner base1,N08_008,1,ground plate,,above,2 x M4x20,2,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.94,,Machines/N08/drawings.pdf,7,1.7,
-117,machine,screw on,runner base-1,N08_007,1,ground plate,,above,2 x M4x20,2,brackets 8,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.94,,Machines/N08/drawings.pdf,7,1.7,
-118,machine,screw on,bracket J336 (carriage of X linear motor),J336,1,carriage of X linear motor,,the front,2 x M5x16 with washers 1 mm,2,brackets 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.17,,Stages/brackets.pdf,339,1.7,threads of the bought part
-119,machine,screw on,X linear motor,,,bracket J336 (carriage of X linear motor),fiducial camera,the front,2 x M5x16,2,brackets 10,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,1.41,,,,1.7,
-120,machine,more screws,J336,,,Z servo,,,1 x M5x20,1,brackets 10,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
-121,machine,screw on,bracket J337 (carriage of draw servo),J337,1,carriage of draw servo,,above,2 x M5x16 with washers 1 mm,2,brackets 11,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.18,,Stages/brackets.pdf,340,1.7,threads of the bought part
-122,machine,more screws,J337,,,carriage of draw servo,,,2 x M5x20,2,brackets 11,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,threads of the bought part
-123,machine,screw on,draw carriage,N08_006,1,bracket J337 (carriage of draw servo),,above,2 x M4x12,2,brackets 12,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.13,,Machines/N08/drawings.pdf,6,1.7,
-124,machine,more screws,J337,,,draw carriage,,,1 x M4x16,1,brackets 12,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
-125,machine,screw on,bracket J338 (unit of draw servo),J338,1,unit of draw servo,,the right,2 x M5x10,2,brackets 13,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.87,,Stages/brackets.pdf,341,1.7,threads of the bought part
-126,machine,screw on,bracket J339 (unit of draw servo),J339,1,unit of draw servo,,the right,2 x M5x10,2,brackets 14,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.20,,Stages/brackets.pdf,342,1.7,threads of the bought part
-127,machine,screw on,bracket J339 (unit of draw servo),,,ground plate,"bracket J337 (carriage of draw servo), bracket J338 (unit of draw servo), draw carriage, drive draw servo",above,2 x M4x16,2,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,9.67,,,,3.7,
-128,machine,more screws,J339,,,ground plate,,,2 x M4x12,2,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-129,machine,screw on,carriage of Y linear motor-1,,,bracket J340 (carriage of Y linear motor-1),,the front,2 x M5x16 with washers 1 mm,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,4.74,,,,1.7,threads of the bought part
-130,machine,screw on,bracket J341 (unit of Y linear motor-1),J341,1,unit of Y linear motor-1,,the front,1 x M5x12,1,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.13,,Stages/brackets.pdf,344,1.4,threads of the bought part
-131,machine,more screws,unit of Y linear motor-1,,,J341,,,1 x M5x10,1,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,threads of the bought part
-132,machine,screw on,column-1-215,N08_049,1,bracket J341 (unit of Y linear motor-1),,above,1 x M5x20,1,brackets 18,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,1.34,,Machines/N08/drawings.pdf,17,1.4,
-133,machine,more screws,J341,,,column-1-215,,,2 x M5x16,2,brackets 18,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
-134,machine,screw on,bracket J342 (unit of Y linear motor-1),J342,1,unit of Y linear motor-1,,the right,2 x M5x12,2,brackets 19,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.29,,Stages/brackets.pdf,345,1.7,threads of the bought part
-135,machine,more screws,J341,,,J342,,,2 x M3x12,2,brackets 20,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,,,0.7,
-136,machine,screw on,carriage of Y linear motor1,,,bracket J343 (carriage of Y linear motor1),,the front,2 x M5x16 with washers 1 mm,2,brackets 21,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,4.74,,,,1.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
-137,machine,screw on,bracket J344 (unit of Y linear motor1),J344,1,unit of Y linear motor1,,the front,1 x M5x12,1,brackets 22,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.13,,Stages/brackets.pdf,347,1.4,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
-138,machine,more screws,unit of Y linear motor1,,,J344,,,1 x M5x10,1,brackets 22,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
-139,machine,screw on,bracket J344 (unit of Y linear motor1),,,column1-215,"X linear motor, bracket J336 (carriage of X linear motor), bracket J340 (carriage of Y linear motor-1), bracket J341 (unit of Y linear motor-1), bracket J342 (unit of Y linear motor-1), bracket J343 (carriage of Y linear motor1), column-1-215, drive X linear motor, drive Y linear motor-1, drive Y linear motor1, fiducial camera",above,1 x M5x20,1,brackets 23,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,21.23,two people or crane,,,10.3,
-140,machine,more screws,J344,,,column1-215,,,2 x M5x16,2,brackets 23,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
-141,machine,screw on,bracket J345 (unit of Y linear motor1),J345,1,unit of Y linear motor1,,the right,2 x M5x12,2,brackets 24,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.29,,Stages/brackets.pdf,348,1.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
-142,machine,fix the first rail,Y linear motor1,,,Y linear motor-1,,,,,brackets 25,,,,,,,,,,,15,pair N08/Y3: only Y linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
-143,machine,run the travel,Y linear motor1,,,Y linear motor-1,,,,,brackets 26,,,,,,,,,,,15,"pair N08/Y3: drives without power, a lift held from below. Y linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y linear motor1 finds its own place"
-144,machine,tighten the second rail,Y linear motor1,,,Y linear motor-1,,,,,brackets 27,,,,,,,,,,,15,"pair N08/Y3: stop the driven part at each screw place of Y linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-145,machine,shim,Y linear motor1,,,Y linear motor-1,,,,,brackets 28,,,,,,,,,,,15,"pair N08/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y linear motor-1"
-146,machine,glue,Y linear motor1,,,Y linear motor-1,,,,,brackets 29,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N08/Y3: last of all: a bead of toughened epoxy along the edges of Y linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-147,machine,more screws,J344,,,J345,,,2 x M3x12,2,brackets 30,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,,,,,0.7,
-148,machine,hold in place,Land 16 skid-1,N08_057,1,Sole plate,,above,,,,,,,,,,0.18,,Machines/N08/drawings.pdf,21,3.0,
-149,machine,screw on,Land 16 skid-1,N08_056,1,Sole plate,,above,4 x M4x20,4,brackets 31,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.18,,Machines/N08/drawings.pdf,21,2.4,
-150,machine,hold in place,Land 19 skid1,N08_058,1,Sole plate,,above,,,,,,,,,,0.18,,Machines/N08/drawings.pdf,21,3.0,
-151,machine,screw on,Land 19 skid1,N08_059,1,Sole plate,,above,4 x M4x20,4,brackets 32,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.18,,Machines/N08/drawings.pdf,21,2.4,
-152,machine,hold in place,Land 18 brace-1,N08_061,1,Sole plate,,above,,,,,,,,,,0.12,,Machines/N08/drawings.pdf,22,3.0,
-153,machine,screw on,Land 18 brace-1,N08_060,1,Sole plate,,above,4 x M4x20,4,brackets 33,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.12,,Machines/N08/drawings.pdf,22,2.4,
-154,machine,hold in place,Land 21 brace1,N08_062,1,Sole plate,,above,,,,,,,,,,0.12,,Machines/N08/drawings.pdf,22,3.0,
-155,machine,screw on,Land 21 brace1,N08_063,1,Sole plate,,above,4 x M4x20,4,brackets 34,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.12,,Machines/N08/drawings.pdf,22,2.4,
-156,machine,screw on,feeder shelf,N08_003,1,ground plate,,the front,8 x M4x20,8,brackets 35,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,6.84,,Machines/N08/drawings.pdf,4,5.8,
-157,machine,screw on,reel rack,,,ground plate,"reel stand 0, reel stand 1, reel stand 2, reel stand 3, reel stand 4, reel stand 5, reel stand 6, reel stand 7, supply reel 1, supply reel 3, supply reel 4, supply reel 6",above,16 x M4x16,16,brackets 36,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,3.83,,,,6.6,
-158,machine,put in place,supply reel 7,WORK PIECE,1,reel rack,,above,,,,,,,,,,0.45,,,,3.0,
-159,machine,put in place,supply reel 5,WORK PIECE,1,reel rack,,above,,,,,,,,,,0.45,,,,3.0,
-160,machine,put in place,supply reel 2,WORK PIECE,1,reel rack,,above,,,,,,,,,,0.45,,,,3.0,
-161,machine,put in place,supply reel 0,WORK PIECE,1,reel rack,,above,,,,,,,,,,0.45,,,,3.0,
-162,machine,screw on,cantilever,,,draw carriage,electropermanent coupler with seat sensor,the front,6 x M4x10,6,brackets 37,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.78,,,,3.1,
-163,machine,more screws,reel rack,,,feeder shelf,,,2 x M4x80,2,brackets 38,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,
-164,machine,screw on,uplook mount,N08_005,1,ground plate,,the front,2 x M4x20,2,brackets 39,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.23,,Machines/N08/drawings.pdf,5,1.7,
-165,machine,put in place,uplook,IMX335-USB,1,uplook mount,,the front,,,,,,,,,,0.04,,,,3.0,
-166,machine,screw on,slide1,N08_020,1,runner base1,,the front,6 x M4x12,6,brackets 40,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.09,,Machines/N08/drawings.pdf,10,3.1,
-167,machine,screw on,slide-1,N08_019,1,runner base-1,,the front,6 x M4x12,6,brackets 41,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.09,,Machines/N08/drawings.pdf,10,3.1,
-168,machine,more screws,fiducial camera,,,Z servo,,,2 x M4x8,2,not in brackets.csv 0,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
-169,machine,more screws,cantilever,,,electropermanent coupler with seat sensor,,,2 x M4x8,2,not in brackets.csv 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-170,machine,more screws,reel rack,,,supply reel 0,,,3 x M4x10,3,not in brackets.csv 10,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
-171,machine,more screws,reel rack,,,supply reel 1,,,3 x M4x10,3,not in brackets.csv 11,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
-172,machine,more screws,reel rack,,,supply reel 2,,,3 x M4x10,3,not in brackets.csv 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
-173,machine,more screws,reel rack,,,supply reel 3,,,3 x M4x10,3,not in brackets.csv 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
-174,machine,more screws,reel rack,,,supply reel 4,,,3 x M4x10,3,not in brackets.csv 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
-175,machine,more screws,reel rack,,,supply reel 5,,,3 x M4x10,3,not in brackets.csv 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
-176,machine,more screws,reel rack,,,supply reel 6,,,3 x M4x10,3,not in brackets.csv 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
-177,machine,more screws,reel rack,,,supply reel 7,,,3 x M4x10,3,not in brackets.csv 17,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,1.0,brackets.csv has no row for these screws
-178,machine,more screws,uplook mount,,,uplook,,,1 x M4x10,1,not in brackets.csv 18,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,brackets.csv has no row for these screws
-179,tools and test pieces,lay in,brace-1,N08_021,1,,,,,,,,,,,,,0.08,,Machines/N08/drawings.pdf,11,3.0,not fastened to the machine
-180,tools and test pieces,lay in,brace1,N08_022,1,,,,,,,,,,,,,0.08,,Machines/N08/drawings.pdf,11,3.0,not fastened to the machine
-181,tools and test pieces,lay in,lug-1,N08_023,1,,,,,,,,,,,,,0.14,,Machines/N08/drawings.pdf,12,3.0,not fastened to the machine
-182,tools and test pieces,lay in,lug1,N08_024,1,,,,,,,,,,,,,0.14,,Machines/N08/drawings.pdf,13,3.0,not fastened to the machine
-183,tools and test pieces,lay in,skid-1,N08_026,1,,,,,,,,,,,,,0.13,,Machines/N08/drawings.pdf,14,3.0,not fastened to the machine
-184,tools and test pieces,lay in,skid1,N08_027,1,,,,,,,,,,,,,0.13,,Machines/N08/drawings.pdf,15,3.0,not fastened to the machine
-185,tools and test pieces,lay in,steel target,N08_028,1,,,,,,,,,,,,,0.00,,Machines/N08/drawings.pdf,16,3.0,not fastened to the machine
-186,tools and test pieces,lay in,R1,WORK PIECE,1,,,,,,,,,,,,,,,,,2.0,not fastened to the machine
-187,tools and test pieces,lay in,pasted PCB,WORK PIECE,1,,,,,,,,,,,,,0.07,,,,3.0,not fastened to the machine
-188,tools and test pieces,glue,brace1,,,steel target,,,,,joint N08-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
-189,tools and test pieces,screw together,brace-1,,,skid-1,,,1 x M4x16,1,not in brackets.csv 1,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-190,tools and test pieces,screw together,brace-1,,,skid1,,,1 x M4x16,1,not in brackets.csv 2,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-191,tools and test pieces,screw together,brace1,,,skid-1,,,1 x M4x16,1,not in brackets.csv 3,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-192,tools and test pieces,screw together,brace1,,,skid1,,,1 x M4x16,1,not in brackets.csv 4,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.3,"tool or test piece, not in the order of the machine"
-193,tools and test pieces,screw together,lug-1,,,skid-1,,,3 x M3x12,3,not in brackets.csv 6,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
-194,tools and test pieces,screw together,lug1,,,skid1,,,3 x M3x12,3,not in brackets.csv 7,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
-195,tools and test pieces,screw together,skid-1,,,pasted PCB,,,2 x M2.5x6,2,not in brackets.csv 8,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
-196,tools and test pieces,screw together,skid1,,,pasted PCB,,,2 x M2.5x6,2,not in brackets.csv 9,from below,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,,,,,,,,1.0,"tool or test piece, not in the order of the machine"
-197,wiring,run and connect the wires,N08,,,,,,,,,,,,,,,,,Machines/N08/schematic.pdf,1,0,wire by wire after Machines/N08/wires.csv. Pull and prove each one
+82,machine,glue,reel stand 6,N08_015,1,reel rack,,above,,,joint N08-L33-53,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
+83,machine,glue,reel stand 5,N08_014,1,reel rack,,above,,,joint N08-L33-50,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
+84,machine,glue,reel stand 4,N08_013,1,reel rack,,above,,,joint N08-L33-47,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
+85,machine,glue,reel stand 3,N08_012,1,reel rack,,above,,,joint N08-L33-44,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
+86,machine,glue,reel stand 2,N08_011,1,reel rack,,above,,,joint N08-L33-41,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
+87,machine,glue,reel stand 1,N08_010,1,reel rack,,above,,,joint N08-L33-38,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
+88,machine,glue,reel stand 0,N08_009,1,reel rack,,above,,,joint N08-L33-35,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.05,,Machines/N08/drawings.pdf,8,5.0,
+89,machine,take from the bench,brace1,,,,,,,,,,,,,,,0.08,,,,3.0,
+90,machine,glue,steel target,,,brace1,,above,,,joint N08-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
+91,machine,take from the bench,unit N08_R5,,,,,,,,,,,,,,,0.08,,,,3.0,
+92,machine,put in place,N08_R5 elbow,,,unit N08_R5,,above,,,,,,,,,,,,,,2.0,
+93,machine,take from the bench,drive X linear motor,,,,,,,,,,,,,,,7.89,,,,5.0,
+94,machine,glue,bracket J343 (carriage of Y linear motor1),J343,1,drive X linear motor,,above,,,brackets 2,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.28,,Stages/brackets.pdf,324,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 15x37 mm. Leave it overnight"
+95,machine,glue,bracket J340 (carriage of Y linear motor-1),J340,1,drive X linear motor,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.12,,Stages/brackets.pdf,321,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 37x39 mm. Leave it overnight"
+96,machine,lay down,feeder shelf,N08_003,1,,,,,,,,,,,,,6.84,,Machines/N08/drawings.pdf,4,5.0,
+97,machine,screw on,reel rack,,,feeder shelf,"reel stand 0, reel stand 1, reel stand 2, reel stand 3, reel stand 4, reel stand 5, reel stand 6, reel stand 7",above,2 x M4x80,2,brackets 3,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,2.04,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+98,machine,lay down,ground plate,N08_001,1,,,,,,,,,,,,,11.40,,Machines/N08/drawings.pdf,1,5.0,
+99,machine,screw on,reel rack,,,ground plate,"feeder shelf, reel stand 0, reel stand 1, reel stand 2, reel stand 3, reel stand 4, reel stand 5, reel stand 6, reel stand 7",above,16 x M4x16,16,brackets 4,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,8.89,,,,8.6,"parts of the machine: joints.csv, screws.csv"
+100,machine,screw on,column-1185,N08_050,1,ground plate,,above,2 x M4x10,2,brackets 5,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.34,,Machines/N08/drawings.pdf,18,1.7,"parts of the machine: joints.csv, screws.csv"
+101,machine,screw on,column1-215,N08_051,1,ground plate,,above,2 x M4x10,2,brackets 6,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.34,,Machines/N08/drawings.pdf,19,1.7,"parts of the machine: joints.csv, screws.csv"
+102,machine,screw on,column1185,N08_052,1,ground plate,,above,2 x M4x10,2,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.34,,Machines/N08/drawings.pdf,18,1.7,"parts of the machine: joints.csv, screws.csv"
+103,machine,screw on,Sole plate,N08_055,1,ground plate,,the front,22 x M5x16,22,brackets 8,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.8,,,,19.74,two people or crane,Machines/N08/drawings.pdf,20,10.7,"parts of the machine: joints.csv, screws.csv"
+104,machine,screw on,bracket J338 (unit of draw servo),J338,1,ground plate,,above,16 x M4x10,16,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.8,,,,0.87,,Stages/brackets.pdf,319,6.6,"parts of the machine: joints.csv, screws.csv"
+105,machine,screw on,unit of draw servo,,,bracket J338 (unit of draw servo),,above,2 x M5x10,2,brackets 10,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,7.29,,,,3.7,threads of the bought part
+106,machine,take from the bench,X linear motor,,,,,,,,,,,,,,,1.30,,,,3.0,
+107,machine,screw on,bracket J336 (carriage of X linear motor),J336,1,X linear motor,,above,2 x M5x16,2,brackets 11,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.17,,Stages/brackets.pdf,317,1.7,
+108,machine,more screws,J336,,,Z servo,,,1 x M5x20,1,brackets 11,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+109,machine,lay down,bracket J342 (unit of Y linear motor-1),J342,1,,,,,,,,,,,,,0.29,,Stages/brackets.pdf,323,3.0,
+110,machine,screw on,bracket J341 (unit of Y linear motor-1),J341,1,bracket J342 (unit of Y linear motor-1),,above,2 x M3x12,2,brackets 12,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.13,,Stages/brackets.pdf,322,1.7,
+111,machine,lay down,bracket J345 (unit of Y linear motor1),J345,1,,,,,,,,,,,,,0.29,,Stages/brackets.pdf,326,3.0,
+112,machine,screw on,bracket J344 (unit of Y linear motor1),J344,1,bracket J345 (unit of Y linear motor1),,above,2 x M3x12,2,brackets 13,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.13,,Stages/brackets.pdf,325,1.7,
+113,machine,screw on,runner base1,N08_008,1,ground plate,,above,2 x M4x20,2,brackets 14,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.94,,Machines/N08/drawings.pdf,7,1.7,"parts of the machine: joints.csv, screws.csv"
+114,machine,screw on,runner base-1,N08_007,1,ground plate,,above,2 x M4x20,2,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.94,,Machines/N08/drawings.pdf,7,1.7,"parts of the machine: joints.csv, screws.csv"
+115,machine,take from the bench,lug-1,,,,,,,,,,,,,,,0.14,,,,3.0,
+116,machine,screw on,skid-1,,,lug-1,,above,3 x M3x12,3,brackets 16,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.13,,,,2.0,"a carrier or a piece of the work, on a bench of its own"
+117,machine,take from the bench,lug1,,,,,,,,,,,,,,,0.14,,,,3.0,
+118,machine,screw on,skid1,,,lug1,,above,3 x M3x12,3,brackets 17,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.13,,,,2.0,"a carrier or a piece of the work, on a bench of its own"
+119,machine,screw on,uplook mount,N08_005,1,ground plate,,above,2 x M4x20,2,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.23,,Machines/N08/drawings.pdf,5,1.7,"parts of the machine: joints.csv, screws.csv"
+120,machine,screw on,bracket J336 (carriage of X linear motor),,,carriage of X linear motor,X linear motor,the front,2 x M5x16 with washers 1 mm,2,brackets 19,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,1.47,,,,1.7,threads of the bought part
+121,machine,screw on,bracket J337 (carriage of draw servo),J337,1,carriage of draw servo,,above,2 x M5x16 with washers 1 mm,2,brackets 20,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.18,,Stages/brackets.pdf,318,1.7,threads of the bought part
+122,machine,more screws,J337,,,carriage of draw servo,,,2 x M5x20,2,brackets 20,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,threads of the bought part
+123,machine,screw on,draw carriage,N08_006,1,bracket J337 (carriage of draw servo),,above,4 x M4x12,4,brackets 21,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.13,,Machines/N08/drawings.pdf,6,2.4,
+124,machine,screw on,bracket J339 (unit of draw servo),J339,1,unit of draw servo,,the right,2 x M5x10,2,brackets 22,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.20,,Stages/brackets.pdf,320,1.7,threads of the bought part
+125,machine,more screws,J339,,,ground plate,,,2 x M4x16,2,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+126,machine,more screws,J339,,,ground plate,,,2 x M4x12,2,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+127,machine,screw on,carriage of Y linear motor-1,,,bracket J340 (carriage of Y linear motor-1),,the front,2 x M5x16 with washers 1 mm,2,brackets 24,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,4.74,,,,1.7,threads of the bought part
+128,machine,screw on,bracket J341 (unit of Y linear motor-1),,,unit of Y linear motor-1,bracket J342 (unit of Y linear motor-1),the front,1 x M5x12,1,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.42,,,,1.4,threads of the bought part
+129,machine,more screws,unit of Y linear motor-1,,,J341,,,1 x M5x10,1,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,threads of the bought part
+130,machine,screw on,column-1-215,N08_049,1,bracket J341 (unit of Y linear motor-1),,above,1 x M5x20,1,brackets 26,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,1.34,,Machines/N08/drawings.pdf,17,1.4,
+131,machine,more screws,J341,,,column-1-215,,,2 x M5x16,2,brackets 26,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+132,machine,more screws,unit of Y linear motor-1,,,J342,,,2 x M5x12,2,brackets 27,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,threads of the bought part
+133,machine,screw on,carriage of Y linear motor1,,,bracket J343 (carriage of Y linear motor1),,the front,2 x M5x16 with washers 1 mm,2,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,4.74,,,,1.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+134,machine,screw on,bracket J344 (unit of Y linear motor1),,,unit of Y linear motor1,bracket J345 (unit of Y linear motor1),the front,1 x M5x12,1,brackets 29,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.42,,,,1.4,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+135,machine,more screws,unit of Y linear motor1,,,J344,,,1 x M5x10,1,brackets 29,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.3,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+136,machine,screw on,bracket J344 (unit of Y linear motor1),,,column1-215,"X linear motor, bracket J336 (carriage of X linear motor), bracket J340 (carriage of Y linear motor-1), bracket J341 (unit of Y linear motor-1), bracket J342 (unit of Y linear motor-1), bracket J343 (carriage of Y linear motor1), bracket J345 (unit of Y linear motor1), column-1-215, drive X linear motor, drive Y linear motor-1, drive Y linear motor1",above,1 x M5x20,1,brackets 30,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,21.41,two people or crane,,,10.3,
+137,machine,more screws,J344,,,column1-215,,,2 x M5x16,2,brackets 30,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
+138,machine,more screws,unit of Y linear motor1,,,J345,,,2 x M5x12,2,brackets 31,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+139,machine,fix the first rail,Y linear motor1,,,Y linear motor-1,,,,,brackets 32,,,,,,,,,,,15,pair N08/Y3: only Y linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+140,machine,run the travel,Y linear motor1,,,Y linear motor-1,,,,,brackets 33,,,,,,,,,,,15,"pair N08/Y3: drives without power, a lift held from below. Y linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y linear motor1 finds its own place"
+141,machine,tighten the second rail,Y linear motor1,,,Y linear motor-1,,,,,brackets 34,,,,,,,,,,,15,"pair N08/Y3: stop the driven part at each screw place of Y linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+142,machine,shim,Y linear motor1,,,Y linear motor-1,,,,,brackets 35,,,,,,,,,,,15,"pair N08/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y linear motor-1"
+143,machine,glue,Y linear motor1,,,Y linear motor-1,,,,,brackets 36,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N08/Y3: last of all: a bead of toughened epoxy along the edges of Y linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+144,machine,hold in place,Land 16 skid-1,N08_057,1,Sole plate,,above,,,,,,,,,,0.18,,Machines/N08/drawings.pdf,21,3.0,
+145,machine,screw on,Land 16 skid-1,N08_056,1,Sole plate,,above,4 x M4x20,4,brackets 37,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.18,,Machines/N08/drawings.pdf,21,2.4,"parts of the machine: joints.csv, screws.csv"
+146,machine,hold in place,Land 19 skid1,N08_058,1,Sole plate,,above,,,,,,,,,,0.18,,Machines/N08/drawings.pdf,21,3.0,
+147,machine,screw on,Land 19 skid1,N08_059,1,Sole plate,,above,4 x M4x20,4,brackets 38,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.18,,Machines/N08/drawings.pdf,21,2.4,"parts of the machine: joints.csv, screws.csv"
+148,machine,hold in place,Land 18 brace-1,N08_061,1,Sole plate,,above,,,,,,,,,,0.12,,Machines/N08/drawings.pdf,22,3.0,
+149,machine,screw on,Land 18 brace-1,N08_060,1,Sole plate,,above,4 x M4x20,4,brackets 39,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.12,,Machines/N08/drawings.pdf,22,2.4,"parts of the machine: joints.csv, screws.csv"
+150,machine,hold in place,Land 21 brace1,N08_062,1,Sole plate,,above,,,,,,,,,,0.12,,Machines/N08/drawings.pdf,22,3.0,
+151,machine,screw on,Land 21 brace1,N08_063,1,Sole plate,,above,4 x M4x20,4,brackets 40,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.12,,Machines/N08/drawings.pdf,22,2.4,"parts of the machine: joints.csv, screws.csv"
+152,machine,more screws,ground plate,,,feeder shelf,,,8 x M4x20,8,brackets 41,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,2.8,"parts of the machine: joints.csv, screws.csv"
+153,machine,screw on,cantilever,N08_017,1,draw carriage,,the front,6 x M4x10,6,brackets 42,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.75,,Machines/N08/drawings.pdf,9,3.1,"parts of the machine: joints.csv, screws.csv"
+154,machine,screw on,supply reel 0,WORK PIECE,1,reel rack,,above,3 x M4x10,3,brackets 43,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+155,machine,screw on,supply reel 1,WORK PIECE,1,reel rack,,above,3 x M4x10,3,brackets 44,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+156,machine,screw on,supply reel 7,WORK PIECE,1,reel rack,,above,3 x M4x10,3,brackets 45,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+157,machine,screw on,supply reel 2,WORK PIECE,1,reel rack,,above,3 x M4x10,3,brackets 46,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+158,machine,screw on,supply reel 6,WORK PIECE,1,reel rack,,above,3 x M4x10,3,brackets 47,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+159,machine,screw on,supply reel 3,WORK PIECE,1,reel rack,,above,3 x M4x10,3,brackets 48,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+160,machine,screw on,supply reel 4,WORK PIECE,1,reel rack,,above,3 x M4x10,3,brackets 49,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+161,machine,screw on,supply reel 5,WORK PIECE,1,reel rack,,above,3 x M4x10,3,brackets 50,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,,,2.0,"parts of the machine: joints.csv, screws.csv"
+162,machine,screw on,electropermanent coupler with seat sensor,1266205,2,cantilever,,above,2 x M4x8,2,brackets 51,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.03,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+163,machine,screw on,pasted PCB,WORK PIECE,1,skid1,,above,2 x M2.5x6,2,brackets 52,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,222 (low),,,0.07,,,,2.0,"a carrier or a piece of the work, on a bench of its own"
+164,machine,screw on,skid-1,,,pasted PCB,lug-1,the front,2 x M2.5x6,2,brackets 53,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.19,222 (low),,,0.27,,,,2.0,"a carrier or a piece of the work, on a bench of its own"
+165,machine,screw on,fiducial camera,IMX335-USB,1,X linear motor,,the front,2 x M4x8,2,brackets 54,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,0.12,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+166,machine,screw on,brace-1,,,skid1,,above,1 x M4x16,1,brackets 55,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.08,,,,1.4,"a carrier or a piece of the work, on a bench of its own"
+167,machine,screw on,brace1,,,skid-1,steel target,above,1 x M4x16,1,brackets 56,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.08,,,,1.4,"a carrier or a piece of the work, on a bench of its own"
+168,machine,more screws,brace1,,,skid1,,,1 x M4x16,1,brackets 57,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,"a carrier or a piece of the work, on a bench of its own"
+169,machine,more screws,brace-1,,,skid-1,,,1 x M4x16,1,brackets 58,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,"a carrier or a piece of the work, on a bench of its own"
+170,machine,screw on,slide1,N08_020,1,runner base1,,the front,6 x M4x12,6,brackets 59,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.09,,Machines/N08/drawings.pdf,10,3.1,"parts of the machine: joints.csv, screws.csv"
+171,machine,screw on,slide-1,N08_019,1,runner base-1,,the front,6 x M4x12,6,brackets 60,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 3 mm",0.79,,,,0.09,,Machines/N08/drawings.pdf,10,3.1,"parts of the machine: joints.csv, screws.csv"
+172,machine,screw on,uplook,IMX335-USB,1,uplook mount,,the front,1 x M4x10,1,brackets 61,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.04,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+173,machine,fit after its drawing,R1,WORK PIECE,1,,,,,,,,,,,,,,,,,2.0,
+174,tools and test pieces,lay in,brace-1,N08_021,1,,,,,,,,,,,,,0.08,,Machines/N08/drawings.pdf,11,3.0,not fastened to the machine
+175,tools and test pieces,lay in,brace1,N08_022,1,,,,,,,,,,,,,0.08,,Machines/N08/drawings.pdf,11,3.0,not fastened to the machine
+176,tools and test pieces,lay in,lug-1,N08_023,1,,,,,,,,,,,,,0.14,,Machines/N08/drawings.pdf,12,3.0,not fastened to the machine
+177,tools and test pieces,lay in,lug1,N08_024,1,,,,,,,,,,,,,0.14,,Machines/N08/drawings.pdf,13,3.0,not fastened to the machine
+178,tools and test pieces,lay in,skid-1,N08_026,1,,,,,,,,,,,,,0.13,,Machines/N08/drawings.pdf,14,3.0,not fastened to the machine
+179,tools and test pieces,lay in,skid1,N08_027,1,,,,,,,,,,,,,0.13,,Machines/N08/drawings.pdf,15,3.0,not fastened to the machine
+180,tools and test pieces,lay in,steel target,N08_028,1,,,,,,,,,,,,,0.00,,Machines/N08/drawings.pdf,16,3.0,not fastened to the machine
+181,wiring,run and connect the wires,N08,,,,,,,,,,,,,,,,,Machines/N08/schematic.pdf,1,0,wire by wire after Machines/N08/wires.csv. Pull and prove each one

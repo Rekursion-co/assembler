@@ -36,7 +36,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 35,bench: drive nutrunner1,lay down,gearbox of nutrunner1,EG17-G10,1,,,,,,,,,,,,,,,,,2.0,10:1
 36,bench: drive nutrunner1,fit,motor of nutrunner1,CS-42S (17HS19-2004-ME1K),1,gearbox of nutrunner1,,,,,,,,,,,,,,Motors/README.md,,2.0,
 37,bench: drive nutrunner1,drive complete,drive nutrunner1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-38,bench: drive parallel servo,lay down,whole actuator of parallel servo,Actuonix L12-30-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+38,bench: drive parallel servo,lay down,whole actuator of parallel servo,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
 39,bench: drive parallel servo,fit,housing of parallel servo,A-Service-holder_X1_parallel_servo_housing,1,whole actuator of parallel servo,,,,,,,,,,,,0.06,,Slides/drawings.pdf,75,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 40,bench: drive parallel servo,fit,saddle of parallel servo,A-Service-holder_X1_parallel_servo_saddle,1,whole actuator of parallel servo,,,,,,,,,,,,0.01,,Slides/drawings.pdf,78,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
 41,bench: drive parallel servo,fit,slider jaw-1 of parallel servo,A-Service-holder_X1_parallel_servo_slider_jaw-1,1,whole actuator of parallel servo,,,,,,,,,,,,0.01,,Slides/drawings.pdf,76,3.0,Slider. The brake cable runs through it and ends in a clamp nipple on its far side.

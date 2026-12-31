@@ -1,292 +1,285 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H147 of -1vision,H147,1,-1vision,,,,,,,,,,,,0.06,,Holders/shapes.json,H147,3.0,bonded or clamped with its part
-2,bench: sensors,sensor into its holder,holder H148 of 1vision,H148,1,1vision,,,,,,,,,,,,0.06,,Holders/shapes.json,H148,3.0,bonded or clamped with its part
+1,bench: sensors,sensor into its holder,holder H147 of -1vision,H147,1,-1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,138,3.0,bonded or clamped with its part
+2,bench: sensors,sensor into its holder,holder H148 of 1vision,H148,1,1vision,,,,,,,,,,,,0.07,,Holders/holders.pdf,139,3.0,bonded or clamped with its part
 3,bench: drive -1servo,lay down,gearbox of -1servo,EG23-G5-D8,1,,,,,,,,,,,,,,,,,2.0,5:1
-4,bench: drive -1servo,fit,motor of -1servo,CS-57S (23HS30-5004-ME1K),1,gearbox of -1servo,,,,,,,,,,,,,,Motors/README.md,,2.0,
+4,bench: drive -1servo,fit,motor of -1servo,own M57,1,gearbox of -1servo,,,,,,,,,,,,,,Motors/made/M57.pdf,,2.0,in the place of a 23HS30-5004-ME1K
 5,bench: drive -1servo,drive complete,drive -1servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-6,bench: drive -1strip slide,lay down,whole actuator of -1strip slide,Actuonix L12-30-210-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+6,bench: drive -1strip slide,lay down,whole actuator of -1strip slide,own A15L,1,,,,,,,,,,,,,,,Motors/made/A15L.pdf,,2.0,"from the motor cell, with its board inside"
 7,bench: drive -1strip slide,fit,housing of -1strip slide,N07_X1_-1strip_slide_housing,1,whole actuator of -1strip slide,,,,,,,,,,,,0.69,,Slides/drawings.pdf,32,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 8,bench: drive -1strip slide,fit,slider strip-1 of -1strip slide,N07_X1_-1strip_slide_slider_strip-1,1,whole actuator of -1strip slide,,,,,,,,,,,,0.06,,Slides/drawings.pdf,35,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 9,bench: drive -1strip slide,fit,keeper strip-1 1 of -1strip slide,N07_X1_-1strip_slide_keeper_strip-1_1,1,whole actuator of -1strip slide,,,,,,,,,,,,0.01,,Slides/drawings.pdf,33,3.0,Keeper strip. Shim with foil until the slider runs without play.
 10,bench: drive -1strip slide,fit,keeper strip-1 2 of -1strip slide,N07_X1_-1strip_slide_keeper_strip-1_2,1,whole actuator of -1strip slide,,,,,,,,,,,,0.01,,Slides/drawings.pdf,34,3.0,Keeper strip. Shim with foil until the slider runs without play.
 11,bench: drive -1strip slide,drive complete,drive -1strip slide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 12,bench: drive 1servo,lay down,gearbox of 1servo,EG23-G5-D8,1,,,,,,,,,,,,,,,,,2.0,5:1
-13,bench: drive 1servo,fit,motor of 1servo,CS-57S (23HS30-5004-ME1K),1,gearbox of 1servo,,,,,,,,,,,,,,Motors/README.md,,2.0,
+13,bench: drive 1servo,fit,motor of 1servo,own M57,1,gearbox of 1servo,,,,,,,,,,,,,,Motors/made/M57.pdf,,2.0,in the place of a 23HS30-5004-ME1K
 14,bench: drive 1servo,drive complete,drive 1servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-15,bench: drive 1strip slide,lay down,whole actuator of 1strip slide,Actuonix L12-30-210-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+15,bench: drive 1strip slide,lay down,whole actuator of 1strip slide,own A15L,1,,,,,,,,,,,,,,,Motors/made/A15L.pdf,,2.0,"from the motor cell, with its board inside"
 16,bench: drive 1strip slide,fit,housing of 1strip slide,N07_X1_1strip_slide_housing,1,whole actuator of 1strip slide,,,,,,,,,,,,0.69,,Slides/drawings.pdf,44,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 17,bench: drive 1strip slide,fit,slider strip1 of 1strip slide,N07_X1_1strip_slide_slider_strip1,1,whole actuator of 1strip slide,,,,,,,,,,,,0.06,,Slides/drawings.pdf,47,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 18,bench: drive 1strip slide,fit,keeper strip1 1 of 1strip slide,N07_X1_1strip_slide_keeper_strip1_1,1,whole actuator of 1strip slide,,,,,,,,,,,,0.01,,Slides/drawings.pdf,45,3.0,Keeper strip. Shim with foil until the slider runs without play.
 19,bench: drive 1strip slide,fit,keeper strip1 2 of 1strip slide,N07_X1_1strip_slide_keeper_strip1_2,1,whole actuator of 1strip slide,,,,,,,,,,,,0.01,,Slides/drawings.pdf,46,3.0,Keeper strip. Shim with foil until the slider runs without play.
 20,bench: drive 1strip slide,drive complete,drive 1strip slide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-21,bench: drive Y servo rail,lay down,linear unit of Y servo rail,"own unit 10 x 5, 500 mm",1,,,,,,,,,,,,,,,Linear/README.md,,2.0,made in the cells
+21,bench: drive Y servo rail,lay down,linear unit of Y servo rail,"own unit 10 x 5, 500 mm",1,,,,,,,,,,,,,,,Linear/build/drawings.pdf Linear/build/lengths.pdf,,2.0,made in the cells
 22,bench: drive Y servo rail,fit,motor plate of Y servo rail,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Y servo rail,,,,,,,,,,,,,,,,2.0,name this flange in the order
-23,bench: drive Y servo rail,fit,motor of Y servo rail,CS-42 (42CME06),1,linear unit of Y servo rail,,,,,,,,,,,,,,Motors/README.md,,2.0,
+23,bench: drive Y servo rail,fit,motor of Y servo rail,own M42,1,linear unit of Y servo rail,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 42CME06
 24,bench: drive Y servo rail,fit,coupling of Y servo rail,CXJH-C-D25-d5-e8,1,linear unit of Y servo rail,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 25,bench: drive Y servo rail,drive complete,drive Y servo rail,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 26,bench: drive Y servo rail second stage,lay down,rail bar of Y servo rail second stage,N07_Y2_Y_servo_rail_second_stage_rail,1,,,,,,,,,,,,,0.44,,Stages/drives.pdf,349,3.0,"drawn steel, 17 threads M3 every 20 mm for the rail, first at 5.0 mm, 1 left out beside a mounting screw"
 27,bench: drive Y servo rail second stage,fit,rail of Y servo rail second stage,MGN9 rail 355 mm,1,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,355 mm
-28,bench: drive Y servo rail second stage,fit,carriage of Y servo rail second stage,MGN9C carriage,1,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,
-29,bench: drive Y servo rail second stage,fit,idler pulley of Y servo rail second stage,CBTH-AH1-S3M100-20-d8 + 2x MR85ZZ,2,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,"20 teeth, on 5 mm pins in the brackets"
-30,bench: drive Y servo rail second stage,put the belt on,belt of Y servo rail second stage,CDTD-P2-B-S3M-100,1,rail bar of Y servo rail second stage,,,,,,,,,,,50 N in each run,,,,,2.0,"835 mm, both ends in clamps. 50 N in each run: shims of 0 to 1 mm on the screws that go along the belt, between the idler bracket and its part, then one tooth less in the clamp"
-31,bench: drive Y servo rail second stage,fit,belt clamp of Y servo rail second stage,N07_Y2_Y_servo_rail_second_stage_belt_clamp_2,1,rail bar of Y servo rail second stage,,,,,,,,,,,,0.01,,Stages/drives.pdf,348,3.0,"aluminium, teeth 3 mm pitch pressed on a piece of the belt, two halves with two M3"
-32,bench: drive Y servo rail second stage,fit,belt clamp of Y servo rail second stage,N07_Y2_Y_servo_rail_second_stage_belt_clamp,1,rail bar of Y servo rail second stage,,,,,,,,,,,,0.01,,Stages/drives.pdf,347,3.0,"aluminium, teeth 3 mm pitch pressed on a piece of the belt, two halves with two M3"
-33,bench: drive Y servo rail second stage,fit,small part of Y servo rail second stage: pin 5h6x24,pin 5h6x24,2,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
-34,bench: drive Y servo rail second stage,fit,small part of Y servo rail second stage: shim 5x8x0.5,shim 5x8x0.5,6,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
-35,bench: drive Y servo rail second stage,screw together,rail bar of Y servo rail second stage,,,bench: drive Y servo rail second stage,,,17 x M3,17,no list has them,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,5.9,rail onto its bar. The length depends on the rail or nut that is delivered. These screws are not on the order
-36,bench: drive Y servo rail second stage,drive complete,drive Y servo rail second stage,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-37,bench: drive grip beam,lay down,whole actuator of grip beam,Actuonix L12-10-210-12-P,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
-38,bench: drive grip beam,fit,control board of grip beam,LAC,1,whole actuator of grip beam,,,,,,,,,,,,,,,,2.0,"4 to 20 mA setpoint on X6 pin 4, 12 V on pin 2, actuator on X2"
-39,bench: drive grip beam,fit,own N07 Y3 beam of grip beam,own_N07_Y3_beam,1,whole actuator of grip beam,,,,,,,,,,,,0.14,,Slides/drawings.pdf,191,3.0,"Beam, open below. M4 thread for the long screw through the quill, bores 5H7 for the two rods right through both walls."
-40,bench: drive grip beam,fit,own N07 Y3 bar front of grip beam,own_N07_Y3_bar_front,1,whole actuator of grip beam,,,,,,,,,,,,0.03,,Slides/drawings.pdf,192,3.0,"Bar with two tabs. Glue a rubber pad 12x23x2 to the inside of each tab. Polish the two 5 mm bores, they run dry on the rods."
-41,bench: drive grip beam,fit,own N07 Y3 bar back of grip beam,own_N07_Y3_bar_back,1,whole actuator of grip beam,,,,,,,,,,,,0.03,,Slides/drawings.pdf,193,3.0,"Bar with two tabs. Glue a rubber pad 12x23x2 to the inside of each tab. Polish the two 5 mm bores, they run dry on the rods."
-42,bench: drive grip beam,fit,own N07 Y3 link of grip beam,own_N07_Y3_link,1,whole actuator of grip beam,,,,,,,,,,,,0.03,,Slides/drawings.pdf,198,3.0,"Link between the two levers. The lug goes on the M4 rod end between two lock nuts with 0.05 mm of play, it slides 0.6 mm sideways there."
-43,bench: drive grip beam,fit,own N07 Y3 lever 970 of grip beam,own_N07_Y3_lever_970,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,196,3.0,"Lever on a shoulder screw 5 mm, turns 29 degrees. Drawn straight."
-44,bench: drive grip beam,fit,own N07 Y3 lever 1080 of grip beam,own_N07_Y3_lever_1080,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,197,3.0,"Lever on a shoulder screw 5 mm, turns 29 degrees. Drawn straight."
-45,bench: drive grip beam,fit,own N07 Y3 saddle of grip beam,own_N07_Y3_saddle,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,199,3.0,"Carries the actuator beside the beam. Screw it on first, then slide the actuator in. One M3 grub screw with a rubber pad."
-46,bench: drive grip beam,fit,own N07 Y3 rod 945 of grip beam,own_N07_Y3_rod_945,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,194,3.0,"Rod, 36 long. Held with a drop of glue."
-47,bench: drive grip beam,fit,own N07 Y3 rod 1105 of grip beam,own_N07_Y3_rod_1105,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,195,3.0,"Rod, 36 long. Held with a drop of glue."
-48,bench: drive grip beam,drive complete,drive grip beam,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-49,bench: drive lift servo-1,lay down,whole actuator of lift servo-1,Actuonix L12-50-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
-50,bench: drive lift servo-1,fit,slider lift of lift servo-1,N07_Z7_lift_servo-1_slider_lift,1,whole actuator of lift servo-1,,,,,,,,,,,,0.05,,Slides/drawings.pdf,60,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
-51,bench: drive lift servo-1,fit,housing of lift servo-1,N07_Z7_lift_servo-1_housing,1,whole actuator of lift servo-1,,,,,,,,,,,,0.04,,Slides/drawings.pdf,57,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
-52,bench: drive lift servo-1,fit,keeper lift 1 of lift servo-1,N07_Z7_lift_servo-1_keeper_lift_1,1,whole actuator of lift servo-1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,58,3.0,Keeper strip. Shim with foil until the slider runs without play.
-53,bench: drive lift servo-1,fit,saddle of lift servo-1,N07_Z7_lift_servo-1_saddle,1,whole actuator of lift servo-1,,,,,,,,,,,,0.00,,Slides/drawings.pdf,61,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
-54,bench: drive lift servo-1,fit,keeper lift 2 of lift servo-1,N07_Z7_lift_servo-1_keeper_lift_2,1,whole actuator of lift servo-1,,,,,,,,,,,,0.00,,Slides/drawings.pdf,59,3.0,Keeper strip. Shim with foil until the slider runs without play.
-55,bench: drive lift servo-1,drive complete,drive lift servo-1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-56,bench: drive lift servo1,lay down,whole actuator of lift servo1,Actuonix L12-50-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
-57,bench: drive lift servo1,fit,housing of lift servo1,N07_Z7_lift_servo1_housing,1,whole actuator of lift servo1,,,,,,,,,,,,0.09,,Slides/drawings.pdf,70,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
-58,bench: drive lift servo1,fit,slider lift of lift servo1,N07_Z7_lift_servo1_slider_lift,1,whole actuator of lift servo1,,,,,,,,,,,,0.03,,Slides/drawings.pdf,73,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
-59,bench: drive lift servo1,fit,saddle of lift servo1,N07_Z7_lift_servo1_saddle,1,whole actuator of lift servo1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,74,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
-60,bench: drive lift servo1,fit,keeper lift 1 of lift servo1,N07_Z7_lift_servo1_keeper_lift_1,1,whole actuator of lift servo1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,71,3.0,Keeper strip. Shim with foil until the slider runs without play.
-61,bench: drive lift servo1,fit,keeper lift 2 of lift servo1,N07_Z7_lift_servo1_keeper_lift_2,1,whole actuator of lift servo1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,72,3.0,Keeper strip. Shim with foil until the slider runs without play.
-62,bench: drive lift servo1,drive complete,drive lift servo1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-63,bench: drive payoff cartridge,lay down,gearbox of payoff cartridge,EG23-G5-D8,1,,,,,,,,,,,,,,,,,2.0,5:1
-64,bench: drive payoff cartridge,fit,motor of payoff cartridge,CS-57S (23HS30-5004-ME1K),1,gearbox of payoff cartridge,,,,,,,,,,,,,,Motors/README.md,,2.0,
-65,bench: drive payoff cartridge,drive complete,drive payoff cartridge,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-66,bench: drive shear drive,lay down,linear unit of shear drive,JKK60-5-C-150-A1-F4,1,,,,,,,,,,,,,,,,,2.0,"150.0 mm rail, 60.0 mm stroke, 5.0 mm lead"
-67,bench: drive shear drive,fit,motor plate of shear drive,"flange for a 57 mm step motor, comes with the unit",1,linear unit of shear drive,,,,,,,,,,,,,,,,2.0,name this flange in the order
-68,bench: drive shear drive,fit,motor of shear drive,CS-57 (57 mm 2 Nm with brake),1,linear unit of shear drive,,,,,,,,,,,,,,Motors/README.md,,2.0,with brake
-69,bench: drive shear drive,fit,coupling of shear drive,CXJH-C-D25-d8-e8,1,linear unit of shear drive,,,,,,,,,,,,,,,,2.0,"motor shaft 8 mm to screw 8 mm, at least 28 mm long"
-70,bench: drive shear drive,drive complete,drive shear drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-71,bench: small parts of the actuators,lay down,dowel pin 3x8 with clip,dowel pin 3x8 with clip,2,,,,,,,,,,,,,,,,,2.0,
-72,bench: small parts of the actuators,fit,dowel pin 4x16,dowel pin 4x16,4,dowel pin 3x8 with clip,,,,,,,,,,,,,,,,2.0,
-73,bench: small parts of the actuators,fit,nut M4,nut M4,2,dowel pin 3x8 with clip,,,,,,,,,,,,,,,,2.0,
-74,bench: small parts of the actuators,fit,shoulder screw 5x4 M4,shoulder screw 5x4 M4,2,dowel pin 3x8 with clip,,,,,,,,,,,,,,,,2.0,
-75,bench: small parts of the actuators,fit,nut M4,nut M4,2,dowel pin 3x8 with clip,,,,,,,,,,,,,,,,2.0,
-76,bench: small parts of the actuators,screw together,M3x10 countersunk,M3x10 countersunk,2,bench: small parts of the actuators,,,2 x M3x10 countersunk,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.7,
-77,bench: small parts of the actuators,screw together,grub screw M3x4,grub screw M3x4,1,bench: small parts of the actuators,,,1 x grub screw M3x4,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
-78,bench: small parts of the actuators,screw together,M3x10,M3x10,4,bench: small parts of the actuators,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
-79,bench: small parts of the actuators,screw together,M3x8 countersunk,M3x8 countersunk,16,bench: small parts of the actuators,,,16 x M3x8 countersunk,16,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,5.6,
-80,bench: small parts of the actuators,screw together,"M4 threaded rod, 46 mm","M4 threaded rod, 46 mm",2,bench: small parts of the actuators,,,"2 x M4 threaded rod, 46 mm",2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-81,bench: small parts of the actuators,screw together,grub screw M3x4,grub screw M3x4,2,bench: small parts of the actuators,,,2 x grub screw M3x4,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.7,
-82,bench: unit N07_F12_a,lay down,motor of -1strip indexer,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-83,bench: unit N07_F12_a,fit,cheek,feeds_N07_F12_a_cheek,1,motor of -1strip indexer,,,,,,,,,,,,0.13,,Units/feeds.pdf,255,3.0,
-84,bench: unit N07_F12_a,fit,table,feeds_N07_F12_a_table,1,motor of -1strip indexer,,,,,,,,,,,,0.11,,Units/feeds.pdf,257,3.0,
-85,bench: unit N07_F12_a,fit,foot,feeds_N07_F12_a_foot,1,motor of -1strip indexer,,,,,,,,,,,,0.10,,Units/feeds.pdf,256,3.0,
-86,bench: unit N07_F12_a,fit,cover,feeds_N07_F12_a_cover,1,motor of -1strip indexer,,,,,,,,,,,,0.01,,Units/feeds.pdf,259,3.0,
-87,bench: unit N07_F12_a,fit,pin wheel,feeds_N07_F12_a_pin_wheel,1,motor of -1strip indexer,,,,,,,,,,,,0.01,,Units/feeds.pdf,258,3.0,
-88,bench: unit N07_F12_a,screw together,M3x8,M3x8,4,bench: unit N07_F12_a,,,4 x M3x8,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
-89,bench: unit N07_F12_a,screw together,M4x12,M4x12,4,bench: unit N07_F12_a,,,4 x M4x12,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
-90,bench: unit N07_F12_a,screw together,M4x16,M4x16,2,bench: unit N07_F12_a,,,2 x M4x16,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-91,bench: unit N07_F12_a,screw together,set screw M3x3,set screw M3x3,1,bench: unit N07_F12_a,,,1 x set screw M3x3,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
-92,bench: unit N07_F12_a,screw together,M2.5x14,M2.5x14,4,bench: unit N07_F12_a,,,4 x M2.5x14,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.42,222 (low),,,,,,,2.1,
-93,bench: unit N07_F12_a,unit complete,unit N07_F12_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-94,bench: unit N07_F12_b,lay down,motor of 1strip indexer,CS-42S (17HS19-2004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-95,bench: unit N07_F12_b,fit,cheek,feeds_N07_F12_b_cheek,1,motor of 1strip indexer,,,,,,,,,,,,0.13,,Units/feeds.pdf,260,3.0,
-96,bench: unit N07_F12_b,fit,table,feeds_N07_F12_b_table,1,motor of 1strip indexer,,,,,,,,,,,,0.11,,Units/feeds.pdf,262,3.0,
-97,bench: unit N07_F12_b,fit,foot,feeds_N07_F12_b_foot,1,motor of 1strip indexer,,,,,,,,,,,,0.10,,Units/feeds.pdf,261,3.0,
-98,bench: unit N07_F12_b,fit,cover,feeds_N07_F12_b_cover,1,motor of 1strip indexer,,,,,,,,,,,,0.01,,Units/feeds.pdf,264,3.0,
-99,bench: unit N07_F12_b,fit,pin wheel,feeds_N07_F12_b_pin_wheel,1,motor of 1strip indexer,,,,,,,,,,,,0.01,,Units/feeds.pdf,263,3.0,
-100,bench: unit N07_F12_b,screw together,M3x8,M3x8,4,bench: unit N07_F12_b,,,4 x M3x8,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
-101,bench: unit N07_F12_b,screw together,M4x12,M4x12,4,bench: unit N07_F12_b,,,4 x M4x12,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
-102,bench: unit N07_F12_b,screw together,M4x16,M4x16,2,bench: unit N07_F12_b,,,2 x M4x16,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-103,bench: unit N07_F12_b,screw together,set screw M3x3,set screw M3x3,1,bench: unit N07_F12_b,,,1 x set screw M3x3,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
-104,bench: unit N07_F12_b,screw together,M2.5x14,M2.5x14,4,bench: unit N07_F12_b,,,4 x M2.5x14,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.42,222 (low),,,,,,,2.1,
-105,bench: unit N07_F12_b,unit complete,unit N07_F12_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-106,bench: unit N07_F13,lay down,motor of drive base,CS-57S (23HS30-5004-ME1K),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-107,bench: unit N07_F13,fit,hub,feeds_N07_F13_hub,1,motor of drive base,,,,,,,,,,,,0.09,,Units/feeds.pdf,266,3.0,
-108,bench: unit N07_F13,fit,plate,feeds_N07_F13_plate,1,motor of drive base,,,,,,,,,,,,0.07,,Units/feeds.pdf,265,3.0,
-109,bench: unit N07_F13,fit,lever,feeds_N07_F13_lever,1,motor of drive base,,,,,,,,,,,,0.04,,Units/feeds.pdf,268,3.0,
-110,bench: unit N07_F13,fit,idle roll,feeds_N07_F13_idle_roll,1,motor of drive base,,,,,,,,,,,,0.02,,Units/feeds.pdf,270,3.0,
-111,bench: unit N07_F13,fit,tyre,feeds_N07_F13_tyre,1,motor of drive base,,,,,,,,,,,,0.02,,Units/feeds.pdf,267,3.0,
-112,bench: unit N07_F13,fit,roll pin,feeds_N07_F13_roll_pin,1,motor of drive base,,,,,,,,,,,,0.02,,Units/feeds.pdf,269,3.0,
-113,bench: unit N07_F13,fit,spring block,feeds_N07_F13_spring_block,1,motor of drive base,,,,,,,,,,,,0.01,,Units/feeds.pdf,271,3.0,
-114,bench: unit N07_F13,fit,"spacer M4 x 87, 10 mm","spacer M4 x 87, 10 mm",4,motor of drive base,,,,,,,,,,,,,,,,2.0,
-115,bench: unit N07_F13,fit,shoulder screw 6x8 M5,shoulder screw 6x8 M5,1,motor of drive base,,,,,,,,,,,,,,,,2.0,
-116,bench: unit N07_F13,fit,bearing 688,bearing 688,2,motor of drive base,,,,,,,,,,,,,,,,2.0,
-117,bench: unit N07_F13,fit,shaft ring 8x0.8,shaft ring 8x0.8,1,motor of drive base,,,,,,,,,,,,,,,,2.0,
-118,bench: unit N07_F13,fit,compression spring 0.8x6x15,compression spring 0.8x6x15,1,motor of drive base,,,,,,,,,,,,,,,,2.0,
-119,bench: unit N07_F13,screw together,M5x16,M5x16,4,bench: unit N07_F13,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
-120,bench: unit N07_F13,screw together,M4x100 countersunk,M4x100 countersunk,4,bench: unit N07_F13,,,4 x M4x100 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
-121,bench: unit N07_F13,screw together,set screw M4x5,set screw M4x5,1,bench: unit N07_F13,,,1 x set screw M4x5,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2 mm",1.4,243 (medium),,,,,,,0.3,
-122,bench: unit N07_F13,screw together,M4x20,M4x20,2,bench: unit N07_F13,,,2 x M4x20,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-123,bench: unit N07_F13,screw together,set screw M5x16,set screw M5x16,1,bench: unit N07_F13,,,1 x set screw M5x16,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.9,243 (medium),,,,,,,0.3,
-124,bench: unit N07_F13,unit complete,unit N07_F13,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-125,bench: unit N07_R11,lay down,mandrel hub,units_N07_R11_mandrel_hub,1,,,,,,,,,,,,,0.42,,Units/units.pdf,84,3.0,
-126,bench: unit N07_R11,fit,"washer 8x40, large","washer 8x40, large",1,mandrel hub,,,,,,,,,,,,,,,,2.0,
-127,bench: unit N07_R11,fit,key 5x5x28,key 5x5x28,1,mandrel hub,,,,,,,,,,,,,,,,2.0,
-128,bench: unit N07_R11,screw together,M8x25,M8x25,1,bench: unit N07_R11,,,1 x M8x25,1,small parts,,"torque wrench, hex bit 6 mm",14.0,,,,,,,,0.3,
-129,bench: unit N07_R11,screw together,M5x35,M5x35,4,bench: unit N07_R11,,,4 x M5x35,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
-130,bench: unit N07_R11,unit complete,unit N07_R11,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-131,bench: unit N07_press_a,lay down,column,feeds_N07_press_a_column,1,,,,,,,,,,,,,1.15,,Units/feeds.pdf,243,3.0,
-132,bench: unit N07_press_a,fit,head,feeds_N07_press_a_head,1,column,,,,,,,,,,,,1.01,,Units/feeds.pdf,244,3.0,
-133,bench: unit N07_press_a,fit,die holder,feeds_N07_press_a_die_holder,1,column,,,,,,,,,,,,0.72,,Units/feeds.pdf,248,3.0,
-134,bench: unit N07_press_a,fit,ram,feeds_N07_press_a_ram,1,column,,,,,,,,,,,,0.39,,Units/feeds.pdf,245,3.0,
-135,bench: unit N07_press_a,fit,ram plate,feeds_N07_press_a_ram_plate,1,column,,,,,,,,,,,,0.07,,Units/feeds.pdf,246,3.0,
-136,bench: unit N07_press_a,fit,motor plate,feeds_N07_press_a_motor_plate,1,column,,,,,,,,,,,,0.07,,Units/feeds.pdf,247,3.0,
-137,bench: unit N07_press_a,fit,"threaded rod M8, 8.8, 339 mm","threaded rod M8, 8.8, 339 mm",4,column,,,,,,,,,,,,,,,,2.0,
-138,bench: unit N07_press_a,fit,"nut M8, high","nut M8, high",4,column,,,,,,,,,,,,,,,,2.0,
-139,bench: unit N07_press_a,fit,"washer M8, hardened","washer M8, hardened",4,column,,,,,,,,,,,,,,,,2.0,
-140,bench: unit N07_press_a,fit,bush 25x28x15,bush 25x28x15,2,column,,,,,,,,,,,,,,,,2.0,
-141,bench: unit N07_press_a,fit,ball nut SFU1605,ball nut SFU1605,1,column,,,,,,,,,,,,,,,,2.0,
-142,bench: unit N07_press_a,fit,"ball screw 1605, 144 mm, one end turned","ball screw 1605, 144 mm, one end turned",1,column,,,,,,,,,,,,,,,,2.0,
-143,bench: unit N07_press_a,fit,lock nut M12x1,lock nut M12x1,1,column,,,,,,,,,,,,,,,,2.0,
-144,bench: unit N07_press_a,fit,bearing 51101,bearing 51101,1,column,,,,,,,,,,,,,,,,2.0,
-145,bench: unit N07_press_a,fit,bearing 6001,bearing 6001,1,column,,,,,,,,,,,,,,,,2.0,
-146,bench: unit N07_press_a,fit,"spacer M6 x 48, 12 mm","spacer M6 x 48, 12 mm",4,column,,,,,,,,,,,,,,,,2.0,
-147,bench: unit N07_press_a,fit,"coupling 30x39, 12 to 14 mm, for 9 Nm","coupling 30x39, 12 to 14 mm, for 9 Nm",1,column,,,,,,,,,,,,,,,,2.0,
-148,bench: unit N07_press_a,fit,dowel pin 5x20,dowel pin 5x20,2,column,,,,,,,,,,,,,,,,2.0,
-149,bench: unit N07_press_a,fit,"crimp die and punch for the terminal, one set","crimp die and punch for the terminal, one set",1,column,,,,,,,,,,,,,,,,2.0,
-150,bench: unit N07_press_a,screw together,set screw M5x8,set screw M5x8,2,bench: unit N07_press_a,,,2 x set screw M5x8,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.9,243 (medium),,,,,,,0.7,
-151,bench: unit N07_press_a,screw together,M5x20,M5x20,6,bench: unit N07_press_a,,,6 x M5x20,6,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.1,
-152,bench: unit N07_press_a,screw together,M6x70,M6x70,4,bench: unit N07_press_a,,,4 x M6x70,4,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,1.4,
-153,bench: unit N07_press_a,screw together,M5x16,M5x16,4,bench: unit N07_press_a,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
-154,bench: unit N07_press_a,screw together,M4x30,M4x30,2,bench: unit N07_press_a,,,2 x M4x30,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-155,bench: unit N07_press_a,unit complete,unit N07_press_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-156,bench: unit N07_press_b,lay down,column,feeds_N07_press_b_column,1,,,,,,,,,,,,,1.15,,Units/feeds.pdf,249,3.0,
-157,bench: unit N07_press_b,fit,head,feeds_N07_press_b_head,1,column,,,,,,,,,,,,1.01,,Units/feeds.pdf,250,3.0,
-158,bench: unit N07_press_b,fit,die holder,feeds_N07_press_b_die_holder,1,column,,,,,,,,,,,,0.72,,Units/feeds.pdf,254,3.0,
-159,bench: unit N07_press_b,fit,ram,feeds_N07_press_b_ram,1,column,,,,,,,,,,,,0.39,,Units/feeds.pdf,251,3.0,
-160,bench: unit N07_press_b,fit,ram plate,feeds_N07_press_b_ram_plate,1,column,,,,,,,,,,,,0.07,,Units/feeds.pdf,252,3.0,
-161,bench: unit N07_press_b,fit,motor plate,feeds_N07_press_b_motor_plate,1,column,,,,,,,,,,,,0.07,,Units/feeds.pdf,253,3.0,
-162,bench: unit N07_press_b,fit,"threaded rod M8, 8.8, 339 mm","threaded rod M8, 8.8, 339 mm",4,column,,,,,,,,,,,,,,,,2.0,
-163,bench: unit N07_press_b,fit,"nut M8, high","nut M8, high",4,column,,,,,,,,,,,,,,,,2.0,
-164,bench: unit N07_press_b,fit,"washer M8, hardened","washer M8, hardened",4,column,,,,,,,,,,,,,,,,2.0,
-165,bench: unit N07_press_b,fit,bush 25x28x15,bush 25x28x15,2,column,,,,,,,,,,,,,,,,2.0,
-166,bench: unit N07_press_b,fit,ball nut SFU1605,ball nut SFU1605,1,column,,,,,,,,,,,,,,,,2.0,
-167,bench: unit N07_press_b,fit,"ball screw 1605, 144 mm, one end turned","ball screw 1605, 144 mm, one end turned",1,column,,,,,,,,,,,,,,,,2.0,
-168,bench: unit N07_press_b,fit,lock nut M12x1,lock nut M12x1,1,column,,,,,,,,,,,,,,,,2.0,
-169,bench: unit N07_press_b,fit,bearing 51101,bearing 51101,1,column,,,,,,,,,,,,,,,,2.0,
-170,bench: unit N07_press_b,fit,bearing 6001,bearing 6001,1,column,,,,,,,,,,,,,,,,2.0,
-171,bench: unit N07_press_b,fit,"spacer M6 x 48, 12 mm","spacer M6 x 48, 12 mm",4,column,,,,,,,,,,,,,,,,2.0,
-172,bench: unit N07_press_b,fit,"coupling 30x39, 12 to 14 mm, for 9 Nm","coupling 30x39, 12 to 14 mm, for 9 Nm",1,column,,,,,,,,,,,,,,,,2.0,
-173,bench: unit N07_press_b,fit,dowel pin 5x20,dowel pin 5x20,2,column,,,,,,,,,,,,,,,,2.0,
-174,bench: unit N07_press_b,fit,"crimp die and punch for the terminal, one set","crimp die and punch for the terminal, one set",1,column,,,,,,,,,,,,,,,,2.0,
-175,bench: unit N07_press_b,screw together,set screw M5x8,set screw M5x8,2,bench: unit N07_press_b,,,2 x set screw M5x8,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.9,243 (medium),,,,,,,0.7,
-176,bench: unit N07_press_b,screw together,M5x20,M5x20,6,bench: unit N07_press_b,,,6 x M5x20,6,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.1,
-177,bench: unit N07_press_b,screw together,M6x70,M6x70,4,bench: unit N07_press_b,,,4 x M6x70,4,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,1.4,
-178,bench: unit N07_press_b,screw together,M5x16,M5x16,4,bench: unit N07_press_b,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
-179,bench: unit N07_press_b,screw together,M4x30,M4x30,2,bench: unit N07_press_b,,,2 x M4x30,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-180,bench: unit N07_press_b,unit complete,unit N07_press_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-181,bench: unit N07_scorer_a,lay down,body,feeds_N07_scorer_a_body,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,272,3.0,
-182,bench: unit N07_scorer_a,fit,lever right,feeds_N07_scorer_a_lever_right,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,275,3.0,
-183,bench: unit N07_scorer_a,fit,lever left,feeds_N07_scorer_a_lever_left,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,273,3.0,
-184,bench: unit N07_scorer_a,fit,bridge,feeds_N07_scorer_a_bridge,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,278,3.0,
-185,bench: unit N07_scorer_a,fit,cam bar,feeds_N07_scorer_a_cam_bar,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,277,3.0,
-186,bench: unit N07_scorer_a,fit,blade left,feeds_N07_scorer_a_blade_left,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,274,3.0,
-187,bench: unit N07_scorer_a,fit,blade right,feeds_N07_scorer_a_blade_right,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,276,3.0,
-188,bench: unit N07_scorer_a,fit,funnel,feeds_N07_scorer_a_funnel,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,279,3.0,
-189,bench: unit N07_scorer_a,fit,dowel pin 4x24,dowel pin 4x24,2,body,,,,,,,,,,,,,,,,2.0,
-190,bench: unit N07_scorer_a,fit,bearing MR83 (3x8x3),bearing MR83 (3x8x3),2,body,,,,,,,,,,,,,,,,2.0,
-191,bench: unit N07_scorer_a,fit,"valve 24 V, 5 mm hose","valve 24 V, 5 mm hose",1,body,,,,,,,,,,,,,,,,2.0,
-192,bench: unit N07_scorer_a,fit,O-ring 14x1.5,O-ring 14x1.5,1,body,,,,,,,,,,,,,,,,2.0,
-193,bench: unit N07_scorer_a,screw together,M4x10 low head,M4x10 low head,2,bench: unit N07_scorer_a,,,2 x M4x10 low head,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-194,bench: unit N07_scorer_a,screw together,M3x8 low head,M3x8 low head,2,bench: unit N07_scorer_a,,,2 x M3x8 low head,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
-195,bench: unit N07_scorer_a,screw together,M2x5 countersunk,M2x5 countersunk,4,bench: unit N07_scorer_a,,,4 x M2x5 countersunk,4,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,2.1,
-196,bench: unit N07_scorer_a,screw together,M4x12,M4x12,1,bench: unit N07_scorer_a,,,1 x M4x12,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
-197,bench: unit N07_scorer_a,screw together,M3x14,M3x14,2,bench: unit N07_scorer_a,,,2 x M3x14,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
-198,bench: unit N07_scorer_a,screw together,M2.5x8,M2.5x8,1,bench: unit N07_scorer_a,,,1 x M2.5x8,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.42,222 (low),,,,,,,0.5,
-199,bench: unit N07_scorer_a,unit complete,unit N07_scorer_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-200,bench: unit N07_scorer_b,lay down,body,feeds_N07_scorer_b_body,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,280,3.0,
-201,bench: unit N07_scorer_b,fit,lever right,feeds_N07_scorer_b_lever_right,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,283,3.0,
-202,bench: unit N07_scorer_b,fit,lever left,feeds_N07_scorer_b_lever_left,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,281,3.0,
-203,bench: unit N07_scorer_b,fit,bridge,feeds_N07_scorer_b_bridge,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,286,3.0,
-204,bench: unit N07_scorer_b,fit,cam bar,feeds_N07_scorer_b_cam_bar,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,285,3.0,
-205,bench: unit N07_scorer_b,fit,blade left,feeds_N07_scorer_b_blade_left,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,282,3.0,
-206,bench: unit N07_scorer_b,fit,blade right,feeds_N07_scorer_b_blade_right,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,284,3.0,
-207,bench: unit N07_scorer_b,fit,funnel,feeds_N07_scorer_b_funnel,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,287,3.0,
-208,bench: unit N07_scorer_b,fit,dowel pin 4x24,dowel pin 4x24,2,body,,,,,,,,,,,,,,,,2.0,
-209,bench: unit N07_scorer_b,fit,bearing MR83 (3x8x3),bearing MR83 (3x8x3),2,body,,,,,,,,,,,,,,,,2.0,
-210,bench: unit N07_scorer_b,fit,"valve 24 V, 5 mm hose","valve 24 V, 5 mm hose",1,body,,,,,,,,,,,,,,,,2.0,
-211,bench: unit N07_scorer_b,fit,O-ring 14x1.5,O-ring 14x1.5,1,body,,,,,,,,,,,,,,,,2.0,
-212,bench: unit N07_scorer_b,screw together,M4x10 low head,M4x10 low head,2,bench: unit N07_scorer_b,,,2 x M4x10 low head,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
-213,bench: unit N07_scorer_b,screw together,M3x8 low head,M3x8 low head,2,bench: unit N07_scorer_b,,,2 x M3x8 low head,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
-214,bench: unit N07_scorer_b,screw together,M2x5 countersunk,M2x5 countersunk,4,bench: unit N07_scorer_b,,,4 x M2x5 countersunk,4,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,2.1,
-215,bench: unit N07_scorer_b,screw together,M4x12,M4x12,1,bench: unit N07_scorer_b,,,1 x M4x12,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
-216,bench: unit N07_scorer_b,screw together,M3x14,M3x14,2,bench: unit N07_scorer_b,,,2 x M3x14,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
-217,bench: unit N07_scorer_b,screw together,M2.5x8,M2.5x8,1,bench: unit N07_scorer_b,,,1 x M2.5x8,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.42,222 (low),,,,,,,0.5,
-218,bench: unit N07_scorer_b,unit complete,unit N07_scorer_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-219,machine,lay down,trough base,N07_008,1,,,,,,,,,,,,,1.74,,Machines/N07/drawings.pdf,5,3.0,
-220,machine,glue,feed trough,N07_014,1,trough base,,above,,,joint N07-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/N07/drawings.pdf,7,5.0,
-221,machine,lay down,bed,N07_001,1,,,,,,,,,,,,,9.97,,Machines/N07/drawings.pdf,1,5.0,
-222,machine,put in place,1strip slide,,,bed,,above,,,,,,,,,,0.77,,,,3.0,
-223,machine,put in place,1vision,IMX335-USB,1,1strip slide,,above,,,,,,,,,,0.11,,,,3.0,
-224,machine,put in place,-1strip slide,,,bed,,above,,,,,,,,,,0.77,,,,3.0,
-225,machine,put in place,-1vision,IMX335-USB,1,-1strip slide,,above,,,,,,,,,,0.11,,,,3.0,
-226,machine,take from the bench,drive shear drive,,,,,,,,,,,,,,,2.42,,,,3.0,
-227,machine,put in place,motor of shear drive,,,drive shear drive,,above,,,,,,,,,,2.17,,,,3.0,
-228,machine,take from the bench,drive Y servo rail,,,,,,,,,,,,,,,6.09,,,,5.0,
-229,machine,put in place,motor of Y servo rail,,,drive Y servo rail,,above,,,,,,,,,,0.75,,,,3.0,
-230,machine,take from the bench,unit N07_scorer_b,,,,,,,,,,,,,,,0.08,,,,3.0,
-231,machine,put in place,N07_scorer_b bridge,,,unit N07_scorer_b,,above,,,,,,,,,,0.02,,,,3.0,
-232,machine,take from the bench,unit N07_scorer_a,,,,,,,,,,,,,,,0.08,,,,3.0,
-233,machine,put in place,N07_scorer_a bridge,,,unit N07_scorer_a,,above,,,,,,,,,,0.02,,,,3.0,
-234,machine,take from the bench,unit N07_press_b,,,,,,,,,,,,,,,5.97,,,,5.0,
-235,machine,put in place,N07_press_b ball_nut,,,unit N07_press_b,,above,,,,,,,,,,0.84,,,,3.0,
-236,machine,take from the bench,unit N07_press_a,,,,,,,,,,,,,,,5.97,,,,5.0,
-237,machine,put in place,N07_press_a ball_nut,,,unit N07_press_a,,above,,,,,,,,,,0.84,,,,3.0,
-238,machine,take from the bench,unit N07_R11,,,,,,,,,,,,,,,8.85,,,,5.0,
-239,machine,put in place,N07_R11 motor_shaft,,,unit N07_R11,,above,,,,,,,,,,2.14,,,,3.0,
-240,machine,lay down,bracket J334 (carriage of shear drive),J334,1,,,,,,,,,,,,,0.38,,Stages/brackets.pdf,337,3.0,
-241,machine,join,guillotine,N07_009,1,bracket J334 (carriage of shear drive),,above,,,brackets 4,,,,,,,0.01,,Machines/N07/drawings.pdf,6,3.0,"the blade stands on a ledge of the bracket (2 x 16 mm, 60 MPa allowed), which takes the cutting force. Two countersunk M3 x 8 through holes ground in the 2 mm blade only hold it flat; heads flush"
-242,machine,take from the bench,drive Y servo rail second stage,,,,,,,,,,,,,,,0.57,,,,3.0,
-243,machine,join,bracket J333 (pulley block of Y servo rail second stage),J333,1,drive Y servo rail second stage,,above,,,brackets 3,,,,,,,0.07,,Stages/brackets.pdf,336,3.0,"the idler turns on a hardened pin 5 h6 x 24, glued 10 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
-244,machine,join,bracket J332 (pulley block of Y servo rail second stage),J332,1,drive Y servo rail second stage,,above,,,brackets 2,,,,,,,0.05,,Stages/brackets.pdf,335,3.0,"the idler turns on a hardened pin 5 h6 x 24, glued 10 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
-245,machine,glue,bracket J330 (belt clamp of Y servo rail second stage),J330,1,drive Y servo rail,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.18,,Stages/brackets.pdf,333,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 26x48 mm. Leave it overnight"
-246,machine,take from the bench,drive Y servo rail second stage,,,,,,,,,,,,,,,0.45,,,,3.0,
-247,machine,screw on,bracket J329 (carriage of Y servo rail second stage),J329,1,carriage of Y servo rail second stage,,the front,1 x M3x10,1,brackets 5,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.06,,Stages/brackets.pdf,332,1.4,threads of the bought part
-248,machine,more screws,J329,,,carriage of Y servo rail second stage,,,1 x M3x12,1,brackets 5,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.3,threads of the bought part
-249,machine,put in place,pulley block of Y servo rail second stage,,,drive Y servo rail second stage,"bracket J332 (pulley block of Y servo rail second stage), bracket J333 (pulley block of Y servo rail second stage)",the left,,,,,,,,,,0.70,,,,3.0,
-250,machine,screw on,Y servo rail,,,bracket J329 (carriage of Y servo rail second stage),,above,1 x M4x12,1,brackets 6,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.11,,,,1.4,
-251,machine,more screws,J329,,,lift servo-1,,,1 x M4x16,1,brackets 6,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
-252,machine,screw on,bracket J335 (unit of shear drive),J335,1,bed,,above,4 x M5x16,4,brackets 7,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.49,,Stages/brackets.pdf,338,2.4,
-253,machine,screw on,tower,N07_039,1,bed,,above,4 x M6x20,4,brackets 8,from above,"torque wrench, hex bit 4 mm",6.5,,,,2.97,,Machines/N07/drawings.pdf,15,2.4,
-254,machine,screw on,payoff pedestal body 1,N07_042,1,bed,,above,2 x M4x10,2,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.34,,Machines/N07/drawings.pdf,18,1.7,
-255,machine,screw on,bracket J501 (unit of Y servo rail),J501,1,unit of Y servo rail,,above,2 x M5x10,2,brackets 10,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.06,,Stages/brackets.pdf,330,1.7,threads of the bought part
-256,machine,screw on,cross support,N07_040,1,bracket J501 (unit of Y servo rail),,above,2 x M4x12,2,brackets 11,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,2.27,,Machines/N07/drawings.pdf,16,1.7,
-257,machine,screw on,bracket J328 (carriage of Y servo rail),J328,1,carriage of Y servo rail,,the front,2 x M5x20,2,brackets 12,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.05,,Stages/brackets.pdf,331,1.7,threads of the bought part
-258,machine,screw on,belt clamp of Y servo rail second stage,,,bracket J330 (belt clamp of Y servo rail second stage),"Y servo rail, bracket J329 (carriage of Y servo rail second stage), bracket J332 (pulley block of Y servo rail second stage), bracket J333 (pulley block of Y servo rail second stage)",the right,2 x M4x16,2,brackets 13,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.32,,,,1.7,
-259,machine,screw on,bracket J331 (belt clamp of Y servo rail second stage),J331,1,belt clamp of Y servo rail second stage,,the front,2 x M3x12,2,brackets 14,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.13,,Stages/brackets.pdf,334,1.7,
-260,machine,more screws,J331,,,J329,,,2 x M4x16,2,brackets 15,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
-261,machine,more screws,J332,,,J328,,,2 x M3x12,2,brackets 16,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
-262,machine,more screws,J333,,,rail of Y servo rail second stage,,,2 x M4x16,2,brackets 17,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
-263,machine,screw on,bracket J334 (carriage of shear drive),,,carriage of shear drive,guillotine,the right,4 x M5x16 with washers 1 mm,4,brackets 18,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.38,,,,2.4,threads of the bought part
-264,machine,screw on,unit of shear drive,,,bracket J335 (unit of shear drive),"bracket J334 (carriage of shear drive), guillotine",above,3 x M5x12,3,brackets 19,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,4.97,,,,2.0,threads of the bought part
-265,machine,screw on,Sole plate,N07_041,1,bed,,the front,20 x M5x16,20,brackets 20,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.8,,,,12.98,,Machines/N07/drawings.pdf,17,10.0,
-266,machine,screw on,cross support,,,tower,"Y servo rail, bracket J328 (carriage of Y servo rail), bracket J329 (carriage of Y servo rail second stage), bracket J330 (belt clamp of Y servo rail second stage), bracket J331 (belt clamp of Y servo rail second stage), bracket J332 (pulley block of Y servo rail second stage), bracket J333 (pulley block of Y servo rail second stage), bracket J501 (unit of Y servo rail), drive Y servo rail, drive Y servo rail second stage",above,4 x M6x30,4,brackets 21,from below,"torque wrench, hex bit 5 mm",6.5,,,,10.85,,,,4.4,
-267,machine,screw on,mandrel body 1,N07_043,1,payoff pedestal body 1,,above,1 x M4x8,1,brackets 22,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.04,,Machines/N07/drawings.pdf,19,1.4,
-268,machine,screw on,-1lower arm,N07_002,1,bed,,above,2 x M4x20,2,brackets 23,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,Machines/N07/drawings.pdf,3,1.7,
-269,machine,screw on,1lower arm,N07_003,1,bed,,above,2 x M4x20,2,brackets 24,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,Machines/N07/drawings.pdf,4,1.7,
-270,machine,screw on,trough base,,,bed,feed trough,the right,8 x M4x20,8,brackets 25,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.75,,,,3.8,
-271,machine,take from the bench,grip beam,,,,,,,,,,,,,,,0.27,,,,3.0,
-272,machine,screw on,quill,N07_034,1,grip beam,,above,1 x M4x80,1,brackets 26,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,243 (medium),,,0.22,,Machines/N07/drawings.pdf,14,1.4,
-273,machine,screw on,quill,,,Y servo rail,grip beam,the front,2 x M3x12,2,brackets 27,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.59,243 (medium),,,0.49,,,,1.7,
-274,machine,put in place,lift servo1,,,quill,,the front,,,,,,,,,,0.14,,,,3.0,
-275,machine,fit after its drawing,"finger(-1, -1)",N07_018,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,10,3.0,
-276,machine,fit after its drawing,"finger(-1, 1)",N07_019,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,10,3.0,
-277,machine,fit after its drawing,"finger(1, -1)",N07_020,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,10,3.0,
-278,machine,fit after its drawing,"finger(1, 1)",N07_021,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,10,3.0,
-279,machine,fit after its drawing,-1spine,N07_027,1,,,,,,,,,,,,,1.70,,Machines/N07/drawings.pdf,11,3.0,
-280,machine,fit after its drawing,1spine,N07_029,1,,,,,,,,,,,,,1.70,,Machines/N07/drawings.pdf,11,3.0,
-281,machine,fit after its drawing,-1upper arm,N07_032,1,,,,,,,,,,,,,1.14,,Machines/N07/drawings.pdf,12,3.0,
-282,machine,fit after its drawing,1upper arm,N07_033,1,,,,,,,,,,,,,1.14,,Machines/N07/drawings.pdf,13,3.0,
-283,machine,more screws,-1strip slide,,,-1vision,,,2 x M4x8,2,not in brackets.csv 0,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
-284,machine,more screws,bed,,,-1strip slide,,,2 x M4x10,2,not in brackets.csv 1,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-285,machine,more screws,1strip slide,,,1vision,,,2 x M4x8,2,not in brackets.csv 2,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,,,,,0.7,brackets.csv has no row for these screws
-286,machine,more screws,bed,,,1strip slide,,,2 x M4x10,2,not in brackets.csv 3,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-287,machine,more screws,quill,,,lift servo1,,,2 x M4x8,2,not in brackets.csv 4,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,,,,,0.7,brackets.csv has no row for these screws
-288,tools and test pieces,lay in,-1contact,N07_015,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,8,3.0,not fastened to the machine
-289,tools and test pieces,lay in,1contact,N07_016,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,8,3.0,not fastened to the machine
-290,tools and test pieces,lay in,lead,N07_017,1,,,,,,,,,,,,,0.01,,Machines/N07/drawings.pdf,9,3.0,not fastened to the machine
-291,wiring,run and connect the wires,N07,,,,,,,,,,,,,,,,,Machines/N07/schematic.pdf,1,0,wire by wire after Machines/N07/wires.csv. Pull and prove each one
+28,bench: drive Y servo rail second stage,fit,idler pulley of Y servo rail second stage,CBTH-AH1-S3M100-20-d8 + 2x MR85ZZ,2,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,"20 teeth, on 5 mm pins in the brackets"
+29,bench: drive Y servo rail second stage,fit,belt clamp of Y servo rail second stage,N07_Y2_Y_servo_rail_second_stage_belt_clamp_2,1,rail bar of Y servo rail second stage,,,,,,,,,,,,0.01,,Stages/drives.pdf,348,3.0,"aluminium, teeth 3 mm pitch pressed on a piece of the belt, two halves with two M3"
+30,bench: drive Y servo rail second stage,fit,belt clamp of Y servo rail second stage,N07_Y2_Y_servo_rail_second_stage_belt_clamp,1,rail bar of Y servo rail second stage,,,,,,,,,,,,0.01,,Stages/drives.pdf,347,3.0,"aluminium, teeth 3 mm pitch pressed on a piece of the belt, two halves with two M3"
+31,bench: drive Y servo rail second stage,fit,small part of Y servo rail second stage: pin 5h6x24,pin 5h6x24,2,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+32,bench: drive Y servo rail second stage,fit,small part of Y servo rail second stage: shim 5x8x0.5,shim 5x8x0.5,6,rail bar of Y servo rail second stage,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+33,MGN9,screw together,rail bar of Y servo rail second stage,,,MGN9,,,17 x M3x8,17,rails and nuts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.86,,,,,,,,5.9,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar"
+34,bench: drive grip beam,lay down,whole actuator of grip beam,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell, with its board inside"
+35,bench: drive grip beam,fit,own N07 Y3 beam of grip beam,own_N07_Y3_beam,1,whole actuator of grip beam,,,,,,,,,,,,0.14,,Slides/drawings.pdf,191,3.0,"Beam, open below. M4 thread for the long screw through the quill, bores 5H7 for the two rods right through both walls."
+36,bench: drive grip beam,fit,own N07 Y3 bar front of grip beam,own_N07_Y3_bar_front,1,whole actuator of grip beam,,,,,,,,,,,,0.03,,Slides/drawings.pdf,192,3.0,"Bar with two tabs. Glue a rubber pad 12x23x2 to the inside of each tab. Polish the two 5 mm bores, they run dry on the rods."
+37,bench: drive grip beam,fit,own N07 Y3 bar back of grip beam,own_N07_Y3_bar_back,1,whole actuator of grip beam,,,,,,,,,,,,0.03,,Slides/drawings.pdf,193,3.0,"Bar with two tabs. Glue a rubber pad 12x23x2 to the inside of each tab. Polish the two 5 mm bores, they run dry on the rods."
+38,bench: drive grip beam,fit,own N07 Y3 link of grip beam,own_N07_Y3_link,1,whole actuator of grip beam,,,,,,,,,,,,0.03,,Slides/drawings.pdf,198,3.0,"Link between the two levers. The lug goes on the M4 rod end between two lock nuts with 0.05 mm of play, it slides 0.6 mm sideways there."
+39,bench: drive grip beam,fit,own N07 Y3 lever 970 of grip beam,own_N07_Y3_lever_970,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,196,3.0,"Lever on a shoulder screw 5 mm, turns 29 degrees. Drawn straight."
+40,bench: drive grip beam,fit,own N07 Y3 lever 1080 of grip beam,own_N07_Y3_lever_1080,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,197,3.0,"Lever on a shoulder screw 5 mm, turns 29 degrees. Drawn straight."
+41,bench: drive grip beam,fit,own N07 Y3 saddle of grip beam,own_N07_Y3_saddle,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,199,3.0,"Carries the actuator beside the beam. Screw it on first, then slide the actuator in. One M3 grub screw with a rubber pad."
+42,bench: drive grip beam,fit,own N07 Y3 rod 945 of grip beam,own_N07_Y3_rod_945,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,194,3.0,"Rod, 36 long. Held with a drop of glue."
+43,bench: drive grip beam,fit,own N07 Y3 rod 1105 of grip beam,own_N07_Y3_rod_1105,1,whole actuator of grip beam,,,,,,,,,,,,0.01,,Slides/drawings.pdf,195,3.0,"Rod, 36 long. Held with a drop of glue."
+44,bench: drive grip beam,drive complete,drive grip beam,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+45,bench: drive lift servo-1,lay down,whole actuator of lift servo-1,Actuonix L12-50-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+46,bench: drive lift servo-1,fit,slider lift of lift servo-1,N07_Z7_lift_servo-1_slider_lift,1,whole actuator of lift servo-1,,,,,,,,,,,,0.05,,Slides/drawings.pdf,60,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
+47,bench: drive lift servo-1,fit,housing of lift servo-1,N07_Z7_lift_servo-1_housing,1,whole actuator of lift servo-1,,,,,,,,,,,,0.04,,Slides/drawings.pdf,57,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
+48,bench: drive lift servo-1,fit,keeper lift 1 of lift servo-1,N07_Z7_lift_servo-1_keeper_lift_1,1,whole actuator of lift servo-1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,58,3.0,Keeper strip. Shim with foil until the slider runs without play.
+49,bench: drive lift servo-1,fit,saddle of lift servo-1,N07_Z7_lift_servo-1_saddle,1,whole actuator of lift servo-1,,,,,,,,,,,,0.00,,Slides/drawings.pdf,61,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
+50,bench: drive lift servo-1,fit,keeper lift 2 of lift servo-1,N07_Z7_lift_servo-1_keeper_lift_2,1,whole actuator of lift servo-1,,,,,,,,,,,,0.00,,Slides/drawings.pdf,59,3.0,Keeper strip. Shim with foil until the slider runs without play.
+51,bench: drive lift servo-1,drive complete,drive lift servo-1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+52,bench: drive lift servo1,lay down,whole actuator of lift servo1,Actuonix L12-50-50-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+53,bench: drive lift servo1,fit,housing of lift servo1,N07_Z7_lift_servo1_housing,1,whole actuator of lift servo1,,,,,,,,,,,,0.09,,Slides/drawings.pdf,70,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
+54,bench: drive lift servo1,fit,slider lift of lift servo1,N07_Z7_lift_servo1_slider_lift,1,whole actuator of lift servo1,,,,,,,,,,,,0.03,,Slides/drawings.pdf,73,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
+55,bench: drive lift servo1,fit,saddle of lift servo1,N07_Z7_lift_servo1_saddle,1,whole actuator of lift servo1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,74,3.0,"Carries the actuator. Slide it in from the end, clamp with one M3 grub screw and a rubber pad."
+56,bench: drive lift servo1,fit,keeper lift 1 of lift servo1,N07_Z7_lift_servo1_keeper_lift_1,1,whole actuator of lift servo1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,71,3.0,Keeper strip. Shim with foil until the slider runs without play.
+57,bench: drive lift servo1,fit,keeper lift 2 of lift servo1,N07_Z7_lift_servo1_keeper_lift_2,1,whole actuator of lift servo1,,,,,,,,,,,,0.01,,Slides/drawings.pdf,72,3.0,Keeper strip. Shim with foil until the slider runs without play.
+58,bench: drive lift servo1,drive complete,drive lift servo1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+59,bench: drive payoff cartridge,lay down,gearbox of payoff cartridge,EG23-G5-D8,1,,,,,,,,,,,,,,,,,2.0,5:1
+60,bench: drive payoff cartridge,fit,motor of payoff cartridge,own M57,1,gearbox of payoff cartridge,,,,,,,,,,,,,,Motors/made/M57.pdf,,2.0,in the place of a 23HS30-5004-ME1K
+61,bench: drive payoff cartridge,drive complete,drive payoff cartridge,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+62,bench: drive shear drive,lay down,linear unit of shear drive,JKK60-5-C-150-A1-F4,1,,,,,,,,,,,,,,,,,2.0,"150.0 mm rail, 60.0 mm stroke, 5.0 mm lead"
+63,bench: drive shear drive,fit,motor plate of shear drive,"flange for a 57 mm step motor, comes with the unit",1,linear unit of shear drive,,,,,,,,,,,,,,,,2.0,name this flange in the order
+64,bench: drive shear drive,fit,motor of shear drive,own M57B,1,linear unit of shear drive,,,,,,,,,,,,,,Motors/made/M57B.pdf,,2.0,with brake in the place of a 57 mm 2 Nm with brake
+65,bench: drive shear drive,fit,coupling of shear drive,CXJH-C-D25-d8-e8,1,linear unit of shear drive,,,,,,,,,,,,,,,,2.0,"motor shaft 8 mm to screw 8 mm, at least 28 mm long"
+66,bench: drive shear drive,drive complete,drive shear drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+67,bench: small parts of the actuators,lay down,dowel pin 3x8 with clip,dowel pin 3x8 with clip,2,,,,,,,,,,,,,,,,,2.0,
+68,bench: small parts of the actuators,fit,dowel pin 4x16,dowel pin 4x16,4,dowel pin 3x8 with clip,,,,,,,,,,,,,,,,2.0,
+69,bench: small parts of the actuators,fit,nut M4,nut M4,2,dowel pin 3x8 with clip,,,,,,,,,,,,,,,,2.0,
+70,bench: small parts of the actuators,fit,shoulder screw 5x4 M4,shoulder screw 5x4 M4,2,dowel pin 3x8 with clip,,,,,,,,,,,,,,,,2.0,
+71,bench: small parts of the actuators,fit,nut M4,nut M4,2,dowel pin 3x8 with clip,,,,,,,,,,,,,,,,2.0,
+72,bench: small parts of the actuators,screw together,M3x10 countersunk,M3x10 countersunk,2,bench: small parts of the actuators,,,2 x M3x10 countersunk,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.7,
+73,bench: small parts of the actuators,screw together,grub screw M3x4,grub screw M3x4,1,bench: small parts of the actuators,,,1 x grub screw M3x4,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
+74,bench: small parts of the actuators,screw together,M3x10,M3x10,4,bench: small parts of the actuators,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+75,bench: small parts of the actuators,screw together,M3x8 countersunk,M3x8 countersunk,16,bench: small parts of the actuators,,,16 x M3x8 countersunk,16,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,5.6,
+76,bench: small parts of the actuators,screw together,"M4 threaded rod, 46 mm","M4 threaded rod, 46 mm",2,bench: small parts of the actuators,,,"2 x M4 threaded rod, 46 mm",2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+77,bench: small parts of the actuators,screw together,grub screw M3x4,grub screw M3x4,2,bench: small parts of the actuators,,,2 x grub screw M3x4,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.7,
+78,bench: unit N07_F12_a,lay down,motor of -1strip indexer,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
+79,bench: unit N07_F12_a,fit,cheek,feeds_N07_F12_a_cheek,1,motor of -1strip indexer,,,,,,,,,,,,0.13,,Units/feeds.pdf,266,3.0,
+80,bench: unit N07_F12_a,fit,table,feeds_N07_F12_a_table,1,motor of -1strip indexer,,,,,,,,,,,,0.11,,Units/feeds.pdf,268,3.0,
+81,bench: unit N07_F12_a,fit,foot,feeds_N07_F12_a_foot,1,motor of -1strip indexer,,,,,,,,,,,,0.10,,Units/feeds.pdf,267,3.0,
+82,bench: unit N07_F12_a,fit,cover,feeds_N07_F12_a_cover,1,motor of -1strip indexer,,,,,,,,,,,,0.01,,Units/feeds.pdf,270,3.0,
+83,bench: unit N07_F12_a,fit,pin wheel,feeds_N07_F12_a_pin_wheel,1,motor of -1strip indexer,,,,,,,,,,,,0.01,,Units/feeds.pdf,269,3.0,
+84,bench: unit N07_F12_a,screw together,M3x8,M3x8,4,bench: unit N07_F12_a,,,4 x M3x8,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+85,bench: unit N07_F12_a,screw together,M4x12,M4x12,4,bench: unit N07_F12_a,,,4 x M4x12,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+86,bench: unit N07_F12_a,screw together,M4x16,M4x16,2,bench: unit N07_F12_a,,,2 x M4x16,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+87,bench: unit N07_F12_a,screw together,set screw M3x3,set screw M3x3,1,bench: unit N07_F12_a,,,1 x set screw M3x3,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
+88,bench: unit N07_F12_a,screw together,M2.5x14,M2.5x14,4,bench: unit N07_F12_a,,,4 x M2.5x14,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.42,222 (low),,,,,,,2.1,
+89,bench: unit N07_F12_a,unit complete,unit N07_F12_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+90,bench: unit N07_F12_b,lay down,motor of 1strip indexer,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
+91,bench: unit N07_F12_b,fit,cheek,feeds_N07_F12_b_cheek,1,motor of 1strip indexer,,,,,,,,,,,,0.13,,Units/feeds.pdf,271,3.0,
+92,bench: unit N07_F12_b,fit,table,feeds_N07_F12_b_table,1,motor of 1strip indexer,,,,,,,,,,,,0.11,,Units/feeds.pdf,273,3.0,
+93,bench: unit N07_F12_b,fit,foot,feeds_N07_F12_b_foot,1,motor of 1strip indexer,,,,,,,,,,,,0.10,,Units/feeds.pdf,272,3.0,
+94,bench: unit N07_F12_b,fit,cover,feeds_N07_F12_b_cover,1,motor of 1strip indexer,,,,,,,,,,,,0.01,,Units/feeds.pdf,275,3.0,
+95,bench: unit N07_F12_b,fit,pin wheel,feeds_N07_F12_b_pin_wheel,1,motor of 1strip indexer,,,,,,,,,,,,0.01,,Units/feeds.pdf,274,3.0,
+96,bench: unit N07_F12_b,screw together,M3x8,M3x8,4,bench: unit N07_F12_b,,,4 x M3x8,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
+97,bench: unit N07_F12_b,screw together,M4x12,M4x12,4,bench: unit N07_F12_b,,,4 x M4x12,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.4,
+98,bench: unit N07_F12_b,screw together,M4x16,M4x16,2,bench: unit N07_F12_b,,,2 x M4x16,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+99,bench: unit N07_F12_b,screw together,set screw M3x3,set screw M3x3,1,bench: unit N07_F12_b,,,1 x set screw M3x3,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
+100,bench: unit N07_F12_b,screw together,M2.5x14,M2.5x14,4,bench: unit N07_F12_b,,,4 x M2.5x14,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.42,222 (low),,,,,,,2.1,
+101,bench: unit N07_F12_b,unit complete,unit N07_F12_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+102,bench: unit N07_F13,lay down,motor of drive base,own M57,1,,,,,,,,,,,,,,,Motors/made/M57.pdf,,2.0,in the place of a 23HS30-5004-ME1K
+103,bench: unit N07_F13,fit,hub,feeds_N07_F13_hub,1,motor of drive base,,,,,,,,,,,,0.09,,Units/feeds.pdf,277,3.0,
+104,bench: unit N07_F13,fit,plate,feeds_N07_F13_plate,1,motor of drive base,,,,,,,,,,,,0.07,,Units/feeds.pdf,276,3.0,
+105,bench: unit N07_F13,fit,lever,feeds_N07_F13_lever,1,motor of drive base,,,,,,,,,,,,0.04,,Units/feeds.pdf,279,3.0,
+106,bench: unit N07_F13,fit,idle roll,feeds_N07_F13_idle_roll,1,motor of drive base,,,,,,,,,,,,0.02,,Units/feeds.pdf,281,3.0,
+107,bench: unit N07_F13,fit,tyre,feeds_N07_F13_tyre,1,motor of drive base,,,,,,,,,,,,0.02,,Units/feeds.pdf,278,3.0,
+108,bench: unit N07_F13,fit,roll pin,feeds_N07_F13_roll_pin,1,motor of drive base,,,,,,,,,,,,0.02,,Units/feeds.pdf,280,3.0,
+109,bench: unit N07_F13,fit,spring block,feeds_N07_F13_spring_block,1,motor of drive base,,,,,,,,,,,,0.01,,Units/feeds.pdf,282,3.0,
+110,bench: unit N07_F13,fit,"spacer M4 x 87, 10 mm","spacer M4 x 87, 10 mm",4,motor of drive base,,,,,,,,,,,,,,,,2.0,
+111,bench: unit N07_F13,fit,shoulder screw 6x8 M5,shoulder screw 6x8 M5,1,motor of drive base,,,,,,,,,,,,,,,,2.0,
+112,bench: unit N07_F13,fit,bearing 688,bearing 688,2,motor of drive base,,,,,,,,,,,,,,,,2.0,
+113,bench: unit N07_F13,fit,shaft ring 8x0.8,shaft ring 8x0.8,1,motor of drive base,,,,,,,,,,,,,,,,2.0,
+114,bench: unit N07_F13,fit,compression spring 0.8x6x15,compression spring 0.8x6x15,1,motor of drive base,,,,,,,,,,,,,,,,2.0,
+115,bench: unit N07_F13,screw together,M5x16,M5x16,4,bench: unit N07_F13,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+116,bench: unit N07_F13,screw together,M4x100 countersunk,M4x100 countersunk,4,bench: unit N07_F13,,,4 x M4x100 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
+117,bench: unit N07_F13,screw together,set screw M4x5,set screw M4x5,1,bench: unit N07_F13,,,1 x set screw M4x5,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2 mm",1.4,243 (medium),,,,,,,0.3,
+118,bench: unit N07_F13,screw together,M4x20,M4x20,2,bench: unit N07_F13,,,2 x M4x20,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+119,bench: unit N07_F13,screw together,set screw M5x16,set screw M5x16,1,bench: unit N07_F13,,,1 x set screw M5x16,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.9,243 (medium),,,,,,,0.3,
+120,bench: unit N07_F13,unit complete,unit N07_F13,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+121,bench: unit N07_R11,lay down,mandrel hub,units_N07_R11_mandrel_hub,1,,,,,,,,,,,,,0.42,,Units/units.pdf,84,3.0,
+122,bench: unit N07_R11,fit,"washer 8x40, large","washer 8x40, large",1,mandrel hub,,,,,,,,,,,,,,,,2.0,
+123,bench: unit N07_R11,fit,key 5x5x28,key 5x5x28,1,mandrel hub,,,,,,,,,,,,,,,,2.0,
+124,bench: unit N07_R11,screw together,M8x25,M8x25,1,bench: unit N07_R11,,,1 x M8x25,1,small parts,,"torque wrench, hex bit 6 mm",14.0,,,,,,,,0.3,
+125,bench: unit N07_R11,screw together,M5x35,M5x35,4,bench: unit N07_R11,,,4 x M5x35,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+126,bench: unit N07_R11,unit complete,unit N07_R11,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+127,bench: unit N07_press_a,lay down,column,feeds_N07_press_a_column,1,,,,,,,,,,,,,1.15,,Units/feeds.pdf,254,3.0,
+128,bench: unit N07_press_a,fit,head,feeds_N07_press_a_head,1,column,,,,,,,,,,,,1.01,,Units/feeds.pdf,255,3.0,
+129,bench: unit N07_press_a,fit,die holder,feeds_N07_press_a_die_holder,1,column,,,,,,,,,,,,0.72,,Units/feeds.pdf,259,3.0,
+130,bench: unit N07_press_a,fit,ram,feeds_N07_press_a_ram,1,column,,,,,,,,,,,,0.39,,Units/feeds.pdf,256,3.0,
+131,bench: unit N07_press_a,fit,ram plate,feeds_N07_press_a_ram_plate,1,column,,,,,,,,,,,,0.07,,Units/feeds.pdf,257,3.0,
+132,bench: unit N07_press_a,fit,motor plate,feeds_N07_press_a_motor_plate,1,column,,,,,,,,,,,,0.07,,Units/feeds.pdf,258,3.0,
+133,bench: unit N07_press_a,fit,"threaded rod M8, 8.8, 339 mm","threaded rod M8, 8.8, 339 mm",4,column,,,,,,,,,,,,,,,,2.0,
+134,bench: unit N07_press_a,fit,"nut M8, high","nut M8, high",4,column,,,,,,,,,,,,,,,,2.0,
+135,bench: unit N07_press_a,fit,"washer M8, hardened","washer M8, hardened",4,column,,,,,,,,,,,,,,,,2.0,
+136,bench: unit N07_press_a,fit,bush 25x28x15,bush 25x28x15,2,column,,,,,,,,,,,,,,,,2.0,
+137,bench: unit N07_press_a,fit,ball nut SFU1605,ball nut SFU1605,1,column,,,,,,,,,,,,,,,,2.0,
+138,bench: unit N07_press_a,fit,"ball screw 1605, 144 mm, one end turned","ball screw 1605, 144 mm, one end turned",1,column,,,,,,,,,,,,,,,,2.0,
+139,bench: unit N07_press_a,fit,lock nut M12x1,lock nut M12x1,1,column,,,,,,,,,,,,,,,,2.0,
+140,bench: unit N07_press_a,fit,bearing 51101,bearing 51101,1,column,,,,,,,,,,,,,,,,2.0,
+141,bench: unit N07_press_a,fit,bearing 6001,bearing 6001,1,column,,,,,,,,,,,,,,,,2.0,
+142,bench: unit N07_press_a,fit,"spacer M6 x 48, 12 mm","spacer M6 x 48, 12 mm",4,column,,,,,,,,,,,,,,,,2.0,
+143,bench: unit N07_press_a,fit,"coupling 30x39, 12 to 14 mm, for 9 Nm","coupling 30x39, 12 to 14 mm, for 9 Nm",1,column,,,,,,,,,,,,,,,,2.0,
+144,bench: unit N07_press_a,fit,dowel pin 5x20,dowel pin 5x20,2,column,,,,,,,,,,,,,,,,2.0,
+145,bench: unit N07_press_a,fit,"crimp die and punch for the terminal, one set","crimp die and punch for the terminal, one set",1,column,,,,,,,,,,,,,,,,2.0,
+146,bench: unit N07_press_a,screw together,set screw M5x8,set screw M5x8,2,bench: unit N07_press_a,,,2 x set screw M5x8,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.9,243 (medium),,,,,,,0.7,
+147,bench: unit N07_press_a,screw together,M5x20,M5x20,6,bench: unit N07_press_a,,,6 x M5x20,6,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.1,
+148,bench: unit N07_press_a,screw together,M6x70,M6x70,4,bench: unit N07_press_a,,,4 x M6x70,4,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,1.4,
+149,bench: unit N07_press_a,screw together,M5x16,M5x16,4,bench: unit N07_press_a,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+150,bench: unit N07_press_a,screw together,M4x30,M4x30,2,bench: unit N07_press_a,,,2 x M4x30,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+151,bench: unit N07_press_a,unit complete,unit N07_press_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+152,bench: unit N07_press_b,lay down,column,feeds_N07_press_b_column,1,,,,,,,,,,,,,1.15,,Units/feeds.pdf,260,3.0,
+153,bench: unit N07_press_b,fit,head,feeds_N07_press_b_head,1,column,,,,,,,,,,,,1.01,,Units/feeds.pdf,261,3.0,
+154,bench: unit N07_press_b,fit,die holder,feeds_N07_press_b_die_holder,1,column,,,,,,,,,,,,0.72,,Units/feeds.pdf,265,3.0,
+155,bench: unit N07_press_b,fit,ram,feeds_N07_press_b_ram,1,column,,,,,,,,,,,,0.39,,Units/feeds.pdf,262,3.0,
+156,bench: unit N07_press_b,fit,ram plate,feeds_N07_press_b_ram_plate,1,column,,,,,,,,,,,,0.07,,Units/feeds.pdf,263,3.0,
+157,bench: unit N07_press_b,fit,motor plate,feeds_N07_press_b_motor_plate,1,column,,,,,,,,,,,,0.07,,Units/feeds.pdf,264,3.0,
+158,bench: unit N07_press_b,fit,"threaded rod M8, 8.8, 339 mm","threaded rod M8, 8.8, 339 mm",4,column,,,,,,,,,,,,,,,,2.0,
+159,bench: unit N07_press_b,fit,"nut M8, high","nut M8, high",4,column,,,,,,,,,,,,,,,,2.0,
+160,bench: unit N07_press_b,fit,"washer M8, hardened","washer M8, hardened",4,column,,,,,,,,,,,,,,,,2.0,
+161,bench: unit N07_press_b,fit,bush 25x28x15,bush 25x28x15,2,column,,,,,,,,,,,,,,,,2.0,
+162,bench: unit N07_press_b,fit,ball nut SFU1605,ball nut SFU1605,1,column,,,,,,,,,,,,,,,,2.0,
+163,bench: unit N07_press_b,fit,"ball screw 1605, 144 mm, one end turned","ball screw 1605, 144 mm, one end turned",1,column,,,,,,,,,,,,,,,,2.0,
+164,bench: unit N07_press_b,fit,lock nut M12x1,lock nut M12x1,1,column,,,,,,,,,,,,,,,,2.0,
+165,bench: unit N07_press_b,fit,bearing 51101,bearing 51101,1,column,,,,,,,,,,,,,,,,2.0,
+166,bench: unit N07_press_b,fit,bearing 6001,bearing 6001,1,column,,,,,,,,,,,,,,,,2.0,
+167,bench: unit N07_press_b,fit,"spacer M6 x 48, 12 mm","spacer M6 x 48, 12 mm",4,column,,,,,,,,,,,,,,,,2.0,
+168,bench: unit N07_press_b,fit,"coupling 30x39, 12 to 14 mm, for 9 Nm","coupling 30x39, 12 to 14 mm, for 9 Nm",1,column,,,,,,,,,,,,,,,,2.0,
+169,bench: unit N07_press_b,fit,dowel pin 5x20,dowel pin 5x20,2,column,,,,,,,,,,,,,,,,2.0,
+170,bench: unit N07_press_b,fit,"crimp die and punch for the terminal, one set","crimp die and punch for the terminal, one set",1,column,,,,,,,,,,,,,,,,2.0,
+171,bench: unit N07_press_b,screw together,set screw M5x8,set screw M5x8,2,bench: unit N07_press_b,,,2 x set screw M5x8,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.9,243 (medium),,,,,,,0.7,
+172,bench: unit N07_press_b,screw together,M5x20,M5x20,6,bench: unit N07_press_b,,,6 x M5x20,6,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.1,
+173,bench: unit N07_press_b,screw together,M6x70,M6x70,4,bench: unit N07_press_b,,,4 x M6x70,4,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,1.4,
+174,bench: unit N07_press_b,screw together,M5x16,M5x16,4,bench: unit N07_press_b,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
+175,bench: unit N07_press_b,screw together,M4x30,M4x30,2,bench: unit N07_press_b,,,2 x M4x30,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+176,bench: unit N07_press_b,unit complete,unit N07_press_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+177,bench: unit N07_scorer_a,lay down,body,feeds_N07_scorer_a_body,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,283,3.0,
+178,bench: unit N07_scorer_a,fit,lever right,feeds_N07_scorer_a_lever_right,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,286,3.0,
+179,bench: unit N07_scorer_a,fit,lever left,feeds_N07_scorer_a_lever_left,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,284,3.0,
+180,bench: unit N07_scorer_a,fit,bridge,feeds_N07_scorer_a_bridge,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,289,3.0,
+181,bench: unit N07_scorer_a,fit,cam bar,feeds_N07_scorer_a_cam_bar,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,288,3.0,
+182,bench: unit N07_scorer_a,fit,blade left,feeds_N07_scorer_a_blade_left,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,285,3.0,
+183,bench: unit N07_scorer_a,fit,blade right,feeds_N07_scorer_a_blade_right,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,287,3.0,
+184,bench: unit N07_scorer_a,fit,funnel,feeds_N07_scorer_a_funnel,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,290,3.0,
+185,bench: unit N07_scorer_a,fit,dowel pin 4x24,dowel pin 4x24,2,body,,,,,,,,,,,,,,,,2.0,
+186,bench: unit N07_scorer_a,fit,bearing MR83 (3x8x3),bearing MR83 (3x8x3),2,body,,,,,,,,,,,,,,,,2.0,
+187,bench: unit N07_scorer_a,fit,"valve 24 V, 5 mm hose","valve 24 V, 5 mm hose",1,body,,,,,,,,,,,,,,,,2.0,
+188,bench: unit N07_scorer_a,fit,O-ring 14x1.5,O-ring 14x1.5,1,body,,,,,,,,,,,,,,,,2.0,
+189,bench: unit N07_scorer_a,screw together,M4x10 low head,M4x10 low head,2,bench: unit N07_scorer_a,,,2 x M4x10 low head,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+190,bench: unit N07_scorer_a,screw together,M3x8 low head,M3x8 low head,2,bench: unit N07_scorer_a,,,2 x M3x8 low head,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
+191,bench: unit N07_scorer_a,screw together,M2x5 countersunk,M2x5 countersunk,4,bench: unit N07_scorer_a,,,4 x M2x5 countersunk,4,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,2.1,
+192,bench: unit N07_scorer_a,screw together,M4x12,M4x12,1,bench: unit N07_scorer_a,,,1 x M4x12,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
+193,bench: unit N07_scorer_a,screw together,M3x14,M3x14,2,bench: unit N07_scorer_a,,,2 x M3x14,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
+194,bench: unit N07_scorer_a,screw together,M2.5x8,M2.5x8,1,bench: unit N07_scorer_a,,,1 x M2.5x8,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.42,222 (low),,,,,,,0.5,
+195,bench: unit N07_scorer_a,unit complete,unit N07_scorer_a,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+196,bench: unit N07_scorer_b,lay down,body,feeds_N07_scorer_b_body,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,291,3.0,
+197,bench: unit N07_scorer_b,fit,lever right,feeds_N07_scorer_b_lever_right,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,294,3.0,
+198,bench: unit N07_scorer_b,fit,lever left,feeds_N07_scorer_b_lever_left,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,292,3.0,
+199,bench: unit N07_scorer_b,fit,bridge,feeds_N07_scorer_b_bridge,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,297,3.0,
+200,bench: unit N07_scorer_b,fit,cam bar,feeds_N07_scorer_b_cam_bar,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,296,3.0,
+201,bench: unit N07_scorer_b,fit,blade left,feeds_N07_scorer_b_blade_left,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,293,3.0,
+202,bench: unit N07_scorer_b,fit,blade right,feeds_N07_scorer_b_blade_right,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,295,3.0,
+203,bench: unit N07_scorer_b,fit,funnel,feeds_N07_scorer_b_funnel,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,298,3.0,
+204,bench: unit N07_scorer_b,fit,dowel pin 4x24,dowel pin 4x24,2,body,,,,,,,,,,,,,,,,2.0,
+205,bench: unit N07_scorer_b,fit,bearing MR83 (3x8x3),bearing MR83 (3x8x3),2,body,,,,,,,,,,,,,,,,2.0,
+206,bench: unit N07_scorer_b,fit,"valve 24 V, 5 mm hose","valve 24 V, 5 mm hose",1,body,,,,,,,,,,,,,,,,2.0,
+207,bench: unit N07_scorer_b,fit,O-ring 14x1.5,O-ring 14x1.5,1,body,,,,,,,,,,,,,,,,2.0,
+208,bench: unit N07_scorer_b,screw together,M4x10 low head,M4x10 low head,2,bench: unit N07_scorer_b,,,2 x M4x10 low head,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
+209,bench: unit N07_scorer_b,screw together,M3x8 low head,M3x8 low head,2,bench: unit N07_scorer_b,,,2 x M3x8 low head,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
+210,bench: unit N07_scorer_b,screw together,M2x5 countersunk,M2x5 countersunk,4,bench: unit N07_scorer_b,,,4 x M2x5 countersunk,4,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,2.1,
+211,bench: unit N07_scorer_b,screw together,M4x12,M4x12,1,bench: unit N07_scorer_b,,,1 x M4x12,1,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.3,
+212,bench: unit N07_scorer_b,screw together,M3x14,M3x14,2,bench: unit N07_scorer_b,,,2 x M3x14,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
+213,bench: unit N07_scorer_b,screw together,M2.5x8,M2.5x8,1,bench: unit N07_scorer_b,,,1 x M2.5x8,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.42,222 (low),,,,,,,0.5,
+214,bench: unit N07_scorer_b,unit complete,unit N07_scorer_b,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
+215,machine,lay down,trough base,N07_008,1,,,,,,,,,,,,,1.74,,Machines/N07/drawings.pdf,5,3.0,
+216,machine,glue,feed trough,N07_014,1,trough base,,above,,,joint N07-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/N07/drawings.pdf,7,5.0,
+217,machine,take from the bench,unit N07_scorer_b,,,,,,,,,,,,,,,0.08,,,,3.0,
+218,machine,put in place,N07_scorer_b bridge,,,unit N07_scorer_b,,above,,,,,,,,,,0.02,,,,3.0,
+219,machine,take from the bench,unit N07_scorer_a,,,,,,,,,,,,,,,0.08,,,,3.0,
+220,machine,put in place,N07_scorer_a bridge,,,unit N07_scorer_a,,above,,,,,,,,,,0.02,,,,3.0,
+221,machine,take from the bench,unit N07_press_b,,,,,,,,,,,,,,,5.97,,,,5.0,
+222,machine,put in place,N07_press_b ball_nut,,,unit N07_press_b,,above,,,,,,,,,,0.84,,,,3.0,
+223,machine,take from the bench,unit N07_press_a,,,,,,,,,,,,,,,5.97,,,,5.0,
+224,machine,put in place,N07_press_a ball_nut,,,unit N07_press_a,,above,,,,,,,,,,0.84,,,,3.0,
+225,machine,take from the bench,unit N07_R11,,,,,,,,,,,,,,,8.85,,,,5.0,
+226,machine,put in place,N07_R11 motor_shaft,,,unit N07_R11,,above,,,,,,,,,,2.14,,,,3.0,
+227,machine,lay down,bracket J334 (carriage of shear drive),J334,1,,,,,,,,,,,,,0.38,,Stages/brackets.pdf,315,3.0,
+228,machine,join,guillotine,N07_009,1,bracket J334 (carriage of shear drive),,above,,,brackets 4,,,,,,,0.01,,Machines/N07/drawings.pdf,6,3.0,"the blade stands on a ledge of the bracket (2 x 16 mm, 60 MPa allowed), which takes the cutting force. Two countersunk M3 x 8 through holes ground in the 2 mm blade only hold it flat; heads flush"
+229,machine,lay down,bracket J333 (pulley block of Y servo rail second stage),J333,1,,,,,,,,,,,,,0.07,,Stages/brackets.pdf,314,3.0,
+230,machine,join,pulley block of Y servo rail second stage,,,bracket J333 (pulley block of Y servo rail second stage),,the front,,,brackets 3,,,,,,,0.06,,,,3.0,"the idler turns on a hardened pin 5 h6 x 24, glued 10 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
+231,machine,join,bracket J332 (pulley block of Y servo rail second stage),J332,1,pulley block of drive Y servo rail second stage,,above,,,brackets 2,,,,,,,0.05,,Stages/brackets.pdf,313,3.0,"the idler turns on a hardened pin 5 h6 x 24, glued 10 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
+232,machine,take from the bench,drive Y servo rail,,,,,,,,,,,,,,,6.84,,,,5.0,
+233,machine,glue,bracket J330 (belt clamp of Y servo rail second stage),J330,1,drive Y servo rail,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.18,,Stages/brackets.pdf,311,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 26x48 mm. Leave it overnight"
+234,machine,lay down,bracket J329 (carriage of Y servo rail second stage),J329,1,,,,,,,,,,,,,0.06,,Stages/brackets.pdf,310,3.0,
+235,machine,screw on,carriage of Y servo rail second stage,,,bracket J329 (carriage of Y servo rail second stage),,above,1 x M3x10,1,brackets 5,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.01,,,,1.4,threads of the bought part
+236,machine,more screws,J329,,,carriage of Y servo rail second stage,,,1 x M3x12,1,brackets 5,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.3,threads of the bought part
+237,machine,take from the bench,rail of drive Y servo rail second stage,,,,,,,,,,,,,,,0.44,,,,3.0,
+238,machine,put the drive together,Y servo rail second stage,,,,"carriage of Y servo rail second stage, belt of Y servo rail second stage",the front,,,brackets 6,,,,,,50 N in each run,,,Stages/drives.pdf,347,10,"the carriage goes onto the rail and the screw or the belt goes in; until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+239,machine: drive Y servo rail second stage,lay down,carriage of Y servo rail second stage,MGN9C carriage,1,,,,,,,,,,,,,,,,,2.0,
+240,machine: drive Y servo rail second stage,put the belt on,belt of Y servo rail second stage,CDTD-P2-B-S3M-100,1,carriage of Y servo rail second stage,,,,,,,,,,,50 N in each run,,,,,2.0,"835 mm, both ends in clamps. 50 N in each run: shims of 0 to 1 mm on the screws that go along the belt, between the idler bracket and its part, then one tooth less in the clamp"
+241,machine: drive Y servo rail second stage,drive complete,drive Y servo rail second stage,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly
+242,machine,lay down,cross support,N07_040,1,,,,,,,,,,,,,2.27,,Machines/N07/drawings.pdf,16,3.0,
+243,machine,screw on,bracket J501 (unit of Y servo rail),J501,1,cross support,,above,2 x M4x12,2,brackets 7,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.06,,Stages/brackets.pdf,308,1.7,
+244,machine,screw on,Y servo rail,,,bracket J329 (carriage of Y servo rail second stage),,above,1 x M4x12,1,brackets 8,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.11,,,,1.4,
+245,machine,more screws,J329,,,lift servo-1,,,1 x M4x16,1,brackets 8,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.3,
+246,machine,take from the bench,drive shear drive,,,,,,,,,,,,,,,4.59,,,,3.0,
+247,machine,screw on,bracket J334 (carriage of shear drive),,,carriage of shear drive,guillotine,the right,4 x M5x16 with washers 1 mm,4,brackets 9,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.38,,,,2.4,threads of the bought part
+248,machine,lay down,bed,N07_001,1,,,,,,,,,,,,,9.97,,Machines/N07/drawings.pdf,1,5.0,
+249,machine,screw on,trough base,,,bed,feed trough,above,8 x M4x20,8,brackets 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.75,,,,3.8,"parts of the machine: joints.csv, screws.csv"
+250,machine,screw on,-1strip slide,,,bed,,above,2 x M4x10,2,brackets 11,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.77,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+251,machine,screw on,-1vision,IMX335-USB,1,-1strip slide,,above,2 x M4x8,2,brackets 12,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,0.12,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+252,machine,screw on,bracket J501 (unit of Y servo rail),,,unit of Y servo rail,cross support,above,2 x M5x10,2,brackets 13,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,2.33,,,,1.7,threads of the bought part
+253,machine,screw on,bracket J331 (belt clamp of Y servo rail second stage),J331,1,belt clamp of Y servo rail second stage,,the front,2 x M3x12,2,brackets 14,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.13,,Stages/brackets.pdf,312,1.7,
+254,machine,screw on,bracket J335 (unit of shear drive),J335,1,unit of shear drive,,the left,3 x M5x12,3,brackets 15,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.49,,Stages/brackets.pdf,316,2.0,threads of the bought part
+255,machine,screw on,bracket J335 (unit of shear drive),,,bed,"bracket J334 (carriage of shear drive), drive shear drive, guillotine",above,4 x M5x16,4,brackets 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,5.46,,,,4.4,
+256,machine,screw on,tower,N07_039,1,bed,,above,4 x M6x20,4,brackets 17,from below,"torque wrench, hex bit 4 mm",6.5,,,,2.97,,Machines/N07/drawings.pdf,15,2.4,"parts of the machine: joints.csv, screws.csv"
+257,machine,screw on,payoff pedestal body 1,N07_042,1,bed,,above,2 x M4x10,2,brackets 18,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,1.34,,Machines/N07/drawings.pdf,18,1.7,"parts of the machine: joints.csv, screws.csv"
+258,machine,screw on,quill,N07_034,1,Y servo rail,,above,2 x M3x12,2,brackets 19,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.59,243 (medium),,,0.22,,Machines/N07/drawings.pdf,14,1.7,"parts of the machine: joints.csv, screws.csv"
+259,machine,screw on,bracket J328 (carriage of Y servo rail),J328,1,carriage of Y servo rail,,the front,2 x M5x20,2,brackets 20,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.05,,Stages/brackets.pdf,309,1.7,threads of the bought part
+260,machine,screw on,belt clamp of Y servo rail second stage,,,bracket J330 (belt clamp of Y servo rail second stage),"Y servo rail, belt loop of drive Y servo rail second stage, bracket J329 (carriage of Y servo rail second stage), bracket J331 (belt clamp of Y servo rail second stage), bracket J332 (pulley block of Y servo rail second stage), bracket J333 (pulley block of Y servo rail second stage), carriage of drive Y servo rail second stage, pulley block of drive Y servo rail second stage, quill, rail of drive Y servo rail second stage",the right,2 x M4x16,2,brackets 21,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,1.67,,,,1.7,
+261,machine,more screws,J331,,,J329,,,2 x M4x16,2,brackets 22,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+262,machine,more screws,J332,,,J328,,,2 x M3x12,2,brackets 23,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
+263,machine,more screws,J333,,,rail of Y servo rail second stage,,,2 x M4x16,2,brackets 24,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+264,machine,screw on,Sole plate,N07_041,1,bed,,the front,20 x M5x16,20,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",3.8,,,,12.98,,Machines/N07/drawings.pdf,17,10.0,"parts of the machine: joints.csv, screws.csv"
+265,machine,screw on,cross support,,,tower,"Y servo rail, belt clamp of drive Y servo rail second stage, belt loop of drive Y servo rail second stage, bracket J328 (carriage of Y servo rail), bracket J329 (carriage of Y servo rail second stage), bracket J330 (belt clamp of Y servo rail second stage), bracket J331 (belt clamp of Y servo rail second stage), bracket J332 (pulley block of Y servo rail second stage), bracket J333 (pulley block of Y servo rail second stage), bracket J501 (unit of Y servo rail), carriage of drive Y servo rail second stage, drive Y servo rail, pulley block of drive Y servo rail second stage, quill, rail of drive Y servo rail second stage",above,4 x M6x30,4,brackets 26,from above,"torque wrench, hex bit 5 mm",6.5,,,,11.07,,,,4.4,"parts of the machine: joints.csv, screws.csv"
+266,machine,screw on,mandrel body 1,N07_043,1,payoff pedestal body 1,,above,1 x M4x8,1,brackets 27,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,,,,0.04,,Machines/N07/drawings.pdf,19,1.4,"parts of the machine: joints.csv, screws.csv"
+267,machine,screw on,-1lower arm,N07_002,1,bed,,above,2 x M4x20,2,brackets 28,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,Machines/N07/drawings.pdf,3,1.7,"parts of the machine: joints.csv, screws.csv"
+268,machine,screw on,1lower arm,N07_003,1,bed,,above,2 x M4x20,2,brackets 29,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.45,,Machines/N07/drawings.pdf,4,1.7,"parts of the machine: joints.csv, screws.csv"
+269,machine,screw on,1strip slide,,,bed,,above,2 x M4x10,2,brackets 30,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.77,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+270,machine,screw on,grip beam,,,quill,,the front,1 x M4x80,1,brackets 31,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.9,243 (medium),,,0.27,,,,1.4,"parts of the machine: joints.csv, screws.csv"
+271,machine,screw on,1vision,IMX335-USB,1,1strip slide,,above,2 x M4x8,2,brackets 32,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,0.12,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+272,machine,screw on,lift servo1,,,quill,,the front,2 x M4x8,2,brackets 33,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.14,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+273,machine,fit after its drawing,"finger(-1, -1)",N07_018,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,10,3.0,
+274,machine,fit after its drawing,"finger(-1, 1)",N07_019,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,10,3.0,
+275,machine,fit after its drawing,"finger(1, -1)",N07_020,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,10,3.0,
+276,machine,fit after its drawing,"finger(1, 1)",N07_021,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,10,3.0,
+277,machine,fit after its drawing,-1spine,N07_027,1,,,,,,,,,,,,,1.70,,Machines/N07/drawings.pdf,11,3.0,
+278,machine,fit after its drawing,1spine,N07_029,1,,,,,,,,,,,,,1.70,,Machines/N07/drawings.pdf,11,3.0,
+279,machine,fit after its drawing,-1upper arm,N07_032,1,,,,,,,,,,,,,1.14,,Machines/N07/drawings.pdf,12,3.0,
+280,machine,fit after its drawing,1upper arm,N07_033,1,,,,,,,,,,,,,1.14,,Machines/N07/drawings.pdf,13,3.0,
+281,tools and test pieces,lay in,-1contact,N07_015,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,8,3.0,not fastened to the machine
+282,tools and test pieces,lay in,1contact,N07_016,1,,,,,,,,,,,,,0.00,,Machines/N07/drawings.pdf,8,3.0,not fastened to the machine
+283,tools and test pieces,lay in,lead,N07_017,1,,,,,,,,,,,,,0.01,,Machines/N07/drawings.pdf,9,3.0,not fastened to the machine
+284,wiring,run and connect the wires,N07,,,,,,,,,,,,,,,,,Machines/N07/schematic.pdf,1,0,wire by wire after Machines/N07/wires.csv. Pull and prove each one

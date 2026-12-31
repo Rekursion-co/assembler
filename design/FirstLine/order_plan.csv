@@ -56,7 +56,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-02-23,2027-03-17,2027-01-23,2027-03-16,22,StepperOnline and OYO,China,T5 T6 T20,2027-01-04,13,1208,7,12,"assumed, ask in the quote",EG23-G5-D8; MGL17-G5; EG17-G5
 2027-02-23,2027-03-19,,2027-03-12,24,Dealers in the USA and Canada,USA,T13,2027-01-04,3,285,7,10,"assumed, ask in the quote",CIL162-F2.0-M12A650; IMX708-M12; CIL083-F2.8-M12A650
 2027-02-23,2027-03-21,2027-01-25,2027-03-12,26,Waveshare,China,T13,2027-01-04,1,1126,5,10,"assumed, ask in the quote",IMX335-USB
-2027-02-23,2027-03-23,,2027-03-08,28,Actuonix,Canada,T7,2027-01-04,2,330,3,10,in stock on 24 December 2026; transport assumed,Actuonix L12-50-50-12-I; LAC
+2027-02-23,2027-03-23,,2027-03-08,28,Actuonix,Canada,T7,2027-01-04,1,270,3,10,in stock on 24 December 2026; transport assumed,Actuonix L12-50-50-12-I
 2027-02-23,2027-03-28,,2027-03-03,33,Shops in Australia,Australia,T18,2027-01-04,3,407,5,3,"assumed, ask in the quote",AF09-30-01-11; LC1D25BD; Emergency stop buttons: emergency stop
 2027-03-05,2027-06-09,,2027-03-27,96,JLCMC,China,P16 P31 P33,,11,213,12,10,"assumed, ask in the quote",worm set 30:1; bearing 7001 pair; valve set
 2027-03-05,2027-06-10,,2027-03-26,97,RobotDigg,China,P16 P31 P33,,9,551,5,16,"assumed, ask in the quote",rail HGR20; block HGH20CA; rail HGR15

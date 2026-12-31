@@ -355,6 +355,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "Motor cell, and the motors that it makes",control,24 V vacuum pump 3-6 L/min,-13,-767.00,-1017.04,the motor cell makes M36P
 "Motor cell, and the motors that it makes",control,"filter fan 120 mm, 24 V",-7,-291.97,-387.16,the motor cell makes M36C
 "Motor cell, and the motors that it makes",order,EPG02,-4,-511.12,-677.75,the motor cell makes A15G
+"Motor cell, and the motors that it makes",order,LAC,-2,-60.00,-79.56,the A15 has its own board inside
 "Motor cell, and the motors that it makes",own motors,"steel strip with bonding varnish, 0.35 mm",188.301,828.52,1098.62,
 "Motor cell, and the motors that it makes",own motors,enamelled copper wire,6.792,141.28,187.34,
 "Motor cell, and the motors that it makes",control,exhaust filter 120 mm,-3,-80.40,-106.61,we print the exhaust filter V120 for the cabinet power
@@ -1561,6 +1562,7 @@ Plates and sills on the floor on which nobody stands,material,frame: RHS 75x50x3
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,24 V vacuum pump 3-6 L/min,0,0,-32.21,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,"filter fan 120 mm, 24 V",0,0,-12.26,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",order,EPG02,0,0,-21.47,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
+"correction: bought motors, units and screws taken away with the freight share of a cell",order,LAC,0,0,-2.52,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,exhaust filter 120 mm,0,0,-3.38,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,exhaust filter 120 mm,0,0,-2.25,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,exhaust filter 120 mm,0,0,-2.25,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"

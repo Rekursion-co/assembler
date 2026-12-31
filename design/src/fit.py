@@ -635,6 +635,7 @@ def main():
             )
             o['quantity'] += k * mul
             o['used_in'].add(x['machine'])
+    worm = set(O['RM-ASMO-05Y']['used_in']) if 'RM-ASMO-05Y' in O else set()  # counted from choice.csv above
     for x in rd(P_ / 'mechanics.csv'):  # screws, rails, gearboxes, belts and couplings of every driven axis
         pn, k = x['part_number'], float(x['quantity'] or 0) * (N2 if x['machine'] == 'N02' else 1)
         if (
@@ -645,8 +646,8 @@ def main():
             or (x['machine'] == 'N05' and x['role'] == 'rack')  # the feed rack of N05 is the KHK rack of its own line
         ):
             continue
-        if pn == '24 V worm gearmotor':  # three of these four stand in choice.csv already, the cassette N08/F6 does not
-            if x['machine'] in O['RM-ASMO-05Y']['used_in']:
+        if pn == '24 V worm gearmotor':  # one that stands in choice.csv too counts there. Those with a drawn unit of their own stand only here
+            if x['machine'] in worm:
                 continue
             pn = 'RM-ASMO-05Y'
         b = BOOK.get(pn, {})

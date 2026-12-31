@@ -22,7 +22,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 21,bench: drive Servo track,fit,motor of Servo track,CS-42 (42CME06),1,linear unit of Servo track,,,,,,,,,,,,,,Motors/README.md,,2.0,
 22,bench: drive Servo track,fit,coupling of Servo track,CXJH-C-D25-d5-e8,1,linear unit of Servo track,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 23,bench: drive Servo track,drive complete,drive Servo track,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-24,bench: drive Z drive,lay down,whole actuator of Z drive,Actuonix L12-30-100-12-I,1,,,,,,,,,,,,,,,,,2.0,"screw, guide and motor in one"
+24,bench: drive Z drive,lay down,whole actuator of Z drive,own A15,1,,,,,,,,,,,,,,,Motors/made/A15.pdf,,2.0,"from the motor cell: screw, guide, motor and board in one"
 25,bench: drive Z drive,fit,housing of Z drive,H-Form-press_Z3_Z_drive_housing,1,whole actuator of Z drive,,,,,,,,,,,,0.21,,Slides/drawings.pdf,124,3.0,Housing. Channel for the slider: +0.1/+0.2 mm wider than the slider.
 26,bench: drive Z drive,fit,slider pick of Z drive,H-Form-press_Z3_Z_drive_slider_pick,1,whole actuator of Z drive,,,,,,,,,,,,0.08,,Slides/drawings.pdf,125,3.0,Slider with lug for the M4 rod end. Faces that run: Ra 0.8.
 27,bench: drive Z drive,drive complete,drive Z drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece

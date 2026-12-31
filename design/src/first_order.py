@@ -104,8 +104,10 @@ def uses():
     for r in table('Parts/choice.csv'):  # lens of a camera, sleeve of a probe
         for a in r['also'].split(' + ') if r['also'] else []:
             take('order', maker[a], r['machine'], 1, V)
-    if not U[known['order', 'RM-ASMO-05Y']]['N08']:
-        take('order', 'RM-ASMO-05Y', 'N08', 1, V)  # stands in mechanics.csv under another name, see fit.py
+    worm = {m for m, n in U[known['order', 'RM-ASMO-05Y']].items() if n}
+    for r in table('Parts/mechanics.csv'):
+        if r['part_number'] == '24 V worm gearmotor' and r['machine'] not in worm:
+            take('order', 'RM-ASMO-05Y', r['machine'], f(r['quantity']), V)  # the same motor under another name, see fit.py
     for i, l in enumerate(L):
         if l['what'].startswith('cut here: '):  # racks: shares of the bars. Whole bars are counted further down
             c = [(float(a), b) for a, b in re.findall(r'(\d+) ([A-Za-z0-9-]+)/', l['what'])]
@@ -398,6 +400,11 @@ def motors(B):
             i = next(i for i, l in enumerate(L) if l['name'] == pl)
             q = min(n, left(B, i))
             B.put('motors', ('line', i), -q, -q * f(L[i]['each_USD']), CELL, f'the motor cell makes {mk}')
+    # the control board was for the two actuators with a bare potentiometer. The A15 has its board inside
+    for i, l in enumerate(L):
+        if l['name'] == 'LAC' and left(B, i):
+            q = left(B, i)
+            B.put('motors', ('line', i), -q, -q * f(l['each_USD']), CELL, 'the A15 has its own board inside')
     # material
     good = 1 + pc['scrap']
 
