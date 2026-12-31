@@ -128,3 +128,49 @@ F272,C,electrician,the electrician picks another breaker and thicker wire
 F273,C,electrician,the electrician picks another fuse
 F274,F,technician,the files are copied by hand
 F281,D,technician,"buy the button for 25 lbf (110 N), which shops have: it goes into the same seat and winds seven of ten kinds of motor"
+F280,D,technician,"buy that kind of motor, FirstLine/changes.csv names each"
+F284,D,technician,buy the 42 and 57 mm motors
+F285,D,technician,a person drives the four screws
+F286,D,machinist,a workshop grinds the rotors between centres
+F287,D,technician,a person plugs the test lead in by hand
+F288,A,buyer,"leave parts out, in the order of planning/price_plan.csv"
+F289,D,technician,buy the motors with brake
+F290,D,technician,"a second person at the bench, or bought motors for the last machines"
+F291,D,technician,scrape the rims by hand
+F297,B,machinist,"scrape the seats, or a steel plate ground by a workshop"
+F302,C,technician,bend the lever so that it comes on where the list says
+F294,D,technician,"turn the pump faster, or the bought pump: it fits the same holes"
+F295,not in v1,nobody,the fan is bought
+F306,C,technician,a bought filter fan of 120 mm: it fits the same opening
+F307,E,electrician,look at the thermometer of each cabinet once a shift
+F308,E,electrician,a bought filter fan of 120 mm: it fits the same opening
+F309,A,buyer,"ask the maker for its drawing, and cut only then"
+F310,not in v1,nobody,both cells belong to the second line
+F312,F,owner,"a cooling unit on the door of the power cabinet, or cool the hall"
+F313,A,buyer,count 40 degrees for them
+F314,F,technician,change them each month
+F315,D,technician,measure each motor with lever and weights
+F316,D,technician,measure each motor with lever and weights
+F317,D,technician,a weight on the button before each shift
+F318,D,technician,push each one on a scale
+F320,D,technician,lay it on the plate for an hour
+F326,D,technician,a person takes the stack out with the hook
+F327,D,technician,a workshop grinds the first rotors and stators
+F328,not in v1,nobody,the winding station belongs to the second line
+F329,C,technician,"python design/Gauge/src/jobs.py --procs 6, then --lists"
+F330,D,electrician,"the bought actuators, pumps and gear motors: they fit the same holes"
+F331,D,electrician,bought motors with encoder
+F333,D,technician,the bought actuator at the places that push hard
+F335,F,technician,the light gate finds the gap of each label
+F337,B,technician,a bought actuator with the stroke of that place
+F338,F,technician,a new tape each year with the filters
+F339,C,safety person,a guard round the block
+F340,D,technician,the first motors are bought
+F341,D,technician,"start the clock later, or buy the kinds of which the line needs one or two"
+F342,D,owner,"one shift only, with the longer time that design/Motors/README.md names"
+F343,D,technician,a person cuts the end with pliers
+F344,D,technician,a rubber sleeve on the plug
+F345,D,partner,python design/Control/test_cells.py Motors must name nine jobs
+F346,D,technician,a person looks into the port before each small motor
+F347,B,technician,tie the cable down where design/Cables names its place
+F348,not in v1,nobody,"the longer beam works, it only costs weight"

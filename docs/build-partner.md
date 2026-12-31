@@ -29,12 +29,12 @@ Order and make parts only from a revision with a tag, and write that tag into ev
 
 | Gate | When | What has to be true | Open concerns |
 |---|---|---|---:|
-| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 16 |
-| B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 16 |
-| C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 20 |
-| D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 26 |
-| E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 15 |
-| F | Before the handover | The line has made real products, and each machine has passed its test sheet | 16 |
+| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 19 |
+| B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 19 |
+| C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 24 |
+| D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 52 |
+| E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 17 |
+| F | Before the handover | The line has made real products, and each machine has passed its test sheet | 20 |
 
 The cells have open points of their own, each with a gate too: `open_points.csv` in the `build` folder of [Motors](../design/Motors/build/open_points.csv), [Mill](../design/Mill/build/open_points.csv), [Lathe](../design/Lathe/build/open_points.csv) and [Gauge](../design/Gauge/build/open_points.csv).
 
@@ -113,6 +113,9 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F201 | Bearings of screws and shafts were held only in words | partner | bought screws with ends from the maker |
 | F220 | The used mill that the mill cell saves does not cover its price | owner | the third used mill and no mill cell |
 | F226 | The board loader N18 cannot hand a board to N16, N08 or N09 | owner | the line runs from the aisle without N18 |
+| F288 | With real parts the plan stands over the limit of US$150,000 | buyer | leave parts out, in the order of planning/price_plan.csv |
+| F309 | Nobody knows what is behind the door of the bought cabinet of the motor cell | buyer | ask the maker for its drawing, and cut only then |
+| F313 | Several kinds of parts in the cabinets have no known limit of temperature | buyer | count 40 degrees for them |
 
 ### Gate B: before the parts of a cell are ordered
 
@@ -134,6 +137,9 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F217 | No tool holder has been held against our spindles | partner | bought spindle with its own holders |
 | F218 | Both mills pull the tool holder out sideways across its clip | technician | arms of the clip thinner or of another plastic |
 | F271 | Nobody could build the cabinets of the first line from the files | electrician | the cabinet builder draws them again from our wire lists |
+| F297 | The bed of the mill cell could not be cast from our papers | machinist | scrape the seats, or a steel plate ground by a workshop |
+| F337 | Some small actuators of the cells are asked for more than they can do | technician | a bought actuator with the stroke of that place |
+| F347 | A lever of the motor cell went through a cable that bends beside it | technician | tie the cable down where design/Cables names its place |
 
 ### Gate C: before a cell gets power
 
@@ -159,6 +165,10 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F268 | The cells cabinet had no feed in the power cabinet | electrician | the electrician changes breaker or cable before the cells get power |
 | F272 | The main breaker of 50 A protected nothing behind it | electrician | the electrician picks another breaker and thicker wire |
 | F273 | The batteries of the control supply had no fuse of their own | electrician | the electrician picks another fuse |
+| F302 | The program counted a home switch that goes off as if it went on | technician | bend the lever so that it comes on where the list says |
+| F306 | The motor cell has to run before it can make the fans of its own cabinets | technician | a bought filter fan of 120 mm: it fits the same opening |
+| F329 | The lists of the gauge cell must be proved again | technician | python design/Gauge/src/jobs.py --procs 6, then --lists |
+| F339 | A person could reach in beside a stator of 200 C that cools | safety person | a guard round the block |
 
 ### Gate D: before a cell makes parts of the line
 
@@ -190,6 +200,32 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F222 | An axis could count as home beside its home mark | technician | a person looks at every axis before the first home run |
 | F225 | Nobody could give the cells their work | technician | one cell works at a time |
 | F281 | The maker of a load cell in the motor cell needs 36 weeks | technician | buy the button for 25 lbf (110 N), which shops have: it goes into the same seat and winds seven of ten kinds of motor |
+| F280 | Nobody could order or make the parts of our own motors | technician | buy that kind of motor, FirstLine/changes.csv names each |
+| F284 | The motor cell presses the rotor of a step motor in one piece | technician | buy the 42 and 57 mm motors |
+| F285 | No motor stands on the join table of the motor cell with its shaft down | technician | a person drives the four screws |
+| F286 | Nothing centres stator and rotor on the grinding table of the motor cell | machinist | a workshop grinds the rotors between centres |
+| F287 | The six pins of the test station meet no plug | technician | a person plugs the test lead in by hand |
+| F289 | The brake of the M42B and M57B is only calculated | technician | buy the motors with brake |
+| F290 | The hours for making our own motors were much too low | technician | a second person at the bench, or bought motors for the last machines |
+| F291 | Epoxy powder covers rims and screw holes of the stator | technician | scrape the rims by hand |
+| F294 | Nobody has measured the leak of a vacuum machine | technician | turn the pump faster, or the bought pump: it fits the same holes |
+| F315 | The torque test of the motor cell could not judge the small motors | technician | measure each motor with lever and weights |
+| F316 | The wanted voltage of a motor at its test is only calculated | technician | measure each motor with lever and weights |
+| F317 | A force button that always shows zero is not noticed by the torque test | technician | a weight on the button before each shift |
+| F318 | Nobody tests the torque of the actuators A15 and A15L in the cell | technician | push each one on a scale |
+| F320 | The stator comes from the oven with 200 C and is ground at once | technician | lay it on the plate for an hour |
+| F326 | A hot stator could wait in the press or in the oven until the grinding table was free | technician | a person takes the stack out with the hook |
+| F327 | The grinding table of the motor cell is busy for 94 % of the time | technician | a workshop grinds the first rotors and stators |
+| F330 | The drive boards of our own small motors exist only on paper | electrician | the bought actuators, pumps and gear motors: they fit the same holes |
+| F331 | The encoder board of our own motors exists only on paper | electrician | bought motors with encoder |
+| F333 | The force of the small actuators hangs on the grease of their screw | technician | the bought actuator at the places that push hard |
+| F340 | The days of the motor cell do not count that the whole cell comes to rest for each person | technician | the first motors are bought |
+| F341 | The first set of motors of a new cell takes longer than one line may take | technician | start the clock later, or buy the kinds of which the line needs one or two |
+| F342 | The motor cell needs somebody near it day and night | owner | one shift only, with the longer time that design/Motors/README.md names |
+| F343 | The cutter for the end of the wire has no lever | technician | a person cuts the end with pliers |
+| F344 | The fingers of the motor cell held the hot plug by PTFE | technician | a rubber sleeve on the plug |
+| F345 | The test of the control program said all fine after one of nine jobs | partner | python design/Control/test_cells.py Motors must name nine jobs |
+| F346 | The hand of the motor cell could put a rotor on a stator that still lay in the port | technician | a person looks into the port before each small motor |
 
 ### Gate E: before the line gets power
 
@@ -210,6 +246,8 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F189 | A late round of the program stopped sound machines | technician | a second computer for the cameras |
 | F190 | Nobody has pulled a cable of the drives on the real line | technician | none: the way back of the ring is changed until it passes |
 | F264 | Nobody has said how the printed parts are printed | technician | a print shop makes the holders from the solid models |
+| F307 | Nobody notices when a fan of a big cabinet stands | electrician | look at the thermometer of each cabinet once a shift |
+| F308 | Nobody has measured the air of our own fans and filters | electrician | a bought filter fan of 120 mm: it fits the same opening |
 
 ### Gate F: before the handover
 
@@ -231,5 +269,9 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F130 | Our distance sensor T1 reads a new surface up to 56 µm wrong | technician | bought sensors HG-C1030 |
 | F232 | 284 screws at 154 joints have room for a short hand key only | technician | a flat ratchet with a torque setting, or the hand key and a mark on each of these screws |
 | F274 | A backup of the line left out its signatures and its speed | technician | the files are copied by hand |
+| F312 | In a warm hall the line stops although fans and mats are good | owner | a cooling unit on the door of the power cabinet, or cool the hall |
+| F314 | Nobody knows how fast the filter mats fill | technician | change them each month |
+| F335 | The length error of a label adds up over the roll | technician | the light gate finds the gap of each label |
+| F338 | Bending wears the thin tape of the hoists | technician | a new tape each year with the filters |
 
-Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221.
+Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F295, F310, F328, F348.
