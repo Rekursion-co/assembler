@@ -12,7 +12,7 @@ from first_places import f, owner, table
 THICK = 0.5  # mm2, the thickest wire for the contacts of D4 and R1: Molex 43030-0001
 SENSOR = (0.13, 0.33)  # mm2, spring terminals of T1 and G1
 MODULAR = {'1': 'T+', '2': 'T-', '3': 'R+', '6': 'R-'}  # network socket of a bought drive
-ANALOG = {'T1': '0 to 5 V', 'G1': 'OUT'}
+ANALOG = {'T1': '0 to 5 V', 'G1': 'OUT', 'I1': 'S', 'F1': 'OUT'}
 
 
 @functools.cache
@@ -170,7 +170,7 @@ def rails(P, X):
 
 
 def sensors(P, X):
-    """T1 and G1: the terminal of the sensor against what the board reads there, and as many as the order buys."""
+    """T1, G1, I1 and F1: the terminal of the sensor against what the board reads there, and as many as the order buys."""
     bad = []
     S = X['Electrical/own_sensors.csv']
     use = {(r['rail'], r['board'], r['socket'], r['pin']): r for r in table('../electronics/R1/use.csv')}
@@ -184,7 +184,7 @@ def sensors(P, X):
             continue
         have[r['ours']].add((r['rail'], r['sensor']))
         net = n.get((r['plug'], r['pin']), '')
-        want = '24 V' if net.startswith('L24') else '0 V' if net == 'GND' else 'none' if 'sender' in r['sensor'] else ANALOG[r['ours']]  # fmt: skip
+        want = '24 V' if net.startswith('L24') else '5 V' if net.startswith('V5') else '0 V' if net == 'GND' else 'none' if 'sender' in r['sensor'] else ANALOG[r['ours']]  # fmt: skip
         if t != want:
             bad.append(f'{where} ends at {t} and has to end at {want}')
         thick = wire_of(r['rail'], r['wire'])

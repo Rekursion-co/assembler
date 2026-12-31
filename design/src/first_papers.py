@@ -748,6 +748,12 @@ A page for each fault that the screen can show, with photos. It can only be writ
 def printing(S):
     """What the workshop prints, and how. The solid model is the drawing of these parts."""
     shapes, size = json.loads((H / 'Holders/shapes.json').read_text(encoding='utf-8')), {r['no']: r for r in S.rd('Holders/holders.csv')}
+    for k in ('T1', 'G1', 'I1'):  # the heads of our own sensors
+        shapes |= {f'{k}-{n}': s for n, s in json.loads((H / f'../electronics/{k}/holders/shapes.json').read_text(encoding='utf-8')).items()}
+        for r in S.rd(f'../electronics/{k}/holders/holders.csv'):
+            size[f"{k}-{r['no']}"] = r
+            if k == 'I1':
+                size[f"I1-tray-{r['no']}"] = dict(r, item=f"{r['item']}, tray for the board, model electronics/I1/tray.step", size='17.6x56.5x3.5', volume_cm3='1.22')
     rows = []
     for r in S.rd('FirstLine/Making/parts.csv'):
         if 'printed' not in r['material']:
