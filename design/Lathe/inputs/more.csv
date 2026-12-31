@@ -19,7 +19,7 @@ wave spring 32,1,3.39,cell,"similar: the price of Huyett WW3M-0035 for 35 mm. Th
 "felt strip 14 x 2, self adhesive, 5 m",1,5,cell,"guess: No price seen, assumption"
 "foam rubber 3 mm, 200 x 300",1,3,cell,"guess: under the radiator. No price seen, assumption"
 nut M10,9,0.08,cell,"guess: ISO 4032. No price seen, assumption"
-washer M4,2,0.02,cell,"guess: ISO 7089. No price seen, assumption"
+washer M4,4,0.02,cell,"guess: ISO 7089. No price seen, assumption"
 washer M6,2,0.03,cell,"guess: ISO 7089. No price seen, assumption"
 "coolant concentrate, 1 l",1,18,cell,"guess: synthetic, 4 % in water: 0.32 l for one filling. No price seen, assumption"
 spring of the tail centre,1,0.5,cell,"guess: 60 N pressed by 6 mm, on a shank of 12 mm. No price seen, assumption"
