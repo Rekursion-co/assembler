@@ -56,7 +56,7 @@ def f(s):
 
 def load():
     D = {k: rd(f'{E}{k}.csv') for k in ('layout', 'wires', 'connections', 'circuits', 'feeds', 'terminals', 'bus', 'rails', 'phases', 'drilling', 'cutouts', 'labels', 'drives', 'cables', 'leads', 'earth')}  # fmt: skip
-    D |= dict(order=rd('FirstLine/order.csv'), address=rd('Control/address.csv'), ducts=rd('Electrical/Cabinets/ducts.csv'), safety=rd('Electrical/Safety/wiring.csv'), cells=rd('Electrical/Cells/wires.csv'), boards=rd('../electronics/R1/boards.csv'))  # fmt: skip
+    D |= dict(order=rd('FirstLine/order.csv'), address=rd('Control/address.csv'), own=rd('Motors/inputs/replaces.csv'), ducts=rd('Electrical/Cabinets/ducts.csv'), safety=rd('Electrical/Safety/wiring.csv'), cells=rd('Electrical/Cells/wires.csv'), boards=rd('../electronics/R1/boards.csv'))  # fmt: skip
     D['machines'] = [r for p in sorted(H.glob('Machines/*/wires*.csv')) for r in ({'rail': rail_of(p)} | q for q in rd(p.relative_to(H)))]
     site = (H / 'Control/run.py').read_text(encoding='utf-8')
     D['safety_line'] = re.search(r'safety=dict\(\s*line=(\d+),\s*address=(\d+)', site).groups()
@@ -194,7 +194,7 @@ def room(D):
         O = [(r['what'], (f(r['x']) - f(r['width']) / 2, f(r['y']) - f(r['height']) / 2, f(r['x']) + f(r['width']) / 2, f(r['y']) + f(r['height']) / 2), r['on']) for r in D['cutouts'] if r['cabinet'] == c]  # fmt: skip
         yield from (f'the openings {a} and {b} of {c} cut each other' for i, (a, p, s) in enumerate(O) for b, q, t in O[i + 1 :] if s == t and cut(p, q))
         doors = {r['device'] for r in here(D) if r['cabinet'] == c and r['on'] == 'door' and r['kind'] in ('filter fan', 'exhaust filter', 'main switch 63 A')}
-        missing = {d for d in doors if not any(d.split()[-1] in o and (d.split()[-2:-1] or [''])[0] in o for o, _, _ in O)}
+        missing = doors - {o for o, _, _ in O}
         yield from (f'no opening for {d} in the door of {c}' for d in sorted(missing))
         for r in D['drilling']:
             if r['cabinet'] == c and not (0 < f(r['x']) < PLATE[0] and 0 < f(r['y']) < PLATE[1]):
@@ -205,6 +205,15 @@ def room(D):
             x0, y0, x1, y1 = box(r)
             if r['cabinet'] == c and r['on'] == 'plate' and r['device'] not in held and not any(y0 < y < y1 for _, y in rows):
                 yield f"nothing holds {r['device']} in {c}"
+    # our own fan M36C is held by four screws at 66 mm to all sides of the middle of its opening, in the cells cabinet as well
+    P = [(r['cabinet'], r['what'], f(r['x']), f(r['y']), f(r['width'])) for r in D['cutouts'] if r['on'] == 'door' and ' fan ' in r['what']]
+    if (n := sum(c == 'cells cabinet' and ' hole ' not in a for c, a, *_ in P)) != 2:
+        yield f'{n} openings for the two fans of the cells cabinet'
+    for c, a, x, y, _ in P:
+        if ' hole ' not in a:
+            got = {(round(u - x, 1), round(v - y, 1)) for k, b, u, v, w in P if k == c and b.startswith(a + ' hole ') and 4.3 <= w <= 5}
+            if got != {(i, j) for i in (-66.0, 66.0) for j in (-66.0, 66.0)}:
+                yield f'the holes of the fan M36C do not stand round {a} of {c}'
 
 
 def lines(D):
@@ -346,6 +355,8 @@ def bought(D):
         if r['item'].startswith('A6-EC') and not r['group'].startswith('cell '):  # a cell brings its own cabinet
             n['A6-EC'] += f(r['quantity'])
     L = C.Counter(r['kind'] for r in here(D))
+    # our own fan M36C takes the place of a bought one, if its filter mat is on the order list
+    n['filter fan 120 mm, 24 V'] += min(sum(f(r['pieces']) for r in D['own'] if r['made'] == 'M36C' and r['first_line'] != 'buy'), n['filter mat G3, one piece'])
     for kind, (item, k) in BUY.items():
         have = sum(n[x] for x in item.split(' + '))
         spare = {'mains terminal': 2, '16 channel relay board, 24 V': 0}.get(kind, 0)
@@ -491,6 +502,9 @@ def plant(D):
         ('more earth wires than screws', 'clamps', lambda D: D['earth'].extend(dict(D['earth'][0], to='bar in D2') for _ in range(24))),
         ('a breaker of its real width in a gap of half of it', 'room', lambda D: put(lay(D, 'FC'), width=str(2 * f(lay(D, 'FC')['width'])))),
         ('a fan without an opening', 'room', lambda D: D.update(cutouts=[r for r in D['cutouts'] if 'fan 1' not in r['what']])),
+        ('only the holes of a fan and no opening', 'room', lambda D: D.update(cutouts=[r for r in D['cutouts'] if r['what'] != 'D1 fan 1'])),
+        ('a fan without its fourth hole', 'room', lambda D: D.update(cutouts=[r for r in D['cutouts'] if r['what'] != 'D2 fan 2 hole 4'])),
+        ('holes for a fan of 105 mm', 'room', lambda D: [put(r, x=str(f(r['x']) + 13.5)) for r in D['cutouts'] if r['what'] in ('D1 fan 1 hole 1', 'D1 fan 1 hole 3')]),
         ('line 8 that nobody wires', 'lines', lambda D: D.update(bus=[r for r in D['bus'] if r['line'] != '8'])),
         ('the safety module on line 1', 'lines', lambda D: [put(w, from_terminal='1' + w['from_terminal'][1:]) for w in D['wires'] if w['from_device'] == 'A3' and w['to_device'] == 'A2']),
         ('the program asks the safety module on line 1', 'lines', lambda D: D.update(safety_line=('1', '60'))),
@@ -505,7 +519,8 @@ def plant(D):
         ('no blue wire of 6 mm2', 'bought', lambda D: D.update(order=[r for r in D['order'] if r['item'] != 'single wire 6 mm2 blue'])),
         ('one breaker too few', 'bought', lambda D: put(item(D, 'MCB C10'), quantity='15')),
         ('the old main breaker', 'bought', lambda D: put(item(D, 'MCB C32'), item='MCB C50 3P+N')),
-        ('fans of our own motors', 'bought', lambda D: put(item(D, 'filter fan'), item='own fan', part_number='M36F')),
+        ('fans of our own motors without a filter', 'bought', lambda D: D.update(order=[r for r in D['order'] if r['item'] not in ('filter fan 120 mm, 24 V', 'filter mat G3, one piece')])),
+        ('one own fan too few', 'bought', lambda D: put(next(r for r in D['own'] if r['made'] == 'M36C'), pieces='5')),
         ('90 m of RS485 cable', 'bought', lambda D: put(item(D, 'bus cable'), quantity='90')),
         ('no ferrules for 6 mm2', 'bought', lambda D: put(item(D, 'ferrule 6'), quantity='0')),
         ('no terminals of 10 mm2', 'bought', lambda D: put(item(D, 'rail terminal 10'), quantity='0')),
