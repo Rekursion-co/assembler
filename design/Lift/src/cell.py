@@ -199,7 +199,7 @@ def screw(d, mid, top, vs, head, shelf, back, zn):
     motor = d.buy('motor', g, [p.box(mid - 28.2, mid + 28.2, vs - 28.2, vs + 28.2, 157, 268), p.rod('w', mid, vs, 4, 268, 290)], 'M57B')  # fmt: skip
     for a in (-23.57, 23.57):
         for b in (-23.57, 23.57):
-            d.screw('M5', 16, (mid + a, vs + b, 276), '-w', [shelf, motor])
+            d.screw('M5', 12, (mid + a, vs + b, 276), '-w', [shelf, motor], sink=3.0)  # 7 mm into the motor, which has room for 7.4
     q = d.buy('coupling', g, p.rod('w', mid, vs, 12.5, 280, 306, 6.05), 'coupling')
     c.hold(q, motor, 'clamped on the shaft')
     c.hold(rod, q, 'clamped on the shaft')
