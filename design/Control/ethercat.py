@@ -239,6 +239,7 @@ class Drive:
         )
         s.slip = 0.0
         s.dark = 0  # rounds that it has stood at home while its switch says it does not
+        s.gone = 0  # rounds since its switch went off
         s.off_home = False
         s.free = ''  # feed: belts and reels count from zero after each move. free: a roller, only the record knows its angle. whole: a spindle whose encoder knows the angle, but not the number of turns
         s.round = False  # a turning axis: its flag may come by at every turn
@@ -352,6 +353,7 @@ class Drive:
             if s.sure and (abs(off) > step if on and home else not (on or home) and not -step < late < step + (OUT_DEG if s.round else OUT_MM) * s.per):
                 s.slip = off / s.per
         s.di = on
+        s.gone = 0 if on else s.gone + 1
         if s.edge is not None:
             x = s.at if not s.round else math.remainder(s.at, 360 * s.per)
             rests = s.sure and s.plan is None and state(s.status) == 'enabled' and abs(x) < 0.1 * abs(s.edge)

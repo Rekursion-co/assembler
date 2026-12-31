@@ -42,6 +42,8 @@ SMALL = {
 HALF, END, FOOT, TOP = 8.8, 19.3, (-37.2, -25.2), 4.5  # tray across and along, its tongue, highest part on the board
 COIL = 12.0
 GAP, COVER = 1.2, 0.3  # board to metal, floor of the tray
+NEAR = 0.8  # the same at a turning axis: the angle at which it switches is more exact there
+GROWS = dict(petg=60e-6, alu=23e-6, steel=12e-6)  # by 1 K, books
 BEHIND = 8.0  # nothing metallic within so much behind the coil, electronics/I1/README.md
 COVERED = 5.0  # the part covers the coil by so much to each side at least: a steel target of 8 x 8 mm switches it, electronics/I1
 AWAY = 4.0  # in another pose the part is at least so far away, or it does not lie in front of the coil. The switch lets go at 2.2 mm
@@ -51,17 +53,17 @@ PLASTIC = ('pc', 'acetal', 'rubber', 'glass', 'pcb', 'petg', 'pom', 'felt', 'foa
 # of that unit. The three numbers after the wires: from which radius on the disc is whole, how far the metal behind its missing half lies, and how large that is (hub or pulley). screws: M3 from the side that looks away from it, through so many mm of plastic. add: boxes of the bracket. The bridge over each tray is added by the program
 AXES = [
     dict(no='I7', up=-1, machine='A-Service-holder', item='R7', foot=('A-Service-holder_R7_jaw-1', 'hanger'), screws=[(991.0, 2052.2), (1017.0, 2052.2)], thick=6.0,
-         sees=[('A-Service-holder_R7_jaw-1', 8.5, '-y', 0.0, 4.0, 8.5), ('A-Service-holder_R7_jaw1', 8.5, '-y', 0.0, 4.0, 8.5)],
-         add=[(987.0, 2047.5, 775.0, 1021.0, 2056.3, 781.0), (1000.0, 2032.0, 750.0, 1008.0, 2056.3, 781.0), (1000.0, 2011.3, 750.0, 1008.0, 2040.0, 765.0)]),
+         sees=[('A-Service-holder_R7_jaw-1', 10.0, '-y', 0.0, 4.0, 8.5), ('A-Service-holder_R7_jaw1', 10.0, '-y', 0.0, 4.0, 8.5)], metal=[(6.0, 'steel'), (-25.6, 'steel')],
+         add=[(987.0, 2047.5, 775.0, 1021.0, 2056.3, 781.0), (1000.0, 2032.0, 750.4, 1008.0, 2056.3, 781.0), (1000.0, 2009.8, 750.4, 1008.0, 2040.0, 765.0)]),
     dict(no='I8', up=1, machine='E-Drive', item='R2', foot=('E-Drive_R2', 'plate'), screws=[(986.5, 2086.0), (1004.0, 2086.0)], thick=5.0,
-         sees=[('E-Drive_R2', 16.5, '-y', 6.0, 4.0, 11.5)],
-         add=[(981.0, 2078.2, 541.0, 1017.5, 2094.5, 546.0), (1009.5, 2049.3, 541.0, 1017.5, 2088.0, 606.0), (1009.5, 2049.3, 606.0, 1017.5, 2061.3, 618.4)]),
+         sees=[('E-Drive_R2', 20.0, '-y', 6.0, 4.0, 11.5)], metal=[(-53.0, 'alu'), (-13.0, 'steel')],
+         add=[(981.0, 2078.2, 541.0, 1017.5, 2094.5, 546.0), (1009.5, 2045.8, 541.0, 1017.5, 2088.0, 605.6), (1009.5, 2045.8, 605.6, 1017.5, 2057.8, 618.0)]),
     dict(no='I9', up=1, machine='H-Assembly-jig', item='R7', foot=('H-Assembly-jig_R7_-25', 'plate'), screws=[(988.0, 2172.4), (1012.0, 2172.4)], thick=5.0,
-         sees=[('H-Assembly-jig_R7_-25', 8.0, '+y', 4.3, 4.0, 7.0), ('H-Assembly-jig_R7_25', 8.0, '+y', 4.3, 4.0, 7.0)],
-         add=[(984.0, 2168.2, 620.0, 1016.0, 2180.0, 625.0), (996.0, 2168.2, 620.0, 1004.0, 2212.2, 639.4)]),
-    dict(no='I10', up=-1, machine='N11', item='R4', foot=('N11_R4', 'angle'), screws=[(1081.0, 2162.1), (1111.0, 2162.1)], thick=6.0,
-         sees=[('N11_R4', 8.0, '-y', 0.0, 5.0, 11.2)],
-         add=[(1076.0, 2146.0, 744.5, 1116.0, 2166.2, 750.5), (1106.0, 2121.7, 719.6, 1112.0, 2156.0, 750.5)]),
+         sees=[('H-Assembly-jig_R7_-25', 10.0, '+y', 4.3, 4.0, 7.0), ('H-Assembly-jig_R7_25', 10.0, '+y', 4.3, 4.0, 7.0)], metal=[(61.5, 'alu'), (-69.5, 'steel')],
+         add=[(984.0, 2168.2, 620.0, 1016.0, 2180.0, 625.0), (996.0, 2168.2, 620.0, 1004.0, 2214.2, 639.0)]),
+    dict(no='I10', up=-1, machine='N11', item='R4', foot=('N11_R4', 'angle'), screws=[(1081.0, 2162.1), (1111.0, 2162.1)], thick=6.0, sleeve=12.0,
+         sees=[('N11_R4', 8.0, '-y', 0.0, 5.0, 11.2)], metal=[(20.0, 'steel'), (-27.5, 'steel')],
+         add=[(1076.0, 2146.0, 732.5, 1116.0, 2165.8, 738.5), (1106.0, 2121.7, 720.0, 1112.0, 2156.0, 738.5)]),
 ]  # fmt: skip
 GLUE = 150.0  # mm2 of a glued foot, as in src/holders.py
 TRIES = 300  # places where an arm is looked for
@@ -90,10 +92,10 @@ def where(q, p, g):
 class Lie:
     """The tray at one place: n points from the metal to the board, along points from the wires to the coil."""
 
-    def __init__(s, spot, n, along):
+    def __init__(s, spot, n, along, gap=GAP):
         s.n, s.y, s.spot = n, along, spot
         s.x = np.cross(along, n)
-        s.o = spot + n * GAP - along * COIL  # middle of pad 3
+        s.o = spot + n * gap - along * COIL  # middle of pad 3
 
     def box(s, x0, x1, y0, y1, z0, z1):
         a, b = (s.o + s.x * x + s.y * y + s.n * z for x, y, z in ((x0, y0, z0), (x1, y1, z1)))
@@ -308,8 +310,14 @@ def trays(a, U):
         up = float(a['up'])
         c, _, z, _, _ = flag(U, name, up)
         y = np.array([0.0, 1.0 if w[0] == '-' else -1.0, 0.0])
-        out.append((Lie(np.array([c[0], c[1] - y[1] * off, z]), np.array([0.0, 0.0, up]), y), name))
+        out.append((Lie(np.array([c[0], c[1] - y[1] * off, z]), np.array([0.0, 0.0, up]), y, NEAR), name))
     return out
+
+
+def warm(a, L, k=10.0):
+    """How much wider the gap gets by k degrees: the printed bracket from its foot to the board, and the metal from there to the bearing that holds the shaft and back to the flag."""
+    foot = a['add'][0][2] if a['up'] > 0 else a['add'][0][5]
+    return k * (GROWS['petg'] * abs(L.o[2] - foot) + sum(GROWS[m] * v for v, m in a['metal']))
 
 
 def turning(which=AXES, U=None):
@@ -337,9 +345,9 @@ def turning(which=AXES, U=None):
         no, n = a['no'], len(T)
         shapes[no] = dict(add=add, cut=cut, holes=holes, body=body[0], **({'bodies': body} if n > 1 else {}))
         rows.append(dict(no=no, instead_of='', machine=a['machine'], item=a['item'], variant='I1', result=f"bracket for {n} switch{'es' if n > 1 else ''}",
-                         size='x'.join(f'{v:.0f}' for v in np.ptp(np.array(add).reshape(-1, 3), 0)), fixing=f"2 screws M3 x {'12' if a['thick'] > 5.5 or a['machine'] == 'E-Drive' else '10'} into the {a['foot'][1]} of the drive",
+                         size='x'.join(f'{v:.0f}' for v in np.ptp(np.array(add).reshape(-1, 3), 0)), fixing=f"2 screws M3 x {'25' if a.get('sleeve') else '12' if a['thick'] > 5.5 or a['machine'] == 'E-Drive' else '10'} into the {a['foot'][1]} of the drive" + (f", each through a steel sleeve of {a['sleeve']:g} mm" if a.get('sleeve') else ''),
                          hold=f"{n} x tray of electronics/I1/holder.pdf, 2 countersunk screws M2.5 x 10 each from the side of the metal", material='PETG black, printed', quantity=1, boards=n,
-                         sees='home_flag of ' + ' and '.join(u for _, u in T), gap_mm=GAP, away_mm=round(min(flag(U, u, up)[3] for _, u in T) + GAP, 1),
+                         sees='home_flag of ' + ' and '.join(u for _, u in T), gap_mm=NEAR, away_mm=round(min(flag(U, u, up)[3] for _, u in T) + NEAR, 1),
                          spot=' and '.join(' '.join(f'{v:.1f}' for v in L.spot) for L, _ in T), looks='-z' if up > 0 else '+z', wires=a['sees'][0][2]))  # fmt: skip
     return rows, shapes
 
@@ -350,7 +358,7 @@ def flags(which=AXES, U=None):
     out = []
     for a in which:
         for (L, u), (_, off, _, inner, step, hub) in zip(trays(a, U), a['sees']):
-            out.append(dict(head=a['no'], axis=f"{a['machine']}/{a['item']}", unit=u, coil_at_mm=off, flag_from_mm=inner, flag_to_mm=round(flag(U, u, L.n[2])[1], 1), step_mm=step, metal_behind_to_mm=hub, gap_mm=GAP))  # fmt: skip
+            out.append(dict(head=a['no'], axis=f"{a['machine']}/{a['item']}", unit=u, coil_at_mm=off, flag_from_mm=inner, flag_to_mm=round(flag(U, u, L.n[2])[1], 1), step_mm=step, metal_behind_to_mm=hub, gap_mm=NEAR, grows_mm=round(warm(a, L), 4)))  # fmt: skip
     return out
 
 
@@ -405,10 +413,12 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
                     say('two flags meet')
             at = L.spot[:2] - c
             d = float(np.hypot(*at))
-            if abs(GAP - (L.o - L.spot)[2] * L.n[2]) > 1e-6 or abs(L.spot[2] - face) > 0.05 or not 0.4 <= GAP - COVER <= 1.4:
+            if abs(NEAR - (L.o - L.spot)[2] * L.n[2]) > 1e-6 or abs(L.spot[2] - face) > 0.05 or not 0.4 <= NEAR - COVER <= 1.4:
                 say(f'the coil does not stand in front of the flag of {u}')
-            if d < COVERED - 0.8 or d + 4.0 > R:  # a target of 8 x 8 mm lies wholly on the disc when its half stands there
+            if d < COVERED - 0.8 or d + 4.0 > R + 0.01:  # a target of 8 x 8 mm lies wholly on the disc when its half stands there
                 say(f'the flag of {u} does not cover the coil')
+            if not U[u]['home_flag']['mat'].startswith('EN AW-'):
+                say(f'the flag of {u} is not of aluminium, for which verify calculates the angle')
             if side == 0 or high < 3.9:
                 say(f'the flag of {u} is no half disc of 4 mm')
             lo, hi = L.behind()
@@ -417,6 +427,12 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
                     say(f'metal behind the coil: {n}')
         up = T[0][0].n[2]
         z = a['add'][0][2] if up > 0 else a['add'][0][5]
+        if a.get('sleeve'):  # sleeves of the drive between its plate and the foot
+            got = [np.array(b['box']) for n, b in U[a['foot'][0]].items() if n.startswith('home_post')]
+            for x, y in a['screws']:
+                if not any(np.hypot(*(b.mean(0)[:2] - (x, y))) < 0.05 and abs(np.ptp(b[:, 2]) - a['sleeve']) < 0.05 and min(abs(b[:, 2] - z)) < 0.05 for b in got):
+                    say(f'no sleeve at {x:g} {y:g}')
+            z -= up * a['sleeve']
         if not any(abs(c[1 if up > 0 else 0][2] - z) < 0.05 for c in plate['cells']):
             say(f"its foot does not lie on the {a['foot'][1]}")
         for x, y in a['screws']:
@@ -427,7 +443,7 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
             if not all(any(lo[0] - 0.05 <= u <= hi[0] + 0.05 and lo[1] - 0.05 <= v <= hi[1] + 0.05 and lo[2] - 0.1 <= z <= hi[2] + 0.1 for lo, hi in plate['cells']) for u, v in round_it):
                 say(f"no metal for the screw at {x:g} {y:g} in the {a['foot'][1]}")
             for b in s['add'][1:]:  # the key comes straight from the side that looks away from the plate
-                if b[0] - 3.05 < x < b[3] + 3.05 and b[1] - 3.05 < y < b[4] + 3.05 and (b[5] > z + a['thick'] + 0.1 if up > 0 else b[2] < z - a['thick'] - 0.1):
+                if b[0] - 3.05 < x < b[3] + 3.05 and b[1] - 3.05 < y < b[4] + 3.05 and (b[5] > a['add'][0][5] + 0.1 if up > 0 else b[2] < a['add'][0][2] - 0.1):
                     say(f'the key does not get to the screw at {x:g} {y:g}')
         if len(T) != r['hold'].count(' x tray') and not r['hold'].startswith(f'{len(T)} x'):
             say('wrong number of trays')
@@ -526,7 +542,9 @@ def test():
         plant('the disc is 60 mm larger', no, lambda a, V: disc(a, V, 60.0))
         plant('the foot ends 3 mm before its plate', no, lambda a, V: a['add'].__setitem__(0, tuple(v - 3.0 * a['up'] * (i % 3 == 2) for i, v in enumerate(a['add'][0]))))
         plant('the flag stands 40 mm nearer', no, lambda a, V: lift(a, V, 40.0 * a['up']))
-        plant('the wall is 60 mm deeper', no, lambda a, V: a['add'].append((a['add'][-1][0], a['add'][-1][1] - 60.0, a['add'][-1][2], a['add'][-1][3], a['add'][-1][4] + 60.0, a['add'][-1][5])))  # fmt: skip
+        plant('the wall is 60 mm deeper and 15 mm wider', no, lambda a, V: a['add'].append((a['add'][-1][0] - 15.0, a['add'][-1][1] - 60.0, a['add'][-1][2], a['add'][-1][3] + 15.0, a['add'][-1][4] + 60.0, a['add'][-1][5])))  # fmt: skip
+    plant('the disc is of steel', 'I8', lambda a, V: V['E-Drive_R2']['home_flag'].update(mat='steel C45'))
+    plant('its sleeves are 2 mm short', 'I10', lambda a, V: V['N11_R4']['home_post_1']['box'][0].__setitem__(2, 740.5))
     for name, ok in done:
         if not ok:
             print('  not noticed:', name)

@@ -19,8 +19,8 @@ def world(*M, seed=3):
     c = dict(machines={m: dict(CFG['machines'][m], serve={}) for m in M}, interlocks=[])
     T = [r for r in TAB if r['machine'] in M]
     w = simhw.World(c, T, random.Random(seed), drop=0.002, spoil=0.002)
-    own = min(i for i in range(1, 9) if i not in w.port)  # a line with nothing on it but the safety input
-    w.port[own] = simhw.SimPort({60: simhw.switch(lambda: w.power)}, random.Random(5), 0.002, 0.002)
+    own = min(i for i in range(1, 9) if i not in w.port)  # a line with nothing on it but the safety input and the thermometers of the cabinets
+    w.port[own] = simhw.SimPort({60: simhw.switch(lambda: w.power), 61: simhw.warm()}, random.Random(5), 0.002, 0.002)
     return c, w, own
 
 
@@ -29,6 +29,7 @@ def site(own):
         run.SITE,
         lines={str(i): f'line{i}' for i in range(1, 9)},
         safety=dict(line=own, address=60, channel=1),
+        air=dict(line=own, address=61),
         ethercat_card='none',
         ethercat_back='',  # one cable only, as with a line that has no second one. ring.py and test_firstline.py try both
     )

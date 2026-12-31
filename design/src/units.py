@@ -187,7 +187,7 @@ def half(f, D, u, v, a, b, side):
 
 
 FLAG = 'EN AW-6082, turned, then half of the disc milled off'
-SETS = 'Set it with its lamp: turn the axis 1.5 degrees from its home mark, turn the flag until the lamp of the switch changes, tighten.'
+SETS = 'Set it with its lamp: turn the axis 1.5 degrees from its home mark, turn the flag the way that the axis goes home until the lamp of the switch comes on, tighten.'
 
 
 def belt(m, f, z1, z2, d, th, a, b, p=3.0, T=0, width=10):
@@ -974,7 +974,7 @@ def assembly():  # H-Assembly-jig/R7: two screwdriver spindles through the beam,
         m.add(
             'home_flag',
             cut(
-                fuse(f.cy(14, 0, 0, 609.4, 624.1), half(f, 26, 0, 0, 624, 628, 1)),
+                fuse(f.cy(14, 0, 0, 609.4, 624.1), half(f, 28, 0, 0, 624, 628, 1)),
                 f.cy(4.2, 0, 0, 600, 640),
                 f.cy(8.6, 0, 0, 621, 640),
             ),
@@ -1664,6 +1664,8 @@ def driver():  # N11/R4: screwdriver spindle, geared motor above in front of the
         'Carries the gearhead in front of the slide. Bore 25H7 for its centring, its four holes are countersunk from below. Countersink the four M4 holes behind: the motor passes 2 mm in front of them. Two threads M3 from below, 7 deep, for the bracket of the home switch.',
     )
     [m.hole('Z slide body 3', 'y', f.p(a, -10, w), 3.3, 12, 'M4 thread, 10 deep: angle of the motor') for a, w in r_]
+    for i, a in enumerate((11, 41)):  # steel grows a fifth as much as the printed bracket, electronics/I1/holders/flags.csv
+        post(m, f, 3, 6, a, -55.4, 738.5, 750.5, f'home_post_{i + 1}')
     m.hole('Z slide body 2', 'z', f.p(0, 0, 735), 12.5, 15, 'through, opening for the spindle')
     [
         m.hole('Z slide body 2', 'z', f.p(*c, 735), 3.4, 15, 'through, countersunk from above: nose of the spindle')

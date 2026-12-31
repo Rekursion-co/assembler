@@ -337,6 +337,15 @@ def switch(on):
     return m
 
 
+def warm(t=28.0):
+    """The board with the thermometers of the cabinets: t °C at each, and the 5 V that they get."""
+    import air
+
+    m, at = SimModule('AI8'), {int(r['channel']) - 1: r['cabinet'] for r in air.table() if r['program'] == 'line'}
+    m.ana = lambda i: 5000.0 if at.get(i) == '5 V' else air.volts(t) if i in at else 0.0
+    return m
+
+
 TURN = 0.005  # s until a module begins to answer. Assumption, only the maker of the TK4S gives it: 5 ms at least
 
 
