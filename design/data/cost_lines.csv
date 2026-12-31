@@ -1,5 +1,5 @@
 part,group,name,what,quantity,unit,each_USD,low_USD,mid_USD,high_USD,basis,source,note
-Bought parts of the machines,order,RM-ASMO-05Y,"whole drive: JGY-370 24 V 30 rpm worm gearmotor, 6 mm D shaft",4.0,,8.59,29,34,41,exact,,price from the order list
+Bought parts of the machines,order,RM-ASMO-05Y,"whole drive: JGY-370 24 V 30 rpm worm gearmotor, 6 mm D shaft",4.0,,8.59,29,34,41,exact,https://www.robotshop.com/products/aslong-motor-jgy370-24v-30rpm-high-torque-worm-gear-motor,price from the order list
 Bought parts of the machines,order,Actuonix L12-10-210-12-P,"whole actuator: screw, guide and motor in one",2.0,,80.0,136,160,192,exact,https://www.actuonix.com/l12-10-210-12-p,"maker's shop, 24 December 2026, 292 in stock. The type with the controller inside is not made with 10 mm stroke"
 Bought parts of the machines,order,Actuonix L12-30-100-12-I,"whole actuator: screw, guide and motor in one",10.0,,80.0,680,800,960,exact,https://www.actuonix.com/l12-30-100-12-i,"maker's shop, 24 December 2026, in stock, price for 10 to 49 pieces, 10 are needed"
 Bought parts of the machines,order,Actuonix L12-30-210-12-I,"whole actuator: screw, guide and motor in one",13.0,,80.0,884,1040,1248,exact,https://www.actuonix.com/l12-30-210-12-i,"maker's shop, 24 December 2026, in stock, price for 10 to 49 pieces, 13 are needed"

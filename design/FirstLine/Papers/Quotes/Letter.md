@@ -15,7 +15,7 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not sent to anybody.
 | Lenses_cameras_sensors | 48 | 3 |
 | Metal_and_stock | 35 | 0 |
 | Motors_and_drives | 180 | 4 |
-| Other_bought_parts | 483 | 34 |
+| Other_bought_parts | 484 | 34 |
 | Own_boards | 15 | 0 |
 | Screws_and_small_parts | 68 | 0 |
 | Workshop_machines | 33 | 0 |

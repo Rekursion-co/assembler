@@ -2,7 +2,7 @@ kind,step,plan_USD,here_USD,difference_USD,lines_changed,why
 step of the plan,"Everything bought, every place of the study, no cell",159959,159732.10,-226.90,853,
 step of the plan,"19 places wait whose job a cell does, or that nothing uses",-28531,-28485.88,45.12,226,
 step of the plan,6 options that only other products need are left out,-7386,-7386.34,-0.34,115,
-step of the plan,"Motor cell, and the motors that it makes",5835,5834.74,-0.26,454,
+step of the plan,"Motor cell, and the motors that it makes",5835,5834.79,-0.21,455,
 step of the plan,Mill cell,13001,13000.79,-0.21,174,
 step of the plan,Gauge cell,4833,4833.40,0.40,119,
 step of the plan,Lathe cell with our own linear units and screws,5386,5386.12,0.12,208,
@@ -18,7 +18,7 @@ step of the plan,Twelve load cells that no program reads,-634,-634.30,-0.30,3,
 step of the plan,Six sensors that no program reads,-335,-334.83,0.17,4,
 step of the plan,Load cell electronics that no program reads,-273,-273.31,-0.31,2,
 step of the plan,Plates and sills on the floor on which nobody stands,-1751,-1750.67,0.33,2,
-sum,The plan: planning/price_plan.csv,150658,150476.23,-181.77,,
+sum,The plan: planning/price_plan.csv,150658,150476.28,-181.72,,
 correction,"Bought motors, units and screws taken away with the freight share of a cell",,-530.40,-530.40,73,line by line in changes.csv
 correction,Terminals of the rails that wait taken away twice,,204.34,204.34,1,line by line in changes.csv
 correction,"Small parts, belts, holders and bands that only a waiting place needs",,-2650.08,-2650.08,142,line by line in changes.csv
@@ -28,4 +28,4 @@ correction,Every line in cents: the price list has whole dollars,,13.99,13.99,81
 correction,"Wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",,1146.75,1146.75,37,line by line in changes.csv
 correction,What no list of the study has: plugs and whole reels for the motor cables,,-291.83,-291.83,23,line by line in changes.csv
 correction,"The parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",,271.91,271.91,177,line by line in changes.csv
-sum,To order: order.csv,150658,147563.33,-3094.67,,"with freight, spares and reserve, in US$"
+sum,To order: order.csv,150658,147563.38,-3094.62,,"with freight, spares and reserve, in US$"
