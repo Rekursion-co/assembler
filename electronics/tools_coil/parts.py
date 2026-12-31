@@ -79,6 +79,7 @@ def tray():
     s = s.fuse(tongue).fuse(box(-1.5, 1.5, y - 1.95, y - 1.15, -COVER, 1.9))
     for side in (-1, 1):
         s = s.cut(round_bar(2.7, -1, 4, side * 5.0, y - 8.5))
+        s = s.cut(Part.makeCone(2.7, 1.35, 1.35, V(side * 5.0, y - 8.5, -COVER)))  # the heads are flush, so that metal can pass in front
         s = s.cut(box(side * 2.6 - 0.8, side * 2.6 + 0.8, y - 5.7, y - 2.5, -1, 4))  # cable tie of 2.5 mm
     return s.removeSplitter().Solids[0]
 
@@ -120,7 +121,7 @@ def main():
     clash = board()
     with PdfPages(HERE.parent / 'I1/holder.pdf', metadata={'CreationDate': None, 'Title': 'Holders of the metal switch I1'}) as pdf:
         for name, s, lines in (
-            ('tray', tray(), ['Printed from PETG or PA12, 0.3 mm floor first: one layer. No support.', 'For the places of the E2S-W15. Two screws M2.5, one cable tie.', 'The floor is the side that looks at the metal.']),
+            ('tray', tray(), ['Printed from PETG or PA12, 0.3 mm floor first: one layer. No support.', 'For the places of the E2S-W15. Two countersunk screws M2.5 x 10 from below into the bridge, holders/holders.pdf. One cable tie.', 'The floor is the side that looks at the metal.']),
             ('carrier', carrier(), ['Printed from PETG or PA12, floor first, support in the six sided pocket.', 'Nylon screw M8 x 16 (ISO 4017, PA66) goes in from below, then the board.', 'For the hole of 8.2 mm in the bracket of the PR08-2DP. No metal within 12 mm behind the coil.']),
         ):  # fmt: skip
             assert s.isValid() and len(s.Solids) == 1, name

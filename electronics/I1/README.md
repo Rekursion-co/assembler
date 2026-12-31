@@ -40,10 +40,25 @@ The bottom of the board, the side with the five round pads, looks at the metal. 
 
 | Place | Part | How |
 |---|---|---|
-| 20 places of the E2S-W15 | `tray.step` | The board goes in with its coil end under two lips and snaps down behind two noses. Two screws M2.5, one cable tie. The bought switch is 19 x 5.5 x 5.5 mm and this one is longer, so **each holder of today has to be drawn again** |
+| 20 places of the E2S-W15 | `tray.step` | The board goes in with its coil end under two lips and snaps down behind two noses. Two countersunk screws M2.5 x 10 through its tongue, one cable tie. The bought switch is 19 x 5.5 x 5.5 mm and this one is longer, so each holder has to be drawn again. Six are, see below |
 | 7 places of the PR08-2DP | `carrier.step` | The same tray with the head of a nylon screw M8 x 16 behind the coil. It takes the hole of 8.2 mm in the bracket of today. The board lies across the axis of the hole, with its face where the nose was |
 
-[holder.pdf](holder.pdf) has the drawings, [fit.csv](fit.csv) each place. Wires go stripped by 5 mm into the three terminals: `+`, `0`, `S`. How they lie in the holder at each place has not been drawn.
+[holder.pdf](holder.pdf) has the drawings, [fit.csv](fit.csv) each place. Wires go stripped by 5 mm into the three terminals: `+`, `0`, `S`.
+
+**The first line uses six of them.** Their heads are drawn in [holders/](holders/holders.pdf), made and checked by `python src/switchholder.py` in `design/`. The coil stands 1.2 mm in front of the part, nothing meets the head in any pose of the machine, and no metal lies within 8 mm behind the coil.
+
+| Head | Place | Sees | What it says | The part is this far away otherwise |
+|---|---|---|---|---:|
+| I1 | A-Datum-press, Seat switch | Y truck | the truck has arrived | 425 mm |
+| I2 | E-Drive, Park sensor | Keyed pallet | the pallet is there | 139 mm |
+| I3 | E-Drive, Seat sensor | Keyed pallet | the pallet is there | 145 mm |
+| I4 | H-Stock-saw, Encoded stop | Gauge mast | the gauge mast stands at the stop | 289.5 mm |
+| I5 | L-Dispatch-station, Home switch | Arm | the arm is at home | 176 mm |
+| I6 | N11, tray sensor | Belt carrier plate | the carrier has arrived | 273 mm |
+
+At five of these places the bought switch, where the study put it, would not have seen its part at all: it stood 3 to 47 mm away and sees 1.6 mm ([F301](../../planning/findings.csv)).
+
+Six places of the first line keep the bought E2S-W15 because our board does not fit: four fingers of A-Service-holder are 10 mm wide, two hooks of H-Finger-jig 8 x 5 mm. The PR08-2DP at the turning axes stay bought too: nobody has drawn their brackets in the machine. [first_sensors.csv](../../planning/first_sensors.csv) has every place with its reason.
 
 ## How it is made
 
@@ -70,7 +85,7 @@ C1 needs 4.2 s for this. The moves of the press come on top.
 - **Noise of the amplifier is assumed:** 1 ns for each mark. The test in N21 reads the spread of each piece.
 - **Radio noise, touch and surges:** the coil is an open aerial for 12 MHz. Nobody has tested it against IEC 60947-5-2.
 - **The output transistor in a short:** no curve for pulses of 0.75 ms was found for the MMBT5401.
-- **Aluminium near the 27 places:** nobody has looked at what moves past them within 2.2 mm.
+- **Aluminium near the places:** at the six heads of the first line the program looks at every part that moves past. For the other places nobody has.
 - For 18 kinds of parts nobody looked up whether they stand 260 °C.
 - Plastic on the coil changes both frequencies a little. By estimate this moves the distance by 0.05 mm. Not simulated.
 - The program for the chip has been checked by the compiler, never loaded or run.

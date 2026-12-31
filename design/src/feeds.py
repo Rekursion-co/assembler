@@ -644,22 +644,24 @@ def cell_seat():
     )
     m.replaces = []  # the cell stays on the order list, Parts/choice.csv
     S3 = [
-        (x + 10.4, y - 10.4),
-        (x + 10.4, y + 10.4),
-        (x - 10.4, y + 10.4),
-    ]  # the fourth corner has a screw of a bracket
+        (x + 10.4, y - 11.2),
+        (x + 10.4, y + 11.2),
+        (x - 10.4, y + 11.2),
+    ]  # the fourth corner has a screw of a bracket. M2.5 and so far out that the board of F1, 18 mm wide, lies between two of them
     m.add(
         'housing',
         cut(
             box(x - 14, x + 14, y - 14, y + 14, 638.4, 648),
             hz(20.0, x, y, 638, 645.4),
             box(x, x + 15, y - 4, y + 4, 638, 645.4),
-            *(hz(3.4, *p, 638, 649) for p in S3),
+            box(x + 9.4, x + 15, y - 9.3, y + 9.3, 638, 645.4),
+            *(hz(2.9, *p, 638, 649) for p in S3),
         ),
         AL + ', milled',
-        'Seat for the cell, 7 mm deep, its floor flat to 0.02 mm. The slot lets the cable out.',
+        'Seat for the force button F1 of 890 N, 7 mm deep, its floor flat to 0.02 mm. The board of F1 leaves through the slot of 18.6 mm. The bought button FX293X-100A-0200-L fits too.',
     )
-    m.add('cell', hz(19.7, x, y, 640.45, 645.4), BU, '', buy=True)
+    # F1 with its button down: ring, neck and board, which reaches 34 mm from the middle. The bought cell is a disc of 19.7 mm and as high
+    m.add('cell', fuse(hz(19.7, x, y, 640.45, 645.4), box(x + 9, x + 10.1, y - 3, y + 3, 640.65, 645.15), box(x + 10, x + 34, y - 9, y + 9, 640.65, 645.15)), BU, '', buy=True)
     m.add(
         'plunger',
         cut(
@@ -674,25 +676,25 @@ def cell_seat():
         cut(
             box(x - 14, x + 14, y - 14, y + 14, 635.2, 638.4),
             hz(12.03, x, y, 634, 640),
-            *(hz(3.4, *p, 634, 640) for p in S3),
-            *(Part.makeCone(3.4, 1.7, 1.7, V(*p, 635.19)) for p in S3),
+            *(hz(2.9, *p, 634, 640) for p in S3),
+            *(Part.makeCone(2.9, 1.45, 1.45, V(*p, 635.19)) for p in S3),
         ),
         'steel, bright flat 30x4',
-        'Guides the plunger and holds it when the ram goes up. The heads sit 0.2 mm deep, so that a screw M3x16 takes 3.4 mm of thread in the slide.',
+        'Guides the plunger and holds it when the ram goes up. The heads sit 0.2 mm deep, so that a screw M2.5x16 takes 3.4 mm of thread in the slide.',
     )
     m.may |= {('plunger', 'cell'), ('plunger', 'cover')}
     m.may |= {
         (p, '# Load cell') for p in ('housing', 'cell', 'plunger', 'cover')
     }  # they stand where the block of the study was
-    m.screws['M3x16 countersunk'] += 3
+    m.screws['M2.5x16 countersunk'] += 3
     [
         m.hole(
             'Driven slide',
             'z',
             (*p, 648.0),
-            2.5,
+            2.05,
             3.9,
-            'M3 thread, 3.5 deep, seat of the load cell. Not deeper: a counterbore passes above',
+            'M2.5 thread, 3.5 deep, seat of the load cell. Not deeper: a counterbore passes above',
         )
         for p in S3
     ]

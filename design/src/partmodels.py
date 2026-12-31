@@ -18,7 +18,7 @@ sys.path.insert(0, str(H / 'src'))
 FC = os.environ.get('FREECAD_PYTHON', 'C:/Program Files/FreeCAD 26.3/bin/python.exe')
 N = int(os.environ.get('MODEL_WORKERS', '3'))
 CELLS = {'Motors': 'motor cell', 'Mill': 'mill cell', 'Lathe': 'lathe cell', 'Gauge': 'gauge cell', 'Linear': 'own linear unit', 'Mill/pallet': 'pallets of the mill cell', 'Mill/clip': 'tool clip of the mill cell'}  # fmt: skip
-OWN = {'T1': '../electronics/T1/holders', 'G1': '../electronics/G1/holders'}
+OWN = {'T1': '../electronics/T1/holders', 'G1': '../electronics/G1/holders', 'I1': '../electronics/I1/holders'}
 # g/cm3 by the first word of the material that fits, in this order
 DENSITY = [('S\\d{3}|steel|C45|1\\.\\d{4}|spring|HSS|42CrMo|100Cr6', 7.85), ('EN AW|alumin', 2.7), ('polycarb|\\bPC\\b', 1.2), ('brass|CW\\d', 8.5), ('copper|Cu-', 8.96), ('PETG', 1.27), ('PA12|nylon|PA6', 1.03), ('POM', 1.41), ('PTFE', 2.2), ('PEEK', 1.31), ('acryl|PMMA', 1.19), ('GPO|G10|FR4', 1.85), ('mineral', 2.3), ('plywood', 0.68), ('NBR|silicone|rubber|PU ', 1.2), ('ferrite', 5.0)]  # fmt: skip
 INDEX = ['part', 'place', 'pieces', 'material', 'drawing', 'page', 'model', 'size_mm', 'cm3', 'kg', 'solids', 'valid', 'note']
@@ -112,7 +112,7 @@ def pages():
                 for k in no:
                     out.setdefault(f'{name}_{k}', i)
     # sheets of the holders. The printed ones have none: their solid is the drawing, FirstLine/Papers/Printing.md
-    for f, find in ((H / 'Holders/holders.pdf', r'\b(H\d{3})\b'), (H.parent / 'electronics/T1/holders/holders.pdf', r'^(T\d), '), (H.parent / 'electronics/G1/holders/holders.pdf', r'^(G\d), ')):
+    for f, find in ((H / 'Holders/holders.pdf', r'\b(H\d{3})\b'), (H.parent / 'electronics/T1/holders/holders.pdf', r'^(T\d), '), (H.parent / 'electronics/G1/holders/holders.pdf', r'^(G\d), '), (H.parent / 'electronics/I1/holders/holders.pdf', r'^(I\d+), ')):
         with fitz.open(f) as d:
             for i, q in enumerate(d, 1):
                 for k in re.findall(find, q.get_text(), re.M):
@@ -162,7 +162,7 @@ def build(to):
         jobs += [(src / 'cellsolid.py', i, N, T / 'list.json', T / f'cells{i}.json', T) for i in range(N)]
         jobs += [(src / 'holdersolid.py', i, n, 'Stages') for i in range(n)] + [(src / 'stageparts.py', i, n) for i in range(n)]
         jobs += [(src / 'holdersolid.py', i, N, 'Holders') for i in range(N)] + [(src / 'slides.py', '--build', i, n) for i in range(n)]
-        jobs += [(src / 'holdersolid.py', 0, 1, f) for f in OWN.values()] + [(src / 'units.py',), (src / 'feeds.py',), (src / 'slideown.py',)]
+        jobs += [(src / 'holdersolid.py', 0, 1, f) for f in OWN.values()] + [(src / 'units.py',), (src / 'feeds.py',), (src / 'slideown.py',), (H.parent / 'electronics/tools_coil/parts.py',)]
         if '--keep' in sys.argv:
             jobs = [q for q in jobs if len(q) > 3 and q[3] == T or q[0].name == 'cellsolid.py']
         run(jobs)
@@ -223,7 +223,9 @@ def find(part, T):
         return next((H / 'Stages').glob(f'{part}_*.step'), None)
     if re.fullmatch(r'H\d{3}', part):
         return next((H / 'Holders').glob(f'{part}_*.step'), None)
-    m = re.fullmatch(r'(T1|G1)-(\w+)', part)
+    if part.startswith('I1-tray-'):
+        return H.parent / 'electronics/I1/tray.step'
+    m = re.fullmatch(r'(T1|G1|I1)-(\w+)', part)
     if m:
         return next((H / OWN[m[1]]).glob(f'{m[2]}_*.step'), None)
     return next((f for f in (H / d / f'{part}.step' for d in ('Stages/made', 'Slides', 'Units')) if f.exists()), None)

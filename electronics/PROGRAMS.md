@@ -1,6 +1,6 @@
 # Build and load the programs of our own boards
 
-For the first line: R1, D4, G1, T1 and two C1. **The programs are built by the compiler at every change, but nobody has ever loaded one into a chip.** The commands for loading below come from the texts of the tools and from [loader.py](../design/Modules/N21/src/loader.py), and nobody has tried them. The finished files (`.bin`) are not in the repository.
+For the first line: R1, D4, G1, T1, I1, F1 and two C1. **The programs are built by the compiler at every change, but nobody has ever loaded one into a chip.** The commands for loading below come from the texts of the tools and from [loader.py](../design/Modules/N21/src/loader.py), and nobody has tried them. The finished files (`.bin`) are not in the repository.
 
 ## What to buy
 
