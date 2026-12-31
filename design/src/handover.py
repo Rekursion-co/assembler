@@ -8,6 +8,7 @@ import csv, json, pathlib, re, sys
 
 sys.dont_write_bytecode = True
 import numpy as np, openings, rails, trace
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 NEAR = 5.0  # mm: so far a piece may stand beside the place where the other machine takes it
@@ -189,7 +190,7 @@ def main():
     name = 'line' if '--line' in sys.argv else 'line_aisle'
     bad, G, W = wrong(g, rd(f'inputs/{name}.csv'))
     if name == 'line_aisle':
-        with open(H / 'data/aisle.csv', 'w', newline='', encoding='utf-8') as f:
+        with changed(H / 'data/aisle.csv') as f:
             w = csv.DictWriter(f, W[0].keys(), lineterminator='\n')
             w.writeheader()
             w.writerows(W)

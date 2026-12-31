@@ -1,6 +1,7 @@
 """Stopping, brakes, braking resistors, safety functions and vacuum supply. Writes Electrical/stopping.csv, safety.csv and vacuum.csv."""
 
 import csv, json, math, pathlib, re, collections as C
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 F = H / 'study'
@@ -67,7 +68,7 @@ import watches
 
 
 def save(n, r):
-    with open(H / 'Electrical' / n, 'w', newline='', encoding='utf-8') as f:
+    with changed(H / 'Electrical' / n) as f:
         w = csv.DictWriter(f, r[0], lineterminator='\n')
         w.writeheader()
         w.writerows(r)

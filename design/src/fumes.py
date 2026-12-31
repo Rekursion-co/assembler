@@ -14,6 +14,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import watches
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 FAN, REAL = (
@@ -54,7 +55,7 @@ def main():
             bad.append(p['place'])
     if total > FAN * REAL:
         bad.append(f'extractor: {total:.0f} of {FAN * REAL:.0f} m3/h')
-    with open(H / 'Papers/fumes.csv', 'w', newline='', encoding='utf-8') as f:
+    with changed(H / 'Papers/fumes.csv') as f:
         w = csv.DictWriter(f, out[0], lineterminator='\n')
         w.writeheader()
         w.writerows(out)

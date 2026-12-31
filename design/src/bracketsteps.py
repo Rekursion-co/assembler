@@ -8,6 +8,7 @@ import csv, json, pathlib, re, sys, collections as C, concurrent.futures as cf
 sys.dont_write_bytecode = True
 import undo, slidein, bodies
 from fixings import GRIP
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = undo.rd
@@ -309,7 +310,7 @@ def one(m):
         for q in dict.fromkeys(re.findall(r'\bJ\d+\b', f"{r['part']} {r['onto']}")):
             if q in PART:
                 r['note'] = '; '.join(t for t in (r['note'], f'{q} is one part with {PART[q]}') if t)
-    with open(H / f'Machines/{m}/brackets.csv', 'w', newline='', encoding='utf-8') as f:
+    with changed(H / f'Machines/{m}/brackets.csv') as f:
         w = csv.DictWriter(f, list(out[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(out)
