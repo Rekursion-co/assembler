@@ -1,7 +1,7 @@
 """What each place asks of our own pumps, gears, fans, grippers and rollers, and what the drawn thing gives by calculation. Nothing here has been measured.
 
 python src/ownduty.py           writes Motors/made/duty.csv
-python src/ownduty.py --check   says whether the saved file belongs to the newest sizes
+python src/ownduty.py --check   says whether the saved file belongs to the newest sizes, and whether inputs/drive_times.csv has the speeds of the drawn gear and gripper
 
 The needs stand in Motors/inputs/own_duty.csv with the file that they come from. The sizes come from ownheads.py, the torque from Motors/data/motors.csv (the unlucky motor)."""
 
@@ -223,8 +223,22 @@ def table():
     return out
 
 
+def times(g):
+    """inputs/drive_times.csv, the times of the program of the line, against what the drawn things give. A shutter may be up to 3 % faster than its line says, but not slower."""
+    bad = []
+    for r in rd('inputs/drive_times.csv'):
+        if r['drive'] == 'M20G':
+            has, start = g['winch_speed'] / 60 * math.pi * f(r['drum_mm']), 0.2
+        else:
+            has, start = h.GRIP['travel'] / (g['grip_time'] - 0.05), 0.05
+        if not 0.97 * has <= f(r['mm_s']) <= has + 0.05 or f(r['start_s']) < start:
+            bad.append(f"{r['axis']}: the table says {r['mm_s']} mm/s, {r['drive']} gives {has:.1f}")
+    return bad
+
+
 def main():
     R = table()
+    slow = times(given())
     s = io.StringIO()
     w = csv.DictWriter(s, R[0], lineterminator='\n')
     w.writeheader()
@@ -234,12 +248,14 @@ def main():
     wrong = [r for r in bad if r['kind'] not in still]  # what misses a need may not take the place of the bought thing
     if '--check' in sys.argv:
         old = OUT.read_text(encoding='utf-8') if OUT.exists() else ''
-        print(f"duty of our own pumps, gears and fans: {len(R)} needs, {len(bad)} not met, {len(wrong)} of them in a kind that the first line makes" + ('' if old == s.getvalue() else ', the saved table is old'))  # fmt: skip
-        return bool(wrong) or old != s.getvalue()
+        print(f"duty of our own pumps, gears and fans: {len(R)} needs, {len(bad)} not met, {len(wrong)} of them in a kind that the first line makes, {len(slow)} times of the program that do not fit" + ('' if old == s.getvalue() else ', the saved table is old'))  # fmt: skip
+        print(*slow, sep='\n', end='\n' * bool(slow))
+        return bool(wrong or slow) or old != s.getvalue()
     OUT.write_text(s.getvalue(), encoding='utf-8', newline='\n')
     for r in R:
         print(f"{r['kind']:5} {r['what'][:60]:60} {r['rule']} {r['need']:>7} has {r['gives']:>7} {r['unit']:6} x{r['margin']} {r['met']}")
-    return bool(wrong)
+    print(*slow, sep='\n', end='\n' * bool(slow))
+    return bool(wrong or slow)
 
 
 if __name__ == '__main__':
