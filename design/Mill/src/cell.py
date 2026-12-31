@@ -1006,7 +1006,7 @@ def cooler(c, g, tray):
     c.shroud(g, rad, 'Radiator fan', 4982, 2432, 126, [(a, b) for a in (-52.5, 52.5) for b in (-52.5, 52.5)])
     # the motor stands out over the back of the tank, so that nothing drips on it. The water is at most 100 mm below the pump
     p, at = c.pump('Water pump', g, (4946, 2551, 87), '+y', '+z', note='1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9')
-    q = c.add('Pump plate', g, box(4924, 4994, 2500, 2553, 62, 64), 'sheet', ST, cut=box(4941, 4951, 2527.8, 2554, 61, 65), note='the slot lets water of a torn diaphragm run out at the back')
+    q = c.add('Pump plate', g, box(4924, 4994, 2500, 2553, 62, 64), 'sheet', ST, cut=box(4941, 4951, 2527.8, 2554, 61, 65), note='water of a torn diaphragm runs out through the opening at the back')
     c.pump_screws(p, at, q, 12, 2)
     for x, y in ((4930.5, 2525.5), (4930.5, 2545.5), (4961.5, 2525.5), (4961.5, 2545.5)):
         c.names[tank]['cut'].append(rod('z', x, y, 4.5, 57, 63))  # room for the heads

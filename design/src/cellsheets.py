@@ -162,6 +162,9 @@ def solids(cells, holes=True):
 # ---------------------------------------------------------------- the lines of the table on a sheet
 
 
+MANY = 60  # lines about a printed part. With more of them its shape is one that only a file can say
+
+
 def size(h):
     if h.kind == 'head':
         return f'Ø{N(h.d)} for the head of {h.screw.size}, {N(h.b - h.a)} deep'
@@ -221,6 +224,12 @@ def lines(p, F):
                 + (', open at the side' if r['kind'] == 'open hole' else '')
             )
     p.lost = [size(h) for h in known if id(h) not in found]
+    if p.make == 'print' and len(R) > MANY:  # the blades of a fan wheel: nobody sets a printer by such lines
+        rest = [r for r in R if 'by' not in r]
+        R = [r for r in R if 'by' in r]
+        for i, r in enumerate(R, 1):
+            r['n'] = i
+        R.append(dict(n=len(R) + 1, kind='free', what=f'{len(rest)} more faces, all of them free shapes: print it from its STEP file, `python design/src/partmodels.py`'))
     for e in p.leans:
         q = next(
             (

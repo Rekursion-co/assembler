@@ -247,7 +247,7 @@ def tilt(c, slide):
     mo = c.motor('Tilt motor', m, 'M42', 'x', (yw, zw), PX + 53, -1)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
-            c.screw('M3', 10, (PX + 45, yw + a, zw + d), (1, 0, 0), [b, mo], sink=2)
+            c.screw('M3', 8, (PX + 45, yw + a, zw + d), (1, 0, 0), [b, mo], sink=3)
     k = c.buy('Tilt worm', m, rod('x', yw, zw, 6.5, PX - 20, PX + 42, 2.5), 'worm of the set')
     c.hold(k, mo, 'pinned on the shaft')
     # The nozzle stands here and not on the spindle: the wheel sits on the axis of the tilt, so the place where it cuts never moves

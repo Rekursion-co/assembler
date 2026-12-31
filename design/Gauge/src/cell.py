@@ -106,7 +106,7 @@ def travel(c, b):
     mo = c.motor('X motor', g, 'M57', 'x', (y, z), 4704, 1)
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
-            c.screw('M5', 16, (4716, y + a, z + d), (-1, 0, 0), [p, mo], sink=3)
+            c.screw('M5', 12, (4716, y + a, z + d), (-1, 0, 0), [p, mo], sink=5)  # flush: the bed stands behind them
     q = c.buy('X coupling', g, rod('x', y, z, 13, 4712.5, 4736, 4.05), 'coupling')
     c.hold(q, mo, 'clamped on the shaft')
     # between thread and seat it is turned to 13 mm, below the ground of its grooves: a closed shoulder that touches the inner ring only
@@ -488,6 +488,7 @@ def tools(c, t):
     for a in (-10, 10):
         for z in (zb - 7.5, zb + 7.5):
             c.screw('M3', 8, (XE + a, y - 20.4, z), (0, 1, 0), [h, bl], sink=2.8)  # the head lies 0.4 mm behind the motor
+        c.names[h]['cut'].append(rod('y', XE + a, zb + 7.5, 3.6, YP - 20, y - 20.4))  # a groove below the shelf: way for the drill
     lift(c, t, h)
     m = c.motor('Cutter motor', g, 'M36', 'z', (XE, YP), 1448, 1)
     for a, d in kit.corners('M36'):  # their heads lie below the thread of the ring holder
@@ -680,7 +681,7 @@ def supply(c, t):
     for x in (5236, 5320):
         c.screw('M4', 10, (x, 2610, PLATE + 2), (0, 0, -1), [q, t])
     m = c.buy('Air pump silencer', g, at.rod('w', 40.9, -2, 6.5, -55.5, -30.5), 'silencer G1/8', note='it lets the air in and keeps dust out')
-    c.hold(m, k, 'screwed into it by hand')
+    c.hold(m, k, 'thread G1/8, turned in by hand')
     for n, x in (('Puff valve', 5228), ('Cutter air valve', 5253)):
         v = c.add(n, g, box(x, x + 15, 2545, 2590, PLATE, PLATE + 50), 'buy', 'valve 24 V 5 mm hose', kg=0.06, note='its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen')  # fmt: skip
         c.hold(v, t, 'two M3 through its body into the plate')
@@ -931,7 +932,7 @@ def build():
     # between two webs of the frame, over the motor of X. Nobody gets there from the aisle
     cable_entry(c, 'Housing back', Place((4664, 2951.5, 1606), '+x', '+z', '+y'), 60, 4, 1.5)
     hose_clip(c)  # these two last, so that no other part gets a new number
-    c.shroud('base', 'Filter box', 'Fan', 4695, 2330, 1445, [(u, w) for u in (-54, 54) for w in (-48, 48)], 54.5, 'four M3 into brass inserts of the printed box', radial=True)
+    c.shroud('base', 'Filter box', 'Fan', 4695, 2330, 1445, [(u, w) for u in (-54, 54) for w in (-48, 48)], 54.5, 'four M3x12 into brass inserts of the printed box', radial=True)
     last(c)
     return c
 

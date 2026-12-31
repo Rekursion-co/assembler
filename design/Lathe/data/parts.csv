@@ -263,8 +263,8 @@ no,name,group,make,material,size,kg,usd,note
 262,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
 263,Cable foam 3,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
 264,Cable foam 4,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-265,Fan shroud,base,print,PETG,120x26x120,0.0,,
-266,Radiator fan wheel,base,print,PETG,69.8x12.1x71.1,0.029,,"100 % filled, disc side down. Balance it on two edges. It goes on after the screws of the motor, the board of the motor says which way it turns"
+265,Fan shroud,base,print,PETG,120x26x120,0.05,,
+266,Radiator fan wheel,base,print,PETG,69.8x12.1x71.1,0.029,,"100 % filled, lying flat, with supports below the blades. Balance it on two edges. It goes on after the screws of the motor, the board of the motor says which way it turns"
 267,Radiator bracket,base,sheet,EN AW-6082,15x26x18,0.0036,,folded from 2 mm
 268,Radiator stud,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
 269,Radiator nut,base,buy,nut M4,8x8x3.2,0.001,0.05,

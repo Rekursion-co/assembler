@@ -254,10 +254,10 @@ no,name,group,make,material,size,kg,usd,note
 253,Radiator bracket 2,base,sheet,S275,15x2x65.5,0.0154,,
 254,Tank insert 6,base,buy,brass insert M4,5.6x8x5.6,0.001,0.12,
 255,Radiator fan,base,buy,M36F,36x61x36,0.13,19.4,
-256,Fan shroud,base,print,PETG,120x26x120,0.0,,
-257,Radiator fan wheel,base,print,PETG,69.8x12.1x71.1,0.029,,"100 % filled, disc side down. Balance it on two edges. It goes on after the screws of the motor, the board of the motor says which way it turns"
+256,Fan shroud,base,print,PETG,120x26x120,0.05,,
+257,Radiator fan wheel,base,print,PETG,69.8x12.1x71.1,0.029,,"100 % filled, lying flat, with supports below the blades. Balance it on two edges. It goes on after the screws of the motor, the board of the motor says which way it turns"
 258,Water pump,base,buy,M36A,43x92.5x74,0.29,24.7,"1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
-259,Pump plate,base,sheet,S275,70x53x2,0.0543,,the slot lets water of a torn diaphragm run out at the back
+259,Pump plate,base,sheet,S275,70x53x2,0.0543,,water of a torn diaphragm runs out through the opening at the back
 260,Tank insert 7,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
 261,Tank insert 8,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
 262,Tank insert 9,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,

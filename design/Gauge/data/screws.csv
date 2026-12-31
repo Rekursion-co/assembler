@@ -45,10 +45,10 @@ M6,16,4704.0,2845.0,1455.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2845.0,1485.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2911.0,1455.0,1 0 0,8,X motor plate + Bed web left
 M6,16,4704.0,2911.0,1485.0,1 0 0,8,X motor plate + Bed web left
-M5,16,4716.0,2854.43,1500.43,-1 0 0,3,X motor plate + X motor
-M5,16,4716.0,2854.43,1547.57,-1 0 0,3,X motor plate + X motor
-M5,16,4716.0,2901.57,1500.43,-1 0 0,3,X motor plate + X motor
-M5,16,4716.0,2901.57,1547.57,-1 0 0,3,X motor plate + X motor
+M5,12,4716.0,2854.43,1500.43,-1 0 0,5,X motor plate + X motor
+M5,12,4716.0,2854.43,1547.57,-1 0 0,5,X motor plate + X motor
+M5,12,4716.0,2901.57,1500.43,-1 0 0,5,X motor plate + X motor
+M5,12,4716.0,2901.57,1547.57,-1 0 0,5,X motor plate + X motor
 M4,40,4752.0,2852.0,1541.0,0 0 -1,4,X bearing block + Bed
 M4,40,4752.0,2904.0,1541.0,0 0 -1,4,X bearing block + Bed
 M3,10,4767.0,2859.5,1518.0,-1 0 0,3,X bearing cover + X bearing block
