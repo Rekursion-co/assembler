@@ -878,8 +878,9 @@ def jets():
     always stand at the same place from the turret. The water comes with 1.9 m/s, so it falls on its way: src/jets.py follows both down."""
     x, y = PX + TOOL_X, PY + TOOL_Y
     a, b = math.radians(25), math.radians(12)
-    turn = ((x - 23, y + 42 + 9 * math.tan(a), ZC + 81), (0, math.sin(a), -math.cos(a)), 1.65, (x - 23, y + REACH, ZC))
-    drill = ((x - 41.5, y + DRILL, ZC + 64.5), (-math.sin(b), 0, -math.cos(b)), 1.6, (x - 54, y + DRILL, ZC))
+    # no bores of 3.2 to 3.5 mm: the sheets take them for a thread M4 or a screw M3
+    turn = ((x - 23, y + 42 + 9 * math.tan(a), ZC + 81), (0, math.sin(a), -math.cos(a)), 1.55, (x - 23, y + REACH, ZC))
+    drill = ((x - 41.5, y + DRILL, ZC + 64.5), (-math.sin(b), 0, -math.cos(b)), 1.5, (x - 54, y + DRILL, ZC))
     return dict(turn=turn, drill=drill)
 
 
@@ -911,7 +912,7 @@ def tool_nozzle(c):
             rod('y', x - 37, zb, 2.5, y + 42, y + 52),
             *bores,
         ],
-        note='two bores share the 1.5 litres a minute of the tool pump, 3.3 mm for turning and threads, 3.2 mm for drills and boring bars. Clear both with a drill after the print. Never bend or turn it: its place is the aim',
+        note='two bores share the 1.5 litres a minute of the tool pump, 3.1 mm for turning and threads, 3.0 mm for drills and boring bars. Clear both with a drill after the print, no thread. Never bend or turn it: its place is the aim',
     )
     for z in (-10, 12):
         c.screw('M4', 10, (PX - 102, y + 36.5, ZC + z), (-1, 0, 0), [q, 'Turret front plate'], sink=4)

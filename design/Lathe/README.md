@@ -47,7 +47,7 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 | How exact is a bearing seat? | 2.7 µm either way, 4.5 are allowed |
 | How exact is a screw? | 25 µm over 300 mm, 50 are allowed |
 | Does grinding soften the hard steel? | No. The heat does as much as one hour at 173 °C, 250 are allowed |
-| Is there enough coolant? | Just enough. The hardest pass, over the ways of a unit, wants 2.27 l/min and gets 2.31. The turning tools want 0.75 l/min and get 0.78, the drills 0.68 and 0.73. The rule is the generous one of the books, 7.6 l/min for each horsepower at the wheel |
+| Is there enough coolant? | Just enough. The hardest pass, over the ways of a unit, wants 2.27 l/min and gets 2.31. The turning tools want 0.75 l/min and get 0.77, the drills 0.68 and 0.72. The rule is the generous one of the books, 7.6 l/min for each horsepower at the wheel |
 | Does it chatter? | Not in the model. Steel stays calm up to 0.54 mm of depth, the cell takes 0.36 mm |
 | Does a burst wheel stay inside? | The wall takes 4 times its energy by a textbook formula. That is no proof, see below |
 | Does the shelf hold it? | Yes, with twice as many ribs in the panels below its feet |
