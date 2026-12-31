@@ -8,11 +8,17 @@ M60,1.27,35.40,3.50,1.97,519.42,0.00,0.90,"sum of Motors/made/cost.csv. Drive Na
 M60B,1.27,35.40,4.83,1.94,519.68,5.53,1.23,"sum of Motors/made/cost.csv. Drive Nanotec C5-E-2-21, US$512.10 on the page of the maker, 28 December 2026, in electronics"
 M20,1.13,4.80,0.21,0.30,10.22,0.00,0.88,sum of Motors/made/cost.csv
 M36,1.46,8.00,0.27,0.62,7.44,0.00,0.88,sum of Motors/made/cost.csv
-M36P,1.46,8.00,0.27,0.62,7.44,0.00,6.68,M36 and US$5.80 for a pump head with diaphragm and valves
-M36F,1.46,8.00,0.27,0.62,7.44,0.00,1.68,M36 and US$0.80 for a printed fan wheel
-M36G,1.46,8.00,0.27,0.62,7.44,0.00,5.88,M36 and US$5 for a worm gear
 A15,0.46,3.40,0.74,0.96,7.44,0.00,0.88,sum of Motors/made/cost.csv
 A15L,0.46,7.40,0.78,0.96,7.44,0.00,0.88,sum of Motors/made/cost.csv
-A15G,0.46,3.40,0.74,0.96,7.44,0.00,3.38,A15 and US$2.50 for a rack to each side and two jaws
 M60F,1.27,30.80,0.46,2.24,7.32,0.00,0.90,"sum of Motors/made/cost.csv. The drive ODrive S1, US$149, is in the price of the fan"
 M60S,0.00,30.40,0.00,0.00,0.00,0.00,3.00,"sum of Motors/made/cost.csv. Shaft, bearings and housing are parts of the spindle"
+M20A,1.13,4.80,0.26,0.30,10.22,0.00,0.88,sum of Motors/made/cost.csv
+M36P,1.46,8.00,0.27,0.62,7.44,0.00,11.05,sum of Motors/made/cost.csv
+M36A,1.46,8.00,0.27,0.62,7.44,0.00,12.79,sum of Motors/made/cost.csv
+M36F,1.46,8.00,0.27,0.62,7.44,0.00,1.23,sum of Motors/made/cost.csv
+M36C,1.46,8.00,0.27,0.62,7.44,0.00,6.26,sum of Motors/made/cost.csv
+M36B,1.46,8.00,0.27,0.62,7.44,0.00,3.02,sum of Motors/made/cost.csv
+M36H,1.46,8.00,0.27,0.62,7.44,0.00,7.76,sum of Motors/made/cost.csv
+M20G,1.13,4.80,0.21,0.30,10.22,0.00,4.80,sum of Motors/made/cost.csv
+M20F,1.13,4.80,0.21,0.30,10.22,0.00,4.57,sum of Motors/made/cost.csv
+A15G,0.46,3.40,0.15,6.39,7.44,0.00,0.96,sum of Motors/made/cost.csv

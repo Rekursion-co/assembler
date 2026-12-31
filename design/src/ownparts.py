@@ -9,6 +9,8 @@ A part has ops, a list of (+1 or -1, shape), done one after the other:
 
 import csv, math, pathlib
 
+import ownheads
+
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 num = lambda r: {k: float(v) for k, v in r.items() if v and v.replace('.', '').replace('-', '').isdigit()}
@@ -572,7 +574,7 @@ def servo(kind):
         text = 'Ø14 h6 at the front and in the rotor, Ø15 m6 for the front bearing, Ø12 h6 for the rear one. The rotor comes from behind up to the collar.'
         stock = (f"{'C45' if k == 'M60F' else '1.4305'} round 16", q['shaft'] + end + 4)
     elif k == 'M20':
-        end = top + 0.0
+        end = top + (m['encoder'] + 3.4 if kind == 'M20A' else 0.0)
         ops, mat = [(1, cyl(2.5, -q['shaft'], end)), (-1, cyl(1.3, -q['shaft'], end))], '1.4305, turned'
         text, stock = 'Hollow, Ø5 h6 outside, Ø2.6 inside: air goes through it. Run-out 0.01.', (
             '1.4305 round 6',
@@ -693,7 +695,9 @@ BUILD = {
     **{k: actuator for k in ('A15', 'A15L')},
     **{k: servo for k in ('M60', 'M60B', 'M60F', 'M36', 'M20')},
     'M60S': spindle,
+    'M20A': servo,  # the M20 with a longer end of its hollow shaft behind, for the hose of a suction tip
 }
+BUILD |= ownheads.BUILD  # what the motors carry: pump heads, gears, fans, the gripper
 
 
 def build(kind):
