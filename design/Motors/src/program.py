@@ -15,6 +15,7 @@ from cell import (
     BLOCK_HALF,
     BLOCK_HIGH,
     CARRIERS,
+    COOLER,
     EDGE,
     HEAD_Y,
     HUB,
@@ -383,8 +384,11 @@ class Program:
         self.bond('stator', self.stator)
         self.visit('press', AT['press'], Y, self.low(NEST, self.stator), self.half, 'stator', 'take')
         self.coat()
+        a, b, c = COOLER
+        self.visit('cool', a, b, self.low(c, self.stator), self.half, 'stator', 'put', by='base')
+        self.do('stator cools', station='cool')  # it comes from the oven with 200 °C, cooling.py
+        self.visit('cool', a, b, self.low(c, self.stator), self.half, 'stator', 'take')
         self.visit('grind', AT['grind'], Y, self.low(seat, self.stator), self.half, 'stator', 'put', by='Grind table')
-        self.do('stator cools', station='grind')  # it comes from the oven with 200 °C, cooling.py
         self.do('stator stands true', station='grind')
         self.grind('stator', self.stator, bore - wheel)
         self.do('stator goes to the winding table', act='gone', piece='stator', station='grind')
