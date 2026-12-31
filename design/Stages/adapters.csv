@@ -473,7 +473,7 @@ N14,N14/Y2,-408 linear motor,rack,fixed,bolts straight on,-408 post -272,,,,0.02
 N14,N14/Y2,-408 linear motor,motor,Y,same piece,the piece before,9x9x9,128,0.019,,80.84,4,,aluminium,"('N14/Y2', '-408 linear motor', 'motor', 'Y')","('b', ('N14/Y2', '-408 linear motor', 'carriage', 'Y'))",J391,58x37x133,clean
 N14,N14/Y2,-408 linear motor,rail,fixed,bolts straight on,Land 11 -408 Y track,,,,,,0,,aluminium,"('N14/Y2', '-408 linear motor', 'rail', 'fixed')","('p', 'B012')",,,
 N14,N14/Y2,-408 linear motor,rail,fixed,bolts straight on,Land 11 -408 Y track,,,,0.082,,0,,aluminium,"('N14/Y2', '-408 linear motor', 'rail', 'fixed')","('p', 'B013')",,,
-N14,N14/Y2,408 linear motor,carriage,Y,planned holes,cap 336,24x24x24,8,0.001,,51.93,5,2,aluminium,"('N14/Y2', '408 linear motor', 'carriage', 'Y')","('p', '19')",J392,61x79x32,clean
+N14,N14/Y2,408 linear motor,carriage,Y,planned holes,cap 336,24x24x24,8,0.001,,50.71,5,2,aluminium,"('N14/Y2', '408 linear motor', 'carriage', 'Y')","('p', '19')",J392,59x79x32,clean
 N14,N14/Y2,408 linear motor,rack,fixed,bolts straight on,Land 17 408 Y track,,,,,,0,,aluminium,"('N14/Y2', '408 linear motor', 'rack', 'fixed')","('p', 'B014')",,,
 N14,N14/Y2,408 linear motor,rack,fixed,bolts straight on,Land 17 408 Y track,,,,,,0,,aluminium,"('N14/Y2', '408 linear motor', 'rack', 'fixed')","('p', 'B015')",,,
 N14,N14/Y2,408 linear motor,rack,fixed,bolts straight on,408 post -272,,,,0.02,,0,,aluminium,"('N14/Y2', '408 linear motor', 'rack', 'fixed')","('p', '14')",,,

@@ -787,10 +787,10 @@ J390_N14_-408_linear_motor_o_xn.nc,100x76x49,49.0,25.0,10.0
 J390_N14_-408_linear_motor_o_zn.nc,100x49x76,76.0,25.0,16.0
 J391_N14_-408_linear_motor_o_yp.nc,133x58.5x37,37.0,25.0,8.0
 J391_N14_-408_linear_motor_o_yn.nc,133x58.5x37,37.0,25.0,8.0
-J392_N14_408_linear_motor_o_zn.nc,79x61x32,32.0,25.0,8.0
-J392_N14_408_linear_motor_o_zp.nc,79x61x32,32.0,16.0,8.0
-J392_N14_408_linear_motor_o_xp.nc,79x32x61,61.0,16.0,13.0
-J392_N14_408_linear_motor_o_xn.nc,79x32x61,61.0,25.0,13.0
+J392_N14_408_linear_motor_o_zn.nc,79x59x32,32.0,25.0,8.0
+J392_N14_408_linear_motor_o_zp.nc,79x59x32,32.0,16.0,8.0
+J392_N14_408_linear_motor_o_xp.nc,79x32x59,59.0,16.0,12.0
+J392_N14_408_linear_motor_o_xn.nc,79x32x59,59.0,25.0,12.0
 J393_N14_408_linear_motor_o_yp.nc,126x23x24,16.0,16.0,8.0
 J394_N14_408_linear_motor_o_zp.nc,48x44x38,38.0,16.0,8.0
 J395_N14_408_linear_motor_o_xp.nc,58x38x26,26.0,16.0,8.0

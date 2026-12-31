@@ -2296,7 +2296,7 @@ J388,S2f9632ea,-y +x +z,N14,1,1,72x60x24,partly,"97 mm of edges in corners, slot
 J389,S30b54f2a,-y +x +z,N14,1,1,32x28x24,partly,"34 mm of edges in corners, slots and beside steps",469,34,0,0,,403,90.0,6.6
 J390,,,N14,1,1,49x100x76,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 J391,S2ab6a80a,+y +z +x,N14,1,1,58x37x133,partly,"256 mm of edges in corners, slots and beside steps, 117 mm of upright corners",1258,373,0,0,,505,90.0,26.7
-J392,S4ba96d3a,+x +y +z,N14,1,1,61x79x32,partly,"815 mm of edges in corners, slots and beside steps, 220 mm of upright corners, no flat ends for the pads, so only one side",1502,1035,0,0,,308,90.0,62.1
+J392,S39517caa,+x +y +z,N14,1,1,59x79x32,partly,"16 mm of rims of holes in its sides, 806 mm of edges in corners, slots and beside steps, 221 mm of upright corners, no flat ends for the pads, so only one side",1505,1043,0,0,,307,90.0,62.4
 J393,Sedb4a45a,-z +y +x,N14,1,1,23x24x126,partly,"22 mm of edges in corners, slots and beside steps",798,22,0,0,,486,90.0,2.5
 J394,Sacedf89a,+z +x +y,N14,1,1,44x48x38,partly,"88 mm of rims of holes in its sides, 489 mm of edges in corners, slots and beside steps, 168 mm of upright corners, no flat ends for the pads, so only one side",979,744,0,0,,267,90.0,68.4
 J395,S1ba3612a,+x +y +z,N14,1,1,26x58x38,partly,"92 mm of rims of holes in its sides, 54 mm of edges in corners, slots and beside steps, 30 mm of upright corners",745,177,0,0,,506,90.0,21.3

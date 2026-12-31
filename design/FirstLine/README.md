@@ -10,7 +10,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 | Not in this price | The workshop, US$74,562, the first fill of materials, US$1,215, both on the order list, and the work of people |
 | Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 102 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2028-01-20: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
-| Days on the clock | 26.6 in 19 of 20 simulated runs with 4 people, 22.4 without any fault |
+| Days on the clock | 26.9 in 19 of 20 simulated runs with 4 people, 22.4 without any fault |
 | Cables and cabinets | 109 and 98 hours of work, assumed minutes in design/inputs/first_hours.csv |
 
 ## From an empty hall to a running line
