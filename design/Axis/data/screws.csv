@@ -209,12 +209,12 @@ M3,10,1084.5,402.0,2570.0,0 0 1,4.5,Jaw rail + Gripper body
 M3,10,1109.5,402.0,2570.0,0 0 1,4.5,Jaw rail + Gripper body
 M4,25,954.0,395.0,2581.0,1 0 0,4,Jaw screw block + Gripper body
 M4,25,954.0,409.0,2581.0,1 0 0,4,Jaw screw block + Gripper body
-M4,40,1151.0,388.0,2582.0,-1 0 0,0.0,Grip motor plate + Jaw screw bush + Gripper body
-M4,40,1151.0,416.0,2582.0,-1 0 0,0.0,Grip motor plate + Jaw screw bush + Gripper body
-M3,6,1147.0,386.5,2539.5,1 0 0,1,Grip motor plate + Grip motor
-M3,6,1147.0,386.5,2570.5,1 0 0,1,Grip motor plate + Grip motor
-M3,6,1147.0,417.5,2539.5,1 0 0,1,Grip motor plate + Grip motor
-M3,6,1147.0,417.5,2570.5,1 0 0,1,Grip motor plate + Grip motor
+M4,35,1148.5,388.0,2582.0,-1 0 0,0.0,Grip motor plate + Jaw screw bush + Gripper body
+M4,35,1148.5,416.0,2582.0,-1 0 0,0.0,Grip motor plate + Jaw screw bush + Gripper body
+M3,6,1144.5,386.5,2539.5,1 0 0,1,Grip motor plate + Grip motor
+M3,6,1144.5,386.5,2570.5,1 0 0,1,Grip motor plate + Grip motor
+M3,6,1144.5,417.5,2539.5,1 0 0,1,Grip motor plate + Grip motor
+M3,6,1144.5,417.5,2570.5,1 0 0,1,Grip motor plate + Grip motor
 M3,16,1099.85,392.0,2547.0,0 0 1,5,Jaw + Jaw block
 M3,16,1099.85,412.0,2547.0,0 0 1,5,Jaw + Jaw block
 M3,16,1114.85,392.0,2547.0,0 0 1,5,Jaw + Jaw block

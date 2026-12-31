@@ -458,13 +458,13 @@ def gripper(c, s, y):
     i = c.buy('Jaw screw end ring', g, rod('x', y, z, 4.5, XT - 91.7, XT - 91, 2.85), 'retaining ring 6')
     c.hold(i, v, 'snaps into its groove, 0.02 to 0.05 mm of play with shim rings DIN 988')
     bush = c.add('Jaw screw bush', g, box(XT + 78, XT + 82, y - 20, y + 20, 2544, 2586), 'mill', POM, cut=[rod('x', y, z, 4.05, XT + 77, XT + 83)], note='plain bearing')  # fmt: skip
-    q = c.add('Grip motor plate', g, [box(XT + 82, XT + 104, y - 22, y + 22, 2578, 2586), box(XT + 100, XT + 104, y - 22, y + 22, 2534, 2578)], 'mill', AL, cut=[rod('x', y, z, 11.2, XT + 99, XT + 105)])  # fmt: skip
+    q = c.add('Grip motor plate', g, [box(XT + 82, XT + 101.5, y - 22, y + 22, 2578, 2586), box(XT + 97.5, XT + 101.5, y - 22, y + 22, 2534, 2578)], 'mill', AL, cut=[rod('x', y, z, 11.2, XT + 97, XT + 102)])  # fmt: skip
     for d in (-14, 14):
-        c.screw('M4', 40, (XT + 104, y + d, 2582), (-1, 0, 0), [q, bush, b])
-    o = c.motor('Grip motor', g, 'M42P', 'x', (y, z), XT + 104, -1, shaft=14)
+        c.screw('M4', 35, (XT + 101.5, y + d, 2582), (-1, 0, 0), [q, bush, b])
+    o = c.motor('Grip motor', g, 'M42P', 'x', (y, z), XT + 101.5, -1, shaft=11.5)  # its end keeps clear of the tray beside
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
-            c.screw('M3', 6, (XT + 100, y + a, z + d), (1, 0, 0), [q, o], sink=1)
+            c.screw('M3', 6, (XT + 97.5, y + a, z + d), (1, 0, 0), [q, o], sink=1)
     k = c.buy('Grip coupling', g, rod('x', y, z, 7, XT + 83, XT + 99, 4.05), 'coupling small')
     c.hold(k, o, 'clamped')
     for i, (n, d) in enumerate((('Jaw A', 1), ('Jaw B', -1))):

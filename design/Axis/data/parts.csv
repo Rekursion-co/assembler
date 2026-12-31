@@ -145,8 +145,8 @@ no,name,group,make,material,size,kg,usd,note
 144,Jaw screw ring,Gripper,buy,retaining ring 15,1x15.6x15.6,0.0006,0.05,
 145,Jaw screw end ring,Gripper,buy,retaining ring 6,0.7x9x9,0.0001,0.05,
 146,Jaw screw bush,Gripper,mill,POM-C,4x40x42,0.0092,,plain bearing
-147,Grip motor plate,Gripper,mill,EN AW-6082,22x44x52,0.0365,,
-148,Grip motor,Gripper,buy,M42P,40.4x42.3x42.3,0.16,10.2,its shaft cut to 14 mm
+147,Grip motor plate,Gripper,mill,EN AW-6082,19.5x44x52,0.0347,,
+148,Grip motor,Gripper,buy,M42P,37.9x42.3x42.3,0.16,10.2,its shaft cut to 11.5 mm
 149,Grip coupling,Gripper,buy,coupling small,16x14x14,0.02,1.6,
 150,Jaw block,Jaw A,buy,block MGN12C,34.7x27x10,0.034,12,
 151,Jaw,Jaw A,mill,EN AW-6082,34.7x32x60,0.0606,,"with a cast thread, tips anodised hard. The middle between the tips stands 0.2 mm beside the line of the driver"
