@@ -55,7 +55,7 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 8,500 |
+| The cell, with freight and 20 % reserve | 8,700 |
 | Bought units and screws that fall away in one line | 8,580, and 4,250 in the first one |
 | Material for our own units and screws | 1,510, and 940 in the first one |
 | 81 turned parts of the first line that the cell cannot make, from a workshop | 4,830. The price of US$45 for each is a guess |

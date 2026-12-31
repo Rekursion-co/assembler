@@ -2,7 +2,7 @@
 //! cutters change and while the largest blanks are milled? The same checks as for the motor cell.
 
 use super::motorcell::{Cell, shapes, tell};
-use crate::judge::Finding;
+use crate::judge::{Finding, most, none};
 use crate::table::Design;
 
 pub fn run(d: &Design) -> Vec<Finding> {
@@ -10,7 +10,63 @@ pub fn run(d: &Design) -> Vec<Finding> {
 }
 
 fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
-    shapes(&Cell::of(d, "Mill"), d, "millcell", "mill cell", false, limit).0
+    let mut out = shapes(&Cell::of(d, "Mill"), d, "millcell", "mill cell", false, limit).0;
+    out.extend(bin_code(d, limit));
+    out
+}
+
+/// mm in front of the cover of the switch electronics/I1: nearer than 0.4 a crooked tab would touch it, at 1.4 every metal is
+/// seen for certain (metal_switch.distance). And mm around the coil that must hold no other metal, electronics/I1/README.md.
+const SEES: (f64, f64) = (0.4, 1.4);
+const CLEAR: f64 = 8.0;
+
+/// The tab of the chip bin in front of its switch: at the stop, where the bin touches its tube, and as drawn, a little before it.
+/// All other metal has to stay away from both coils.
+fn bin_code(d: &Design, limit: usize) -> Vec<Finding> {
+    let bodies = d.rows("Mill/data/shapes.csv");
+    let kinds = d.rows("Mill/data/parts.csv");
+    let of = |name: &str| bodies.iter().filter(|r| &r["name"] == name && &r["what"] == "add").collect::<Vec<_>>();
+    let low = |name: &str, axis: &str| of(name).iter().map(|r| r.f(axis)).fold(f64::INFINITY, f64::min);
+    let high = |name: &str, axis: &str| of(name).iter().map(|r| r.f(axis)).fold(f64::NEG_INFINITY, f64::max);
+    let drawn = low("Chip bin tab", "y0") - high("Bin code 1", "y1");
+    let stop = drawn - (low("Chip bin", "y0") - high("Chip inlet", "y1"));
+    let middle = (SEES.0 + SEES.1) / 2.0;
+    let off = (drawn - middle).abs().max((stop - middle).abs());
+    let metal = |name: &str| {
+        let r = kinds.iter().find(|r| &r["name"] == name);
+        !name.starts_with("Bin code") && r.is_some_and(|r| &r["make"] != "print")
+    };
+    let mut near = Vec::new();
+    for n in ["Bin code 1", "Bin code 2"] {
+        // the coil lies in the upper end of the tray: 12 mm above the lower end of the part of the board, 7.3 below the top
+        let (x, z) = ((low(n, "x0") + high(n, "x1")) / 2.0, high(n, "z1") - 7.3);
+        let (from, to) = ([x - 8.8, low(n, "y0") - CLEAR, z - 8.8], [x + 8.8, high(n, "y1") + SEES.0, z + 8.8]);
+        for r in bodies.iter().filter(|r| &r["what"] == "add" && metal(&r["name"])) {
+            let (a, b, wide) = ([r.f("x0"), r.f("y0"), r.f("z0")], [r.f("x1"), r.f("y1"), r.f("z1")], r.f("r"));
+            if (0..3).all(|i| a[i].min(b[i]) - wide < to[i] && a[i].max(b[i]) + wide > from[i]) {
+                near.push(format!("{} at {n}", &r["name"]));
+            }
+        }
+    }
+    vec![
+        most(
+            "millcell.bin_code",
+            "Tab of the chip bin, how far from the middle of what its switch sees",
+            off,
+            "mm",
+            (SEES.1 - SEES.0) / 2.0,
+        )
+        .worst(format!("{stop:.1} mm in front of the cover when the bin touches its tube, {drawn:.1} just before"))
+        .basis("electronics/I1: every metal is seen up to 1.4 mm"),
+        none(
+            "millcell.bin_code_clear",
+            "Metal beside the tab that a switch of the chip bin could see",
+            "bodies",
+            &near,
+            limit,
+        )
+        .basis("8 mm behind the coil, electronics/I1/README.md"),
+    ]
 }
 
 /// Stiffness, vibrations and safe depths, for people who change the design.

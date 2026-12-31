@@ -19,7 +19,7 @@ script,src/cellsolid.py,7eeaa194764aedef7bb9019e7030985e
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
 script,src/sheets.py,9c3217467b9b3a89e5f5c363aaecf63f
 script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
-script,src/cutlist.py,faed95207d97e71d395e56017b9ab827
+script,src/cutlist.py,3b550c15fa4a7afa8382e6d4a14581d5
 script,src/inspection.py,b8bf9e4799d9b703bc8d5c3e4eb3d2f9
 script,src/fixings.py,e47b0977841a112ec6068764b59d77eb
 script,src/release.py,29d4df02f679310454140a94970dc701
@@ -35,7 +35,7 @@ made,LongMill/build/sequence.csv,29b8919d454be2abc0740d40452e2552
 made,LongMill/build/README.md,28ecef0fc495904f717c9ac46b8ad813
 table,inputs/cell_fixings.csv,6491b202a57b398f9dad46a6639edb9e
 table,inputs/cell_sizes.csv,0183f2abb1958c205d7513a90934532f
-table,inputs/cell_welds.csv,32fcc0e06400326db9d86d4259d8dede
+table,inputs/cell_welds.csv,1d554f3bd7cbb82132b3e5cda914b596
 table,inputs/cell_questions.csv,fb04b343228dd1f0d805b6af54fb2e3e
 table,inputs/cell_order.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5
 table,inputs/cell_limits.csv,4f53cda18c2baa0c0354bb5f9a3ecbe5

@@ -1131,7 +1131,7 @@ def supply(c, bed):
     c.through(ft, 'M8', 'z', [(4945, 2675), (5129, 2675)], -1, 7)
     c.hold(ft, 'floor', 'two anchors M8')
     c.hold(rk, ft, 'welded')
-    sh = c.add('Chip rack shelf', g, box(4916, 5158, 2706, 2944, 30, 36), 'sheet', ST)
+    sh = c.add('Chip rack shelf', g, box(4916, 5158, 2706, 2944, 34, 40), 'sheet', ST)
     c.hold(sh, rk, 'welded')
     c.hold(b, sh, 'slides on it')
     i = c.add('Chip inlet', g, rod('y', xi, zi, 19, 2650, 2706.5, 17.5), 'turn', ST, note='tube 38 x 1.5 for the hose. The bin only touches it')  # fmt: skip
@@ -1358,6 +1358,34 @@ def housing_joints(c):
             c.screw('M3', 8, (xs, 2953, z), (0, -1, 0), [f'{H}back {low}', q])
 
 
+def bin_code(c):
+    """Two bins, one for each metal, so that aluminium and steel dust never meet (finding F112). A tab on the bin stands in one of two windows of the rack, in front of one of
+    two metal switches of our own, electronics/I1. Two pads on the hatch press the bin against the tube. There the tab stands 0.8 mm in
+    front of the cover, drawn, 0.5 mm before the tube, it is 1.3: the switch sees it from 0.4 to 1.4 mm. verify looks at it, millcell.bin_code. Last of all parts, so that no other one got a new number."""
+    g, tab, z = 'base', 2697, 300
+    lower = tab - 1.6  # the lower side of the board. 0.3 mm of cover lie on it
+    low = lower - 10.7  # the outer face of the holder
+    places = ((4990, 'aluminium'), (5060, 'steel'))
+    c.names['Chip rack']['cut'] += [box(x - 23, x + 23, 2699, 2707, z - 23, z + 23) for x, _ in places]
+    # bar, legs and the two posts beside each cable, sizes of the tongue from electronics/tools_coil/parts.py
+    k = c.add('Bin code holder', g, [box(4966, 5084, low, lower - 7.2, z - 49.2, z - 37.2), box(4966, 4979, lower - 7.2, 2700, z - 49.2, z - 37.2), box(5071, 5084, lower - 7.2, 2700, z - 49.2, z - 37.2),
+              *(box(x + a, x + a + 5.6, lower - 7.2, lower - 2.2, z - 49.2, z - 37.2) for x, _ in places for a in (-8.8, 3.2))], 'print', 'PETG',
+              cut=[rod('y', x + a, z - 45.7, 1.05, low + 0.7, lower - 2) for x, _ in places for a in (-5, 5)] + [rod('y', x, z - 43.2, 4.5, low - 0.1, 2686) for x in (4972.5, 5077.5)], note='carries both switches. Its small holes of 2.1 mm are for screws M2.5, which cut their own thread')  # fmt: skip
+    for x in (4972.5, 5077.5):
+        c.screw('M4', 20, (x, 2686, z - 43.2), (0, 1, 0), [k, 'Chip rack'])
+    for i, (x, metal) in enumerate(places):
+        n = c.buy(f'Bin code {i + 1}', g, [box(x - 8.8, x + 8.8, lower - 2.2, lower + 0.3, z - 49.2, z - 37.2), box(x - 8.8, x + 8.8, lower - 4.5, lower + 0.3, z - 37.2, z + 7.3)], 'metal switch I1',
+                  note=f'on while the bin for {metal} stands in. Its coil lies behind the middle of the window, its cable leaves downwards')  # fmt: skip
+        c.hold(n, k, 'two countersunk M2.5 x 10 through its tongue cut their own thread M2.5, one cable tie')
+    x = places[0][0]
+    q = c.add('Chip bin tab', g, [box(x - 15, x + 15, tab, tab + 1.5, z - 10, z + 10), box(x - 15, x + 15, tab + 1.5, 2705.5, z - 10, z - 8.5), box(x - 15, x + 15, tab + 1.5, 2705.5, z + 8.5, z + 10),
+              box(x - 15, x + 15, 2705.5, 2707, z - 20, z - 8.5), box(x - 15, x + 15, 2705.5, 2707, z + 8.5, z + 20)], 'sheet', ST, note='folded from 1.5 mm. Drawn on the bin for aluminium. The bin for steel has it 70 mm further to the right. Make two')  # fmt: skip
+    c.hold(q, 'Chip bin', 'spot welded')
+    for x in (4987, 5087):  # as far to the left as to the right of the tube, so that the bin does not turn
+        q = c.buy('Chip hatch pad', g, box(x - 15, x + 15, 2940, 2954, z - 12.5, z + 12.5), 'foam strip 25x20', note='30 mm of the strip, 20 high and pressed to 14 when the hatch is shut: it holds the bin at the tube')  # fmt: skip
+        c.hold(q, 'Chip hatch', 'glued')
+
+
 def build():
     c = Cell()
     bed, beam = base(c)
@@ -1385,6 +1413,7 @@ def build():
     housing_joints(c)
     bed_inserts(c)
     c.cabinet_rest('Cabinet', 'base', FOLDED, 1, (2300, 2773))
+    bin_code(c)
     return c
 
 
