@@ -150,7 +150,9 @@ def fan(kind, rpm, m3h):
     return 0.17 * 0.6 * tip**2 * max(0.0, 1 - (phi / 0.20) ** 1.5)
 
 
-DUST, CLEAN = 18.0, 12.0  # Pa at 1 m/s through a mat of G3 with half its dust, and new. Assumptions
+CLEAN = 35 / 1.5  # Pa at 1 m/s through a new mat of G3: its shop gives 35 Pa and 1.5 m/s, own_bought.csv
+FULL = 36.0  # the same when it has to be cleaned, chosen here. src/cabinetwarm.py says what the cabinets make of it
+DUST = (CLEAN + FULL) / 2  # with half that dust
 BEND = 3.2  # loss of the way between two slats, in and out and twice round a corner, in dynamic pressures. Assumption
 
 
@@ -222,7 +224,7 @@ def given():
     g['grip_time'] = turns / (2400 / 60) + 0.05
     C, D = h.FAN['M36C']['rpm'], h.FAN['M36D']['rpm']
     g['cabinet_flow'], g['mill_flow'] = flows('M36C', C, *way('M36C')), flows('M36D', D, *way('M36D'))
-    g['cabinet_dust'], g['mill_dust'] = flows('M36C', C, *way('M36C'), dust=2 * DUST), flows('M36D', D, *way('M36D'), dust=2 * DUST)  # fmt: skip
+    g['cabinet_dust'], g['mill_dust'] = flows('M36C', C, *way('M36C'), dust=FULL), flows('M36D', D, *way('M36D'), dust=FULL)  # fmt: skip
     g['bought_vent'] = g['cabinet_flow'] / flows('M36C', C, *way('M36C', vent=False), more=lambda q: ef118(q) * DUST / CLEAN)
     g['cabinet_torque'], g['mill_torque'] = drives('M36C', g['cabinet_flow']), drives('M36D', g['mill_flow'])
     g['vent_loss'] = filter_loss(42, h.GRILLE['V120']['mat'][0] * h.GRILLE['V120']['mat'][1], 1, [(BEND, h.between('V120'))], CLEAN)

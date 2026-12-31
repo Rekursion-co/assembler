@@ -288,12 +288,14 @@ def openings(cabinet):
     return out
 
 
+FLOW = {'M36D': 48}  # m3/h of a fan that gives less than FAN_M3H with half the dust in its mats, src/ownduty.py
 OWN_FAN, OWN_FILTER = 'own fan {}', 'own exhaust filter {}'  # their names in inputs/cell_prices.csv
 
 
 def heat(loss, shelf, fans):
-    """Air inside at full work: loss in W, outer walls 5.5 W/m2K, fans of FAN_M3H. Same rule as cabinets.py."""
+    """Air inside at full work: loss in W, outer walls 5.5 W/m2K, fans of FAN_M3H or FLOW."""
     b, h, t = shelf.width / 1000 + 0.05, shelf.height / 1000 + 0.05, max(shelf.depth / 1000, 0.1)
     wall = 5.5 * (b * h + 2 * h * t + b * t)
-    air = fans * FAN_M3H * 0.34  # Wh/m3K
-    return dict(cabinet=shelf.name, loss_W=round(loss), walls_W_K=round(wall, 1), fans=fans, air_m3_h=fans * FAN_M3H, inside_C=round(ROOM_C + loss / (wall + air), 1), limit_C=INSIDE_C)  # fmt: skip
+    one = FLOW.get((air(shelf.name) or [''])[0], FAN_M3H)
+    way = fans * one * 0.34  # Wh/m3K
+    return dict(cabinet=shelf.name, loss_W=round(loss), walls_W_K=round(wall, 1), fans=fans, air_m3_h=fans * one, inside_C=round(ROOM_C + loss / (wall + way), 1), limit_C=INSIDE_C)  # fmt: skip
