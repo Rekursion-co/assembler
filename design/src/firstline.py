@@ -99,7 +99,7 @@ def earlier(R, G, pre, D, clock):
             continue
         g = r['group']
         c = g[5:] if g.startswith('cell ') else ''
-        need = start['Small motors'] if first_order.late(r) and 'Small motors' in start else start[c + (' parts' if r['how'] in ('list', 'made here') else ' build')] if c else start['Line motors'] if g == 'own motors' else start['Units'] if g == 'own units' else start['Boards'] if g in ('own boards', 'bench N22') else start['W1'] if g == 'workshop-buy' else None  # fmt: skip
+        need = start['Small motors'] if first_order.late(r) and 'Small motors' in start else start[c + (' parts' if r['how'] in ('list', 'made here') else ' build')] if c else start['Motor parts'] if g == 'own motors' else start['Units'] if g == 'own units' else start['Boards'] if g in ('own boards', 'bench N22') else start['W1'] if g == 'workshop-buy' else None  # fmt: skip
         wait = goods_in
         early = next((t for k, t in EARLY.items() if r['item'].startswith(k)), None)
         if early:
@@ -258,7 +258,10 @@ def late_one(X, fact):
     out = []
     for q in table('inputs/first_late.csv'):
         r = next(r for r in X['order.csv'] if r['item'] == q['item'])
-        s = next(r for r in X['Plan/before.csv'] if r['task'] == 'Small motors')
+        s = next((r for r in X['Plan/before.csv'] if r['task'] == 'Small motors'), None)
+        if not s:
+            out.append(f"- **One part comes late, and nothing waits for it.** The maker of the {q['item']} needs 36 weeks, so it comes on {r['there_on']}. The {q['stand_in']} has the same body and stands in for it. It is too coarse only for the small motors ({', '.join(q['kinds'].split())}), and the first line buys those.")  # fmt: skip
+            continue
         gain = '' if fact['stock'] >= fact['first'] else f" If a shop has it in stock, the clock starts on {fact['stock']}: ask on the first day."
         out.append(f"- **One part comes late.** The maker of the {q['item']} needs 36 weeks, so it comes on {r['there_on']}. The {q['stand_in']} has the same body and stands in for it. Only the small motors ({', '.join(q['kinds'].split())}) wait: {s['start']} to {s['end']}.{gain} Nobody has asked a shop yet.")  # fmt: skip
     return out

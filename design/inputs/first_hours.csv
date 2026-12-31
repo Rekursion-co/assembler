@@ -10,6 +10,7 @@ heavy,2,times,assumption: a part of a cell takes twice as long as the mean mille
 spindle_h,20,h,"assumption: put the spindle of the mill cell together, run it in the box and measure it, trial P20"
 turn_min,45,min,"assumption: one turned part on the bench lathe, with setting and measuring"
 clip_h,0.6,h,"assumption: one tool clip of the mill cell on a used mill, both sides and three measurements"
+bed_h,16,h,"assumption: mould, inserts, five mixes, turning over and the check of the bed of the mill cell, two people"
 clip_first_h,3,h,"assumption: program, soft jaws and the first good one of these clips"
 groove_min,1.5,min,"assumption: one groove of 472 mm in a pallet with a saw blade of 2.1 mm on an arbor, on a used mill"
 thread_min,0.5,min,"assumption: one thread, hole with a head or pocket on a used mill, all tools counted"

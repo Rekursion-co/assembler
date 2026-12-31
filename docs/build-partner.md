@@ -113,7 +113,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F201 | Bearings of screws and shafts were held only in words | partner | bought screws with ends from the maker |
 | F220 | The used mill that the mill cell saves does not cover its price | owner | the third used mill and no mill cell |
 | F226 | The board loader N18 cannot hand a board to N16, N08 or N09 | owner | the line runs from the aisle without N18 |
-| F281 | The maker of a load cell in the motor cell needs 36 weeks | buyer | only 42 small motors wait and the rest of the line goes on |
+| F281 | The maker of a load cell in the motor cell needs 36 weeks | buyer | nothing of the first line waits: the small motors are bought |
 
 ### Gate B: before the parts of a cell are ordered
 

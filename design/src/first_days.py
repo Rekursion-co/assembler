@@ -391,6 +391,8 @@ def before(P, B, T, G, R, info, held=()):
         put(c + ' parts', f'Make the parts of the cell {c}: {len(made)} pieces' + out_, 'machinist', 2, hrs * 2 / min(h['mills'], 3) + len(made) * 5 / 60 + len(turned) * h['turn_min'] / 60, [last_part], lambda r, c=c: r['group'] == f'cell {c}' and r['how'] in ('list', 'made here'), book=f'{c}/data/parts.csv')  # fmt: skip
         last_part = c + ' parts'
         if c == 'Mill':
+            cure = next(f(r['value']) for r in table('Mill/bed/inputs.csv') if r['name'] == 'load_days')
+            put('Mill bed', f'Cast the bed of the mill cell upside down on the granite plate and leave it alone: no load for {say(cure)} days', 'assembler', 2, h['bed_h'], [last_part], lambda r: r['group'] == 'cell Mill' and re.search('mould for the bed|mineral casting', r['item']), days=cure + 1, proof='a feeler gauge of 0.02 mm does not go below a rail seat', book='Mill/bed/README.md Mill/bed/casting.pdf Mill/bed/inserts.csv')  # fmt: skip
             n, hours_ = pallet_hours(h)
             put('Pallets', f"Make the pallets of the mill cell: {n['pallets']} pallets and {n['bars with clamps']} bars", 'machinist', 1, hours_, [last_part], book='Mill/pallet/build/cut_list.csv Mill/pallet/build/patterns.csv')  # fmt: skip
             clips = sum(int(r['pieces']) for r in table('Mill/clip/inputs/make.csv') if r['part'] == 'Tool clip') - 1
@@ -413,7 +415,7 @@ def before(P, B, T, G, R, info, held=()):
         if c == 'Gauge':
             need.append('Lathe proof')
         if c == 'Mill':
-            need.append('Clips')  # the cell cannot make them itself: no disc holds a tool before
+            need += ['Clips', 'Mill bed']  # the cell cannot make its clips itself: no disc holds a tool before
         put(c + ' build', f'Put the cell {c} together: {len(L)} parts, {ax} axes', 'assembler', 2, len(L) * fit / 60 + ax * h['axis_h'], need, lambda r, c=c: r['group'] == f'cell {c}', book=f'{c}/data/parts.csv {c}/data/screws.csv {c}/data/held.csv')  # fmt: skip
         put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, cell_wires(c, ax), [c + ' build'] + ['Cabinet cells'] * there('Electrical/Cells/layout.csv'), lambda r, c=c: r['group'] == 'wiring of the cells' and r['who'] in (c + ' cell', 'all four cells'), book='./Electrical/cells.csv')  # fmt: skip
         put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'] + ['Guard', 'Cabinet power'] * (c == 'Motors') + ['Pallets', 'Spindle'] * (c == 'Mill'), proof=proofs[c], book='../planning/trials.csv')  # fmt: skip

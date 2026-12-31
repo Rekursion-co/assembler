@@ -378,7 +378,7 @@ def motors(B):
     for r in table(M + 'inputs/replaces.csv'):
         kind, mk, pl = r['kind'], r['made'], r['price_line']
         if kind in skip:
-            if kind in ('mill cell', 'lathe cell', 'gauge cell'):
+            if kind in ('mill cell', 'lathe cell', 'gauge cell') and r['first_line'] != 'buy':
                 cellneed[mk] += f(r['pieces'])
             continue
         n = f(r['pieces'])
@@ -427,14 +427,14 @@ def motors(B):
     count = C.Counter()
     for (mk, kind, pl), n in need.items():
         count[mk] += n
-    S = {k: sum(n * good * of(mk)[j] for mk, n in count.items()) for j, k in enumerate(('strip', 'wire'))}
-    T = {k: sum(n * good * of(mk)[j] for mk, n in cellneed.items()) for j, k in enumerate(('strip', 'wire'))}
-    who = ', '.join(f'{say(n)} x {mk}' for mk, n in count.items())
+    every = count + cellneed  # the motor cell makes those of the other cells too, so their parts come with the same lines
+    S = {k: sum(n * good * of(mk)[j] for mk, n in every.items()) for j, k in enumerate(('strip', 'wire'))}
+    who = ', '.join(f'{say(n)} x {mk}' for mk, n in every.items())
     text = dict(strip=('steel strip with bonding varnish, 0.35 mm', '72 mm wide'), wire=('enamelled copper wire', '0.17 to 0.8 mm, amounts by size in design/Motors/inputs'))  # fmt: skip
     src = {r['item']: r['source'] for r in table(M + 'inputs/material.csv')}
     for k, kg in S.items():
-        B.add('motors', kg, usd[k], CELL, who=f'motor cell: {who}, with {pc["scrap"]:.0%} waste', group='own motors', item=text[k][0], unit='kg', what=text[k][1], how='list', file='Motors/inputs/material.csv Motors/inputs/step_motors.csv Motors/inputs/magnet_motors.csv', source=link(src[k]), specification=src[k], price_is='similar', note=f'{T[k]:.1f} kg more for the motors of the other cells: that money stands in their lines')  # fmt: skip
-    for n, usd_, k in ownmotors.order(count, good):  # every part with its number or its sheet
+        B.add('motors', kg, usd[k], CELL, who=f'motor cell: {who}, with {pc["scrap"]:.0%} waste', group='own motors', item=text[k][0], unit='kg', what=text[k][1], how='list', file='Motors/inputs/material.csv Motors/inputs/step_motors.csv Motors/inputs/magnet_motors.csv', source=link(src[k]), specification=src[k], price_is='similar', note='for the motors of the line and of the other cells')  # fmt: skip
+    for n, usd_, k in ownmotors.order(every, good):  # every part with its number or its sheet
         B.add('motors', n, usd_, CELL, **(k | dict(who=f"motor cell: {k['who']}", group='own motors')))
     # the cell itself
     st = {r['motor']: r for r in table(M + 'inputs/starters.csv')}
@@ -486,9 +486,31 @@ def cell_line(B, step, cell, item, n, usd, R, pr):
     q = pr.get(item) or next((r for r in pr.values() if f(r['usd']) == usd and usd), {})
     name = q.get('item', item) or item
     own = q.get('how') == 'made' and item in ('M42', 'M42B', 'M42P', 'M57', 'M57B', 'M20', 'M36', 'M36P', 'M36F', 'M60S', 'M60F', 'A15')  # fmt: skip
+    if own and any(r['made'] == item and r['kind'] == f'{cell.lower()} cell' and r['first_line'] != 'buy' for r in table('Motors/inputs/replaces.csv')):  # fmt: skip
+        return  # motors() orders its parts, one line for each
     who = ', '.join(dict.fromkeys(re.sub(r' \d+$', '', r['name']) for r in R))
     text = q.get('source', '')
     B.add(step, n, usd, CELL, who=f'{cell} cell: {who}'[:400], group=f'cell {cell}', item=f'material for our own motor {item}' if own else name, what=R[0]['note'] if len(R) == 1 else '', how='made here' if own else 'shop', specification=text or f"part {R[0]['no']} of design/{cell}/data/parts.csv, {R[0]['size']} mm", file='Motors/inputs/motor_parts.csv' if own else '', source=link(text), price_is=q.get('how', 'guess'), note='made by the motor cell, so that cell comes first' if own else '')  # fmt: skip
+
+
+SELLER = (('filament dealer', 'PETG|ASA'), ('plastics dealer', 'POM|PTFE|GPO|polyurethane|polycarbonate'), ('timber dealer', 'plywood'))
+
+
+def dealer(material):
+    """The kind of dealer that has this material."""
+    return next((who for who, words in SELLER if re.match(words, material)), 'metal merchant')
+
+
+def casting(B, step, cell, kg, p, file):
+    """Nobody sells mineral casting: it is mixed here from resin and sand, at the share and the prices that inputs/cell_metal.csv names."""
+    share = next(f(r['value']) for r in table('Mill/bed/inputs.csv') if r['name'] == 'resin_share')
+    eur = {'resin': f(re.search(r'resin at EUR ([\d.]+) per kg', p['source'])[1]), 'sand': f(re.search(r'EUR ([\d.]+) with tax for 25 kg', p['source'])[1]) / 25}  # fmt: skip
+    k = f(p['usd_per_kg']) / (share * eur['resin'] + (1 - share) * eur['sand'])
+    for name, part, who, text in (
+        ('epoxy resin with its hardener, for mineral casting', share, 'resin dealer', 'floor resin without solvent, two parts, at least 30 minutes to work with a mix of 25 kg. Send its sheet with the quote'),
+        ('dry quartz sand 0.7 to 1.2 mm, for mineral casting', 1 - share, 'building material dealer', 'washed and dried in a kiln, in bags of 25 kg'),
+    ):  # fmt: skip
+        B.add(step, kg * part, k * eur['resin' if part == share else 'sand'], CELL, who=f'{cell} cell', group=f'cell {cell}', item=name, unit='kg', what=f'{part:.0%} of the mix by mass', how='list', maker=who, part_number=name.split(',')[0], specification=text, file=file, note=p['source'], price_is=p['price_is'])  # fmt: skip
 
 
 def stock(B, step, cell):
@@ -500,7 +522,10 @@ def stock(B, step, cell):
         done[r['material']] += f(r['finished_kg'])
     for m, n in kg.items():
         p = next(p for p in P if m.startswith(p['material']))
-        B.add(step, n, f(p['usd_per_kg']), CELL, who=f'{cell} cell: {say(done[m])} kg of finished parts', group=f'cell {cell}', item=f'{m}, stock', unit='kg', what='blanks and flat pieces as the cut list names them', how='list', part_number=m, specification=p['source'], file=file, source=link(p['source']), price_is=p['price_is'])  # fmt: skip
+        if m == 'mineral casting':
+            casting(B, step, cell, n, p, file + (' Mill/bed/README.md' if cell == 'Mill' else ''))
+            continue
+        B.add(step, n, f(p['usd_per_kg']), CELL, who=f'{cell} cell: {say(done[m])} kg of finished parts', group=f'cell {cell}', item=f'{m}, stock', maker='' if dealer(m) == 'metal merchant' else dealer(m), unit='kg', what='blanks and flat pieces as the cut list names them', how='list', part_number=m, specification=p['source'], file=file, source=link(p['source']), price_is=p['price_is'])  # fmt: skip
     for r in table('inputs/cell_outside.csv'):
         if r['cell'] == cell:
             maker = 'any sheet metal shop' if 'folding' in r['work'] else 'any shop that grinds shafts'
@@ -605,6 +630,24 @@ def savings(k):
 val = lambda t, k: f(t[k]['value'])
 
 
+def bench_metal(B, priced):
+    """Plate and bar of the bench N22, one line for each section. The money is that of its price list, shared by weight and grade."""
+    G = C.OrderedDict()
+    for r in table('Modules/N22/parts.csv'):
+        G.setdefault(r['material'], []).append(r)
+    usd = {r['name']: f(r['USD']) for r in priced}
+    for m, R in G.items():
+        money = sum(usd.pop(r['name']) for r in R if r['name'] in usd)
+        kg = sum(f(r['kg_each']) * f(r['quantity']) for r in R) * 1.25
+        if money:
+            B.add('sensors', round(kg, 3), money / round(kg, 3), RES, who='calibrating bench N22', group='bench N22', item=f'{m}, for the bench N22', unit='kg', what=f"{say(sum(f(r['quantity']) for r in R))} parts made here", how='list', maker=dealer(m), part_number=m, file='Modules/N22/parts.csv Modules/N22/drawings.pdf', specification='sizes in the parts list, 25 % more for the saw', price_is='similar')  # fmt: skip
+    screws = next(r for r in priced if r['name'] == 'screws')
+    usd.pop('screws')
+    B.add('sensors', f(screws['quantity']), f(screws['each_USD']), RES, who='calibrating bench N22', group='bench N22', item='screws of the bench N22', how='list', maker='any to this standard', part_number='ISO 4762 and ISO 10642, 8.8', file='Modules/N22/joints.csv', specification='sizes and pieces in the list of the joints', price_is='similar')  # fmt: skip
+    if usd:
+        raise SystemExit(f'first_order: no part of the bench N22 is called {sorted(usd)[:3]}')
+
+
 def rail_boards(B):
     """The board R1 on each rail in place of bought modules."""
     P, S = B.P, savings('R1')
@@ -635,7 +678,7 @@ def rail_boards(B):
         w = [r['rail'] for r in here if r['variant'] == v]
         if w:
             B.add('R1', len(w), val(S, f'board.{v}.assembled_USD'), READY, who=names(C.Counter(owner(x) for x in w)), group='own boards', item=f'rail board R1-{v}', what=t, how='board', maker='any board maker, files here', part_number=f'R1-{v}', specification='bare board, parts and assembly in one order', file='../electronics/R1/parts.csv ../electronics/R1/made', source=S['board.bare_USD']['source'], seen='page', price_is='similar')  # fmt: skip
-    B.add('R1', len(here) / len(rails), val(S, 'r1.cable_USD'), READY, who=f'{len(here)} of {len(rails)} rail boards', group='own boards', item='crimped terminals and plugs for the boards R1', unit='sets', what=S['r1.cable_USD']['what'] + ' in a full set', how='list', file='../electronics/R1/parts.csv', specification='numbers in the parts list', price_is='similar')  # fmt: skip
+    B.add('R1', len(here) / len(rails), val(S, 'r1.cable_USD'), READY, who=f'{len(here)} of {len(rails)} rail boards', group='own boards', item='crimped terminals and plugs for the boards R1', unit='sets', what=S['r1.cable_USD']['what'] + ' in a full set', how='list', maker='see list', file='../electronics/R1/parts.csv', specification='numbers in the parts list', price_is='similar')  # fmt: skip
     B.add('R1', 1, val(S, 'r1.other_USD'), READY, who='all rail boards', group='own boards', item='relay for the oven fan, spacers and screws of the boards R1', unit='set', how='list', maker='see list', file='../electronics/R1/parts.csv', specification='numbers in the parts list', price_is='similar')  # fmt: skip
 
 
@@ -699,7 +742,7 @@ def sensors(B):
     more_ = {r['name']: r for r in table('Modules/N22/purchased.csv')}
     known = {l['name']: i for i, l in reversed(list(enumerate(L)))}
     kg = [r for r in table('Modules/N22/price.csv') if r['group'] == 'material']
-    B.add('sensors', 1, sum(f(r['USD']) for r in kg), RES, who='calibrating bench N22', group='bench N22', item='plate and bar of the bench N22', unit='lot', what=f'{len(kg)} parts made here', how='list', maker='metal merchant', file='Modules/N22/parts.csv', specification='grades and sizes in the parts list, saw cuts with 25 % more', price_is='similar')  # fmt: skip
+    bench_metal(B, kg)
     for r in table('Modules/N22/price.csv'):
         if r['group'] != 'bought':
             continue
@@ -1167,7 +1210,8 @@ def complete(r):
         loose = r['open'].startswith('any shop')
         r['how'] = 'ask' if r['open'].startswith(ASK) else 'made here' if here else 'with another line' if other else 'by need' if loose else 'catalogue' if r['source'] and r['part_number'] else 'ask'  # fmt: skip
         if here:
-            r['file'] = r['file'] or f"{r['group'][5:]}/data/parts.csv"
+            own = re.search(r'sheet in design/(\S+/build)', r['open'])  # a set of sheets of its own, with its cut list
+            r['file'] = f'{own[1]}/cut_list.csv {own[1]}/drawings.pdf' if own else r['file'] or f"{r['group'][5:]}/data/parts.csv"  # fmt: skip
         r['open'] = r['open'] or ('' if r['part_number'] else 'the page shows no number: compare the text')
         r['maker'] = r['maker'] or site(r['source']) or 'ask'
         r['seen'] = r['seen'] or ('page' if r['source'] else '')
@@ -1180,7 +1224,7 @@ def complete(r):
         r['maker'] = 'parts for our own motors'
         r['how'] = 'list'
     if r['how'] == 'made here' and r['maker'] == 'ask':
-        r['maker'] = 'any board maker' if 'board' in r['item'] else 'metal merchant'  # who sells what it is made of
+        r['maker'] = 'any board maker' if 'board' in r['item'] else 'plastics dealer' if 'POM' in r['open'] else 'metal merchant'  # who sells what it is made of  # fmt: skip
     if r.get('swap'):
         r['part_number'] = r['part_number'] or r['item']
         r['file'] = '../planning/swaps.csv'

@@ -95,13 +95,16 @@ Gauge,shim ring 3x6x0.5,DIN 988 3x6x0.5,,,
 Gauge,slip ring 12 wires,1195,,https://www.adafruit.com/product/1195,measure it before the bore of the wrist shaft is turned
 Gauge,spring contact,P75-E2,,,
 Gauge,star of the probe,,,,"cut or etched from electronics/C1/gauge/parts/star.dxf, spring steel 1.4310 of 0.2 mm"
-Gauge,strip of the probe,,,,"electronics/C1/gauge/parts/strip.dxf, out of the sheet of the star"
+Gauge,strip of the probe,,,,"with the star of the probe, cut out of the same sheet: electronics/C1/gauge/parts/strip.dxf"
 Gauge,stylus M2 with a ball of 2 mm,A-5000-3603,,,
 Gauge,terminal rail,rail 35 x 7.5 of IEC 60715,,,120 mm of it
 Gauge,"tin solder, 50 g",,,,any shop: free of lead
 Gauge,washer M5,ISO 7089 M5,,,
 Gauge,worm of the set,SW1-R1,,,in the price of the worm set
 Gauge,worm set 40:1,BG1-40R1 + SW1-R1,,,
+Gauge,card C1,,,,"with the line input board, in its price"
+Gauge,valve 24 V 5 mm hose,,,,with the wiring of the cells: line valve 24 V 5 mm hose
+Gauge,acceleration sensor on a board,,,,with the wiring of the cells: line acceleration sensor on a board
 Lathe,ball screw 1204,BS1204-L400,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
 Lathe,ball screw 1610,product/984,,,"ends turned to our sheet, send its page with the order: the standard ends are too long"
 Lathe,bearing 6001,6001 2RS,,,
@@ -181,6 +184,10 @@ Lathe,washer M6,ISO 7089 M6,,,
 Lathe,wave spring 32,,,,any shop: for a bearing 6002
 Lathe,worm of the set,SW1-R1,,,in the price of the worm set
 Lathe,worm set 40:1,BG1-40R1 + SW1-R1,,,
+Lathe,coded magnetic switch,,,,with the wiring of the cells: line coded magnetic switch 2 NC
+Lathe,valve 24 V 5 mm hose,,,,with the wiring of the cells: line valve 24 V 5 mm hose
+Lathe,pressure switch G1/4,,,,with the wiring of the cells: line pressure switch 0 to 10 bar with contact
+Lathe,guard lock body,,,,"with the hatch with lock, in its price"
 Mill,O-ring 20 x 2.5,ISO 3601 20x2.5 NBR 70,,,
 Mill,O-ring 60 x 3.5,ISO 3601 60x3.5 NBR 70,,,
 Mill,O-ring 64 x 2.5,ISO 3601 64x2.5 NBR 70,,,
@@ -236,7 +243,7 @@ Mill,nut M16,ISO 4032 M16,,,
 Mill,hard washer M16,ISO 7089 M16 300 HV,,,
 Mill,anchor screws M6x40 in the bed,DIN 933 M6x40,,,
 Mill,oil mist unit,8401-0199,,,has no valve: 10 ml an hour to be tested
-Mill,pallets,,,,"made here from plate, sizes in design/Mill/data/pallet.csv"
+Mill,pallets,,,,made here from plate: sheet in design/Mill/pallet/build
 Mill,pin screws of the bars,ISO 4028 M6x12 45H,,,boxes of 100 or 500
 Mill,planetary gearbox 10:1,TQMG17,,,the link shows the type with 15 arc minutes: ask for the one with 30
 Mill,pulley GT3 24,product/171,,,HTD 3M
@@ -271,6 +278,12 @@ Mill,wire ring 12 mm,,,,any shop
 Mill,worm of the set,CALH,,,in the price of the worm set
 Mill,worm set 30:1,CALG,,,
 Mill,worm set 40:1,CALG,,,
+Mill,valve 3/2 G1/4 24 V,,,,with the wiring of the cells: line valve 3/2 G1/4 24 V
+Mill,pressure switch G1/4,,,,with the wiring of the cells: line pressure switch 0 to 10 bar with contact
+Mill,PT1000 4x30,,,,with the wiring of the cells: line PT1000 with transmitter 4 to 20 mA
+Mill,S275,,,,with the hinge of the hatch: its other leaf
+Mill,guard lock body,,,,"with the hatch with lock, in its price"
+Mill,receiver of the infrared touch probe,,,,"with the touch probe, cutter P, in its price"
 Motors,air branch,,,,any shop: tee and ball valve G1/4 for 8 bar
 Motors,air dryer and valve set,41103 + GCYE-BFR-2000 + 4V210-08,,,the dryer is for 8.6 bar only
 Motors,air pump head,,,,"ask: Please quote the head of an oil-free piston compressor without its motor, two stages if possible: how many litres a minute does it deliver at 8 bar, at which speed, and how much torque does it need at the shaft? Shaft diameter, outside sizes, weight, noise and price?"
@@ -363,3 +376,8 @@ Motors,wide washer M6,ISO 7093 M6,,,18 x 6.4 x 1.6
 Motors,wire brake,,,,"ask: Please quote one micro powder brake 0.5 Nm, 24 V DC, with one shaft. Is the listed price for the 0.5 Nm size? Please send its data sheet: rated current, coil resistance, torque without current (at most 0.02 Nm), diameter and length of the shaft (we need at least 15 mm), size of the body and of its holes, and heat of the slip it may take for ever (at least 10 W)."
 Motors,wire guide pulley,,,,"ask: Please quote ten ceramic wire guide pulleys (99 % aluminium oxide), 16 mm outside, about 6 mm wide, for enamelled wire of 0.17 to 0.8 mm, with a ball bearing. Do you sell ten pieces?"
 Motors,wire spool,,,,with: the line of the wire
+Motors,inductive sensor M8,,,,with the wiring of the cells: line inductive sensor PR08-2DP
+Motors,coded magnetic switch,,,,with the wiring of the cells: line coded magnetic switch 2 NC
+Motors,coded magnet,,,,with the coded magnetic switch: the magnet lies in its box
+Motors,resistors of the leak test,,,,with the wiring of the cells: line resistors of the leak test
+Motors,pressure switch G1/4,,,,with the wiring of the cells: line pressure switch 0 to 10 bar with contact
