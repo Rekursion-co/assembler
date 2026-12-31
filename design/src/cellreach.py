@@ -244,7 +244,9 @@ def one(a):
     deep, out = r['slot_mm'], []
     for name, (way, at) in ways(housing, wall, danger, max(r['over_mm'], 2.0), deep + 50).items():
         far = way <= deep
-        out.append(dict(case=case, danger=name, opening_mm=f"{r['over_mm']:g} to {r['to_mm']:g}", what=r['part'], reaches_mm=f'{deep:g}', way_mm=f'{way:.0f}' if way < np.inf else f'more than {deep + 50:g}', gets_in_at=at, touches='yes' if far else 'no')  # fmt: skip)
+        out.append(
+            dict(case=case, danger=name, opening_mm=f"{r['over_mm']:g} to {r['to_mm']:g}", what=r['part'], reaches_mm=f'{deep:g}', way_mm=f'{way:.0f}' if way < np.inf else f'more than {deep + 50:g}', gets_in_at=at, touches='yes' if far else 'no')
+        )
     return out
 
 
