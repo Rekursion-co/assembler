@@ -12,6 +12,7 @@ evals/firstcabinets.py reads all of it back, the drawings too.
 """
 
 import collections as C
+import functools
 import math
 import pathlib
 import re
@@ -655,6 +656,13 @@ INK = {'light blue': (0.1, 0.6, 0.9), 'blue': (0, 0.2, 0.7), 'white-blue': (0, 0
 NOTE = 'Drawn by design/src/first_cabinet.py from the lists in design/FirstLine/Electrical. Calculated, nothing is built. Not checked by an electrician, not released.'  # fmt: skip
 
 
+@functools.lru_cache(maxsize=None)
+def width(text, font, size):
+    import pymupdf
+
+    return pymupdf.get_text_length(text, font, size)
+
+
 class Sheet:
     """A page of size A3 in mm, y upwards. It keeps what to draw, and Book.save draws it in one stream: a page with a thousand texts is slow otherwise."""
 
@@ -678,7 +686,7 @@ class Sheet:
         s.todo.append(('draw_circle', (s.at(x, y), r * MM), dict(color=(0, 0, 0), width=w, fill=fill)))
 
     def wide(s, t, size, bold=False):
-        return s.m.get_text_length(t, 'hebo' if bold else 'helv', size) / MM
+        return width(t, 'hebo' if bold else 'helv', size) / MM
 
     def text(s, x, y, t, size=6, mid=False, bold=False, room=None, col=(0, 0, 0), turn=False):
         """room: mm that it may take. A text that is too long gets smaller, down to 60 %, then it is cut in two lines."""

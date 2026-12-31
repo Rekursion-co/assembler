@@ -19,7 +19,7 @@ WAYS = {(0, 1): 'the left', (0, -1): 'the right', (1, 1): 'the front', (1, -1): 
 TOGETHER = ({'rail', 'carriage'}, {'unit', 'carriage'}, {'screw line', 'nut', 'fixed block', 'free block'}, {'motor', 'pinion'}, {'belt loop', 'belt clamp', 'pulley block'})  # fmt: skip
 
 
-FIXED, MOVING, INSIDE = {'rail', 'unit', 'fixed block', 'free block', 'motor', 'cover', 'rack', 'pulley block', 'band'}, {'carriage', 'nut', 'belt clamp', 'pinion'}, {'screw line', 'belt loop'}  # fmt: skip
+WHOLE = 'rail', 'unit', 'rack', 'band', 'fixed block', 'free block', 'pulley block', 'motor', 'cover', 'carriage', 'nut', 'belt clamp', 'pinion', 'screw line', 'belt loop'  # the parts of a drive, the one that carries the others first
 
 
 @functools.lru_cache(maxsize=None)
@@ -47,13 +47,10 @@ class Shape:
                 n = f"{p['role']} of {p['of'][1]}"
                 of[p['of']][p['role']] = n
                 role[n] = p['role']
-        s.halves = {}
+        s.halves, s.bench = {}, {}  # bench: which two bodies come together on the bench, by the names of their groups
         for (_, item), v in of.items():
             if item in apart:
-                q = [[v[r] for r in sorted(w) if r in v] for w in (FIXED, MOVING, INSIDE)]
-                s.halves[item] = [x[0] for x in q if x]
-                for x in q:
-                    [s.join(x[0], n) for n in x[1:]]
+                s.halves[item] = [v[r] for r in WHOLE if r in v]  # none of them holds another before that row: undo.py takes all of them apart in one step
                 continue
             for w in [set(v)] if whole else TOGETHER:
                 q = [v[r] for r in sorted(w) if r in v]
@@ -109,7 +106,7 @@ class Shape:
 
     def in_the_way(s, screw, there):
         """Nodes of there that stand in the way of the key, in the best place that the machine can move to."""
-        p, k, d, R, L, own = screw
+        p, k, d, R, L, own, *_ = screw
         a, b = p - R, p + R
         a[k], b[k] = sorted((p[k], p[k] - d * L))
         own_g = next(b_[1] for b_ in s.X.B if b_[0] == own[0])
@@ -126,21 +123,26 @@ class Shape:
                 break
         return best
 
-    def way(s, S, R):
-        """(nodes of R that S cannot pass, the way it comes from). S and R are sets of nodes. Bodies that stand in each other are a shaft in its bore: they do not count."""
+    def way(s, S, R, bare=(), at=None):
+        """(nodes of R that S cannot pass, the way it comes from). S and R are sets of nodes. Bodies that stand in each other are a shaft in its bore: they do not count.
+        bare: two bodies that come together on the bench before their drives are put together. Of their drives only these two are there.
+        at: the two bodies that the joint holds. What slides in S and what slides in R is not tied together before that joint is closed, so each side may stand in a place of its own."""
         S, R = ([n for n in sorted(Q) if not n.startswith('band of ')] for Q in (S, R))
         if not S or not R:
             return set(), 'around it'  # a strap goes round
-        i = np.concatenate([s.boxes[n] for n in S])
-        j = np.concatenate([s.boxes[n] for n in R])
+        i, j = (np.concatenate([s.boxes[n] for n in Q]) for Q in (S, R))
+        if bare:
+            whole = {s.g(n) for n in bare}
+            i, j = (np.array([v for v in Q if s.node[v] not in whole or s.fine[v] in bare], int) for Q in (i, j))
         rest = np.all((s.lo[i][:, None] < s.hi[j][None] - 0.05) & (s.hi[i][:, None] > s.lo[j][None] + 0.05), 2)
         mate = {(s.node[i[a]], s.node[j[b]]) for a, b in zip(*np.nonzero(rest))}
         ok = np.array([[(s.node[a], s.node[b]) not in mate for b in j] for a in i])
         best = None
 
-        def sweep(M, steps):
+        def sweep(M, steps, own=None):
             nonlocal best
-            a, b = s.lo[i] + M[i], s.hi[i] + M[i]
+            U = M if own is None else own
+            a, b = s.lo[i] + U[i], s.hi[i] + U[i]
             c, d = s.lo[j] + M[j], s.hi[j] + M[j]
             bad = np.zeros(len(j), bool)
             for k, sg, w in steps:
@@ -165,6 +167,18 @@ class Shape:
                 for w in FIRST:
                     if any(sweep(M, [(k1, g1, w), (k, g, s.far)]) for k, g in D if k != k1):
                         return best
+        if at:
+            a, b = (next(v for v, n in enumerate(s.fine) if n == x) for x in at)
+            if b in i:
+                a, b = b, a
+            seen = {}
+            for M in s.move:
+                for own in s.move:
+                    own = own - own[a] + M[a if s.group[a] == s.group[b] else b]
+                    seen.setdefault((own[i].round(1).tobytes(), M[j].round(1).tobytes()), (M, own))
+            for M, own in list(seen.values())[:400]:
+                if any(sweep(M, [(k, g, s.far)], own) for k, g in D):
+                    return best
         return best
 
 
@@ -267,7 +281,7 @@ def play(s, events, glue=()):
                     size = lambda S: sum(s.kg.get(n, 0) for n in S)
                     S, R, x, y = (A, B, a, b) if size(A) < size(B) else (B, A, b, a)
                     for _ in range(40):
-                        w = s.way(S, R)
+                        w = s.way(S, R, at=(s.f(a_), s.f(b_)))
                         if not w[0] or not any(free(v, y if v in R else x) for v in sorted(w[0])):
                             break
                         S, R = comp(x, E), comp(y, E)
@@ -286,9 +300,9 @@ def play(s, events, glue=()):
                 S = {y}
                 if len(comp(base, {v: {w for w in E[v] if w != y} for v in E if v != y} | {y: {}})) < len(K) - 1:
                     continue
-                hit, frm = s.way(S, K - S)
+                a = min(E[y], key=lambda n: (-s.kg.get(n, 0), n))
+                hit, frm = s.way(S, K - S, s.bench.get(frozenset((y, a)), ()))
                 if not hit:
-                    a = min(E[y], key=lambda n: (-s.kg.get(n, 0), n))
                     out.append(('put', how.get(frozenset((y, a)), ''), S, a, frm, y))
                     for w in list(E[y]):
                         for D in (F, E):
@@ -302,8 +316,8 @@ def play(s, events, glue=()):
                     for y in sorted(K - {base}, key=lambda n: (len(E[n]), n))
                     if len(comp(base, {v: {w for w in E[v] if w != y} for v in E if v != y} | {y: {}})) >= len(K) - 1
                 )
-                hit, frm = s.way({y}, K - {y})
                 a = min(E[y], key=lambda n: (-s.kg.get(n, 0), n))
+                hit, frm = s.way({y}, K - {y}, s.bench.get(frozenset((y, a)), ()))
                 bad.append(('way', y, a, sorted(hit)))
                 out.append(('put', how.get(frozenset((y, a)), ''), {y}, a, frm, y))
                 for w in list(E[y]):
@@ -344,6 +358,15 @@ def settle(s, events, glue=()):
                     break
             if cure:
                 break
+        if not cure:  # the nearest other place in the order at which it goes
+            at = next((i for i, e in enumerate(events) if e[0] == bad[0][1]), None)
+            for i in sorted((i for i in range(len(events)) if i != at), key=lambda i: abs(i - at)) if at is not None else ():
+                new = events[:at] + events[at + 1 :]
+                new.insert(i, events[at])
+                a, b = play(s, new, glue)
+                if len(b) < len(bad):
+                    cure = new, a, b, (events[at][0], 'before' if i < at else 'after', events[i][0])
+                    break
         if not cure:
             break
         events, steps, bad = cure[:3]

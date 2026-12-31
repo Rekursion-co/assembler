@@ -166,7 +166,7 @@ def cases(P):
     """Days and pay with breakdowns, scrap, bad deliveries and failed tests, for each size of the crew."""
     n = int(hours()['runs'])
     todo = [(c, s) for c in CREWS for s in range(n)]
-    with cf.ProcessPoolExecutor(3, initializer=begin, initargs=(tuple(P.extra),)) as ex:
+    with cf.ProcessPoolExecutor(6, initializer=begin, initargs=(tuple(P.extra),)) as ex:
         got = dict(zip(todo, ex.map(one, todo, chunksize=5)))
     out = []
     for c in CREWS:

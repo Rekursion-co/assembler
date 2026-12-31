@@ -48,7 +48,6 @@ MODULE = {
     'TC1 230 V': 'temperature controller 48x48, RS485',
     'PSU5': 'DDR-15G-5',
 }
-STAGE_KG = 140.0  # brackets, blocks and housings of the stages, as in cost.py
 HOLDERS, SMALLS = 'sensor holders', 'housings, sliders'
 nums = lambda s: [float(v) for v in re.findall(r'\d+(?:\.\d+)?', s)]
 glob = lambda p: [str(q.relative_to(H)).replace('\\', '/') for q in sorted(H.glob(p))]
@@ -241,18 +240,12 @@ def more(V):
                 m = r['material']
                 n = 'aluminium cut to size' if m.startswith(('EN AW', 'alu')) else 'S275JR' if m[:1] == 'S' and 'x' not in m else m  # fmt: skip
                 V[first[n]][who] += f(r['kg_each']) * (f(r['quantity']) or 1) * (1.08 if 'cut to' in n else 1.25)
-    share = C.Counter()
-    for r in table('Stages/adapters.csv'):
-        share[r['machine']] += f(r['volume_cm3'])
-    bar = C.Counter()
     for r in table('Holders/holders.csv'):
-        cm = f(r['volume_cm3']) * f(r['quantity'])
         if 'printed' in r['material']:
-            at('printed holders', HOLDERS, 'material')[r['machine']] += cm * 1.27
-        elif r['material'].startswith('alum'):
-            bar[r['machine']] += cm * 0.0027
-    for m in {*share, *bar}:
-        at('aluminium bar', HOLDERS, 'material')[m] += 2 * (bar[m] + STAGE_KG * share[m] / sum(share.values()))
+            at('printed holders', HOLDERS, 'material')[r['machine']] += f(r['volume_cm3']) * f(r['quantity']) * 1.27
+    for m, K in buying.stage_metal().items():
+        for k, kg in K.items():
+            at(k, HOLDERS, 'material')[m] += kg
 
 
 def small_parts():

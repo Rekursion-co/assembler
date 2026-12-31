@@ -1,11 +1,11 @@
 part,low_USD,mid_USD,high_USD
-Bought parts of the machines,28217,37209,49867
+Bought parts of the machines,28240,37243,49917
 "Motors, control and wiring",36927,49223,66433
-Material and fasteners,19554,29643,44054
-Contract-made parts,1995,3256,5286
+Material and fasteners,20196,30632,45536
+Contract-made parts,2093,3444,5649
 "Workshop, bought",60028,80825,109999
 People on site,127554,196237,294356
 Engineering still to do,23447,43016,79575
-"Site, freight and reserve",66521,125097,236951
+"Site, freight and reserve",66644,125344,237444
 First fill of materials for products,886,1215,1678
-TOTAL,365129,565721,888199
+TOTAL,366015,567179,890587
