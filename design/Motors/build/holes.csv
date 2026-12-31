@@ -3656,3 +3656,7 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 3655,766,Test hub M60,298,make,15,4,0,+z,5,8.5,yes,bore,,,,,
 3656,766,Test hub M60,298,make,15,15,0,+z,14,8.5,yes,bore,,,,,
 3657,766,Test hub M60,298,make,15,26,0,+z,5,8.5,yes,bore,,,,,
+3658,767,Cooling block,299,make,88,13,0,+z,6.6,6,no,bore,,,,,
+3659,767,Cooling block,299,make,88,13,6,+z,11,45,no,bore,,,,,
+3660,767,Cooling block,299,make,88,77,0,+z,6.6,6,no,bore,,,,,
+3661,767,Cooling block,299,make,88,77,6,+z,11,45,no,bore,,,,,
