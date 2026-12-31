@@ -46,8 +46,8 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
 | Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,109 clamps has its place |
 | What does it cost? | About US$12,900 with freight and 20 % reserve, and US$1,000 for its wires |
-| What does it save? | About US$11,600 for the first line: one used mill (US$10,400), and US$1,200 of pay by calculation. That is less than the scatter of the runs |
-| Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 28.4 days at the latest, with three used mills after 28.7. 60 runs cannot tell that difference for certain |
+| What does it save? | About US$10,700 for the first line: one used mill (US$10,400), and US$300 of pay by calculation. That is less than the scatter of the runs |
+| Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 27.7 days at the latest, with three used mills after 28.4. 60 runs cannot tell that difference for certain |
 
 **It does not replace the people.** They still clamp and turn 3,890 sides of 1,641 blanks, about 160 hours for one line, and change cutters, about 16 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
