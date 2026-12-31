@@ -118,11 +118,11 @@ def pieces():
     part = {'M36P': 'M36', 'M36G': 'M36', 'M36F': 'M36', 'A15G': 'A15'}
     line = {}
     if (H / 'FirstLine/Making/own_motors.csv').exists():
-        line = {r['motor']: int(f(r['pieces'])) for r in rd('FirstLine/Making/own_motors.csv')}
+        line = {r['motor']: int(f(r['pieces'])) - int(f(r.get('for_the_cells'))) for r in rd('FirstLine/Making/own_motors.csv')}  # fmt: skip
     R = rd('Motors/inputs/replaces.csv')
     cells = ('mill cell', 'lathe cell', 'gauge cell', 'axis cell', 'tray lift', 'station slide', 'motor cell', 'shop')
     made = {r['made'] for r in R if r['kind'] not in cells and r['first_line'] != 'buy'}
-    line = {k: n for k, n in line.items() if k in made}
+    line = {k: n for k, n in line.items() if k in made and n}
     for r in R:
         k = part.get(r['made'], r['made'])
         if r['first_line'] == 'buy':
@@ -288,7 +288,7 @@ def order(count, good):
     for s, r in bars.items():
         metres = r['mm'] / 1000
         n = metres if metres else r['kg']
-        out.append((n, r['usd'] / n, dict(item=f'{s}, stock for own motors', unit='m' if metres else 'kg', what=f"{r['parts']} blanks, cut lengths in the table", who=', '.join(r['who']), how='list', maker='metal merchant' if metres else '', part_number=s, specification='blanks with 2 mm for the saw, lengths in the column stock_mm', file='Motors/made/parts.csv ' + papers, price_is=r['price_is'], note='The sheets show the finished parts. Our own machines make them')))  # fmt: skip
+        out.append((n, r['usd'] / n, dict(item=f'{s}, stock for own motors', unit='m' if metres else 'kg', what=f"{r['parts']} blanks, cut lengths in the table", who=', '.join(r['who']), how='list', maker='filament dealer' if s.startswith('PETG') else 'plastics dealer' if s.startswith('POM') else 'metal merchant' if metres else '', part_number=s, specification='blanks with 2 mm for the saw, lengths in the column stock_mm', file='Motors/made/parts.csv ' + papers, price_is=r['price_is'], note='The sheets show the finished parts. Our own machines make them')))  # fmt: skip
     return out
 
 

@@ -83,7 +83,7 @@
 "angle_deg":0.02,
 "ring_worn_mm":0.05,
 "runout_mm":0.02,
-"teeth":2.0,
+"teeth":4.0,
 "feed_alu":20.0,
 "feed_steel":8.0,
 "feed_hole":3.5,

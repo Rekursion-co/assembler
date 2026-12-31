@@ -118,6 +118,29 @@ def buyable(P, X, B):
     return bad
 
 
+MIXED = re.compile(r'\b(PETG|ASA|POM|PTFE|resin|epoxy|quartz|plywood)\b')
+
+
+def as_written(P, X, B):
+    """A shop can deliver each line as it stands: no lump without its list, no material at the wrong kind of dealer, and a line without a price says which other line pays it."""
+    bad, wires = [], C.defaultdict(set)
+    for r in X['order.csv']:
+        if r['group'] == 'wiring of the cells':
+            wires[r['who']].add(r['item'])
+    for r in X['order.csv']:
+        n = f"order.csv {r['no']} {r['item']}"
+        if r['item'].startswith('material for our own motor') or r['unit'] == 'lot' and not r['file']:
+            bad.append(f'{n}: a lump, no shop knows what to deliver')
+        if r['maker'] == 'metal merchant' and MIXED.search(r['item']):
+            bad.append(f'{n}: a metal merchant does not sell that')
+        if r['group'].startswith('cell ') and r['how'] == 'ask' and not f(r['line_USD']):
+            bad.append(f'{n}: nobody has a price, and no other line pays it')
+        if m := re.match(r'with the wiring of the cells: line (.+)', r['open']):
+            if m[1] not in wires[r['group'][5:] + ' cell'] | wires['all four cells']:
+                bad.append(f"{n}: the wiring of the cell {r['group'][5:]} has no line {m[1]}")
+    return bad
+
+
 def bought(X):
     n = C.Counter()
     for r in X['order.csv']:
@@ -176,7 +199,7 @@ def nobody_who_waits(P, X, B):
             for k, v in r.items():
                 if k in ('note', 'why', 'file', 'open') and n == 'order.csv' or k.endswith('of_the_study'):  # fmt: skip
                     continue
-                m = no.search(str(v))
+                m = no.search(re.sub(r'motor N20\b|\bN20 (?=motor|size)', '', str(v)))  # a size of small motors, not a place
                 if m:
                     bad.append(f'{n} line {i}: {m[1]} waits, but stands in the column {k}')
     return bad
@@ -442,8 +465,8 @@ def stood_in(P, X, B):
         if set(q['kinds'].split()) != wires - rough:
             bad.append(f"first_late.csv: {q['kinds']} wait for the {q['item']}, Control/pull.py says {' '.join(sorted(wires - rough))}")  # fmt: skip
         here = max((r['there_on'] for r in X['order.csv'] if r['item'] == q['item']), default='')
-        s = T.get('Small motors')
-        if not s or s['start'] <= here:
+        s, make = T.get('Small motors'), {r['motor'].replace('A15', 'M15') for r in X['Making/own_motors.csv']} & set(q['kinds'].split())
+        if bool(s) != bool(make) or s and s['start'] <= here:
             bad.append(f"before.csv: the small motors start on {s and s['start']}, the {q['item']} comes on {here}")
         here = max((r['there_on'] for r in X['order.csv'] if r['item'] == q['stand_in']), default='')
         if not here or T['Motors proof']['start'] <= here:
@@ -657,6 +680,7 @@ RULES = (
     money,
     stood_in,
     own_metal,
+    as_written,
     buyable,
     numbers,
     complete,
@@ -832,11 +856,14 @@ def plant(P, X, B, build):
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
         ('the frame is put up after the first cell', lambda Y: put(Y, 'Plan/before.csv', dict(start='2029-01-08', end='2029-01-12'), task='^Frame up$')),  # fmt: skip
+        ('parts of a motor are one lump again', lambda Y: put(Y, 'order.csv', dict(item='material for our own motor M42'), item='ball bearing 625ZZ')),
+        ('the resin comes from the metal merchant', lambda Y: put(Y, 'order.csv', dict(maker='metal merchant'), item='epoxy resin with its hardener')),
+        ('a sensor of a cell stands in no list with a price', lambda Y: drop(Y, 'order.csv', item='pressure switch 0 to 10 bar with contact')),
         ('a base of our own unit is cut for another length', lambda Y: put(Y, 'Making/units_cut.csv', dict(length_mm='300'), **{'for': 'LI001 Base'})),
         ('no bar for a ground screw', lambda Y: drop(Y, 'Making/units_cut.csv', **{'for': 'S03 '})),
         ('the steel of our own units is not ordered', lambda Y: drop(Y, 'order.csv', item='S275JR, flat 8 x 60')),
         ('nothing stands in for the late load cell', lambda Y: drop(Y, 'order.csv', item='FX293X-040B-0025-L')),
-        ('small motors are wound before their load cell is here', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start']), task='^Small motors$')),  # fmt: skip
+        ('small motors are made, and the plan has no day for them', lambda Y: Y['Making/own_motors.csv'].append(dict(Y['Making/own_motors.csv'][0], motor='A15'))),  # fmt: skip
         ('the late load cell comes from any shop', lambda Y: put(Y, 'order.csv', dict(maker='ask'), item='FX293X-040B-0010-L')),
         ('the late load cell is ordered once', lambda Y: put(Y, 'order.csv', dict(quantity='1'), item='FX293X-040B-0010-L')),
         ('a cell runs before the guard is closed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Guard$')),  # fmt: skip

@@ -40,8 +40,8 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 
 | File | What it says |
 |---|---|
-| [M42.pdf](made/M42.pdf), [M42B](made/M42B.pdf), [M42P](made/M42P.pdf), [M57](made/M57.pdf), [M57B](made/M57B.pdf), [A15](made/A15.pdf), [A15L](made/A15L.pdf) | Motors and actuators of the first line, and the short one of the winding station |
-| [M60](made/M60.pdf), [M60B](made/M60B.pdf), [M60F](made/M60F.pdf), [M60S](made/M60S.pdf), [M36](made/M36.pdf), [M20](made/M20.pdf) | Motors for the cells and for the second line |
+| [M42.pdf](made/M42.pdf), [M42B](made/M42B.pdf), [M42P](made/M42P.pdf), [M57](made/M57.pdf), [M57B](made/M57B.pdf), [M60F](made/M60F.pdf), [M60S](made/M60S.pdf) | Motors of the first line and its cells |
+| [M60](made/M60.pdf), [M60B](made/M60B.pdf), [M36](made/M36.pdf), [M20](made/M20.pdf), [A15](made/A15.pdf), [A15L](made/A15L.pdf) | Motors and actuators for later. The first line buys them |
 | [parts.csv](made/parts.csv) | Every part: maker and number, or sheet and blank, with its price |
 | [steps.csv](made/steps.csv) | The order of the work: what the cell does, what a hand does, glue, force, torque, check |
 | [front.csv](made/front.csv) | Pilot, holes, shaft and length, to hold against the bought motor |
@@ -51,10 +51,9 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 
 What a builder should know first:
 
-- **The first line buys its worm gear motors, pumps, grippers and motors with a hollow shaft.** Their drive boards, pump heads and gears are not drawn. The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
-- **The actuators A15 cannot be finished yet.** Nobody has drawn their drive board.
+- **The small motors, actuators, pumps and grippers are made here too.** Their drive boards, a pump head, a worm gear stage and a shorter gripper are being drawn ([decision of 31 December 2026](../../docs/decisions.md)). Until they are there, the rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say what stands in for them.
 - **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits for its rotor.
-- **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them. M36 and M20 have none, because the first line buys those motors.
+- **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
 - **The epoxy on the rims is scraped, not masked.** A mask would go by hand onto a stack of 200 °C.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
 - **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
@@ -96,7 +95,7 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 - **The laser can blind.** Door, roof and scrap drawer have switches that cut its power ([electrical/](electrical/README.md)), and every opening has a light trap. It stays unplugged until a laser safety officer has measured at every seam and signed ([F107](../../planning/findings.csv)).
 - **Which laser?** The plan assumes one that is made for welding. Its maker has not confirmed that it may cut, and has not stated the smallest bend of its fibre (F109). The cell needs 200 mm.
 - Where a person stands: in the bay of the lift N01, with the lift pushed aside, over the loose step at the gate. Sheets, cut lists and open points: [build/](build/README.md). Each open point names the order, the part or the step that waits for its answer.
-- **One part comes late.** The maker of the load cell behind the winder names 36 weeks. The cell is built and wired without it, only winding and the torque test wait. The type for 25 lbf has the same body and can stand in for seven of our ten motors (`../Control/pull.py`).
+- **One part comes late.** The maker of the load cell behind the winder names 36 weeks. The cell is built and wired without it, only winding and the torque test wait. The type for 25 lbf has the same body and can stand in for seven of our ten motors (`../Control/pull.py`). The other three are small ones that the first line buys, so nothing of it waits.
 - Trials P12 to P15 in [trials.csv](../../planning/trials.csv) make two motors of 42 mm. Until they pass, all motors stay on the buying list.
 - **Fast wheels and rotors can burst** (F119). Trial P19 turns them too fast in a closed steel box first. P20 tests the spindle.
 

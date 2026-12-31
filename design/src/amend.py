@@ -2341,7 +2341,7 @@ def main():
         ('N19', 'outer brake servo'): 0.95,
         ('N19', 'inner brake servo'): 0.95,
     }  # drives of units.py with motor, gearhead and housing
-    EXTRA_KG = {('A-Service-holder', 'receiver'): 2.1}  # the two motors of the nutrunners hang on it
+    EXTRA_KG = {(r['machine'], r['part']): float(r['kg']) for r in RD(H / 'inputs/carried.csv')}
     RHO = dict(
         aluminium=2.7, steel=7.85, copper=8.9, acetal=1.42, g10=1.85, pcb=1.9, pc=1.2
     )  # weight follows the size and material that the part has now, not those of the study

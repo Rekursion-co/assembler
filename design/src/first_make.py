@@ -278,9 +278,13 @@ def units_cut(own):
 MORE = dict(B=' with brake', P=' with pump head', F=' with fan wheel', G=' with worm gear')
 MOTOR = dict(  # motor of Motors/inputs -> what it is
     M42='step motor 42 mm',
+    M42P='flat step motor 42 mm',
     M57='step motor 57 mm',
     M20='magnet motor 20 mm, hollow shaft, with drive board',
     M36='magnet motor 36 mm',
+    M60='servo motor 60 mm',
+    M60F='fast motor 60 mm, for suction and for the work of the lathe cell',
+    M60S='inside of a spindle motor 60 mm',
     M15='actuator 15 x 18 mm: magnet motor M15, screw M3, drive board, end switches',
     M15L='actuator 15 x 18 mm: longer magnet motor M15L, screw M3, drive board, end switches',
 )
@@ -289,13 +293,14 @@ MOTOR = dict(  # motor of Motors/inputs -> what it is
 def own_motors(B):
     """The sheets of a kind are drawn by ownmotors.py. A kind without them has only the table of sizes that the motor cell reads."""
     out = []
-    for mk, n in B.motors.items():
+    for mk in dict.fromkeys([*B.motors, *B.cell_motors]):
+        n = B.motors[mk] + B.cell_motors[mk]
         m = mk.replace('A15', 'M15')
         core = m if m in MOTOR else m[:-1]
         kind = 'gripper: actuator A15 with a rack to each side and two jaws' if mk == 'A15G' else MOTOR[core] + ('' if core == m else MORE[m[-1]])  # fmt: skip
         file = next(p for p in ('Motors/inputs/step_motors.csv', 'Motors/inputs/magnet_motors.csv') if core in {r['motor'] for r in table(p)})  # fmt: skip
         sheet = f'Motors/made/{mk}.pdf'
-        out.append(dict(motor=mk, pieces=say(n), kind=kind, sizes_of=core, drawing=sheet if there(sheet) else file))
+        out.append(dict(motor=mk, pieces=say(n), for_the_cells=say(B.cell_motors[mk]) if B.cell_motors[mk] else '', kind=kind, sizes_of=core, drawing=sheet if there(sheet) else file))
     return sorted(out, key=lambda r: r['motor'])
 
 
