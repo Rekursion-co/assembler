@@ -273,7 +273,8 @@ def parts(folder=None):
             kind = 'h'
         else:
             continue  # a jig that is drilled on a table of its own
-        if float(r['seconds']) == 0 or r['hand'] == 'too big' or '_f_' in r['program']:
+        # a side that has nothing left to cut has this from the table of the last run, and it may be another one now
+        if float(r['seconds']) == 0 and r['hand'] != work.DONE or r['hand'] == 'too big' or '_f_' in r['program']:
             continue
         text = (folder / r['program']).read_text(encoding='ascii', errors='replace') if folder else None
         out[r['part']][m[1], m[2], kind] = r['program'], text

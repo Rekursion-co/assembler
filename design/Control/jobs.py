@@ -516,7 +516,7 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     touch, top = v['setter_Z'][kind], hi[names[2]]
     low_Z, back = q['units'][unit][names[2]]['limits'][0], v.get('y_way', -1)
     # whose: the blank of each point, which may lie a little beside its place, and whether its height goes along with the upper face of this blank or counts from the board
-    P, F, S, whose = [], [], set(), []
+    P, F, S, whose, turns = [], [], set(), [], []
     stood = [stands(q, one, i, unit) for i in range(len(one['programs']))]
     body, travels = nb.cutter(*v['cutters'][kind], v['holder'], v['heads']), top - touch - v['deck']
     # from blank to blank it goes no higher than all that hangs on the spindle needs to pass over the highest of them
@@ -535,7 +535,11 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
                 deck + block[2] - b['face'] - v['reach'][kind], deck - v['spoil'] + 1
             )  # not deeper than the flutes, never into the pallet
             way = [(*to(x, y), plane if z_ == PLANE else z_, feed) for x, y, z_, feed in b['way']]
-            for x, y, z_, feed in way:
+            if b['turns'] and unit != 'LongMill':
+                raise ValueError(f"{one['name']}, {f}: this program waits for a turntable, and only the long mill has a socket for one")  # fmt: skip
+            for n_, (x, y, z_, feed) in enumerate(way):
+                if n_ in b['turns']:  # before this point the table turns
+                    turns.append(len(P))
                 tip = deck + block[2] + z_
                 p = (lo0(v, 'x') + x, lo0(v, 'y') + back * y, min(touch + tip, top))
                 if tip < deep - 0.01 or any(not lo[n] - 0.01 <= w <= hi[n] + 0.01 for n, w in zip(names[:2], p)):
@@ -554,6 +558,7 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
                 P.append(p)
                 whose.append([i, along])
                 F.append(feed)
+            turns += [len(P)] * (len(way) in b['turns'])
             way = [(x, y, up + block[2] + z) for x, y, z, _ in way]
             others = [q[5] for j, q in enumerate(stood) if j != i]
             for look in (nb.levels, nb.fine):  # what the quick look finds is looked at again, move by move
@@ -591,6 +596,7 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
         to=dict(zip(names, b)),
     )
     w['room'] = [lo | {names[2]: low - ZERO}, hi | {names[2]: top}]
+    w |= dict(turns=[n + 2 for n in turns], asked=[0, *F, 0, 0]) if turns else {}
     if 'touch' in one:  # the way goes along with each blank, as far as the probe found it beside its place
         by, down, lim = v['probe']['shift'], v['probe']['high'], q['units'][unit]
         w |= dict(whose=[None, whose[0], *whose, whose[-1], None], found=one['name'])
@@ -603,8 +609,32 @@ def cutting(q, one, cutter, played, unit='Mill', deep_room=None, blocks=None):
     return w, dict(rpm=max(S))
 
 
+def parted(axes, w):
+    """The pieces of a way between which a turntable turns the part (finding F237). For that the cutter goes all the way up. There it stands at the drawn place and not beside it, so that a stop finds a place that both pieces know."""
+    turns = w.pop('turns', ())
+    if not turns:
+        return [w]
+    P, F, W = w['points'], w['asked'], w.get('whose') or [None] * len(w['points'])
+    up = lambda p: (*p[:2], P[0][2])  # noqa: E731
+    last, out, now = len(P) - 2, [], (P[0], None)  # the last two points: above the work, and where the cutter came in
+    cuts = [2, *sorted(turns), last]
+    for i, j in zip(cuts, cuts[1:]):
+        L, feeds = [now], []
+        if i < j:
+            L += [(up(P[i]), W[i]), *zip(P[i:j], W[i:j]), (up(P[j - 1]), W[j - 1])]
+            feeds = [0.0, *F[i - 1 : j - 1], 0.0]
+        now = (P[-1], None) if len(out) == len(cuts) - 2 else (up(P[max(j - 1, 2)]), None)
+        L, feeds = [*L, now], [*feeds, 0.0]
+        pts = [p for p, _ in L]
+        feeds, accel = quick(axes, w['names'], pts, feeds)
+        more = dict(whose=[o for _, o in L]) if 'whose' in w else {}
+        out.append(w | dict(points=pts, feeds=feeds, accel=accel, to=dict(zip(w['names'], pts[-1])), leave=dict(zip(w['names'], P[0])), **more))  # fmt: skip
+    return out
+
+
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
 PLANE = 10.0  # mm over the blank on which all programs go from hole to hole
+TABLE = 21  # M21: the cutter is clear, the turntable goes to its next angle or speed, and the program waits for it
 ZERO = 2.0  # mm that a cutter may be longer or shorter than the table says, the setter measures it
 
 
@@ -701,11 +731,26 @@ def _gcode(path, ids):
                 )
             name = tool + (f'{float(size):g}' if tool in disc.SIZED else '')
             out.append(
-                dict(tool=tool, name=name, wide=float(size), speed=0.0, face=face, way=[], spots=[], after=set())
+                dict(
+                    tool=tool,
+                    name=name,
+                    wide=float(size),
+                    speed=0.0,
+                    face=face,
+                    way=[],
+                    spots=[],
+                    after=set(),
+                    turns=set(),
+                )
             )
             mode = 0
         if 91 in G or 28 in G:
             break
+        if any(k == 'M' and float(v) == TABLE for k, v in W):
+            if not out or at['Z'] < PLANE:
+                raise ValueError(f'{path.name}, line {n}: the turntable may only turn while a cutter stands {PLANE:g} mm over the blank or higher')  # fmt: skip
+            out[-1]['turns'].add(len(out[-1]['way']))
+            continue
         for g in G:
             if g in (0, 1, 2, 3) or g in CYCLES:
                 mode = int(g)
@@ -743,11 +788,19 @@ def _gcode(path, ids):
     for b in out:  # the start next to the blank is only for the other mill: here the way comes from above
         while b['way'] and b['way'][0][:2] == (-20.0, -20.0):
             b['way'].pop(0)
+            b['turns'] = {max(k - 1, 0) for k in b['turns']}
         b['spots'] = sorted(set(b['spots']))
     # Which blocks have to be done before this one: in an outline all, and of holes those that touch one of its own. A block without a hole takes the whole face down
     touch = lambda a, b: not a or not b or any(math.dist(p[:2], q[:2]) < p[2] + q[2] + 0.1 for p in a for q in b)
     for k, b in enumerate(out):
-        b['after'] = {j for j in range(k) if '(OUTLINE' in text or touch(out[j]['spots'], b['spots'])}
+        b['after'] = {j for j in range(k) if '(OUTLINE' in text or b['turns'] or touch(out[j]['spots'], b['spots'])}
+    if any(
+        b['turns'] for b in out
+    ):  # between two cutters a person may have been at the table, and then nobody knows where it stands
+        for b in out:
+            first = min(b['turns'], default=len(b['way']))
+            if any(p[2] < PLANE for p in b['way'][:first]):
+                raise ValueError(f"{path.name}: {b['name']} cuts before the turntable has said that it is ready. Its first line has to be M{TABLE}")  # fmt: skip
     return block, out
 
 

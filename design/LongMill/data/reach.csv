@@ -1,22 +1,22 @@
 source,result,pieces
 Outlines,both sides reach below the bars,12
-Outlines,cutter too long over so high a blank,3
+Outlines,cutter too long over so high a blank,2
 Outlines,made in the long mill,105
 Outlines,metal stays behind,10
-Outlines,needs more metal along two axes,79
+Outlines,needs more metal along two axes,72
 Outlines,no cutter reaches it,1
-Outlines,no place for the clamps,47
-Outlines,only a vice holds it,51
-Outlines,only the pit holds it,2
+Outlines,no place for the clamps,49
+Outlines,only a vice holds it,52
+Outlines,only the pit holds it,3
 Outlines,the probe finds no flat face at its ends,5
-Outlines,the probe finds no flat spot on top,2
-Outlines,too big,9
-Outlines,too slim to hold,7
+Outlines,the probe finds no flat spot on top,1
+Outlines,too big,14
+Outlines,too slim to hold,6
 Outlines,too thin to be turned over,59
 Programs,cutter too long over so high a blank,19
-Programs,made in the long mill,657
-Programs,no place for the clamps,81
-Programs,only a vice holds it,115
-Programs,only holes by hand,4
-Programs,only the pit holds it,32
-Programs,too big,23
+Programs,made in the long mill,661
+Programs,no place for the clamps,82
+Programs,only a vice holds it,114
+Programs,only holes by hand,7
+Programs,only the pit holds it,29
+Programs,too big,8

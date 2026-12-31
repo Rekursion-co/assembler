@@ -3,6 +3,7 @@ Writes Papers/. Nothing in there is signed, sent or measured. Exit code 1 if a m
 """
 
 import csv, glob, json, math, pathlib, re, sys, collections as C
+from rewrite import changed
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ f = lambda v, d=0.0: float(v) if v not in ('', None) else d
 def wr(name, R, F=None):
     p = OUT / name
     p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, 'w', newline='', encoding='utf-8') as q:
+    with changed(p) as q:
         w = csv.DictWriter(q, F or list(R[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(R)

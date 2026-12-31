@@ -6,6 +6,7 @@ Strength: the joint load acts at the far end of the upright, which is worse than
 partial factor 1.25, so 88 MPa in shear, 152 in bending). Steel S275: 233 MPa in the seam."""
 
 import csv, math, pathlib, sys, collections as C
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 PORTAL = {
@@ -172,7 +173,7 @@ def main():
                     name=r['name'],
                 )
             )
-    with open(H / 'data/welds.csv', 'w', newline='', encoding='utf-8') as f_:
+    with changed(H / 'data/welds.csv') as f_:
         w = csv.DictWriter(f_, rows[0], lineterminator='\n')
         w.writeheader()
         w.writerows(rows)

@@ -8,8 +8,6 @@ The hours at a used mill are the minutes of the programs of the line and FACE se
 import csv, io, math, pathlib, re, sys
 
 D = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(D / 'src'))
-import bodies
 
 F, G = 'Mill/data/shop.csv', 'Mill/data/elsewhere.csv'
 LONG = 'LongMill/data/elsewhere.csv'
@@ -68,17 +66,43 @@ def tables():
     """Everything that this script reads."""
     names = ('Mill/data/parts_in_reach.csv', 'LongMill/data/parts_in_reach.csv', 'Mill/data/leaves.csv', 'LongMill/data/leaves.csv', 'Mill/data/work.csv', 'LongMill/data/work.csv', 'Outlines/index.csv', 'Programs/index.csv', '../planning/first_line.csv', '../planning/machines.csv')  # fmt: skip
     X = {n: rd(n) for n in names}
-    # brackets that are one part with another one since the mills were planned: the plans know neither the part nor its new shape (finding F239)
-    old = {no for L in bodies.blocks().values() for no in L}
-    for n in names:
-        if n.startswith(('Mill', 'LongMill')):
-            X[n] = [r for r in X[n] if r['part'].split('_')[0] not in old]
-    return X
+    return without_old(X)
+
+
+def without_old(X):
+    """The plans of both mills without the parts that have other programs or another blank now, or are gone (finding F239)."""
+    size = lambda *v: tuple(round(x, 1) for x in sorted(map(float, v)))  # noqa: E731
+    plan, line = {}, {}
+    for r in X['Mill/data/work.csv']:
+        n = r['program'].removeprefix('Outlines/')
+        if n != r['program'] and '_f_' not in n:  # those only take a layer off, the line has none like them
+            z = float(r['z']) - float(r['face'] or 0) - float(r['extra'] or 0)
+            plan.setdefault(r['part'], {})[n] = size(r['x'], r['y'], z)
+    for r in X['Outlines/index.csv']:
+        if r['programs']:
+            line[r['key']] = dict.fromkeys(r['programs'].split(), size(*r['block'].split('x')))
+
+    def same(a, b):
+        return a.keys() == b.keys() and all(abs(x - y) < 0.15 for n in a for x, y in zip(a[n], b[n]))
+
+    old = {k for k, n in plan.items() if not same(n, line.get(k, {}))}
+    of = lambda r: r.get('source') or r['program'].split('/')[0]  # noqa: E731
+    stays = lambda n, r: 'Mill/' not in n or r['part'] not in old or of(r) != 'Outlines'  # noqa: E731
+    return {n: [r for r in L if stays(n, r)] for n, L in X.items()}
+
+
+def newer_shape(Y):
+    """A planted fault: the blank of a part of the mill cell is 5 mm longer than in its plan. Does a used mill get it?"""
+    k = next(r['part'] for r in Y['Mill/data/parts_in_reach.csv'] if r['source'] == 'Outlines')
+    r = next(r for r in Y['Outlines/index.csv'] if r['key'] == k)
+    a, *b = r['block'].split('x')
+    r['block'] = 'x'.join([f'{float(a) + 5:g}', *b])
+    return [q['part'] for q in made(without_old(Y))[0] if q['why'] == NEWER] == [k]
 
 
 def newer(X):
     """Outlined parts that the plan of the mill cell has never seen. A used mill makes them until the cell is planned again."""
-    known = {r['part'] for r in X['Mill/data/work.csv']}
+    known = {r['part'] for r in X['Mill/data/work.csv'] if r['program'].startswith('Outlines/')}
     out = []
     for r in X['Outlines/index.csv']:
         if r['programs'] and r['key'] not in known:
@@ -272,10 +296,13 @@ def test():
             float(r['moves_h']) for r in who if 'round' in r['why'] and float(r['mill_h'])
         ),
         'no part leaves without a machine': all(r['who'] and r['held'] for r in who),
+        'a part with another blank than in the plan goes to a used mill': newer_shape(
+            {k: [dict(r) for r in v] for k, v in X.items()}
+        ),
     }.items():
         right += ok
         print('right' if ok else 'WRONG', name)
-    total = len(plants) + len(long) + 6
+    total = len(plants) + len(long) + 7
     print(f'{right} of {total} right')
     return [] if right == total else ['not all']
 

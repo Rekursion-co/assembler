@@ -6,7 +6,7 @@ use std::sync::Arc;
 use super::{first_line, fitting, gauging, milling, motormaking, turning};
 use crate::judge::{Finding, least, most, none};
 use crate::runner;
-use crate::table::{Design, Edit, found, num, re};
+use crate::table::{Design, Edit, Row, found, num, re};
 
 /// US dollars, set by the owner on 28 December 2026. Before that it was 162,075, which is 250,000 Australian dollars.
 /// Parts of one line, without tools, workshop and work.
@@ -62,6 +62,28 @@ fn total(d: &Design) -> Finding {
 }
 
 /// Every sensor cable of a machine has to be in the buying list. Power cables are left out: their lines also hold the feeds of the rails.
+/// The blanks of brackets and stage parts, weighed once more by their names in the cut list.
+fn stage_metal(d: &Design) -> Finding {
+    let names = |file: &str, column: &str, before: &str| -> BTreeSet<String> {
+        d.rows(file).iter().map(|r| format!("{before}{}", &r[column])).collect()
+    };
+    let mut ours = names("Stages/adapters.csv", "no", "bracket ");
+    ours.extend(names("Stages/stageparts.csv", "name", ""));
+    let weigh = |r: &Row| {
+        let all: Vec<&str> = r["for"].split(';').map(str::trim).collect();
+        r.f("kg") * all.iter().filter(|x| ours.contains(**x)).count() as f64 / all.len() as f64
+    };
+    let kg: f64 = d.rows("Parts/cut_list.csv").iter().map(weigh).sum();
+    let paid: f64 = (d.rows("data/cost_lines.csv").iter())
+        .filter(|l| l["what"].starts_with(first_line::STAGES))
+        .map(|l| l.f("quantity") / first_line::SAWN)
+        .sum();
+    let text = "Metal of brackets and stage parts between the price and the cut list";
+    most("cost.stage_metal", text, (paid - kg).abs(), "kg", 2.0)
+        .basis("Parts/cut_list.csv against data/cost_lines.csv")
+        .note(format!("{kg:.0} kg of blanks"))
+}
+
 fn cables(d: &Design) -> Finding {
     let signal =
         |f: &str| d.rows(f).iter().filter(|w| w["cable"].contains("signal") && w.f("cores") > 0.0).count() as f64;
@@ -502,6 +524,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
     let mut out = vec![
         total(d),
         cables(d),
+        stage_metal(d),
         unpriced(d),
         sourced(d),
         module_pays(d),
@@ -525,9 +548,11 @@ mod tests {
             println!("{}", f.line());
             assert!(f.status != Status::Fail, "{} {}", f.id, f.worst);
         }
-        let mine: Vec<_> =
-            faults::list().into_iter().filter(|f| ["cost.sourced", "cost.plan_table"].contains(&f.notices)).collect();
-        assert_eq!(mine.len(), 6);
+        let mine: Vec<_> = faults::list()
+            .into_iter()
+            .filter(|f| ["cost.sourced", "cost.plan_table", "cost.stage_metal"].contains(&f.notices))
+            .collect();
+        assert_eq!(mine.len(), 9);
         for f in mine {
             let after = run(&d.with(f.table, f.change.clone()));
             let hit = after.iter().find(|r| r.id == f.notices).expect("a result with that name");

@@ -9,6 +9,7 @@ import csv, json, math, pathlib, sys, collections as C
 
 sys.dont_write_bytecode = True
 from money import AUD
+from rewrite import changed
 
 H = pathlib.Path(__file__).resolve().parents[1]
 GAP = 60  # mm from the line to the inner face of the guard
@@ -443,7 +444,7 @@ def main():
     ]
     bad += [c for c in checks if c[1] > c[2]]
     for n, R in (('guard.csv', rows), ('guard_extra.csv', extra), ('guard_buy.csv', buy)):
-        with open(H / 'Frame' / n, 'w', newline='', encoding='utf-8') as f:
+        with changed(H / 'Frame' / n) as f:
             w_ = csv.DictWriter(f, R[0], lineterminator='\n')
             w_.writeheader()
             w_.writerows(R)

@@ -476,6 +476,24 @@ pub fn list() -> Vec<Fault> {
         "cost.sourced",
     );
     plant(
+        "somebody types in the weight of the brackets",
+        "data/cost_lines.csv",
+        first(|r| r["what"].starts_with("brackets and made parts"), set("quantity", "140")),
+        "cost.stage_metal",
+    );
+    plant(
+        "a bracket gets four times the metal",
+        "Parts/cut_list.csv",
+        first(|r| r["for"].starts_with("bracket ") && r.f("kg") > 1.0, times("kg", 4.0)),
+        "cost.stage_metal",
+    );
+    plant(
+        "a place that waits still pays for its brackets",
+        "Parts/stage_metal.csv",
+        keep(|r| &r["place"] != "S-Dry-exchange"),
+        "cost.plan_table",
+    );
+    plant(
         "a price changed after the review",
         "data/cost_lines.csv",
         first(|r| r["name"].starts_with("CL57E"), times("mid_USD", 1.2)),
@@ -1655,7 +1673,8 @@ pub fn list() -> Vec<Fault> {
         ("a blank without a clamp", clamps, keep(|r| &r["what"] != "Programs/N01/005_xn.nc")),
         ("a blank 4 mm beside its groove", clamps, first(block(), more("x", 4.0))),
         ("a pallet that nobody puts on the bed", clamps, keep(|r| &r["what"] != "pallet 1")),
-        ("fingers whose corners beside the plate are not cut back", bed, value("finger_step", 0.0)),
+        // in the plan of today the nearest tool passes 1 mm beside a finger with its whole corners
+        ("fingers whose corners beside the plate stand out 3 mm", bed, value("finger_step", -1.0)),
         ("a pallet of the bed whose bar stands on no thread", "LongMill/data/clamps.csv", first(any, more("bar", 3.0))),
         ("tools that pass low along every long side", near, every(set("below_left", "0:3000"))),
     ] {
@@ -1694,7 +1713,7 @@ pub fn list() -> Vec<Fault> {
             }
         })
     };
-    plant("a line without used mills needs a tenth more pay", saving, none("pay_usd", 1.1), "long_milling.pay");
+    plant("a line without used mills needs an eighth more pay", saving, none("pay_usd", 1.125), "long_milling.pay");
     plant(
         "a line without used mills takes a quarter longer",
         saving,

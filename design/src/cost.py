@@ -10,7 +10,6 @@ import buying
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig')))
 STATIONS = ('Stations/Bench', 'Stations/Winding')
-STAGE_KG = 140.0  # brackets 69 kg, blocks, plates and housings about as much again
 SPREAD = dict(exact=(0.85, 1.2), similar=(0.65, 1.5), guess=(0.5, 2.0))
 
 
@@ -181,10 +180,16 @@ def main():
         'Material and fasteners',
         'material',
         'aluminium bar',
-        'sensor holders, brackets and made stage parts, cut from solid',
-        (cm('alum') * 0.0027 + STAGE_KG) * 2,
+        'sensor holders, cut from solid',
+        cm('alum') * 0.0027 * 2,
         'kg',
     )
+    import stagemetal
+
+    metal = C.Counter()
+    for x in rd(stagemetal.TABLE):
+        metal[x['line']] += float(x['kg']) * stagemetal.SAWN
+    [add('Material and fasteners', 'material', k, stagemetal.WHAT, v, 'kg') for k, v in sorted(metal.items())]
     import slidein
 
     G = slidein.parts()[1]
