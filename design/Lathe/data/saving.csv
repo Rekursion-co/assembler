@@ -1,3 +1,3 @@
-case,people,runs,days_p95,machinist_h,helper_h,pay_usd,turn_days
-"used lathe, as planned",0.5,60,28.5,498,1331,197385,6.3
-lathe cell,0.58,60,28.5,498,1339,197707,6.3
+case,people,runs,days_p95,machinist_h,helper_h,pay_usd,turn_days,more_usd,plus_minus_usd
+"used lathe, as planned",0.5,240,28.5,510,1351,201134,6.3,,
+lathe cell,0.58,240,28.5,510,1359,201446,6.3,312,92

@@ -1,0 +1,17 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,H-Assembly-jig-E019,1,bed,969.0,2006.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,969.0,2072.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,969.0,2138.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,969.0,2204.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,1031.0,2006.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,1031.0,2072.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,1031.0,2138.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,1031.0,2204.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+021,H-Assembly-jig-E023,23,truck,971.0,2050.0,508.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+021,H-Assembly-jig-E023,23,truck,1029.0,2096.0,508.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+021,H-Assembly-jig-E022,23,truck,971.0,2057.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+021,H-Assembly-jig-E022,23,truck,971.0,2084.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+021,H-Assembly-jig-E022,23,truck,1029.0,2057.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+021,H-Assembly-jig-E022,23,truck,1029.0,2084.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+032,H-Assembly-jig-E024,25,lift carriage,973.0,2113.0,537.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+032,H-Assembly-jig-E024,25,lift carriage,1027.0,2113.0,597.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0

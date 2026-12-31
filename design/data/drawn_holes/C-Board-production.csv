@@ -1,0 +1,9 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+006,C-Board-production-E006,5,Blade-1,906.0,2557.11,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+006,C-Board-production-E006,5,Blade-1,906.0,2571.11,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+007,C-Board-production-E008,22,Tie,895.6,2591.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+007,C-Board-production-E008,22,Tie,895.6,2611.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Board-production-E023,10,Column-1,790.0,2218.75,745.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E023,10,Column-1,820.0,2258.75,745.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E024,20,Column1,1180.0,2218.75,745.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E024,20,Column1,1210.0,2258.75,745.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0

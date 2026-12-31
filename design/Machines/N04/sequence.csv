@@ -7,12 +7,12 @@ step,fit,units,members,route,path,joints,minutes
 5,002 drive pedestal,1,4,"[[2, 1, 0]]",-z,N04-E001:screw 4xM4x20 1.9 Nm,2.4
 6,003 Y cam box,1,19,"[[2, 1, 0]]",-z,N04-E002:screw 2xM4x10 1.9 Nm,1.7
 7,004 X cam box,1,21,"[[2, 1, 0]]",-z,N04-E003:screw 2xM4x10 1.9 Nm,1.7
-8,005 encoded belt brake,1,5,"[[2, 1, 0]]",-z,N04-E004:screw 14xM4x10 1.9 Nm,5.9
+8,005 encoded belt brake,1,5,"[[2, 1, 0]]",-z,"N04-E004:screw 14xM4x10 1.9 Nm (gone, see brackets.csv)",1
 9,007 X magnetic follower,1,22,"[[2, 1, 0]]",-z,N04-E006:screw 1xM4x16 1.9 Nm,1.4
 10,006 Y magnetic follower,1,20,"[[2, 1, 0]]",-z,N04-E005:screw 1xM4x16 1.9 Nm,1.4
 11,009 track75,1,3,"[[2, 1, 0]]",-z,N04-E008:screw 5xM4x20 0.79 Nm,2.8
 12,008 track-85,1,2,"[[2, 1, 0]]",-z,N04-E007:screw 5xM4x20 0.79 Nm,2.8
-13,010 truck,1,6,"[[2, 1, 0]]",-z,N04-E009:screw 4xM4x12 1.5 Nm,2.4
+13,010 truck,1,6,"[[2, 1, 0]]",-z,"N04-E009:screw 4xM4x12 1.5 Nm (gone, see brackets.csv)",1
 14,011 insert,1,9,"[[2, 1, 0]]",-z,N04-E010:plain slide,3
 15,017 keeper,1,10,"[[2, 1, 0]]",-z,N04-E014:screw 2xM2.5x8 0.17 Nm,2.0
 16,015 drawbar,1,7,"[[2, 1, 0]]",-z,N04-E012:screw 2xM4x10 1.9 Nm,1.7
@@ -22,8 +22,8 @@ step,fit,units,members,route,path,joints,minutes
 20,016 switch magnet,1,8,"[[2, 1, 0]]",-z,N04-E013:bond,5
 21,013 long shoe,1,15 14,"[[2, 1, 0]]",-z,N04-E018:plain slide,3
 22,014 short shoe,1,17 16,"[[2, 1, 0]]",-z,N04-E020:plain slide,3
-23,025 cross guide,1,29 28 27,"[[2, 1, 0]]",-z,N04-E023:screw 2xM5x20 2.7 Nm,9.7
-24,024 platen,1,30,"[[1, -1, 0]]",+y,N04-E026:screw 2xM4x10 1.9 Nm,1.7
+23,025 cross guide,1,29 28 27,"[[2, 1, 0]]",-z,"N04-E023:screw 2xM5x20 2.7 Nm (gone, see brackets.csv)",9
+24,024 platen,1,30,"[[1, -1, 0]]",+y,"N04-E026:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1
 25,023 probe2,1,33,"[[1, -1, 0]]",+y,N04-E028:screw 1xM2.5x10 0.34 Nm,1.5
 26,022 probe1,1,32,"[[1, -1, 0]]",+y,N04-E029:screw 1xM2.5x10 0.34 Nm,1.5
 27,021 probe0,1,31,"[[1, -1, 0]]",+y,N04-E027:screw 1xM2.5x10 0.34 Nm,1.5

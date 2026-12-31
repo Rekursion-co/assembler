@@ -8,10 +8,14 @@ for i in 0 1 2 3 4 5 6 7 8 9 10 11 12 13; do "$F" -B src/holdersolid.py $i 14 St
 python -B - <<'P'
 import json,glob,csv,sys
 S={x['no']:x for f in glob.glob('Stages/part_*.json') for x in json.load(open(f))}; R=list(csv.DictReader(open('Stages/adapters.csv',encoding='utf-8'))); want=json.load(open('Stages/shapes.json')); bad=[]
+sys.path.insert(0,'src'); import bodies; ONE=bodies.blocks(); of={a:b for b,L in ONE.items() for a in L[1:]}; mat={r['no']:r['material'] for r in R}
+steel={q for L in ONE.values() if any(mat[a]=='steel' for a in L) for q in L}      # one part is one material, the stronger one
 for r in R:
     s=S.get(r['no']); r['volume_cm3']=s['volume_cm3'] if s else ''; r['size']=s['size'] if s else ''; r['solid']=('clean' if not s['bad'] else s['bad']) if s else ''
-    if (s and s['bad']) or (r['no'] in want and not s): bad.append((r['no'],r['machine'],r['item'],r['role'],r['joint'],r['solid']))
+    if r['no'] in of: r['solid']='one part with '+of[r['no']]
+    if r['no'] in steel: r['material']='steel'
+    if (s and s['bad']) or (r['no'] in want and not s and r['no'] not in of): bad.append((r['no'],r['machine'],r['item'],r['role'],r['joint'],r['solid']))
 with open('Stages/adapters.csv','w',newline='',encoding='utf-8') as f: w=csv.DictWriter(f,R[0],lineterminator='\n'); w.writeheader(); w.writerows(R)
-print(len(R),'joints |',len(S),'solids of',len(want),'| kg',round(sum(float(r['volume_cm3'] or 0) for r in R)*2.7e-3,1),'| faults',len(bad)); [print('  ',b) for b in bad]; sys.exit(1 if bad else 0)
+print(len(R),'joints |',len(S),'solids of',len(want)-len(of),'| kg',round(sum(float(r['volume_cm3'] or 0) for r in R)*2.7e-3,1),'| faults',len(bad)); [print('  ',b) for b in bad]; sys.exit(1 if bad else 0)
 P
 r=$?; grep -h -A9 Traceback Stages/*.err; rm -f Stages/part_*.json Stages/*.err; [ $j = 0 ] || exit 1; [ $r = 0 ] || exit 2      # 2: only solids with the old screw places, fixings.py places them again

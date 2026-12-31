@@ -9,7 +9,7 @@ step,fit,units,members,route,path,joints,minutes
 7,010 Captive pad 46 -496,1,28,"[[2, 1, 0]]",-z,L-Dispatch-station-E018:bond,5
 8,009 Captive pad -58 -391,1,27,"[[2, 1, 0]]",-z,L-Dispatch-station-E015:bond,5
 9,008 Captive pad -58 -496,1,26,"[[2, 1, 0]]",-z,L-Dispatch-station-E017:bond,5
-10,004 Shelf (start a bench sub-assembly),1,18 20 22 19 21,,place in bench vice or on datum plate,,2
+10,"004 Shelf (work piece, ready)",1,18 20 22 19 21,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 11,001 Base,1,1 2 3 5 6,"[[2, 1, 0]]",-z,L-Dispatch-station-B001-1:screw 15xM4x10 1.9 Nm,6.2
 12,002 Journal controller,1,16,"[[2, 1, 0]]",-z,L-Dispatch-station-E001:screw 6xM4x10 1.9 Nm,3.1
 13,026 Land 17 Raised insert,1,B005,"[[2, 1, 0]]",-z,L-Dispatch-station-B001-B005:screw 2xM4x20 1.9 Nm,1.7
@@ -18,11 +18,11 @@ step,fit,units,members,route,path,joints,minutes
 16,023 Land 17 Raised insert,1,B002,"[[2, 1, 0]]",-z,L-Dispatch-station-B001-B002:screw 2xM4x20 1.9 Nm,1.7
 17,015 Beam 60,1,7,"[[2, 1, 0]]",-z,L-Dispatch-station-E021:screw 2xM4x20 1.9 Nm; L-Dispatch-station-E020:screw 2xM4x20 1.9 Nm,2.4
 18,012 Rail bed,1,8,"[[2, 1, 0]]",-z,L-Dispatch-station-E019:screw 2xM2.5x12 0.46 Nm,2.0
-19,016 Belt servo axis,1,9,"[[2, 1, 0]]",-z,L-Dispatch-station-E022:screw 10xM4x10 1.9 Nm,4.5
+19,016 Belt servo axis,1,9,"[[2, 1, 0]]",-z,"L-Dispatch-station-E022:screw 10xM4x10 1.9 Nm (gone, see brackets.csv)",1
 20,017 Truck,1,10,"[[2, 1, 0]]",-z,L-Dispatch-station-E023:screw 4xM4x8 1.5 Nm,2.4
 21,021 Arm,1,11,"[[2, 1, 0]]",-z,L-Dispatch-station-E025:screw 2xM4x8 1.9 Nm,1.7
 22,018 Imager,1,12,"[[1, -1, 0]]",+y,L-Dispatch-station-E026:screw 2xM4x8 1.5 Nm,1.7
 23,013 Macro lens,1,13,"[[1, -1, 0]]",+y,L-Dispatch-station-E028:bond,5
 24,014 Beam -80,1,4,"[[2, 1, 0]]",-z,L-Dispatch-station-E003:screw 2xM4x20 1.9 Nm; L-Dispatch-station-E005:screw 2xM4x20 1.9 Nm,2.4
 25,019 Strobe,1,14,"[[1, 1, 0]]",-y,L-Dispatch-station-L14-11:screw 2xM3x8 0.65 Nm; L-Dispatch-station-E027:screw 2xM4x8 1.4 Nm,2.4
-26,020 Home switch,1,15,"[[2, 1, 0]]",-z,L-Dispatch-station-E024:screw 2xM4x8 1.4 Nm,1.7
+26,020 Home switch,1,15,"[[2, 1, 0]]",-z,"L-Dispatch-station-E024:screw 2xM4x8 1.4 Nm (gone, see brackets.csv)",1

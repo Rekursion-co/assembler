@@ -11,18 +11,18 @@ step,fit,units,members,route,path,joints,minutes
 9,007 stop-1-1,1,4,"[[2, 1, 0]]",-z,N03-E006:screw 1xM3x30 0.33 Nm,1.4
 10,011 stop11,1,13,"[[2, 1, 0]]",-z,N03-E010:screw 1xM3x30 0.33 Nm,1.4
 11,010 stop1-1,1,12,"[[2, 1, 0]]",-z,N03-E009:screw 1xM3x30 0.33 Nm,1.4
-12,019 beltGuide-1,1,9 10,"[[2, 1, 0]]",-z,N03-E014:screw 2xM5x16 3.8 Nm; N03-E015:screw 2xM4x10 1.9 Nm,10.4
+12,019 beltGuide-1,1,9 10,"[[2, 1, 0]]",-z,"N03-E014:screw 2xM5x16 3.8 Nm (gone, see brackets.csv); N03-E015:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",9
 13,024 boom-1,1,11,"[[2, 1, 0]]",-z,N03-E019:screw 4xM5x20 2.7 Nm,5.4
 14,029 bridge body 2,1,20a 20b 20c,"[[2, 1, 0]]",-z,N03-E020:screw 2xM5x25 3.8 Nm,1.7
-15,022 brakedZ,1,21,"[[1, -1, 0]]",+y,N03-E021:screw 2xM4x10 1.9 Nm,1.7
-16,027 firstSlide,1,23 22,"[[2, 1, 0]]",-z,N03-E025:plain slide,3
+15,022 brakedZ,1,21,"[[1, -1, 0]]",+y,"N03-E021:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1
+16,027 firstSlide,1,23 22,"[[2, 1, 0]]",-z,"N03-E025:plain slide (gone, see brackets.csv)",3
 17,018 loadCell,1,24,"[[1, -1, 0]]",+y,N03-E027:screw 2xM4x16 1.4 Nm,1.7
 18,017 platen,1,25,"[[1, -1, 0]]",+y,N03-E028:screw 2xM4x8 1.5 Nm,1.7
 19,016 cup11,1,29,"[[1, -1, 0]]",+y,N03-E032:plain slide,3
 20,015 cup1-1,1,28,"[[1, -1, 0]]",+y,N03-E031:plain slide,3
 21,014 cup-11,1,27,"[[1, -1, 0]]",+y,N03-E030:plain slide,3
 22,013 cup-1-1,1,26,"[[1, -1, 0]]",+y,N03-E029:plain slide,3
-23,020 beltGuide1,1,17,"[[1, -1, 0]]",+y,N03-E016:screw 2xM4x10 1.9 Nm; N03-E017:screw 2xM4x10 1.9 Nm,2.4
+23,020 beltGuide1,1,17,"[[1, -1, 0]]",+y,"N03-E016:screw 2xM4x10 1.9 Nm (gone, see brackets.csv); N03-E017:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1
 24,025 boom1,1,19,"[[2, 1, 0]]",-z,N03-E022:screw 2xM4x20 1.9 Nm,1.7
 25,021 shoe1,1,18,"[[1, -1, 0]]",+y,N03-E023:screw 2xM4x16 1.9 Nm,1.7
 26,023 stackProbe,1,30,"[[1, -1, 0]]",+y,N03-E024:screw 2xM3x10 0.81 Nm,1.7

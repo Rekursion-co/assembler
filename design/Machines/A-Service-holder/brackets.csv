@@ -1,21 +1,32 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,screw on,J025,J024,2 x M3x12,1.0,from the right (towards -x),"(981.0, 2158.4, 730.85) (981.0, 2167.4, 735.85)",
-2,screw on,J025,fixed block of Z electric slide,2 x M4x16,2.4,from the left (towards +x),"(1053.0, 2148.5, 723.5) (1053.0, 2166.5, 723.5)",
-3,screws of the machine parts,Sole plate,Land 8 tray insert,,,,,see joints.csv and screws.csv
-4,screw on,unit of braked Y feed,J022,2 x M5x10,4.8,from the right (towards -x),"(895.5, 2257.5, 745.0) (895.5, 2257.5, 775.0)",threads of the bought part
-5,screw on,J024,rail of Z electric slide,2 x M3x12,1.0,from above,"(954.9, 2155.4, 727.95) (963.9, 2157.4, 727.95)",
-6,screws of the machine parts,Land 8 tray insert,tray insert,,,,,see joints.csv and screws.csv
-7,screw on,J020,carriage of braked Y feed,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the right (towards -x),"(940.0, 2302.5, 745.0) (940.0, 2302.5, 775.0) (940.0, 2332.5, 745.0) (940.0, 2332.5, 775.0)",threads of the bought part
-8,screw on,unit of braked Y feed,J021,2 x M5x10,4.8,from the right (towards -x),"(895.5, 2157.5, 745.0) (895.5, 2157.5, 775.0)",threads of the bought part
-9,screw on,J021,column,"1 x M4x16, 2 x M4x12",2.4,from the left (towards +x),"(950.0, 2184.5, 724.0) (950.0, 2194.5, 700.0) (950.0, 2176.5, 700.0)",
-10,screw on,receiver,carriage of Z electric slide,2 x M3x12,1.0,from the front (towards +y),"(964.5, 2142.5, 704.5) (964.5, 2142.5, 714.5)",threads of the bought part
-11,screw on,nut of Z electric slide,receiver with J023,2 x M3x20,1.0,from the right (towards -x),"(1043.0, 2135.4, 699.4) (1043.0, 2139.4, 706.4)",
-12,screw on,J024,ram,2 x M5x20,4.8,from below,"(968.5, 2165.0, 790.0) (975.5, 2150.0, 790.0)",
-13,screws of the machine parts,Sole plate,foot,,,,,see joints.csv and screws.csv
-14,screws of the machine parts,tray insert,spring lockold-1 wall 1,,,,,see joints.csv and screws.csv
-15,screws of the machine parts,tray insert,spring lockold1 wall 1,,,,,see joints.csv and screws.csv
-16,screws of the machine parts,tray insert,spring locknew-1 wall 1,,,,,see joints.csv and screws.csv
-17,screws of the machine parts,tray insert,spring locknew1 wall 1,,,,,see joints.csv and screws.csv
-18,screws of the machine parts,tray insert,force master,,,,,see joints.csv and screws.csv
-19,screws of the machine parts,parallel servo,jaw-1,,,,,see joints.csv and screws.csv
-20,screws of the machine parts,parallel servo,jaw1,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,screw on,J025,J024,2 x M3x12,1.0,from the right (towards -x),screwdriver,"(981.0, 2158.4, 730.85) (981.0, 2167.4, 735.85)",
+2,screw on,nut of Z electric slide,receiver with J023,2 x M3x20,1.0,from the right (towards -x),screwdriver,"(1043.0, 2135.4, 699.4) (1043.0, 2139.4, 706.4)",
+3,screw on,J025,fixed block of Z electric slide,2 x M4x16,2.4,from the left (towards +x),screwdriver,"(1053.0, 2148.5, 723.5) (1053.0, 2166.5, 723.5)",
+4,put the drive together,Z electric slide,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+5,screw on,Sole plate,Land 8 tray insert,12 x M4x20,1.9,from above,screwdriver,"(953.3, 1892.0, 576.0) (953.3, 1911.0, 576.0) (980.7, 1892.0, 576.0) (980.7, 1911.0, 576.0) (1019.3, 1892.0, 576.0) (1019.3, 1911.0, 576.0) (1046.7, 1892.0, 576.0) (1046.7, 1911.0, 576.0) (953.3, 1984.5, 576.0) (980.7, 2022.5, 576.0) (1019.3, 1984.5, 576.0) (1046.7, 2022.5, 576.0)","parts of the machine: joints.csv, screws.csv"
+6,screw on,tray insert,spring locknew1 wall 1,1 x M3x12,0.59,from below,screwdriver,"(1015.0, 1933.5, 576.0)","parts of the machine: joints.csv, screws.csv"
+7,screw on,Land 8 tray insert,tray insert,4 x M4x20,1.9,from above,screwdriver,"(953.3, 1882.5, 592.0) (980.7, 1920.5, 592.0) (1019.3, 1882.5, 592.0) (1046.7, 1920.5, 592.0)","parts of the machine: joints.csv, screws.csv"
+8,screw on,tray insert,spring lockold1 wall 1,1 x M3x12,0.59,from below,hand key,"(1015.0, 1873.5, 576.0)","parts of the machine: joints.csv, screws.csv"
+9,screw on,tray insert,spring locknew-1 wall 1,1 x M3x12,0.59,from below,hand key,"(985.0, 1933.5, 576.0)","parts of the machine: joints.csv, screws.csv"
+10,screw on,tray insert,spring lockold-1 wall 1,1 x M3x12,0.59,from below,hand key,"(985.0, 1873.5, 576.0)","parts of the machine: joints.csv, screws.csv"
+11,screw on,J024,rail of Z electric slide,2 x M3x12,1.0,from above,screwdriver,"(954.9, 2155.4, 727.95) (963.9, 2157.4, 727.95)",
+12,screw on,unit of braked Y feed,J022,2 x M5x10,4.8,from the right (towards -x),screwdriver,"(895.5, 2257.5, 745.0) (895.5, 2257.5, 775.0)",threads of the bought part; J022 is one part with J021
+13,screw on,receiver,carriage of Z electric slide,2 x M3x12,1.0,from the front (towards +y),screwdriver,"(964.5, 2142.5, 704.5) (964.5, 2142.5, 714.5)",threads of the bought part
+14,screw on,J024,ram,2 x M5x20,4.8,from below,screwdriver,"(968.5, 2165.0, 790.0) (975.5, 2150.0, 790.0)",
+15,screw on,camera1,parallel servo,1 x M4x8,1.4,from the left (towards +x),screwdriver,"(969.0, 2127.5, 710.0)","parts of the machine: joints.csv, screws.csv"
+16,screw on,parallel servo,jaw-1,1 x M4x10,1.5,from below,screwdriver,"(985.0, 2127.5, 685.0)","parts of the machine: joints.csv, screws.csv"
+17,screw on,parallel servo,jaw1,1 x M4x10,1.5,from below,screwdriver,"(1015.0, 2127.5, 685.0)","parts of the machine: joints.csv, screws.csv"
+18,screw on,J020,carriage of braked Y feed,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the right (towards -x),screwdriver,"(940.0, 2302.5, 745.0) (940.0, 2302.5, 775.0) (940.0, 2332.5, 745.0) (940.0, 2332.5, 775.0)",threads of the bought part
+19,screw on,unit of braked Y feed,J021,2 x M5x10,4.8,from the right (towards -x),screwdriver,"(895.5, 2157.5, 745.0) (895.5, 2157.5, 775.0)",threads of the bought part
+20,screw on,J021,column,"1 x M4x16, 2 x M4x12",2.4,from the left (towards +x),screwdriver,"(950.0, 2184.5, 724.0) (950.0, 2194.5, 700.0) (950.0, 2176.5, 700.0)",
+21,screw on,Sole plate,foot,24 x M5x12,3.8,from below,screwdriver,"(896.25, 2093.75, 450.0) (896.25, 2179.25, 450.0) (896.25, 2264.75, 450.0) (896.25, 2350.25, 450.0) (896.25, 2435.75, 450.0) (896.25, 2521.25, 450.0) (965.417, 2093.75, 450.0) (965.417, 2179.25, 450.0) (965.417, 2264.75, 450.0) (965.417, 2350.25, 450.0) (965.417, 2435.75, 450.0) (965.417, 2521.25, 450.0) (1034.583, 2093.75, 450.0) (1034.583, 2179.25, 450.0) (1034.583, 2264.75, 450.0) (1034.583, 2350.25, 450.0) (1034.583, 2435.75, 450.0) (1034.583, 2521.25, 450.0) (1103.75, 2093.75, 450.0) (1103.75, 2179.25, 450.0) (1103.75, 2264.75, 450.0) (1103.75, 2350.25, 450.0) (1103.75, 2435.75, 450.0) (1103.75, 2521.25, 450.0)","parts of the machine: joints.csv, screws.csv"
+22,screw on,parallel servo,receiver,2 x M4x10,1.9,from the front (towards +y),screwdriver,"(974.0, 2122.5, 700.0) (1026.0, 2122.5, 724.0)","parts of the machine: joints.csv, screws.csv"
+23,screw on,tray insert,load stopnew1,1 x M2.5x8,0.46,from above,screwdriver,"(1015.0, 1964.5, 618.0)","parts of the machine: joints.csv, screws.csv"
+24,screw on,tray insert,load stopnew-1,1 x M2.5x8,0.46,from above,screwdriver,"(985.0, 1964.5, 618.0)","parts of the machine: joints.csv, screws.csv"
+25,screw on,tray insert,force master,1 x M4x16,1.9,from above,screwdriver,"(1000.0, 2012.5, 606.0)","parts of the machine: joints.csv, screws.csv"
+26,screw on,camera-1,receiver,1 x M4x10,1.9,from the front (towards +y),screwdriver,"(963.0, 2108.5, 710.0)","parts of the machine: joints.csv, screws.csv"
+27,screw on,camera1,receiver,1 x M4x10,1.9,from the front (towards +y),screwdriver,"(1037.0, 2108.5, 710.0)","parts of the machine: joints.csv, screws.csv"
+28,screw on,camera-1,parallel servo,1 x M4x8,1.4,from the left (towards +x),screwdriver,"(957.0, 2127.5, 710.0)","parts of the machine: joints.csv, screws.csv"
+29,screw on,tray insert,load stopold1,1 x M2.5x8,0.46,from above,screwdriver,"(1015.0, 1904.5, 618.0)","parts of the machine: joints.csv, screws.csv"
+30,screw on,tray insert,load stopold-1,1 x M2.5x8,0.46,from above,screwdriver,"(985.0, 1904.5, 618.0)","parts of the machine: joints.csv, screws.csv"
+31,screw on,J020,ram,6 x M4x16,1.4,from above,screwdriver,"(960.0, 2177.5, 820.0) (960.0, 2262.5, 820.0) (960.0, 2347.5, 820.0) (1040.0, 2177.5, 820.0) (1040.0, 2262.5, 820.0) (1040.0, 2347.5, 820.0)","parts of the machine: joints.csv, screws.csv"

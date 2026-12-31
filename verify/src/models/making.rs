@@ -535,8 +535,8 @@ fn way_in(d: &Design) -> Finding {
     for (m, f) in d.of_machines(r"^screws\.csv$") {
         let parts = d.rows(&format!("Machines/{m}/parts.csv"));
         let ids: HashMap<&str, &str> = parts.iter().map(|r| (&r["no"], &r["ids"])).collect();
-        // a bought part brings its own holes
-        for r in d.rows(&f).iter().filter(|r| &r["style"] != "vendor flange") {
+        // a bought part brings its own holes. Where a real drive or its bracket stands in the place of the drawn part, that part's box says nothing: build_order proves these
+        for r in d.rows(&f).iter().filter(|r| &r["style"] != "vendor flange" && r["replaced"].is_empty()) {
             n += 1;
             let body = machines.get(m.as_str());
             let boxes: Vec<Box3> = (ids.get(&r["head_item"]).unwrap_or(&"").split_whitespace())
