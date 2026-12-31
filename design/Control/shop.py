@@ -448,6 +448,9 @@ class Flow(Shop):
     def found(s):
         s.port = False  # a finished stator lies in the port
         s.works = C.Counter()  # seconds that each unit worked
+        s.begun = (
+            {}
+        )  # (nr, chunk) -> when it began. After a new start of the program a wait begins again, and so does its time here
         for r in s.L:
             has = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')]  # fmt: skip
             if r['state'] == 'waits' and has:
@@ -543,7 +546,33 @@ class Flow(Shop):
                     return False
         elif c['unit'] in s.touched() or hand.job and hand.spec and hand.spec.get('home'):
             return False
+        if c['heats'] and s.early(r):
+            return False
         return s.safe(r['nr'], i)
+
+    def early(s, r):
+        """Would this stator come out of the oven before the grinding table is free? Then it waits cold, because nothing may stay on the hot plate or in the oven for longer than it has to.
+        The stators before it are bonded and cured while others cool, but the grinding table takes them one after the other.
+        """
+        q, t = s.cell.q, 0.0
+
+        def left(r):
+            """Seconds that this motor still needs on its hot way, and on the grinding table."""
+            p, name = jobs.params(q, r['spec']), r['spec']['list']
+            hot = dict(press=p['bond_s'], coat=p['cure_s'], grind=p['cool_s'] + p.get('grind_bore', 0) + p.get('grind_rotor', 0))  # fmt: skip
+            for i, c in enumerate(jobs.phases(q, name)):
+                if c['unit'] in hot and c['cooks']:
+                    state = r['chunks'].get(str(i))
+                    gone = s.now - s.begun.get((r['nr'], i), s.now) if state == 'runs' else 0.0
+                    short = s.cell.m[c['unit']].short  # tests
+                    hot[c['unit']] = 0.0 if state == 'done' else max(hot[c['unit']] * short - gone, 0.0)
+            return hot['press'] + hot['coat'], hot['grind']
+
+        for other in s.run():
+            if other['nr'] < r['nr']:
+                a, b = left(other)
+                t = max(t, a) + b
+        return t > left(r)[0]
 
     def must(s):
         """The trip that has to come next, because the hand still holds the piece of the one before."""
@@ -640,6 +669,7 @@ class Flow(Shop):
                     return
                 s.said = ''
                 r['chunks'][str(i)] = 'runs'
+                s.begun[r['nr'], i] = s.now
                 s.set(r, 'runs')
                 held = s.claims()
         n, on = s.next(), s.run()

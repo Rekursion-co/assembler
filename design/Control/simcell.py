@@ -56,6 +56,7 @@ class CellBus:
                 s.w[c['cell']] = World(s, c['cell'], cells.load(c['cell'], c.get('folder')))
             w = s.w[c['cell']]
             w.slow = max(c.get('short', 1.0), 0.03)
+            w.short = c.get('short', 1.0)
             for n, a in c['axes'].items():
                 w.axis[n] = a
                 w.unit[n] = m
@@ -380,6 +381,8 @@ class World:
         s.deeper = 0.0  # mm that the floors of a part lie deeper than drawn
         s.offs = {}  # step -> how much farther from the edge the cone has run than it should, mm: (least, most)
         s.slow = 1.0  # tests: share of the warming time
+        s.short = 1.0  # tests: share of all waiting times
+        s.stator = None  # °C of the one on the grinding table
         s.leaky, s.loose = (
             0.0,
             False,
@@ -461,6 +464,7 @@ class World:
             )
             s.bar = max(0.0, s.bar)
             s._sheet(dt)
+            s._cools(dt)
             s._pressed()
             for n, T in s.hot.items():
                 P = 400.0 if (s.on(f'{n} relay') or f'{n} relay' in s.stuck) and s.power() else 0.0
@@ -493,6 +497,23 @@ class World:
         elif w == 'magnet up' and s.sheet and s.last('cut/Stacker lift')[0].startswith('sheet down on the'):
             to = s.laid if s.last('cut/Stacker lift')[0].endswith('stators') else s.cups
             to.setdefault(m.spec.get('nr'), {})[m.k] = s.coil
+
+    def _cools(s, dt):
+        """The hand brings a stator from the oven to the grinding table, and there it gets cold in the time of design/Motors/src/cooling.py. The wheel spoils a warm one."""
+        for u in ('hand', 'grind') if s.plant and 'Motors grind' in s.plant.m else ():
+            m = s.plant.m[f'Motors {u}']
+            L = m.cfg['moves'].get(m.job) or ()
+            if m.k >= len(L):
+                continue
+            w = L[m.k]['what']
+            if u == 'hand' and w == 'grind: open':
+                s.stator = s.hot['Oven heater']
+            elif u == 'grind' and s.stator is not None:
+                need = s.q['cools'][m.spec['list']] * s.short
+                P = s.q['values']
+                s.stator += (P['cell_C'] - s.stator) * min(1.0, dt / need * math.log((P['bond_C'] - P['cell_C']) / (P['grind_C'] - P['cell_C'])))  # fmt: skip
+                if m.moving and s.rpm['Spindle motor speed'] > 1000 and s.stator > P['grind_C'] + 1.0 and w.endswith('along the bore'):
+                    s.harm = s.harm or f'the wheel grinds a stator of {s.stator:.0f} °C: its bore will be too tight'
 
     def _bar(s, dt):
         """A turned part: chips only with coolant and a bar that turns. The place of the slide in a last cut decides what the part has in the end."""

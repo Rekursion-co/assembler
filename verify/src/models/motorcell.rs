@@ -1342,7 +1342,7 @@ pub fn timing(c: &Cell, d: &Design, motor: &str) -> BTreeMap<String, f64> {
         let mut time = 0.0f64;
         for (k, v) in &to {
             time = time.max(seconds((v - at[*k]).abs(), c.axes[*k].speed, c.axes[*k].accel));
-            at[*k] = *v;
+            at[*k] = if c.axes[*k].name == "Cut feed" { 0.0 } else { *v }; // the feed roll goes on from where it stands
         }
         let mine = to.iter().any(|t| c.axes[t.0].name.starts_with("Runner"));
         *out.entry(if mine { "runner".into() } else { r["station"].to_string() }).or_default() += time;

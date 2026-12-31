@@ -1261,6 +1261,8 @@ pub fn list() -> Vec<Fault> {
     plant("a laser with the beam of a thick fibre", process, value("laser_m2", 5.0), "motormaking.focus");
     plant("needles without a blade", "Motors/inputs/needles.csv", every(set("blade", "0")), "motormaking.needle_free");
     plant("an air gap of 0.03 mm", step, every(times("gap", 0.5)), "motormaking.rotor_free");
+    let cooling = "Motors/data/cooling.csv";
+    plant("stators that go warm to the wheel", cooling, every(times("seconds", 0.5)), "motormaking.grind_heat");
     plant("powder that cures for two hours", process, value("cure_s", 4.0), "motormaking.set_days");
     plant(
         "electronics of own motors at four times the price",

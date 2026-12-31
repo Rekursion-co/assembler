@@ -1,4 +1,4 @@
-"""Writes the moves that make one motor: data/moves.csv, data/pieces.csv and data/busy.csv.
+"""Writes the moves that make one motor: data/moves.csv, data/pieces.csv, data/busy.csv and data/cooling.csv.
 
 python design/Motors/src/program.py. The checks play these moves and look for collisions, empty grips and moves
 beyond the end of an axis. The order is the order of one motor. In the shop the stations work side by side.
@@ -34,6 +34,7 @@ from cell import (
     Y,
     frame,
 )
+import cooling
 from kit import table, write
 import ownparts
 
@@ -42,6 +43,8 @@ HAND = 95.0  # from the lower side of the arm to the finger tips
 HIGH = 1211.0  # lower side of the arm at the top
 PLUG = 171.0  # from the lower side of the arm to the end of the plug, when the fingers hold its handle
 SWAP = 5090.0  # here the arm turns over from west to east, between oven and grinder
+WEB = 2.0  # mm of steel between two sheets in the strip
+ROLL = 19.0  # mm, diameter of the feed roll in cell.py
 FOIL = 0.1  # mm, ring of PTFE between two cups of a rotor, so that they come apart after the press
 BESIDE = 0.92  # degrees of the stacker, 2.5 mm: every second cup lies so far beside the one below, and a person sees where to part them
 DRIVER = 21.0  # mm from the middle to the driver when the head stands at home. It reaches no screw that lies closer
@@ -63,6 +66,13 @@ def driven(kind):
     if r < DRIVER:
         return None
     return round(r - DRIVER, 3), sorted(round(-math.degrees(math.atan2(y, x)) % 360, 1) for x, y in P)
+
+
+def feeds(half, rotor):
+    """Degrees that the feed roll turns from one sheet of the stator to the next, and between a sheet of the stator and one of the rotor. 2 mm of steel stay between two sheets.
+    With one turn for all motors the sheets of the M57 and the M60 would lie over the holes of the sheets before."""
+    turn = lambda mm: round(mm / (math.pi * ROLL) * 360, 1)
+    return turn(2 * half + WEB), turn(half + rotor + WEB)
 
 
 def rotor(kind):
@@ -189,7 +199,7 @@ class Program:
             self.do(f'over the {name}', {'Stacker turn': turn}, station=s)
             self.do(f'sheet down on the {name}', {'Stacker lift': 56.9}, station=s)
             self.do('magnet up', {'Stacker lift': 0}, station=s)
-            self.do('strip moves on', {'Cut feed': 260}, station=s)
+            self.do('strip moves on', {'Cut feed': feeds(self.half, self.rotor_r)[1]}, station=s)
         self.do('stator stack is complete', act='make', piece='stator', by=f'{AT["stator"]:g} {Y:g} {h:g}', station=s)
         self.do('rotor stack is complete', act='make', piece=self.core, by=f'{AT["rotor"]:g} 455 {h:g}', station=s)
         self.do('stacker back over the strip', {'Stacker turn': 33.18}, station=s)
@@ -374,6 +384,7 @@ class Program:
         self.visit('press', AT['press'], Y, self.low(NEST, self.stator), self.half, 'stator', 'take')
         self.coat()
         self.visit('grind', AT['grind'], Y, self.low(seat, self.stator), self.half, 'stator', 'put', by='Grind table')
+        self.do('stator cools', station='grind')  # it comes from the oven with 200 °C, cooling.py
         self.do('stator stands true', station='grind')
         self.grind('stator', self.stator, bore - wheel)
         self.do('stator goes to the winding table', act='gone', piece='stator', station='grind')
@@ -592,6 +603,7 @@ def main():
     keys = list(pieces[0])
     write('data/pieces.csv', [{k: q.get(k, 0) for k in keys} for q in pieces])
     write('data/busy.csv', busy)
+    write('data/cooling.csv', cooling.rows())
     print(len(moves), 'moves')
 
 

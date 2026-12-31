@@ -15,12 +15,18 @@ powder_low_C,165,°C,"assumption: a powder for motors is cured at 180 to 200 °C
 cure_s,1800,s,"the same maker: 30 to 60 minutes at 180 to 200 °C"
 dip_s,6,s,assumption for 0.25 mm of epoxy
 cool_W_m2K,20,W/m2K,a hot body in still air with radiation
+grind_C,30,°C,"the stator is ground when it has cooled to this. 5 K over the air: the bore of an M42 is then 0.001 mm too large, straight from the oven it would be 0.027"
+cell_C,25,°C,"air of the cell. Assumption"
+skin_e,0.9,,"share of radiation that epoxy sends out, usual value"
+grind_hand_s,240,s,"a person scrapes the rims of the cold stator on the grinding table and sets it true, inputs/own_steps.csv: 3 and 1 minutes. Assumption"
+cool_s,6060,s,"so long a stator cools on the grinding table before the wheel may touch it, in still air: the M60S, the slowest. Each kind has its own time in data/cooling.csv, 19 to 101 minutes. Calculated in src/cooling.py, nobody has measured it"
 grind_stock,0.05,mm,left on the radius by the laser and the press
 grind_mm3_s,0.5,mm3/s,assumption for a small CBN wheel
 grind_J_mm3,40,J/mm3,usual for grinding steel
 wire_N_mm2,60,N/mm2,"tension of the wire where it comes to the tooth. A maker of such wire allows 65 for the thickest to 82 for the thinnest (Elektrisola). design/Control/pull.py says what the brake is asked for"
 bearing_N,500,N,force of the joining press
 glue_s,300,s,"retaining adhesive holds after 5 minutes, usual data sheet value"
+rotor_glue_h,24,h,"glue of a rotor on its shaft, inputs/own_steps.csv. The first motor of each kind waits for it, after that a rotor is in hand"
 test_s,90,s,"leak test, then voltage and drag at two speeds: about 20 s. The rest is for the hand that changes the motor. Resistance and insulation are measured by hand"
 nozzle,0.5,mm,cutting head
 air_bar,8,bar,cutting air over the atmosphere
