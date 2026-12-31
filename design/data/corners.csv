@@ -219,7 +219,7 @@ J387,y,68,,20,84.5,98,0.5,J388 X motor unit
 J387,z,67.5,84.5,,12,20,1.5,J388 X motor unit
 J388,x,,46,16,0,72,0.5,J387 X motor unit
 J390,x,,50,21,0,32,0.5,cap 336
-J392,x,,38,23,14,32,0.5,cap 336
+J392,x,,38,23,22,34,0.5,cap 336
 J397,z,14,28,,18,50,1,brake drive rack
 J399,y,23,,70.85,51.85,68,1,band of brake drive
 J399,y,37,,70.85,51.85,68,1,band of brake drive
@@ -484,22 +484,6 @@ H172,y,7.8,,39.8,11.3,36.7,0.5,the bought part
 H172,y,7.8,,140.2,11.3,36.7,0.5,the bought part
 H172,z,7.8,11.3,,39.8,140.2,0.5,the bought part
 H172,z,7.8,36.7,,39.8,140.2,0.5,the bought part
-H178,x,,2.8,25.2,21.4,98.6,0.5,the bought part
-H178,x,,35.2,25.2,21.4,98.6,0.5,the bought part
-H178,y,21.4,,25.2,2.8,35.2,0.5,the bought part
-H178,y,98.6,,25.2,2.8,35.2,0.5,the bought part
-H178,z,21.4,2.8,,0,25.2,0.5,the bought part
-H178,z,21.4,35.2,,0,25.2,0.5,the bought part
-H178,z,98.6,2.8,,0,25.2,0.5,the bought part
-H178,z,98.6,35.2,,0,25.2,0.5,the bought part
-H179,x,,2.8,25.2,21.4,98.6,0.5,the bought part
-H179,x,,35.2,25.2,21.4,98.6,0.5,the bought part
-H179,y,21.4,,25.2,2.8,35.2,0.5,the bought part
-H179,y,98.6,,25.2,2.8,35.2,0.5,the bought part
-H179,z,21.4,2.8,,0,25.2,0.5,the bought part
-H179,z,21.4,35.2,,0,25.2,0.5,the bought part
-H179,z,98.6,2.8,,0,25.2,0.5,the bought part
-H179,z,98.6,35.2,,0,25.2,0.5,the bought part
 H202,x,,9.8,1.8,59.8,100,0.5,the bought part
 H202,x,,9.8,22.2,59.8,100,0.5,the bought part
 H202,x,,70.2,1.8,59.8,100,0.5,the bought part
