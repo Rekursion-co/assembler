@@ -5,8 +5,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 004,Strain bridge 111 -520,21,BUY,purchased,1x18x22,0.0004,none,bridge,10.0,0
 005,Strain bridge 111 -390,22,BUY,purchased,1x18x22,0.0004,none,bridge,10.0,0
 006,Receipt controller,18,BUY,purchased,64x140x65,0.5824,none,computer,110.0,0
-007,Tie,8,MAKE,EN AW-6082-T651,140x50x6,0.1134,"clear anodise 10 um, mask bores",mechanical,41.2,6
-008,Guide support,9,MAKE,EN AW-6082-T651,105x330x6,0.5613,"clear anodise 10 um, mask bores",mechanical,126.8,14
+007,Tie,8,MAKE,EN AW-6082-T651,140x50x6,0.1134,"clear anodise 10 um, mask bores",mechanical,41.2,4
+008,Guide support,9,MAKE,EN AW-6082-T651,105x330x6,0.5613,"clear anodise 10 um, mask bores",mechanical,126.8,4
 009,Lens,15,BUY,optical unit,20x20x5,0.005,none,mechanical,10.0,0
 010,Light,16,BUY,purchased,5x30x5,0.0008,none,light,10.0,0
 011,Top rail -90,4,MAKE,EN AW-6082-T651,20x380x24,0.4925,"clear anodise 10 um, mask bores",mechanical,126.9,4

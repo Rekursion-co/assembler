@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,bed,1 7 8 15 16,MAKE,EN AW-6082-T651,450x600x312,12.5086,"clear anodise 10 um, mask bores",mechanical,598.7,40
+001,bed,1 7 8 15 16,MAKE,EN AW-6082-T651,450x600x312,12.5086,"clear anodise 10 um, mask bores",mechanical,598.7,32
 002,riser,2,MAKE,POM-C natural,200x160x100,4.512,none,mechanical,184.4,20
 003,cassette,3,MAKE,EN AW-6082-T651,212x170x6,0.5838,"clear anodise 10 um, mask bores",mechanical,126.1,31
 004,remaining19,32,MAKE,EN AW-6082-T651,180x140x19,1.2928,"clear anodise 10 um, mask bores",mechanical,118.3,9
@@ -27,4 +27,4 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 026,secondSlide,23,MAKE,S275JR,28x22x117,0.5658,zinc phosphate and oil,mechanical,30.1,4
 027,firstSlide,22,MAKE,S275JR,36x28x118,0.9337,zinc phosphate and oil,mechanical,31.5,10
 028,Sole plate,B001,MAKE,EN AW-6082-T651,462x612x10,7.6341,"clear anodise 10 um, mask bores",mechanical,598.7,12
-029,bridge body 2,20a 20b 20c,MAKE,EN AW-6082-T651,334x38x45,1.4349,"clear anodise 10 um, mask bores",mechanical,369.8,19
+029,bridge body 2,20a 20b 20c,MAKE,EN AW-6082-T651,334x38x45,1.4349,"clear anodise 10 um, mask bores",mechanical,369.8,17

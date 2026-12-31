@@ -1,12 +1,13 @@
 # H-Stock-saw: Build32 detail
 
-Digital detail is complete: 27 items (17 made, 9 bought), 20 screwed joints, lowest screw safety factor 2.05, 24 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
+Digital detail is complete: 27 items (17 made, 9 bought), 17 screwed joints, lowest screw safety factor 2.05, 24 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
-[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
+[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
 ## Decisions
 
 - Linear motor guide + Tow shoe: purchased matched linear guide set
+- 6 joints belong to drawn drives. Real drives on brackets have taken their place. They have a mark in the lists, their holes are not drilled and their screws are not bought.
 - 2 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
 - 1 joints between touching parts of the same material become single machined pieces.
 

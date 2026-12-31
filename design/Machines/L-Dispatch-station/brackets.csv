@@ -1,18 +1,32 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,glue on the bench,J231,unit of Belt servo axis,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 21x28 mm. Leave it overnight"
-2,screw on,unit of Belt servo axis,J229,2 x M5x10,4.8,from below,"(929.0, 2221.5, 778.5) (959.0, 2221.5, 778.5)",threads of the bought part
-3,screw on,unit of Belt servo axis,J230,2 x M5x10,4.8,from below,"(929.0, 2421.5, 778.5) (959.0, 2421.5, 778.5)",threads of the bought part
-4,screws of the machine parts,Post -80 -14,Beam -80,,,,,see joints.csv and screws.csv
-5,screws of the machine parts,Post -80 -295,Beam -80,,,,,see joints.csv and screws.csv
-6,screw on,J228,carriage of Belt servo axis,2 x M5x20,4.8,from below,"(959.0, 2404.0, 734.0) (959.0, 2434.0, 734.0)",threads of the bought part
-7,screw on,J229,Beam -80,"1 x M4x16, 2 x M4x12",2.4,from the left (towards +x),"(920.0, 2199.5, 713.5) (920.0, 2230.5, 721.5) (920.0, 2230.5, 710.5)",
-8,screw on,J230,Beam -80,2 x M3x12,1.0,from above,"(927.9, 2510.4, 726.0) (936.9, 2510.4, 726.0)",
-9,screw on,J231,Home switch,2 x M4x16,2.4,from the back (towards -y),"(984.0, 2478.5, 738.0) (995.0, 2478.5, 740.0)",
-10,screws of the machine parts,Sole plate,Base,,,,,see joints.csv and screws.csv
-11,screws of the machine parts,Sole plate,Land 17 Raised insert,,,,,see joints.csv and screws.csv
-12,screws of the machine parts,Truck,Arm,,,,,see joints.csv and screws.csv
-13,screws of the machine parts,Post 60 -295,Beam 60,,,,,see joints.csv and screws.csv
-14,screws of the machine parts,Post 60 -14,Beam 60,,,,,see joints.csv and screws.csv
-15,screws of the machine parts,Rail bed,Beam 60,,,,,see joints.csv and screws.csv
-16,screws of the machine parts,Imager,Arm,,,,,see joints.csv and screws.csv
-17,screws of the machine parts,Strobe,Arm,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,glue on the bench,J231,unit of Belt servo axis,,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 21x28 mm. Leave it overnight"
+2,screw on,Shelf,Serial unit,9 x M3x16,0.33,from above,screwdriver,"(940.75, 1981.25, 686.0) (940.75, 2043.5, 686.0) (940.75, 2105.75, 686.0) (1000.0, 1981.25, 686.0) (1000.0, 2043.5, 686.0) (1000.0, 2105.75, 686.0) (1059.25, 1981.25, 686.0) (1059.25, 2043.5, 686.0) (1059.25, 2105.75, 686.0)","a carrier or a piece of the work, on a bench of its own"
+3,glue in the machine,Serial unit,Captive pad -58 -496,,,,,,"bond, joint L-Dispatch-station-E017. Leave it overnight"
+4,glue in the machine,Serial unit,Captive pad -58 -391,,,,,,"bond, joint L-Dispatch-station-E015. Leave it overnight"
+5,glue in the machine,Serial unit,Captive pad 46 -391,,,,,,"bond, joint L-Dispatch-station-E016. Leave it overnight"
+6,glue in the machine,Serial unit,Captive pad 46 -496,,,,,,"bond, joint L-Dispatch-station-E018. Leave it overnight"
+7,screw on,Sole plate,Base,15 x M4x10,1.9,from above,"hand key for 4 of 15, screwdriver for the rest","(913.0, 2183.5, 468.0) (913.0, 2265.5, 468.0) (913.0, 2347.5, 468.0) (913.0, 2429.5, 468.0) (913.0, 2511.5, 468.0) (1000.0, 2183.5, 468.0) (1000.0, 2265.5, 468.0) (1000.0, 2347.5, 468.0) (1000.0, 2429.5, 468.0) (1000.0, 2511.5, 468.0) (1087.0, 2183.5, 468.0) (1087.0, 2265.5, 468.0) (1087.0, 2347.5, 468.0) (1087.0, 2429.5, 468.0) (1087.0, 2511.5, 468.0)","parts of the machine: joints.csv, screws.csv"
+8,screw on,Base,Journal controller,6 x M4x10,1.9,from above,screwdriver,"(960.0, 2238.5, 512.0) (960.0, 2300.5, 512.0) (960.0, 2362.5, 512.0) (1040.0, 2238.5, 512.0) (1040.0, 2300.5, 512.0) (1040.0, 2362.5, 512.0)","parts of the machine: joints.csv, screws.csv"
+9,screw on,unit of Belt servo axis,J229,2 x M5x10,4.8,from below,screwdriver,"(929.0, 2221.5, 778.5) (959.0, 2221.5, 778.5)",threads of the bought part
+10,screw on,unit of Belt servo axis,J230,2 x M5x10,4.8,from below,screwdriver,"(929.0, 2421.5, 778.5) (959.0, 2421.5, 778.5)",threads of the bought part
+11,screw on,Sole plate,Land 17 Raised insert,8 x M4x20,1.9,from above,"hand key for 1 of 8, screwdriver for the rest","(928.8, 1976.5, 576.0) (966.8, 2014.5, 576.0) (928.8, 2072.5, 576.0) (966.8, 2110.5, 576.0) (1033.2, 1976.5, 576.0) (1071.2, 2014.5, 576.0) (1033.2, 2072.5, 576.0) (1071.2, 2110.5, 576.0)","parts of the machine: joints.csv, screws.csv"
+12,screw on,Post -80 -14,Beam -80,2 x M4x20,1.9,from above,screwdriver,"(930.0, 2469.5, 726.0) (930.0, 2487.5, 726.0)","parts of the machine: joints.csv, screws.csv"
+13,screw on,Post -80 -295,Beam -80,2 x M4x20,1.9,from above,screwdriver,"(930.0, 2188.5, 726.0) (930.0, 2206.5, 726.0)","parts of the machine: joints.csv, screws.csv"
+14,screw on,J230,Beam -80,2 x M3x12,1.0,from above,hand key,"(927.9, 2510.4, 726.0) (936.9, 2510.4, 726.0)",
+15,screw on,J228,carriage of Belt servo axis,2 x M5x20,4.8,from below,screwdriver,"(959.0, 2404.0, 734.0) (959.0, 2434.0, 734.0)",threads of the bought part
+16,screw on,Imager,Strobe,2 x M4x8,1.4,from the back (towards -y),screwdriver,"(1033.0, 2215.5, 723.0) (1045.0, 2215.5, 737.0)","parts of the machine: joints.csv, screws.csv"
+17,screw on,J228,Truck,4 x M4x8,1.5,from above,screwdriver,"(981.0, 2414.0, 742.0) (981.0, 2439.0, 742.0) (1019.0, 2414.0, 742.0) (1019.0, 2439.0, 742.0)","parts of the machine: joints.csv, screws.csv"
+18,screw on,J229,Beam -80,"1 x M4x16, 2 x M4x12",2.4,from the left (towards +x),screwdriver,"(920.0, 2199.5, 713.5) (920.0, 2230.5, 721.5) (920.0, 2230.5, 710.5)",
+19,screw on,J231,Home switch,2 x M4x16,2.4,from the back (towards -y),screwdriver,"(984.0, 2478.5, 738.0) (995.0, 2478.5, 740.0)",
+20,screw on,Truck,Arm,2 x M4x8,1.9,from above,screwdriver,"(989.0, 2401.5, 750.0) (1019.0, 2451.5, 750.0)","parts of the machine: joints.csv, screws.csv"
+21,screw on,Post 60 -295,Beam 60,2 x M4x20,1.9,from above,screwdriver,"(1070.0, 2188.5, 726.0) (1070.0, 2206.5, 726.0)","parts of the machine: joints.csv, screws.csv"
+22,screw on,Post 60 -14,Beam 60,2 x M4x20,1.9,from above,screwdriver,"(1070.0, 2469.5, 726.0) (1070.0, 2487.5, 726.0)","parts of the machine: joints.csv, screws.csv"
+23,screw on,Rail bed,Beam 60,2 x M2.5x12,0.46,from the right (towards -x),screwdriver,"(1080.0, 2263.475, 709.0) (1080.0, 2428.525, 709.0)","parts of the machine: joints.csv, screws.csv"
+24,screw on,Raised insert,Web 58,3 x M2.5x12,0.19,from below,screwdriver,"(1065.0, 1970.95, 576.0) (1065.0, 2043.5, 576.0) (1065.0, 2116.05, 576.0)","a carrier or a piece of the work, on a bench of its own"
+25,screw on,Raised insert,Web -72,3 x M2.5x12,0.19,from below,screwdriver,"(935.0, 1970.95, 576.0) (935.0, 2043.5, 576.0) (935.0, 2116.05, 576.0)","a carrier or a piece of the work, on a bench of its own"
+26,screw on,Side 58,Stop -510,2 x M3x12,0.33,from the right (towards -x),screwdriver,"(1072.0, 1972.5, 673.75) (1072.0, 1972.5, 686.25)","a carrier or a piece of the work, on a bench of its own"
+27,screw on,Side -72,Stop -510,2 x M3x12,0.33,from the left (towards +x),screwdriver,"(928.0, 1972.5, 673.75) (928.0, 1972.5, 686.25)","a carrier or a piece of the work, on a bench of its own"
+28,screw on,Side -72,Stop -368,2 x M3x12,0.33,from the left (towards +x),screwdriver,"(928.0, 2114.5, 673.75) (928.0, 2114.5, 686.25)","a carrier or a piece of the work, on a bench of its own"
+29,screw on,Imager,Arm,2 x M4x8,1.5,from above,screwdriver,"(1033.0, 2184.5, 750.0) (1045.0, 2202.5, 750.0)","parts of the machine: joints.csv, screws.csv"
+30,screw on,Side 58,Stop -368,2 x M3x12,0.33,from the right (towards -x),screwdriver,"(1072.0, 2114.5, 673.75) (1072.0, 2114.5, 686.25)","a carrier or a piece of the work, on a bench of its own"
+31,screw on,Strobe,Arm,2 x M3x8,0.65,from above,screwdriver,"(1031.75, 2211.5, 750.0) (1046.25, 2211.5, 750.0)","parts of the machine: joints.csv, screws.csv"

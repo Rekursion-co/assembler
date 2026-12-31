@@ -1,0 +1,55 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,N09-E001,1,Bed,881.0,2083.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,881.0,2172.083,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,881.0,2260.417,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,881.0,2348.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,881.0,2437.083,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,881.0,2525.417,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,881.0,2613.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,919.0,2083.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,919.0,2172.083,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,919.0,2260.417,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,919.0,2348.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,919.0,2437.083,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,919.0,2525.417,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,N09-E001,1,Bed,919.0,2613.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+010,N09-E011,26,Tie,889.0,2586.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+010,N09-E011,26,Tie,911.0,2606.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+036,N09-E042,31,Header,984.0,2218.75,814.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+036,N09-E042,31,Header,1016.0,2233.75,814.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,886.0,2084.0,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,886.0,2172.292,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,886.0,2260.583,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,886.0,2348.875,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,886.0,2437.167,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,886.0,2525.458,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,886.0,2613.75,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,914.0,2084.0,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,914.0,2172.292,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,914.0,2260.583,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,914.0,2348.875,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,914.0,2437.167,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,914.0,2525.458,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackL,A1a,Lift frame body 1,914.0,2613.75,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-L2-A1a,A1a,Lift frame body 1,881.0,2216.438,510.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+049,N09-L2-A1a,A1a,Lift frame body 1,881.0,2481.312,510.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+049,N09-L2-A1a,A1a,Lift frame body 1,919.0,2216.438,510.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+049,N09-L2-A1a,A1a,Lift frame body 1,919.0,2481.312,510.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1086.0,2084.0,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1086.0,2172.292,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1086.0,2260.583,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1086.0,2348.875,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1086.0,2437.167,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1086.0,2525.458,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1086.0,2613.75,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1114.0,2084.0,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1114.0,2172.292,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1114.0,2260.583,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1114.0,2348.875,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1114.0,2437.167,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1114.0,2525.458,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-A1-Linear_motor_trackR,A1b,Lift frame body 2,1114.0,2613.75,510.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+049,N09-L14-A1b,A1b,Lift frame body 2,1081.0,2216.438,510.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+049,N09-L14-A1b,A1b,Lift frame body 2,1081.0,2481.312,510.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+049,N09-L14-A1b,A1b,Lift frame body 2,1119.0,2216.438,510.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+049,N09-L14-A1b,A1b,Lift frame body 2,1119.0,2481.312,510.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0

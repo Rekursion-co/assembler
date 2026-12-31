@@ -30,7 +30,7 @@ Drawings, tables, programs and the scripts that make them. **Digital only. Not r
 
 ## A machine folder
 
-Open `README.md` first. `drawings.pdf` has one sheet per made part. `parts.csv` lists everything, `joints.csv` what holds it, `sequence.csv` and `brackets.csv` the order of assembly, `wires.csv` and `schematic.pdf` the wiring, `moves.csv` the motion.
+Open `README.md` first. `drawings.pdf` has one sheet per made part. `parts.csv` lists everything, `joints.csv` what holds it, `brackets.csv` the order of the build with every screw, its torque and its tool, `sequence.csv` the order in which the drawn units are placed. Rows with `yes` under `replaced` in `joints.csv` and `screws.csv` belong to a drawn drive whose place a real one has taken: they are not made and not fitted. Rows with a number there are real: their screws hold that bracket. The wiring is in `wires.csv` and `schematic.pdf`, the motion in `moves.csv`.
 
 Coordinates are in mm in the space of the machine: x along the aisle, y into the depth, z up.
 

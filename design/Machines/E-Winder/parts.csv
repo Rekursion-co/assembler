@@ -1,11 +1,11 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1,MAKE,EN AW-6082-T651,560x460x10,6.9552,"clear anodise 10 um, mask bores",mechanical,500.7,36
+001,Bed,1,MAKE,EN AW-6082-T651,560x460x10,6.9552,"clear anodise 10 um, mask bores",mechanical,500.7,26
 002,Riser-56,2,MAKE,EN AW-6082-T651,20x360x90,1.7496,"clear anodise 10 um, mask bores",mechanical,179.6,13
 003,Riser36,4,MAKE,EN AW-6082-T651,20x360x90,1.7496,"clear anodise 10 um, mask bores",mechanical,144.9,7
 004,Linear motor,6,BUY,purchased,60x360x94,2.0304,none,axis E-Winder/Y2,153.9,0
 005,Way-56,3,MAKE,S275JR,20x360x16,0.9043,zinc phosphate and oil,mechanical,158.8,5
 006,Way36,5,MAKE,S275JR,20x360x16,0.9043,zinc phosphate and oil,mechanical,116.0,5
-007,Tow shoe,7,MAKE,S275JR,50x205x12,0.9655,zinc phosphate and oil,mechanical,121.7,8
+007,Tow shoe,7,MAKE,S275JR,50x205x12,0.9655,zinc phosphate and oil,mechanical,121.7,4
 008,Cassette,9,MAKE,EN AW-6082-T651,120x120x8,0.311,"clear anodise 10 um, mask bores",mechanical,144.9,4
 009,Coupler,8,BUY,purchased,40x10x10,0.004,none,mechanical,35.0,0
 010,Payoff brake,20,BUY,purchased,110x110x130,1.573,none,axis E-Winder/F11,213.1,0

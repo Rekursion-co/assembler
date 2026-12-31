@@ -17,14 +17,14 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 016,Cup-80_32,18,BUY,vacuum cup,24x24x42,0.0228,none,mechanical,35.0,0
 017,Cup-35_-56,19,BUY,vacuum cup,24x24x42,0.0228,none,mechanical,35.0,0
 018,Cup-35_32,20,BUY,vacuum cup,24x24x42,0.0228,none,mechanical,35.0,0
-019,Axis pedestal,6,MAKE,EN AW-6082-T651,45x550x160,10.692,"clear anodise 10 um, mask bores",mechanical,396.9,24
+019,Axis pedestal,6,MAKE,EN AW-6082-T651,45x550x160,10.692,"clear anodise 10 um, mask bores",mechanical,396.9,10
 020,Vacuum platen,14 A1 A2,MAKE,EN AW-6082-T651,91x142x31,0.3504,"clear anodise 10 um, mask bores",mechanical,35.0,11
 021,Load cell,30,BUY,purchased,38x122x10,0.0464,none,analog,39.6,0
 022,Servo track,7 8,BUY,purchased,45x550x35,0.8659,none,axis H-Form-press/Y1,596.6,0
 023,Z guide,12,MAKE,S275JR,5x30x16,0.0188,zinc phosphate and oil,mechanical,35.0,2
 024,Z slide,13,MAKE,S275JR,35x24x31,0.2044,zinc phosphate and oil,mechanical,14.9,2
 025,Angle camera,33,BUY,optical unit,30x50x40,0.15,none,camera,10.0,0
-026,Reach,9,MAKE,EN AW-6082-T651,25x285x25,0.4809,"clear anodise 10 um, mask bores",mechanical,596.6,6
+026,Reach,9,MAKE,EN AW-6082-T651,25x285x25,0.4809,"clear anodise 10 um, mask bores",mechanical,596.6,4
 027,Bridge,10,MAKE,EN AW-6082-T651,125x50x25,0.4219,"clear anodise 10 um, mask bores",mechanical,257.0,8
 028,Ram,29,MAKE,S275JR,35x110x53,1.6018,zinc phosphate and oil,mechanical,144.0,2
 029,Guide 16,24,MAKE,POM-C natural,10x120x74,0.1261,none,mechanical,126.2,9
@@ -33,7 +33,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 032,Barrel,27,MAKE,S275JR,4x84x40,0.1055,zinc phosphate and oil,mechanical,417.7,0
 033,Barrel right,28,MAKE,S275JR,4x84x40,0.1055,zinc phosphate and oil,mechanical,35.0,0
 034,Z drive,11,BUY,purchased,55x40x45,0.099,none,axis H-Form-press/Z3,35.0,0
-035,Crown,22,MAKE,EN AW-6082-T651,180x140x30,2.0412,"clear anodise 10 um, mask bores",mechanical,691.5,24
+035,Crown,22,MAKE,EN AW-6082-T651,180x140x30,2.0412,"clear anodise 10 um, mask bores",mechanical,691.5,22
 036,Brake cylinder,23,BUY,purchased,44x88x85,0.3291,none,axis H-Form-press/Z2,110.0,0
 037,Sole plate,B001,MAKE,EN AW-6082-T651,422x812x10,9.2519,"clear anodise 10 um, mask bores",mechanical,778.1,20
 038,Land 39 Web,B002,MAKE,EN AW-6082-T651,48x47.6x116,0.7156,"clear anodise 10 um, mask bores",mechanical,110.0,2

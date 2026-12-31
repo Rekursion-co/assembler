@@ -17,7 +17,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 016,LGuide,4 5,BUY,linear guide,30x600x45,4.383,none,mechanical,199.7,0
 017,RGuide,11,BUY,linear guide,30x600x30,4.239,none,mechanical,156.6,0
 018,RShoe,12,BUY,purchased,30x320x15,0.144,none,mechanical,58.1,0
-019,Cross,18,MAKE,EN AW-6082-T651,300x120x20,1.944,"clear anodise 10 um, mask bores",mechanical,230.7,15
+019,Cross,18,MAKE,EN AW-6082-T651,300x120x20,1.944,"clear anodise 10 um, mask bores",mechanical,230.7,11
 020,DrivePinion,16,BUY,purchased,30x40x50,0.06,none,axis S-Service-cassette/Y1,44.5,0
 021,LRib,6,MAKE,EN AW-6082-T651,30x360x25,0.729,"clear anodise 10 um, mask bores",mechanical,230.7,3
 022,RRib,13,MAKE,EN AW-6082-T651,30x360x25,0.729,"clear anodise 10 um, mask bores",mechanical,154.8,2

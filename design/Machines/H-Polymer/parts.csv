@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,frame,1 16 27 6 17,MAKE,EN AW-6082-T651,610x580x398,15.121,"clear anodise 10 um, mask bores",mechanical,602.6,134
+001,frame,1 16 27 6 17,MAKE,EN AW-6082-T651,610x580x398,15.121,"clear anodise 10 um, mask bores",mechanical,602.6,86
 002,scale pedestal,2,MAKE,EN AW-6082-T651,85x85x90,1.7557,"clear anodise 10 um, mask bores",mechanical,28.5,6
 003,dry feed encoder,5,BUY,purchased,44x20x100,0.088,none,axis H-Polymer/F7,10.0,0
 004,heated chuck,3,MAKE,EN AW-6082-T651,214x160x18,1.6641,"clear anodise 10 um, mask bores",mechanical,18.6,2
@@ -20,8 +20,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 019,sliding barrel,38,MAKE,S275JR,18x18x120,0.3052,zinc phosphate and oil,mechanical,10.0,5
 020,Y linear motor-1,7,BUY,purchased,30x340x24,0.2448,none,axis H-Polymer/Y3,155.2,0
 021,Y linear motor1,18,BUY,purchased,30x340x24,0.2448,none,axis H-Polymer/Y3,120.0,0
-022,truck-1,8,MAKE,EN AW-6082-T651,28x44x12,0.0399,"clear anodise 10 um, mask bores",mechanical,59.5,6
-023,truck1,19,MAKE,EN AW-6082-T651,28x44x12,0.0399,"clear anodise 10 um, mask bores",mechanical,35.0,2
+022,truck-1,8,MAKE,EN AW-6082-T651,28x44x12,0.0399,"clear anodise 10 um, mask bores",mechanical,59.5,0
+023,truck1,19,MAKE,EN AW-6082-T651,28x44x12,0.0399,"clear anodise 10 um, mask bores",mechanical,35.0,0
 024,X stage,34 35 36 37 33,BUY,purchased,350x38x136,0.5154,none,axis H-Polymer/X1,59.5,0
 025,back,28,MAKE,polycarbonate sheet,354x6x390,2.0709,none,mechanical,147.7,4
 026,header,30,MAKE,polycarbonate sheet,342x4x130,0.4446,none,mechanical,35.0,4

@@ -1,37 +1,41 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,glue on the bench,nut of probe slide,platen,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x28 mm. Leave it overnight"
-2,screw on,J298,carriage of probe slide,4 x M3x12,1.0,from the right (towards -x),"(688.0, 2124.5, 625.5) (688.0, 2139.5, 625.5) (688.0, 2124.5, 635.5) (688.0, 2139.5, 635.5)",threads of the bought part
-3,glue in the machine,J298,platen,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 20x38 mm. Leave it overnight"
-4,screw on,J293,carriage of encoded belt brake,4 x M3x12,1.0,from the right (towards -x),"(995.0, 2384.0, 546.5) (995.0, 2384.0, 561.5) (995.0, 2394.0, 546.5) (995.0, 2394.0, 561.5)",threads of the bought part
-5,screws of the machine parts,base,column,,,,,see joints.csv and screws.csv
-6,screws of the machine parts,base,tower,,,,,see joints.csv and screws.csv
-7,screw on,unit of cross guide,J291,2 x M5x10,4.8,from below,"(745.0, 2097.0, 712.5) (745.0, 2127.0, 712.5)",threads of the bought part
-8,screw on,J291,column,"1 x M4x12, 2 x M4x16, 1 x M4x20",2.4,from above,"(630.0, 2140.0, 708.0) (656.0, 2124.0, 708.0) (656.0, 2140.0, 708.0) (639.0, 2124.0, 708.0)",
-9,screw on,J292,carriage of cross guide,"1 x M5x16 with washers 1 mm, 1 x M5x16",4.8,from below,"(760.0, 2097.0, 668.0) (760.0, 2127.0, 668.0)",threads of the bought part
-10,screw on,J292,J299,2 x M3x12,1.0,from the right (towards -x),"(730.0, 2135.9, 649.4) (730.0, 2143.9, 656.4)",
-11,screw on,J293,truck,"1 x M4x12, 2 x M4x16",2.4,from below,"(999.0, 2413.0, 564.0) (1018.0, 2402.0, 564.0) (1000.0, 2402.0, 564.0)",
-12,screw on,J294,nut of encoded belt brake,"1 x M5x16, 1 x M5x20",4.8,from above,"(935.5, 2366.5, 564.0) (966.5, 2373.5, 564.0)",
-13,screw on,J294,drawbar,"1 x M4x12, 1 x M4x16",2.4,from the left (towards +x),"(980.0, 2350.0, 580.0) (980.0, 2363.0, 582.0)",
-14,screw on,rail of encoded belt brake,drive pedestal with J295,2 x M3x25,1.0,from above,"(980.9, 1989.45, 530.0) (980.9, 2378.45, 530.0)",
-15,screw on,fixed block of encoded belt brake,drive pedestal with J296,2 x M3x12,1.0,from the left (towards +x),"(975.0, 2391.9, 526.9) (975.0, 2401.9, 526.9)",
-16,screw on,J297,free block of encoded belt brake,2 x M5x20,4.8,from the right (towards -x),"(971.0, 1939.5, 535.5) (971.0, 1940.5, 553.5)",
-17,screw on,drawbar,truck,4 x M5x16,4.8,from above,"(984.5, 2455.5, 576.0) (1015.5, 2394.5, 576.0) (988.5, 2401.5, 576.0) (1011.5, 2448.5, 576.0)",
-18,screw on,J299,fixed block of probe slide,2 x M4x16,2.4,from the right (towards -x),"(698.0, 2232.0, 652.5) (698.0, 2247.0, 643.5)",
-19,screw on,J299,rail of probe slide,2 x M3x12,1.0,from above,"(673.9, 2127.9, 648.95) (674.9, 2138.9, 648.95)",
-20,screws of the machine parts,Sole plate,base,,,,,see joints.csv and screws.csv
-21,screws of the machine parts,arm,Camera arm return,,,,,see joints.csv and screws.csv
-22,screws of the machine parts,tower,Camera arm return,,,,,see joints.csv and screws.csv
-23,screws of the machine parts,base,drive pedestal,,,,,see joints.csv and screws.csv
-24,screws of the machine parts,base,track-85,,,,,see joints.csv and screws.csv
-25,screws of the machine parts,base,track75,,,,,see joints.csv and screws.csv
-26,screws of the machine parts,truck,drawbar,,,,,see joints.csv and screws.csv
-27,screws of the machine parts,strobed camera,arm,,,,,see joints.csv and screws.csv
-28,screws of the machine parts,insert,keeper,,,,,see joints.csv and screws.csv
-29,screws of the machine parts,insert,short datum,,,,,see joints.csv and screws.csv
-30,screws of the machine parts,insert,datum-70,,,,,see joints.csv and screws.csv
-31,screws of the machine parts,insert,datum70,,,,,see joints.csv and screws.csv
-32,screws of the machine parts,probe1,platen,,,,,see joints.csv and screws.csv
-33,screws of the machine parts,probe2,platen,,,,,see joints.csv and screws.csv
-34,screws of the machine parts,probe0,platen,,,,,see joints.csv and screws.csv
-35,screws of the machine parts,Y cam box,Y magnetic follower,,,,,see joints.csv and screws.csv
-36,screws of the machine parts,X cam box,X magnetic follower,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,glue on the bench,nut of probe slide,platen,,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x28 mm. Leave it overnight"
+2,screw on,J298,carriage of probe slide,4 x M3x12,1.0,from the right (towards -x),screwdriver,"(688.0, 2124.5, 625.5) (688.0, 2139.5, 625.5) (688.0, 2124.5, 635.5) (688.0, 2139.5, 635.5)",threads of the bought part
+3,put the drive together,probe slide,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+4,glue in the machine,J298,platen,,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 20x38 mm. Leave it overnight"
+5,screw on,J293,carriage of encoded belt brake,4 x M3x12,1.0,from the right (towards -x),screwdriver,"(995.0, 2384.0, 546.5) (995.0, 2384.0, 561.5) (995.0, 2394.0, 546.5) (995.0, 2394.0, 561.5)",threads of the bought part
+6,screw on,J293,truck,"2 x M4x12, 2 x M4x16",2.4,from below,screwdriver,"(999.0, 2413.0, 564.0) (1018.0, 2402.0, 564.0) (1018.0, 2413.0, 564.0) (1000.0, 2402.0, 564.0)",
+7,screw on,fixed block of encoded belt brake,drive pedestal with J296,2 x M3x12,1.0,from the left (towards +x),screwdriver,"(975.0, 2387.9, 526.9) (975.0, 2401.9, 526.9)",
+8,screw on,base,drive pedestal,4 x M4x20,1.9,from above,screwdriver,"(980.0, 2085.0, 530.0) (980.0, 2345.0, 530.0) (1020.0, 2085.0, 530.0) (1020.0, 2345.0, 530.0)","parts of the machine: joints.csv, screws.csv"
+9,put the drive together,encoded belt brake,,,,,,,"until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+10,screw on,base,column,2 x M5x16,3.8,from below,screwdriver,"(631.25, 2126.25, 460.0) (653.75, 2213.75, 460.0)","parts of the machine: joints.csv, screws.csv"
+11,screw on,base,tower,2 x M4x10,1.9,from below,screwdriver,"(975.0, 2490.0, 460.0) (1025.0, 2520.0, 460.0)","parts of the machine: joints.csv, screws.csv"
+12,screw on,Sole plate,base,20 x M5x16,3.8,from above,"hand key for 3 of 20, screwdriver for the rest","(626.25, 1946.25, 468.0) (626.25, 2533.75, 468.0) (709.306, 1946.25, 468.0) (709.306, 2533.75, 468.0) (792.361, 1946.25, 468.0) (792.361, 2533.75, 468.0) (875.417, 1946.25, 468.0) (875.417, 2533.75, 468.0) (958.472, 1946.25, 468.0) (958.472, 2533.75, 468.0) (1041.528, 1946.25, 468.0) (1041.528, 2533.75, 468.0) (1124.583, 1946.25, 468.0) (1124.583, 2533.75, 468.0) (1207.639, 1946.25, 468.0) (1207.639, 2533.75, 468.0) (1290.694, 1946.25, 468.0) (1290.694, 2533.75, 468.0) (1373.75, 1946.25, 468.0) (1373.75, 2533.75, 468.0)","parts of the machine: joints.csv, screws.csv"
+13,screw on,J297,free block of encoded belt brake,2 x M5x20,4.8,from the right (towards -x),screwdriver,"(971.0, 1939.5, 535.5) (971.0, 1940.5, 553.5)",J297 is one part with J295
+14,screw on,probe2,platen,1 x M2.5x10,0.34,from above,screwdriver,"(720.0, 2215.0, 640.0)","parts of the machine: joints.csv, screws.csv"
+15,screw on,probe0,platen,1 x M2.5x10,0.34,from above,screwdriver,"(730.0, 2155.0, 640.0)","parts of the machine: joints.csv, screws.csv"
+16,screw on,J292,carriage of cross guide,"1 x M5x16 with washers 1 mm, 1 x M5x16",4.8,from below,screwdriver,"(760.0, 2097.0, 668.0) (760.0, 2127.0, 668.0)",threads of the bought part
+17,screw on,J299,rail of probe slide,2 x M3x12,1.0,from above,screwdriver,"(673.9, 2127.9, 648.95) (674.9, 2138.9, 648.95)",
+18,screw on,base,track-85,5 x M4x20,0.79,from above,screwdriver,"(920.0, 1945.0, 576.0) (920.0, 2035.0, 576.0) (920.0, 2125.0, 576.0) (920.0, 2215.0, 576.0) (920.0, 2305.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+19,screw on,base,track75,5 x M4x20,0.79,from above,screwdriver,"(1080.0, 1945.0, 576.0) (1080.0, 2035.0, 576.0) (1080.0, 2125.0, 576.0) (1080.0, 2215.0, 576.0) (1080.0, 2305.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+20,screw on,unit of cross guide,J291,2 x M5x10,4.8,from below,screwdriver,"(745.0, 2097.0, 712.5) (745.0, 2127.0, 712.5)",threads of the bought part
+21,screw on,J291,column,"1 x M4x12, 2 x M4x16, 1 x M4x20",2.4,from above,screwdriver,"(630.0, 2140.0, 708.0) (656.0, 2124.0, 708.0) (656.0, 2140.0, 708.0) (639.0, 2124.0, 708.0)",
+22,screw on,J292,J299,2 x M3x12,1.0,from the right (towards -x),screwdriver,"(730.0, 2135.9, 649.4) (730.0, 2143.9, 656.4)",
+23,screw on,J294,nut of encoded belt brake,"1 x M5x16, 1 x M5x20",4.8,from above,screwdriver,"(935.5, 2366.5, 564.0) (966.5, 2373.5, 564.0)",
+24,screw on,J294,drawbar,"1 x M4x12, 1 x M4x16",2.4,from the left (towards +x),screwdriver,"(980.0, 2350.0, 580.0) (980.0, 2363.0, 582.0)",
+25,screw on,rail of encoded belt brake,drive pedestal with J295,2 x M3x25,1.0,from above,screwdriver,"(980.9, 1989.45, 530.0) (980.9, 2378.45, 530.0)",
+26,screw on,drawbar,truck,4 x M5x16,4.8,from above,screwdriver,"(984.5, 2455.5, 576.0) (1015.5, 2394.5, 576.0) (984.5, 2405.5, 576.0) (1015.5, 2444.5, 576.0)",
+27,screw on,J299,fixed block of probe slide,2 x M4x16,2.4,from the right (towards -x),screwdriver,"(698.0, 2232.0, 652.5) (698.0, 2247.0, 643.5)",
+28,screw on,arm,Camera arm return,2 x M4x20,1.9,from the back (towards -y),screwdriver,"(985.0, 2515.0, 864.0) (1015.0, 2515.0, 864.0)","parts of the machine: joints.csv, screws.csv"
+29,screw on,tower,Camera arm return,2 x M4x16,1.9,from above,screwdriver,"(1000.0, 2490.0, 870.0) (1000.0, 2510.0, 870.0)","parts of the machine: joints.csv, screws.csv"
+30,screw on,truck,drawbar,2 x M4x10,1.9,from above,screwdriver,"(985.0, 2395.0, 586.0) (1015.0, 2455.0, 586.0)","parts of the machine: joints.csv, screws.csv"
+31,screw on,strobed camera,arm,2 x M4x12,1.5,from above,screwdriver,"(985.0, 2200.0, 870.0) (1015.0, 2230.0, 870.0)","parts of the machine: joints.csv, screws.csv"
+32,screw on,base,Y cam box,2 x M4x10,1.9,from above,screwdriver,"(1031.0, 2285.0, 562.0) (1061.0, 2303.0, 562.0)","parts of the machine: joints.csv, screws.csv"
+33,screw on,base,X cam box,2 x M4x10,1.9,from above,screwdriver,"(1095.0, 2205.0, 562.0) (1109.0, 2225.0, 562.0)","parts of the machine: joints.csv, screws.csv"
+34,screw on,insert,keeper,2 x M2.5x8,0.17,from the back (towards -y),screwdriver,"(992.225, 2308.0, 579.0) (1007.775, 2308.0, 579.0)","parts of the machine: joints.csv, screws.csv"
+35,screw on,insert,short datum,1 x M2.5x10,0.19,from above,screwdriver,"(907.0, 2215.0, 586.0)","parts of the machine: joints.csv, screws.csv"
+36,screw on,insert,datum-70,1 x M2.5x10,0.19,from above,screwdriver,"(930.0, 2142.0, 586.0)","parts of the machine: joints.csv, screws.csv"
+37,screw on,insert,datum70,1 x M2.5x10,0.19,from above,screwdriver,"(1070.0, 2142.0, 586.0)","parts of the machine: joints.csv, screws.csv"
+38,screw on,probe1,platen,1 x M2.5x10,0.34,from above,screwdriver,"(870.0, 2155.0, 640.0)","parts of the machine: joints.csv, screws.csv"
+39,screw on,Y cam box,Y magnetic follower,1 x M4x16,1.9,from above,screwdriver,"(1032.0, 2299.0, 575.0)","parts of the machine: joints.csv, screws.csv"
+40,screw on,X cam box,X magnetic follower,1 x M4x16,1.9,from above,screwdriver,"(1106.0, 2206.0, 575.0)","parts of the machine: joints.csv, screws.csv"

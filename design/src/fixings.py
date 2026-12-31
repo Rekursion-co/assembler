@@ -228,7 +228,31 @@ def ring(p, k, r):
     return out
 
 
-def faces(A, B):
+NECK = 60.0  # MPa for EN AW-6082-T6 that is loaded again and again. S275 holds more
+
+
+def neck(A, B, F, Mo):
+    """Stress in MPa where two bodies of one block are joined: pull and bending about the weak axis of all the faces they share in one plane."""
+    best = 1e9
+    L = [(k, x, lo, hi) for k, _, x, lo, hi in shared(A, B)]
+    for k, x in {(k, round(x, 1)) for k, x, *_ in L}:
+        R = [(lo, hi) for k_, x_, lo, hi in L if k_ == k and abs(x_ - x) < 0.6]
+        a = np.min([lo for lo, _ in R], 0)
+        n = np.ceil((np.max([hi for _, hi in R], 0) - a) / 0.25).astype(int)
+        q = np.stack(np.meshgrid(*(a[i] + 0.25 * (np.arange(n[i]) + 0.5) for i in (0, 1)), indexing='ij'), -1)
+        q = q[np.any([np.all((q > lo) & (q < hi), -1) for lo, hi in R], 0)]
+        q = q - q.mean(0)
+        w, v = np.linalg.eigh(q.T @ q * 0.25**2)
+        s = F / (len(q) * 0.25**2) + max(Mo * np.abs(q @ v[:, i]).max() / max(w[i], 1e-9) for i in (0, 1))
+        best = min(best, s)
+    return best
+
+
+def shared(A, B):
+    return faces(A, B, 0.9)
+
+
+def faces(A, B, least=5.9):
     """Every rectangle where a box of A lies on a box of B: axis, direction from A to B, plane, low and high corner."""
     out = []
     for a in A:
@@ -236,7 +260,7 @@ def faces(A, B):
             for k in range(3):
                 o = [i for i in range(3) if i != k]
                 lo, hi = np.maximum(a[0], b[0]), np.minimum(a[1], b[1])
-                if min(hi[o] - lo[o]) < 5.9:
+                if min(hi[o] - lo[o]) < least:
                     continue
                 for d, x, y in ((1, a[1][k], b[0][k]), (-1, a[0][k], b[1][k])):
                     if abs(x - y) <= 0.6:
@@ -1350,6 +1374,9 @@ def machine(only):
                         ),
                     )
                 )
+                one[-1] += (round(float(neck(add[no], add[one[-1][1]], F, Mo)), 1),)
+                if one[-1][2] > NECK:
+                    bad.append((r['axis'], r['item'], r['role'], side, r['joint'], an, bn, f'{one[-1][2]} MPa in the face of one block'))
                 continue  # too little face for screws: both are milled from one block
             else:
                 A, B = whole
@@ -1581,6 +1608,8 @@ def main():
         if OUT.name == 'fixings.csv'
         else None
     )
+    O = [v for m in sorted(R) for v in R[m][3]]
+    print('pairs milled from one block', len(O), 'highest stress in the shared face', max((v[2], *v[:2]) for v in O) if O else '-')
     G = [v for m in sorted(R) for v in R[m][4]]
     if G and OUT.name == 'fixings.csv':
         with open(OUT.parent / 'glued.csv', 'w', newline='', encoding='utf-8') as f:

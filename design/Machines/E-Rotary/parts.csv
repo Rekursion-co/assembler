@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,foot,1 2 3,MAKE,EN AW-6082-T651,240x480x340,9.4245,"clear anodise 10 um, mask bores",mechanical,680.3,18
+001,foot,1 2 3,MAKE,EN AW-6082-T651,240x480x340,9.4245,"clear anodise 10 um, mask bores",mechanical,680.3,10
 002,braked bearing cassette,17,BUY,purchased,104x104x24,0.2039,none,mechanical,110.0,0
 003,indexed pitch plate,18,MAKE,"C45 ground, h6",122x122x8,0.7341,zinc phosphate and oil,loose tool or test piece,16.3,2
 004,removable keyed nest,19,MAKE,EN AW-6082-T651,90x90x6,0.1031,"clear anodise 10 um, mask bores",loose tool or test piece,16.3,6
@@ -32,8 +32,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 031,encoder servo,11,BUY,purchased,60x60x38,0.55,none,axis E-Rotary/R3,10.0,0
 032,braked Z guide-40,8,BUY,purchased,24x72x30,0.0518,none,axis E-Rotary/Z2,48.0,0
 033,braked Z guide16,9,BUY,purchased,24x72x30,0.0518,none,axis E-Rotary/Z2,35.0,0
-034,guided quill,10,MAKE,"C45 ground, h6",32x32x32,0.2525,zinc phosphate and oil,mechanical,35.0,3
-035,cantilever,14 7,MAKE,EN AW-6082-T651,148x350x63,2.8167,"clear anodise 10 um, mask bores",mechanical,222.9,17
+034,guided quill,10,MAKE,"C45 ground, h6",32x32x32,0.2525,zinc phosphate and oil,mechanical,35.0,2
+035,cantilever,14 7,MAKE,EN AW-6082-T651,148x350x63,2.8167,"clear anodise 10 um, mask bores",mechanical,222.9,15
 036,saddle,6,MAKE,S275JR,160x120x25,3.768,zinc phosphate and oil,mechanical,268.9,11
 037,guided belt module,4,BUY,purchased,200x440x40,3.52,none,mechanical,662.4,0
 038,feed motor,5,BUY,purchased,80x38x40,0.1216,none,axis E-Rotary/Y1,35.0,0

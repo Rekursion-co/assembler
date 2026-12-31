@@ -1,6 +1,6 @@
 """The real bodies of all driven stages and the made pieces that hold them, for every script that needs to keep clear of them."""
 
-import json, pathlib, re, sys
+import csv, json, pathlib, re, sys
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -196,6 +196,60 @@ def reserved(m):
         for v in L
         if v[0] == m
     ]
+
+
+# Planned screws that nobody can reach once the bracket is there: another block of the same bracket, or the carriage it holds, stands before the head. The others of the joint
+# hold more than enough, so these are left out (None). Where only two hold, the screw goes to a free place on the same two plates.
+HIDDEN = {
+    ('C-Board-production', 879.75, 2620.0, 470.0): None,
+    ('C-Receiver-adapter', 921.0, 2263.33, 470.0): None,
+    ('C-Receiver-adapter', 933.0, 2263.33, 470.0): None,
+    ('C-Receiver-adapter', 1067.0, 2263.33, 470.0): None,
+    ('C-Receiver-adapter', 1079.0, 2263.33, 470.0): None,
+    ('E-Metrology', 933.0, 2374.0, 774.0): None,
+    ('E-Metrology', 933.0, 2425.0, 774.0): None,
+    ('H-Stock-saw', 1035.25, 2342.5, 470.0): None,
+    ('N14', 1390.0, 2575.0, 796.0): (1400.0, 2575.0, 796.0),
+}
+
+
+def reachable(m, holes):
+    """The planned holes of a bracket, without those that HIDDEN leaves out, and with the moved ones in their new place."""
+    out = []
+    for h in holes:
+        p = HIDDEN.get((m, *(round(float(v), 2) for v in h[1:4])), h[1:4])
+        if p:
+            out.append([h[0], *p, *h[4:]])
+    return out
+
+
+def blocks():
+    """Brackets that fixings.py joins to one part, because their shared face is too small for screws: {number of the part: all numbers in it}. The part has the number of the
+    bracket that holds on to the machine. The others keep their row in adapters.csv, without a size: they have no sheet, no solid and no blank of their own."""
+    f = H / 'Stages/one_piece.json'
+    to = {a: b for a, b, *_ in json.loads(f.read_text())} if f.exists() else {}
+    out = {}
+    for a in to:
+        b = a
+        while b in to:
+            b = to[b]
+        out.setdefault(b, [b]).append(a)
+    return out
+
+
+def planned():
+    """{machine: holes of the brackets that take the screws of the drawn part in whose place they stand}. Each: bracket, 'head' or 'thread', the point on the face
+    where the two parts meet, axis, direction into the bracket, M, length of thread in the bracket, metal under the head in the bracket."""
+    if not (H / 'Stages/adapters.csv').exists():
+        return {}
+    out = {}
+    S = json.loads((H / 'Stages/shapes.json').read_text())
+    for r in csv.DictReader(open(H / 'Stages/adapters.csv', encoding='utf-8')):
+        if r['joint'] == 'planned holes' and r['no'] in S:
+            for kind, x, y, z, k, into, M, deep, _, under in S[r['no']]['holes']:
+                if kind in ('head', 'thread'):
+                    out.setdefault(r['machine'], []).append((r['no'], kind, (x, y, z), k, into, M, deep, under))
+    return out
 
 
 def replaced():

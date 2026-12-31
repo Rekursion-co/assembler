@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1 6 9,MAKE,EN AW-6082-T651,420x530x328,10.3032,"clear anodise 10 um, mask bores",mechanical,562.1,33
+001,Bed,1 6 9,MAKE,EN AW-6082-T651,420x530x328,10.3032,"clear anodise 10 um, mask bores",mechanical,562.1,31
 002,Nest riser,2,MAKE,EN AW-6082-T651,130x80x96,2.6957,"clear anodise 10 um, mask bores",mechanical,137.9,12
 003,Seat sensor plate,3,BUY,purchased,160x100x10,0.16,none,switch,10.0,0
 004,Carrier,22,MAKE,POM-C natural,150x100x8,0.1692,none,loose tool or test piece,15.1,6

@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Mount,1 4 8 19 27 18 26,MAKE,EN AW-6082-T651,440x580x240,7.7986,"clear anodise 10 um, mask bores",mechanical,507.4,48
+001,Mount,1 4 8 19 27 18 26,MAKE,EN AW-6082-T651,440x580x240,7.7986,"clear anodise 10 um, mask bores",mechanical,507.4,46
 002,Brake linear motor Y,2,BUY,purchased,80x556x96,4.2701,none,axis S-Dry-exchange/Y3,156.1,0
 003,Magnet carriage,3,MAKE,EN AW-6082-T651,72x80x10,0.1555,"clear anodise 10 um, mask bores",mechanical,110.0,4
 004,Continuous slip sheet,12,MAKE,POM-C natural,170x580x4,0.5561,none,mechanical,189.0,11
@@ -22,8 +22,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 021,"Fence (75, 108)",11,MAKE,EN AW-6082-T651,10x182x94,0.4619,"clear anodise 10 um, mask bores",mechanical,111.0,2
 022,entry shutter,16,MAKE,EN AW-6082-T651,162x12x94,0.4934,"clear anodise 10 um, mask bores",mechanical,35.0,2
 023,exit shutter,24,MAKE,EN AW-6082-T651,162x12x94,0.4934,"clear anodise 10 um, mask bores",mechanical,35.0,2
-024,entry hanger,15,MAKE,S275JR,162x12x5,0.0763,zinc phosphate and oil,mechanical,35.0,5
-025,exit hanger,23,MAKE,S275JR,162x12x5,0.0763,zinc phosphate and oil,mechanical,35.0,5
+024,entry hanger,15,MAKE,S275JR,162x12x5,0.0763,zinc phosphate and oil,mechanical,35.0,2
+025,exit hanger,23,MAKE,S275JR,162x12x5,0.0763,zinc phosphate and oil,mechanical,35.0,2
 026,Lid bridge,13,MAKE,polycarbonate sheet,170x184x5,0.391,none,mechanical,10.0,8
 027,entry slide,14,BUY,purchased,385x12x25,0.1155,none,axis S-Dry-exchange/X1,15.4,0
 028,exit slide,22,BUY,purchased,385x12x25,0.1155,none,axis S-Dry-exchange/X2,15.2,0

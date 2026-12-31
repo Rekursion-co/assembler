@@ -67,25 +67,11 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 010,H-Form-press-E007,37,Cheek,1086.0,2433.0,571.0,y,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
 013,H-Form-press-E030,15,Rear fence,917.45,2418.0,623.0,z,-1,2.05,9.75,tapped,2.5,,0,0,8.5
 013,H-Form-press-E030,15,Rear fence,977.55,2418.0,623.0,z,-1,2.05,9.75,tapped,2.5,,0,0,8.5
-019,H-Form-press-E019,6,Axis pedestal,820.0,2090.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,820.0,2180.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,820.0,2270.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,820.0,2360.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,820.0,2450.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,820.0,2540.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,820.0,2630.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,855.0,2090.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,855.0,2180.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,855.0,2270.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,855.0,2360.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,855.0,2450.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,855.0,2540.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-019,H-Form-press-E019,6,Axis pedestal,855.0,2630.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 019,H-Form-press-E010,6,Axis pedestal,821.25,2225.625,630.0,z,-1,5.5,160.0,clearance,5,counterbore,10.0,110,0
 019,H-Form-press-E010,6,Axis pedestal,821.25,2494.375,630.0,z,-1,5.5,160.0,clearance,5,counterbore,10.0,110,0
 019,H-Form-press-E010,6,Axis pedestal,853.75,2225.625,630.0,z,-1,5.5,160.0,clearance,5,counterbore,10.0,110,0
 019,H-Form-press-E010,6,Axis pedestal,853.75,2494.375,630.0,z,-1,5.5,160.0,clearance,5,counterbore,10.0,110,0
-019,H-Form-press-BR003,6,Axis pedestal,815.0,2094.5,624.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+019,H-Form-press-BR003,6,Axis pedestal,815.0,2089.5,624.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
 019,H-Form-press-BR004,6,Axis pedestal,815.0,2104.5,600.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 019,H-Form-press-BR005,6,Axis pedestal,815.0,2089.5,600.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 019,H-Form-press-BR006,6,Axis pedestal,815.0,2464.0,600.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
@@ -107,8 +93,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 024,H-Form-press-SL15,13,Z slide,958.6,2345.0,665.0,z,-1,3.3,11.0,tapped,4,,0,0,8.8
 026,H-Form-press-E022,9,Reach,855.0,2325.0,674.5,x,-1,3.3,12.0,tapped,4,,0,0,10.0
 026,H-Form-press-E022,9,Reach,855.0,2365.0,674.5,x,-1,3.3,12.0,tapped,4,,0,0,10.0
-026,H-Form-press-E021,9,Reach,842.5,2566.25,690.0,z,-1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
-026,H-Form-press-E021,9,Reach,842.5,2598.75,690.0,z,-1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
 026,H-Form-press-BR001,9,Reach,855.0,2485.0,675.0,x,-1,5.5,25.0,clearance,5,counterbore,10.0,18.8,0
 026,H-Form-press-BR002,9,Reach,855.0,2515.0,675.0,x,-1,5.5,25.0,clearance,5,counterbore,10.0,18.8,0
 027,H-Form-press-E033,10,Bridge,925.0,2330.0,690.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
@@ -145,8 +129,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 031,H-Form-press-E040,26,Piston,1040.0,2380.0,691.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
 031,H-Form-press-BR009,26,Piston,1037.5,2305.0,707.5,y,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
 031,H-Form-press-BR010,26,Piston,1038.5,2305.0,727.5,y,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
-035,H-Form-press-E045,22,Crown,1018.0,2306.0,765.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-035,H-Form-press-E045,22,Crown,1052.0,2384.0,765.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 035,H-Form-press-E036,22,Crown,1012.5,2287.2,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
 035,H-Form-press-E036,22,Crown,1012.5,2301.65,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
 035,H-Form-press-E036,22,Crown,1012.5,2316.1,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
