@@ -28,7 +28,9 @@ An earlier comparison rejected precision motion, because it needs hardened track
 4. **Grind the ways.** The spindle stands upright and a small wheel with a groove grinds both ways of a base without taking it off. That keeps them parallel.
 5. **Measure.** Two probes measure the diameter against a master pin. A glass scale reads the carriage.
 
-**Three pumps carry the coolant.** They are all of the kind M36A, which the motor cell makes. Two feed the wheel side by side: one alone gave only 1.4 l/min, and steel burns without enough of it. The third feeds the tools. Each has its own switch that says whether coolant flows, and the cell stops when one of them runs dry. The jet leaves its nozzle of 5 mm with 2 m/s. That gets through the layer of air around the wheel, but it is far from the speed of the wheel, which the books would like best: this would take pumps for more than 1 bar. If trial P22 finds burnt steel, grind the ways with 0.06 m/s instead of 0.10. That needs 40 % less coolant and costs about 2 minutes for each unit.
+**Three pumps carry the coolant.** They are all of the kind M36A, which the motor cell makes. Two feed the wheel side by side: one alone gave only 1.4 l/min, and steel burns without enough of it. The third feeds the tools of the turret. Its hose ends in a printed nozzle behind the front plate of the turret, which reaches over the disc. One bore looks at the tip of the turning tools, the other one at drills and boring bars. `src/jets.py` follows both jets: they land 3 mm beside their aim at most, and nothing stands in their way. Both bores are always open, so each gets half of the flow, and drills above 5.8 mm run slower in steel. Each has its own switch that says whether coolant flows, and the cell stops when one of them runs dry. The jet leaves its nozzle of 5 mm with 2 m/s. That gets through the layer of air around the wheel, but it is far from the speed of the wheel, which the books would like best: this would take pumps for more than 1 bar. If trial P22 finds burnt steel, grind the ways with 0.06 m/s instead of 0.10. That needs 40 % less coolant and costs about 2 minutes for each unit.
+
+**Measure the flow at the first run.** The pass over the ways has only 2 % to spare, and the flow is calculated. Hold a jug under the nozzle of the wheel and take the time (LA-11). If less than 2.27 l/min comes, slow the pass down in the same measure: `way_ms` in [process.csv](inputs/process.csv) is 0.10 m/s times the flow in l/min over 2.27. With 1.4 l/min, one pump alone, that is 0.06 m/s.
 
 The large wheel is dressed to one narrow rib. The same rib grinds the thread, the bearing seats and the grooves for rings. A wide wheel would cut into the thread beside a seat.
 
@@ -45,7 +47,7 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 | How exact is a bearing seat? | 2.7 µm either way, 4.5 are allowed |
 | How exact is a screw? | 25 µm over 300 mm, 50 are allowed |
 | Does grinding soften the hard steel? | No. The heat does as much as one hour at 173 °C, 250 are allowed |
-| Is there enough coolant? | Just enough. The hardest pass, over the ways of a unit, wants 2.27 l/min and gets 2.31. The tools want 1.04 l/min and get 1.53. The rule is the generous one of the books, 7.6 l/min for each horsepower at the wheel |
+| Is there enough coolant? | Just enough. The hardest pass, over the ways of a unit, wants 2.27 l/min and gets 2.31. The turning tools want 0.75 l/min and get 0.78, the drills 0.68 and 0.73. The rule is the generous one of the books, 7.6 l/min for each horsepower at the wheel |
 | Does it chatter? | Not in the model. Steel stays calm up to 0.54 mm of depth, the cell takes 0.36 mm |
 | Does a burst wheel stay inside? | The wall takes 4 times its energy by a textbook formula. That is no proof, see below |
 | Does the shelf hold it? | Yes, with twice as many ribs in the panels below its feet |
@@ -96,6 +98,7 @@ The cell is part of the first line and is built after the motor cell and the mil
 | `src/cell.py` | Parts, screws and axes of the cell |
 | `src/program.py` | The largest moves with a screw, a base and a turned part |
 | `src/turned.py`, `src/features.py` | One list of moves for each round part of the line, from its shape and its fits, and why the others are not possible |
+| `src/jets.py` | Follows the two jets of the tool nozzle down to the tools |
 | `src/work.py` | What the cell has to make for one line, how long it takes, and 240 plans of the line with and without it |
 | `src/draw.py` | The pictures |
 | [data/](data) | Generated, do not change |

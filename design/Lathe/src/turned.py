@@ -193,12 +193,12 @@ def holes(S, m, long, beyond, tools, other=None):
     name = lambda t: tools.append(t) or t
     wide = [q for q in S if q['note'] != 'cone' and (q['d'] > top + 1e-6 or q['fit'] and q['d'] > 8)]
     feed = lambda d: round(min(P['feed_drill'] * d, P['feed_mm']), 4)
-    v = P['speed_drill'] if not soft else speed(m)
+    v = lambda d: min(P['speed_drill'] if not soft else speed(m), 60 * P['drill_watts'] / (press(m) * d / 4 * feed(d)))  # no faster than its coolant allows
 
     def drill(d, z, flat, cone=True):
         if z / d > P['drill_deep']:
             raise No(f'a hole of {d:g} mm, {z:g} mm deep: too deep for a drill')
-        ops.append(dict(do='drill', d=round(d, 3), z=round(z, 3), n=feed(d), rpm=turns(m, d / 2, v), peck=round(P['peck'] * d, 2), tool=name(f"{'flat ' * flat}drill {d:g}")))  # fmt: skip
+        ops.append(dict(do='drill', d=round(d, 3), z=round(z, 3), n=feed(d), rpm=turns(m, d / 2, v(d)), peck=round(P['peck'] * d, 2), tool=name(f"{'flat ' * flat}drill {d:g}")))  # fmt: skip
 
     have = None  # width of the hole that is already there, at the depth of the next one
     for i in range(len(S) - 1, -1, -1):

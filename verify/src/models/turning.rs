@@ -294,16 +294,24 @@ fn coolant(d: &Design) -> Vec<Finding> {
     let tools = gives("coolant_tools") * drawn("Tool coolant pump").min(1.0);
     let (thread, way) = grinding(d);
     let (hard, what) = if way > thread { (way, "a way of a linear unit") } else { (thread, "a thread") };
-    let mut cut = Worst::most();
+    let mut cut = Worst::least();
     let turned = d.rows("Lathe/inputs/turned.csv");
     let drill = turned.iter().find(|r| &r["name"] == "speed_drill").map_or(f64::NAN, |r| r.f("value"));
+    let most_drill = turned.iter().find(|r| &r["name"] == "drill_watts").map_or(f64::NAN, |r| r.f("value"));
     let turn = |press: f64, deep: f64, speed: f64| press * deep * g("feed_mm") * speed / 60.0;
-    cut.see(turn(g("press_steel"), g("cut_steel_mm"), g("speed_steel")), "turning steel");
-    cut.see(turn(g("press_alu"), g("cut_alu_mm"), g("speed_alu")), "turning aluminium");
+    // both bores of the tool nozzle are always open and share the flow by their area
+    let area = |n: &str| g(n).powi(2);
+    let share = |n: &str| area(n) / (area("coolant_turn_mm") + area("coolant_drill_mm"));
+    let mut jet_of = |bore: &str, watts: f64, what: String| {
+        let (gets, wants) = (tools * share(bore), watts / 1000.0 * g("coolant_cut"));
+        cut.see(gets / wants, format!("{what}: {watts:.0} W want {wants:.2} l/min, {gets:.2} come"));
+    };
+    jet_of("coolant_turn_mm", turn(g("press_steel"), g("cut_steel_mm"), g("speed_steel")), "turning steel".into());
+    jet_of("coolant_turn_mm", turn(g("press_alu"), g("cut_alu_mm"), g("speed_alu")), "turning aluminium".into());
     // over the whole lip of a drill the speed is half of that at its edge
-    cut.see(turn(g("press_steel"), g("drill_mm") / 4.0, drill), format!("a drill of {:.0} mm in steel", g("drill_mm")));
-    let tool = cut.value().unwrap_or(f64::NAN);
-    let (need, want) = (hard / 1000.0 * g("coolant_grind"), tool / 1000.0 * g("coolant_cut"));
+    let hot = turn(g("press_steel"), g("drill_mm") / 4.0, drill).min(most_drill);
+    jet_of("coolant_drill_mm", hot, format!("a drill of {:.0} mm in steel", g("drill_mm")));
+    let need = hard / 1000.0 * g("coolant_grind");
     let rise = hard / (wheel / 60.0 * 4180.0);
     let bore = g("coolant_nozzle_mm");
     let jet = wheel / 6e4 / (PI * (bore / 2000.0).powi(2));
@@ -314,9 +322,9 @@ fn coolant(d: &Design) -> Vec<Finding> {
             .worst(format!("{what}: {hard:.0} W want {need:.2} l/min, {wheel:.2} come"))
             .basis(format!("2 US gallons a minute for each horsepower, dull wheel, both pumps in step, filter due for a change. By the lower rule of 1.5 gallons it is {:.2} x", wheel / need / 0.75))
             .note("Flow of our own pumps from Motors/made/duty.csv, calculated and not measured"),
-        least("turning.coolant_tools", "Coolant at the turret over what the heaviest cut needs", round(tools / want, 2), "x", 1.0)
-            .worst(format!("{}: {tool:.0} W want {want:.2} l/min, {tools:.2} come", cut.at))
-            .basis("0.5 US gallons a minute for each horsepower, a quarter of it reserve"),
+        least("turning.coolant_tools", "Coolant at the turret over what the heaviest cut needs", cut.value().map(|v| round(v, 2)), "x", 1.0)
+            .worst(cut.at)
+            .basis("0.5 US gallons a minute for each horsepower, a quarter of it reserve. Two jets out of one nozzle, Lathe/src/jets.py follows them. Thick drills run slower: drill_watts in Lathe/inputs/turned.csv"),
         most("turning.coolant_rise", "Coolant gets warmer in one pass over the heaviest grinding", round(rise, 1), "K", g("warm_K"))
             .worst(format!("{hard:.0} W into {wheel:.2} l/min"))
             .basis("all heat goes into the coolant. Limit: warm_K, with which the accuracy of a thread is calculated"),

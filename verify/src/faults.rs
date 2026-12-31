@@ -1835,7 +1835,13 @@ fn lathe() -> Vec<Fault> {
         keep(|r| &r["name"] != "Tool coolant pump"),
         "turning.coolant_tools",
     );
-    plant("a drill of 14 mm in the lathe", process, value("drill_mm", 1.75), "turning.coolant_tools");
+    plant(
+        "drills that run faster than their jet allows",
+        "Lathe/inputs/turned.csv",
+        value("drill_watts", 1.4),
+        "turning.coolant_tools",
+    );
+    plant("a bore half as wide for the turning tools", process, value("coolant_turn_mm", 0.5), "turning.coolant_tools");
     plant(
         "a third of the coolant",
         duty,
