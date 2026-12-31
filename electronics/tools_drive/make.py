@@ -129,12 +129,17 @@ def heights(circuit, u, shop):
 def planted(circuit, u, shop):
     """Spoils the strip in ways that only the checks for current and room can see. Each has to be noticed."""
     amp, lines, vias, fill = circuit.AMPS['VF'], u.lines, u.vias, dict(u.fill)
-    p24 = next(i for i, (n, q, sh) in enumerate(lines) if n == 'P24' and q == 3 and sh[1] > 60)
+    cut = [t for t in lines if t[0] != 'P24' or max(t[2][1], t[2][3]) < 61 or min(t[2][1], t[2][3]) > 63]
     u5 = next(p for p in u.parts if p['ref'] == 'U5')
     slot = lambda x: [(n, g.difference(G.box(x, 0.0, x + 0.3, u.d))) for n, g in fill[2]]  # noqa: E731
-    neck = lambda x: [(n, g.difference(G.box(x, 0.0, x + 8.0, 6.9).union(G.box(x, 7.0, x + 8.0, u.d)))) for n, g in fill[2]]  # noqa: E731
-    middle = (next(p for p in u.parts if p['ref'] == 'D1')['x'] + 62.0) / 2
+    first = next(p for p in u.parts if p['ref'] == 'D1')['x']
+    middle = (first + 62.0) / 2
+    whole = max((g for _, g in fill[2]), key=lambda g: g.area)
+    free = [(x / 10, y / 10) for x in range(int(first * 10) + 10, 520) for y in range(10, 130) if whole.contains(G.box(x / 10, y / 10, x / 10 + 8.0, y / 10 + 0.1))]
+    x, y = free[len(free) // 2]  # here a strip of copper is whole over 8 mm
+    neck = [(n, g.difference(G.box(x, 0.0, x + 8.0, y).union(G.box(x, y + 0.1, x + 8.0, u.d)))) for n, g in fill[2]]
     outer = [t for t in lines if t[0] != 'VM']
+    beside = [t for t in lines if t[0] != 'VM' or max(t[2][1], t[2][3]) < x + 0.3 or min(t[2][1], t[2][3]) > x + 7.7]
 
     def height():
         old = u5['x'], u5['y']
@@ -153,10 +158,10 @@ def planted(circuit, u, shop):
     way_of = lambda: way.check(u, amp)[0]  # noqa: E731
     tries = [
         ('nothing spoilt', False, current(circuit, u)[0] + way_of() + heights(circuit, u, shop)[0]),
-        ('the supply track from the wire to the fuse is cut', True, spoilt(lambda: current(circuit, u)[0], lines=lines[:p24] + lines[p24 + 1 :])),
+        ('the supply track from the wire to the fuse is cut', True, spoilt(lambda: current(circuit, u)[0], lines=cut)),
         ('all supply tracks are 0.1 wide', True, spoilt(lambda: current(circuit, u)[0], lines=[(n, q, (*sh[:5], 0.05)) if n in ('P24', 'VF') else (n, q, sh) for n, q, sh in lines])),
         ('a slot goes across the area of the bridges', True, spoilt(way_of, lines=outer, fill=fill | {2: slot(middle)})),
-        ('the area of the bridges hangs on 0.1 mm over 8 mm', True, spoilt(way_of, lines=outer, fill=fill | {2: neck(middle - 4)})),
+        ('the area of the bridges hangs on 0.1 mm over 8 mm', True, spoilt(way_of, lines=beside, fill=fill | {2: neck})),
         ('the regulator sits over the wall beside the nut', True, height()),
     ]
     for text, want, bad in tries:

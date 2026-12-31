@@ -1,7 +1,8 @@
 """The strip board: drive of the small actuators A15 and A15L, of the gripper A15G and of the gear motor M20G. One board, four ways to stuff it.
 
 Frame: mm from the front end (the end with the tab), x along the board, y across, parts upwards. In the actuator the parts look down to the motor.
-z of the actuator = x + 5.5 in the A15 and x + 25.5 in the A15L. The A15G and the M20G need no sensors along a rod: their board is broken off at x = 27, 48.5 mm are left.
+z of the actuator = x + 5.5 in the A15 and x + 25.5 in the A15L. The A15G and the M20G need no sensors along a rod. Their front piece carries the parts for wires of 24 V instead.
+It breaks off at x = 27 and lies beside or behind the other piece of 48.5 mm, with up to five short wires between the pads JOIN.
 """
 
 import pathlib
@@ -12,7 +13,8 @@ import core  # noqa: E402
 import kit  # noqa: E402
 
 W, D = 75.5, 14.0
-CUT = 27.0  # mm: gripper and gear motor get the part behind this line
+CUT = 27.0  # mm: here the front piece of gripper and gear motor breaks off
+JOIN = {'P24': 1.3, 'HR1': 2.9, 'HR2': 9.6, 'HR3': 11.15, 'GND': 12.7}  # y of the pads on both sides of the line
 RODS = (31.0, 23.0, 15.0, 7.0)  # mm: Hall sensors of the rod
 AXIS, SPREAD = 72.7, 3.2  # mm: middle of the magnet on the shaft along the board, and how far its two Hall sensors stand from the middle line
 MID = D / 2
@@ -36,12 +38,13 @@ AT = {
 def unit(places=None):
     """Nets: P24 supply (12 V in the actuators, 24 V in the gripper), VF behind the fuse, VM of the bridges. Wires IN and OUT:
     A15, A15L  place wanted, 4 to 20 mA; place back, 0 to 3.3 V
-    A15G       IN is start. Its wires direction, in position and ready have the pads IN2, OUT2 and READY at the other end
-    M20G       only two wires, the supply in either polarity, at IN2 and OUT2
+    A15G       IN is start. Its wires direction, in position and ready have the pads IN2, OUT2 and READY on the front piece
+    M20G       only two wires, the supply in either polarity, at IN2 and OUT2 on the front piece
     """
-    wide = core.WIDE | {'IN2': 0.4, 'OUT2': 0.4}
+    wide = core.WIDE | {'IN2': 0.4, 'OUT2': 0.4, 'VM': 0.3}  # VM: where a track has to join two pieces of its plane
     u = kit.Unit('A15', W, D, MID, ('SWDIO', 'SWCLK', 'GND', 'P24'), planes=('GND', 'VM'), wide=wide)
     u.cut, u.short = CUT, ('A15G', 'M20G')
+    u.gap, u.fair = kit.RULE['gap.copper'] + 0.005, True  # a slanting track passes a corner a little nearer than its points on the grid
     core.common(u, AT, dict(p10='HR1', p11='HR2', p12='HR3', p27='HR4', p18='INM', p24='OUTM'), [MID + k * core.FET for k in (-1, 0, 1)], 66.0)
     for ref, s in (('U6', -1), ('U7', 1)):
         u.add(ref, 'HALLS', 'SOT-23', AXIS, MID + s * SPREAD, 0, p1='V33', p2='HA' if s < 0 else 'HB', p3='GND')
@@ -49,7 +52,8 @@ def unit(places=None):
         u.add(ref, 'HALLR', 'SOT-23', x, MID, 0, p1='V33', p2=net, p3='GND')
     for y, h, net in ((1.3, 0.75, 'P24'), (6.2, 0.55, 'GND'), (7.8, 0.55, 'IN'), (12.7, 0.75, 'OUT')):
         u.bare.append((net, 0, ('r', 73.5, y, 1.4, h)))
-    u.bare += [('IN2', 0, ('r', 28.6, 1.4, 1.0, 0.75)), ('OUT2', 0, ('r', 28.6, 12.6, 1.0, 0.75)), ('READY', 0, ('r', 28.6, 10.2, 1.0, 0.75))]
+    u.bare += [(n, 0, ('r', 2.0, y, 1.2, 0.8)) for n, y in (('IN2', 1.6), ('OUT2', 12.4), ('READY', 10.1))]
+    u.bare += [(n, 0, ('r', x, y, 0.5, 0.5)) for x in (24.2, 28.4) for n, y in JOIN.items()]
     u.nest = [(x, y, n) for (x, y), n in zip([(29.4 + 2.54 * i, MID + 4.6 * k) for k in (1, 0, -1) for i in (0, 1)], ('SWDIO', 'SWCLK', 'OUT', 'IN', 'GND', 'P24'))]
     u.add('F1', 'FUSE2', '1206', p1='P24', p2='VF')
     u.add('D1', 'SCH', 'SOD-323', p1='VM', p2='VF')  # pin 1 is the cathode
@@ -61,26 +65,32 @@ def unit(places=None):
     put('R23', 'INM', 'GND', 'R1K5')
     put('R26', 'IN2', 'HR3', 'R10K')
     put('R27', 'HR3', 'GND', 'R1K5')
-    core.out24(u, 'T1', 'R24', 'HR1', 'READY')
-    core.out24(u, 'T2', 'R25', 'HR2', 'OUT2')
+    core.out24(u, 'T1', 'R24', 'HR1', 'READY', 'P24')
+    core.out24(u, 'T2', 'R25', 'HR2', 'OUT2', 'P24')
     for ref, a, b in (('D4', 'P24', 'IN2'), ('D5', 'P24', 'OUT2'), ('D6', 'IN2', 'GND'), ('D7', 'OUT2', 'GND')):
         u.add(ref, 'SCH', 'SOD-323', p1=a, p2=b)
     put('R21', 'OUTM', 'OUTF', 'R1K')
     put('R22', 'OUTF', 'OUT', 'R1K')
     put('C12', 'OUTF', 'GND', 'C1U')
     put('C13', 'OUT', 'GND', 'C1U')
-    put('C14', 'V33', 'GND', 'C100N', at=(69.6, 4.8, 90))
+    put('C14', 'V33', 'GND', 'C100N', at=(69.6, 4.8, 0))
     for (ref, x), c in zip(zip(ROD, RODS), ('C15', 'C16', 'C17', 'C18')):
         put(c, 'V33', 'GND', 'C100N', at=(x + 0.1, MID - 2.6, 0))
     core.keep(u)
-    u.keep += [kit.G.box(0, 0, CUT + 0.6, D)]  # the strip with the sensors of the rod stays free of the rest
-    u.tall = {r: [kit.G.box(30, MID - 2.6, 70, MID + 2.6)] for r in ('U3', 'U4', 'U5', 'D1', 'D2', 'D3')}  # the stator stands highest in the middle
+    front = GRIP | SIDE | TURN
+    u.main = CARRY
+    u.lanes = [kit.G.box(45, 11.8, 63.0, 12.9), kit.G.box(62.0, 2.0, 63.0, 12.9)]  # the way of the supply from the diode D1 to the three half bridges
+    u.tall = {p['ref']: [kit.G.box(CUT - 2.4, 0, W, D) if p['ref'] in front else kit.G.box(0, 0, CUT + 0.6, D)] for p in u.parts}
+    for r in ('U3', 'U4', 'U5', 'D1', 'D2', 'D3'):
+        u.tall[r].append(kit.G.box(30, MID - 2.6, 70, MID + 2.6))  # the stator stands highest in the middle
+    u.tall['U5'] += [kit.G.box(CUT, 0, 38.2, 2.05), kit.G.box(CUT, D - 2.05, 38.2, D)]  # the regulator is too high for the walls beside the nut
+    u.air |= {p['ref']: 0.1 for p in u.parts if p['shape'] == '0402' and p['ref'] not in front}
     if places:
         kit.module(kit.HERE / 'place.py', 'place').read(places, u)
     return u
 
 
-NEAR = [*core.NEAR, ('R19', '1', 'R20', '1', 1), ('C11', '1', 'U1', '18', 2), ('R21', '1', 'U1', '24', 1), ('D3', '1', 'D1', '1', 1), ('R23', '1', 'C11', '1', 1), ('R27', '1', 'R26', '2', 1)]
+NEAR = [*core.NEAR, ('D1', '1', 'C3', '1', 4), ('F1', '2', 'D1', '2', 2), ('R19', '1', 'R20', '1', 1), ('C11', '1', 'U1', '18', 2), ('R21', '1', 'U1', '24', 1), ('D3', '1', 'D1', '1', 1), ('R23', '1', 'C11', '1', 1), ('R27', '1', 'R26', '2', 1)]
 
 
 def room(kind, x, y):
@@ -110,7 +120,8 @@ PROGRAMS = {
     'M20G': ('m20g.bin', 'gear motor'),
 }
 SHOP, DAY, WORD = core.SHOP, core.DAY, core.WORD
-AMPS = {'P24': 0.5, 'VF': 0.5, 'PA': 2.4, 'PB': 2.4, 'PC': 2.4, 'SA': 2.4, 'SB': 2.4, 'V5': 0.08, 'V33': 0.07}  # A
+AMPS = {'P24': 0.65, 'VF': 0.65, 'PA': 2.4, 'PB': 2.4, 'PC': 2.4, 'SA': 2.4, 'SB': 2.4, 'V5': 0.08, 'V33': 0.07}  # A
+CARRY = {'P24': [('W4.1', 'W16.1', 'F1.1'), ('D4.1', 'D5.1', 'W11.1')]}  # what has to hang together by tracks that are wide enough. The others of this net feed the test and the outputs
 FEED = {}
 
 

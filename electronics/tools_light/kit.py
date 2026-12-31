@@ -323,9 +323,9 @@ class Unit:
             whole = [h for h in holes if found[0][1].intersects(h)]
             for _, g in found[1:]:
                 a, b = min(((a, b) for a in holes if g.intersects(a) for b in whole), key=lambda z: z[0].distance(z[1]))
-                w = [s.wide.get(net, 0.2)]
+                w = sorted({s.wide.get(net, 0.2), 0.2}, reverse=True)
                 if near(a) != near(b):
-                    out.append(dict(id=f'{net}+{near(a)}-{near(b)}', net=net, kind='tree', pads=[near(b), near(a)], widths=w, thin=w, flat=False))
+                    out.append(dict(id=f'{net}+{near(a)}-{near(b)}', net=net, kind='tree', pads=[near(b), near(a)], widths=w, thin=[0.2], flat=False))
         return out
 
     def load(s, file):

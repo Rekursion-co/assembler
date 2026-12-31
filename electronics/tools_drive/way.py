@@ -49,6 +49,20 @@ def way(u, net, start, ends, amp):
         for n in names:
             at = shapely.contains_xy(pads[n], X, Y)
             I[0][at] += sign / at.sum()
+    wet = I > 0  # does water poured in at the start reach every end?
+    while True:
+        more = wet.copy()
+        more[:, 1:] |= wet[:, :-1]
+        more[:, :-1] |= wet[:, 1:]
+        more[:, :, 1:] |= wet[:, :, :-1]
+        more[:, :, :-1] |= wet[:, :, 1:]
+        more[:, hi, hj] |= wet[:, hi, hj].any(0)
+        more &= on
+        if (more == wet).all():
+            break
+        wet = more
+    if (I < 0)[~wet].any():
+        return None
     size = np.zeros(on.shape)  # sum of the resistances at each point, to make the search quick
     size[:, 1:] += gx
     size[:, :-1] += gx
