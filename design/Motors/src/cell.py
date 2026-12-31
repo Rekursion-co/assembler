@@ -6,7 +6,7 @@ python design/Motors/src/cell.py writes data/parts.csv, shapes.csv, screws.csv, 
 import math
 import sys
 
-from kit import HOME, OPENING, Cell, Place, box, cabinet_air, raster, rod, table
+from kit import HOME, Cell, Place, box, cabinet_air, raster, rod, table
 
 sys.path.append(str(HOME.parent / 'src'))
 import ownparts
@@ -2871,12 +2871,10 @@ def build():
             c.screw('M5', 25, (x, y, 20), (0, 0, 1), ['Floor plate', q], sink=5)
         c.hold('Air dryer and valves', q, 'two M4 into the bar')
     loose(c)
-    # fan and exhaust filter of the bought cabinet, in its door towards the aisle. It is drawn as a full block, so both get a pocket
+    # fan and exhaust filter of the bought cabinet, in its door towards the aisle. It is drawn as a full block, so only the grilles show
     x1, front, z0 = 5430, 320, 230
     for (kind, x, y), what in zip(cabinet_air('Motors: Cell cabinet'), ('fan', 'outlet')):
-        p, (u, v, *_) = Place((x1 - x, front, z0 + y), '+x', '+z', '-y'), OPENING[kind]
-        c.names['Cell cabinet']['cut'] += [p.box(-u, u, -v, v, -1, 1.5), p.box(-75, 75, -75, 75, 1.5, 67)]
-        c.cabinet_fan('base', 'Cell cabinet', 'Cell cabinet', kind, p, what)
+        c.cabinet_fan('base', 'Cell cabinet', 'Cell cabinet', kind, Place((x1 - x, front, z0 + y), '+x', '+z', '-y'), what, inside=False)
     return c
 
 

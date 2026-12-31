@@ -8,7 +8,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 36 places that do not work yet or need a decision, each with a proposal |
+| 1 | [open_points.csv](open_points.csv) | 35 places that do not work yet or need a decision, each with a proposal |
 | 2 | [cut_list.csv](cut_list.csv) | Raw stock for 332 made parts, 1,671 kg to buy, and who makes them |
 | 3 | [drawings.pdf](drawings.pdf) | 213 sheets for 336 parts, equal parts share one (219 pages). 4 of them are bought screws with ends of our own: send the page with the order |
 | 4 | [holes.csv](holes.csv) | The 2,400 holes and bores to make, and 896 that the bought parts must have |
@@ -33,7 +33,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 7 points have a gate (weight 2): the order, the part, the step or the task in the column `gate` waits for the answer, all the rest goes on. Each names who settles it and what is done if the answer is bad. 29 are worth a look (weight 3). 7 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
+- 7 points have a gate (weight 2): the order, the part, the step or the task in the column `gate` waits for the answer, all the rest goes on. Each names who settles it and what is done if the answer is bad. 28 are worth a look (weight 3). 7 of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.
 - A key reaches every screw in the order of the sequence.
 - Every fixing has its holes on a sheet, a line in marked.csv, or a text on the sheet that says what holds it without a screw.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.

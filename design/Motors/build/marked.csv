@@ -4,7 +4,7 @@ no,step,marked_from,bought,holes_in,how_many,screw,long_mm,hole,drill_mm,hole_de
 3,59,Cut deck,no,shelf panel 53,1,M6,16,rivet nut,9,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",8.2,x 4600 y 580,,,"flat within 0.1 over its length, shims under it if not"
 4,59,Cut deck,no,shelf panel 52,2,M6,16,rivet nut,9,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",8.2,x 4348 y 636; x 4348 y 756,,,"flat within 0.1 over its length, shims under it if not"
 5,670,Deck filler,no,shelf panel 53,2,M5,16,rivet nut,7,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",4.8,x 4661 y 556; x 4680 y 583,,,"level with the decks beside it within 0.3, no light under the walls"
-6,790,Camera,yes,Camera foot,2,M3,,thread,2.5,6.5,5.5,8,metal,1.0,across x at 0,y 2 to 32; z 14 to 54,0,"both nests lie in the picture, then teach the camera"
+6,792,Camera,yes,Camera foot,2,M3,,thread,2.5,6.5,5.5,8,metal,1.0,across x at 0,y 2 to 32; z 14 to 54,0,"both nests lie in the picture, then teach the camera"
 7,154,Press deck,no,shelf panel 53,2,M6,16,thread,5,13,11,20,"end bar, 20 mm of steel",9.5,x 4692 y 68; x 4848 y 68,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
 8,154,Press deck,no,shelf panel 53,2,M6,16,rivet nut,9,through,,20,"under the sheet of 2 mm, between the ribs, 20 mm are free",8.2,x 4698 y 500; x 4836 y 540,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
 9,225,Coat deck,no,shelf panel 53,1,M6,16,thread,5,13,11,20,"end bar, 20 mm of steel",9.5,x 4881 y 68,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"

@@ -450,7 +450,7 @@ def plants(plant, X, tools):
     plant('three fans in a cabinet of the table, two in heat.csv', lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'D1').update(fans='3'), 'in heat.csv')
     plant('a cabinet with a way in and no way out', lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'cells cabinet').update(filters='0'), 'ways out')
     plant('the fan of the lathe cell is not on the list of motors', lambda Y: Y.update(replaces=[r for r in Y['replaces'] if (r['kind'], r['made']) != ('lathe cell', 'M36C')]), 'fans for cabinets')
-    plant('one fan fewer to make than the cabinets take', lambda Y: Y['count'].update(M36C=Y['count']['M36C'] - 1), 'the cabinets take')
+    plant('one fan fewer to make than the cabinets take', lambda Y: Y['count'].update(M36C=Y['count'].get('M36C', 0) - 1), 'the cabinets take')
     plant('a cabinet without its fan', lambda Y: Y['heat']['Mill: Cabinet'].update(fans='0', inside_C='85.5'), 'warm')
     plant('an old temperature in the reason', lambda Y: Y['heat']['D2'].update(inside_C_with_fans='43.1'), 'another temperature')
     shape = lambda Y, cell, part, i: [r for r in Y['shapes'][cell] if r['name'] == part and r['what'] == 'cut' and (f(r['r']) == 0) == (i < 2)]

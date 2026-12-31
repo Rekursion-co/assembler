@@ -343,7 +343,7 @@ no,name,group,make,material,size,kg,usd,note
 342,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
 343,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
 344,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-345,Cabinet door,base,sheet,S275,114x2x735,0.995,,"Two openings for the grilles of our own fan M36D, each with five level bars of the sheet, 6 mm high, left across it: they hold a kick that breaks the printed grille, and an arm does not get through the slots of 19.3 mm. Eight holes of 6 mm for rivet nuts M4"
+345,Cabinet door,base,sheet,S275,114x2x735,0.995,,"Two openings for the grilles of our own fan M36D, each with five level bars of the sheet left across it, 6 mm high: they hold a kick that breaks the printed grille, and no arm passes between them. Eight holes of 6 mm for rivet nuts M4"
 346,Door tongue,base,sheet,S275,20x6x40,0.0105,,
 347,Rivets door,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
 348,Door nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,

@@ -1419,7 +1419,7 @@ def build():
         c.opening('Cabinet', f'{kind} wall {what}', 'y', mid, FOLDED[3], -1.5)
         c.opening('Cabinet door', kind, 'y', mid, 2953, 2.0, hole=3.0)
     c.names['Cabinet']['note'] += '. Two openings and eight holes in its narrow end for our own fan M36D'
-    c.names['Cabinet door']['note'] += 'Two openings for the grilles of our own fan M36D, each with five level bars of the sheet, 6 mm high, left across it: they hold a kick that breaks the printed grille, and an arm does not get through the slots of 19.3 mm. Eight holes of 6 mm for rivet nuts M4'
+    c.names['Cabinet door']['note'] += 'Two openings for the grilles of our own fan M36D, each with five level bars of the sheet left across it, 6 mm high: they hold a kick that breaks the printed grille, and no arm passes between them. Eight holes of 6 mm for rivet nuts M4'
     bin_code(c)
     # Both openings of the door are closed by the two grilles outside and by the two boxes that stand between door and cabinet
     for (kind, x, y), what in zip(cabinet_air('Mill: Cabinet'), ('fan', 'outlet')):
