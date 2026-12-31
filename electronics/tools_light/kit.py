@@ -123,6 +123,7 @@ class Unit:
         s.air = {}  # part: mm of free room around it, for the tracks that leave it
         s.gap = GAP  # mm: copper to copper. A crowded board takes the 0.15 of rules.csv, then three steps of the grid lie between two tracks and not four
         s.lanes = []  # boxes on the layer of the supply where no track may cut its plane, holes may
+        s.main = {}  # net: groups of pads whose tracks carry its current. They stay 0.4 wide, and so on the outer layers
         s.fair = False  # True: the router makes only the cells dear that nets fought over, not their whole ways. It finds ways on a crowded board where it did not before
         s.cut, s.short = None, ()  # x where a shorter board breaks off, and the variants that are shorter
 
@@ -150,6 +151,8 @@ class Unit:
             text += repr(s.cut)
         if s.lanes:
             text += repr([b.bounds for b in s.lanes])
+        if s.main:
+            text += repr(s.main)
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
     def pads(s):
@@ -273,6 +276,11 @@ class Unit:
                     items.append(dict(id=f'{net}#{p["id"]}', net=net, kind='drop', pad=p['id'], widths=sorted({w, 0.2}, reverse=True)))
             elif len(ps) > 1:
                 w = s.wide.get(net, 0.2)
+                for group in s.main.get(net, []):
+                    items.append(dict(id=' '.join(group), net=net, kind='tree', pads=list(group), widths=sorted({w, 0.4}, reverse=True), thin=[0.4], flat=False))
+                    ps = [p for p in ps if p['id'] not in group[1:]]
+                if net in s.main:
+                    w = 0.2
                 items.append(
                     dict(
                         id=net,
@@ -317,7 +325,7 @@ class Unit:
                 a, b = min(((a, b) for a in holes if g.intersects(a) for b in whole), key=lambda z: z[0].distance(z[1]))
                 w = [s.wide.get(net, 0.2)]
                 if near(a) != near(b):
-                    out.append(dict(id=f'{net}+{near(a)}', net=net, kind='tree', pads=[near(b), near(a)], widths=w, thin=w, flat=False))
+                    out.append(dict(id=f'{net}+{near(a)}-{near(b)}', net=net, kind='tree', pads=[near(b), near(a)], widths=w, thin=w, flat=False))
         return out
 
     def load(s, file):

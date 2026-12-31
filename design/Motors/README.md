@@ -52,7 +52,7 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 What a builder should know first:
 
 - **The first line buys its small actuators, worm gear motors, pumps, fans, grippers and motors with a hollow shaft.** Their drive boards, pump heads and gears are not drawn. The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
-- **The actuators A15 cannot be finished yet.** Nobody has drawn their drive board, and ours do not know their place after a power cut. So the 36 of the first line are bought (F288).
+- **Nobody has built the drive boards of the actuators, pumps, fans and gear motors, nor the encoder board.** They are drawn, with their program and a simulation: [A15](../../electronics/A15/README.md), [M36](../../electronics/M36/README.md), [E1](../../electronics/E1/README.md). The actuator knows its place after a power cut. It still needs a pocket for the board and two magnets on its nut, and both are missing in the sheets (F288).
 - **The cell presses the rotor of a step motor as one stack.** It needs separate cups with ring magnets between them. Foils between the cups are the proposal. The program has to stop for them, and today it does not.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
 - **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
