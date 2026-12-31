@@ -238,8 +238,8 @@ def fit(k, c, m, L, X, cell, say):
             if not 3.2 <= long - out - f(front['long']) <= 3.6:
                 say(k, f'the shaft stands {long - out - f(front["long"]):.1f} out behind, the elbow is 3.2 deep')
         elif k == 'M20':  # it goes on for the ring magnet of its drive board
-            if not 3.9 <= -end <= 4.5:
-                say(k, f'the shaft stands {-end:.1f} out behind, the ring magnet is 4 high')
+            if not 3.9 <= end <= 4.5:
+                say(k, f'the shaft stands {end:.1f} out behind, the ring magnet is 4 high')
         elif not -1.7 <= end <= 0.1:
             say(k, f'the shaft ends {-end:.2f} before the rear face')
         rear_room = f(front['long']) - body - extra

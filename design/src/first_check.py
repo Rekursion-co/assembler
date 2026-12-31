@@ -424,10 +424,10 @@ def days(P, X, B):
     start = next((r['date'] for r in X['order_dates.csv'] if r['what'] == 'The clock of the line starts'), '')
     late = [r['task'] for r in T.values() if r['end'] >= start]
     bad += [f'before.csv: {t} is not done when the clock starts on {start}' for t in late]
-    long_ = sum(not r['motor'].startswith('A6') and f(r['cable_m']) >= 10 for r in X['Electrical/drives.csv'])
+    made = sum(not r['motor'].startswith('A6') for r in X['Electrical/drives.csv'])
     H_ = X['Plan/cable_hours.csv']
-    if not H_ or int(f(H_[0]['pieces'])) != long_ or f(H_[0]['hours']) <= 0:
-        bad.append(f'cable_hours.csv: {long_} motor cables of 10 m need their hours, finding F166')
+    if not H_ or int(f(H_[0]['pieces'])) != made or f(H_[0]['hours']) <= 0:
+        bad.append(f'cable_hours.csv: {made} motor cables need their hours, finding F166')
     C_ = {r['cabinet']: r for r in X['Plan/cabinets.csv']}
     for c in {r['cabinet'] for r in X['Electrical/connections.csv']}:
         n = sum(w['cabinet'] == c for w in X['Electrical/connections.csv'])
@@ -440,9 +440,9 @@ def days(P, X, B):
         best = min(f(r['p95_days']) for r in X['Plan/crews.csv'])
         if best > 30:
             bad.append(f'crews.csv: no crew is done in 30 days, the best needs {best}')
-    plugs = next((f(r['quantity']) for r in X['order.csv'] if r['item'].startswith('plug housing') and r['who'].startswith(f'{long_} motor cables')), 0)  # fmt: skip
-    if plugs < 2 * long_:
-        bad.append(f'order.csv: {plugs:g} plugs for {long_} motor cables with two plugs each, finding F166')
+    plugs = next((f(r['quantity']) for r in X['order.csv'] if r['item'].startswith('plug housing') and r['who'].startswith(f'{made} motor cables')), 0)  # fmt: skip
+    if plugs < 2 * made:
+        bad.append(f'order.csv: {plugs:g} plugs for {made} motor cables with two plugs each, finding F166')
     for r in X['order.csv']:
         if r['item'].startswith('D2MQ') and '-105' not in r['part_number']:
             bad.append(f"order.csv: {r['part_number']} has silver contacts, and an input sends 2.3 mA, finding F205")

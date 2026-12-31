@@ -481,7 +481,7 @@ def cables(P, T):
     add = lambda kind, a, b, m, what, who, note='': out.append(dict(cable=f'C{no():03d}', kind=kind, starts_at=a, goes_to=b, length_m=say(m), carries=what, machine=who, note=note))  # fmt: skip
     for r in T['drives']:
         k = f"{'A6' if r['motor'].startswith('A6') else 'CS'}-{f(r['cable_m']):g}M{'B' if r['brake'] == 'yes' else ''}"
-        made = f(r['cable_m']) >= 10 and k.startswith('CS')
+        made = k.startswith('CS')
         add(k, r['drive'], f"motor {r['motor_label']}", f(r['cable_m']), 'motor and encoder' + (' and brake' if r['brake'] == 'yes' else ''), r['machine'], 'made here, finding F166' if made else '')  # fmt: skip
         if '.' in r['drive']:
             fast = any(s['axis'] == r['axis'] for s in table('Electrical/home_sensors.csv'))
