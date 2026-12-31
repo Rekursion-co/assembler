@@ -59,7 +59,7 @@ def unit(places=None):
 NEAR = [*core.NEAR, ('C14', '1', 'U6', '1', 2), ('C15', '1', 'U7', '1', 2), ('C17', '1', 'Q2', '3', 1), ('C16', '1', 'U1', '18', 1), ('C19', '2', 'Q4', '4', 1), ('R30', '2', 'Q4', '4', 1), ('R31', '1', 'Q4', '4', 1)]
 WAY = ['Q4.5']  # from here the supply goes through the areas to the three bridges
 
-PANELS = 3
+PANELS = 4
 STUFF_OF = ('M36',)
 PANEL = ('M36',) * 10
 PADS = tuple(range(33, 43))

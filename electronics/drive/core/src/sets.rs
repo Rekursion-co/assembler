@@ -3,7 +3,7 @@
 use crate::Set;
 
 #[rustfmt::skip]
-pub const SETS: [(&str, Set); 11] = [
+pub const SETS: [(&str, Set); 13] = [
     ("a15", Set { kind: 0, run_wire: false, brake: true, hold: false, rods: 15, pp: 2, lead_um: 400, stroke_um: 30000, near_um: 10, again_um: 30, speed: 17000, ramp: 400, i_max_mA: 3400, i_shut_mA: 0, i_in_mA: 1600, v_min_mV: 9500, kp_i: 59, ki_i: 72, kp_w: 47, ki_w: 6, stall_ms: 300, pause_ms: 7000, i_learn_mA: 1700 }),
     ("a15l", Set { kind: 0, run_wire: false, brake: true, hold: false, rods: 12, pp: 2, lead_um: 400, stroke_um: 10000, near_um: 10, again_um: 30, speed: 15000, ramp: 400, i_max_mA: 3800, i_shut_mA: 0, i_in_mA: 1600, v_min_mV: 9500, kp_i: 44, ki_i: 50, kp_w: 50, ki_w: 6, stall_ms: 300, pause_ms: 9000, i_learn_mA: 2400 }),
     ("a15g", Set { kind: 2, run_wire: false, brake: true, hold: false, rods: 0, pp: 2, lead_um: 500, stroke_um: 7000, near_um: 600, again_um: 0, speed: 20000, ramp: 400, i_max_mA: 4200, i_shut_mA: 3300, i_in_mA: 900, v_min_mV: 16000, kp_i: 59, ki_i: 72, kp_w: 47, ki_w: 6, stall_ms: 1000, pause_ms: 5000, i_learn_mA: 1700 }),
@@ -12,13 +12,15 @@ pub const SETS: [(&str, Set); 11] = [
     ("m36_vacuum", Set { kind: 1, run_wire: false, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 73333, ramp: 100, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
     ("m36_water", Set { kind: 1, run_wire: true, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 23333, ramp: 50, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
     ("m36_air", Set { kind: 1, run_wire: true, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 60000, ramp: 100, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 1500, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
-    ("m36_cabinet", Set { kind: 1, run_wire: false, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 83333, ramp: 25, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
+    ("m36_fan", Set { kind: 1, run_wire: false, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 83333, ramp: 25, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
     ("m36_oven", Set { kind: 1, run_wire: false, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 43333, ramp: 20, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
     ("m36_wire", Set { kind: 1, run_wire: true, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 108333, ramp: 35, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 2000, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
+    ("m36_cabinet", Set { kind: 1, run_wire: false, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 100000, ramp: 25, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
+    ("m36_narrow", Set { kind: 1, run_wire: false, brake: false, hold: false, rods: 0, pp: 4, lead_um: 0, stroke_um: 0, near_um: 0, again_um: 0, speed: 116667, ramp: 25, i_max_mA: 4500, i_shut_mA: 0, i_in_mA: 1150, v_min_mV: 16000, kp_i: 178, ki_i: 21, kp_w: 91, ki_w: 2, stall_ms: 1000, pause_ms: 9000, i_learn_mA: 2500 }),
 ];
 
 /// Line of SETS for the solder bridges of the M36: bridge 1 counts 1, bridge 2 counts 2, bridge 3 counts 4. The others stand still.
-pub const BRIDGES: [Option<u8>; 8] = [Some(5), Some(6), Some(7), Some(8), Some(9), Some(10), None, None];
+pub const BRIDGES: [Option<u8>; 8] = [Some(5), Some(6), Some(7), Some(8), Some(9), Some(10), Some(11), Some(12)];
 
 #[rustfmt::skip]
 pub(crate) const ATAN: [u32; 16] = [

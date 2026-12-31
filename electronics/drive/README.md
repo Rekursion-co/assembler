@@ -56,7 +56,7 @@ A pump or a fan learns before its pump head or wheel is on, because the shaft ha
 
 ## The simulation
 
-`python sim.py` runs the motor, the screw, the load, the magnets with noise and drift, the supply and the program: 233 runs in about a minute. It needs Python with numpy and Node. `--check` compares with the saved table, `--test` plants 34 faults, and each has to be noticed.
+`python sim.py` runs the motor, the screw, the load, the magnets with noise and drift, the supply and the program: 249 runs in one to two minutes. It needs Python with numpy and Node. `--check` compares with the saved table, `--test` plants 34 faults, and each has to be noticed.
 
 | | Calculated | Needed |
 |---|---:|---:|

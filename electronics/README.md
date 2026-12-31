@@ -24,7 +24,7 @@ Three more belong to the motors that the first line [winds itself](../design/Mot
 | Board | Takes the place of | The first line needs |
 |---|---|---|
 | [A15 strip](A15/README.md) | the drive inside the bought small actuators, grippers and gear motors | 44, of four kinds |
-| [M36 square](M36/README.md) | the drive of bought pumps and fans | 23 |
+| [M36 square](M36/README.md) | the drive of bought pumps and fans | 36 |
 | [E1 encoder](E1/README.md) | a ready encoder board of a shop | 169 |
 
 A15 and M36 have [one circuit, one program and one simulation](drive/README.md).

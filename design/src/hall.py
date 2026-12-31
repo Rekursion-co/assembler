@@ -24,7 +24,7 @@ def numbers():
 def sentence():
     N = numbers()
     (day, c), (most, d), (day_new, _), (most_new, _) = N.values()
-    called = lambda x: x if 'cabinet' in x.lower() else f'cabinet {x}'
+    called = lambda x: f"cabinet of the {x.split(':')[0].lower()} cell" if ':' in x else x if 'cabinet' in x else f'cabinet {x}'
     who = called(c) if c == d else f'{called(c)} and the {called(d)}'
     return (
         f'The hall may have at most {day} °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) '

@@ -116,11 +116,11 @@ M36F,10,hand,"Nut into the hub, wheel on the shaft of the motor, set screw",key 
 M36F,20,hand,"Balance the wheel, then run it for 5 minutes behind a cover",two edges,"5,000 rpm",no shaking that can be felt,3
 M36C,10,hand,"Motor on the arms of the frame, four countersunk screws",thread lock 243,0.6 Nm,flat,2
 M36C,20,hand,"Nut into the hub, wheel on the shaft, set screw",key 1.5,0.5 Nm,1 of air all round,2
-M36C,30,hand,"Balance the wheel, then run it for 5 minutes",two edges,{rpm} rpm,no shaking that can be felt,3
+M36C,30,hand,"Balance the wheel, then run it for 5 minutes. Solder bridges 2 and 3 of its board are closed",two edges,{rpm} rpm,no shaking that can be felt,3
 M36C,40,hand,"Mat into the grille behind its four noses, grille outside and frame inside of the door, slats level with their tops up, four screws",key 3,0.8 Nm,a strip of paper at each slat is drawn in. A straight wire of 1 mm finds no way through,4
 M36D,10,hand,"Motor on the arms of the frame, four countersunk screws",thread lock 243,0.6 Nm,flat,2
 M36D,20,hand,"Nut into the hub, wheel on the shaft, set screw",key 1.5,0.5 Nm,1 of air all round,2
-M36D,30,hand,"Balance the wheel, then run it for 5 minutes",two edges,{rpm} rpm,no shaking that can be felt,3
+M36D,30,hand,"Balance the wheel, then run it for 5 minutes. All three solder bridges of its board are closed",two edges,{rpm} rpm,no shaking that can be felt,3
 M36D,40,hand,"Rivet nut into each of the eight holes round the two openings of the door, foam strip round the openings inside",tool for rivet nuts,"foam 10 wide, its edge at the opening",nuts do not turn,5
 M36D,50,hand,"Nut into each slot of frame and outlet. Frame below, outlet above on the end wall of the cabinet, eight screws from the inside of the cabinet, a bead of sealant round both boxes",key 3,0.8 Nm,"both stand upright, 100 wide in the middle of the wall: they pass the opening of the housing",8
 M36D,60,hand,"Mat into each grille behind its four noses, both grilles outside on the door, slats level with their tops up",key 3,0.8 Nm,"the door closes without force, both boxes leave their print in the foam all round. A straight wire of 1 mm finds no way through",5
