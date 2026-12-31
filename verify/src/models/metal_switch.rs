@@ -70,6 +70,10 @@ struct Case {
 const BASE: Case =
     Case { metal: STEEL, edge: EIGHT, warmer: 0.0, volts: 3.3, beta: BETA[1], open: OPEN, behind: false };
 
+/// A target of 8 x 8 mm out of the metal of the half discs, home_flag in Units/units.csv.
+const HALF_DISC: Case = Case { metal: ALUMINIUM, ..BASE };
+const DISC: usize = 12;
+
 fn cases() -> Vec<(&'static str, Case)> {
     vec![
         ("steel 8 mm", BASE),
@@ -84,6 +88,12 @@ fn cases() -> Vec<(&'static str, Case)> {
         ("steel 8 mm, bracket behind", Case { behind: true, ..BASE }),
         ("open contact 10 pF", Case { open: 10e-12, metal: ALUMINIUM, ..BASE }),
         ("open contact 30 pF", Case { open: 30e-12, metal: ALUMINIUM, ..BASE }),
+        // the half discs of the turning axes, from DISC on
+        ("disc", HALF_DISC),
+        ("disc, 15 °C", Case { warmer: -10.0, ..HALF_DISC }),
+        ("disc, 35 °C", Case { warmer: 10.0, ..HALF_DISC }),
+        ("disc, supply 1 % low", Case { volts: 3.267, ..HALF_DISC }),
+        ("disc, supply 1 % high", Case { volts: 3.333, ..HALF_DISC }),
     ]
 }
 
@@ -620,22 +630,23 @@ fn own(d: &Design) -> Vec<Finding> {
                     turn.see(f64::INFINITY, format!("{} has no home sensor", &r["axis"]));
                     continue;
                 };
-                b.piece.switch.chip.law = base.clone();
-                let slow = turning(&mut b, base, &h, &views, 5.0, 3.0);
+                let disc = list[DISC].as_ref().unwrap();
+                b.piece.switch.chip.law = disc.clone();
+                let slow = turning(&mut b, disc, &h, &views, 5.0, 3.0);
                 let rpm = axis.f("turns_per_min");
-                let p = turning(&mut b, base, &h, &views, rpm, 6.0);
+                let p = turning(&mut b, disc, &h, &views, rpm, 6.0);
                 on.see(p.on / axis.f("drive_needs_ms"), format!("{}: on for {:.1} ms", &r["axis"], p.on));
                 off.see(p.off / axis.f("drive_needs_ms"), format!("{}: off for {:.1} ms", &r["axis"], p.off));
                 for i in 0..2 {
                     wait.see((p.goes[i].1 - slow.goes[i].0) / (0.006 * (rpm - 5.0)), &r["axis"]);
                 }
                 let shake = 3.0 * spread / slow.slope;
-                for ((name, _), law) in names.iter().zip(list).take(5).skip(1) {
+                for ((name, _), law) in names.iter().zip(list).skip(DISC + 1) {
                     let law = law.as_ref().unwrap();
                     b.piece.switch.chip.law = law.clone();
-                    let warm = if name.starts_with("35") {
+                    let warm = if name.ends_with("35 °C") {
                         h.grows
-                    } else if name.starts_with("15") {
+                    } else if name.ends_with("15 °C") {
                         -h.grows
                     } else {
                         0.0
@@ -706,7 +717,7 @@ fn own(d: &Design) -> Vec<Finding> {
         most("metal_switch.edge", "Change of the place at which the flag is seen, 15 to 35 °C and supply 1 % off", edge.value(), "mm", 0.5).worst(edge.at).basis("on the rim of 22 mm. Limit: 0.5 mm is good enough, Electrical/home_switches.csv"),
         most("metal_switch.turn", "Change of the angle at which a turning axis finds its home, 15 to 35 °C, supply 1 % off, and noise", turn.value(), "degrees", 0.5)
             .worst(turn.at)
-            .basis("half a disc of electronics/I1/holders/flags.csv turned by hand, real program, the gap changes as bracket and shaft grow. Three times the noise. Limit: SLIP of design/Control/ethercat.py, beyond it the program says that the axis has lost steps")
+            .basis("half a disc of aluminium, electronics/I1/holders/flags.csv, turned by hand, real program, the gap changes as bracket and shaft grow. Three times the noise. Limit: SLIP of design/Control/ethercat.py, beyond it the program says that the axis has lost steps")
             .note(format!("the middle between on and off moves by {:.2} degrees only: warmth, supply and gap move both ends of the arc against each other", middle.value().unwrap_or(f64::NAN))),
         most("metal_switch.heat", "Regulator at 30 V and 35 °C", hot, "°C", 125.0).worst(format!("{:.2} W, {:.1} mA", watts, need(d))).basis("strongest transistors of the amplifier, 120 K/W for SOT-89 on this board assumed"),
         least("metal_switch.output", "Voltage at the output with 50 mA and the lowest supply of 19.2 V", left, "V", 15.0).basis("diode 0.45 V, 10 ohm, 1 V for the PNP with 2.3 mA at its base. Limit: input of type 1, IEC 61131-2"),
@@ -735,7 +746,17 @@ pub fn run(d: &Design) -> Vec<Finding> {
         ("Electrical/home_sensors.csv", &["axis", "turns_per_min", "drive_needs_ms"]),
         (
             "../electronics/I1/holders/flags.csv",
-            &["axis", "unit", "coil_at_mm", "flag_from_mm", "flag_to_mm", "step_mm", "metal_behind_to_mm", "gap_mm"],
+            &[
+                "axis",
+                "unit",
+                "coil_at_mm",
+                "flag_from_mm",
+                "flag_to_mm",
+                "step_mm",
+                "metal_behind_to_mm",
+                "gap_mm",
+                "grows_mm",
+            ],
         ),
     ];
     let mut out = remember(d, &tables, "I1", || own(d));

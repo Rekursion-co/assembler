@@ -187,7 +187,7 @@ def half(f, D, u, v, a, b, side):
 
 
 FLAG = 'EN AW-6082, turned, then half of the disc milled off'
-SETS = 'Set it with its lamp: turn the axis 1.5 degrees from its home mark, turn the flag until the lamp of the switch changes, tighten.'
+SETS = 'Set it with its lamp: turn the axis 1.5 degrees from its home mark, turn the flag the way that the axis goes home until the lamp of the switch comes on, tighten.'
 
 
 def belt(m, f, z1, z2, d, th, a, b, p=3.0, T=0, width=10):

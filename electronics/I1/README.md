@@ -59,18 +59,18 @@ The bottom of the board, the side with the five round pads, looks at the metal. 
 
 At five of these places the bought switch, where the study put it, would not have seen its part at all: it stood 3 to 47 mm away and sees 1.6 mm ([F301](../../planning/findings.csv)).
 
-**Six more give four turning axes their zero.** Half a disc of steel turns with the shaft. Its straight edge switches the board once in each turn. Bracket and disc are checked against every pose of the machine like the heads. The board lies 0.8 mm from the disc, so 0.5 mm of air stay above its cover. Set that with a feeler gauge.
+**Six more give four turning axes their zero.** Half a disc of aluminium turns with the shaft. Its straight edge switches the board once in each turn. Bracket and disc are checked against every pose of the machine like the heads. The board lies 0.8 mm from the disc, so 0.5 mm of air stay above its cover. Set that with a feeler gauge.
 
 | Bracket | Axis | Disc | Middle of the coil | The place moves by |
 |---|---|---|---:|---:|
-| I7, two boards | A-Service-holder R7 | on the shaft of each gearhead, below the pulley, radius 14 mm | 10 mm from the shaft | 0.39° |
-| I8 | E-Drive R2 | on the spindle above its bearing tube, radius 24 mm | 20 mm | 0.31° |
-| I9, two boards | H-Assembly-jig R7 | on top of each spindle, radius 14 mm | 10 mm | 0.42° |
-| I10 | N11 R4 | below the pulley of the motor, radius 12 mm | 8 mm | 0.39° |
+| I7, two boards | A-Service-holder R7 | on the shaft of each gearhead, below the pulley, radius 14 mm | 10 mm from the shaft | 0.20° |
+| I8 | E-Drive R2 | on the spindle above its bearing tube, radius 24 mm | 20 mm | 0.22° |
+| I9, two boards | H-Assembly-jig R7 | on top of each spindle, radius 14 mm | 10 mm | 0.23° |
+| I10 | N11 R4 | below the pulley of the motor, radius 12 mm | 8 mm | 0.16° |
 
 The last column is simulated: 10 degrees warmer or colder, 1 % of supply, the bracket grows, and three times the noise. The control allows 0.5° (`SLIP` in [ethercat.py](../../design/Control/ethercat.py)). At N11 a column stands 13 mm beside the shaft, so its disc cannot be larger. Its bracket hangs on two steel sleeves of 12 mm, because printed plastic grows five times as much as steel.
 
-**The board goes off later than it goes on**, 1.1 to 2.8 degrees at these discs. Every inductive switch does that. The program that looks for zero has to come from the same side each time. It does not do so yet: see the note at F127 in [findings.csv](../../planning/findings.csv).
+**The board goes off later than it goes on**, 1 to 2 degrees at these discs. Every inductive switch does that. So the control counts only the moment when it comes on, on the way home.
 
 Six places of the first line keep the bought E2S-W15 because our board does not fit: four fingers of A-Service-holder are 10 mm wide, two hooks of H-Finger-jig 8 x 5 mm. [first_sensors.csv](../../planning/first_sensors.csv) has every place with its reason.
 

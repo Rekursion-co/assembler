@@ -417,6 +417,8 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
                 say(f'the coil does not stand in front of the flag of {u}')
             if d < COVERED - 0.8 or d + 4.0 > R + 0.01:  # a target of 8 x 8 mm lies wholly on the disc when its half stands there
                 say(f'the flag of {u} does not cover the coil')
+            if not U[u]['home_flag']['mat'].startswith('EN AW-'):
+                say(f'the flag of {u} is not of aluminium, for which verify calculates the angle')
             if side == 0 or high < 3.9:
                 say(f'the flag of {u} is no half disc of 4 mm')
             lo, hi = L.behind()
@@ -541,6 +543,7 @@ def test():
         plant('the foot ends 3 mm before its plate', no, lambda a, V: a['add'].__setitem__(0, tuple(v - 3.0 * a['up'] * (i % 3 == 2) for i, v in enumerate(a['add'][0]))))
         plant('the flag stands 40 mm nearer', no, lambda a, V: lift(a, V, 40.0 * a['up']))
         plant('the wall is 60 mm deeper and 15 mm wider', no, lambda a, V: a['add'].append((a['add'][-1][0] - 15.0, a['add'][-1][1] - 60.0, a['add'][-1][2], a['add'][-1][3] + 15.0, a['add'][-1][4] + 60.0, a['add'][-1][5])))  # fmt: skip
+    plant('the disc is of steel', 'I8', lambda a, V: V['E-Drive_R2']['home_flag'].update(mat='steel C45'))
     plant('its sleeves are 2 mm short', 'I10', lambda a, V: V['N11_R4']['home_post_1']['box'][0].__setitem__(2, 740.5))
     for name, ok in done:
         if not ok:
