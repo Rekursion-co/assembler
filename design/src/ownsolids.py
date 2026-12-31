@@ -23,6 +23,27 @@ def shape(o):
     if kind == 'box':
         x0, x1, y0, y1, a, b = v
         return Part.makeBox(x1 - x0, y1 - y0, b - a, V(x0, y0, a))
+    if kind == 'cylx':
+        r, a, b, y, z = v
+        return Part.makeCylinder(r, b - a, V(a, y, z), V(1, 0, 0))
+    if kind == 'cyly':
+        r, a, b, x, z = v
+        return Part.makeCylinder(r, b - a, V(x, a, z), V(0, 1, 0))
+    if kind == 'polyx':  # an outline in y and z, drawn out along x
+        P, a, b = v
+        P = [V(a, y, z) for y, z in P]
+        return Part.Face(Part.makePolygon(P + P[:1])).extrude(V(b - a, 0, 0))
+    if kind == 'polyy':  # an outline in x and z, drawn out along y
+        P, a, b = v
+        P = [V(x, a, z) for x, z in P]
+        return Part.Face(Part.makePolygon(P + P[:1])).extrude(V(0, b - a, 0))
+    if kind in ('turnx', 'turnz'):  # (radius, place along the axis) turned round an axis along x at (y, z), or along z at (x, y)
+        P, p, q = v
+        if kind == 'turnx':
+            P, o, d = [V(a, p + r, q) for r, a in P], V(0, p, q), V(1, 0, 0)
+        else:
+            P, o, d = [V(p + r, q, a) for r, a in P], V(p, q, 0), V(0, 0, 1)
+        return Part.Face(Part.makePolygon(P + P[:1])).revolve(o, d, 360)
     return poly(*v)
 
 
@@ -62,12 +83,15 @@ def one(m, folder):
         b = s.optimalBoundingBox(False, False)
         out['parts'][k] = dict(volume=round(s.Volume, 2), solids=len(s.Solids), valid=s.isValid(), box=[round(v, 3) for v in (b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax)])  # fmt: skip
         if k in m['draw']:
-            s.exportStep(f"{folder}/{m['kind']}_{k}.step")
+            # a soft part is drawn as it is cut, and stands bent in its place
+            flat = m.get('flat', {}).get(k)
+            (solid(flat) if flat else s).exportStep(f"{folder}/{m['kind']}_{k}.step")
         out['cut'][k] = [half(s, a, 60.0) for a in m['angles']]
     K = list(S)
+    ghost = set(m.get('ghost', ()))  # parts of the motor behind the head: they were looked at with their own kind
     for i, a in enumerate(K):
         for b in K[i + 1 :]:
-            if S[a].BoundBox.intersect(S[b].BoundBox):
+            if not {a, b} <= ghost and S[a].BoundBox.intersect(S[b].BoundBox):
                 v = S[a].common(S[b]).Volume
                 if v > 0.01:
                     out['clash'].append([a, b, round(v, 2)])
