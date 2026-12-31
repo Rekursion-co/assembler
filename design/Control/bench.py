@@ -608,6 +608,7 @@ def real(m, card, port, line=False, ask=asking, save=True, **k):
     site = dict(run.SITE, **(json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}))
     T = [r for r in run.on_the_rails(site) if r['machine'] == m]
     site['ethercat_card'] = card
+    site['air'] = None  # the thermometers of the cabinets hang on a line that one machine does not have
     n = {int(r['line']) for r in T}
     site['lines'] = dict(site['lines'], **{str(i): port for i in n})
     if not line:  # one adapter on the bench: the module of the safety input hangs on it too
