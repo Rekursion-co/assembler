@@ -38,5 +38,6 @@ G12,supply of the computer,24,2.7,0.95,no,converter 24 V to 12 V,DDR-60G-12,31.9
 H4,the computer has only four sockets,5,0.0,0.0,no,USB hub 4 ports,UH400,13.93,similar
 N4,"network of the house, for the pages of the cells",5,0.0,0.0,no,USB network adapter,UE306,13.17,similar
 A20,one line for the modules of each cell,24,2,0.1,no,RS485 port 8 lines,28214,35.99,exact
-cells cabinet fan 1,"in the door, blows through a filter",24,10,0.42,no,own fan M36C,Motors/made/M36C.pdf,24.39,made
-cells cabinet fan 2,"in the door, blows through a filter",24,10,0.42,no,own fan M36C,Motors/made/M36C.pdf,24.39,made
+cells cabinet fan 1,"in the door, blows through a filter",24,10,0.42,no,own fan M36C,Motors/made/M36C.pdf,24.50,made
+cells cabinet fan 2,"in the door, blows through a filter",24,10,0.42,no,own fan M36C,Motors/made/M36C.pdf,24.50,made
+cells cabinet fan 3,"in the door, blows through a filter",24,10,0.42,no,own fan M36C,Motors/made/M36C.pdf,24.50,made

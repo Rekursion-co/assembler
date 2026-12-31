@@ -195,7 +195,8 @@ def replaced(B):
 
 def fan_door(n, cabinet=''):
     """What the door of a big cabinet needs for its n fans, and for the way out where cabinet_air.csv has one."""
-    x = ' and '.join(f'{x + cabinets.SIZE["filter fan"][0] / 2:g}' for _, x in cabinets.fans_of(cabinet)[:n])
+    x = [f'{x:g}' for x in sorted(x + cabinets.SIZE['filter fan'][0] / 2 for _, x in cabinets.fans_of(cabinet)[:n])]
+    x = ', '.join(x[:-1]) + ' and ' * (n > 1) + x[-1]
     out = cellcabinet.air(cabinet)
     y = cabinets.OUT_Y + cabinets.SIZE['exhaust filter'][1] / 2
     return [
@@ -204,7 +205,7 @@ def fan_door(n, cabinet=''):
         f'Round it go four holes of {cabinets.FAN_HOLE:g} mm on a square of {cabinets.FAN_SQUARE} mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.',
         f'The air leaves above the fans, at the same x and at y {y:g} mm: openings of 125 x 125 mm with the same four holes, for our own exhaust filter {out[2]}.'
         if out
-        else 'Nobody has drawn a way out for the air yet: the door needs one above each fan, 125 x 125 mm, before this cabinet runs.',
+        else '**This cabinet is not in v1, so nobody has to build or cut anything here now.** Its way out for the air is not drawn yet. Before it runs, its door needs one above each fan, 125 x 125 mm, and rows in [cabinet_air.csv](../../Motors/inputs/cabinet_air.csv) like the cabinets of the first line.',
     ]
 
 

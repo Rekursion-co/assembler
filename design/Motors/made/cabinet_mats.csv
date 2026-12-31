@@ -5,8 +5,8 @@ D1,its warning by the rise,5.7,6.5,63.5,53.5,40,1.4,0.6,0.3
 D1,the limit in a room of 30 °C,5.7,10.0,63.5,29.3,223,9.9,3.9,2.0
 D2,its warning by the rise,4.4,5.0,63.5,54.2,37,1.3,0.5,0.3
 D2,the limit in a room of 30 °C,4.4,10.0,63.5,19.3,415,20.5,8.2,4.1
-cells cabinet,its warning by the rise,8.0,9.2,63.5,53.5,40,1.4,0.6,0.3
-cells cabinet,the limit in a room of 30 °C,8.0,10.0,63.5,48.1,67,2.5,1.0,0.5
+cells cabinet,its warning by the rise,5.8,6.5,63.5,56.0,29,1.0,0.4,0.2
+cells cabinet,the limit in a room of 30 °C,5.8,10.0,63.5,33.0,180,7.6,3.1,1.5
 Motors: Cell cabinet,its warning by the rise,2.6,8.0,63.5,15.1,570,over 24,11.9,5.9
 Motors: Cell cabinet,the limit in a room of 30 °C,2.6,15.0,63.5,3.9,2517,over 24,over 24,over 24
 Mill: Cabinet,its warning by the rise,10.5,14.0,52.0,36.0,111,5.3,2.1,1.1

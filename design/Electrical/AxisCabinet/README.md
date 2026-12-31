@@ -32,7 +32,7 @@ MOSAIC M1S, MI8O2, US$641. It uses 12 inputs. Free: 4 inputs, 0 double outputs, 
 The axis cabinet has 1 fan(s) of 55 m³/h.
 
 Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x 225 and y 135 mm. Round it go four holes of 4.5 mm on a square of 132 mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.
-Nobody has drawn a way out for the air yet: the door needs one above each fan, 125 x 125 mm, before this cabinet runs.
+**This cabinet is not in v1, so nobody has to build or cut anything here now.** Its way out for the air is not drawn yet. Before it runs, its door needs one above each fan, 125 x 125 mm, and rows in [cabinet_air.csv](../../Motors/inputs/cabinet_air.csv) like the cabinets of the first line.
 
 ## What it costs
 

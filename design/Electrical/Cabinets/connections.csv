@@ -2053,11 +2053,11 @@ wire,cabinet,from_device,from_terminal,to_device,to_terminal,mm2,colour,use
 2052,power,FC,8,cells cabinet XP,N,6,core 4,"cable W FC, feed of the cells cabinet, cable 5 x 6 mm2. Cells wire 8"
 2053,power,PE2,2,cells cabinet PEC,main,6,green-yellow,"cable W FC, feed of the cells cabinet, cable 5 x 6 mm2. Cells wire 9"
 2054,power,PE2,3,cells cabinet PEC,main bond,10,green-yellow,"cable WPE cells cabinet, earth of the cells cabinet. Cells wire 10"
-2055,power,SW1,4,cells cabinet N4,LAN,cable,cable,"cable WN cells cabinet, network of the house. Cells wire 39"
-2056,power,cells cabinet X24B,+,K5,41,0.5,core 1,"cable WK5, the line may run, contact 1. Cells wire 74"
-2057,power,K5,44,cells cabinet A10,19,0.5,core 2,"cable WK5, the line may run, contact 1. Cells wire 75"
-2058,power,K2,14,cells cabinet A10,20,0.5,core 1,"cable WK2, the line may run, contact 2. Cells wire 76"
-2059,power,X0V,14.2,cells cabinet X0C,0,1.5,core 2,"cable WK2, one zero for both controllers, on earth in the power cabinet only. Cells wire 77"
+2055,power,SW1,4,cells cabinet N4,LAN,cable,cable,"cable WN cells cabinet, network of the house. Cells wire 41"
+2056,power,cells cabinet X24B,+,K5,41,0.5,core 1,"cable WK5, the line may run, contact 1. Cells wire 76"
+2057,power,K5,44,cells cabinet A10,19,0.5,core 2,"cable WK5, the line may run, contact 1. Cells wire 77"
+2058,power,K2,14,cells cabinet A10,20,0.5,core 1,"cable WK2, the line may run, contact 2. Cells wire 78"
+2059,power,X0V,14.2,cells cabinet X0C,0,1.5,core 2,"cable WK2, one zero for both controllers, on earth in the power cabinet only. Cells wire 79"
 2060,power,X24C,3.1,A4,J1: 1,0.5,blue,supply of the board that reads the thermometers
 2061,power,A4,J1: 3,X0V,15.1,0.5,white-blue,supply of the board that reads the thermometers
 2062,power,A2,A,A4,J2: 1,0.25,white,"RS485 line 8, on to the board that reads the thermometers"

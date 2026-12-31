@@ -30,7 +30,7 @@ class Set:
     numbers: tuple
     letters: str  # begin the names of the logic of each cell
     modules: tuple  # of the safety controller, from left to right
-    fans: int = 2
+    fans: int  # in its door, as in Motors/inputs/cabinet_air.csv
     supply: str = 'supply 24 V 240 W'  # for the safety circuit and the fans
     line: bool = True  # hangs on the feed and on the stop of the line
     computer: str = 'PC4'
@@ -71,6 +71,7 @@ CELLS = Set(
     (1, 2, 3, 4),
     'MFLG',
     (('A10', 'MOSAIC M1S'), ('A11', 'MI8O2'), ('A12', 'MI8O2'), ('A13', 'MI8O2'), ('A14', 'MV0'), ('A15', 'MI8')),
+    fans=3,
 )
 SETS = (
     CELLS,

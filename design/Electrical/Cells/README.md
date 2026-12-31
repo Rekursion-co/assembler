@@ -49,15 +49,15 @@ Which number belongs to which side is a proposal, in the order front, back, left
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| cells cabinet | 424 | 2 | 39.0 | 40 |
+| cells cabinet | 434 | 3 | 36.6 | 40 |
 | Motors: Cell cabinet | 65 | 1 | 33.0 | 45 |
 | Mill: Cabinet | 230 | 1 | 41.4 | 45 |
 | Lathe: Cabinet | 65 | 1 | 33.1 | 45 |
 | Gauge: Control box | 4 | 0 | 35.3 | 45 |
 
-The cells cabinet has 2 fans of 55 m³/h.
+The cells cabinet has 3 fans of 55 m³/h.
 
-Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x 225 and 575 and y 135 mm. Round it go four holes of 4.5 mm on a square of 132 mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.
+Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x 225, 400 and 575 and y 135 mm. Round it go four holes of 4.5 mm on a square of 132 mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.
 The air leaves above the fans, at the same x and at y 1065 mm: openings of 125 x 125 mm with the same four holes, for our own exhaust filter V120.
 
 ## What it costs
@@ -68,7 +68,7 @@ The air leaves above the fans, at the same x and at y 1065 mm: openings of 125 x
 | Mill | 2,260 | 1,554 | 706 |
 | Lathe | 2,127 | 1,438 | 689 |
 | Gauge | 1,472 | 631 | 841 |
-| all four | 4,498 | 0 | 4,498 |
-| **sum** | **13,786** | 5,151 | **8,635** |
+| all four | 4,527 | 0 | 4,527 |
+| **sum** | **13,814** | 5,151 | **8,663** |
 
 [buying.csv](buying.csv) has every line. 19 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.
