@@ -654,7 +654,7 @@ def main():
         o = O.setdefault(
             pn,
             dict(
-                maker=x['maker'],
+                maker=x['maker'] or b.get('maker', ''),
                 part_number=pn,
                 quantity=0.0,
                 what=x['role'] + ': ' + (b.get('description') or x['detail'])[:100],
@@ -663,7 +663,7 @@ def main():
                 price=b.get('price', ''),
                 currency=b.get('currency', ''),
                 stock_or_lead=b.get('stock_or_lead', ''),
-                source_url=x['source_url'],
+                source_url=x['source_url'] or b.get('source_url', ''),
                 warning=(b.get('note') or x['note'])[:220],
             ),
         )
