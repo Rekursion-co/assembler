@@ -90,6 +90,7 @@ Gauge,second tray set,,,,made here
 Gauge,set screw M5x16,ISO 4026 M5x16,,,
 Gauge,set screw M3x4,ISO 4026 M3x4,,,
 Gauge,set screw M3x3,ISO 4026 M3x3,,,
+Gauge,rivet nut M4,,,,"any shop: steel, small head, hole 6 mm, for sheets up to 2 mm"
 Gauge,shim ring 3x6x0.5,DIN 988 3x6x0.5,,,
 Gauge,slip ring 12 wires,1195,,https://www.adafruit.com/product/1195,measure it before the bore of the wrist shaft is turned
 Gauge,spring contact,P75-E2,,,
@@ -121,7 +122,7 @@ Lathe,carbide inserts and drills,CCMT060204 + MGMN200,,,
 Lathe,clinch stud M4x12,,,,"any shop: steel, pressed into aluminium sheet of 1.6 mm and more, flush below"
 Lathe,clinch stud M6x16,,,,"any shop: steel, pressed into aluminium sheet of 1.6 mm and more, flush below"
 Lathe,collet nut ER40,3900-0649,,,the title says bearing type: ask whether the ring turns on balls
-Lathe,collets ER40 and ER20,er40d10 and its other sizes,,,"a set from 4 to 26 mm, and 28 and 30 mm as single pieces"
+Lathe,collets ER40 and ER20,er40d10,,,"and its other sizes: a set from 4 to 26 mm, and 28 and 30 mm as single pieces"
 Lathe,"coolant concentrate, 1 l",,,,"any shop: synthetic, for grinding, free of oil"
 Lathe,coolant filter,551-USWS-2510-20,,,the housing of 10 inch and the magnet 25x20x3 are bought with it. Drawn as 130 mm round and 300 mm high
 Lathe,coupling,CXGA-1-D26-d8-e10,,https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing,
@@ -160,6 +161,7 @@ Lathe,rail HGR15,HGR15,,,length from the drawing
 Lathe,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
 Lathe,reading head,,,,in the price of the glass scale
 Lathe,rivet nut M4,,,,"any shop: steel, small head, hole 6 mm, for sheets up to 2 mm"
+Lathe,sealing strip 9x3,,,,"any shop: EPDM foam 9 x 3 mm, self adhesive, 2.8 m"
 Lathe,rubber foot M10,DVA.4-40-20-M10-23-70,,,
 Lathe,screws and pins,M10x12,,,sizes and pieces in the screw list of the cell
 Lathe,second tray,,,,made here
@@ -205,8 +207,8 @@ Mill,chip bins,,,,"made here: bin 234 x 233 x 520 mm of part 203, twice, and a l
 Mill,class D fire extinguisher,ceasefire-class-d,,,the one of 6 kg. Ask for the Australian approval
 Mill,"contact glue, 30 ml",,,,any shop: any contact glue for felt and rubber
 Mill,"coolant with inhibitor, 1 l",,,,any shop: for aluminium and copper
-Mill,coupling,CXGA-1-D26-d8-e10,,,
-Mill,coupling small,CXGA-1-D19-d5-e8,,,
+Mill,coupling,CXGA-1-D26-d8-e10,,https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing,
+Mill,coupling small,CXGA-1-D19-d5-e8,,https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing,
 Mill,disc springs,ATKK,,,"28 mm, 1.5 mm thick"
 Mill,dowel pin 3x20,ISO 8734 3x20,,,
 Mill,dowel pin 5x24,ISO 8734 5x24,,,
@@ -222,6 +224,7 @@ Mill,key 5 x 5 x 10,DIN 6885 A 5x5x10,,,
 Mill,key 5 x 5 x 12,DIN 6885 A 5x5x12,,,
 Mill,levelling foot M16,DABC,,,
 Mill,long nut M16,DIN 6334 M16x48,,,
+Mill,mould for the bed,,,,"any timber shop: coated plywood 18 mm and small parts, list in design/Mill/bed/README.md"
 Mill,lifting table at the hatch,DJYYSJPTCCS4IXENHV0,,,the rollers on it are not chosen
 Mill,lock nut M3,ISO 7040 M3,,,
 Mill,magnet,,,,part of our own motor M60: in the price of its material
@@ -229,6 +232,9 @@ Mill,needle bearing HK1612,HK1612,,,
 Mill,nut 1204,product/614,,,in the price of the screw
 Mill,nut 1610,product/984,,,in the price of the screw
 Mill,nut M12,ISO 7042 M12,,,
+Mill,nut M16,ISO 4032 M16,,,
+Mill,hard washer M16,ISO 7089 M16 300 HV,,,
+Mill,anchor screws M6x40 in the bed,DIN 933 M6x40,,,
 Mill,oil mist unit,8401-0199,,,has no valve: 10 ml an hour to be tested
 Mill,pallets,,,,"made here from plate, sizes in design/Mill/data/pallet.csv"
 Mill,pin screws of the bars,ISO 4028 M6x12 45H,,,boxes of 100 or 500
@@ -244,6 +250,7 @@ Mill,rivet nut M5,,,,"any shop: steel, small head, hole 7 mm, for sheets up to 2
 Mill,rubber foot 20 x 10 mm,,,,any shop
 Mill,"rubber strip 20 x 3, 10 m",,,,any shop: EPDM
 Mill,rubber washer M4,,,,any shop
+Mill,sealing strip 9x3,,,,"any shop: EPDM foam 9 x 3 mm, self adhesive, 2.8 m"
 Mill,screw M3x16,ISO 7380 M3x16,,,
 Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell
 Mill,screws of the bars,ISO 4762 M5x20 12.9,,,a box of 200
@@ -291,7 +298,7 @@ Motors,ceramic fibre insulation,RCF-BLT-1260/MTR,,,"25 mm thick, one metre"
 Motors,clamp ring 8 mm,DIN 705 A 8,,,
 Motors,collimator of the laser cutting head,,,,with: laser cutting head
 Motors,"contact glue, 30 ml",,,,any shop: any contact glue for felt and rubber
-Motors,coupling,"CXGA-1-D26-d5-e10 for the M42, CXGA-1-D26-d8-e10 for the M57",,,
+Motors,coupling,"CXGA-1-D26-d5-e10 for the M42, CXGA-1-D26-d8-e10 for the M57",,https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing,
 Motors,crossed roller ring RU42,RU42UUCC0P5,,,
 Motors,die spring 10x5x25 extra heavy,ISO 10243 10x5x25,,,"10 outside, 5 inside, 25 long, 36.8 N/mm. Price of JLCMC ATHB, sizes and rate of Lesjofors 4-10025-5381"
 Motors,"double-sided tape 10 mm, 5 m",,,,"any shop: thin, without foam"
