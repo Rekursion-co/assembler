@@ -27,7 +27,7 @@ MOSAIC M1S, MI8O2, US$641. It uses 12 inputs. Free: 4 inputs, 0 double outputs, 
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| axis cabinet | 134 | 1 | 34.7 | 45 |
+| axis cabinet | 134 | 1 | 34.7 | 40 |
 
 The axis cabinet has 1 fan(s) of 55 m³/h.
 

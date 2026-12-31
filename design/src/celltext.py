@@ -194,7 +194,7 @@ def replaced(B):
 
 def fan_door(n, cabinet=''):
     """What the door of a big cabinet needs for its n fans, and for the way out where cabinet_air.csv has one."""
-    x = ' and '.join(f'{x + cabinets.SIZE["filter fan"][0] / 2:g}' for _, x in cabinets.FAN_AT[:n])
+    x = ' and '.join(f'{x + cabinets.SIZE["filter fan"][0] / 2:g}' for _, x in cabinets.fans_of(cabinet)[:n])
     out = cellcabinet.air(cabinet)
     y = cabinets.OUT_Y + cabinets.SIZE['exhaust filter'][1] / 2
     return [

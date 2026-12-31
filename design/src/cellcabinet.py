@@ -9,7 +9,7 @@ import pathlib
 import re
 
 import cellsets
-from cabinets import DEEP, FAN_M3H, INSIDE_C, PLATE, ROOM_C, SIZE
+from cabinets import DEEP, FAN_M3H, PLATE, ROOM_C, SIZE, limit
 
 MARGIN = 15  # mm between the wall of a cell cabinet and its plate. Assumption
 WALL = 10  # mm lost in depth for sheet, plate and door
@@ -315,4 +315,4 @@ def heat(loss, shelf, fans):
     wall = 5.5 * (b * h + 2 * h * t + b * t)
     one = FLOW.get((air(shelf.name) or [''])[0], FAN_M3H)
     way = fans * one * 0.34  # Wh/m3K
-    return dict(cabinet=shelf.name, loss_W=round(loss), walls_W_K=round(wall, 1), fans=fans, air_m3_h=fans * one, inside_C=round(ROOM_C + loss / (wall + way), 1), limit_C=INSIDE_C)  # fmt: skip
+    return dict(cabinet=shelf.name, loss_W=round(loss), walls_W_K=round(wall, 1), fans=fans, air_m3_h=fans * one, inside_C=round(ROOM_C + loss / (wall + way), 1), limit_C=limit({i['kind'] for i in shelf.items}))  # fmt: skip

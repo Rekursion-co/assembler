@@ -87,7 +87,7 @@ By calculation the work before the clock takes 50 weeks from the first trial, an
 - **Signatures:** a laser safety officer, a licensed electrician, a person who may judge machine safety, a person for the wheel guard and the dust, an engineer for frame and anchors.
 - **Milling programs:** ours are held back until a machinist has read them ([F04](../planning/findings.csv)). Write your own from the solid models, or ask for them for a review.
 - **Law:** which rules of your country apply, what has to be registered, and which declarations the owner needs. We name kinds of papers and no laws.
-- **The hall:** floor, mains, cooling, way out for fumes, access for a truck.
+- **The hall:** floor, mains, cooling, way out for fumes, access for a truck. The hall may have at most 25 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 29 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cells cabinet, the closest to its limit; with new mats 27 and 31 °C.
 
 ## Every concern that is still open
 

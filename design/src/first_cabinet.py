@@ -370,9 +370,9 @@ def cutouts(T):
             q = FAN_CUT if r['kind'] == 'filter fan' else OUT_CUT
             add(r['cabinet'], 'door', x, y, q, q, r['device'], 'square, corners at most 3 mm round, paint the edge')
             screws(r['cabinet'], r['device'], x, y, 'fan M36C' if r['kind'] == 'filter fan' else 'exhaust filter V120')
-    for i, x in cabinets.FAN_AT:  # the same door as D1 and D2
+    for kind, what, y, q, own in (('fan', 'fan', cabinets.FAN_Y, FAN_CUT, 'fan M36C'), ('filter', 'outlet', cabinets.OUT_Y, OUT_CUT, 'exhaust filter V120')):  # fmt: skip
         w, h = cabinets.SIZE['filter fan'][:2]
-        for what, y, q, own in (('fan', cabinets.FAN_Y, FAN_CUT, 'fan M36C'), ('outlet', cabinets.OUT_Y, OUT_CUT, 'exhaust filter V120')):
+        for i, x in cabinets.fans_of(CELLS, kind):
             add(CELLS, 'door', x + w / 2, y + h / 2, q, q, f'{CELLS} {what} {i}', 'square, corners at most 3 mm round, paint the edge')
             screws(CELLS, f'{CELLS} {what} {i}', x + w / 2, y + h / 2, own)
     G = glands(T)
