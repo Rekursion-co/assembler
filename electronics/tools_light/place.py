@@ -64,7 +64,8 @@ def run(u, near=(), steps=400_000, seed=1, grid=0.125, weight=None):
     def rect(i):
         p = P[i]
         a, b, c, d = box[p['shape'], p['turn']]
-        return p['x'] + a, p['y'] + b, p['x'] + c, p['y'] + d
+        m = u.air.get(p['ref'], 0)
+        return p['x'] + a - m, p['y'] + b - m, p['x'] + c + m, p['y'] + d + m
 
     R = [rect(i) for i in range(len(P))]
 

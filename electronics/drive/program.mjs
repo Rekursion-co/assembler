@@ -5,7 +5,7 @@
 // This is JavaScript because Python needs minutes for what takes seconds here, as with the router in tools_r1.
 
 export const FULL = 1000; // steps of the timer for one period of 31.25 us
-export const SIN = Int32Array.from({ length: 1024 }, (_, i) => Math.round(16384 * Math.sin((2 * Math.PI * i) / 1024)));
+export const SIN = Int32Array.from({ length: 1024 }, (_, i) => Math.floor(16384 * Math.sin((2 * Math.PI * i) / 1024) + 0.5));
 export const [OFF, REST, GO, PAUSE, DEAD] = [0, 1, 2, 3, 4];
 export const [FINE, STALL, TRIP, SENSOR, PLACE, SUPPLY, HOT] = [0, 1, 2, 3, 4, 5, 6];
 const KP = 33400, KI = 1669; // of the loop that follows the angle
@@ -98,7 +98,7 @@ export class Drive {
       const u = rods[k] - 2048, v = a[k] + (mul(b[k] - a[k], f) >> 16) - 2048;
       h.push(u); p.push(v); hp += u * v; pp += v * v;
     }
-    const g = clip(Math.trunc((hp * 1024) / pp), 880, 1168); // 64 bits
+    const g = clip(div((hp >> 4) * 1024, max(pp >> 4, 1)), 880, 1168);
     let sum = 0;
     for (let k = 0; k < h.length; k++) { const q = h[k] - (mul(p[k], g) >> 10); sum += min(q * q, 1 << 24); }
     return sum;
@@ -185,7 +185,6 @@ export class Drive {
       this.was = start;
       per = set.lead_um;
       want = this.order * set.speed;
-      go = this.order !== 0 && !this.done;
       if (this.order < 0) cap = set.i_shut_mA;
       else if (place - this.begin > set.lead_um || flaw.gentle) cap = set.i_max_mA >> 2; // full force only to come loose, a quarter against the end of the slots
       if (this.state === GO && this.stalled > 40 && !flaw.stall) { // it stands: at the end of its way, or on a lead
@@ -194,6 +193,7 @@ export class Drive {
         else if (!this.known || abs(miss) < set.near_um) { this.turn += div(miss + (miss < 0 ? -1 : 1) * (set.lead_um >> 1), set.lead_um); this.known = true; this.held = 1; this.done = 1; }
         if (this.done) this.state = REST;
       }
+      go = this.order !== 0 && !this.done;
     } else {
       const run = !set.run_wire || ua > 400;
       const level = set.run_wire && ua < 8000 ? div(set.speed * ua, 5000) : set.speed; // 0 to 5 V set the speed, 24 V are full speed
@@ -210,7 +210,7 @@ export class Drive {
     this.vref = clip(want, this.vref - down, this.vref + down);
     const wref = Math.trunc((this.vref * 262144) / (per * 1000)) | 0; // 64 bits
     // ---- current from the supply: when it gets too high, the board goes slower and keeps its force
-    this.amps += (div(3 * (this.vd * this.id + this.vq * this.iq), 2 * max(vm, 4000)) - this.amps) >> 3; // 64 bits
+    this.amps += (div(3 * (this.vd * this.id + this.vq * this.iq), 2 * max(vm, 4000)) - this.amps) >> 3;
     this.pace = this.amps > set.i_in_mA && !flaw.limit ? max(this.pace - 4, 32) : min(this.pace + 1, 256);
     // ---- a pump or a fan is never braked: its energy would have nowhere to go
     const brake = set.brake || flaw.brake, lo = brake || this.vref < 0 ? -cap : 0, hi = brake || this.vref >= 0 ? cap : 0;

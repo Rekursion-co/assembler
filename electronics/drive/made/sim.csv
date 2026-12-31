@@ -43,21 +43,21 @@ blind,a15l Hall sensor of the rod is dead at power on: bridges off after,1,ms,at
 weak,a15l: moves below its least voltage,0,turns,at most 0.02,yes
 grip,"shuts on a lead, place kept: answers ready and in position after open, shut, open",3 3 3,"3 both, 2 in position only",3 3 3,yes
 grip,"shuts on a lead, place kept: way of the nut that is open at the end",6.2,mm,at least 6,yes
-grip,"shuts on a lead, place kept: time to shut",0.465,s,at most 0.5,yes
+grip,"shuts on a lead, place kept: time to shut",0.396,s,at most 0.5,yes
 grip,"shuts on a lead, place kept: force of each finger",10.4,N,6 to 14,yes
 grip,"shuts on a lead, place lost: answers ready and in position after open, shut, open",3 3 3,"3 both, 2 in position only",3 3 3,yes
 grip,"shuts on a lead, place lost: way of the nut that is open at the end",6.2,mm,at least 6,yes
-grip,"shuts on a lead, place lost: time to shut",0.465,s,at most 0.5,yes
+grip,"shuts on a lead, place lost: time to shut",0.396,s,at most 0.5,yes
 grip,"shuts on a lead, place lost: force of each finger",10.4,N,6 to 14,yes
 grip,"shuts on nothing, place kept: answers ready and in position after open, shut, open",3 2 3,"3 both, 2 in position only",3 2 3,yes
 grip,"shuts on nothing, place kept: way of the nut that is open at the end",6.2,mm,at least 6,yes
-grip,"shuts on nothing, place kept: time to shut",0.508,s,at most 0.6,yes
+grip,"shuts on nothing, place kept: time to shut",0.439,s,at most 0.6,yes
 grip,"shuts on nothing, place lost: answers ready and in position after open, shut, open",3 2 3,"3 both, 2 in position only",3 2 3,yes
 grip,"shuts on nothing, place lost: way of the nut that is open at the end",6.2,mm,at least 6,yes
-grip,"shuts on nothing, place lost: time to shut",0.508,s,at most 0.6,yes
+grip,"shuts on nothing, place lost: time to shut",0.439,s,at most 0.6,yes
 grip rests,"a15g: nut moves without an order, or when the supply goes",0,mm,at most 0.02,yes
-stall,"gripper cannot open: winding after hours, tries and pauses go on",47.5,degrees C,at most 110,yes
-stall,"gripper cannot open: heat of the winding, mean of hours",0.0954,W,only told,yes
+stall,"gripper cannot open: winding after hours, tries and pauses go on",47.3,degrees C,at most 110,yes
+stall,"gripper cannot open: heat of the winding, mean of hours",0.0894,W,only told,yes
 stall,"gripper cannot open: current from the supply, mean of 20 ms",0.211,A,at most 0.8,yes
 start,m36_vacuum: starts that reach the speed,24,of 24,at least 24,yes
 start,m36_vacuum: winding when it runs for ever at this load,53.1,degrees C,at most 110,yes

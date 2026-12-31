@@ -1,6 +1,6 @@
 """Runs the program of the drive boards on a calculated motor: python sim.py [--check | --test]
 
-Without a word it writes made/sim.csv. --check does the same and compares. --test breaks program, sensors, wires and machine one after the other: each fault has to turn a result red.
+Without a word it writes made/sim.csv and what the program for the chip takes from here (settings, tables, numbers for its test). --check does the same and compares. --test breaks program, sensors, wires and machine one after the other: each fault has to turn a result red.
 The steps of 1/16,000 s are done by motor.mjs with the program in program.mjs. Here stand the cases, the limits and the judgement. Under a minute.
 """
 
@@ -304,6 +304,27 @@ FAULTS = [
 ]  # fmt: skip
 
 
+def for_the_chip():
+    """core/src/sets.rs with the settings and two tables, and the numbers with which the tests of core/ compare both programs."""
+    keys = [k for k in next(iter(SET.values())) if k not in ('name', 'motor', 'note', 'bridges')]
+    yes = ('run_wire', 'brake', 'hold')
+    body = [f"    (\"{n}\", Set {{ {', '.join(f'{k}: ' + (('true' if q[k] else 'false') if k in yes else f'{q[k]}') for k in keys)} }})," for n, q in SET.items() if n != 'm20a']
+    at = {q['bridges']: i for i, q in enumerate(q for n, q in SET.items() if n != 'm20a') if q['bridges'] >= 0}
+    table = lambda v, n: '\n'.join('    ' + ' '.join(f'{x},' for x in v[i : i + n]) for i in range(0, len(v), n))  # noqa: E731
+    sine = [int(math.floor(16384 * math.sin(2 * math.pi * i / 1024) + 0.5)) for i in range(1024)]
+    atan = [round(math.atan(2.0**-i) / (2 * math.pi) * 2**32) for i in range(16)]
+    text = '//! Written by `python ../sim.py` from settings.csv. Do not change it by hand.\n\nuse crate::Set;\n\n#[rustfmt::skip]\n'
+    text += f'pub const SETS: [(&str, Set); {len(body)}] = [\n' + '\n'.join(body) + '\n];\n\n'
+    text += '/// Line of SETS for the solder bridges of the M36: bridge 1 counts 1, bridge 2 counts 2, bridge 3 counts 4. The others stand still.\n'
+    text += f"pub const BRIDGES: [Option<u8>; 8] = [{', '.join(f'Some({at[k]})' if k in at else 'None' for k in range(8))}];\n\n"
+    text += f'#[rustfmt::skip]\npub(crate) const ATAN: [u32; 16] = [\n{table(atan, 8)}\n];\n\n#[rustfmt::skip]\npub(crate) static SIN: [i16; 1024] = [\n{table(sine, 16)}\n];\n'
+    with tempfile.TemporaryDirectory() as t:
+        a, b = pathlib.Path(t) / 'sets.json', pathlib.Path(t) / 'same.txt'
+        a.write_text(json.dumps(SET), encoding='utf-8')
+        subprocess.run(['node', str(HERE / 'same.mjs'), str(a), str(b)], check=True)
+        return {HERE / 'core/src/sets.rs': text, HERE / 'core/tests/same.txt': b.read_text(encoding='utf-8')}
+
+
 def main():
     if '--test' in sys.argv:
         missed, only = 0, sys.argv[sys.argv.index('--test') + 1 :]
@@ -322,13 +343,13 @@ def main():
     table = judge(C, B, run(C, B, finds()))
     text = io.StringIO()
     csv.writer(text, lineterminator='\n').writerows([['group', 'what', 'value', 'unit', 'limit', 'ok'], *table])
-    path, bad = HERE / 'made/sim.csv', [r for r in table if r[-1] == 'no']
-    if '--check' in sys.argv:
-        if not path.exists() or path.read_text(encoding='utf-8') != text.getvalue():
-            bad.append(['', 'made/sim.csv is not what the simulation gives', '', '', '', 'no'])
-    else:
-        path.parent.mkdir(exist_ok=True)
-        path.write_text(text.getvalue(), encoding='utf-8', newline='\n')
+    bad = [r for r in table if r[-1] == 'no']
+    for path, new in ({HERE / 'made/sim.csv': text.getvalue()} | for_the_chip()).items():
+        if '--check' not in sys.argv:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(new, encoding='utf-8', newline='\n')
+        elif not path.exists() or path.read_text(encoding='utf-8') != new:
+            bad.append(['', f'{path.relative_to(HERE)} is not what the simulation gives', '', '', '', 'no'])
     print(f'{len(C)} runs, {len(table)} results, {len(bad)} outside their limits')
     print(*(f'{r[1]}: {r[2]} {r[3]}, {r[4]}' for r in bad), sep='\n')
     sys.exit(bool(bad))

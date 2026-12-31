@@ -17,7 +17,7 @@ RODS = (31.0, 23.0, 15.0, 7.0)  # mm: Hall sensors of the rod
 AXIS, SPREAD = 72.7, 3.2  # mm: middle of the magnet on the shaft along the board, and how far its two Hall sensors stand from the middle line
 MID = D / 2
 ROD = {'U8': 'HR1', 'U9': 'HR2', 'U10': 'HR3', 'U11': 'HR4'}
-GRIP = {'T1', 'T2', 'R24', 'R25', 'R26', 'R27', 'C19'}  # second order and two answers of 24 V
+GRIP = {'T1', 'T2', 'R24', 'R25', 'R26', 'R27'}  # second order and two answers of 24 V
 TURN = {'D4', 'D5', 'D6', 'D7'}  # 24 V in either polarity, at the wires IN and OUT
 RODS_ALL = {*ROD, 'C15', 'C16', 'C17', 'C18'}
 STUFF = {  # what each kind leaves out
@@ -59,7 +59,6 @@ def unit(places=None):
     put('R23', 'INM', 'GND', 'R1K5')
     put('R26', 'IN2', 'HR3', 'R10K')
     put('R27', 'HR3', 'GND', 'R1K5')
-    put('C19', 'HR3', 'GND', 'C100N')
     core.out24(u, 'T1', 'R24', 'HR1', 'OUT')
     core.out24(u, 'T2', 'R25', 'HR2', 'OUT2')
     for ref, a, b in (('D4', 'VF', 'IN'), ('D5', 'VF', 'OUT'), ('D6', 'IN', 'GND'), ('D7', 'OUT', 'GND')):

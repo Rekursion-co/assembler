@@ -120,6 +120,7 @@ class Unit:
         # for boards that carry the current of a motor: bare pads for wires (net, layer, shape), copper areas (net, layer, shape) and fixed holes (net, x, y)
         s.bare, s.pours, s.stitch = [], [], []
         s.tall = {}  # part: boxes where it finds no room below the board
+        s.air = {}  # part: mm of free room around it, for the tracks that leave it
         s.cut, s.short = None, ()  # x where a shorter board breaks off, and the variants that are shorter
 
     def add(s, ref, kind, shape, x=None, y=None, turn=0, **nets):

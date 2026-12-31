@@ -35,8 +35,8 @@ kit.LAND |= {'QFN-16': (qfn16(), (3.0, 3.0)), 'PDFN-8': (pair33(), (3.1, 3.3))}
 FET = 4.4  # mm from one half bridge to the next
 VALUE = {
     'R1': 'SHUNT', 'R2': 'SHUNT',
-    **{f'R{i}': 'R1K' for i in (3, 4, 5, 6, 13)}, **{f'R{i}': 'R10K' for i in (7, 8, 9, 10, 14, 15, 17)},
-    'R11': 'R1K', 'R12': 'R750', 'R16': 'R100K', 'R18': 'R1K5',
+    **{f'R{i}': 'R1K' for i in (3, 4, 5, 6, 13)}, **{f'R{i}': 'R10K' for i in (7, 8, 9, 10, 14, 17)},
+    'R11': 'R1K', 'R12': 'R750', 'R16': 'R100K',
     'C1': 'CBULK', 'C2': 'CBULK', 'C3': 'CBULK', 'C4': 'C10U', 'C5': 'C10U', 'C6': 'C100N', 'C7': 'C100N', 'C8': 'C100N', 'C9': 'C100N', 'C10': 'C1N',
 }  # fmt: skip
 SHAPE = {'R1': '1206', 'R2': '1206', 'C1': '1206', 'C2': '1206', 'C3': '1206', 'C4': '0603', 'C5': '0603'}
@@ -77,7 +77,7 @@ def common(u, at, pins, ys, x):
     """at: places that are fixed, ref: (x, y, turn). pins: what the free pins of the processor do on this board."""
     spot = lambda ref: at.get(ref, (None, None, 0))  # noqa: E731
     power(u, x, ys)
-    u.add('U1', 'MCU', 'QFN-28', *spot('U1'), p1='BK', p3='V33', p4='GND', p6='IA', p7='IB', p8='HA', p9='HB', p13='LINA', p14='LINB', p15='LINC', p16='HINA', p23='HINB', p26='HINC', p20='SWDIO', p21='SWCLK', p25='SHOW', p19='VMM', **pins)  # fmt: skip
+    u.add('U1', 'MCU', 'QFN-28', *spot('U1'), p1='BK', p3='V33', p4='GND', p6='IA', p7='IB', p8='HA', p9='HB', p13='LINA', p14='LINB', p15='LINC', p16='HINA', p23='HINB', p26='HINC', p20='SWDIO', p21='SWCLK', p19='VMM', **pins)  # fmt: skip
     u.add('U2', 'DRIVER', 'QFN-16', *spot('U2'), p1='HINA', p2='LINC', p3='LINB', p4='LINA', p5='V5', p6='VM', p7='VM', p8='HOA', p9='LOA', p10='HOB', p11='LOB', p12='HOC', p13='LOC', p14='GND', p15='HINC', p16='HINB', p17='GND')  # fmt: skip
     x, y, _ = at['U2']
     u.stitch += [('GND', x - 0.4, y - 0.4), ('GND', x + 0.4, y + 0.4)]  # its heat goes into the areas inside
@@ -90,13 +90,13 @@ def common(u, at, pins, ys, x):
         'R3': ('SA', 'PLA'), 'R4': ('GND', 'NA'), 'R5': ('SB', 'PLB'), 'R6': ('GND', 'NB'),
         'R7': ('PLA', 'VREF'), 'R8': ('NA', 'IA'), 'R9': ('PLB', 'VREF'), 'R10': ('NB', 'IB'),
         'R11': ('V33', 'TRIP'), 'R12': ('TRIP', 'VREF'), 'R13': ('VREF', 'GND'),
-        'R14': ('MOST', 'GND'), 'R15': ('V33', 'BK'), 'R16': ('VM', 'VMM'), 'R17': ('VMM', 'GND'), 'R18': ('SHOW', 'SHOWA'),
+        'R14': ('MOST', 'GND'), 'R16': ('VM', 'VMM'), 'R17': ('VMM', 'GND'),
         'C1': ('VM', 'GND'), 'C2': ('VM', 'GND'), 'C3': ('VM', 'GND'), 'C4': ('V5', 'GND'), 'C5': ('V33', 'GND'),
         'C6': ('V33', 'GND'), 'C7': ('V33', 'GND'), 'C8': ('VM', 'GND'), 'C9': ('VREF', 'GND'), 'C10': ('VMM', 'GND'),
     }  # fmt: skip
     for ref, (a, b) in nets.items():
         two(u, ref, a, b, VALUE[ref], SHAPE.get(ref, '0402'), spot(ref))
-    u.add('H1', 'LED', '0402', *spot('H1'), p1='GND', p2='SHOWA')
+    u.air = {'U1': 0.8, 'U2': 0.5, 'U4': 0.2}
 
 
 NEAR = [
