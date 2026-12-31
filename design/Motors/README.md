@@ -79,7 +79,7 @@ What a builder should know first:
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
 | Does anything in the cell collide? | No, in 7,843 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work. The cables that bend beside the moving parts are looked at too |
-| How long does one set take? | 26.1 days with 8 % scrap and somebody who comes at once, day and night. The goal is 27 days. The first set of a new cell takes 26.5. With somebody there for 16 hours a day it is 37.1 days, with 8 hours 74.1. The table below shows how often the cell asks |
+| How long does one set take? | 26.2 days with 8 % scrap and somebody who comes at once, day and night. The goal is 27 days. The first set of a new cell takes 26.5. With somebody there for 16 hours a day it is 37.2 days, with 8 hours 74.1. The table below shows how often the cell asks |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
 | What does it cost? | The cell costs about US$9,100 before freight and reserve, US$2,500 of it for laser and cutting head. Its motors save up to US$4,900 of bought parts in a line, counted from the parts lists in made/, so it pays for itself after about 1.9 lines. The goal was 1.5 |
@@ -93,14 +93,14 @@ The cell does not ask for each thing alone any more. All stations go on until no
 
 All numbers are calculated with [people.py](src/people.py). The minutes of a person are assumptions, nobody has timed one. The table is [people.csv](data/people.csv).
 
-| Somebody is there | Asks | Days for a set of 376 motors | Visits a day | Minutes of a visit | Openings of the door a day |
+| Somebody is there | Asks | Days for a set of 377 motors | Visits a day | Minutes of a visit | Openings of the door a day |
 |---|---|---|---|---|---|
-| 24 hours a day | for each thing alone | 28.6 | 41.7 | 7.0 | 68.6 |
-| 24 hours | for all at once | 26.1 | 26.1 | 12.7 | 46.1 |
-| 16 hours | for each thing alone | 41.1 | 29.4 | 6.7 | 47.8 |
-| 16 hours | for all at once | 37.1 | 20.7 | 10.7 | 34.4 |
+| 24 hours a day | for each thing alone | 28.7 | 41.7 | 6.9 | 68.4 |
+| 24 hours | for all at once | 26.2 | 26.1 | 12.6 | 46.0 |
+| 16 hours | for each thing alone | 41.2 | 29.4 | 6.7 | 47.7 |
+| 16 hours | for all at once | 37.2 | 20.8 | 10.7 | 34.5 |
 | 8 hours | for each thing alone | 78.1 | 15.1 | 6.8 | 25.2 |
-| 8 hours | for all at once | 74.1 | 11.3 | 9.4 | 17.7 |
+| 8 hours | for all at once | 74.1 | 11.3 | 9.4 | 17.8 |
 
 - **Hours alone help little.** After about 50 minutes without a person all stations wait. If the cell runs only in one shift of 8 hours with somebody beside it, a set takes about 78 days. With 16 more hours alone it is about 74. So the plan of the first line lets the cell run only while somebody is there.
 - **A shelf for glued stators was tried in the calculation and left out.** With somebody there all day it saves nothing, with 16 hours a day about two days. The cutter then waits for the foils between the cups, and a person lays them.
