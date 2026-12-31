@@ -9,7 +9,7 @@ Motors,question for a maker,Shoulder gearbox + Arm,make Arm,buyer,"a body of up 
 Motors,question for a maker,Spring contacts,make Contact block,electrician,"the block is made last, its holes follow the plug of our own motor board"
 Motors,question for a maker,Wire brake,order *,buyer,"Mitsubishi ZKG-5YN, US$323 and more, with the data that are drawn"
 Motors,question for a maker,Wire brake + Wire plate + Wire wheel,make Wire plate,machinist,"plate and wheel are made from the brake that lies on the bench. A shaft shorter than 15 mm: send it back"
-Motors,question for a maker,Wire load cell,task Motors proof,buyer,"seven of ten motors with the FX293X-040B-0025-L, the others wait"
+Motors,question for a trial,Wire load cell + Load cell,task Motors proof,assembler,"the FX293X-040B-0010-L of TE in the same pocket, ordered on the day on which a button fails"
 Motors,question for a signature,Roof + East wall + Light hood + Slit cover,task Motors proof,laser safety officer,"no laser light before the signature. Until then motor sheet cut by a shop, as in trial P12"
 Motors,question for a trial,Laser head + Door leaf,make Door leaf,assembler,"the head of 50 x 50 x 236 comes out through the door as a whole after its screws are off, the window is changed on the bench"
 Motors,question for a trial,Load motor + Torque ring,task Mill motors,assembler,"torque with weights on a lever, as in trial P15"

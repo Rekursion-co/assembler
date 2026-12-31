@@ -71,12 +71,11 @@ EYES = (
 )  # so many fixed eyes behind the load cell, and degrees that the wire turns in each at most, from the shape
 NEEDLE = 90.0  # degrees that the wire turns at the end of the needle
 ARM = 1.4  # N on the load cell for 1 N of pull: the wire goes up and down again, 47 mm from the hinge, and the cell stands 67 mm from it
-CELL_N = 44.5  # range of the load cell
-CELL_OFF = 0.01  # share of its range that it may show wrong once its zero is taken
-# The load cell takes the maker 36 weeks. FX293X-040B-0025-L has the same body, the same voltage and 25 lbf: until the right one is there it may stand in for these motors,
-# with 111.2 as its range in Control/cells. For the others it is too rough, and the types for 50 and 100 lbf are too rough for more of them. FX29K0 has a digital output
-# that no input of the cell reads, and FX292X gives millivolts that need an amplifier
-BRIDGE = 111.2, ('M42', 'M42P', 'M57', 'M60', 'M36', 'M60F', 'M60S')
+# Range of the load cell in N, and the share of it that it may show wrong once its zero is taken. Our own force button is calculated with 0.4 % after its calibration on
+# the bench N22 and 0.5 % for 20 degrees, electronics/F1/README.md. Nobody has built one. The way back is the button of TE: it goes into the same pocket, but takes 36 weeks
+CELLS = {'force button F1 44 N': (44.0, 0.009), 'load cell FX293X-040B-0010-L': (44.5, 0.01)}
+CELL = 'force button F1 44 N'  # what the motor cell buys, design/Motors/data/parts.csv
+CELL_N = CELLS[CELL][0]
 # The leaf: N at the pulley for each mm, first the soft strip, then both. From 3.4 N on it rests on the stiff strip, at 48 N on the stop screw.
 # Sizes and stress from design/Motors/src/cell.py
 LEAF = (0.45, 3.4), (4.7, 48.0)
@@ -365,10 +364,16 @@ def wrong(T):
     hold = FELT * math.exp(GRIP * 2 * math.pi * TURNS)
     P = values()
     h = highest()
-    if h * ARM > 0.8 * CELL_N:
-        out.append(
-            f'without its control wire the brake pulls with {h:.1f} N: {h * ARM:.0f} N at a load cell for {CELL_N:g} N'
-        )
+    if told := {r['material'] for r in rd(M / 'data/parts.csv') if r['name'] in ('Wire load cell', 'Load cell')} - {CELL}:
+        out.append(f'the motor cell has another load cell than this file: {told}')
+    for name, (most_N, off) in CELLS.items():
+        if h * ARM > 0.8 * most_N:
+            out.append(f'without its control wire the brake pulls with {h:.1f} N: {h * ARM:.0f} N at a load cell for {most_N:g} N')  # fmt: skip
+        for q in T:
+            if off * most_N / ARM > (1 - LOW) * q['pull_N']:
+                out.append(f"{q['motor']}: {name} is too rough for this wire")
+            if q['pull_N'] * HIGH * ARM > most_N * 1.02:
+                out.append(f"{q['motor']}: {name} ends before the limit of the program")
     if 2 * h > LEAF[-1][1]:
         out.append(f'without its control wire the brake pulls with {h:.1f} N and bends the leaf over its stop')
     if (W := (limit(SUPPLY_V, CELSIUS[0], LIMIT['ohm'] * (1 - LIMIT['off'])) ** 2) * LIMIT['ohm']) > LIMIT['W'] / 2:
@@ -391,10 +396,6 @@ def wrong(T):
         r['lowest_N'] >= SLACK * r['pull_N'] or say(
             f"the wire hangs loose, only {r['lowest_N']} N are left when the needle turns back"
         )
-        r['pull_N'] * HIGH * ARM <= CELL_N * 1.02 or say('the load cell ends before the limit of the program')
-        CELL_OFF * CELL_N / ARM <= (1 - LOW) * r['pull_N'] or say('the load cell is too rough for this wire')
-        fine = CELL_OFF * BRIDGE[0] / ARM <= (1 - LOW) * r['pull_N']
-        fine == (r['motor'] in BRIDGE[1]) or say(f"a load cell for {BRIDGE[0]:g} N is {'good enough' if fine else 'too rough'}, and BRIDGE says otherwise")  # fmt: skip
         r['least_N_mm2'] >= 0.6 * P['wire_N_mm2'] or say('pulled with much less than it wants')
     return out
 
@@ -434,9 +435,10 @@ def plants():
         ('a brake for 2 W', 'BRAKE', BRAKE | dict(slip_W=2.0), 'M60S', 'gets'),
         ('a brake that is even from 60 turns a minute', 'BRAKE', BRAKE | dict(rpm=(20.0, 60.0)), 'M42', 'too slow'),
         ('the arm doubles the pull once more', 'ARM', 2.8, 'M60S', 'ends before'),
-        ('a load cell for 445 N', 'CELL_N', 445.0, 'M20', 'too rough'),
-        ('a load cell for 445 N stands in for the right one', 'BRIDGE', (445.0, BRIDGE[1]), 'M42', 'BRIDGE'),
-        ('the load cell that stands in winds a thin wire too', 'BRIDGE', (111.2, (*BRIDGE[1], 'M20')), 'M20', 'BRIDGE'),
+        ('a force button for 890 N', 'CELLS', {CELL: (890.0, 0.009)}, 'M20', 'too rough'),
+        ('a force button that has lost its calibration', 'CELLS', {CELL: (44.0, 0.05)}, 'M20', 'too rough'),
+        ('a load cell for 20 N', 'CELLS', {CELL: (20.0, 0.009)}, 'M60S', 'ends before'),
+        ('the motor cell buys another load cell than this file says', 'CELL', 'load cell FX293X-040B-0010-L', 'M20', 'another load cell'),
         ('the wire scrapes over eyes and needle', 'RUB', (0.15, 0.1, 0.45), 'M42', 'a jerk'),
         ('four eyes in place of two', 'EYES', (4, 40.0), 'M20', 'the maker'),
     ]

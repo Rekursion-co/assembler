@@ -1527,6 +1527,34 @@ def eye(c, group, axis, a, b, face, way):
     )
 
 
+# The force button F1 of electronics/F1, measured from the floor that its ring stands on: cap 3.05 high, button to 4.95, a board of 2 mm whose tail of 18 x 24 mm
+# lies 0.25 above the floor and carries the terminal of the three wires. It takes the place of the FX29 of TE, which comes after 36 weeks. That one has 19.7 mm across
+# and is 5.45 high, so it still goes into both pockets, with a pad without a recess.
+BUTTON, TALL, MOST, FLAT = 'force button F1 44 N', 4.95, 66.0, 0.02
+PAD = 3.0  # mm that the hard pad stands above the button
+PLUNGER = 57.0, 23.5  # N at which its ball gives way, and N for each mm more. The page of the maker says 57 to 104 N over 2 mm
+LIP = 0.25  # mm that the arm of the torque disc may go on before it meets the lip of the seat
+PAD_NOTE = 'hardened. Below a recess Ø4.1, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button'
+
+
+def along(axis, at, a, b, r, inner=0):
+    """A rod along x or z round a middle."""
+    return rod('z', *at, r, a, b, inner) if axis == 'z' else rod('x', *at, r, a, b, inner)
+
+
+def button(axis, at, floor):
+    """Shapes of a force button. Its tail looks towards smaller y."""
+    f = floor
+    wide = lambda half, y0, y1, a, b: box(at[0] - half, at[0] + half, at[1] - y1, at[1] - y0, f + a, f + b) if axis == 'z' else box(f + a, f + b, at[0] - y1, at[0] - y0, at[1] - half, at[1] + half)  # fmt: skip
+    return [along(axis, at, f, f + 3.05, 9.525), along(axis, at, f + 3.05, f + TALL, 2), wide(3, 9, 10, 0.25, 2.25), wide(9, 10, 34, 0.25, 2.25), wide(8, 11, 34, 2.25, 4.8)]  # fmt: skip
+
+
+def pad_on(axis, at, floor):
+    """The pad on the button: a recess goes over it by 0.5 mm."""
+    a = floor + TALL
+    return [along(axis, at, a - 0.5, a, 4, 2.05), along(axis, at, a, a + PAD, 4)]
+
+
 def wire_way(c, x):
     """Brake, spring arm and load cell for the wire, in the gap between the towers of grinder and winder.
 
@@ -1626,25 +1654,29 @@ def wire_way(c, x):
     c.hold(q, disc, 'stands on it, pressed from 12 to 8 mm under the cap, 0.12 N')
     cap = c.add('Felt cap', 'base', rod('y', a, b, 6, 200, 201.5), 'turn', AL)
     c.screw('M3', 25, (a, 201.5, b), (0, -1, 0), [cap, under, plate])
-    # load cell on the plate, arm above it
+    # force button on the plate, arm above it. The tail of its board looks away from the wire
     seat = c.add(
         'Load cell seat',
         'base',
-        box(r - 86.5, r - 49, 171, 191, 1211, 1219),
+        [box(r - 86.5, r - 49, 171, 191, 1211, 1219), box(r - 86.5, r - 67.5, 139, 171, 1211, 1215.5)],
         'mill',
         AL,
-        cut=rod('z', r - 77, 181, 10.15, 1218, 1220),
-    )
+        cut=[rod('z', r - 77, 181, 9.93, 1216, 1220), box(r - 87, r - 66.5, 138, 171.6, 1215.5, 1220), *(rod('z', r - 77 + s, 142.5, 1.6, 1210, 1216) for s in (-5, 5))],
+        note=f'floor of the round pocket flat within {FLAT:g}: the ring of the force button stands on it. A cable tie through the two small holes holds the three wires',
+    )  # fmt: skip
     for dx in (-61, -53):
         c.screw('M3', 16, (r + dx, 179, 1219), (0, 0, -1), [seat, plate], sink=3)
     cell = c.buy(
         'Wire load cell',
         'base',
-        [rod('z', r - 77, 181, 10, 1218, 1223), rod('z', r - 77, 181, 3, 1223, 1224)],
-        'load cell FX293X-040B-0010-L',
-        note='its zero is taken without wire. Then hang 1 kg on the wire behind the second pulley: it has to show 13.7 N',
+        button('z', (r - 77, 181), 1216),
+        BUTTON,
+        note='calibrated on the bench N22 before it comes here. Its zero is taken without wire. Then hang 1 kg on the wire behind the second pulley: it has to show 13.7 N within 0.4',
     )
-    c.hold(cell, seat, 'lies in its recess, a drop of silicone beside it')
+    c.hold(cell, seat, 'stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail')
+    top = 1216 + TALL + PAD
+    pad = c.add('Wire pad', 'base', pad_on('z', (r - 77, 181), 1216), 'turn', 'C45', cut=rod('z', r - 77, 181, 1.7, top - 1, top + 1), note=PAD_NOTE)  # fmt: skip
+    c.hold(pad, cell, 'its recess sits on the button, a thin drop of epoxy')
     foot = c.add('Wire hinge block', 'base', box(r - 9.7, r, 185, 205, 1205, 1220), 'mill', AL)
     lever = c.add(
         'Wire arm',
@@ -1659,11 +1691,11 @@ def wire_way(c, x):
         AL,
         cut=[rod('z', r - 77, 181, 2, 1225, 1237), rod('z', r - 59, 187, 2, 1225, 1237)],
     )
-    q = c.buy('Arm screw', 'base', rod('z', r - 77, 181, 2, 1224, 1236), 'set screw M4x12')
+    q = c.buy('Arm screw', 'base', [rod('z', r - 77, 181, 2, top, top + 11), rod('z', r - 77, 181, 0.6, top - 1, top)], 'set screw M4x12 with a cone', note='its point stands in the centre of the Wire pad. Close the arm while the silicone is wet: the point pulls the button into the middle')  # fmt: skip
     c.hold(q, lever, 'thread M4, which has thread lock, turned until the arm lies level on the load cell')
     q = c.buy('Leaf stop', 'base', rod('z', r - 59, 187, 2, 1229, 1241), 'set screw M4x12')
     c.hold(q, lever, 'thread M4, which has thread lock, 17 mm below the holder without a wire')
-    strip = c.add('Wire hinge', 'base', box(r - 10.1, r - 9.7, 185, 205, 1206, 1236), 'sheet', 'spring steel', note='3 mm of it bend, between block and arm')  # fmt: skip
+    strip = c.add('Wire hinge', 'base', box(r - 10.1, r - 9.7, 185, 205, 1206, 1236), 'sheet', 'spring steel', note='strip of 0.4 mm and no other. 3 mm of it bend, between block and arm')  # fmt: skip
     for z0, z1, z, long, on in ((1206, 1220, 1213, 20, [foot, cheek]), (1223, 1236, 1230, 10, [lever])):
         k = c.add('Hinge clamp', 'base', box(r - 13.1, r - 10.1, 185, 205, z0, z1), 'mill', AL)
         for y_ in (189, 201):
@@ -1676,7 +1708,7 @@ def wire_way(c, x):
         'sheet',
         'spring steel',
         cut=box(r - 53, r - 38, 191, 199, 1250, 1252),
-        note='polish the edges, a scratch across them breaks a spring',
+        note='strip of 0.8 mm and no other: its stiffness counts. Polish the edges, a scratch across them breaks a spring',
     )
     space = c.add('Leaf spacer', 'base', box(r - 7, r - 0.5, 185, 205, 1251.5, up), 'mill', AL)
     leaf = c.add(
@@ -1685,7 +1717,7 @@ def wire_way(c, x):
         box(r - 41, r - 0.5, 187.5, 202.5, up, up + 0.4),
         'sheet',
         'spring steel',
-        note='polish the edges, a scratch across them breaks a spring',
+        note='strip of 0.4 mm and no other: 0.5 mm pull twice as hard. Polish the edges, a scratch across them breaks a spring',
     )
     k = c.add('Leaf clamp', 'base', box(r - 7, r - 0.5, 185, 205, up + 0.4, up + 3.4), 'mill', AL)
     for y_ in (190.5, 199.5):
@@ -2001,7 +2033,7 @@ def test(c):
         'mill',
         AL,
         cut=rod('z', x, Y, 19.5, 1041, 1051),
-        note='the Test ring lies on it below the M60 and the M60F. Nothing is drawn for frames of 20 mm and less',
+        note='carries the Test plate of the motor that is tested, two pins hold the plate',
     )
     for sx in (-39, 39):
         for sy in (-20, 20):
@@ -2013,39 +2045,40 @@ def test(c):
     seat = c.add(
         'Load seat',
         'base',
-        [box(x - 8, x, 302, 383.5, 997.5, 1024), box(x, x + 5.8, 358, 383.5, 1020.5, 1024)],
+        [box(x - 8, x, 302, 383.5, 997.5, 1024), box(x, x + 6.4 - LIP, 358, 383.5, 1020.5, 1024)],
         'mill',
         'C45',
-        cut=[rod('x', 371, 1009.5, 9.93, x - 3, x + 1), box(x - 3, x + 1, 332, 362, 1006, 1013)],
-        note='floor of the round pocket flat within 0.01. Its lip stops the arm after 0.6 mm, before the button gets more than 75 N',
-    )
+        cut=[rod('x', 371, 1009.5, 9.93, x - 3, x + 1), box(x - 3.7, x + 1, 334.5, 361.6, 999.8, 1019.2)],
+        note=f'floor of the round pocket flat within {FLAT:g}: the ring of the force button stands on it. Its lip stops the arm after {LIP:g} mm, before the button gets more than {PLUNGER[0] + PLUNGER[1] * LIP:.0f} N',
+    )  # fmt: skip
     for y in (310, 324):
         c.screw('M5', 12, (x, y, 1010), (-1, 0, 0), [seat, post], sink=3)
     lc = c.buy(
         'Load cell',
         'base',
-        [rod('x', 371, 1009.5, 9.85, x - 3, x + 1.95), rod('x', 371, 1009.5, 3, x + 1.95, x + 2.45)],
-        'load cell FX293X-040B-0010-L',
-        note='button for 44.5 N, measures the torque of the motor on the nest. Its flat wire of 40 mm lies in the slot towards the post, its plug is tied to the post',
+        button('x', (371, 1009.5), x - 3),
+        BUTTON,
+        note='our own button for 44 N, calibrated on the bench N22. It measures the torque of the motor on the nest. The tail of its board lies in the slot towards the post, its three wires are tied to the post',
     )
-    c.hold(lc, seat, 'in its round pocket on thin double-sided tape, as the maker says')
+    c.hold(lc, seat, 'stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail')
     pad = c.add(
         'Load pad',
         'base',
-        rod('x', 371, 1009.5, 4, x + 2.45, x + 4.45),
-        'bar',
+        pad_on('x', (371, 1009.5), x - 3),
+        'turn',
         'C45',
-        note='hardened. Both faces flat and parallel within 0.01',
+        cut=rod('x', 371, 1009.5, 1.7, x - 4 + TALL + PAD, x - 2 + TALL + PAD),
+        note=PAD_NOTE,
     )
-    c.hold(pad, lc, 'on the middle of the button with a thin drop of epoxy, so that the ball does not dent the button')
+    c.hold(pad, lc, 'its recess sits on the button, a thin drop of epoxy. The ball of the plunger stands in its centre and does not dent the button')
     ball = c.buy(
         'Load plunger',
         'base',
-        [rod('x', 371, 1009.5, 5, x + 6.4, x + 25.4), rod('x', 371, 1009.5, 2.8, x + 4.45, x + 6.4)],
+        [rod('x', 371, 1009.5, 5, x + 6.4, x + 25.4), rod('x', 371, 1009.5, 1.6, x - 3.5 + TALL + PAD, x + 6.4)],
         'spring plunger M10',
-        note='GN 615-M10-KS with the blue coating. Its ball gives way at 57 N, more than the button measures and less than half of what it stands',
+        note=f'GN 615-M10-KS with the blue coating. Its ball gives way at {PLUNGER[0]:g} N, more than the button measures and less than the {MOST:g} N that it stands',
     )
-    c.hold(ball, td, 'thread M10, turned in until the button reads 1 N')
+    c.hold(ball, td, f'thread M10, turned in until the arm touches the button and a strip of {LIP:g} mm just goes between arm and lip')
     c.screw('M5', 25, (x - 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
     c.screw('M5', 25, (x + 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
     t = c.add(
@@ -2577,7 +2610,7 @@ def floor(c):
 
 
 JOINED = ('M42', 'M57', 'M60', 'M60F')  # frames with a riser of their own. M42P stands on the one of the M42
-GROUND = ('M42', 'M57', 'M60', 'M60F', 'M15')  # one for each bore. M36 and M20 are bought in the first line
+GROUND = ('M42', 'M57', 'M60', 'M60F', 'M15', 'M36', 'M20')  # one for each bore
 ARBORS = dict(
     M42=3, M42P=1, M57=1
 )  # rotors that are ground, and how many arbors: the glue of a rotor needs two hours on one
@@ -2586,6 +2619,10 @@ FOILS = dict(M42=6, M57=6)  # two sets each, those of the M42 fit the M42P
 CUP_PINS = dict(
     M42=20.0, M42P=8.0, M57=45.0
 )  # length of the pin that holds the loose cups in line under the press, shorter than they are high
+# mm that the front face of a motor stands over the test nest. Its shaft has to end between 1022 and 1037: the shaft of the load motor ends at 1018 and the coupling at 1044
+SEATS = dict(M42=6.0, M57=6.0, M60=10.0, M60F=10.0, M36=6.0, M20=-1.0)  # the M42P stands on the plate of the M42
+EDGE = 32.3  # mm from the middle of a test plate to its sides: the pad block begins at 32.5
+WALL = 2.0  # mm that the edge round a motor stands up. It centres the motor and holds it against its own drag
 
 
 def frame(k):
@@ -2656,6 +2693,21 @@ def riser(c, k, x, y, z, group, by):
     return p
 
 
+def test_plate(c, k, x, y, z, group, by):
+    """Carries a motor over the test nest. Its spigot fits the hole of the nest, a square seat takes the motor by its four sides, and two pins of the nest hold it against turning.
+    z: the face that lies on the nest."""
+    f, seat = frame(k), SEATS[k]
+    half, top = f['half'] + 0.1, max(seat, 2.0) + WALL
+    cut = [rod('z', x, y, max(f['shaft'] / 2 + 2, 12.0 if seat > 0 else 0), z - 6, z + top + 1), box(x - half, x + half, y - half, y + half, z + seat, z + top + 1)]
+    if f['pilot']:
+        cut.append(rod('z', x, y, f['pilot'][0] / 2 + 0.15, z + seat - f['pilot'][1] - 0.5, z + seat + 1))
+    cut += [rod('z', x, y + s * 26, 2.1, z - 1, z + 4.5) for s in (-1, 1)]
+    p = c.add(f'Test plate {k}', group, [rod('z', x, y, 19.45, z - 5, z), box(x - EDGE, x + EDGE, y - EDGE, y + EDGE, z, z + top)], 'mill', AL, cut=cut,
+              note=f"for the {k}{' and the M42P' if k == 'M42' else ''}. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping")  # fmt: skip
+    c.hold(p, by, 'its spigot sits in the hole, two pins Ø4 hold it' if by == 'Test nest' else 'lies on it')
+    return p
+
+
 def loose(c):
     """What a person changes with the size of the motor, and the box below the shelf in which it lies."""
     xg, xj, xt = AT['grind'], AT['join'], AT['test']
@@ -2705,10 +2757,10 @@ def loose(c):
         'Test lead',
         'base',
         [
-            box(xt + 6.1, xt + 36, PADS + 9.5, PADS + 13, 1085, 1089),
-            box(xt + 32, xt + 36, PADS + 9.5, PADS + 13, TESTS, 1085),
-            box(xt + 32, xt + 36, PADS + 13, 462, TESTS, TESTS + 3),
-            box(xt + 31, xt + 44, 462, 474.5, TESTS, TESTS + 12),
+            box(xt + 6.1, xt + 38, PADS + 9.5, PADS + 13, 1085, 1089),
+            box(xt + 34, xt + 38, PADS + 9.5, PADS + 13, TESTS, 1085),
+            box(xt + 34, xt + 38, PADS + 13, 462, TESTS, TESTS + 3),
+            box(xt + 34, xt + 47, 462, 474.5, TESTS, TESTS + 12),
         ],
         'test lead set',
         note='socket for the plug of the motor, two clips for two screws of the motor, and an adapter for motors with three phases. Way 4 to pad A+, 3 to A-, 2 to B+, 1 to B-. The adapter joins U to A+, V to A- and W to both B',
@@ -2720,15 +2772,22 @@ def loose(c):
     b = c.buy('Change box', 'base', box(x0, x0 + 300, y0, y0 + 400, z0, z0 + 120), 'box 400x300x120', cut=box(x0 + 4, x0 + 296, y0 + 4, y0 + 396, z0 + 4, z0 + 121), note='open above. Everything in it carries the name of its motor, scratched or written')  # fmt: skip
     c.hold(b, 'Floor plate', 'double-sided tape')
     z = z0 + 4
+    low = b
     for i, k in enumerate(GROUND[1:]):
-        x, y = x0 + 52 + 97 * (i % 3), y0 + 51 + 93 * (i // 3)
-        s = grind_stub(c, k, x, y, z, 'base', b)
+        x, y = x0 + 52 + 97 * (min(i, 3) % 3), y0 + 51 + 93 * (i // 3)
+        s = low = grind_stub(c, k, x0 + 52 if i > 3 else x, y0 + 144 if i > 3 else y, z + STUB * max(i - 3, 0), 'base', low if i > 3 else b)  # fmt: skip
         if k in JOINED:
             riser(c, k, x, y, z + STUB, 'base', s)
-    t = c.add('Test ring', 'base', rod('z', x0 + 149, y0 + 144, 44, z, z + 10), 'mill', AL, cut=[rod('z', x0 + 149, y0 + 144, 18, z - 1, z + 11), rod('z', x0 + 149, y0 + 144, 25.05, z + 6.5, z + 11)],
-              note='goes on the test nest below the M60 and the M60F: their shafts are longer, and the rim of the M60 is wider than the hole of the nest')  # fmt: skip
-    c.hold(t, b, 'lies in it')
-    for k, (dx, dy) in dict(M42=(28, 285), M57=(28, 225), M60=(88, 225), M60F=(146, 225), M15=(262, 285)).items():
+    for sy in (-26, 26):
+        q = c.buy('Test nest pin', 'base', rod('z', xt, Y + sy, 2, TESTS - 8, TESTS + 4), 'dowel pin 4x12')
+        c.names['Test nest']['cut'].append(rod('z', xt, Y + sy, 2, TESTS - 9, TESTS + 1))
+        c.hold(q, 'Test nest', 'pressed in, 8 mm deep')
+    test_plate(c, 'M42', xt, Y, TESTS, 'base', 'Test nest')
+    last, up = b, z + 5
+    for k in list(SEATS)[1:]:
+        last = test_plate(c, k, x0 + 149, y0 + 144, up, 'base', last)
+        up += max(SEATS[k], 2.0) + WALL + 5
+    for k, (dx, dy) in dict(M42=(28, 285), M57=(28, 225), M60=(88, 225), M60F=(146, 225), M15=(262, 285), M36=(27, 345), M20=(262, 350)).items():
         f = frame(k)
         x, y, g = x0 + dx, y0 + dy, f['bore'] - 0.05
         top = z + STUB + f['stack'] + 12
@@ -2751,13 +2810,13 @@ def loose(c):
     for (k, n), dx in zip(FOILS.items(), (165, 215)):
         r, d = ownparts.MOTORS[k]['rotor'] + 0.5, frame(k)['shaft'] + 0.4
         for i in range(n):
-            q = c.add(f'Cup foil {k}', 'base', rod('z', x0 + dx, y0 + 350, r, z + i * FOIL, z + (i + 1) * FOIL, d / 2), 'sheet', 'PTFE', note='a person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears')  # fmt: skip
+            q = c.add(f'Cup foil {k}', 'base', rod('z', x0 + dx, y0 + 350, r, z + i * FOIL, z + (i + 1) * FOIL, d / 2), 'sheet', 'PTFE', note='foil of 0.1 mm, no thicker. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears')  # fmt: skip
             c.hold(q, last if i else b, 'lies on it' if i else 'lies in it')
             last = q
     for i, k in enumerate(GROUND[1:]):  # the winder has a ring for each size too
         x, y, h = x0 + 246, y0 + 144, WIND - NEST
         w = ring_for(c, f'Wind riser {k}', 'base', x, y, z + i * h, h, rod('z', x, y, frame(k)['pocket'], z + i * h - 1, z + i * h + h + 1), w if i else b, pins=(35, 0), material=AL, note='holds the stator by its rim, so that the needle can pass below it')  # fmt: skip
-    q = c.buy('Claw set', 'base', box(x0 + 60, x0 + 120, y0 + 320, y0 + 370, z, z + 15), 'claw set M4', note='two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57. A wide washer under each head')  # fmt: skip
+    q = c.buy('Claw set', 'base', box(x0 + 60, x0 + 120, y0 + 320, y0 + 370, z, z + 15), 'claw set M4', note='two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57, x 20 for the M36, x 25 for the M20. A wide washer under each head')  # fmt: skip
     c.hold(q, b, 'lies in it')
 
 

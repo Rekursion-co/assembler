@@ -15,17 +15,20 @@ from cell import (
     BLOCK_HALF,
     BLOCK_HIGH,
     CARRIERS,
+    EDGE,
     HEAD_Y,
     JOINED,
     NEST,
     PADS,
-    RISER,
-    STUB,
-    TESTS,
-    WIND,
     PIVOT,
     RACK_Y,
+    RISER,
+    SEATS,
     STRIP,
+    STUB,
+    TESTS,
+    WALL,
+    WIND,
     Y,
     frame,
 )
@@ -300,8 +303,20 @@ class Program:
             for name, s in (('Riser stop M42', -1), ('Riser stop M42 2', 1)):
                 a, b = x + s * 10, Y + s * (f['half'] + 2.1)
                 fit(name, [f'rod {a:g} {b:g} {top - 6:g} {a:g} {b:g} {top + 6:g} 2'])
-        if k in ('M60', 'M60F'):
-            fit('Test ring', ring(AT['test'], Y, TESTS, TESTS + 10, 25.05))
+        if k != 'M42' and k in JOINED:
+            self.plate(k)
+
+    def plate(self, k):
+        """The plate below this motor on the test nest: a floor round its shaft and an edge round its sides."""
+        f, seat, x = frame(k), SEATS[k], AT['test']
+        a, top, out = f['half'] + 0.1, TESTS + max(SEATS[k], 2.0) + WALL, EDGE
+        hole = f['pilot'][0] / 2 + 0.15 if f['pilot'] else 12.0 if seat > 0 else 4.5
+        side = lambda x0, x1, y0, y1, z0, z1: f'box {x + x0:g} {Y + y0:g} {z0:g} {x + x1:g} {Y + y1:g} {z1:g} 0'
+        rim = lambda a, b, z0, z1: [side(-b, -a, -b, b, z0, z1), side(a, b, -b, b, z0, z1), side(-a, a, -b, -a, z0, z1), side(-a, a, a, b, z0, z1)]  # fmt: skip
+        shapes = rim(a, out, TESTS, top)
+        if hole < a:
+            shapes += rim(hole, a, TESTS if seat > 0 else TESTS - 5, TESTS + seat)
+        self.do('plate of this motor', act='fit', piece='Test plate M42', by='|'.join(shapes))
 
     def tools(self, bore, bottom, wheel, needle):
         """Wheel, quill and needle of this motor. A person changes them together with the wire.
@@ -394,17 +409,29 @@ class Program:
         for piece in ('wound', 'cap'):
             self.do('motor is complete', act='gone', piece=piece, station=s)
         self.do('motor is complete', act='make', piece='motor', by=f'{x:g} {Y:g} {NEST + RISER:g}', station=s)
-        nest = TESTS + (10 if self.kind in ('M60', 'M60F') else 0)
-        s = 'test'
         self.do('motor goes to the test nest', act='gone', piece='motor', station='join')
         self.do('its shaft too', act='gone', piece='shaft', station='join')
+        self.trial()
+
+    def trial(self):
+        """The motor stands on its plate. The load turns it at two speeds, and the cell reads the voltage that it gives. It turns against the clock, seen from above: only so the button feels the drag."""
+        k, s, xt = self.kind, 'test', AT['test']
+        nest = TESTS + SEATS[k.removesuffix('P')]
         self.do('motor stands on the test nest', act='make', piece='motor', by=f'{xt:g} {Y:g} {nest:g}', station=s)
-        self.do('shaft in the coupling', act='make', piece='shaft', by=f'{xt:g} {Y:g} {nest - out:g}', station=s)
+        self.do('shaft in the coupling', act='make', piece='shaft', by=f'{xt:g} {Y:g} {nest - ownparts.FRONT[k]["shaft"]:g}', station=s)  # fmt: skip
         self.do('contacts', {'Test contacts': PADS - 366}, station=s)
-        self.do('runs', {'Test load': 7200}, station=s)
+        self.do('turns slowly', {'Test load': 7200}, station=s)
+        self.do('turns fast', {'Test load': 21600}, station=s)
         self.do('contacts back', {'Test contacts': 0}, station=s)
         self.do('motor leaves the test nest', act='gone', piece='motor', station=s)
         self.do('its shaft too', act='gone', piece='shaft', station=s)
+
+    def bench(self):
+        """Only the test, for a motor that a person has put together on the bench."""
+        self.plate(self.kind)
+        self.do('motor comes from the bench', station='test')
+        self.trial()
+        return self.rows
 
     def force(self):
         """The hand puts the force block under the press and under the pin, and back on its post. Nobody has to be there."""
@@ -547,6 +574,11 @@ def main():
                 kg=round(float(sizes[base]['kg']) + 0.006 * (high - long), 3),
             ),
         ]
+        if base in SEATS and not driven(base):
+            t = Program(f'test {name}', half, round_, stator, r, stator, high)
+            t.kind = base
+            moves += t.bench()
+            pieces += [dict(motor=t.motor, piece='motor', shape=kind, half=half, high=long, inner=0, kg=round(float(sizes[base]['kg']), 3)), dict(motor=t.motor, piece='shaft', shape='round', half=ownparts.MOTORS[base]['shaft'] / 2, high=ownparts.FRONT[base]['shaft'], inner=0, kg=0.02)]  # fmt: skip
     p = Program('force block', BLOCK_HALF, False, BLOCK_HIGH, 0, 0, BLOCK_HIGH)
     moves += p.force()
     kg = sum(float(r['kg']) for r in table('data/parts.csv') if r['group'] == 'carrier block')

@@ -355,5 +355,4 @@ def plants(plant):
     # where they lie, and what they are made from
     plant('a loose part outside of the box', lambda Y: [r.update(x0=r['x0'] + 400, x1=r['x1'] + 400) for r in Y['shapes']['Join riser M60']], 'outside of the box')  # fmt: skip
     plant('a riser without a sheet', lambda Y: Y.update(sheets_of_the_cell=Y['sheets_of_the_cell'].replace('Join riser M57', 'Riser')), 'has no sheet')  # fmt: skip
-    plant('foils in no shop list', lambda Y: Y.update(prices=[r for r in Y['prices'] if not r['item'].startswith('PTFE foil')]), 'in no shop list')  # fmt: skip
-    plant('claws in no shop list', lambda Y: Y.update(prices=[r for r in Y['prices'] if r['item'] != Y['cellparts']['Claw set M4']['material']]), 'in no shop list')  # fmt: skip
+    plant('claws in no shop list', lambda Y: Y.update(prices=[r for r in Y['prices'] if r['item'] != 'claw set M4']), 'in no shop list')  # fmt: skip

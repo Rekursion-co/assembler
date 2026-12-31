@@ -159,7 +159,7 @@ def body_places(kind):
 
 def claw(stack):
     """Length of the two screws M4 that hold a stator on the ring of the grinding table: a washer of 1, then 4 to 14 mm of thread."""
-    return next(v for v in (20, 35, 55, 60) if 4 <= v - stack - 1 <= 14)
+    return next(v for v in (20, 25, 35, 55, 60) if 4 <= v - stack - 1 <= 14)
 
 
 def body_holes(kind):

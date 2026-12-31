@@ -143,7 +143,7 @@ def words(M):
     pc = {r['name']: r['value'] for r in rd('Motors/inputs/process.csv')}
     s = M.said
     x, y = ownparts.body_places(core)[0] if core in ownparts.FRONT else (1, 1)
-    w = dict(angle=g(math.degrees(math.atan2(y, x))), claw=ownparts.claw(s['stack']) if core not in ('M36', 'M20') else '', sheets=s['sheets'], stack=g(s['stack']), turns=g(m['turns']), wire=g(m['wire']), ohm=g(f(own['ohm']), 3), head=g(ownparts.HEAD[core] + 0.5), pull=pull['load_cell_N'] if pull else '?', test=pc['test_s'], shaft=g(m['shaft']))  # fmt: skip
+    w = dict(angle=g(math.degrees(math.atan2(y, x))), claw=ownparts.claw(s['stack']), sheets=s['sheets'], stack=g(s['stack']), turns=g(m['turns']), wire=g(m['wire']), ohm=g(f(own['ohm']), 3), head=g(ownparts.HEAD[core] + 0.5), pull=pull['load_cell_N'] if pull else '?', test=pc['test_s'], shaft=g(m['shaft']))  # fmt: skip
     if core in ownparts.STEP:
         cup, n = round(m['cap'] * ownparts.FILL / ownparts.SHEET), int(2 * m['units'])
         w |= dict(cups=n, cup=cup, foils=n - 1, cap=g(m['cap']), bore=g(2 * (m['rotor'] + m['gap'])), rotor=g(2 * m['rotor']), play=g(2 * m['gap']), place=g(s['front'] + q['shaft']), fewer=s['sheets'] - n * cup)  # fmt: skip

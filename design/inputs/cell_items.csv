@@ -11,7 +11,7 @@ electromagnet.*,,valve,24,12,0.5,"rl:hold","no current, the sheet falls 60 mm at
 heater cartridge,,heater,48,100,2.1,heater,"off",no,"press_heater_W in design/Motors/inputs/process.csv: four of 100 W. A cartridge for 48 V is not on the shelf anywhere: ask, see the README"
 thermocouple,,thermometer,,,,"tc:C","",no,"type K, its leads run uncut to the module"
 camera.*,,camera,5,2.5,0.5,"usb:picture","",no,"USB camera"
-load cell FX293X-040B-0010-L,,probe,5,0.02,0.004,"av:N, 0.5 to 4.5 V for 0 to 44.5 N","",no,"FX29 button of TE: 5 V, below 4 mA. An input for 0 to 5 V"
+force button F1 44 N,,probe,5,0.05,0.01,"av:N, 0.5 to 4.5 V for 0 to 44 N",,no,"our own force button electronics/F1, 5 V, below 10 mA assumed. An input for 0 to 5 V"
 wire brake,,brake,24,8.4,0.35,"ao:pull, falls from 4.2 to 0.13 V","no current, the wire runs nearly free",no,"powder brake of 0.5 Nm on a level shaft: 24 V, 0.35 A and 8.4 W, as the Mitsubishi ZKG-5YN"
 fibre laser.*|laser source.*,,laser,230,2800,12.2,"ao:power, 0 to 10 V, never above 38 %;do:beam asked;di:ready;di:fault;ser:state","mains cut by two contactors",yes,"JPT YDFLC-800-L-A: 220 V AC, at most 2.8 kW. Its interface is not published: these signals are an assumption"
 laser cutting head,,other,24,2,0.1,"ai:distance to the sheet, 0 to 10 V","",no,"height sensor of the head"

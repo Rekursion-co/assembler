@@ -425,8 +425,9 @@ Wire felt 2,5341.0,190.0,0.0002
 Felt disc,5341.0,191.5,0.0003
 Felt spring,5341.0,196.0,0.0002
 Felt cap,5341.0,200.8,0.0005
-Load cell seat,5286.2,181.0,0.0153
-Wire load cell,5277.0,181.0,0.003
+Load cell seat,5286.2,165.0,0.0147
+Wire load cell,5277.0,168.8,0.005
+Wire pad,5277.0,181.0,0.0013
 Wire hinge block,5349.1,195.0,0.0079
 Wire arm,5310.8,189.5,0.0409
 Arm screw,5277.0,181.0,0.0008
@@ -555,9 +556,9 @@ Torque sleeve 4,5810.6,453.6,0.0017
 Load coupling,5787.0,430.0,0.05
 Test nest,5787.0,430.0,0.1492
 Contact post,5784.0,301.0,0.377
-Load seat,5785.9,342.8,0.1234
-Load cell,5786.7,371.0,0.003
-Load pad,5790.4,371.0,0.0008
+Load seat,5786.1,342.8,0.1108
+Load cell,5786.5,358.8,0.005
+Load pad,5790.2,371.0,0.0013
 Load plunger,5801.9,371.0,0.007
 Leak test,5806.5,285.0,0.02
 Contact drive,5787.0,311.0,0.06
@@ -641,4 +642,7 @@ Riser stop M42 2,5620.0,453.2,0.0012
 Port rest,4522.0,690.0,0.2527
 Pad block,5787.0,391.5,0.0121
 Contact pads,5787.0,390.0,0.002
-Test lead,5812.1,434.0,0.06
+Test lead,5813.6,434.0,0.06
+Test nest pin,5787.0,404.0,0.0012
+Test nest pin 2,5787.0,456.0,0.0012
+Test plate M42,5787.0,430.0,0.0764

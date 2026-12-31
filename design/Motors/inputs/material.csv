@@ -22,7 +22,6 @@ small tools,,30,cell,"Ten nozzles of 0.5 mm for the laser cutting head at about 
 "silver solder with flux, 10 g",,10,cell,"guess: melts at 650 °C or below, for the wheel on its quill and the needle in its bar. No price seen, assumption"
 "grease, 400 g",,10,cell,"guess: lithium grease NLGI 2 for rails, ball screws and disc springs. No price seen, assumption"
 "aluminium tape 50 mm, 10 m",,6,cell,"guess: No price seen, assumption"
-"double-sided tape 10 mm, 5 m",,3,cell,"guess: 0.05 mm thick, for the button of the load cell. No price seen, assumption"
 "foam rubber 3 mm, 200 x 300",,3,cell,"guess: No price seen, assumption"
 "matt black paint, 400 ml",,18,cell,"2 pieces. guess: spray for metal with soot as its black. Try a coated sheet at 1080 nm first, inputs/process.csv counts with 15 %. No price seen, assumption"
 "braided cord 0.5 mm, 10 m",,4,cell,"guess: braided PE fibre for fishing, 0.5 mm, 300 N or more. No price seen, assumption"

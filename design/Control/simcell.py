@@ -835,7 +835,8 @@ class World:
         m = s.m(q['axis'])
         L = m.cfg['moves'].get(m.job) or ()
         what, stacks = BLOCK[k] if L and m.spec['list'] == 'force block' else (q['what'], 0)
-        z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']] if x[2] == what), None) if L else None
+        first = m.spec.get('rows', (0,))[0] if L else 0  # the plate goes down twice, and the cups of a rotor are not as high as the stator
+        z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']][first:] if x[2] == what), None) if L else None  # fmt: skip
         load = q['load'] * s.soft.get(k, 1.0)
         rest = 0.0 if load else 0.3  # a stack of springs without load stands lower
         if z is not None and 'beside' in q:
