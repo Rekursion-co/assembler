@@ -113,8 +113,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 112,F3,2,U2,SUPPLY 4,cabinet,black,0.5,0.5,48,2.0,0.16,no,48 V of U2
 113,F3,zero 2,U2,SUPPLY 7,cabinet,black,0.5,0.5,48,2.0,0.16,no,"48 V of U2, zero"
 114,U2,housing,PE,2,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
-115,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,5.46,1.84,no,24 V of G1
-116,G1,-V,X0,6.2,W G1 out,core 2,2.5,5.2,24,5.46,1.84,no,zero of G1
+115,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,5.5,1.86,no,24 V of G1
+116,G1,-V,X0,6.2,W G1 out,core 2,2.5,5.2,24,5.5,1.86,no,zero of G1
 117,F1,1,Xdrives,1.1,cabinet,blue,0.75,0.5,24,0.3,0.03,no,24 V for drives
 118,Xdrives,1.2,U2,SUPPLY 5,cabinet,blue,0.5,0.5,24,0.15,0.02,no,"electronics of the drive, stays on"
 119,Xbrakes,4.1,U2,SUPPLY 2,cabinet,blue,0.5,0.5,24,0.3,0.05,no,"brakes and home switches, off in a stop"
@@ -277,108 +277,110 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 276,Xsensors,5.2,Filter thermostat,1,W Filter thermostat,core 1,0.34,1.4,24,0.02,0.01,no,1 while the filter is cooler than 70 C
 277,Filter thermostat,2,X1,6,W Filter thermostat,core 2,0.34,1.4,24,0.02,0.01,no,1 while the filter is cooler than 70 C
 278,X1,6,M2,8,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the filter is cooler than 70 C
-279,Xsensors,6.1,Bin code 1,1,W Bin code 1,core 1,0.34,1.3,24,0.02,0.01,no,1 when the bin for aluminium stands in
-280,Bin code 1,2,X1,7,W Bin code 1,core 2,0.34,1.3,24,0.02,0.01,no,1 when the bin for aluminium stands in
-281,X1,7,M4,1,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the bin for aluminium stands in
-282,Xsensors,6.2,Bin code 2,1,W Bin code 2,core 1,0.34,1.3,24,0.02,0.01,no,1 when the bin for steel stands in
-283,Bin code 2,2,X1,8,W Bin code 2,core 2,0.34,1.3,24,0.02,0.01,no,1 when the bin for steel stands in
-284,X1,8,M4,2,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the bin for steel stands in
-285,Xsensors,7.1,Tool released,+,W Tool released,core 1,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
-286,Tool released,-,X0,11.1,W Tool released,core 2,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
-287,Tool released,out,X1,9,W Tool released,core 3,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
-288,X1,9,M4,3,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the drawbar is pushed down
-289,Xsensors,7.2,Tool held,+,W Tool held,core 1,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
-290,Tool held,-,X0,11.2,W Tool held,core 2,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
-291,Tool held,out,X1,10,W Tool held,core 3,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
-292,X1,10,M4,4,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the drawbar stands high and holds a tool
-293,Xsensors,8.1,Pallet sensor,+,W Pallet sensor,core 1,0.34,1.9,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
-294,Pallet sensor,-,X0,12.1,W Pallet sensor,core 2,0.34,1.9,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
-295,Pallet sensor,out,X1,11,W Pallet sensor,core 3,0.34,1.9,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
-296,X1,11,M4,5,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while a pallet lies on the level in front of the arm
-297,Xsensors,8.2,Pallet seated,1,W Pallet seated,core 1,0.34,1.5,24,0.02,0.01,no,1 when the pallet touches the end of the lips
-298,Pallet seated,2,X1,12,W Pallet seated,core 2,0.34,1.5,24,0.02,0.01,no,1 when the pallet touches the end of the lips
-299,X1,12,M4,6,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the pallet touches the end of the lips
-300,Xsensors,9.1,Probe,+,W Probe,core 1,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
-301,Probe,-,X0,12.2,W Probe,core 2,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
-302,Probe,out,X1,13,W Probe,core 3,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
-303,X1,13,M4,7,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the probe is touched
-304,Xsensors,9.2,Spindle water,1,W Spindle water,core 1,0.34,1.1,24,0.02,0.01,no,1 while water flows
-305,Spindle water,2,X1,14,W Spindle water,core 2,0.34,1.1,24,0.02,0.01,no,1 while water flows
-306,X1,14,M4,8,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while water flows
-307,Xoutputs,2.2,Work light,+,W Work light,core 1,0.5,1.7,24,0.42,0.23,no,light
-308,Work light,-,M4,10,W Work light,core 2,0.5,1.7,24,0.42,0.23,no,light
-309,Xvalves,3.2,Air vent,+,W Air vent,core 1,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
-310,Air vent,-,X0,13.1,W Air vent,core 2,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
-311,Xoutputs,3.1,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.33,0.05,no,"fan of the cabinet, always on"
-312,Cabinet fan,-,X0,13.2,cabinet,white-blue,0.5,0.5,24,0.33,0.05,no,"fan of the cabinet, always on"
-313,A11,13,XA,25,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
-314,XA,25,Pallet hatch lock,door 1,WB Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
-315,Pallet hatch lock,door 2,XA,26,WB Pallet hatch lock,core 2,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
-316,XA,26,A11,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
-317,A11,14,XA,27,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 2"
-318,XA,27,Pallet hatch lock,bolt 1,WB Pallet hatch lock,core 3,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 2"
-319,Pallet hatch lock,bolt 2,XA,28,WB Pallet hatch lock,core 4,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 2"
-320,XA,28,A11,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 2"
-321,A11,15,XA,29,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 1"
-322,XA,29,Chip hatch lock,door 1,WB Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 1"
-323,Chip hatch lock,door 2,XA,30,WB Chip hatch lock,core 2,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 1"
-324,XA,30,A11,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 1"
-325,A11,16,XA,31,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 2"
-326,XA,31,Chip hatch lock,bolt 1,WB Chip hatch lock,core 3,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 2"
-327,Chip hatch lock,bolt 2,XA,32,WB Chip hatch lock,core 4,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 2"
-328,XA,32,A11,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 2"
-329,X24B,+,XA,33,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-330,XA,33,Open button,11,WO Open button,core 1,0.5,5.0,24,0.12,0.2,yes,open button not pressed
-331,Open button,12,XA,34,WO Open button,core 2,0.5,5.0,24,0.12,0.2,yes,open button not pressed
-332,XA,34,Open button 2,11,WO Open button 2,core 1,0.5,5.2,24,0.12,0.21,yes,open button not pressed
-333,Open button 2,12,XA,35,WO Open button 2,core 2,0.5,5.2,24,0.12,0.21,yes,open button not pressed
-334,XA,35,A13,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-335,A11,5,K21,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K21
-336,K21,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K21
-337,A11,6,K22,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K22
-338,K22,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K22
-339,X24B,+,K21,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-340,K21,22,K22,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-341,K22,22,A11,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-342,A11,9,K23,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K23
-343,K23,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K23
-344,A11,10,K24,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K24
-345,K24,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K24
-346,X24B,+,K23,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-347,K23,12,K24,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-348,K24,12,A11,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-349,K22,22,K23,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-350,K23,24,K24,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-351,K24,24,XA,36,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-352,XA,36,Open button,13,WY Open button,core 1,0.5,5.0,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-353,Open button,14,XA,37,WY Open button,core 2,0.5,5.0,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-354,XA,37,Pallet hatch lock,E1,WY Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, alone in a cable with earthed screen"
-355,Pallet hatch lock,E2,XA,38,WB Pallet hatch lock,core 5,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, zero"
-356,XA,38,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Pallet hatch lock, zero"
-357,XA,36,XA,39,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
-358,XA,39,Open button 2,13,WY Open button 2,core 1,0.5,5.2,24,0.12,0.21,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-359,Open button 2,14,XA,40,WY Open button 2,core 2,0.5,5.2,24,0.12,0.21,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-360,XA,40,Chip hatch lock,E1,WY Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, alone in a cable with earthed screen"
-361,Chip hatch lock,E2,XA,41,WB Chip hatch lock,core 5,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, zero"
-362,XA,41,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Chip hatch lock, zero"
-363,A11,8,K25,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-364,K25,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-365,K24,12,XA,42,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-366,XA,42,Reset button,13,WR,core 1,0.5,4.9,24,0.12,0.2,yes,reset
-367,Reset button,14,XA,43,WR,core 2,0.5,4.9,24,0.12,0.2,yes,reset
-368,XA,43,A13,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-369,cell frame,M6,PE,4,WPE cell frame,green-yellow,6,1.6,0,0.0,,no,earth
-370,cell frame 2,M6,PE,5,WPE cell frame 2,green-yellow,6,2.9,0,0.0,,no,earth
-371,Cabinet door,lug,PE,6,WPE Cabinet door,green-yellow,6,1.1,0,0.0,,no,earth
-372,Cabinet foot,lug,PE,7,WPE Cabinet foot,green-yellow,6,1.1,0,0.0,,no,earth
-373,Chip bin,lug,PE,8,WPE Chip bin,green-yellow,6,1.3,0,0.0,,no,earth
-374,Housing front,lug,PE,9,WPE Housing front,green-yellow,6,1.7,0,0.0,,no,earth
-375,Housing left,lug,PE,10,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
-376,Housing right,lug,PE,11,WPE Housing right,green-yellow,6,1.9,0,0.0,,no,earth
-377,Housing roof,lug,PE,12,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
-378,Suction case,lug,PE,13,WPE Suction case,green-yellow,6,1.4,0,0.0,,no,earth
-379,Suction outlet,lug,PE,14,WPE Suction outlet,green-yellow,6,1.5,0,0.0,,no,earth
-380,PE,main,PEC,main 2,WPE cell,green-yellow,10,5.2,0,0.0,,no,earth of the cell
-381,PC4,LAN 2,U1,IN,WN U1,core 1,cable,5.2,5,0.0,,no,EtherCAT from drive to drive
-382,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
-383,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+279,Xsensors,6.1,Bin code 1,+,W Bin code 1,core 1,0.34,1.1,24,0.02,0.01,no,1 when the bin for aluminium stands in
+280,Bin code 1,-,X0,11.1,W Bin code 1,core 2,0.34,1.1,24,0.02,0.01,no,1 when the bin for aluminium stands in
+281,Bin code 1,out,X1,7,W Bin code 1,core 3,0.34,1.1,24,0.02,0.01,no,1 when the bin for aluminium stands in
+282,X1,7,M4,1,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the bin for aluminium stands in
+283,Xsensors,6.2,Bin code 2,+,W Bin code 2,core 1,0.34,1.2,24,0.02,0.01,no,1 when the bin for steel stands in
+284,Bin code 2,-,X0,11.2,W Bin code 2,core 2,0.34,1.2,24,0.02,0.01,no,1 when the bin for steel stands in
+285,Bin code 2,out,X1,8,W Bin code 2,core 3,0.34,1.2,24,0.02,0.01,no,1 when the bin for steel stands in
+286,X1,8,M4,2,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the bin for steel stands in
+287,Xsensors,7.1,Tool released,+,W Tool released,core 1,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
+288,Tool released,-,X0,12.1,W Tool released,core 2,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
+289,Tool released,out,X1,9,W Tool released,core 3,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
+290,X1,9,M4,3,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the drawbar is pushed down
+291,Xsensors,7.2,Tool held,+,W Tool held,core 1,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
+292,Tool held,-,X0,12.2,W Tool held,core 2,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
+293,Tool held,out,X1,10,W Tool held,core 3,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
+294,X1,10,M4,4,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the drawbar stands high and holds a tool
+295,Xsensors,8.1,Pallet sensor,+,W Pallet sensor,core 1,0.34,1.9,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
+296,Pallet sensor,-,X0,13.1,W Pallet sensor,core 2,0.34,1.9,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
+297,Pallet sensor,out,X1,11,W Pallet sensor,core 3,0.34,1.9,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
+298,X1,11,M4,5,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while a pallet lies on the level in front of the arm
+299,Xsensors,8.2,Pallet seated,1,W Pallet seated,core 1,0.34,1.5,24,0.02,0.01,no,1 when the pallet touches the end of the lips
+300,Pallet seated,2,X1,12,W Pallet seated,core 2,0.34,1.5,24,0.02,0.01,no,1 when the pallet touches the end of the lips
+301,X1,12,M4,6,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the pallet touches the end of the lips
+302,Xsensors,9.1,Probe,+,W Probe,core 1,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
+303,Probe,-,X0,13.2,W Probe,core 2,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
+304,Probe,out,X1,13,W Probe,core 3,0.34,2.0,24,0.02,0.02,no,1 while the probe is touched
+305,X1,13,M4,7,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the probe is touched
+306,Xsensors,9.2,Spindle water,1,W Spindle water,core 1,0.34,1.1,24,0.02,0.01,no,1 while water flows
+307,Spindle water,2,X1,14,W Spindle water,core 2,0.34,1.1,24,0.02,0.01,no,1 while water flows
+308,X1,14,M4,8,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while water flows
+309,Xoutputs,2.2,Work light,+,W Work light,core 1,0.5,1.7,24,0.42,0.23,no,light
+310,Work light,-,M4,10,W Work light,core 2,0.5,1.7,24,0.42,0.23,no,light
+311,Xvalves,3.2,Air vent,+,W Air vent,core 1,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
+312,Air vent,-,X0,14.1,W Air vent,core 2,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
+313,Xoutputs,3.1,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.33,0.05,no,"fan of the cabinet, always on"
+314,Cabinet fan,-,X0,14.2,cabinet,white-blue,0.5,0.5,24,0.33,0.05,no,"fan of the cabinet, always on"
+315,A11,13,XA,25,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
+316,XA,25,Pallet hatch lock,door 1,WB Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
+317,Pallet hatch lock,door 2,XA,26,WB Pallet hatch lock,core 2,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
+318,XA,26,A11,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
+319,A11,14,XA,27,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 2"
+320,XA,27,Pallet hatch lock,bolt 1,WB Pallet hatch lock,core 3,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 2"
+321,Pallet hatch lock,bolt 2,XA,28,WB Pallet hatch lock,core 4,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 2"
+322,XA,28,A11,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 2"
+323,A11,15,XA,29,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 1"
+324,XA,29,Chip hatch lock,door 1,WB Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 1"
+325,Chip hatch lock,door 2,XA,30,WB Chip hatch lock,core 2,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 1"
+326,XA,30,A11,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 1"
+327,A11,16,XA,31,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 2"
+328,XA,31,Chip hatch lock,bolt 1,WB Chip hatch lock,core 3,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 2"
+329,Chip hatch lock,bolt 2,XA,32,WB Chip hatch lock,core 4,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 2"
+330,XA,32,A11,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 2"
+331,X24B,+,XA,33,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+332,XA,33,Open button,11,WO Open button,core 1,0.5,5.0,24,0.12,0.2,yes,open button not pressed
+333,Open button,12,XA,34,WO Open button,core 2,0.5,5.0,24,0.12,0.2,yes,open button not pressed
+334,XA,34,Open button 2,11,WO Open button 2,core 1,0.5,5.2,24,0.12,0.21,yes,open button not pressed
+335,Open button 2,12,XA,35,WO Open button 2,core 2,0.5,5.2,24,0.12,0.21,yes,open button not pressed
+336,XA,35,A13,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+337,A11,5,K21,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K21
+338,K21,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K21
+339,A11,6,K22,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K22
+340,K22,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K22
+341,X24B,+,K21,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+342,K21,22,K22,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+343,K22,22,A11,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+344,A11,9,K23,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K23
+345,K23,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K23
+346,A11,10,K24,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K24
+347,K24,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K24
+348,X24B,+,K23,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+349,K23,12,K24,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+350,K24,12,A11,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+351,K22,22,K23,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+352,K23,24,K24,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+353,K24,24,XA,36,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+354,XA,36,Open button,13,WY Open button,core 1,0.5,5.0,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+355,Open button,14,XA,37,WY Open button,core 2,0.5,5.0,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+356,XA,37,Pallet hatch lock,E1,WY Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, alone in a cable with earthed screen"
+357,Pallet hatch lock,E2,XA,38,WB Pallet hatch lock,core 5,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, zero"
+358,XA,38,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Pallet hatch lock, zero"
+359,XA,36,XA,39,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
+360,XA,39,Open button 2,13,WY Open button 2,core 1,0.5,5.2,24,0.12,0.21,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+361,Open button 2,14,XA,40,WY Open button 2,core 2,0.5,5.2,24,0.12,0.21,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+362,XA,40,Chip hatch lock,E1,WY Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, alone in a cable with earthed screen"
+363,Chip hatch lock,E2,XA,41,WB Chip hatch lock,core 5,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, zero"
+364,XA,41,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Chip hatch lock, zero"
+365,A11,8,K25,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+366,K25,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+367,K24,12,XA,42,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+368,XA,42,Reset button,13,WR,core 1,0.5,4.9,24,0.12,0.2,yes,reset
+369,Reset button,14,XA,43,WR,core 2,0.5,4.9,24,0.12,0.2,yes,reset
+370,XA,43,A13,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+371,cell frame,M6,PE,4,WPE cell frame,green-yellow,6,1.6,0,0.0,,no,earth
+372,cell frame 2,M6,PE,5,WPE cell frame 2,green-yellow,6,2.9,0,0.0,,no,earth
+373,Cabinet door,lug,PE,6,WPE Cabinet door,green-yellow,6,1.1,0,0.0,,no,earth
+374,Cabinet foot,lug,PE,7,WPE Cabinet foot,green-yellow,6,1.1,0,0.0,,no,earth
+375,Chip bin,lug,PE,8,WPE Chip bin,green-yellow,6,1.3,0,0.0,,no,earth
+376,Housing front,lug,PE,9,WPE Housing front,green-yellow,6,1.7,0,0.0,,no,earth
+377,Housing left,lug,PE,10,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
+378,Housing right,lug,PE,11,WPE Housing right,green-yellow,6,1.9,0,0.0,,no,earth
+379,Housing roof,lug,PE,12,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
+380,Suction case,lug,PE,13,WPE Suction case,green-yellow,6,1.4,0,0.0,,no,earth
+381,Suction outlet,lug,PE,14,WPE Suction outlet,green-yellow,6,1.5,0,0.0,,no,earth
+382,PE,main,PEC,main 2,WPE cell,green-yellow,10,5.2,0,0.0,,no,earth of the cell
+383,PC4,LAN 2,U1,IN,WN U1,core 1,cable,5.2,5,0.0,,no,EtherCAT from drive to drive
+384,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+385,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive

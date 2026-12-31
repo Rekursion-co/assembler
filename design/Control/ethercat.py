@@ -344,10 +344,13 @@ class Drive:
             if s.round or s.free == 'whole':  # the flag comes by at every turn
                 off = math.remainder(off, 360 * s.per)
                 met = s.edge + off
-            if on and s.back == (s.edge > 0):  # it comes on, on the way home. A switch goes off later than it comes on, and the other end of a flag stands elsewhere: neither counts
+            home, step = s.back == (s.edge > 0), SLIP * s.per + abs(s.raw - old)
+            # it comes on, on the way home: that is the place. On the way out it goes off later than that, but not later than swing() allows. The other end of a flag does not count
+            if on and home:
                 s.met = met
-                if s.sure and abs(off) > SLIP * s.per + abs(s.raw - old):
-                    s.slip = off / s.per
+            late = off if s.edge > 0 else -off
+            if s.sure and (abs(off) > step if on and home else not (on or home) and not -step < late < step + (OUT_DEG if s.round else OUT_MM) * s.per):
+                s.slip = off / s.per
         s.di = on
         if s.edge is not None:
             x = s.at if not s.round else math.remainder(s.at, 360 * s.per)

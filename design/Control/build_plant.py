@@ -95,6 +95,8 @@ def main():
                 **(dict(feed=True) if feed else {}),
                 **(dict(turns=TURNS[x['axis']]) if x['axis'] in TURNS else {}),
                 unit='degree' if x['dir'] == 'r' else 'mm',
+                # its switch sits behind home, outside of the travel: there a slide has 3 mm to its end, see ethercat.swing
+                **(dict(room=2.7) if SIDE.get(x['axis']) == 1 and hi < 1 else {}),
                 **({} if mt else small_(x)),
                 **(dict(rate=RATE[x['axis']]) if x['axis'] in RATE else {}),
             )

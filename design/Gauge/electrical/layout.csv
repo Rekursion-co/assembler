@@ -6,11 +6,12 @@ Gauge: Control box,X0:1,terminal,175.0,50.0,5.2,45,45
 Gauge: Control box,Xoutputs:1,terminal,180.2,50.0,5.2,45,45
 cells cabinet,Gauge U2,D4,574,543.8,39,160,135
 cells cabinet,Gauge U1,CL57E-4A,618,543.8,39,148,94
-cells cabinet,Gauge G3,UHP-500-48,30,250.8,81,233,31
-cells cabinet,Gauge G1,NDR-240,116,260.8,63,125.2,113.5
+cells cabinet,Gauge G1,NDR-240,30,328.6,63,125.2,113.5
 cells cabinet,Gauge G2,NDR-120,662,553.8,40,125.2,113.5
-cells cabinet,Gauge M7,module,446.0,764,71,91,60
-cells cabinet,Gauge M3,input board,522.0,764,160,30,120
+cells cabinet,Gauge M5,module,446.0,764,71,91,60
+cells cabinet,Gauge M6,module,522.0,764,71,91,60
+cells cabinet,Gauge M7,module,598.0,764,71,91,60
+cells cabinet,Gauge M3,input board,98,313.6,160,30,120
 cells cabinet,Gauge F1:1,fuse terminal,54.6,144,8.2,62,57
 cells cabinet,Gauge F1:2,fuse terminal,62.8,144,8.2,62,57
 cells cabinet,Gauge F1:3,fuse terminal,71.0,144,8.2,62,57
@@ -31,28 +32,26 @@ cells cabinet,Gauge X1C:3,terminal,173.8,144,5.2,45,45
 cells cabinet,Gauge X1C:4,terminal,179.0,144,5.2,45,45
 cells cabinet,Gauge X1C:5,terminal,184.2,144,5.2,45,45
 cells cabinet,Gauge X1C:6,terminal,189.4,144,5.2,45,45
-cells cabinet,Gauge X1C:7,terminal,194.6,144,5.2,45,45
-cells cabinet,Gauge XBC:1,terminal,199.8,144,5.2,45,45
-cells cabinet,Gauge XBC:2,terminal,205.0,144,5.2,45,45
-cells cabinet,Gauge XbrakesC:1,terminal,210.2,144,5.2,45,45
-cells cabinet,Gauge XbrakesC:2,terminal,215.4,144,5.2,45,45
-cells cabinet,Gauge XbrakesC:3,terminal,220.6,144,5.2,45,45
-cells cabinet,Gauge XbrakesC:4,terminal,225.8,144,5.2,45,45
-cells cabinet,Gauge XdrivesC:1,terminal,231.0,144,5.2,45,45
-cells cabinet,Gauge XmodulesC:1,terminal,236.2,144,5.2,45,45
-cells cabinet,Gauge XmodulesC:2,terminal,241.4,144,5.2,45,45
-cells cabinet,Gauge XmodulesC:3,terminal,246.6,144,5.2,45,45
-cells cabinet,Gauge XmodulesC:4,terminal,251.8,144,5.2,45,45
-cells cabinet,Gauge XoutputsC:1,terminal,257.0,144,5.2,45,45
-cells cabinet,Gauge XoutputsC:2,terminal,262.2,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:1,terminal,267.4,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:2,terminal,272.6,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:3,terminal,277.8,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:4,terminal,283.0,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:5,terminal,288.2,144,5.2,45,45
-cells cabinet,Gauge XvalvesC:1,terminal,293.4,144,5.2,45,45
-cells cabinet,Gauge XvalvesC:2,terminal,298.6,144,5.2,45,45
-"cells cabinet, right wall",Gauge M1,module,30,141,71,91,60
-"cells cabinet, right wall",Gauge M4,module,106,141,71,91,60
-"cells cabinet, right wall",Gauge M5,module,30,15,71,91,60
-"cells cabinet, right wall",Gauge M6,module,106,15,71,91,60
+cells cabinet,Gauge XBC:1,terminal,194.6,144,5.2,45,45
+cells cabinet,Gauge XBC:2,terminal,199.8,144,5.2,45,45
+cells cabinet,Gauge XbrakesC:1,terminal,205.0,144,5.2,45,45
+cells cabinet,Gauge XbrakesC:2,terminal,210.2,144,5.2,45,45
+cells cabinet,Gauge XbrakesC:3,terminal,215.4,144,5.2,45,45
+cells cabinet,Gauge XbrakesC:4,terminal,220.6,144,5.2,45,45
+cells cabinet,Gauge XdrivesC:1,terminal,225.8,144,5.2,45,45
+cells cabinet,Gauge XmodulesC:1,terminal,231.0,144,5.2,45,45
+cells cabinet,Gauge XmodulesC:2,terminal,236.2,144,5.2,45,45
+cells cabinet,Gauge XmodulesC:3,terminal,241.4,144,5.2,45,45
+cells cabinet,Gauge XmodulesC:4,terminal,246.6,144,5.2,45,45
+cells cabinet,Gauge XoutputsC:1,terminal,251.8,144,5.2,45,45
+cells cabinet,Gauge XoutputsC:2,terminal,257.0,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:1,terminal,262.2,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:2,terminal,267.4,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:3,terminal,272.6,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:4,terminal,277.8,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:5,terminal,283.0,144,5.2,45,45
+cells cabinet,Gauge XvalvesC:1,terminal,288.2,144,5.2,45,45
+cells cabinet,Gauge XvalvesC:2,terminal,293.4,144,5.2,45,45
+"cells cabinet, right wall",Gauge G3,UHP-500-48,30,119,81,233,31
+"cells cabinet, right wall",Gauge M1,module,116,114,71,91,60
+"cells cabinet, right wall",Gauge M4,module,116,225,71,91,60
