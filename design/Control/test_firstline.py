@@ -153,7 +153,8 @@ class Line:
         bad += [
             f'{n} stands still in its job'
             for n in begun
-            if M[n].state == 'RUN' and not (M[n].k or M[n].moving or M[n].todo)
+            # refs: axes that still have to pass their home switch after the power came. Between that and the first move it rests for less than a second
+            if M[n].state == 'RUN' and M[n].since > 2.0 and not (M[n].k or M[n].moving or M[n].todo or M[n].refs)
         ]
         return len(begun), sum(M[n].state == 'READY' for n in begun), bad
 

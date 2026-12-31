@@ -747,13 +747,18 @@ def outline(p, lo, L, i, j, B):
     for along, across in ((i, j), (j, i)):
         for c in g.uniform(0.02, 0.98, 6) * L[across]:
             T = np.linspace(-0.01 * L[along], 1.01 * L[along], 400)
-            P = np.zeros((len(T) * len(deep), 3))
-            P[:, along], P[:, across], P[:, k] = (
-                np.tile(lo[along] + T, len(deep)),
-                lo[across] + c,
-                np.repeat(deep, len(T)),
-            )
-            on = p.metal(P, 0, p.lone).reshape(len(deep), -1).any(0)
+            on = np.zeros(len(T), bool)
+            for n in range(8):  # every eighth depth first. Where one of them has metal, the others need no look
+                some, left = deep[n::8], np.flatnonzero(~on)
+                if not len(some) or not len(left):
+                    continue
+                P = np.zeros((len(left) * len(some), 3))
+                P[:, along], P[:, across], P[:, k] = (
+                    np.tile(lo[along] + T[left], len(some)),
+                    lo[across] + c,
+                    np.repeat(some, len(left)),
+                )
+                on[left] = p.metal(P, 0, p.lone).reshape(len(some), -1).any(0)
             for n in np.nonzero(np.diff(on.astype(int)))[0]:
                 q = np.array([(T[n] + T[n + 1]) / 2, c] if along == i else [c, (T[n] + T[n + 1]) / 2])
                 a, b = B[:, :2], B[:, 2:]
