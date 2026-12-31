@@ -71,7 +71,7 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 
 | Question | Answer |
 |---|---|
-| How long does it take for one line? | 129 hours, or 6.5 days, day and night. The line is planned for 28.3 days |
+| How long does it take for one line? | 129 hours, or 6.5 days, day and night. The line is planned for 28.4 days |
 | How much hand work falls away? | 33 of about 350 hours for edges and measuring |
 | How much of the measuring does it take over? | 226 of 1,092 lines of the inspection plan, a fifth of the minutes. The goal was 30 %, so it is missed |
 | Does anything collide? | No. 1,725 lists for real parts with 716,089 moves were checked. A second program played ten of the hardest again |
@@ -88,11 +88,11 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 4,630 |
-| Pay that one line saves | 1,340, give or take 340 |
+| The cell, with freight and 20 % reserve | 4,960 |
+| Pay that one line saves | 880, give or take 330 |
 | Cutters, brushes and filters for one line | 550 |
 
-**So it does not pay for itself with the first line. It needs about 6 lines.** The line is ready at about the same time (28.3 instead of 28.4 days, 19 of 20 times). An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
+**So it does not pay for itself with the first line. It needs about 15 lines.** The line is ready at the same time, after 28.4 days in 19 of 20 plans. Earlier plans of the line gave a saving of US$1,190 to 2,190. So this number moves more with each change of the plan than the scatter of its own runs shows, and nobody should count on it. An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
 
 What it is still good for:
 

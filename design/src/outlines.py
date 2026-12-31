@@ -10,7 +10,7 @@ import FreeCAD, Part  # first, its start-up removes names imported before it
 import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import csv, glob, json, math, os, pickle, re, shutil, tempfile, time, collections as C
+import csv, glob, itertools, json, math, os, pickle, re, shutil, tempfile, time, collections as C
 import numpy as np, shapely, shapely.geometry as G, shapely.ops as SO
 import bodies, drawsolid as D, fastmoves, programs as P
 
@@ -82,6 +82,10 @@ WORTH = {
     25.0: 60000.0,
     16.0: 6000.0,
 }  # mm3 a large tool must have to remove on this side, otherwise the next smaller one does it
+
+
+LENGTHS = '', 'long', 'extra long'  # the three reaches in CUT
+SAVES = 120.0  # seconds that a second length of a cutter must save beside its change
 
 
 def poly(s, k, z):
@@ -194,6 +198,104 @@ def join(a, b):
     return v
 
 
+def passes(d, ln, O, steel, no):
+    """What one end mill of one length does on its layers: lines and seconds."""
+    t = []
+    n = min(8000, round((300 if not steel else 120) / (math.pi * d / 1000), -1))
+    F = round(n * 2 * (min(0.13, 0.0065 * d) if not steel else min(0.1, 0.004 * d)))
+    dz = min(8.0, d * ((0.6, 0.45, 0.3) if not steel else (0.25, 0.18, 0.1))[LENGTHS.index(ln)])
+    t += [
+        f'(T{no} MILL {f(d)}{" " + ln.upper() if ln else ""})',
+        f'T{no} M6',
+        f'S{n:.0f} M3',
+        'G0 G54 X-20. Y-20.',
+        f'G43 H{no} Z10. M8',
+    ]
+    sec = 12
+    for z0, z1, areas, above in O:
+
+        def hits(p):
+            return not above.is_empty and above.intersects(G.Point(p).buffer(d / 2 + 0.05))  # noqa: B023
+
+        def down(p, at):
+            """Over the start of a track and down to 0.5 mm above the last pass. Slowly from the top on, where a wider tool left a rest."""
+            slow = [f'G1 Z{f(-at + 0.5)} F100'] if hits(p) else [f'G0 Z{f(-at + 0.5)}']
+            return ['G0 Z5.', f'G0 X{f(p[0])} Y{f(p[1])}', *(['G0 Z0.5'] if hits(p) else []), *slow]
+
+        for (
+            segs,
+            area,
+            thin,
+        ) in (
+            areas
+        ):  # one area down to its floor, then the next. Where a fifth of the tool or less is in the material it may go 2.5 times as deep
+            N = max(1, math.ceil((z1 - z0) / (dz * (2.5 if thin and d <= 10 else 1)) - 1e-6))
+            pos = None
+            for i in range(N):
+                at = z0 + (z1 - z0) * i / N
+                z = z0 + (z1 - z0) * (i + 1) / N
+                low = False  # low: the tool is at the depth of this pass
+                for clear, q in segs:
+                    if clear:
+                        q = q[::-1] if pos and math.dist(pos, q[-1]) < math.dist(pos, q[0]) else q
+                    else:
+                        j = min(range(len(q) - 1), key=lambda u: math.dist(pos, q[u])) if pos else 0
+                        if hits(q[j]):  # begin where nothing stands above
+                            j = min(range(len(q) - 1), key=lambda u: (hits(q[u]), math.dist(q[j], q[u])))  # noqa: B023
+                        q = q[j:-1] + q[: j + 1]
+                    way = math.dist(pos, q[0]) if pos else 1e9
+                    near = way < 0.01 or way < 3 * d and area.covers(G.LineString([pos, q[0]]))
+                    le = sum(math.dist(u, v) for u, v in zip(q, q[1:]))
+                    if low and near:
+                        t.append(f'G1 X{f(q[0][0])} Y{f(q[0][1])} F{F * .5:.0f}')
+                        sec += way / F * 120  # sideways into the next track, the tool stays down
+                    elif clear:  # both ends of an open track are free of material
+                        if near:
+                            t.append(f'G1 X{f(q[0][0])} Y{f(q[0][1])} F{F:.0f}')
+                        else:
+                            q = q[::-1] if hits(q[0]) and not hits(q[-1]) else q
+                            t += down(q[0], at)
+                            sec += 1.5 + (at / 100 * 60 if hits(q[0]) else 0)
+                        t.append(f'G1 Z{f(-z)} F{min(F, 600):.0f}')
+                        sec += (way if near else 0) / F * 60 + (z - at) / min(F, 600) * 60
+                    else:  # down a gentle slope along the track, then one full lap that also takes the slope away
+                        t += [*down(q[0], at), f'G1 Z{f(-at)} F200']
+                        sec += at / 100 * 60 if hits(q[0]) else 0
+                        run = 0
+                        rl = min(le, 14 * (z - at))
+                        i_ = 0
+                        m_ = len(q) - 1
+                        b = q[0]
+                        while run < rl - 1e-6:
+                            a, b = q[i_ % m_], q[i_ % m_ + 1]
+                            dd = math.dist(a, b)
+                            u = min(1.0, (rl - run) / dd) if dd else 1.0
+                            run += dd * u
+                            b = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+                            t.append(f'G1 X{f(b[0])} Y{f(b[1])} Z{f(-at - (z - at) * min(1, run / rl))} F{F * .5:.0f}')
+                            i_ += 1
+                        i_ -= 1
+                        q = [b, *(q[(i_ + 1 + v) % m_] for v in range(m_)), b]
+                        sec += 2 * rl / F * 60 + 1.7
+                    t += [f'G1 X{f(v[0])} Y{f(v[1])}' + (f' F{F:.0f}' if not j_ else '') for j_, v in enumerate(q[1:])]
+                    sec += le / F * 60
+                    pos = q[-1]
+                    low = True
+            t.append('G0 Z5.')
+            sec += 0.5
+    t += ['M9', 'G0 Z50. M5']
+    return t, sec
+
+
+def shares(O, reaches):
+    """The layers, cut at the reach of each length. The short end mill goes first, the next one begins where it ends."""
+    out, a = [], 0.0
+    for b in reaches:
+        out.append([(max(z0, a), min(z1, b), *q) for z0, z1, *q in O if z0 < b - 0.01 and z1 > a + 0.01])
+        a = b
+    return out
+
+
 def outline(L, lev, stock, Z, up, steel, title, T):
     """L: areas of the layers from the top down, lev: their lower ends as depths. stock: area of the block. Coordinates are already those of the table."""
     sh = G.Polygon()
@@ -276,98 +378,18 @@ def outline(L, lev, stock, Z, up, steel, title, T):
     sec = 40.0
     for d, O in ops.items():
         fl = next(q[1:] for q in CUT if q[0] == d)
-        deep = max(q[1] for q in O)
-        ln = '' if deep <= fl[0] else 'long' if deep <= fl[1] else 'extra long'
-        no = T('mill', d, ln)
-        n = min(8000, round((300 if not steel else 120) / (math.pi * d / 1000), -1))
-        F = round(n * 2 * (min(0.13, 0.0065 * d) if not steel else min(0.1, 0.004 * d)))
-        dz = min(8.0, d * ((0.6, 0.45, 0.3) if not steel else (0.25, 0.18, 0.1))[('', 'long', 'extra long').index(ln)])
-        t += [
-            f'(T{no} MILL {f(d)}{" " + ln.upper() if ln else ""})',
-            f'T{no} M6',
-            f'S{n:.0f} M3',
-            'G0 G54 X-20. Y-20.',
-            f'G43 H{no} Z10. M8',
-        ]
-        sec += 12
-        for z0, z1, areas, above in O:
-
-            def hits(p):
-                return not above.is_empty and above.intersects(G.Point(p).buffer(d / 2 + 0.05))  # noqa: B023
-
-            def down(p, at):
-                """Over the start of a track and down to 0.5 mm above the last pass. Slowly from the top on, where a wider tool left a rest."""
-                slow = [f'G1 Z{f(-at + 0.5)} F100'] if hits(p) else [f'G0 Z{f(-at + 0.5)}']
-                return ['G0 Z5.', f'G0 X{f(p[0])} Y{f(p[1])}', *(['G0 Z0.5'] if hits(p) else []), *slow]
-
-            for (
-                segs,
-                area,
-                thin,
-            ) in (
-                areas
-            ):  # one area down to its floor, then the next. Where a fifth of the tool or less is in the material it may go 2.5 times as deep
-                N = max(1, math.ceil((z1 - z0) / (dz * (2.5 if thin and d <= 10 else 1)) - 1e-6))
-                pos = None
-                for i in range(N):
-                    at = z0 + (z1 - z0) * i / N
-                    z = z0 + (z1 - z0) * (i + 1) / N
-                    low = False  # low: the tool is at the depth of this pass
-                    for clear, q in segs:
-                        if clear:
-                            q = q[::-1] if pos and math.dist(pos, q[-1]) < math.dist(pos, q[0]) else q
-                        else:
-                            j = min(range(len(q) - 1), key=lambda u: math.dist(pos, q[u])) if pos else 0
-                            if hits(q[j]):  # begin where nothing stands above
-                                j = min(
-                                    range(len(q) - 1), key=lambda u: (hits(q[u]), math.dist(q[j], q[u]))
-                                )  # noqa: B023
-                            q = q[j:-1] + q[: j + 1]
-                        way = math.dist(pos, q[0]) if pos else 1e9
-                        near = way < 0.01 or way < 3 * d and area.covers(G.LineString([pos, q[0]]))
-                        le = sum(math.dist(u, v) for u, v in zip(q, q[1:]))
-                        if low and near:
-                            t.append(f'G1 X{f(q[0][0])} Y{f(q[0][1])} F{F * .5:.0f}')
-                            sec += way / F * 120  # sideways into the next track, the tool stays down
-                        elif clear:  # both ends of an open track are free of material
-                            if near:
-                                t.append(f'G1 X{f(q[0][0])} Y{f(q[0][1])} F{F:.0f}')
-                            else:
-                                q = q[::-1] if hits(q[0]) and not hits(q[-1]) else q
-                                t += down(q[0], at)
-                                sec += 1.5 + (at / 100 * 60 if hits(q[0]) else 0)
-                            t.append(f'G1 Z{f(-z)} F{min(F, 600):.0f}')
-                            sec += (way if near else 0) / F * 60 + (z - at) / min(F, 600) * 60
-                        else:  # down a gentle slope along the track, then one full lap that also takes the slope away
-                            t += [*down(q[0], at), f'G1 Z{f(-at)} F200']
-                            sec += at / 100 * 60 if hits(q[0]) else 0
-                            run = 0
-                            rl = min(le, 14 * (z - at))
-                            i_ = 0
-                            m_ = len(q) - 1
-                            b = q[0]
-                            while run < rl - 1e-6:
-                                a, b = q[i_ % m_], q[i_ % m_ + 1]
-                                dd = math.dist(a, b)
-                                u = min(1.0, (rl - run) / dd) if dd else 1.0
-                                run += dd * u
-                                b = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
-                                t.append(
-                                    f'G1 X{f(b[0])} Y{f(b[1])} Z{f(-at - (z - at) * min(1, run / rl))} F{F * .5:.0f}'
-                                )
-                                i_ += 1
-                            i_ -= 1
-                            q = [b, *(q[(i_ + 1 + v) % m_] for v in range(m_)), b]
-                            sec += 2 * rl / F * 60 + 1.7
-                        t += [
-                            f'G1 X{f(v[0])} Y{f(v[1])}' + (f' F{F:.0f}' if not j_ else '') for j_, v in enumerate(q[1:])
-                        ]
-                        sec += le / F * 60
-                        pos = q[-1]
-                        low = True
-                t.append('G0 Z5.')
-                sec += 0.5
-        t += ['M9', 'G0 Z50. M5']
+        last = next(i for i, q in enumerate(fl) if max(v[1] for v in O) <= q)
+        best = None
+        for few in range(last + 1):  # the longest alone, then with one or two shorter ones before it
+            for w in itertools.combinations(range(last), few):
+                S = [(i, q) for i, q in zip((*w, last), shares(O, [fl[i] for i in (*w, last)])) if q]
+                s_ = sum(passes(d, LENGTHS[i], q, steel, 0)[1] + SAVES for i, q in S)
+                if best is None or s_ < best[0] - 0.01:
+                    best = s_, S
+        for i, q in best[1]:
+            a, b = passes(d, LENGTHS[i], q, steel, T('mill', d, LENGTHS[i]))
+            t += a
+            sec += b
     return t, sec, dmax, ops
 
 
@@ -419,6 +441,23 @@ def sweep(text, tool, X, Y):
                 m[hit] = np.maximum(m[hit], dep[hit])
         x, y, z = nx, ny, nz
     return M, bad
+
+
+def too_deep(text):
+    """Reads a finished program: does an end mill go deeper than it is long, or a shorter one come after a longer one of the same diameter?"""
+    bad, d, ln, had, low = [], 0, '', {}, 0
+    for l in [*text.splitlines(), '(T0 MILL 0)']:
+        if q := re.match(r'\(T\d+ MILL ([\d.]+) ?(EXTRA LONG|LONG)?\)', l):
+            reach = next((v[1 + LENGTHS.index(ln)] for v in CUT if v[0] == d), 0)
+            if low > reach + 0.01:
+                bad.append(f'end mill {f(d)} {ln} goes {low:.1f} deep and reaches {reach}')
+            d, ln, low = float(q[1]), (q[2] or '').lower(), 0
+            if had.get(d, -1) >= LENGTHS.index(ln):
+                bad.append(f'end mill {f(d)} {ln} comes after one that is as long')
+            had[d] = LENGTHS.index(ln)
+        elif d:
+            low = max([low, *(-float(z) for z in re.findall(r'Z(-[\d.]+)', l))])
+    return bad
 
 
 def grown(a):
@@ -734,7 +773,7 @@ def one(job):
             sh3[k] = -1
             cutv = dz.reshape(sh3) < np.expand_dims(m2, k) - 1e-6
             done |= cutv
-            bad += er + fastmoves.faults(text, tl)
+            bad += er + fastmoves.faults(text, tl) + too_deep(text)
             gone = (cutv & core).sum()
             if gone:
                 at_ = np.argwhere(cutv & core) * h

@@ -22,7 +22,7 @@
 | Order of assembly | Look of the mills, saws and printers of the workshop |
 | Travel of every axis, from the recorded poses, and how far each part turns | Speed of the axes, and the moment at which a part turns |
 
-Three more things to know. Holes under 10 mm are left out so that a phone can draw it. The schedule counts brackets and drive parts for each machine without naming them, so each of them takes the time of one of these jobs. The plan has no faults in it: the same schedule takes <!-- days -->27.6 days in the middle and 29.3 in the worst of 200 calculated runs with breakdowns, scrap and repeated tests<!-- /days -->.
+Three more things to know. Holes under 10 mm are left out so that a phone can draw it. The schedule counts brackets and drive parts for each machine without naming them, so each of them takes the time of one of these jobs. The plan has no faults in it: the same schedule takes <!-- days -->27.3 days in the middle and 28.9 in the worst of 200 calculated runs with breakdowns, scrap and repeated tests<!-- /days -->.
 
 People and a workshop with ordinary tools make this first line. How much of itself a finished line could make is a [different and smaller number](../docs/self-build.md).
 

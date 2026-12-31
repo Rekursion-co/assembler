@@ -469,7 +469,7 @@ Outlines/J111_E-Linear_braked_Z_slide_o_xn.nc,soft,398034,0.0,129.8,3201,3830.1,
 Outlines/J111_E-Linear_braked_Z_slide_o_xp.nc,soft,327873,0.0,32.9,931,1044.9,,outlineproof.py,80.0
 Outlines/J113_E-Metrology_Y_servo_rail_o_zn.nc,soft,197377,0.0,10.8,491,540.2,,outlineproof.py,30.0
 Outlines/J114_E-Metrology_Y_servo_rail_f_zn.nc,soft,0,0.0,0.0,172,175.2,,outlineproof.py,80.0
-Outlines/J114_E-Metrology_Y_servo_rail_o_xn.nc,soft,1233788,0.0,107680.4,8556,10270.5,,outlineproof.py,98.0
+Outlines/J114_E-Metrology_Y_servo_rail_o_xn.nc,soft,1233788,0.0,107680.4,8556,10270.4,,outlineproof.py,98.0
 Outlines/J114_E-Metrology_Y_servo_rail_o_xp.nc,soft,721115,0.0,363.7,3195,4331.4,,outlineproof.py,98.0
 Outlines/J116_E-Metrology_guided_Z_drive-46_o_yn.nc,soft,1281,0.0,0.0,13,15.0,,outlineproof.py,30.0
 Outlines/J117_E-Metrology_guided_Z_drive-46_f_yp.nc,soft,0,0.0,0.0,17,18.9,,outlineproof.py,35.0
@@ -704,7 +704,7 @@ Outlines/J261_N01_jaw_drive1_o_zn.nc,soft,30270,0.0,166.9,414,586.1,,verify,44.0
 Outlines/J263_N01_jaw_drive1_o_zn.nc,soft,54288,0.0,295.9,466,571.4,,outlineproof.py,47.0
 Outlines/J264_N01_jaw_drive1_o_yn.nc,soft,29448,0.0,32.1,185,251.1,,outlineproof.py,40.0
 Outlines/J265_N01_jaw_drive1_o_xn.nc,steel,1072042,0.0,519.2,30095,30664.1,,outlineproof.py,100.0
-Outlines/J265_N01_jaw_drive1_o_xp.nc,steel,1190099,0.0,19246.3,68325,73439.8,,outlineproof.py,100.0
+Outlines/J265_N01_jaw_drive1_o_xp.nc,steel,1190099,0.0,19246.3,68325,73440.0,,outlineproof.py,100.0
 Outlines/J266_N01_jaw_drive1_o_xp.nc,soft,8618,0.0,0.0,57,63.2,,outlineproof.py,20.0
 Outlines/J267_N01_linear_motor-1_o_xp.nc,soft,33306,0.0,80.9,228,352.3,,verify,16.0
 Outlines/J267_N01_linear_motor-1_o_zn.nc,soft,19372,0.0,29.2,180,264.5,,verify,19.0
@@ -795,7 +795,7 @@ Outlines/J323_N06_Lift_screw1_f_yn.nc,soft,0,0.0,0.0,7,7.8,,outlineproof.py,35.0
 Outlines/J323_N06_Lift_screw1_f_zp.nc,soft,0,0.0,0.0,29,31.8,,outlineproof.py,48.0
 Outlines/J323_N06_Lift_screw1_o_zn.nc,soft,12372,0.0,141.1,104,134.8,,outlineproof.py,48.0
 Outlines/J324_N06_Lift_screw1_o_yn.nc,soft,1443741,0.0,41.9,3848,4258.6,,outlineproof.py,90.0
-Outlines/J324_N06_Lift_screw1_o_yp.nc,soft,1559274,0.0,43106.2,10017,11795.8,,outlineproof.py,90.0
+Outlines/J324_N06_Lift_screw1_o_yp.nc,soft,1559274,0.0,43106.2,9983,11760.4,,outlineproof.py,90.0
 Outlines/J327_N06_Lift_screw1_f_yn.nc,soft,0,0.0,0.0,11,11.8,,outlineproof.py,30.0
 Outlines/J327_N06_Lift_screw1_f_zn.nc,soft,0,0.0,0.0,27,30.1,,outlineproof.py,40.0
 Outlines/J327_N06_Lift_screw1_o_zp.nc,soft,5613,0.0,139.0,90,118.0,,outlineproof.py,40.0
@@ -1298,7 +1298,7 @@ Outlines/feeds_N01_F4_b_plate_outer_o_xp.nc,soft,7197,0.0,0.0,65,106.2,,verify,6
 Outlines/feeds_N01_brake_plate_flange_o_xn.nc,steel,238,0.0,0.0,83,88.7,,verify,8.0
 Outlines/feeds_N01_stub_shaft_bearing_plate_o_zn.nc,soft,17149,0.0,1.8,168,179.7,,outlineproof.py,25.0
 Outlines/feeds_N01_stub_shaft_bearing_plate_o_zp.nc,soft,1654,0.0,0.0,20,22.0,,outlineproof.py,25.0
-Outlines/feeds_N01_stub_shaft_stub_shaft_o_zn.nc,steel,25378,0.0,4390.6,6511,7886.9,,verify,99.0
+Outlines/feeds_N01_stub_shaft_stub_shaft_o_zn.nc,steel,25378,0.0,4390.6,6510,7885.2,,verify,99.0
 Outlines/feeds_N01_stub_shaft_stub_shaft_o_zp.nc,steel,52279,0.0,4378.3,6879,7738.7,,verify,99.0
 Outlines/feeds_N07_F12_a_cheek_o_xp.nc,soft,1947,0.0,0.0,8,10.8,,verify,5.0
 Outlines/feeds_N07_F12_a_table_o_xp.nc,soft,4937,0.0,0.0,19,25.4,,verify,26.0
@@ -1344,11 +1344,11 @@ Outlines/feeds_N12_jacks_tube_L_o_zp.nc,soft,56008,0.0,6466.7,655,806.5,,verify,
 Outlines/feeds_N12_jacks_tube_R_o_zp.nc,soft,56008,0.0,6466.7,655,806.5,,verify,85.0
 Outlines/feeds_N13_toggle_0_body_o_yn.nc,steel,7387,0.0,346.5,883,1133.1,,outlineproof.py,58.0
 Outlines/feeds_N13_toggle_0_body_o_yp.nc,steel,5515,0.0,1373.1,2172,2467.8,,outlineproof.py,58.0
-Outlines/feeds_N13_toggle_0_body_o_zn.nc,steel,16678,0.0,5037.1,2706,3915.2,,verify,64.1
+Outlines/feeds_N13_toggle_0_body_o_zn.nc,steel,16678,0.0,5037.1,2703,3911.5,,verify,64.1
 Outlines/feeds_N13_toggle_0_ram_o_zp.nc,steel,692,0.0,0.0,214,218.3,,outlineproof.py,15.0
 Outlines/feeds_N13_toggle_1_body_o_yn.nc,steel,7387,0.0,346.5,883,1133.1,,outlineproof.py,58.0
 Outlines/feeds_N13_toggle_1_body_o_yp.nc,steel,5515,0.0,1373.1,2172,2467.8,,outlineproof.py,58.0
-Outlines/feeds_N13_toggle_1_body_o_zn.nc,steel,16678,0.0,5037.1,2706,3915.2,,verify,64.1
+Outlines/feeds_N13_toggle_1_body_o_zn.nc,steel,16678,0.0,5037.1,2703,3911.5,,verify,64.1
 Outlines/feeds_N13_toggle_1_ram_o_zp.nc,steel,692,0.0,0.0,214,218.3,,outlineproof.py,15.0
 Outlines/feeds_N16_wiper_bar_f_zp.nc,soft,0,0.0,0.0,60,62.6,,outlineproof.py,12.0
 Outlines/feeds_N16_wiper_bar_o_zn.nc,soft,23790,0.0,0.0,62,66.3,,outlineproof.py,12.0

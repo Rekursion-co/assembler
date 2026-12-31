@@ -41,7 +41,7 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 | Question | Answer |
 |---|---|
 | What does it make for one line? | 96 screws, the ways of 50 linear units and 373 of 598 turned parts. For the first line 241 of 330 |
-| How long does it take? | 14.7 days, day and night: 288 hours of grinding and 12 hours of turning. The line is planned for 28.3 days |
+| How long does it take? | 14.7 days, day and night: 288 hours of grinding and 12 hours of turning. The line is planned for 28.4 days |
 | How long can a part be? | 662 mm. The longest screw has 638 mm |
 | Does anything collide? | No, in 331 moves |
 | How exact is a bearing seat? | 2.7 µm either way, 4.5 are allowed |
