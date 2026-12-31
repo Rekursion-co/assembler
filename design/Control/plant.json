@@ -561,7 +561,8 @@
 -3.02,
 0.02
 ],
-"unit": "mm"
+"unit": "mm",
+"rate": 10.0
 },
 "A-Lead-comb/Z3": {
 "drives": [
@@ -2597,7 +2598,8 @@
 0.02
 ],
 "edge": 1.5,
-"unit": "mm"
+"unit": "mm",
+"room": 2.7
 },
 "A-Service-holder/R7": {
 "drives": [
@@ -17051,7 +17053,8 @@
 -3.02,
 0.02
 ],
-"unit": "mm"
+"unit": "mm",
+"rate": 10.0
 },
 "E-Harness/Z3": {
 "drives": [
@@ -36611,7 +36614,8 @@
 -0.02,
 230.02
 ],
-"unit": "mm"
+"unit": "mm",
+"rate": 37.7
 },
 "H-Polymer/Z5": {
 "drives": [
@@ -38893,7 +38897,8 @@
 0.02
 ],
 "edge": 1.5,
-"unit": "mm"
+"unit": "mm",
+"room": 2.7
 },
 "H-Stock-saw/Z5": {
 "drives": [
@@ -63279,7 +63284,8 @@
 -0.02,
 295.02
 ],
-"unit": "mm"
+"unit": "mm",
+"rate": 37.7
 },
 "N17/Z3": {
 "drives": [
@@ -63291,7 +63297,8 @@
 -0.02,
 295.02
 ],
-"unit": "mm"
+"unit": "mm",
+"rate": 37.7
 },
 "N17/Z4": {
 "drives": [
@@ -64795,7 +64802,8 @@
 0.02
 ],
 "edge": 1.5,
-"unit": "mm"
+"unit": "mm",
+"room": 2.7
 },
 "N18/Z5": {
 "drives": [

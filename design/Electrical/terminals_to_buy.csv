@@ -42,8 +42,8 @@ NEMA 8 hollow shaft,1,StepperOnline,NEMA 8 hollow shaft,"servo motor, EtherCAT d
 10 m step motor cable with brake wires,38,made here,CS-10MB,motor and encoder cable,central cabinets to machines
 4-axis EtherCAT step drive,51,Lichuan,CL57E-4A,"24 to 50 V, 5.6 A, closed loop, 3 inputs and 2 outputs for each motor",cabinets D1 and D2
 Home sensor without contact,7,Autonics,PR08-2DP,"inductive, M8, PNP, normally open, 10 to 30 V, 2 mm, 1 kHz. For the axes in Electrical/home_sensors.csv, which turn too fast for a lever switch",machines
-Home switch,193,Omron type,SS-01GL micro switch,"one on every step motor axis, wired to the input of its own drive",machines
-Home switch with a pin,0,Omron type,SS-01 micro switch,"where an axis has less than 1 mm to its switch: one with a lever goes off up to 0.8 mm later than it comes on, this one 0.12 mm",machines
+Home switch,192,Omron type,SS-01GL micro switch,"one on every step motor axis, wired to the input of its own drive",machines
+Home switch with a pin,1,Omron type,SS-01 micro switch,"where an axis has less than 1 mm to its switch: one with a lever goes off up to 0.8 mm later than it comes on, this one 0.12 mm",machines
 Wall cabinet,3,RS PRO,775-5381,1200 x 800 x 300 mm,"two for drives, one for power and safety"
 Cabinet fan with filter,7,any,"filter fan 120 mm, 24 V","two each, three for power",all cabinets
 Exhaust filter with grille,7,any,exhaust filter 120 mm,one above each fan in the same door,all cabinets

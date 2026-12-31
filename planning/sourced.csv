@@ -13,7 +13,7 @@ small actuators,7,5003,6844,4.3,next,N21,2550,"51 pushers at 80 US dollars again
 "screws, bearings, belts",75,4995,6833,4.3,bought,,,,Hardened and ground parts,A cylindrical grinder and hardening
 other small parts,294,4107,5618,3.6,bought,,,,"Epoxy, screw jacks, dies, pulleys and springs",Many different things in small numbers
 cameras and light,14,3446,4714,3.0,bought,,,,41 cameras for 49 US dollars each,The chip and the lens cost most of it
-vacuum and air,17,3241,4434,2.8,bought,,,,Pumps and valves. The 11 vacuum sensors for 69 US dollars are on R1 now and count there,A small pump could be made. Nobody has drawn it
+vacuum and air,17,3241,4434,2.8,bought,,,,Pumps and valves. The 11 vacuum sensors for 69 US dollars are on R1 now and count there,"The first line makes its small pumps itself, with the pump head M36P on our motor M36"
 work done outside,5,3256,3907,2.5,later,mill,,,"Large plates, turning and grinding",A mill with 400 x 300 mm of travel and a lathe: B01 and B02 in self_build.csv
 steel for parts,5,3009,3611,2.3,bought,,,,Raw material,Nothing. It is raw material already
 instruments,28,2589,3542,2.2,next,N21,215,"5 load cell amplifiers at 58 US dollars against boards at about 15, estimate","Amplifiers, counters and approved temperature limiters",An amplifier board. The temperature limiters stay bought
