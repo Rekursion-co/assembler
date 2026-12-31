@@ -60,14 +60,14 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 What a builder should know first:
 
 - **The first line makes its small motors, pumps and grippers itself.** These stay bought: servos (M60, M60B), the motor with a hollow shaft at N08/R5 (it needs 0.2 degrees), the inlet fan of the oven N09 (ours gives 12 m³/h and 20 are wanted) and the hot air fan of the oven (its circuit gives 230 V, ours needs 24 V). The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
-- **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits a day for its rotor. The plan counts that day.
+- **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day. So the first set begins with one rotor of each kind, and they dry while the cell makes the small motors.
 - **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, plates and half couplings for the test, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
 - **The epoxy on the rims is scraped, not masked.** A mask would go by hand onto a stack of 200 °C.
 - **The vacuum pump has 3 % to spare against the data sheet of the bought one,** 2.05 against 1.99 L/min at 58 kPa. A machine with the leak that we assume needs half of it. Nobody has measured that leak. If the first pump gives less, turn it faster: at 5,500 rpm it gives 2.6 by calculation.
 - **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
 - **Nobody has built the drive boards of the actuators, pumps, fans and gear motors, nor the encoder board.** They are drawn, with their program and a simulation: [A15](../../electronics/A15/README.md), [M36](../../electronics/M36/README.md), [E1](../../electronics/E1/README.md). The actuator knows its place after a power cut. The sheets show the pocket for the board, the magnets on the nut and where the boards of the gear, the gripper and the label roller lie.
 - **A hot stator must not meet the wheel, and no person must meet a hot stator.** At 200 °C its bore is 0.03 to 0.04 mm wider on the radius for the larger motors, and the air gap is 0.06. No sensor feels its temperature. The program waits the calculated time on the block, and a person holds a hand on it before it is set true. For the first 6 to 25 minutes it has more than 60 °C, and the cell asks nobody to open. Only one stator stands on the block. If somebody opens in spite of that: the label on the block says that it is hot.
-- **The small actuators have 30 mm of stroke, 15 mm/s and 41 N, by drawing and simulation.** Three places of the cell asked for more. The lift of the sheets has a lever now that makes 3 mm of 1 mm, and its actuator lies on the arm. The fingers opened 6 mm wider than the piece, now it is 2 to 6 mm, and the widest piece gets 2. The test contacts go 28 mm. The lever, the racks and the pinion of the hand are drawn, and nobody has tried them. [small_loads.csv](inputs/small_loads.csv) says what each place asks for.
+- **The small actuators have 30 mm of stroke, 15 mm/s and 41 N, by drawing and simulation.** Three places of the cell asked for more. The lift of the sheets has a lever now that makes 3 mm of 1 mm, and its actuator lies on the arm. The fingers opened 6 mm wider than the piece, now it is 2 to 6 mm, and the widest piece gets 2. The test contacts go 28 mm. The knife for the end of the wire has a lever of 10 to 3: a copper wire of 0.8 mm needs about 100 N, and the actuator gives 41. The levers, the racks and the pinion of the hand are drawn, and nobody has tried them. [small_loads.csv](inputs/small_loads.csv) says what each place asks for.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
 - **Three motors are longer than the bought ones:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30.5 with its drive board and not 27. The cells draw them in their real size. The extractor does too. The M42P goes into the slot of the two machine heads with 0.9 mm to spare. The winding station leaves 20 mm behind it for a drive board that nobody has drawn yet.
 - **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
@@ -78,14 +78,33 @@ What a builder should know first:
 |---|---|
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
-| Does anything in the cell collide? | No, in 7,778 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work |
-| How long does one set take? | 24.8 days with 8 % scrap, every stop for a person counted. The goal is 27 days. The first set of a new cell takes 30.7, because the glue of the first rotor of each kind needs a day. The cell asks for a person six times for an M42, and before it opens, all other work in it has to end. The count assumes that somebody comes at once, 93 times a day and also at night. With somebody there for only 16 hours a day a set takes 37.5 days |
+| Does anything in the cell collide? | No, in 7,843 moves for thirteen motors, the force block and the test of two small motors, with the other stations at work. The cables that bend beside the moving parts are looked at too |
+| How long does one set take? | 26.1 days with 8 % scrap and somebody who comes at once, day and night. The goal is 27 days. The first set of a new cell takes 26.5. With somebody there for 16 hours a day it is 37.1 days, with 8 hours 74.1. The table below shows how often the cell asks |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
 | What does it cost? | The cell costs about US$9,100 before freight and reserve, US$2,500 of it for laser and cutting head. Its motors save up to US$4,900 of bought parts in a line, counted from the parts lists in made/, so it pays for itself after about 1.9 lines. The goal was 1.5 |
 | Does the line stay below its price limit? | Yes, because other machines wait for the second line. [Every step](../../planning/price_plan.csv). The maker of the laser has not answered yet ([F109](../../planning/findings.csv)) |
 
 The magnetic model is within 10 % of a published motor and within 6 % of a field calculation with Elmer ([proof/](proof)).
+
+### How often the cell needs a person
+
+The cell does not ask for each thing alone any more. All stations go on until nothing can go on without a person. Then the cell asks once for everything that waits: take the tested motor out, carry the joined one to the test, put in the next rotor, take the claws off, lay foils and rings. Its screen says before that when it will ask, for how many minutes, and which stations wait. The door opens only when nothing moves and nothing in reach has more than 60 °C.
+
+All numbers are calculated with [people.py](src/people.py). The minutes of a person are assumptions, nobody has timed one. The table is [people.csv](data/people.csv).
+
+| Somebody is there | Asks | Days for a set of 376 motors | Visits a day | Minutes of a visit | Openings of the door a day |
+|---|---|---|---|---|---|
+| 24 hours a day | for each thing alone | 28.6 | 41.7 | 7.0 | 68.6 |
+| 24 hours | for all at once | 26.1 | 26.1 | 12.7 | 46.1 |
+| 16 hours | for each thing alone | 41.1 | 29.4 | 6.7 | 47.8 |
+| 16 hours | for all at once | 37.1 | 20.7 | 10.7 | 34.4 |
+| 8 hours | for each thing alone | 78.1 | 15.1 | 6.8 | 25.2 |
+| 8 hours | for all at once | 74.1 | 11.3 | 9.4 | 17.7 |
+
+- **Hours alone help little.** After about 50 minutes without a person all stations wait. If the cell runs only in one shift of 8 hours with somebody beside it, a set takes about 78 days. With 16 more hours alone it is about 74. So the plan of the first line lets the cell run only while somebody is there.
+- **A shelf for glued stators was tried in the calculation and left out.** With somebody there all day it saves nothing, with 16 hours a day about two days. The cutter then waits for the foils between the cups, and a person lays them.
+- **An oven that goes on while the door is open** would save about two to eight days. The heater would have to stay on beside an open door. That is a decision about safety, and nobody has made it.
 
 ## What still comes from outside
 
@@ -109,6 +128,7 @@ All numbers of our own motors are calculated.
 | Step motor 17HS19 | press of the bench N22 | 1 | M42 | US$18.75. The bench is built before the cell has made its first motor | nothing, it can stay |
 | Fan inside the supply RSP-1000-48 | heaters | 1 | none | It sits in a sealed supply | The UHP-1000-48 has no fan and costs US$3 more. It has another shape |
 | Compressor of the fridge | solder paste | 1 | none | sealed cooling circuit of a household fridge, US$100 | nothing |
+| Actuator L12-50-50-12-I | N07/Z7 (two), N08/Z4 | 3 | none | They move 37 and 36 mm, and our A15 reaches 30 ([still_bought.csv](inputs/still_bought.csv)) | An A15 that is 10 mm longer, when the first one has passed its trial |
 
 The motors that the motor cell needs for its own start are bought too, see above.
 

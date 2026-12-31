@@ -383,7 +383,7 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, way: Way) -> Se
     jobs.extend(jobs.clone().iter().step_by((good as usize / more).max(1)).take(more));
     jobs.sort_by_key(nth);
     let day = p("hours_a_day") * 3600.0;
-    let awake = day - (24.0 - way.there) * 3600.0;
+    let awake = day * way.there / 24.0; // refilling and cleaning take the same share of all hours
     let (door, task, at_once) = (p("door_s"), p("visit_s") - p("door_s"), p("at_once") as usize);
     let cups = |k: usize| core_of(all, jobs[k].1).cups.0;
     let who = |k: usize, o: usize| match o {
@@ -419,15 +419,9 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, way: Way) -> Se
     let (mut busy, mut since) = ([0.0f64; 10], [0.0f64; 10]);
     let (mut t, mut hand, mut stands, mut low, mut dry) = (0.0f64, 0.0f64, 0.0f64, 0usize, 0.0f64);
     if way.first {
-        // one rotor of each kind: the press works on one while the cutter makes the next
-        t = kinds
-            .iter()
-            .filter(|j| works[j.0].joined)
-            .map(|j| {
-                let w = &works[j.0];
-                (w.cut / 2.0).max(w.press[1] + 2.0 * w.hand + p("visit_s"))
-            })
-            .sum();
+        // one rotor of each kind, one after the other
+        let alone = |w: &Work| w.cut / 2.0 + w.press[1] + 2.0 * w.hand + p("visit_s") + p("new_kind_s");
+        t = kinds.iter().map(|j| &works[j.0]).filter(|w| w.joined).map(alone).sum();
         dry = t + p("rotor_glue_h") / 24.0 * day;
     }
     let (mut came, mut last): (Option<f64>, f64) = (None, 0.0); // a person is here since then, and did something until then
@@ -543,10 +537,9 @@ fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, way: Way) -> Se
                 // the person goes when the next thing is more than some minutes away
                 let next = |k: usize, o: usize| of(k).iter().any(|x| who(k, *x) != Nobody && STEPS[*x].2.contains(&o));
                 let soon = run.iter().filter(|q| next(q.0, q.1)).map(|q| q.2 - t).fold(NEVER, f64::min);
-                let work = run.iter().filter(|q| !rests(q.0, q.1, q.2)).map(|q| q.2 - t);
+                let longest = run.iter().filter(|q| !rests(q.0, q.1, q.2)).map(|q| q.2 - t).fold(0.0, f64::max);
                 let stay = p("stay_s");
-                let all_long = work.clone().fold(NEVER, f64::min) > stay && work.clone().count() > 0;
-                if !comes || !waits && soon > stay || waits && (work.clone().any(|x| x > stay) || !quiet && all_long) {
+                if !comes || !waits && soon > stay || waits && longest > stay {
                     (visits, inside, came) = (visits + 1.0, inside + last - since, None);
                 }
             }

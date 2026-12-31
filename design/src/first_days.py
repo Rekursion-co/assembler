@@ -13,6 +13,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 
 import all_cells
 import buying
@@ -26,6 +27,7 @@ CAP = dict(
 )  # docs/decisions.md: the mill cell saves the third used mill, the lathe cell the used lathe
 BENCHES = 3  # planning/swaps.csv leaves one of the four out
 LIMIT = 30.0
+LATE = 'assembler, late shift'
 INSIDE = ('erect', 'into the line', 'dry run')  # work of people inside the guard
 CELL_WORK = ('CELL', 'GAUGE')  # the cells that work while the clock runs
 
@@ -207,29 +209,21 @@ def fit_minutes(P):
     return 60 * h / n
 
 
-def motor_days():
-    """Days of the motor cell for one motor: its README gives them for a whole set, with every stop for a person. It counts on somebody who comes at once."""
-    t = (H / 'Motors/README.md').read_text(encoding='utf-8')
-    days = float(re.search(r'How long does one set take\? \| ([\d.]+) days', t)[1])
-    skip = ('axis cell', 'shop', 'tray lift')
-    n = sum(f(r['pieces']) for r in table('Motors/inputs/replaces.csv') if r['kind'] not in skip)
-    return days / n
+@functools.lru_cache(maxsize=None)
+def motor_play(groups, there):
+    """The motors of each group, made one group after the other by the motor cell: [(working days until the group is ready, comings of a person a day, minutes of one coming)].
+    groups: ((kind, pieces), ...) for each group. Motors/src/people.py plays them by the rule of the control program, with the glue of the first rotors.
+    The cell runs only while somebody is there, so many hours a day. In the shift in which people work inside the same guard it stands."""
+    if str(H / 'Motors/src') not in sys.path:
+        sys.path.append(str(H / 'Motors/src'))
+    import people
 
-
-def motor_stops():
-    """How often the motor cell asks for a person for one motor with its rotor of cups. The stops for a new kind and for motors of the bench are not in it."""
-    return len({(r['unit'], r['what']) for r in table('Control/cells/steps.csv') if r['cell'] == 'Motors' and r['do'] == 'person' and r['unit'] != 'hand' and not r['job'].startswith('test')})
-
-
-def glue_days(kinds, glued):
-    """Days that the motor cell stands because the glue of the first rotors has to hold, before a rotor of each kind is in hand. glued: the kinds that had their day already, the new ones are added.
-    It stands a day for each kind that it joins itself. Small motors a person puts together on the bench: the cell goes on, and their first rotors wait side by side, one day for all."""
-    here = {r['motor'] for r in table('Motors/data/moves.csv') if r['what'] == 'driver over a screw'}
-    day = next(f(r['value']) for r in table('Motors/inputs/process.csv') if r['name'] == 'rotor_glue_h') / 24
-    new = {k for k in kinds if k not in glued}
-    glued |= new
-    mine = {k for k in new if here & {k, k + 'B'}}
-    return (len(mine) + bool(new - mine)) * day
+    jobs, out = [], []
+    for g in groups:
+        jobs = jobs + people.in_order(dict(g))
+        r = people.play(jobs, there=there, runs=there, first=True)
+        out.append((r['days'], r['visits_a_day'], r['minutes']))
+    return out
 
 
 def lathe_hours(own, P):
@@ -392,8 +386,6 @@ def before(P, B, T, G, R, info, held=()):
     for t in trials:
         here = max(((r['arrives'], r['supplier']) for r in pieces if r['arrives'] and t['trial'] in r['trials'].split()), default=None)  # fmt: skip
         put(t['trial'], f"Trial: {title[t['trial']][0].lower()}{title[t['trial']][1:]}", 'assembler', 1, f(t['hand_hours']), t['after'].split(), here, days=f(t['days']), proof='passes_if in planning/trials.csv', book='./trial_order.csv')  # fmt: skip
-    per, glued = motor_days(), set()
-    asks = f'. It asks for a person {say(motor_stops())} times for each motor, also in the hours in which nobody else works there: somebody has to come, or it stands'
     order = ('Motors', 'Mill', 'Lathe', 'Gauge')
     proofs = dict(Motors='a motor from the cell passes trial P15 again, laser safety signed (F107)', Mill='trials P17 and P18, hatch lock and stop circuit signed (F113)', Lathe='a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)', Gauge='a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)')  # fmt: skip
     prev = {'machinist': 'W1', 'cell': None}
@@ -406,6 +398,24 @@ def before(P, B, T, G, R, info, held=()):
     for r in table('Motors/inputs/replaces.csv'):
         fans[r['made']] += int(f(r['pieces'])) if r['kind'] == 'cells cabinet' else 0
     fans = +fans
+    line = C.Counter(B.motors) - fans
+    groups = {c: of_cell[c] for c in order[1:]} | dict(Line=line)
+    played = dict(zip(groups, motor_play(tuple(tuple(sorted(n.items())) for n in groups.values()), h['motor_h'])))
+    ends = {c: played[c][0] for c in groups}
+
+    crew = math.ceil(h['motor_h'] / h['hours_a_day'])  # so many of the assemblers leave the day shift when the motor cell starts
+
+    def late(c):
+        """(what the people at the motor cell do, their hours, working days) for the motors of one cell or of the line."""
+        was = [ends[k] for k in groups][: list(groups).index(c)]
+        days = max(ends[c] - (was or [0.0])[-1], 1.0)
+        _, comes, minutes = played[c]
+        shift, bench = math.ceil(days) * h['motor_h'], motor_hours(groups[c])[0]
+        cell_ = math.ceil(days) * comes * minutes / 60
+        when = 'late shift' if h['motor_h'] <= h['hours_a_day'] else 'late shift and the night shift, one person in each'
+        what = f'. The {when}: the motor cell runs only while this person is there, and it stands while others work inside the guard. It asks about {say(round(comes))} times a day for about {say(round(minutes))} minutes and says before when. Of the {say(shift)} hours, {say(round(cell_))} are for the cell and {say(round(bench))} for the parts of the motors on the bench'
+        return what, shift, days
+
     for c in order:
         L = table(f'{c}/data/parts.csv')
         turned = [n for r in table(f'{c}/build/cut_list.csv') if re.search('turning|bench lathe', r['first_line']) for n in r['parts'].split(' + ')]  # fmt: skip
@@ -431,8 +441,9 @@ def before(P, B, T, G, R, info, held=()):
         # motors that the motor cell makes for this cell
         need = [last_part, 'Frame up'] + ([] if c == 'Motors' else [c + ' motors'])
         if c != 'Motors':
-            k = sum(of_cell[c].values())
-            put(c + ' motors', f'Motor cell makes {say(k)} motors for the cell {c}{asks}', 'assembler', 1, max(2, motor_hours(of_cell[c])[0]), ['First fans', 'Motor parts'], lambda r: r['group'] == 'own motors', days=k * per * 7 / h['days_a_week'] * h['cells_rest'] + glue_days(of_cell[c], glued), book='Motors/README.md')  # fmt: skip
+            what, shift, days = late(c)
+            was = {'Mill': 'Motor parts', 'Lathe': 'Mill motors', 'Gauge': 'Lathe motors'}[c]
+            put(c + ' motors', f'Motor cell makes {say(sum(of_cell[c].values()))} motors for the cell {c}{what}', LATE, crew, shift, ['First fans', was], lambda r: r['group'] == 'own motors', days=days, book='Motors/README.md')  # fmt: skip
         if c == 'Mill':
             put('Spindle', 'Put the own spindle together and run it in a closed steel box: 28,800 rpm for the rotor, then eight hours in steps', 'assembler', 1, h['spindle_h'], [last_part, 'Mill motors'], lambda r: r['group'] == 'cell Mill' and r['item'] == 'spindle shaft', days=2, proof='the first half of trial P20', book='../planning/trials.csv')  # fmt: skip
         if prev['cell']:
@@ -445,18 +456,18 @@ def before(P, B, T, G, R, info, held=()):
         put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, cell_wires(c, ax), [c + ' build'] + ['Cabinet cells'] * there('Electrical/Cells/layout.csv'), lambda r, c=c: r['group'] == 'wiring of the cells' and r['who'] in (c + ' cell', 'all four cells'), book='./Electrical/cells.csv')  # fmt: skip
         put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'] + ['Guard', 'Cabinet power'] * (c == 'Motors') + ['Pallets', 'Spindle'] * (c == 'Mill'), proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
         if c == 'Motors':
-            put('First fans', f'Motor cell makes the {say(sum(fans.values()))} fans of the cells cabinet and of its own cabinet before all other motors. Until they run, the cell works one hour at a time at most and then cools down with its power off: in a room of 22 °C the cells cabinet would reach 39 °C, where the program stops, after about 70 minutes, by calculation. The program sees this cabinet only when the gauge cell is wired. Until then hang a thermometer in it and press "I looked" each day', 'assembler', 1, max(2, motor_hours(fans)[0]), [c + ' proof', 'Printed motor parts'], days=sum(fans.values()) * per * 7 / h['days_a_week'] * h['cells_rest'] + glue_days(fans, glued), proof='a thermometer in each of the two cabinets stays below 38 °C for a day', book='Motors/inputs/cabinet_air.csv')  # fmt: skip
+            # and a day in which the glue of their rotors sets on the bench
+            put('First fans', f'Motor cell makes the {say(sum(fans.values()))} fans of the cells cabinet and of its own cabinet before all other motors. Until they run, the cell works one hour at a time at most and then cools down with its power off: in a room of 22 °C the cells cabinet would reach 39 °C, where the program stops, after about 70 minutes, by calculation. The program sees this cabinet only when the gauge cell is wired. Until then hang a thermometer in it and press "I looked" each day', 'assembler', 1, max(2, motor_hours(fans)[0]), [c + ' proof', 'Printed motor parts'], days=motor_play((tuple(sorted(fans.items())),), h['motor_h'])[0][0] + 1, proof='a thermometer in each of the two cabinets stays below 38 °C for a day', book='Motors/inputs/cabinet_air.csv')  # fmt: skip
         prev['cell'] = c + ' build'
     out_ = sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')
     put('Turned parts', f'Turn the {out_} parts of the line that the lathe cell cannot make, on the bench lathe', 'machinist', 1, out_ * h['turn_min'] / 60, [last_part], lambda r: r['group'] == 'material', proof='every fit measured as drawn', book='Lathe/data/turned.csv')  # fmt: skip
     count = C.Counter(B.motors) + sum(of_cell.values(), C.Counter()) - fans
-    line = C.Counter(B.motors) - fans
     # the mill cell and the lathe cell run only after the first motors are needed, so the workshop makes these parts
     put('Motor parts', f'Make shafts, caps and brake parts for {say(sum(count.values()))} own motors on a used mill and the bench lathe', 'machinist', 2, motor_hours(count)[1], [last_part], lambda r: r['group'] == 'own motors', proof='the first piece of each sheet measured as drawn', book='Motors/made/parts.csv')  # fmt: skip
-    m = sum(line.values())
-    put('Line motors', f'Motor cell makes {say(m)} motors of the line{asks}', 'assembler', 2, motor_hours(line)[0], ['First fans', 'Gauge motors', 'Motor parts'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'] * h['cells_rest'] + glue_days(line, glued), proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
+    what, shift, days = late('Line')
+    put('Line motors', f'Motor cell makes {say(sum(line.values()))} motors of the line{what}', LATE, crew, shift, ['First fans', 'Gauge motors', 'Motor parts'], lambda r: r['group'] == 'own motors', days=days, proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
     cell_h, by_hand, units = lathe_hours(B.own, P)
-    put('Units', f'Lathe cell makes {units} linear units and {len(B.own) - units} ground screws', 'assembler', 1, by_hand, ['Lathe proof'], lambda r: r['group'] == 'own units', days=cell_h / 24 * 7 / h['days_a_week'] * h['cells_rest'], proof='trial P21 on the first unit', book='./Making/own_units.csv')  # fmt: skip
+    put('Units', f'Lathe cell makes {units} linear units and {len(B.own) - units} ground screws', 'assembler', 1, by_hand, ['Lathe proof'], lambda r: r['group'] == 'own units', days=cell_h / 24 * h['cells_rest'], proof='trial P21 on the first unit', book='./Making/own_units.csv')  # fmt: skip
     boards = [r for r in R if r['group'] == 'own boards' and r['how'] == 'board']
     n = sum(r['quantity'] for r in boards)
     put('Boards', f'Test {say(n)} own boards and sensors, build the bench N22', 'electrician', 1, n * h['board_min'] / 60 + h['bench_n22_h'], [], lambda r: r['group'] in ('own boards', 'bench N22'), proof='findings F123 to F135. D4 has run 100 hours beside a bought drive', book='../electronics/README.md')  # fmt: skip
@@ -471,6 +482,8 @@ def before(P, B, T, G, R, info, held=()):
     # list scheduling: longest way first is not needed, the order of the list is the order of the work
     W = Days(None)
     free = {k: [buying.dates() and dt.date.fromisoformat(D['second_order'])] * int(h[k + 's']) for k in ('machinist', 'welder', 'assembler', 'electrician')}  # fmt: skip
+    free[LATE] = []  # assemblers who leave the day shift with the first motors and come back after the last ones
+    pool = lambda t: LATE if t['who'] == LATE and free[LATE] else t['who'].split(',')[0]
     done, out = {}, []
     hand = [free['assembler'][0]] * int(h['trial_people'])  # so many people make trials, however many wait
     kind = {t['trial'] for t in trials}
@@ -480,16 +493,18 @@ def before(P, B, T, G, R, info, held=()):
         for t in left:
             if any(a not in done for a in t['after']):
                 continue
+            if len(free[pool(t)]) < t['people']:
+                continue  # the others are at the motor cell
             trial = t['key'] in kind
             if callable(t['goods']) and any(t['goods'](r) for r in held):
                 continue  # its goods wait for a trial and are not ordered yet
             here, last = t['goods'] or (None, '') if trial else arrival(G, R, t['goods']) if t['goods'] else (None, '')
-            start = here + n_('goods_in_days') if here else free[t['who']][0]
+            start = here + n_('goods_in_days') if here else min(free[pool(t)])
             if trial:
                 start = max(here + dt.timedelta(int(h['trial_goods_in_days'])), min(hand)) if here else min(hand)
             for a in t['after']:
                 start = max(start, W.next(done[a]))
-            P_ = sorted(free[t['who']])[: t['people']]
+            P_ = sorted(free[pool(t)])[: t['people']]
             start = W.add(max([start] + P_), 0)
             key = (start, tasks.index(t))
             if best is None or key < best[0]:
@@ -502,8 +517,11 @@ def before(P, B, T, G, R, info, held=()):
         end = W.add(start, run_)
         done[t['key']] = end
         busy = W.next(W.add(start, t['hours'] / t['people'] / h['hours_a_day']))
-        F_ = sorted(free[t['who']])
-        free[t['who']] = [busy] * t['people'] + F_[t['people'] :]
+        who = pool(t)
+        now, rest = [busy] * t['people'], sorted(free[who])[t['people'] :]
+        free[who] = rest if t['who'] == LATE else now + rest
+        if t['who'] == LATE:
+            free['assembler' if t['key'] == 'Line motors' else LATE] += now
         if t['key'] in kind:
             hand.remove(min(hand))
             hand.append(busy)
