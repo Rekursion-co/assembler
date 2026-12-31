@@ -211,9 +211,9 @@ feeds_N17_scale_puck_3,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57
 feeds_N17_scale_puck_4,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57,13.9,"Seat for a load button, with a slot for its cable.",1
 feeds_N17_scale_guide_pin_1,N17,N17/F5,Scale,"steel, turned",14.0x14.0x28.0,1.33,5.5,"M4 thread below, screwed on through the pan.",1
 feeds_N17_scale_guide_pin_2,N17,N17/F5,Scale,"steel, turned",14.0x14.0x28.0,1.33,5.5,"M4 thread below, screwed on through the pan.",1
-feeds_A-Datum-press_cell_seat_housing,A-Datum-press,,Load cell,"EN AW-6082, milled",28.0x28.0x9.6,4.83,7.5,"Seat for the cell, 7 mm deep, its floor flat to 0.02 mm. The slot lets the cable out.",1
+feeds_A-Datum-press_cell_seat_housing,A-Datum-press,,Load cell,"EN AW-6082, milled",28.0x28.0x9.6,4.56,7.5,"Seat for the force button F1 of 890 N, 7 mm deep, its floor flat to 0.02 mm. The board of F1 leaves through the slot of 18.6 mm. The bought button FX293X-100A-0200-L fits too.",1
 feeds_A-Datum-press_cell_seat_plunger,A-Datum-press,,Load cell,"steel C45, turned",19.6x19.6x5.5,0.93,2.1,"M5 thread for the stud of the nose, 4 mm deep. Turn the upper face last: it lies on the button. Grease the shaft.",1
-feeds_A-Datum-press_cell_seat_cover,A-Datum-press,,Load cell,"steel, bright flat 30x4",28.0x28.0x3.2,2.0,2.5,"Guides the plunger and holds it when the ram goes up. The heads sit 0.2 mm deep, so that a screw M3x16 takes 3.4 mm of thread in the slide.",1
+feeds_A-Datum-press_cell_seat_cover,A-Datum-press,,Load cell,"steel, bright flat 30x4",28.0x28.2x3.2,2.04,2.5,"Guides the plunger and holds it when the ram goes up. The heads sit 0.2 mm deep, so that a screw M2.5x16 takes 3.4 mm of thread in the slide.",1
 feeds_N09_F4_plate,N09,N09/F4,Heater fan,stainless steel 1.5 mm,108.0x88.0x1.6,14.87,15.2,Closes the well from inside. The two middle holes carry the fan: check their distance against the fan that was delivered.,1
 feeds_N09_F4_well,N09,N09/F4,Heater fan,"stainless steel 1 mm, rolled",80.0x80.0x26.0,6.45,166.4,Keeps the insulation out of the well.,1
 feeds_N09_F4_washer_frame,N09,N09/F4,Heater fan,steel 1.5 mm,108.0x88.0x1.5,6.58,14.3,Counter plate on top of the roof.,1
@@ -287,10 +287,8 @@ feeds_N07_scorer_b_bridge,N07,N07/X1,1vacuum scorer,"steel, bright flat",5.6x50.
 feeds_N07_scorer_b_funnel,N07,N07/X1,1vacuum scorer,"PETG, printed",9.4x20.0x9.8,0.78,1.8,"Catches the piece of insulation. Hose 5 mm to the small extractor, over a 24 V valve.",1
 feeds_N19_F8_block,N19,N19/F8,Peel and print cassette,"EN AW-6082, bar",36.0x36.5x8.0,9.93,10.5,"Holds the suction shoe, with the air duct to the back. M5 push fitting through the head plate.",1
 feeds_N19_F8_cheek_left,N19,N19/F8,Peel and print cassette,"steel 2 mm, laser cut",2.0x45.5x39.0,3.42,3.5,,1
-feeds_N19_F8_cheek_right,N19,N19/F8,Peel and print cassette,"steel 2 mm, laser cut",2.0x45.5x39.0,3.21,3.5,,1
 feeds_N19_F8_peel_edge,N19,N19/F8,Peel and print cassette,steel 1.6 mm,32.0x1.6x10.0,0.51,0.5,Edge rounded to 0.5 mm and polished. Glued and screwed to the front of the block.,1
 feeds_N19_F8_roll_pin,N19,N19/F8,Peel and print cassette,"steel, 5h9 rod",40.0x5.0x5.0,0.79,1.0,Pull it out to change the roll.,1
-feeds_N19_F8_drive_roller,N19,N19/F8,Peel and print cassette,steel with 1.5 mm rubber,24.0x9.4x9.4,1.57,2.1,"On the shaft of the small geared motor, journal 4 mm on the left.",1
 feeds_N19_F8_press_roller,N19,N19/F8,Peel and print cassette,"POM, turned",23.0x9.4x9.4,1.6,2.0,Pressed on by a rubber ring at both ends.,1
 feeds_N09_gate_packer_L,N09,N09/Z2,Shutter,steel 1 mm,17.0x1.0x245.0,4.13,4.2,Gives the 25 mm board its play.,1
 feeds_N09_gate_front_L,N09,N09/Z2,Shutter,steel 2 mm,28.0x2.0x245.0,13.59,13.7,Countersunk from the front. Smooth the edge that touches the shutter.,1
@@ -337,7 +335,7 @@ feeds_E-Harness_test_block_block,E-Harness,,test module,POM,15.0x30.0x14.0,5.92,
 feeds_N01_stub_shaft_stub_shaft,N01,,Travel pinion,"steel C45, turned, 20h6",32.0x32.0x99.0,41.7,101.3,"Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6P9, 3.5 deep, for the pinion. The shoulder of 26 mm sits on the inner ring of the bearing. Order from below: pinion with its hub up and its set screw on the key, ring, bearing.",1
 feeds_N01_stub_shaft_distance_ring,N01,,Travel pinion,"steel, turned",26.0x26.0x5.0,1.07,3.4,Between the hub of the pinion and the inner ring of the bearing.,1
 feeds_N01_stub_shaft_bearing_plate,N01,,Travel pinion,"EN AW-6082, plate 16 mm",92.0x53.4x14.0,31.22,68.8,"Bore 42 J7, 12 deep, and the round boss in one clamping. The boss stands in the opening of the truck and centres the plate. Four M5 screws from below into the truck.",1
-feeds_A-Lead_finger_finger,A-Lead-comb,,Electric gripper L,EN 1.4310 spring strip 2 mm,10.0x2.0x33.0,0.62,0.7,Two left and two right for each pair. Drill the two holes after the jaw of the gripper that was delivered.,8
+feeds_A-Lead_finger_finger,A-Lead-comb,,Electric gripper L,EN 1.4310 spring strip 2 mm,10.0x2.0x34.0,0.62,0.7,"All eight are the same. The two countersinks are on the side of the notch and no wider than 5.8, because the holes are 6 apart: use a countersink of carbide. The screws DIN 965 M3 x 6 come with our own gripper A15G, their heads must not stand out.",8
 feeds_belt_clamp_toothed_plate,N17,,Roof servo guide,EN AW-6082,25.0x22.0x6.0,2.97,3.3,"Seven grooves 1.45 wide at 3.00 mm, 0.9 deep: mill them with a 1 mm cutter, or cut the plate from a bar of pulley stock.",14
 feeds_belt_clamp_flat_plate,N17,,Roof servo guide,steel 4 mm,25.0x22.0x4.0,2.13,2.2,,14
 feeds_reducing_bush_bush,N19,,Cascade 0 0,steel tube 5x0.5,5.0x5.0x12.0,0.08,0.3,,2

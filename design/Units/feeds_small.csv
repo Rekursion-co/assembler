@@ -3,6 +3,7 @@ part,quantity
 LED 10 W white on star board,1
 M2.5x14,8
 M2.5x16,8
+M2.5x16 countersunk,3
 M2.5x8,4
 M2x5 countersunk,10
 M3x10,373
@@ -13,13 +14,13 @@ M3x12 countersunk,12
 M3x12 with nut,2
 M3x14,4
 M3x16,2
-M3x16 countersunk,5
+M3x16 countersunk,2
 M3x20,2
 M3x20 with nut,2
 M3x25 countersunk,8
 M3x30,2
 M3x35,3
-M3x6,35
+M3x6,17
 M3x6 countersunk,24
 M3x6 low head,6
 M3x8,119
@@ -123,12 +124,12 @@ drying agent bag 50 g,1
 "flat belt PU 1.2 mm, 22 mm wide, endless 1500 mm, for rollers from 12 mm",1
 "foam seal 1x6 mm, self-adhesive, 1 m",1
 "foam strip 3x26 mm, self-adhesive, 0.2 m",1
-"geared motor N20, 100:1, 12 V",1
 grub screw M3x4,4
 hose fitting M12x1 for 6 mm hose,1
 hose fitting M12x1 for 9 mm hose,1
 insert M3x5.7 for heat,4
 key 6x6x18,1
+label roll motor,1
 lens M12 16 mm,1
 lever M5x45 with ball,2
 lock nut M12x1,2
