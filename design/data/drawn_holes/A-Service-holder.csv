@@ -1,0 +1,11 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+031,A-Service-holder-E029,6,receiver,984.5,2132.5,705.0,y,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+031,A-Service-holder-E029,6,receiver,1015.5,2132.5,729.0,y,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+009,A-Service-holder-E026,2,column,956.25,2178.75,762.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+009,A-Service-holder-E026,2,column,956.25,2232.5,762.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+009,A-Service-holder-E026,2,column,956.25,2286.25,762.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+009,A-Service-holder-E026,2,column,1043.75,2178.75,762.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+009,A-Service-holder-E026,2,column,1043.75,2232.5,762.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+009,A-Service-holder-E026,2,column,1043.75,2286.25,762.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+034,A-Service-holder-E028,4,ram,969.0,2147.5,820.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+034,A-Service-holder-E028,4,ram,1031.0,2163.5,820.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0

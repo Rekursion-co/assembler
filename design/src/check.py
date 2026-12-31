@@ -175,6 +175,8 @@ def machine(m, src, bores, seq, joints, screws, errs):
                 continue
             if sum(h['joint'] == k for h in screws) != int(j['n']):
                 errs.append((m, n, 'screw count ' + k))
+            if j.get('replaced', '') not in ('', 'yes'):
+                continue  # these screws hold a bracket, and the drawn part is not there: undo.py tries their way among the real parts
             for h in screws:
                 if h['joint'] != k:
                     continue
@@ -260,7 +262,10 @@ def motion(m, src, joints, holes, errs):
                 )
             else:
                 drive += 1
-        if j['type'] in CUTS and not H_[j['key']] and not (a['material'] == b['material'] == 'bought'):
+        if j.get('replaced') == 'yes':  # a real drive stands there on its brackets
+            if H_[j['key']]:
+                errs.append((m, j['key'], f"a hole for a joint that is gone: {a['name']} + {b['name']}"))
+        elif j['type'] in CUTS and not H_[j['key']] and not (a['material'] == b['material'] == 'bought'):
             errs.append((m, j['key'], f"{j['type']} with no hole or spigot: {a['name']} + {b['name']}"))
         if (
             j['type'] == 'plain slide'
@@ -454,6 +459,8 @@ def strength(m, joints, errs, src=None, screws=()):
         n = int(j['n'])
         Fv = float(j['clamp_N'])
         load = float(j['design_N'])
+        if m != 'FRAME' and abs(float(j['torque_Nm']) / (0.2 * Fv * d / 1000) - 1) > 0.06:
+            errs.append((m, j['key'], f"{j['torque_Nm']} Nm do not give the clamping force of {Fv:.0f} N"))
         if Fv > 0.6 * 450 * As * 1.001 + 1:
             errs.append((m, j['key'], 'preload above 0.6 of proof'))
         if abs(float(j['torque_Nm'] or 0) / (0.2 * Fv * d / 1000) - 1) > (0.06 if m != 'Frame' else 9):  # the frame has rivet nuts and a table of its own
@@ -930,13 +937,27 @@ def mechanics(axes, mech, stages, mom, ad, errs):
     solids = any((H / 'Stages').glob('*.step'))  # STEP files are not in git, see design/README.md
     if not solids:
         print('no STEP files here: whether each adapter piece has one was not checked')
+    import bodies
+
+    part = {a: b for b, L in bodies.blocks().items() for a in L}
     for r in ad:
         if r['joint'] == 'NO WAY':
             errs.append((r['axis'], r['item'], r['role'] + ' has no bracket'))
         if r['bend_mm'] and float(r['bend_mm']) > 0.1:
             errs.append((r['axis'], r['item'], r['role'] + f" bracket bends {r['bend_mm']} mm"))
-        if r['no'] and (r['solid'] != 'clean' or solids and not list((H / 'Stages').glob(r['no'] + '_*.step'))):
+        whole = part.get(
+            r['no'], r['no']
+        )  # brackets that are milled from one block have one solid, with the number of the part
+        if (
+            whole != r['no']
+            and r['solid'] != f'one part with {whole}'
+            or whole == r['no']
+            and r['no']
+            and r['solid'] != 'clean'
+        ):
             errs.append((r['no'], r['item'], 'adapter piece is not one clean solid'))
+        elif r['no'] and solids and not list((H / 'Stages').glob(whole + '_*.step')):
+            errs.append((r['no'], r['item'], 'adapter piece has no STEP file'))
     return len(mech), len(S), len(ad)
 
 
@@ -1192,6 +1213,11 @@ def main():
             e,
         ),
     )
+    dead = next(q for q in rd(H / 'Machines/L-Issue-rack/joints.csv') if q['replaced'] == 'yes')
+    trial(
+        'hole for a drive that is gone',
+        lambda e: motion('L-Issue-rack', g['L-Issue-rack'], [dead], [dict(joint=dead['key'])], e),
+    )
     trial('motor left off', lambda e: wiring(m2, g[m2], [dict(a, motors='3') for a in ax if a['machine'] == m2], [], e))
     y = copy.deepcopy(s)
     y.pop()
@@ -1199,6 +1225,14 @@ def main():
     z = copy.deepcopy(j)
     [q.update(n='1', clamp_N='50') for q in z if q['type'] == 'screw']
     trial('weak screws', lambda e: strength(m, z, e))
+    soft = min(
+        (q for q in j if q['type'] == 'screw'),
+        key=lambda q: float(q['clamp_N']) / float(q['screw'][1:].split('x')[0]) ** 2,
+    )
+    trial(
+        'torque for steel in a soft thread',
+        lambda e: strength(m, [dict(soft, torque_Nm=float(soft['torque_Nm']) * 1.5)], e),
+    )
     o = copy.deepcopy(sch)
     o[5000]['start_s'] = '0'
     trial('step started early', lambda e: schedule(ops, o, ppl, graph, info, e))
@@ -1246,6 +1280,9 @@ def main():
     b4 = [copy.deepcopy(v) for v in me]
     b4[4] = [r for r in b4[4] if r['item'] != b4[4][0]['item']]
     trial('stage without a bracket', lambda e: mechanics(*b4, e))
+    b5 = [copy.deepcopy(v) for v in me]
+    next(r for r in b5[4] if r['solid'].startswith('one part with')).update(solid='one part with J999')
+    trial('bracket in no block', lambda e: mechanics(*b5, e))
     print('seeded faults caught', caught)
     ok = not errs and not drift and all(caught.values())
     print('PASS' if ok else 'FAIL')

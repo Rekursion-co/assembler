@@ -23,7 +23,7 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | Motor | Replaces | Holding torque, unlucky motor | Pieces |
 |---|---|---|---|
 | M42, M42B with brake | step motors of 42 mm | 0.47 Nm | 217 |
-| M42P, 24 mm long | short step motor of 42 mm, winding station | 0.16 Nm | 17 |
+| M42P, 26.4 mm long | short step motor of 42 mm, winding station | 0.16 Nm | 17 |
 | M57, M57B with brake | step motors of 57 mm | 1.49 Nm | 19 |
 | M60, M60B with brake | servos of 100 and 400 W | 1.42 Nm | 6 |
 | M60F, up to 12,000 rpm | motors inside bought extractors | 0.79 Nm | 4 |
@@ -44,7 +44,8 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 | [M36](made/M36.pdf), [M20](made/M20.pdf), [A15](made/A15.pdf), [A15L](made/A15L.pdf) | Small motors and actuators |
 | [M36P](made/M36P.pdf), [M36A](made/M36A.pdf) | Pump head on the M36: M36P for vacuum, M36A for water, coolant and compressed air |
 | [M20G](made/M20G.pdf) | Worm gear on the M20, 60 rpm and 0.2 Nm. It holds without current |
-| [M36F](made/M36F.pdf), [M36C](made/M36C.pdf) | Fan wheel for the cells, and the fan with grille and filter mat for the door of a cabinet |
+| [M36F](made/M36F.pdf) | Fan wheel for the cells |
+| [M36C](made/M36C.pdf), [M36D](made/M36D.pdf), [V120](made/V120.pdf) | Air of the cabinets. M36C: fan with grille and filter mat for a door. M36D: the same for the narrow cabinet of the mill cell, with its outlet. V120: exhaust filter, without a motor. [cabinet_air.csv](inputs/cabinet_air.csv) says which cabinet has what, where, and how warm it gets |
 | [A15G](made/A15G.pdf) | Gripper with two jaws, 3 mm of stroke each |
 | [M20F](made/M20F.pdf) | M20 with the feed roller of the labels |
 | [M60](made/M60.pdf), [M60B](made/M60B.pdf), [M20A](made/M20A.pdf), [M36B](made/M36B.pdf), [M36H](made/M36H.pdf) | Drawn, but the first line buys the original. [replaces.csv](inputs/replaces.csv) says why |
@@ -66,7 +67,7 @@ What a builder should know first:
 - **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
 - **The actuators A15 cannot be finished yet.** Their drive board is being drawn ([decision of 31 December 2026](../../docs/decisions.md)). Ours do not know their place after a power cut: they drive against their stop once after power on.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
-- **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
+- **Three motors are longer than the bought ones:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27. The cells draw them in their real size. Still to look at: the extractor (M60F) and three places of the M42P in the machines.
 - **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
 
 ## What the simulation shows
@@ -103,8 +104,6 @@ All numbers of our own motors are calculated.
 | Motor with a hollow shaft, 8HY0001-7SK | N08/R5 | 1 | M20A | The placing head needs its angle within 0.2°. Hall sensors beside a hollow shaft do not reach that | A ring with many poles or an optical disc, and a trial that measures the angle |
 | Inlet fan 614NHH, 24 V | oven N09 | 1 | M36B | Ours gives 15 to 17 m³/h through its mat, the oven wants 20 to 40. The motor shuts a third of the hole of 60 mm | A hole of 120 mm and the wheel of 108 |
 | Hot air fan YJ61-16 | oven N09 | 1 | M36H | The circuit P-O1 gives it 230 V. Ours needs 24 V and 2 A, and 230 V would destroy it | A new circuit for this fan |
-| Fan with filter FK5522, 24 V | cells cabinet | 2 | M36C | Not the fan: ours fits, and the door has its holes. But the buying list of the cells does not know own fans yet. US$42 against US$24 and 14 hours of a printer | One change in that list |
-| The same | cabinets of the motor, mill, lathe and gauge cell | 4 | M36C | Nobody has drawn an opening in their lids. The box of the gauge cell is 131 mm high inside and the fan 148, so none fits there | Openings in three lids, and no fan for the gauge cell: its box has 3 W of heat |
 | Step motor 17HS19 | press of the bench N22 | 1 | M42 | US$18.75. The bench is built before the cell has made its first motor | nothing, it can stay |
 | Fan inside the supply RSP-1000-48 | heaters | 1 | none | It sits in a sealed supply | The UHP-1000-48 has no fan and costs US$3 more. It has another shape |
 | Compressor of the fridge | solder paste | 1 | none | sealed cooling circuit of a household fridge, US$100 | nothing |

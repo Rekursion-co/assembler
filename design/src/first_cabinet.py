@@ -352,9 +352,9 @@ def cutouts(T):
     out = []
     add = lambda c, on, x, y, w, h, what, how: out.append(dict(cabinet=c, on=on, x=say(x), y=say(y), width=say(w), height=say(h), what=what, how=how))  # fmt: skip
 
-    def screws(c, fan, x, y):
+    def screws(c, name, x, y, own='fan M36C'):
         for i, (a, b) in enumerate(cabinets.fan_holes(x, y), 1):
-            add(c, 'door', a, b, cabinets.FAN_HOLE, cabinets.FAN_HOLE, f'{fan} hole {i}', f'round, screw M4 x 12 of our own fan M36C. The four stand on a square of {cabinets.FAN_SQUARE} round the middle of the opening')  # fmt: skip
+            add(c, 'door', a, b, cabinets.FAN_HOLE, cabinets.FAN_HOLE, f'{name} hole {i}', f'round, screw M4 x 12 of our own {own}. The four stand on a square of {cabinets.FAN_SQUARE} round the middle of the opening')  # fmt: skip
 
     for r in T['layout']:
         if r['on'] != 'door':
@@ -365,13 +365,12 @@ def cutouts(T):
         else:
             q = FAN_CUT if r['kind'] == 'filter fan' else OUT_CUT
             add(r['cabinet'], 'door', x, y, q, q, r['device'], 'square, corners at most 3 mm round, paint the edge')
-            if r['kind'] == 'filter fan':
-                screws(r['cabinet'], r['device'], x, y)
-    for i, x in cabinets.FAN_AT:  # the same door as D1 and D2, without outlets: nobody has ordered them
+            screws(r['cabinet'], r['device'], x, y, 'fan M36C' if r['kind'] == 'filter fan' else 'exhaust filter V120')
+    for i, x in cabinets.FAN_AT:  # the same door as D1 and D2
         w, h = cabinets.SIZE['filter fan'][:2]
-        x, y = x + w / 2, cabinets.FAN_Y + h / 2
-        add(CELLS, 'door', x, y, FAN_CUT, FAN_CUT, f'{CELLS} fan {i}', 'square, corners at most 3 mm round, paint the edge')
-        screws(CELLS, f'{CELLS} fan {i}', x, y)
+        for what, y, q, own in (('fan', cabinets.FAN_Y, FAN_CUT, 'fan M36C'), ('outlet', cabinets.OUT_Y, OUT_CUT, 'exhaust filter V120')):
+            add(CELLS, 'door', x + w / 2, y + h / 2, q, q, f'{CELLS} {what} {i}', 'square, corners at most 3 mm round, paint the edge')
+            screws(CELLS, f'{CELLS} {what} {i}', x + w / 2, y + h / 2, own)
     G = glands(T)
     for c in CABS:
         for i, x in enumerate((130, 290)):
@@ -807,7 +806,7 @@ def door_sheet(book, T, c):
     k, X, Y = 0.2, 15, 28
     q.box(X, Y, DOOR[0] * k, DOOR[1] * k, 1)
     q.text(X, Y - 5, f'Door {DOOR[0]} x {DOOR[1]}. The plate stands {EDGE} mm behind each edge.', 6)
-    q.text(X, Y - 9, f'Round each fan four holes Ø{cabinets.FAN_HOLE:g} on a square of {cabinets.FAN_SQUARE}, middle as the opening: screws M4 x 12 of our own fan M36C.', 6)  # fmt: skip
+    q.text(X, Y - 9, f'Round each opening four holes Ø{cabinets.FAN_HOLE:g} on a square of {cabinets.FAN_SQUARE}, same middle: screws M4 x 12 of our own fan M36C below and of our exhaust filter V120 above.', 6)  # fmt: skip
     for r in T['cutouts']:
         if r['cabinet'] != c or r['on'] != 'door':
             continue

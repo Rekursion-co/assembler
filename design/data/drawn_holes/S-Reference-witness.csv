@@ -1,0 +1,13 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,S-Reference-witness-E001,1,Bed,815.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,815.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,889.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,889.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,963.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,963.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1037.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1037.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1111.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1111.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1185.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1185.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0

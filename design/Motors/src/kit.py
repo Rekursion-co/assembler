@@ -27,7 +27,16 @@ def table(path):
 FRONT = {r['motor']: r for r in table('made/front.csv')}
 PUMP = [(v, w) for v in (-15.5, 15.5) for w in (-25.5, -5.5)]  # the four threads M4 below our own pump, src/ownheads.py
 SHAFT = 20.0  # mm that a stage takes of the shaft of its motor, a longer one meets the ball screw in the coupling
+AIR = {r['cabinet']: r for r in table('inputs/cabinet_air.csv')}  # which cabinet has which fan of our own, and where
+# openings for our own fans and exhaust filters: half the opening, places of the four holes. src/ownheads.py has them, src/headfit.py compares
+OPENING = {'M36C': (62, 62, 66, 66), 'V120': (62.5, 62.5, 66, 66), 'M36D': (44, 73, 40, 92), 'M36D wall fan': (44, 55, 44, 78), 'M36D wall outlet': (44, 70, 44, 78)}
 BOARD = 17.0, 7.0  # half width of the drive board on the back of an M36, and how deep it is with the air below it
+
+
+def cabinet_air(cabinet):
+    """Which own fan and filter a cabinet has and where: [(kind, x, y)], first the fan, seen from outside, from the lower left corner of its door or lid."""
+    r = AIR[cabinet]
+    return [(r[k] or r['fan'], float(r[f'{k}_x']), float(r[f'{k}_y'])) for k in ('fan', 'filter')]
 
 
 def corners(kind):
@@ -305,6 +314,15 @@ class Cell:
         S += [p.rod('u', v, w, 2.75, 47.5, 51) for v in (-16.5, 16.5) for w in (-27, 6)] + [p.rod('u', v, w, 6, -23, -20) for v, w in PUMP]
         S += [p.rod('w', 40.9, 4, 4.5, 9.5, 34.5)] + ([p.rod('w', 40.9, -2, 4.5, -55.5, -30.5)] if inlet else [])
         return self.buy(name, group, S, 'M36A', note=note), p
+
+    def opening(self, part, kind, axis, mid, start, thick, hole=2.25):
+        """Opening and four holes in a sheet for one of our own fans or filters. mid: its middle in the two other directions. start: a face of the sheet, thick: how thick it is, with its sign."""
+        u, w, x, y = OPENING[kind]
+        a, b = mid
+        q, ends = self.names[part], sorted((start - thick, start + 2 * thick))
+        q['cut'].append(box(*ends, a - u, a + u, b - w, b + w) if axis == 'x' else box(a - u, a + u, *ends, b - w, b + w))
+        q['cut'] += [rod(axis, a + i, b + j, hole, *ends) for i in (-x, x) for j in (-y, y)]
+        q['kg'] -= 4 * u * w * abs(thick) * DENSITY[q['material']] * 1e-6
 
     def pump_screws(self, pump, place, under, long, thick, sink=0.0):
         """Four M4 from below through the part under a pump and its rubber washers. thick: of that part. The brass inserts in the pump are 8 deep."""

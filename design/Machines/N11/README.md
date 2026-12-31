@@ -1,13 +1,14 @@
 # N11: Build32 detail
 
-Digital detail is complete: 30 items (18 made, 9 bought), 21 screwed joints, lowest screw safety factor 2.69, 30 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
+Digital detail is complete: 30 items (18 made, 9 bought), 16 screwed joints, lowest screw safety factor 2.69, 30 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
-[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · **[To assemble it, follow this list](../../FirstLine/Assembly/N11.csv)** · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
+[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
 ## Decisions
 
 - Z slide body 1 + Z slide body 2: one purchased item
 - Z slide body 1 + Z slide body 3: one purchased item
+- 17 joints belong to drawn drives. Real drives on brackets have taken their place. They have a mark in the lists, their holes are not drilled and their screws are not bought.
 - 14 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
 - 5 joints between touching parts of the same material become single machined pieces.
 

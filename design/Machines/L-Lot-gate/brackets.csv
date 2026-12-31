@@ -1,20 +1,24 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,screw on,unit of Servo linear guide,J248,2 x M5x12,4.8,from below,"(1050.0, 2232.0, 782.5) (1080.0, 2232.0, 782.5)",threads of the bought part
-2,screws of the machine parts,Column 70 -285,Top rail 70,,,,,see joints.csv and screws.csv
-3,screw on,J246,carriage of Servo linear guide,"1 x M5x16 with washers 1 mm, 1 x M5x12",4.8,from below,"(1050.0, 2330.0, 738.0) (1080.0, 2330.0, 738.0)",threads of the bought part
-4,screw on,unit of Servo linear guide,J247,2 x M5x10,4.8,from below,"(1050.0, 2132.0, 782.5) (1080.0, 2132.0, 782.5)",threads of the bought part
-5,screw on,J247,Top rail 70,4 x M3x12,1.0,from the right (towards -x),"(1090.0, 2162.9, 711.4) (1090.0, 2179.9, 728.4) (1090.0, 2179.9, 711.4) (1090.0, 2162.9, 723.4)",
-6,screw on,J247,J248,2 x M3x12,1.0,from the front (towards +y),"(1042.4, 2195.5, 786.4) (1091.4, 2195.5, 786.4)",
-7,screws of the machine parts,Sole plate,Foot,,,,,see joints.csv and screws.csv
-8,screws of the machine parts,Sole plate,Land 20 Strain bridge -112 -390,,,,,see joints.csv and screws.csv
-9,screws of the machine parts,Sole plate,Land 22 Strain bridge 111 -390,,,,,see joints.csv and screws.csv
-10,screws of the machine parts,Sole plate,Land 21 Strain bridge 111 -520,,,,,see joints.csv and screws.csv
-11,screws of the machine parts,Sole plate,Land 19 Strain bridge -112 -520,,,,,see joints.csv and screws.csv
-12,screws of the machine parts,Column -90 45,Top rail -90,,,,,see joints.csv and screws.csv
-13,screws of the machine parts,Guide support,Top rail 70,,,,,see joints.csv and screws.csv
-14,screws of the machine parts,Column 70 45,Top rail 70,,,,,see joints.csv and screws.csv
-15,screws of the machine parts,Tie,Guide support,,,,,see joints.csv and screws.csv
-16,screws of the machine parts,Column -90 -285,Top rail -90,,,,,see joints.csv and screws.csv
-17,screws of the machine parts,Tie,Top rail 70,,,,,see joints.csv and screws.csv
-18,screws of the machine parts,Camera bracket,Scanner boom,,,,,see joints.csv and screws.csv
-19,screws of the machine parts,Reader,Camera bracket,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,screw on,Sole plate,Foot,24 x M4x10,1.9,from above,"hand key for 4 of 24, screwdriver for the rest","(895.0, 2155.0, 468.0) (895.0, 2233.0, 468.0) (895.0, 2311.0, 468.0) (895.0, 2389.0, 468.0) (895.0, 2467.0, 468.0) (895.0, 2545.0, 468.0) (965.0, 2155.0, 468.0) (965.0, 2233.0, 468.0) (965.0, 2311.0, 468.0) (965.0, 2389.0, 468.0) (965.0, 2467.0, 468.0) (965.0, 2545.0, 468.0) (1035.0, 2155.0, 468.0) (1035.0, 2233.0, 468.0) (1035.0, 2311.0, 468.0) (1035.0, 2389.0, 468.0) (1035.0, 2467.0, 468.0) (1035.0, 2545.0, 468.0) (1105.0, 2155.0, 468.0) (1105.0, 2233.0, 468.0) (1105.0, 2311.0, 468.0) (1105.0, 2389.0, 468.0) (1105.0, 2467.0, 468.0) (1105.0, 2545.0, 468.0)","parts of the machine: joints.csv, screws.csv"
+2,screw on,J247,J248,2 x M3x12,1.0,from the front (towards +y),screwdriver,"(1042.4, 2195.5, 786.4) (1091.4, 2195.5, 786.4)",
+3,screw on,Tie,Top rail 70,2 x M2.5x12,0.46,from the right (towards -x),screwdriver,"(1090.0, 2503.725, 711.0) (1090.0, 2526.275, 711.0)","parts of the machine: joints.csv, screws.csv"
+4,screw on,J246,carriage of Servo linear guide,"1 x M5x16 with washers 1 mm, 1 x M5x12",4.8,from below,screwdriver,"(1050.0, 2330.0, 738.0) (1080.0, 2330.0, 738.0)",threads of the bought part
+5,screw on,unit of Servo linear guide,J248,2 x M5x12,4.8,from below,screwdriver,"(1050.0, 2232.0, 782.5) (1080.0, 2232.0, 782.5)",threads of the bought part
+6,screw on,Column 70 -285,Top rail 70,2 x M4x20,1.9,from above,screwdriver,"(1080.0, 2170.0, 732.0) (1080.0, 2190.0, 732.0)","parts of the machine: joints.csv, screws.csv"
+7,screw on,Column 70 45,Top rail 70,1 x M4x20,1.9,from above,screwdriver,"(1080.0, 2510.0, 732.0)","parts of the machine: joints.csv, screws.csv"
+8,screw on,Foot,Receipt controller,6 x M4x10,1.9,from above,screwdriver,"(947.0, 2245.0, 533.0) (947.0, 2310.0, 533.0) (947.0, 2375.0, 533.0) (1001.0, 2245.0, 533.0) (1001.0, 2310.0, 533.0) (1001.0, 2375.0, 533.0)","parts of the machine: joints.csv, screws.csv"
+9,screw on,unit of Servo linear guide,J247,2 x M5x10,4.8,from below,screwdriver,"(1050.0, 2132.0, 782.5) (1080.0, 2132.0, 782.5)",threads of the bought part
+10,screw on,J247,Top rail 70,4 x M3x12,1.0,from the right (towards -x),screwdriver,"(1090.0, 2162.9, 711.4) (1090.0, 2179.9, 728.4) (1090.0, 2179.9, 711.4) (1090.0, 2162.9, 723.4)",
+11,screw on,Sole plate,Land 20 Strain bridge -112 -390,1 x M4x12,1.9,from below,screwdriver,"(888.5, 2069.0, 450.0)","parts of the machine: joints.csv, screws.csv"
+12,screw on,Sole plate,Land 22 Strain bridge 111 -390,1 x M4x12,1.9,from below,screwdriver,"(1111.5, 2069.0, 450.0)","parts of the machine: joints.csv, screws.csv"
+13,screw on,Sole plate,Land 21 Strain bridge 111 -520,1 x M4x12,1.9,from below,screwdriver,"(1111.5, 1939.0, 450.0)","parts of the machine: joints.csv, screws.csv"
+14,screw on,Sole plate,Land 19 Strain bridge -112 -520,1 x M4x12,1.9,from below,screwdriver,"(888.5, 1939.0, 450.0)","parts of the machine: joints.csv, screws.csv"
+15,screw on,Column -90 45,Top rail -90,2 x M4x20,1.9,from above,screwdriver,"(920.0, 2500.0, 732.0) (920.0, 2520.0, 732.0)","parts of the machine: joints.csv, screws.csv"
+16,screw on,Guide support,Top rail 70,2 x M2.5x12,0.46,from the right (towards -x),screwdriver,"(1090.0, 2243.725, 711.0) (1090.0, 2406.275, 711.0)","parts of the machine: joints.csv, screws.csv"
+17,screw on,J246,Scanner boom,2 x M4x10,1.4,from above,screwdriver,"(979.0, 2365.0, 750.0) (1021.0, 2425.0, 750.0)","parts of the machine: joints.csv, screws.csv"
+18,screw on,Tie,Guide support,2 x M2.5x12,0.46,from the back (towards -y),screwdriver,"(992.475, 2540.0, 711.0) (1042.525, 2540.0, 711.0)","parts of the machine: joints.csv, screws.csv"
+19,screw on,Column -90 -285,Top rail -90,2 x M4x20,1.9,from above,screwdriver,"(920.0, 2170.0, 732.0) (920.0, 2190.0, 732.0)","parts of the machine: joints.csv, screws.csv"
+20,screw on,Camera bracket,Scanner boom,2 x M4x12,1.9,from above,screwdriver,"(980.0, 2170.0, 750.0) (980.0, 2192.0, 750.0)","parts of the machine: joints.csv, screws.csv"
+21,screw on,Reader,Camera bracket,2 x M4x10,1.4,from above,screwdriver,"(941.0, 2171.0, 744.0) (959.0, 2191.0, 744.0)","parts of the machine: joints.csv, screws.csv"
+22,screw on,Lens,Reader,1 x M4x8,1.4,from below,screwdriver,"(950.0, 2181.0, 709.0)","parts of the machine: joints.csv, screws.csv"
+23,screw on,Lens,Light,2 x M2.5x8,0.46,from the left (towards +x),screwdriver,"(935.0, 2173.45, 711.5) (935.0, 2188.55, 711.5)","parts of the machine: joints.csv, screws.csv"

@@ -140,7 +140,7 @@ def check(X):
                     say(k, f'{n} has no sheet, or not on page {r["page"] or "?"}')
                 elif r['material'] not in s['text'] and r['material'].split(',')[0] not in s['text']:
                     say(k, f'{n}: the sheet has another material than the list')
-                elif f"{r['pieces']} for each motor" not in s['text']:
+                elif f"{r['pieces']} for each {'filter' if k in headfit.PLAIN else 'motor'}" not in s['text']:
                     say(k, f'{n}: the sheet has another number of pieces than the list')
                 if not (r['stock'] and r['first'] and r['later'] and f(r['usd_each'])):
                     say(k, f'{n}: metal, machine or price is missing')
@@ -153,7 +153,7 @@ def check(X):
             say(r['motor'], f"{r['part']} runs into {r['clash']}")
     # 2 sizes fit together
     for k in P:
-        if k in headfit.BASE:  # a finished motor with something on it
+        if k in headfit.BASE or k in headfit.PLAIN:  # a finished motor with something on it, or no motor at all
             continue
         c, m = CORE(k), {a: f(b) for a, b in X['magnetic'][CORE(k)].items() if re.fullmatch(r'[\d.]+', b or '')}
         cell = lambda n: X['cell'][c, n]

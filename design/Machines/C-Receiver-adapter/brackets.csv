@@ -1,34 +1,36 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,screws of the machine parts,datum,socket1,,,,,see joints.csv and screws.csv
-2,screws of the machine parts,datum,socket0,,,,,see joints.csv and screws.csv
-3,screw on,magnetic runner-1 with J076,carriage of linear motor-1,2 x M5x20,4.8,from above,"(928.4, 2248.0, 558.55) (928.4, 2278.0, 558.55)",threads of the bought part
-4,screw on,unit of linear motor-1,J077,"1 x M5x12, 1 x M5x10",4.8,from above,"(928.4, 2063.0, 514.05) (958.4, 2063.0, 514.05)",threads of the bought part
-5,screw on,unit of linear motor-1,J078,"1 x M5x12, 1 x M5x10",4.8,from above,"(928.4, 2263.0, 514.05) (958.4, 2263.0, 514.05)",threads of the bought part
-6,screw on,J077,J078,2 x M5x16,4.8,from below,"(926.9, 2258.5, 478.0) (933.9, 2242.5, 478.0)",
-7,screw on,magnetic runner1 with J079,carriage of linear motor1,2 x M5x20,4.8,from above,"(1069.0, 2278.0, 558.55) (1069.0, 2308.0, 558.55)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Receiver-adapter/Y1"
-8,screw on,unit of linear motor1,J080,"1 x M5x10, 1 x M5x12",4.8,from above,"(1039.0, 2093.0, 514.05) (1069.0, 2093.0, 514.05)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Receiver-adapter/Y1"
-9,screw on,unit of linear motor1,J081,"1 x M5x10, 1 x M5x12",4.8,from above,"(1039.0, 2293.0, 514.05) (1069.0, 2293.0, 514.05)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Receiver-adapter/Y1"
-10,fix the first rail,linear motor1,linear motor-1,,,,,pair C-Receiver-adapter/Y1: only linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
-11,run the travel,linear motor1,linear motor-1,,,,,"pair C-Receiver-adapter/Y1: drives without power, a lift held from below. linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. linear motor1 finds its own place"
-12,tighten the second rail,linear motor1,linear motor-1,,,,,"pair C-Receiver-adapter/Y1: stop the driven part at each screw place of linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-13,shim,linear motor1,linear motor-1,,,,,"pair C-Receiver-adapter/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of linear motor-1"
-14,glue,linear motor1,linear motor-1,,,,,"pair C-Receiver-adapter/Y1: last of all: a bead of toughened epoxy along the edges of linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-15,screw on,J080,J081,4 x M4x12,2.4,from below,"(1065.0, 2272.0, 478.0) (1074.0, 2296.0, 478.0) (1065.0, 2296.0, 478.0) (1074.0, 2272.0, 478.0)",
-16,screw on,J082,carriage of linear forcer,"2 x M3x10, 2 x M3x12",1.0,from the right (towards -x),"(993.4, 2230.5, 696.0) (993.4, 2245.5, 696.0) (993.4, 2230.5, 706.0) (993.4, 2245.5, 706.0)",threads of the bought part
-17,screw on,J082,crosshead,3 x M5x16,4.8,from below,"(997.9, 2267.5, 730.0) (1026.9, 2252.5, 730.0) (1026.9, 2267.5, 730.0)",
-18,screw on,tower-1,nut of linear forcer,2 x M4x16,2.4,from the back (towards -y),"(888.0, 2243.0, 591.0) (892.0, 2243.0, 599.0)",
-19,screw on,J083,rail of linear forcer,"2 x M4x16, 2 x M4x12",2.4,from the left (towards +x),"(975.4, 2232.0, 686.55) (975.4, 2244.0, 713.55) (975.4, 2232.0, 713.55) (975.4, 2244.0, 686.55)",
-20,screw on,J083,ram,3 x M5x16,4.8,from above,"(941.9, 2243.5, 671.0) (980.9, 2257.5, 671.0) (941.9, 2257.5, 671.0)",
-21,screw on,J084,fixed block of linear forcer,3 x M3x12,1.0,from the right (towards -x),"(896.0, 2217.9, 646.9) (896.0, 2236.9, 632.9) (896.0, 2217.9, 632.9)",
-22,screw on,J084,ram,2 x M5x20,4.8,from the front (towards +y),"(940.5, 2239.0, 656.5) (947.5, 2239.0, 665.5)",
-23,screws of the machine parts,Sole plate,foot,,,,,see joints.csv and screws.csv
-24,screws of the machine parts,magnetic runner-1,cassette,,,,,see joints.csv and screws.csv
-25,screws of the machine parts,tower-1,crosshead,,,,,see joints.csv and screws.csv
-26,screws of the machine parts,tower1,crosshead,,,,,see joints.csv and screws.csv
-27,screws of the machine parts,vertical guide-1,crosshead,,,,,see joints.csv and screws.csv
-28,screws of the machine parts,vertical guide1,crosshead,,,,,see joints.csv and screws.csv
-29,screws of the machine parts,magnetic runner1,cassette,,,,,see joints.csv and screws.csv
-30,screws of the machine parts,cassette,datum,,,,,see joints.csv and screws.csv
-31,screws of the machine parts,reader,tower-1,,,,,see joints.csv and screws.csv
-32,screws of the machine parts,Contact board 0,socket0,,,,,see joints.csv and screws.csv
-33,screws of the machine parts,Contact board 1,socket1,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,screw on,Sole plate,foot,16 x M4x12,1.9,from above,"hand key for 2 of 16, screwdriver for the rest","(865.0, 2110.0, 470.0) (865.0, 2196.667, 470.0) (865.0, 2283.333, 470.0) (865.0, 2370.0, 470.0) (955.0, 2110.0, 470.0) (955.0, 2196.667, 470.0) (955.0, 2283.333, 470.0) (955.0, 2370.0, 470.0) (1045.0, 2110.0, 470.0) (1045.0, 2196.667, 470.0) (1045.0, 2283.333, 470.0) (1045.0, 2370.0, 470.0) (1135.0, 2110.0, 470.0) (1135.0, 2196.667, 470.0) (1135.0, 2283.333, 470.0) (1135.0, 2370.0, 470.0)","parts of the machine: joints.csv, screws.csv"
+2,screw on,J080,J081,4 x M4x12,2.4,from below,screwdriver,"(1065.0, 2272.0, 478.0) (1074.0, 2296.0, 478.0) (1065.0, 2296.0, 478.0) (1074.0, 2272.0, 478.0)",
+3,screw on,foot,J080,6 x M4x10,1.8,from above,screwdriver,"(1067.0, 2110.0, 475.0) (1067.0, 2186.667, 475.0) (1067.0, 2340.0, 475.0) (1079.0, 2110.0, 475.0) (1079.0, 2186.667, 475.0) (1079.0, 2340.0, 475.0)","parts of the machine: joints.csv, screws.csv"
+4,screw on,unit of linear motor1,J081,"1 x M5x10, 1 x M5x12",4.8,from above,"hand key for 1 of 2, screwdriver for the rest","(1039.0, 2293.0, 514.05) (1069.0, 2293.0, 514.05)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Receiver-adapter/Y1"
+5,screw on,J077,J078,4 x M4x12,2.4,from below,screwdriver,"(923.4, 2242.0, 478.0) (934.4, 2266.0, 478.0) (923.4, 2266.0, 478.0) (934.4, 2242.0, 478.0)",
+6,screw on,foot,J077,6 x M4x10,1.8,from above,screwdriver,"(921.0, 2110.0, 475.0) (921.0, 2186.667, 475.0) (921.0, 2340.0, 475.0) (933.0, 2110.0, 475.0) (933.0, 2186.667, 475.0) (933.0, 2340.0, 475.0)","parts of the machine: joints.csv, screws.csv"
+7,screw on,unit of linear motor-1,J078,"1 x M5x12, 1 x M5x10",4.8,from above,"hand key for 1 of 2, screwdriver for the rest","(928.4, 2263.0, 514.05) (958.4, 2263.0, 514.05)",threads of the bought part
+8,screw on,J082,crosshead,3 x M5x16,4.8,from below,screwdriver,"(997.9, 2267.5, 730.0) (1026.9, 2252.5, 730.0) (1026.9, 2267.5, 730.0)",
+9,screw on,J083,ram,3 x M5x16,4.8,from above,screwdriver,"(941.9, 2243.5, 671.0) (980.9, 2257.5, 671.0) (941.9, 2257.5, 671.0)",
+10,screw on,J084,fixed block of linear forcer,3 x M3x12,1.0,from the right (towards -x),screwdriver,"(896.0, 2217.9, 646.9) (896.0, 2236.9, 632.9) (896.0, 2217.9, 632.9)",
+11,screw on,magnetic runner-1 with J076,carriage of linear motor-1,2 x M5x20,4.8,from above,screwdriver,"(928.4, 2248.0, 558.55) (928.4, 2278.0, 558.55)",threads of the bought part
+12,screw on,magnetic runner1 with J079,carriage of linear motor1,2 x M5x20,4.8,from above,screwdriver,"(1069.0, 2278.0, 558.55) (1069.0, 2308.0, 558.55)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Receiver-adapter/Y1"
+13,screw on,J082,carriage of linear forcer,"2 x M3x10, 2 x M3x12",1.0,from the right (towards -x),screwdriver,"(993.4, 2230.5, 696.0) (993.4, 2245.5, 696.0) (993.4, 2230.5, 706.0) (993.4, 2245.5, 706.0)",threads of the bought part
+14,screw on,J083,rail of linear forcer,"2 x M4x16, 2 x M4x12",2.4,from the left (towards +x),screwdriver,"(975.4, 2232.0, 686.55) (975.4, 2244.0, 713.55) (975.4, 2232.0, 713.55) (975.4, 2244.0, 686.55)",
+15,screw on,datum,socket1,2 x M3x10,0.26,from above,screwdriver,"(955.75, 2292.75, 600.0) (1044.25, 2303.25, 600.0)","parts of the machine: joints.csv, screws.csv"
+16,screw on,datum,socket0,2 x M3x10,0.26,from above,screwdriver,"(955.75, 2252.75, 600.0) (1044.25, 2263.25, 600.0)","parts of the machine: joints.csv, screws.csv"
+17,screw on,unit of linear motor-1,J077,"1 x M5x12, 1 x M5x10",4.8,from above,screwdriver,"(928.4, 2063.0, 514.05) (958.4, 2063.0, 514.05)",threads of the bought part
+18,screw on,unit of linear motor1,J080,"1 x M5x10, 1 x M5x12",4.8,from above,screwdriver,"(1039.0, 2093.0, 514.05) (1069.0, 2093.0, 514.05)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Receiver-adapter/Y1"
+19,fix the first rail,linear motor1,linear motor-1,,,,,,pair C-Receiver-adapter/Y1: only linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+20,run the travel,linear motor1,linear motor-1,,,,,,"pair C-Receiver-adapter/Y1: drives without power, a lift held from below. linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. linear motor1 finds its own place"
+21,tighten the second rail,linear motor1,linear motor-1,,,,,,"pair C-Receiver-adapter/Y1: stop the driven part at each screw place of linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+22,shim,linear motor1,linear motor-1,,,,,,"pair C-Receiver-adapter/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of linear motor-1"
+23,glue,linear motor1,linear motor-1,,,,,,"pair C-Receiver-adapter/Y1: last of all: a bead of toughened epoxy along the edges of linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+24,screw on,tower-1,nut of linear forcer,2 x M4x16,2.4,from the back (towards -y),screwdriver,"(888.0, 2243.0, 591.0) (892.0, 2243.0, 599.0)",
+25,screw on,J084,ram,2 x M5x20,4.8,from the front (towards +y),screwdriver,"(940.5, 2239.0, 656.5) (947.5, 2239.0, 665.5)",
+26,screw on,magnetic runner-1,cassette,4 x M3x10,0.33,from above,screwdriver,"(920.75, 2227.75, 586.0) (920.75, 2326.25, 586.0) (933.25, 2227.75, 586.0) (933.25, 2326.25, 586.0)","parts of the machine: joints.csv, screws.csv"
+27,screw on,tower-1,crosshead,2 x M4x16,1.9,from above,screwdriver,"(886.0, 2253.0, 744.0) (904.0, 2303.0, 744.0)","parts of the machine: joints.csv, screws.csv"
+28,screw on,tower1,crosshead,2 x M4x16,1.9,from above,screwdriver,"(1096.0, 2253.0, 744.0) (1114.0, 2303.0, 744.0)","parts of the machine: joints.csv, screws.csv"
+29,screw on,vertical guide-1,crosshead,2 x M4x16,1.9,from above,screwdriver,"(950.0, 2268.0, 744.0) (950.0, 2288.0, 744.0)","parts of the machine: joints.csv, screws.csv"
+30,screw on,vertical guide1,crosshead,2 x M4x16,1.9,from above,screwdriver,"(1050.0, 2268.0, 744.0) (1050.0, 2288.0, 744.0)","parts of the machine: joints.csv, screws.csv"
+31,screw on,magnetic runner1,cassette,2 x M4x10,0.79,from above,screwdriver,"(1073.0, 2229.0, 586.0) (1073.0, 2325.0, 586.0)","parts of the machine: joints.csv, screws.csv"
+32,screw on,cassette,datum,6 x M4x16,0.79,from above,screwdriver,"(948.0, 2241.0, 592.0) (948.0, 2315.0, 592.0) (1000.0, 2241.0, 592.0) (1000.0, 2315.0, 592.0) (1052.0, 2241.0, 592.0) (1052.0, 2315.0, 592.0)","parts of the machine: joints.csv, screws.csv"
+33,screw on,reader,tower-1,2 x M4x16,1.4,from the left (towards +x),screwdriver,"(881.0, 2248.0, 618.0) (881.0, 2266.0, 638.0)","parts of the machine: joints.csv, screws.csv"
+34,screw on,Contact board 0,socket0,2 x M3x8,0.33,from above,screwdriver,"(970.93, 2258.0, 601.0) (1009.18, 2258.0, 601.0)","parts of the machine: joints.csv, screws.csv"
+35,screw on,Contact board 1,socket1,2 x M3x8,0.33,from above,screwdriver,"(961.75, 2298.0, 601.0) (1038.25, 2298.0, 601.0)","parts of the machine: joints.csv, screws.csv"

@@ -7,6 +7,9 @@ python tools/preflight.py --no-checks   for GitHub, where the jobs standard and 
 
 One-time set-up:  git config core.hooksPath .githooks
 It needs Rust, https://rustup.rs. The checks in verify/ are written in it.
+
+Some computers do not start a program that nobody knows yet, and a program that was just built is one. We do not go round such a rule.
+Then the steps that need the program say LATER, the Python checks run without it, and GitHub runs the rest for the pull request.
 """
 
 import argparse
@@ -55,6 +58,10 @@ TEXT = {
 PRIVATE = (
     ROOT / '.private_words'
 )  # optional and never committed: one word per line that must not appear in the repository
+REFUSED = re.compile(r'could not execute process.*?os error (?:4551|1260)\)', re.S)  # rules of Windows about programs
+LATER = []  # steps that this computer was not allowed to run
+ALONE = 'realtime', 'realpath', 'cellstart'  # must have the computer for themselves, as in verify/src/runner.rs
+SLOW = 'cellseams_bad', 'celllists_bad', 'longbed', 'cellbridge_bad', 'celllists'  # begin first
 GENERATED = [
     'design/data',
     'design/Control',
@@ -240,9 +247,49 @@ def cargo(*args):
         p = subprocess.run(
             [str(at), *args], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace'
         )
+        if p.returncode and REFUSED.search(p.stderr) and 'GITHUB_ACTIONS' not in os.environ:
+            return None
         return [] if p.returncode == 0 else (p.stdout + p.stderr).splitlines()[-60:]
 
     return run
+
+
+def python_checks(tiers):
+    """The checks of evals/registry.csv that need no Rust, against the accepted state, for a computer that may not start verify."""
+    rows = lambda f: list(csv.DictReader(open(ROOT / f, encoding='utf-8', newline='')))  # noqa: E731
+    known = {r['id']: r['status'] for r in rows('evals/baseline.csv')}
+    todo = [r for r in rows('evals/registry.csv') if r['tier'] in tiers and r['needs'] == 'python']
+    todo.append(dict(id='stages', command='src/stagecheck.py'))  # the older reader of the same collisions, in Python
+    todo.sort(key=lambda r: r['id'] not in SLOW)
+    built = pathlib.Path(os.environ.get('CARGO_TARGET_DIR', ROOT / 'target')) / 'release'
+    lib = next((p for p in (built / x for x in ('factory.dll', 'libfactory.so', 'libfactory.dylib')) if p.exists()), '')
+    env = {'FACTORY_LIB': str(lib)} | os.environ | {'OPENBLAS_NUM_THREADS': '1', 'PYTHONIOENCODING': 'utf-8'}
+
+    def one(r):
+        p = subprocess.run(
+            [sys.executable, '-B', *r['command'].split()],
+            cwd=ROOT / 'design',
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='replace',
+            env=env,
+        )
+        if p.returncode == 0 or known.get(r['id'], 'PASS') != 'PASS':
+            return []
+        end = (p.stdout + p.stderr).splitlines()[-12:]
+        return [f"{r['id']}: worse than the accepted state", *('  ' + x for x in end)]
+
+    def run():
+        # the first writes the control plan that the others read
+        turns = ((1, lambda i: i == 'plant'), (6, lambda i: i != 'plant' and i not in ALONE), (1, lambda i: i in ALONE))
+        bad = []
+        for workers, mine in turns:
+            with ThreadPoolExecutor(workers) as pool:
+                bad += [x for b in pool.map(one, [r for r in todo if mine(r['id'])]) for x in b]
+        return bad
+
+    return len(todo), run
 
 
 def state():
@@ -257,6 +304,10 @@ def state():
 def step(name, f):
     t = time.time()
     bad = f()
+    if bad is None:
+        LATER.append(name)
+        print(f'LATER   {name}: this computer does not let the new program start')
+        return True
     print(f"{'FAIL' if bad else 'ok':8}{name} ({time.time() - t:.0f} s)")
     most = len(bad) if 'GITHUB_ACTIONS' in os.environ else 40  # all of it there, for people without the tool
     for b in bad[:most]:
@@ -311,6 +362,9 @@ def main():
                     cargo(*verify, 'run', '--tier', 'full' if a.full else 'quick'),
                 )
             )
+            if LATER:
+                n, run = python_checks(('quick', 'standard', 'full') if a.full else ('quick',))
+                good.append(step(f'the {n} checks that need no Rust, against the accepted state', run))
         good.append(step('verify/results.csv', cargo(*verify, 'models')))
         good.append(step('docs/media/solder-curve.svg', cargo(*verify, 'oven', '--picture')))
         if a.full:
@@ -332,6 +386,11 @@ def main():
         if all(good)
         else '\nNot ready. Fix the lines marked FAIL.'
     )
+    if LATER:
+        print(
+            f'{len(LATER)} steps marked LATER have not run. GitHub runs them for the pull request: '
+            'merge only when all its checks are green. If verify/results.csv is old, take it from the job tables there.'
+        )
     return 0 if all(good) else 1
 
 

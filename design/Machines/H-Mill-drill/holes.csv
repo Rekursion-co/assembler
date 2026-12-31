@@ -39,34 +39,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 001,H-Mill-drill-E001,1,Bed,1242.8,2330.15,460.0,z,1,2.4,12.0,clearance,2,counterbore,4.4,6.0,0
 001,H-Mill-drill-E001,1,Bed,1242.8,2376.475,460.0,z,1,2.4,12.0,clearance,2,counterbore,4.4,6.0,0
 001,H-Mill-drill-E001,1,Bed,1242.8,2422.8,460.0,z,1,2.4,12.0,clearance,2,counterbore,4.4,6.0,0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2087.45,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2125.587,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2163.725,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2201.863,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2240.0,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2278.137,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2316.275,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2354.413,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,885.45,2392.55,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2087.45,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2125.587,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2163.725,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2201.863,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2240.0,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2278.137,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2316.275,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2354.413,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E002,2,Captive pan,904.55,2392.55,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1095.45,2087.45,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1095.45,2163.725,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1095.45,2240.0,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1095.45,2316.275,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1095.45,2392.55,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1114.55,2087.45,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1114.55,2163.725,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1114.55,2240.0,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1114.55,2316.275,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
-002,H-Mill-drill-E003,2,Captive pan,1114.55,2392.55,474.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
 002,H-Mill-drill-E001,2,Captive pan,757.2,2052.2,472.0,z,1,1.6,2.0,tapped,2,,0,0,2.0
 002,H-Mill-drill-E001,2,Captive pan,757.2,2098.525,472.0,z,1,1.6,2.0,tapped,2,,0,0,2.0
 002,H-Mill-drill-E001,2,Captive pan,757.2,2144.85,472.0,z,1,1.6,2.0,tapped,2,,0,0,2.0
@@ -87,21 +59,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 002,H-Mill-drill-E001,2,Captive pan,1242.8,2422.8,472.0,z,1,1.6,2.0,tapped,2,,0,0,2.0
 002,H-Mill-drill-BR042,3,Pan lip-1,755.0,2310.0,490.0,x,1,4.5,4.0,clearance,4,,0.0,0.0,0
 002,H-Mill-drill-BR043,3,Pan lip-1,755.0,2322.0,498.0,x,1,4.5,4.0,clearance,4,,0.0,0.0,0
-005,H-Mill-drill-E008,10,Saddle,791.25,2190.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E008,10,Saddle,874.75,2190.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E008,10,Saddle,958.25,2190.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E008,10,Saddle,1041.75,2190.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E008,10,Saddle,1125.25,2190.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E008,10,Saddle,1208.75,2190.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E009,10,Saddle,791.25,2290.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E009,10,Saddle,874.75,2290.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E009,10,Saddle,958.25,2290.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E009,10,Saddle,1041.75,2290.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E009,10,Saddle,1125.25,2290.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E009,10,Saddle,1208.75,2290.0,510.0,z,-1,4.2,12.0,tapped,5,,0,0,11.0
-005,H-Mill-drill-E007,10,Saddle,895.0,2162.25,510.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
-005,H-Mill-drill-E007,10,Saddle,895.0,2240.0,510.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
-005,H-Mill-drill-E007,10,Saddle,895.0,2317.75,510.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
 005,H-Mill-drill-BR005,10,Saddle,944.05,2164.5,510.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
 005,H-Mill-drill-BR006,10,Saddle,1055.05,2175.5,510.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
 005,H-Mill-drill-BR007,10,Saddle,944.05,2175.5,510.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
@@ -131,18 +88,11 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 005,H-Mill-drill-BR047,10,Saddle,1112.5,2195.0,510.0,z,-1,3.4,12.0,clearance,3,counterbore,6.5,2.7,0
 008,H-Mill-drill-W1-Table,12,Table,874.5,2302.0,550.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 008,H-Mill-drill-W1-Table,12,Table,874.5,2316.0,550.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-008,H-Mill-drill-E015,12,Table,1126.5,2171.0,550.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-008,H-Mill-drill-E015,12,Table,1126.5,2240.0,550.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-008,H-Mill-drill-E015,12,Table,1126.5,2309.0,550.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 008,H-Mill-drill-E013,12,Table,895.0,2180.0,550.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
 008,H-Mill-drill-E013,12,Table,895.0,2240.0,550.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
 008,H-Mill-drill-E013,12,Table,895.0,2300.0,550.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
 008,H-Mill-drill-E012,12,Table,921.975,2318.5,550.0,z,-1,2.05,5.05,tapped,2.5,,0,0,3.8
 008,H-Mill-drill-E012,12,Table,937.025,2318.5,550.0,z,-1,2.05,5.05,tapped,2.5,,0,0,3.8
-008,H-Mill-drill-E011,12,Table,873.25,2190.0,550.0,z,-1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
-008,H-Mill-drill-E011,12,Table,957.75,2190.0,550.0,z,-1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
-008,H-Mill-drill-E011,12,Table,1042.25,2190.0,550.0,z,-1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
-008,H-Mill-drill-E011,12,Table,1126.75,2190.0,550.0,z,-1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
 008,H-Mill-drill-BR001,12,Table,995.0,2162.5,550.0,z,-1,3.4,20.0,clearance,3,counterbore,6.5,10.7,0
 008,H-Mill-drill-BR002,12,Table,995.0,2177.5,550.0,z,-1,3.4,20.0,clearance,3,counterbore,6.5,10.7,0
 008,H-Mill-drill-BR003,12,Table,1005.0,2162.5,550.0,z,-1,3.4,20.0,clearance,3,counterbore,6.5,10.7,0
@@ -155,10 +105,10 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 008,H-Mill-drill-BR018,12,Table,945.0,2324.0,546.0,y,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
 008,H-Mill-drill-BR019,12,Table,905.0,2324.0,546.0,y,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
 008,H-Mill-drill-BR020,12,Table,945.0,2324.0,534.0,y,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
-008,H-Mill-drill-BR031,12,Table,1128.5,2200.5,530.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,8.4,0
+008,H-Mill-drill-BR031,12,Table,1128.5,2194.5,530.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,8.4,0
 008,H-Mill-drill-BR032,12,Table,1128.5,2218.5,530.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,8.4,0
-008,H-Mill-drill-BR033,12,Table,1124.9,2158.9,550.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
-008,H-Mill-drill-BR034,12,Table,1129.9,2169.9,550.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+008,H-Mill-drill-BR033,12,Table,1126.0,2160.0,550.0,z,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+008,H-Mill-drill-BR034,12,Table,1129.0,2169.0,550.0,z,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
 009,H-Mill-drill-E012,14,Rear key,921.975,2318.5,559.0,z,-1,2.9,9.0,clearance,2.5,counterbore,5.0,2.8,0
 009,H-Mill-drill-E012,14,Rear key,937.025,2318.5,559.0,z,-1,2.9,9.0,clearance,2.5,counterbore,5.0,2.8,0
 010,H-Mill-drill-E013,13,Datum,895.0,2180.0,560.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
@@ -241,8 +191,8 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 027,H-Mill-drill-E031,29,Column web-1,954.0,2520.0,704.05,y,-1,3.4,70.0,clearance,3,counterbore,6.5,61.0,0
 027,H-Mill-drill-E031,29,Column web-1,954.0,2520.0,780.15,y,-1,3.4,70.0,clearance,3,counterbore,6.5,61.0,0
 027,H-Mill-drill-E031,29,Column web-1,954.0,2520.0,856.25,y,-1,3.4,70.0,clearance,3,counterbore,6.5,61.0,0
-027,H-Mill-drill-BR056,29,Column web-1,950.0,2460.5,661.0,x,1,4.2,8.0,tapped,5,,0.0,0.0,8.0
-027,H-Mill-drill-BR057,29,Column web-1,950.0,2460.5,690.0,x,1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+027,H-Mill-drill-BR058,29,Column web-1,950.0,2460.5,661.0,x,1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+027,H-Mill-drill-BR059,29,Column web-1,950.0,2460.5,690.0,x,1,4.2,8.0,tapped,5,,0.0,0.0,8.0
 028,H-Mill-drill-E032,30,Column web1,1046.0,2520.0,475.75,y,-1,3.4,70.0,clearance,3,counterbore,6.5,61.0,0
 028,H-Mill-drill-E032,30,Column web1,1046.0,2520.0,551.85,y,-1,3.4,70.0,clearance,3,counterbore,6.5,61.0,0
 028,H-Mill-drill-E032,30,Column web1,1046.0,2520.0,627.95,y,-1,3.4,70.0,clearance,3,counterbore,6.5,61.0,0
@@ -261,18 +211,10 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 029,H-Mill-drill-E032,31,Column face,1046.0,2450.0,704.05,y,-1,2.5,8.5,tapped,3,,0,0,7.0
 029,H-Mill-drill-E032,31,Column face,1046.0,2450.0,780.15,y,-1,2.5,8.5,tapped,3,,0,0,7.0
 029,H-Mill-drill-E032,31,Column face,1046.0,2450.0,856.25,y,-1,2.5,8.5,tapped,3,,0,0,7.0
-029,H-Mill-drill-E029,31,Column face,976.25,2450.0,636.25,y,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
-029,H-Mill-drill-E029,31,Column face,976.25,2450.0,707.083,y,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
-029,H-Mill-drill-E029,31,Column face,976.25,2450.0,777.917,y,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
-029,H-Mill-drill-E029,31,Column face,976.25,2450.0,848.75,y,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
-029,H-Mill-drill-E029,31,Column face,1023.75,2450.0,636.25,y,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
-029,H-Mill-drill-E029,31,Column face,1023.75,2450.0,707.083,y,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
-029,H-Mill-drill-E029,31,Column face,1023.75,2450.0,777.917,y,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
-029,H-Mill-drill-E029,31,Column face,1023.75,2450.0,848.75,y,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
-029,H-Mill-drill-BR052,31,Column face,978.5,2440.0,610.55,y,1,4.2,8.1,tapped,5,,0.0,0.0,6.5
-029,H-Mill-drill-BR053,31,Column face,989.5,2440.0,722.55,y,1,4.2,8.1,tapped,5,,0.0,0.0,6.5
-029,H-Mill-drill-BR054,31,Column face,978.5,2440.0,722.55,y,1,4.2,8.1,tapped,5,,0.0,0.0,6.5
-029,H-Mill-drill-BR055,31,Column face,989.5,2440.0,610.55,y,1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+029,H-Mill-drill-BR054,31,Column face,978.5,2440.0,610.55,y,1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+029,H-Mill-drill-BR055,31,Column face,989.5,2440.0,722.55,y,1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+029,H-Mill-drill-BR056,31,Column face,978.5,2440.0,722.55,y,1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+029,H-Mill-drill-BR057,31,Column face,989.5,2440.0,610.55,y,1,4.2,8.1,tapped,5,,0.0,0.0,6.5
 030,H-Mill-drill-B001-1,B001,Sole plate,556.25,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
 030,H-Mill-drill-B001-1,B001,Sole plate,556.25,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
 030,H-Mill-drill-B001-1,B001,Sole plate,645.0,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
@@ -296,16 +238,14 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 030,H-Mill-drill-B001-1,B001,Sole plate,1443.75,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
 030,H-Mill-drill-B001-1,B001,Sole plate,1443.75,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
 031,H-Mill-drill-E035,34,Ram,971.0,2260.0,710.0,y,1,3.3,8.3,tapped,4,,0,0,6.3
-031,H-Mill-drill-E033,34,Ram,976.25,2260.0,718.98,y,1,5.5,152.0,clearance,5,counterbore,10.0,110,0
-031,H-Mill-drill-E033,34,Ram,976.25,2260.0,735.73,y,1,5.5,152.0,clearance,5,counterbore,10.0,110,0
-031,H-Mill-drill-E033,34,Ram,1023.75,2260.0,718.98,y,1,5.5,152.0,clearance,5,counterbore,10.0,110,0
-031,H-Mill-drill-E033,34,Ram,1023.75,2260.0,735.73,y,1,5.5,152.0,clearance,5,counterbore,10.0,110,0
 031,H-Mill-drill-OH01,34,Ram,1000.0,2260.0,706.25,y,1,4.2,13.5,tapped,5,,0.0,0.0,11.0
 031,H-Mill-drill-OH02,34,Ram,1000.0,2260.0,739.75,y,1,4.2,13.5,tapped,5,,0.0,0.0,11.0
 031,H-Mill-drill-BR048,34,Ram,969.5,2412.0,741.5,y,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 031,H-Mill-drill-BR049,34,Ram,1015.5,2412.0,704.5,y,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 031,H-Mill-drill-BR050,34,Ram,1015.5,2412.0,741.5,y,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 031,H-Mill-drill-BR051,34,Ram,999.5,2412.0,704.5,y,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+031,H-Mill-drill-BR052,34,Ram,1036.0,2399.0,716.5,x,-1,4.5,72.0,clearance,4,counterbore,8.0,62.0,0
+031,H-Mill-drill-BR053,34,Ram,1036.0,2403.0,724.5,x,-1,4.5,72.0,clearance,4,counterbore,8.0,60.4,0
 032,H-Mill-drill-SL01,A1,Drill spindle housing,1000.0,2240.0,640.0,z,1,22.0,7.0,reamed,0,,0,0,0
 032,H-Mill-drill-SL02,A1,Drill spindle housing,1000.0,2240.0,673.0,z,-1,22.0,7.0,reamed,0,,0,0,0
 032,H-Mill-drill-SL03,A1,Drill spindle housing,1000.0,2240.0,673.0,z,-1,16.0,33.0,clearance,0,,0.0,0.0,0

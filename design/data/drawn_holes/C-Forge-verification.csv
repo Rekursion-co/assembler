@@ -1,0 +1,27 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,C-Forge-verification-E010,1,bed,1120.0,2110.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1120.0,2196.667,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1120.0,2283.333,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1120.0,2370.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1140.0,2110.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1140.0,2196.667,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1140.0,2283.333,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1140.0,2370.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,860.0,2110.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,860.0,2196.667,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,860.0,2283.333,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,860.0,2370.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,880.0,2110.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,880.0,2196.667,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,880.0,2283.333,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,880.0,2370.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+025,C-Forge-verification-E012,9,riser -145,860.0,2225.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+025,C-Forge-verification-E012,9,riser -145,880.0,2255.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+025,C-Forge-verification-E011,9,riser -145,860.0,2232.5,592.0,z,-1,4.5,80.0,clearance,4,counterbore,8.0,68.0,0
+025,C-Forge-verification-E011,9,riser -145,860.0,2247.5,592.0,z,-1,4.5,80.0,clearance,4,counterbore,8.0,68.0,0
+025,C-Forge-verification-E011,9,riser -145,880.0,2232.5,592.0,z,-1,4.5,80.0,clearance,4,counterbore,8.0,68.0,0
+025,C-Forge-verification-E011,9,riser -145,880.0,2247.5,592.0,z,-1,4.5,80.0,clearance,4,counterbore,8.0,68.0,0
+026,C-Forge-verification-E013,11,riser 115,1120.0,2225.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+026,C-Forge-verification-E013,11,riser 115,1140.0,2255.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+027,C-Forge-verification-E014,13,encoder shoe,987.0,2227.0,579.0,z,1,4.5,13.0,clearance,4,counterbore,8.0,4.3,0
+027,C-Forge-verification-E014,13,encoder shoe,1013.0,2253.0,579.0,z,1,4.5,13.0,clearance,4,counterbore,8.0,4.3,0

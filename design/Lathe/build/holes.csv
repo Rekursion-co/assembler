@@ -1225,23 +1225,31 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1224,281,Cabinet lid,99,make,0,693,7,+x,4.5,1.5,yes,clearance,,,,352,Cabinet nut 3
 1225,281,Cabinet lid,99,make,0,693,200,+x,4.5,1.5,yes,clearance,,,,357,Cabinet nut 8
 1226,281,Cabinet lid,99,make,0,693,393,+x,4.5,1.5,yes,clearance,,,,355,Cabinet nut 6
-1227,283,Cabinet nut,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,350,Cabinet lid
-1228,284,Cabinet nut 2,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,351,Cabinet lid
-1229,285,Cabinet nut 3,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,352,Cabinet lid
-1230,286,Cabinet nut 4,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,353,Cabinet lid
-1231,287,Cabinet nut 5,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,354,Cabinet lid
-1232,288,Cabinet nut 6,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,355,Cabinet lid
-1233,289,Cabinet nut 7,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,356,Cabinet lid
-1234,290,Cabinet nut 8,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,357,Cabinet lid
-1235,291,Cabinet plate,100,make,0,129.5,28,+x,4.5,2,yes,clearance,,,,358,Cabinet strip
-1236,291,Cabinet plate,100,make,0,129.5,168,+x,4.5,2,yes,clearance,,,,359,Cabinet strip
-1237,291,Cabinet plate,100,make,0,129.5,308,+x,4.5,2,yes,clearance,,,,360,Cabinet strip
-1238,291,Cabinet plate,100,make,0,559.5,28,+x,4.5,2,yes,clearance,,,,361,Cabinet strip 2
-1239,291,Cabinet plate,100,make,0,559.5,168,+x,4.5,2,yes,clearance,,,,362,Cabinet strip 2
-1240,291,Cabinet plate,100,make,0,559.5,308,+x,4.5,2,yes,clearance,,,,363,Cabinet strip 2
-1241,292,Cabinet strip,101,make,0,7.5,20,+x,3.3,6,yes,thread,M4,6,,358,Cabinet plate
-1242,292,Cabinet strip,101,make,0,7.5,160,+x,3.3,6,yes,thread,M4,6,,359,Cabinet plate
-1243,292,Cabinet strip,101,make,0,7.5,300,+x,3.3,6,yes,thread,M4,6,,360,Cabinet plate
-1244,293,Cabinet strip 2,101,make,0,7.5,20,+x,3.3,6,yes,thread,M4,6,,361,Cabinet plate
-1245,293,Cabinet strip 2,101,make,0,7.5,160,+x,3.3,6,yes,thread,M4,6,,362,Cabinet plate
-1246,293,Cabinet strip 2,101,make,0,7.5,300,+x,3.3,6,yes,thread,M4,6,,363,Cabinet plate
+1227,281,Cabinet lid,99,make,0,59,61,+x,4.5,1.5,yes,bore,,,,,
+1228,281,Cabinet lid,99,make,0,59,193,+x,4.5,1.5,yes,bore,,,,,
+1229,281,Cabinet lid,99,make,0,191,61,+x,4.5,1.5,yes,bore,,,,,
+1230,281,Cabinet lid,99,make,0,191,193,+x,4.5,1.5,yes,bore,,,,,
+1231,281,Cabinet lid,99,make,0,519,234,+x,4.5,1.5,yes,bore,,,,,
+1232,281,Cabinet lid,99,make,0,519,366,+x,4.5,1.5,yes,bore,,,,,
+1233,281,Cabinet lid,99,make,0,651,234,+x,4.5,1.5,yes,bore,,,,,
+1234,281,Cabinet lid,99,make,0,651,366,+x,4.5,1.5,yes,bore,,,,,
+1235,283,Cabinet nut,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,350,Cabinet lid
+1236,284,Cabinet nut 2,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,351,Cabinet lid
+1237,285,Cabinet nut 3,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,352,Cabinet lid
+1238,286,Cabinet nut 4,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,353,Cabinet lid
+1239,287,Cabinet nut 5,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,354,Cabinet lid
+1240,288,Cabinet nut 6,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,355,Cabinet lid
+1241,289,Cabinet nut 7,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,356,Cabinet lid
+1242,290,Cabinet nut 8,,"bought, must have it",0,4.5,4.5,+x,3.3,8.5,no,thread,M4,8.5,,357,Cabinet lid
+1243,291,Cabinet plate,100,make,0,129.5,28,+x,4.5,2,yes,clearance,,,,358,Cabinet strip
+1244,291,Cabinet plate,100,make,0,129.5,168,+x,4.5,2,yes,clearance,,,,359,Cabinet strip
+1245,291,Cabinet plate,100,make,0,129.5,308,+x,4.5,2,yes,clearance,,,,360,Cabinet strip
+1246,291,Cabinet plate,100,make,0,559.5,28,+x,4.5,2,yes,clearance,,,,361,Cabinet strip 2
+1247,291,Cabinet plate,100,make,0,559.5,168,+x,4.5,2,yes,clearance,,,,362,Cabinet strip 2
+1248,291,Cabinet plate,100,make,0,559.5,308,+x,4.5,2,yes,clearance,,,,363,Cabinet strip 2
+1249,292,Cabinet strip,101,make,0,7.5,20,+x,3.3,6,yes,thread,M4,6,,358,Cabinet plate
+1250,292,Cabinet strip,101,make,0,7.5,160,+x,3.3,6,yes,thread,M4,6,,359,Cabinet plate
+1251,292,Cabinet strip,101,make,0,7.5,300,+x,3.3,6,yes,thread,M4,6,,360,Cabinet plate
+1252,293,Cabinet strip 2,101,make,0,7.5,20,+x,3.3,6,yes,thread,M4,6,,361,Cabinet plate
+1253,293,Cabinet strip 2,101,make,0,7.5,160,+x,3.3,6,yes,thread,M4,6,,362,Cabinet plate
+1254,293,Cabinet strip 2,101,make,0,7.5,300,+x,3.3,6,yes,thread,M4,6,,363,Cabinet plate

@@ -4,11 +4,11 @@ step,fit,units,members,route,path,joints,minutes
 2,003 Load cell1,1,28,"[[2, 1, 0]]",-z,N06-E002:screw 6xM4x10 1.9 Nm,3.1
 3,002 Load cell-1,1,12,"[[2, 1, 0]]",-z,N06-E001:screw 6xM4x10 1.9 Nm,3.1
 4,008 Optical pedestal,1,36,"[[2, 1, 0]]",-z,N06-E007:screw 4xM4x20 1.9 Nm,2.4
-5,006 Y belt way-1,1,2 3,"[[2, 1, 0]]",-z,N06-E005:screw 16xM4x10 1.9 Nm,6.6
-6,007 Y belt way1,1,18 19,"[[2, 1, 0]]",-z,N06-E006:screw 16xM4x10 1.9 Nm,6.6
+5,006 Y belt way-1,1,2 3,"[[2, 1, 0]]",-z,"N06-E005:screw 16xM4x10 1.9 Nm (gone, see brackets.csv)",1
+6,007 Y belt way1,1,18 19,"[[2, 1, 0]]",-z,"N06-E006:screw 16xM4x10 1.9 Nm (gone, see brackets.csv)",1
 7,009 Grazing inspection,1,37,"[[2, 1, 0]]",-z,N06-E010:screw 2xM4x10 1.9 Nm,1.7
-8,010 Runner-1,1,4,"[[2, 1, 0]]",-z,N06-E011:screw 6xM4x16 1.4 Nm,3.1
-9,011 Runner1,1,20,"[[2, 1, 0]]",-z,N06-E012:screw 4xM4x16 1.4 Nm,2.4
+8,010 Runner-1,1,4,"[[2, 1, 0]]",-z,"N06-E011:screw 6xM4x16 1.4 Nm (gone, see brackets.csv)",1
+9,011 Runner1,1,20,"[[2, 1, 0]]",-z,"N06-E012:screw 4xM4x16 1.4 Nm (gone, see brackets.csv)",1
 10,027 Land 38 Coupon,1,B005,"[[2, 1, 0]]",-z,N06-B001-B005:screw 2xM4x20 1.9 Nm,1.7
 11,026 Land 38 Coupon,1,B004,"[[2, 1, 0]]",-z,N06-B001-B004:screw 2xM4x20 1.9 Nm,1.7
 12,025 Land 38 Coupon,1,B003,"[[2, 1, 0]]",-z,N06-B001-B003:screw 2xM4x20 1.9 Nm,1.7
@@ -19,9 +19,9 @@ step,fit,units,members,route,path,joints,minutes
 17,013 Brush stand-1,1,11,"[[2, 1, 0]]",-z,N06-E021:screw 2xM2.5x30 0.46 Nm,2.0
 18,015 Brush spine,1,34,"[[2, 1, 0]]",-z,N06-L27-34:screw 1xM2.5x10 0.46 Nm; N06-E023:screw 1xM2.5x10 0.46 Nm,2.0
 19,016 Conductive strip,1,35,"[[2, 1, 0]]",-z,N06-E024:bond,5
-20,021 Braked rotary-1,1,8 6 5,"[[2, 1, 0]]",-z,N06-E025:screw 2xM4x8 1.9 Nm,1.7
-21,017 Cheek-1,1,9,"[[2, 1, 0]]",-z,N06-E029:plain slide,3
-22,022 Braked rotary1,1,24 22 21,"[[2, 1, 0]]",-z,N06-E032:screw 2xM4x8 1.9 Nm,1.7
-23,019 Cheek1,1,25,"[[2, 1, 0]]",-z,N06-E036:plain slide,3
+20,021 Braked rotary-1,1,8 6 5,"[[2, 1, 0]]",-z,"N06-E025:screw 2xM4x8 1.9 Nm (gone, see brackets.csv)",1
+21,017 Cheek-1,1,9,"[[2, 1, 0]]",-z,"N06-E029:plain slide (gone, see brackets.csv)",3
+22,022 Braked rotary1,1,24 22 21,"[[2, 1, 0]]",-z,"N06-E032:screw 2xM4x8 1.9 Nm (gone, see brackets.csv)",1
+23,019 Cheek1,1,25,"[[2, 1, 0]]",-z,"N06-E036:plain slide (gone, see brackets.csv)",3
 24,020 Grip1,1,26,"[[2, 1, 0]]",-z,N06-E037:bond,5
 25,018 Grip-1,1,10,"[[2, 1, 0]]",-z,N06-E030:bond,5

@@ -7,19 +7,19 @@ step,fit,units,members,route,path,joints,minutes
 5,009 SkidL,1,6,"[[2, 1, 0]]",-z,C-Passive-scanner-E013:screw 1xM4x16 1.9 Nm; C-Passive-scanner-E012:screw 1xM4x16 1.9 Nm,1.7
 6,007 LugL,1,7,"[[2, 1, 0]]",-z,C-Passive-scanner-E011:screw 3xM3x12 0.81 Nm,2.0
 7,011 PCB,1,29,"[[2, 1, 0]]",-z,C-Passive-scanner-E014:screw 2xM2.5x6 0.19 Nm; C-Passive-scanner-E015:screw 2xM2.5x6 0.19 Nm,3.1
-8,008 LugR (start a bench sub-assembly),1,20,,place in bench vice or on datum plate,,2
+8,"008 LugR (work piece, ready)",1,20,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
 9,001 Bed,1,1,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-1:screw 16xM5x16 3.8 Nm,8.6
-10,003 Servo wedge liftR,1,15 16,"[[2, 1, 0]]",-z,C-Passive-scanner-E002:screw 14xM4x10 1.9 Nm,5.9
+10,003 Servo wedge liftR,1,15 16,"[[2, 1, 0]]",-z,"C-Passive-scanner-E002:screw 14xM4x10 1.9 Nm (gone, see brackets.csv)",1
 11,040 Land 19 SkidR,1,B005,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B005:screw 2xM4x20 1.9 Nm,1.7
 12,039 Land 19 SkidR,1,B004,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B004:screw 2xM4x20 1.9 Nm,1.7
 13,038 Land 6 SkidL,1,B003,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B003:screw 2xM4x20 1.9 Nm,1.7
 14,037 Land 6 SkidL,1,B002,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B002:screw 2xM4x20 1.9 Nm,1.7
-15,002 Servo wedge liftL,1,2 3 4,"[[2, 1, 0]]",-z,C-Passive-scanner-E001:screw 14xM3x10 0.81 Nm,5.9
+15,002 Servo wedge liftL,1,2 3 4,"[[2, 1, 0]]",-z,"C-Passive-scanner-E001:screw 14xM3x10 0.81 Nm (gone, see brackets.csv)",1
 16,044 Land 21 End braceR,1,B009,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B009:screw 2xM4x20 1.9 Nm,1.7
 17,043 Land 21 End braceR,1,B008,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B008:screw 2xM4x20 1.9 Nm,1.7
 18,042 Land 8 End braceL,1,B007,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B007:screw 2xM4x20 1.9 Nm,1.7
 19,041 Land 8 End braceL,1,B006,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B006:screw 2xM4x20 1.9 Nm,1.7
-20,004 Tie,1,5 18 28,"[[2, 1, 0]]",-z,C-Passive-scanner-E007:screw 2xM4x12 1.5 Nm; C-Passive-scanner-E006:screw 2xM4x12 1.5 Nm,2.4
+20,004 Tie,1,5 18 28,"[[2, 1, 0]]",-z,"C-Passive-scanner-E007:screw 2xM4x12 1.5 Nm (gone, see brackets.csv); C-Passive-scanner-E006:screw 2xM4x12 1.5 Nm (gone, see brackets.csv)",1
 21,012 ColumnL,1,9,"[[2, 1, 0]]",-z,C-Passive-scanner-E017:screw 4xM4x65 1.8 Nm,2.4
 22,013 ColumnR,1,22,"[[2, 1, 0]]",-z,C-Passive-scanner-E018:screw 4xM4x65 1.8 Nm,2.4
 23,024 Guide web 0,1,30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56,"[[2, 1, 0]]",-z,C-Passive-scanner-E019:screw 6xM4x20 0.79 Nm; C-Passive-scanner-E020:screw 6xM4x20 0.79 Nm,5.2

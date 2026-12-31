@@ -160,7 +160,7 @@ def shared(B):
         *table([(h['cabinet'], h['loss_W'], h['fans'], h['inside_C'], h['limit_C']) for h in B['heat']], ('cabinet', 'loss, W', 'fans', '°C inside at 30 °C outside', 'limit, °C')),
         '',
         f'The {S.cabinet} has {heat["fans"]} fan(s) of 55 m³/h.',
-        *fan_door(heat['fans']),
+        *fan_door(heat['fans'], heat['cabinet']),
         '',
         '## What it costs',
         '',

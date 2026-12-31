@@ -52,7 +52,7 @@ jobs:
       matrix:
         share: [most, long]
     env:
-      LONG: madeproduct oneproduct calibrate cellreach cellsafety cellseams_bad safetylogic_bad registers ring
+      LONG: made together madeproduct oneproduct calibrate cellreach cellsafety cellseams_bad safetylogic_bad registers ring
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

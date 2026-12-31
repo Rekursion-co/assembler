@@ -96,7 +96,7 @@ N10,z-1,y-1,1,8.0,latching magnet-1,free,U loop,z,64.0,30.0,187,833.5 2353.8 669
 N10,z1,y1,1,8.0,latching magnet1,free,U loop,z,64.0,30.0,187,1181.5 2337.1 634.2,13x72x130,1182.0 2307.1 689.2,1181.5 2367.1 657.2,27.0,20.0
 N11,X,fixed,5,19.0,"N11_R4 motor, Z servo guide motor, camera, torque spindle motor",free,U loop,x,146.0,45.0,347,960.1 2104.3 672.0,232x23x113,973.8 2104.3 717.0,853.8 2104.3 627.0,41.0,56.7
 N11,Z,X,4,16.0,"N11_R4 motor, camera, torque spindle motor, vacuum switch",free,U loop,z,57.0,45.0,230,1042.5 2143.1 833.2,110x20x142,1087.5 2143.1 829.2,997.5 2143.1 800.7,4.7,48.2
-N14,Y,fixed,8,23.0,"-408 linear motor motor, 408 linear motor motor, X motor motor, brake drive motor",free,U loop,y,510.0,45.0,456,668.5 2343.2 526.0,27x598x117,668.5 2564.0 571.0,668.5 2309.0 481.0,4.9,7.5
+N14,Y,fixed,8,23.0,"-408 linear motor motor, 408 linear motor motor, X motor motor, brake drive motor",free,U loop,y,510.0,45.0,456,668.5 2331.2 526.0,27x598x117,668.5 2552.0 571.0,668.5 2297.0 481.0,4.9,7.5
 N14,X,Y,6,18.0,"X motor motor, brake drive motor, camera, force cell",free,U loop,x,240.0,45.0,321,977.0 2585.0 732.0,326x22x112,944.0 2585.0 687.0,944.0 2585.0 777.0,61.5,8.0
 N14,head,X,5,14.0,"brake drive motor, camera, force cell, pressure switch -74",free,U loop,z,234.0,45.0,318,812.5 2491.0 775.0,108x18x318,857.5 2491.0 860.0,767.5 2491.0 743.0,8.8,20.5
 N15,rail,fixed,2,12.0,"lift drive motor, locking gripper motor",free,U loop,y,320.0,45.0,361,856.5 2205.0 807.5,16x403x106,856.5 2333.5 762.5,856.5 2173.5 852.5,21.3,105.0

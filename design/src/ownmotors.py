@@ -10,7 +10,7 @@ ownmotorcheck.py reads all of it back. Nobody has built one of these motors."""
 import collections as C, csv, hashlib, io, json, math, os, pathlib, re, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
-import finish, ownparts, sheets
+import finish, ownheads, ownparts, sheets
 
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'Motors/made'
@@ -43,6 +43,8 @@ NAME = {
     'M36A': 'Pump for air and water on the motor 36 mm',
     'M36F': 'Motor 36 mm with fan wheel 108 mm',
     'M36C': 'Fan with frame and filter for the door of a cabinet',
+    'M36D': 'Fan and outlet for the narrow end of a cabinet, 45 mm behind a door',
+    'V120': 'Exhaust filter for a cabinet, opening 125 x 125',
     'M36B': 'Fan 60 x 60 mm with filter for the cooling inlet of an oven',
     'M36H': 'Fan for the hot air of an oven, motor outside',
     'A15G': 'Gripper with two jaws, 3 mm of stroke each',
@@ -149,7 +151,15 @@ def pieces():
             out[k][1] += int(f(r['pieces']))
     for k, n in line.items():
         out[k][0] += n
+    for r in rd('Motors/inputs/cabinet_air.csv'):  # a filter has no motor, so it does not stand in replaces.csv
+        if r['filter']:
+            out[r['filter']][0] += int(f(r['filters']))
     return out
+
+
+def plain(M):
+    """True for what we make in the same way but has no motor: the exhaust filter of a cabinet."""
+    return getattr(M, 'plain', False)
 
 
 def base(M):
@@ -160,8 +170,8 @@ def base(M):
 def words(M):
     """The numbers that the steps and the open points name."""
     k, core = M.kind, ownparts.core(M.kind)
-    if base(M):
-        return {n: g(v) for n, v in M.said.items()}
+    if base(M) or plain(M):
+        return {n: v if isinstance(v, str) else g(v) for n, v in M.said.items()}
     m, q = ownparts.MOTORS[core], ownparts.FRONT.get(core, {})
     own = {r['motor']: r for r in rd('Motors/data/motors.csv')}[core]
     pull = {r['motor']: r for r in rd('Control/cells/pull.csv')}.get(core)
@@ -229,8 +239,8 @@ def tables(B, page):
             if mine(k, r):
                 T['open'].append(dict(motor=k, **{c: fill(v, w) for c, v in r.items() if c != 'kinds'}))
         s, q = M.said, ownparts.FRONT.get(ownparts.core(k), {})
-        d = ownparts.motor(k)['shaft']
-        if not base(M):
+        if not base(M) and not plain(M):
+            d = ownparts.motor(k)['shaft']
             T['front'].append(dict(motor=k, pilot=q['pilot'][0] if q.get('pilot') else '', pilot_high=q['pilot'][1] if q.get('pilot') else '', holes={True: 'on the axes', False: 'square'}[bool(q.get('axes'))] if q else '', half_pitch=q.get('at', ''), thread=f"M{q['thread']}" if q else 'M4' if k.startswith('A15') else '', shaft=g(d) if q else '', shaft_out=q.get('shaft', ''), wide=q.get('wide', {'A': 15}.get(k[0], 59.6)), long=g(s['long']), long_in_the_table=g(s['table']), screw_in=g(screw_in(M)) if q else ''))  # fmt: skip
         mach = sum(p['minutes'][0] * p['n'] for p in M.parts if p['how'] == 'make' and p['who'] != 'printer')
         print_ = sum(p['minutes'][0] * p['n'] for p in M.parts if p['how'] == 'make' and p['who'] == 'printer')
@@ -265,7 +275,7 @@ def cost(B):
                 if p['how'] in ('buy', 'open')
                 else stock_of(p)[3] if p['how'] == 'make' else 0
             )
-            t['other' if base(M) else next((n for n, w in GROUPS.items() if p['key'] in w.split()), 'caps')] += p['n'] * usd
+            t['other' if base(M) or plain(M) else next((n for n, w in GROUPS.items() if p['key'] in w.split()), 'caps')] += p['n'] * usd
         t['other'] += sum(f(r['usd']) / f(r['serves']) for r in glue if mine(k, r))
         if base(M):
             t.update({n: f(v) for n, v in next(r for r in out if r['motor'] == base(M)).items() if n not in ('motor', 'all')})
@@ -373,7 +383,7 @@ def cut_page(doc, M, cut, n_of):
     s = M.said
     a, b, c = n_of
     many = f'{a} for the first line, {b} for the other cells' + (f', {c} are bought instead' if c else '')
-    page, sh, y = new_page(doc, f'{M.kind}: {NAME[M.kind]}', [f"Cut through the axis. {'Upper half: along ' + ('y' if M.kind == 'M20G' else 'x') + '. Lower half: 180 degrees from it. The motor is grey-blue, it has its own papers: ' + str(base(M)) + '.pdf.' if base(M) else 'Upper half: through a screw of the motor. Lower half: ' + ('along -y.' if M.kind == 'A15G' else '180 degrees from the x axis.') if M.kind != 'M60S' else 'Only what turns and what drives it: shaft, bearings and housing are parts of the spindle.'} {g(s['long'])} long without {'the motor' if base(M) else 'shaft'}. {many}. Calculated only, nobody has built one."])  # fmt: skip
+    page, sh, y = new_page(doc, f'{M.kind}: {NAME[M.kind]}', [f"Cut through the axis. {'Upper half: along ' + ('y' if M.kind == 'M20G' else 'y, turned by 14 degrees' if M.kind in ownheads.GRILLE else 'x') + '. Lower half: 180 degrees from it. The motor is grey-blue, it has its own papers: ' + str(base(M)) + '.pdf.' if base(M) else 'It is turned by 14 degrees from y, beside the rib in the middle. The sheet of the door is not drawn.' if plain(M) else 'Upper half: through a screw of the motor. Lower half: ' + ('along -y.' if M.kind == 'A15G' else '180 degrees from the x axis.') if M.kind != 'M60S' else 'Only what turns and what drives it: shaft, bearings and housing are parts of the spindle.'} {g(s['long'])} {'deep' if plain(M) else 'long without ' + ('the motor' if base(M) else 'shaft')}. {many}. Calculated only, nobody has built one."])  # fmt: skip
     Z = [p[1] for c_ in cut.values() for h in c_ for w in h for p in w[0]]
     far = max(p[0] for c_ in cut.values() for h in c_ for w in h for p in w[0])
     z0, z1 = min(Z), max(Z)
@@ -568,12 +578,14 @@ def solids(B, folder):
     """Every part as a solid, and the cuts through them."""
     L = []
     for k, M in B.items():
-        x, y = ownparts.body_places(k)[0] if k != 'M60S' and not base(M) else (1.0, 0.0)
+        x, y = ownparts.body_places(k)[0] if k != 'M60S' and not base(M) and not plain(M) else (1.0, 0.0)
         a = [math.atan2(y, x), math.pi]
         if k in ('M20G', 'A15G'):  # wheel and jaws stand along y
             a = [math.pi / 2 if k == 'M20G' else a[0], -math.pi / 2]
+        if k in ownheads.GRILLE:  # the slats show in a cut beside the rib in their middle
+            a = [math.radians(76), math.radians(-104)]
         G = [dict(key=f"m:{p['key']}", ops=p['ops']) for p in B_all()[base(M)].parts if p['ops']] if base(M) else []
-        L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
+        L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) or plain(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
     folder = pathlib.Path(folder)
     n = max(1, min(sheets.WORKERS, 2, len(L)))
     J = []
@@ -601,7 +613,7 @@ def first(p):
 def use(M, p):
     who = p['who'] if p['who'] not in FIRST else f"{p['who']}. Until it runs: {first(p)}"
     s = p.get('stock')
-    return f"For motor {M.kind}. Made by: {who}." + (f' Blank: {s[0]}, {g(s[1] + SAW, 1)} long.' if s else '')
+    return f"For {'exhaust filter' if plain(M) else 'motor'} {M.kind}. Made by: {who}." + (f' Blank: {s[0]}, {g(s[1] + SAW, 1)} long.' if s else '')
 
 
 def turn(p, S):
@@ -628,17 +640,19 @@ def book(M, folder, cut, T, n_of):
     for p in M.parts:
         if p['how'] == 'make' and p['ops']:
             each = math.ceil((a + b) * 1.08) * p['n']
-            P.append(dict(key=f"{k}_{p['key']}", kind='motor', mat=p['what'] + ('' if 'ground' in p['what'] or 'turned' in p['what'] or 'print' in p['what'] or p['who'] != 'lathe cell' else ', turned'), qty=f"{p['n']} for each motor, {each}" if each else f"{p['n']} for each motor. The first line takes none: 0", use=use(M, p), text=p['text'], work=p.get('work', 'Lathe'), file=f'Motors/made/{k}', step=pathlib.Path(folder) / f"{k}_{p['key']}.step"))  # fmt: skip
+            P.append(dict(key=f"{k}_{p['key']}", kind='motor', mat=p['what'] + ('' if 'ground' in p['what'] or 'turned' in p['what'] or 'print' in p['what'] or p['who'] != 'lathe cell' else ', turned'), qty=f"{p['n']} for each {'filter' if plain(M) else 'motor'}, {each}" if each else f"{p['n']} for each motor. The first line takes none: 0", use=use(M, p), text=p['text'], work=p.get('work', 'Lathe'), file=f'Motors/made/{k}', step=pathlib.Path(folder) / f"{k}_{p['key']}.step"))  # fmt: skip
     G = sheets.geometry(P)
     doc, page = fitz.open(), {}
     cut_page(doc, M, cut, n_of)
-    if not base(M):
+    if not base(M) and not plain(M):
         sheet_page(doc, M)
         page[k, 'stator'] = page[k, 'rotor'] = 2
     fits = {}
     for p in P:
         F = G[p['key']]
         R = sheets.rows(F, p['text'] + ' | ' + p['mat'])
+        if part_ := M[p['key'][len(k) + 1 :]].get('slats'):  # their faces would fill three pages, the text says it in one line
+            R = [r for r in R if not re.search(part_, r['what'])]
         part = p['key'][len(k) + 1 :]
         page[k, part] = sheets.sheet(doc, p, F, R, turn(M[part], sheets.lathe(F, R, p)))
         if (
@@ -650,7 +664,7 @@ def book(M, folder, cut, T, n_of):
         fits[part] = [r['what'] for r in R if re.search(r'Ø[\d.]+ [HNGFhgfmnp]\d ', r['what'])]
     steps_page(doc, k, [r for r in T['steps'] if r['motor'] == k], [r for r in T['open'] if r['motor'] == k])
     finish.page(doc)
-    doc.set_metadata(dict(title=f'Motor {k}', creationDate='', modDate=''))
+    doc.set_metadata(dict(title=f'{"Exhaust filter" if plain(M) else "Motor"} {k}', creationDate='', modDate=''))
     n = len(doc)
     return doc.tobytes(garbage=3, deflate=True, no_new_id=True), page, n
 

@@ -1,15 +1,17 @@
-step,do,part,onto,screws,torque_Nm,driver,at,note
-1,screws of the machine parts,Key chuck,Lower cheek,,,,,see joints.csv and screws.csv
-2,screws of the machine parts,Bed,Riser-56,,,,,see joints.csv and screws.csv
-3,screws of the machine parts,Bed,Riser36,,,,,see joints.csv and screws.csv
-4,screws of the machine parts,Lower cheek,Sleeve,,,,,see joints.csv and screws.csv
-5,screw on,J131,carriage of Linear motor,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the right (towards -x),"(884.5, 2310.0, 517.4) (884.5, 2310.0, 547.4) (884.5, 2340.0, 517.4) (884.5, 2340.0, 547.4)",threads of the bought part
-6,screw on,J131,Tow shoe,2 x M3x12,1.0,from below,"(888.4, 2297.9, 564.0) (888.4, 2351.9, 564.0)",
-7,screw on,unit of Linear motor,Riser-56 with J132,6 x M5x20,4.8,from the right (towards -x),"(834.0, 2030.0, 517.4) (834.0, 2030.0, 547.4) (834.0, 2130.0, 517.4) (834.0, 2130.0, 547.4) (834.0, 2330.0, 517.4) (834.0, 2330.0, 547.4)",threads of the bought part
-8,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
-9,screws of the machine parts,Riser-56,Way-56,,,,,see joints.csv and screws.csv
-10,screws of the machine parts,Bed,Column,,,,,see joints.csv and screws.csv
-11,screws of the machine parts,Riser36,Way36,,,,,see joints.csv and screws.csv
-12,screws of the machine parts,Servo Z rail,Column,,,,,see joints.csv and screws.csv
-13,screws of the machine parts,Sleeve,Cap,,,,,see joints.csv and screws.csv
-14,screws of the machine parts,Servo Z rail,Slide,,,,,see joints.csv and screws.csv
+step,do,part,onto,screws,torque_Nm,driver,tool,at,note
+1,screw on,J131,Tow shoe,2 x M3x12,1.0,from below,screwdriver,"(888.4, 2297.9, 564.0) (888.4, 2351.9, 564.0)",
+2,screw on,J131,carriage of Linear motor,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the right (towards -x),screwdriver,"(884.5, 2310.0, 517.4) (884.5, 2310.0, 547.4) (884.5, 2340.0, 517.4) (884.5, 2340.0, 547.4)",threads of the bought part
+3,screw on,unit of Linear motor,Riser-56 with J132,6 x M5x20,4.8,from the right (towards -x),screwdriver,"(834.0, 2030.0, 517.4) (834.0, 2030.0, 547.4) (834.0, 2130.0, 517.4) (834.0, 2130.0, 547.4) (834.0, 2330.0, 517.4) (834.0, 2330.0, 547.4)",threads of the bought part
+4,screw on,Sole plate,Bed,16 x M5x12,3.8,from above,screwdriver,"(726.25, 2016.25, 470.0) (726.25, 2463.75, 470.0) (804.464, 2016.25, 470.0) (804.464, 2463.75, 470.0) (882.679, 2016.25, 470.0) (882.679, 2463.75, 470.0) (960.893, 2016.25, 470.0) (960.893, 2463.75, 470.0) (1039.107, 2016.25, 470.0) (1039.107, 2463.75, 470.0) (1117.321, 2016.25, 470.0) (1117.321, 2463.75, 470.0) (1195.536, 2016.25, 470.0) (1195.536, 2463.75, 470.0) (1273.75, 2016.25, 470.0) (1273.75, 2463.75, 470.0)","parts of the machine: joints.csv, screws.csv"
+5,screw on,Key chuck,Lower cheek,2 x M4x8,0.79,from above,screwdriver,"(858.03, 2163.03, 640.0) (881.97, 2186.97, 640.0)","parts of the machine: joints.csv, screws.csv"
+6,screw on,Bed,Riser-56,2 x M4x20,1.9,from above,screwdriver,"(824.0, 2057.0, 560.0) (824.0, 2232.0, 560.0)","parts of the machine: joints.csv, screws.csv"
+7,screw on,Bed,Riser36,2 x M4x20,1.9,from above,screwdriver,"(916.0, 2057.0, 560.0) (916.0, 2232.0, 560.0)","parts of the machine: joints.csv, screws.csv"
+8,screw on,Lower cheek,Sleeve,4 x M4x16,0.4,from above,screwdriver,"(894.0, 2175.0, 652.0) (870.0, 2199.0, 652.0) (846.0, 2175.0, 652.0) (870.0, 2151.0, 652.0)","parts of the machine: joints.csv, screws.csv"
+9,screw on,Riser-56,Way-56,5 x M4x20,1.9,from above,screwdriver,"(824.0, 2015.0, 576.0) (824.0, 2102.5, 576.0) (824.0, 2190.0, 576.0) (824.0, 2277.5, 576.0) (824.0, 2365.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+10,screw on,Bed,Column,2 x M5x120,3.8,from above,screwdriver,"(1027.5, 2231.25, 690.0) (1027.5, 2278.75, 690.0)","parts of the machine: joints.csv, screws.csv"
+11,screw on,Riser36,Way36,5 x M4x20,1.9,from above,screwdriver,"(916.0, 2015.0, 576.0) (916.0, 2102.5, 576.0) (916.0, 2190.0, 576.0) (916.0, 2277.5, 576.0) (916.0, 2365.0, 576.0)","parts of the machine: joints.csv, screws.csv"
+12,screw on,Servo Z rail,Column,2 x M4x16,1.4,from the back (towards -y),screwdriver,"(1010.0, 2285.0, 605.0) (1045.0, 2285.0, 675.0)","parts of the machine: joints.csv, screws.csv"
+13,screw on,Sleeve,Cap,4 x M4x12,0.7,from above,screwdriver,"(886.971, 2191.971, 656.0) (853.029, 2191.971, 656.0) (853.029, 2158.029, 656.0) (886.971, 2158.029, 656.0)","parts of the machine: joints.csv, screws.csv"
+14,screw on,Load eye,Slide,1 x M4x10,1.9,from the right (towards -x),screwdriver,"(1074.0, 2200.0, 640.0)","parts of the machine: joints.csv, screws.csv"
+15,screw on,Nozzle bracket,Shear body,2 x M4x10,1.9,from above,screwdriver,"(930.0, 2215.5, 649.0) (944.0, 2215.5, 649.0)","parts of the machine: joints.csv, screws.csv"
+16,screw on,Servo Z rail,Slide,4 x M4x16,1.4,from the front (towards +y),screwdriver,"(1018.75, 2180.0, 634.4) (1018.75, 2180.0, 649.4) (1036.25, 2180.0, 634.4) (1036.25, 2180.0, 649.4)","parts of the machine: joints.csv, screws.csv"

@@ -592,6 +592,7 @@ def whole_line():
             if (
                 r[name]
                 and r[name] not in known
+                and not r.get('solid', '').startswith('one part with ')  # a bracket milled with another one: the whole counts
                 and (f != 'Holders/holders' or 'milled' in r['material'] or 'steel' in r['material'])
             ):
                 known.add(r[name])

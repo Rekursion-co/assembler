@@ -49,9 +49,7 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 005,A-Regrip-cradle-SL30,37,hook1,1017.0,2220.5,627.0,y,-1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
 021,A-Regrip-cradle-E015,14,Lift saddle,1000.0,2233.5,712.25,y,1,4.2,7.5,tapped,5,,0,0,5.0
 021,A-Regrip-cradle-E015,14,Lift saddle,1000.0,2233.5,727.75,y,1,4.2,7.5,tapped,5,,0,0,5.0
-021,A-Regrip-cradle-E014,14,Lift saddle,978.25,2233.5,712.25,y,1,5.5,18.0,clearance,5,counterbore,10.0,5.3,0
-021,A-Regrip-cradle-E014,14,Lift saddle,1021.75,2233.5,727.75,y,1,5.5,18.0,clearance,5,counterbore,10.0,5.3,0
-021,A-Regrip-cradle-BR013,14,Lift saddle,972.0,2237.5,727.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+021,A-Regrip-cradle-BR013,14,Lift saddle,972.0,2237.5,710.0,x,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
 021,A-Regrip-cradle-BR014,14,Lift saddle,972.0,2247.5,727.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
 022,A-Regrip-cradle-E015,15,Index arm,1000.0,2116.5,712.25,y,1,5.5,117.0,clearance,5,counterbore,10.0,102.0,0
 022,A-Regrip-cradle-E015,15,Index arm,1000.0,2116.5,727.75,y,1,5.5,117.0,clearance,5,counterbore,10.0,102.0,0
@@ -59,8 +57,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 022,A-Regrip-cradle-SL02,15,Index arm,1016.21,2132.29,734.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,4.0,0
 022,A-Regrip-cradle-OH01,15,Index arm,983.787,2132.287,734.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0.0
 022,A-Regrip-cradle-OH02,15,Index arm,1016.213,2164.713,734.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0.0
-001,A-Regrip-cradle-E005,6,Post160_-260,1166.25,2069.75,810.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
-001,A-Regrip-cradle-E005,6,Post160_-260,1183.75,2087.25,810.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
 001,A-Regrip-cradle-BR004,6,Post160_-260,1160.0,2071.0,742.1,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
 001,A-Regrip-cradle-BR005,6,Post160_-260,1160.0,2089.0,766.1,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
 001,A-Regrip-cradle-BR006,6,Post160_-260,1160.0,2089.0,742.1,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
