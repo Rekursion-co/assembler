@@ -436,9 +436,9 @@ def test(X):
 
         return go
 
-    def move(k, n, a, **v):
+    def move(k, n, what, **v):
         def go(Y):
-            r = row(Y, k, n, a)
+            r = row(Y, k, n, what)
             for c, d in v.items():
                 (r['at'] if c in 'xy' else r)[c] += d
 

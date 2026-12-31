@@ -584,6 +584,12 @@ def book(M, folder, cut, T, n_of):
         R = sheets.rows(F, p['text'] + ' | ' + p['mat'])
         part = p['key'][len(k) + 1 :]
         page[k, part] = sheets.sheet(doc, p, F, R, turn(M[part], sheets.lathe(F, R, p)))
+        if (
+            p['work'] != 'Lathe'
+        ):  # sheets.py writes that word over every list of steps, and these parts never see a lathe
+            for i in range(page[k, part] - 1, len(doc)):
+                for x in doc[i].get_contents():
+                    doc.update_stream(x, doc.xref_stream(x).replace(b'<4c61746865>', b'<%s>' % p['work'].encode().hex().encode()))  # fmt: skip
         fits[part] = [r['what'] for r in R if re.search(r'Ø[\d.]+ [HNGFhgfmnp]\d ', r['what'])]
     steps_page(doc, k, [r for r in T['steps'] if r['motor'] == k], [r for r in T['open'] if r['motor'] == k])
     finish.page(doc)

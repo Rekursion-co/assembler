@@ -34,6 +34,30 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 
 "Unlucky" means a wider air gap, weaker magnets, more losses, and a model that is 10 % too good. All curves: [made.csv](data/made.csv) and [motors.csv](data/motors.csv).
 
+## Drawings and parts of the motors
+
+Every motor that the cell makes has its own set of papers in [made/](made): a cut through the motor with its parts list, the outline of its sheets for the laser (PDF and DXF), a workshop sheet for each turned, milled and printed part, and the order of the work. Each part has either a maker and a number, or a sheet. Nobody has built one of these motors. Every size and every force is calculated or assumed.
+
+| File | What it says |
+|---|---|
+| [M42.pdf](made/M42.pdf), [M42B](made/M42B.pdf), [M42P](made/M42P.pdf), [M57](made/M57.pdf), [M57B](made/M57B.pdf), [A15](made/A15.pdf), [A15L](made/A15L.pdf) | Motors and actuators of the first line, and the short one of the winding station |
+| [M60](made/M60.pdf), [M60B](made/M60B.pdf), [M60F](made/M60F.pdf), [M60S](made/M60S.pdf), [M36](made/M36.pdf), [M20](made/M20.pdf) | Motors for the cells and for the second line |
+| [parts.csv](made/parts.csv) | Every part: maker and number, or sheet and blank, with its price |
+| [steps.csv](made/steps.csv) | The order of the work: what the cell does, what a hand does, glue, force, torque, check |
+| [front.csv](made/front.csv) | Pilot, holes, shaft and length, to hold against the bought motor |
+| [brakes.csv](made/brakes.csv) | Springs, coil and pull of the three brakes |
+| [work.csv](made/work.csv), [cost.csv](made/cost.csv) | Minutes and US$ for each motor |
+| [open.csv](made/open.csv) | **What does not fit yet, or waits for an answer** |
+
+What a builder should know first:
+
+- **The first line buys its worm gear motors, pumps, grippers and motors with a hollow shaft.** Their drive boards, pump heads and gears are not drawn. The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
+- **The actuators A15 cannot be finished yet.** Nobody has drawn their drive board.
+- **The cell presses the rotor of a step motor as one stack.** It needs separate cups with ring magnets between them. Foils between the cups are the proposal. The program has to stop for them, and today it does not.
+- **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
+- **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
+- **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
+
 ## What the simulation shows
 
 | Question | Answer |
@@ -44,7 +68,7 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
 | Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
-| What does it cost? | The cell costs about US$9,100 before freight and reserve, US$2,500 of it for laser and cutting head. In the first line its motors save US$5,500 of bought parts, so it pays for itself after about 1.7 lines. The goal was 1.5 |
+| What does it cost? | The cell costs about US$9,100 before freight and reserve, US$2,500 of it for laser and cutting head. Its motors save up to US$4,900 of bought parts in a line, counted from the parts lists in made/, so it pays for itself after about 1.9 lines. The goal was 1.5 |
 | Does the line stay below its price limit? | Yes, because other machines wait for the second line. [Every step](../../planning/price_plan.csv). The maker of the laser has not answered yet ([F109](../../planning/findings.csv)) |
 
 The magnetic model is within 10 % of a published motor and within 6 % of a field calculation with Elmer ([proof/](proof)).
@@ -83,10 +107,16 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 | `src/program.py` | Every move for each motor |
 | `src/around.py` | What stands beside the cell |
 | `src/draw.py` | The picture above |
+| [made/](made) | Drawings, parts and steps of the motors. Generated, do not change |
+| `../src/ownparts.py` | **The one place that says of which parts each motor consists** |
+| `../src/ownmotors.py`, `../src/ownmotorcheck.py` | Write the papers in made/, and read them back as a workshop would |
+| `inputs/own_*.csv` | Change these: numbers and prices of bought parts, glue, bars, steps, open points |
 | [data/](data) | Generated, do not change |
 
 ```sh
 python design/Motors/src/program.py --check            # writes parts and moves again
+python design/src/ownmotors.py                         # draws the motors, needs FreeCAD, about 5 minutes
+python design/src/ownmotorcheck.py                     # reads the papers and the order back
 cd verify
 cargo run --release -- motors                          # calculates every motor
 cargo run --release -- cell                            # collisions, screws, reach, times
