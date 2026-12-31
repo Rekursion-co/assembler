@@ -115,6 +115,8 @@ jobs:
           - Control/cellbench.py --test
           - Lathe/src/turned.py --check
           - Lathe/src/turned.py --test
+          - Lathe/src/jets.py --check
+          - Lathe/src/jets.py --test
           - Gauge/src/jobs.py --check --procs 4 --share 1/3
           - Gauge/src/jobs.py --check --procs 4 --share 2/3
           - Gauge/src/jobs.py --check --procs 4 --share 3/3
