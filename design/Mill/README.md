@@ -2,7 +2,7 @@
 
 A small milling machine inside the Assembler that makes most of the Assembler's own milled parts. **It has only been simulated. Nothing has been built, and it has not cut anything yet.** Do not order parts from these files.
 
-**Its plan of work was made anew ([F214 to F216](../../planning/findings.csv)).** The control program was tried with the real milling programs for the first time, and it would have refused 266 of the 306 pallets of the old plan. The final plan has 444 pallets, made anew after the print head and the filament way of H-Polymer were drawn ([F242](../../planning/findings.csv)). The control program runs all of them in the simulation, and a second look, which takes nothing from the planner, finds no hit. The honest price of that: the cell needs 11.4 days for one line and saves about US$11,600, where the old plan promised US$17,600.
+**Its plan of work was made anew ([F214 to F216](../../planning/findings.csv)).** The control program was tried with the real milling programs for the first time, and it would have refused 266 of the 306 pallets of the old plan. The final plan has 444 pallets, made anew after the print head and the filament way of H-Polymer were drawn ([F242](../../planning/findings.csv)). The control program runs all of them in the simulation, and a second look, which takes nothing from the planner, finds no hit. The honest price of that: the cell needs 11.4 days for one line and saves about US$11,400, where the old plan promised US$17,600.
 
 ![Computer drawing of the mill cell without its housing and cabinet](../../docs/media/mill-cell.jpg)
 
@@ -46,8 +46,8 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
 | Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,109 clamps has its place |
 | What does it cost? | About US$12,900 with freight and 20 % reserve, and US$1,000 for its wires |
-| What does it save? | About US$10,700 for the first line: one used mill (US$10,400), and US$300 of pay by calculation. That is less than the scatter of the runs |
-| Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 27.7 days at the latest, with three used mills after 28.4. 60 runs cannot tell that difference for certain |
+| What does it save? | About US$11,400 for the first line: one used mill (US$10,400), and US$1,000 of pay by calculation. That is less than the scatter of the runs |
+| Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 27.8 days at the latest, with three used mills after 28.4. 60 runs cannot tell that difference for certain |
 
 **It does not replace the people.** They still clamp and turn 3,900 sides of 1,644 blanks, about 160 hours for one line, and change cutters, about 17 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 

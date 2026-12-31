@@ -984,9 +984,6 @@ Outlines/feeds_H-Polymer_F7_dock_h_xn.nc,feeds_H-Polymer_F7_dock,1,soft,135.0,65
 Outlines/feeds_H-Polymer_F7_dock_h_yn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,65.0,135.0,holes,end,3,0,0,,0,0,0,"2 of 3, drill 5, 18 mm deep: by hand",0,0,clamps
 Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,holes,bed,14,0,1108.7,C10:6.2 D3.3:2.1 D5.5:4.3 T4:12.2 E10:1083.9,0,0,0,,15,0,clamps
 Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,outline,bed,0,2814179,21197.2,E10:2806.4 H10L:7567.2 E10L:112.3 E10M:8162.1 H10X:1851.8 E10X:697.4,515,0,0,,0,15,clamps
-Outlines/feeds_H-Polymer_F7_funnel_h_xn.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,bed,3,0,13.7,C10:1.0 D2.5:2.0 T3:10.7,0,0,0,,0,0,clamps
-Outlines/feeds_H-Polymer_F7_funnel_h_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,bed,6,0,34.2,C10:2.1 D2.5:4.7 T3:27.4,0,0,0,,0,0,clamps
-Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,25.0,outline,bed,0,519,13.1,E10:13.1,5,30,0,,2.1,0,clamps
 Outlines/feeds_N01_F4_a_plate_inner_h_xn.nc,feeds_N01_F4_a_plate_inner,1,soft,93.2,42.0,6.0,holes,bed,10,0,37.8,C10:5.2 D3.3:5.2 E3X:27.5,0,0,0,,0,0,clamps
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,feeds_N01_F4_a_plate_inner,1,soft,93.2,42.0,6.0,outline,bed,0,9376,144.9,E10:54.7 E6:31.3 E4:58.8,52,0,0,,0,0,clamps
 Outlines/feeds_N01_F4_a_plate_outer_h_xn.nc,feeds_N01_F4_a_plate_outer,1,soft,93.2,42.0,6.0,holes,bed,4,0,39.5,C10:1.0 E3X:27.5 E10:7.8 B:3.1,0,0,0,,0,0,clamps

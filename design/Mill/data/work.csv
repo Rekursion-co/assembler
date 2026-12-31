@@ -3342,9 +3342,6 @@ Outlines/feeds_H-Polymer_F7_dock_h_xn.nc,feeds_H-Polymer_F7_dock,1,soft,135.0,65
 Outlines/feeds_H-Polymer_F7_dock_h_yn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,65.0,135.0,holes,0,0,0,,0,0,0,too big,0,0
 Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,holes,14,0,1321.6,C10:5.9 D3.3:2.0 D5.5:4.2 T4:12.1 E10:1297.3,0,0,0,,15,0
 Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,outline,0,2814179,14714.2,E10:2463.9 H10L:4980.5 E10L:90.8 H10M:5299.8 E10M:348.2 H10X:1089.1 E10X:442.0,578,0,0,,0,15
-Outlines/feeds_H-Polymer_F7_funnel_h_xn.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,3,0,13.6,C10:1.0 D2.5:1.9 T3:10.7,0,0,0,,0,0
-Outlines/feeds_H-Polymer_F7_funnel_h_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,22.9,holes,6,0,34.0,C10:2.0 D2.5:4.7 T3:27.4,0,0,0,,0,0
-Outlines/feeds_H-Polymer_F7_funnel_o_xp.nc,feeds_H-Polymer_F7_funnel,1,soft,30.0,24.0,25.0,outline,0,519,10.1,E10:10.1,5,30,0,,2.1,0
 Outlines/feeds_H-Polymer_head_block_h_yp.nc,feeds_H-Polymer_head_block,1,soft,26.0,19.5,24.0,holes,11,0,37.1,C10:4.0 D3.3:3.7 T4:29.4,0,0,0,"1 of 11, hole 6.05 mm, 23 mm deep: no cutter is so slim and so long",0,0
 Outlines/feeds_H-Polymer_head_block_h_zn.nc,feeds_H-Polymer_head_block,1,soft,26.0,24.0,20.0,holes,6,0,20.3,C10:2.0 D2.5:1.9 D5:3.3 T3:9.9 E10:3.2,0,0,0,"1 of 6, thread M6, 22 mm deep: by hand",0.5,0
 Outlines/feeds_H-Polymer_head_cooling_plate_h_xp.nc,feeds_H-Polymer_head_cooling_plate,1,soft,118.0,69.0,3.0,holes,4,0,3.5,C10:2.0 D3.3:1.5,0,0,0,,0,0

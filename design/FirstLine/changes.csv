@@ -1,241 +1,241 @@
 step,group,item,pieces,USD,with_freight_and_reserve_USD,why
-"19 places wait whose job a cell does, or that nothing uses",order,Actuonix L12-30-100-12-I,-3,-240.00,-328.32,"only for A-Regrip-cradle, E-Winder"
-"19 places wait whose job a cell does, or that nothing uses",order,Actuonix L12-30-210-12-I,-1,-80.00,-109.44,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",order,Actuonix L12-30-50-12-I,-8,-640.00,-875.52,"only for A-Regrip-cradle, C-Forge-verification, N06, N15, N20"
-"19 places wait whose job a cell does, or that nothing uses",order,IMX708-M12,-1,-42.16,-57.67,only for N05
-"19 places wait whose job a cell does, or that nothing uses",order,20060310,-2,-114.08,-156.06,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,DYHW-108-H3.5-10kg,-1,-123.81,-169.37,only for C-Forge-verification
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9C,-4,-6.20,-8.48,"only for A-Regrip-cradle, N05"
-"19 places wait whose job a cell does, or that nothing uses",order,MGNR-09-R1200-H-M,-0.46,-7.06,-9.66,"only for A-Regrip-cradle, N05"
-"19 places wait whose job a cell does, or that nothing uses",order,P70-1000045R,-16,-15.97,-21.85,only for C-Offline-controls
-"19 places wait whose job a cell does, or that nothing uses",order,CRBH258AUUT1,-2,-60.00,-82.08,"only for E-Metrology, E-Rotary"
-"19 places wait whose job a cell does, or that nothing uses",order,ITS-LS2924B-D-24VDC,-8,-95.44,-130.56,only for N02-D
-"19 places wait whose job a cell does, or that nothing uses",order,606ZZ,-9,-1.71,-2.34,"only for C-Forge-verification, C-Offline-controls, H-Finishing, H-Mill-drill, N06"
-"19 places wait whose job a cell does, or that nothing uses",order,BCUC-706-DF,-46,-119.14,-162.98,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N06, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,BCUC-708-DB,-5,-26.35,-36.05,"only for N15, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-98,-2,-67.42,-92.23,only for N18
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-109,-2,-67.42,-92.23,only for N18
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-148,-1,-33.71,-46.12,only for E-Linear
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-158,-2,-67.42,-92.23,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-185,-1,-33.71,-46.12,only for C-Offline-controls
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-199,-2,-67.42,-92.23,only for C-Forge-verification
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-214,-2,-67.42,-92.23,only for N06
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-251,-1,-33.71,-46.12,only for H-Finishing
-"19 places wait whose job a cell does, or that nothing uses",order,8 x 5 ball screw to drawing,-1,-150.00,-205.20,only for C-Offline-controls
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-10-10-108,-1,-51.86,-70.95,only for S-Service-cassette
-"19 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-10-10-396,-1,-51.86,-70.95,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L100,-6,-277.98,-380.28,"only for E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning"
-"19 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L134,-1,-46.33,-63.38,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L135,-1,-46.33,-63.38,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L136,-1,-46.33,-63.38,only for A-Regrip-cradle
-"19 places wait whose job a cell does, or that nothing uses",order,CALB-C2-JQ-1.0-500-GA,-0.363,-3.38,-4.63,"only for H-Datum-fixture, N15"
-"19 places wait whose job a cell does, or that nothing uses",order,CALB-C2-JQ-1.0-1000-GA,-1.207,-22.52,-30.80,only for N06
-"19 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d5,-38,-72.58,-99.29,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d8,-14,-21.56,-29.49,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, H-Finishing, H-Turning, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,CCLD-S1W-DF-1.0-20-B10-B10,-3,-6.72,-9.19,"only for N05, N06"
-"19 places wait whose job a cell does, or that nothing uses",order,CCLU-C2-C-1.0-20-B8-B-P8,-2,-11.35,-15.53,"only for H-Datum-fixture, N15"
-"19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-141,-5,-1.80,-2.46,"only for E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Turning"
-"19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-144,-7,-2.52,-3.45,"only for C-Forge-verification, C-Offline-controls, N06, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-156,-7,-2.52,-3.45,"only for C-Offline-controls, E-Linear, H-Datum-fixture, H-Finishing, H-Turning, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-168,-5,-1.80,-2.46,"only for E-Linear, N05, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-174,-2,-0.72,-0.98,"only for C-Forge-verification, N15"
-"19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d5-e5,-9,-24.57,-33.61,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d5-e6,-2,-5.46,-7.47,"only for N15, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d8-e8,-12,-32.76,-44.82,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D25-d5-e8,-9,-27.98,-38.28,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Finishing, N05, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-150-A1-F0,-1,-55.00,-75.24,only for N05
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-500-A1-F0,-1,-81.52,-111.52,only for S-Dry-exchange
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-600-A1-F0,-2,-184.30,-252.12,"only for H-Datum-fixture, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-150-A1-F0,-2,-107.34,-146.84,"only for N15, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-200-A1-F0,-1,-58.47,-79.99,only for E-Linear
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-200-A1-F5,-1,-58.47,-79.99,only for N05
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-300-A1-F0,-3,-198.09,-270.99,"only for C-Forge-verification, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-300-A1-F5,-2,-132.06,-180.66,"only for E-Metrology, E-Rotary"
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-400-A1-F0,-1,-71.56,-97.89,only for E-Linear
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-400-A1-F5,-6,-429.36,-587.36,"only for A-Regrip-cradle, E-Winder, H-Finishing, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-500-A1-F0,-1,-81.52,-111.52,only for C-Offline-controls
-"19 places wait whose job a cell does, or that nothing uses",order,SR1-500,-0.78,-44.30,-60.60,only for N05
-"19 places wait whose job a cell does, or that nothing uses",order,1266240,-7,-122.53,-167.62,"only for C-Offline-controls, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,K0818.122,-1,-25.85,-35.36,only for H-Datum-fixture
-"19 places wait whose job a cell does, or that nothing uses",order,ILD1220-10,-3,-1506.71,-2061.18,only for E-Metrology
-"19 places wait whose job a cell does, or that nothing uses",order,0906-0-15-20-76-14-11-0,-8,-4.67,-6.39,only for C-Forge-verification
-"19 places wait whose job a cell does, or that nothing uses",order,D2MQ-1,-74,-203.50,-278.39,"only for N02-D, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",order,E2S-W15 1M,-7,-191.46,-261.92,"only for A-Regrip-cradle, N15, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,F03-16PE,-1,-25.79,-35.28,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,DEV-16771,-2,-68.65,-93.92,only for C-Forge-verification
-"19 places wait whose job a cell does, or that nothing uses",order,EX-14A-PN,-5,-103.70,-141.86,"only for C-Offline-controls, H-Mill-drill, N05, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",order,EX-19B-PN,-9.5,-246.35,-337.01,"only for N02-D, N18, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,HG-C1030-P,-5,-1256.80,-1719.30,"only for C-Forge-verification, H-Datum-fixture, H-Turning"
-"19 places wait whose job a cell does, or that nothing uses",order,RADXA-X4,-1,-142.63,-195.11,only for C-Offline-controls
-"19 places wait whose job a cell does, or that nothing uses",order,SC1111,-1,-105.15,-143.85,only for C-Offline-controls
-"19 places wait whose job a cell does, or that nothing uses",order,SC1176,-1,-48.62,-66.52,only for N05
-"19 places wait whose job a cell does, or that nothing uses",order,7001 CDGA/P4A,-2,-9.08,-12.42,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",order,7008 CDGA/P4A,-2,-65.48,-89.57,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",order,10.01.01.00158,-4,-26.04,-35.62,only for H-Datum-fixture
-"19 places wait whose job a cell does, or that nothing uses",order,EG17-G5,-5,-146.30,-200.14,"only for E-Winder, N05, N06, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,MGL17-G5,-2,-26.00,-35.57,"only for H-Datum-fixture, N15"
-"19 places wait whose job a cell does, or that nothing uses",order,FX293X-040B-0010-L,-1,-20.45,-27.98,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",order,FX293X-100A-0050-L,-10,-204.50,-279.76,"only for E-Linear, N06, N15, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,FX293X-100A-0200-L,-3,-96.00,-131.33,only for H-Datum-fixture
-"19 places wait whose job a cell does, or that nothing uses",order,DRV5055A4QLPG,-4,-2.66,-3.63,"only for C-Offline-controls, E-Linear, E-Rotary"
-"19 places wait whose job a cell does, or that nothing uses",order,NAT6.0AM,-2,-44.07,-60.29,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,IMX335-USB,-11,-538.67,-736.90,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, N05, N06, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,DPS-301,-3,-60.00,-82.08,"only for H-Finishing, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,688ZZ,-24,-3.36,-4.60,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,nut M6x0.75 DIN 934,-23,-7.54,-10.31,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N06, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,nut M8x1 DIN 934,-2,-1.24,-1.70,"only for N15, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,retaining ring 6 DIN 471,-9,-0.13,-0.17,"only for C-Forge-verification, C-Offline-controls, H-Finishing, H-Mill-drill, N06"
-"19 places wait whose job a cell does, or that nothing uses",order,retaining ring 8 DIN 471,-1,-0.01,-0.02,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x10 ISO 10642,-44,-3.42,-4.68,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N15, N18, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x10 ISO 4762,-56,-4.36,-5.96,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Turning, N06, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x12 ISO 4762,-96,-7.47,-10.22,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x25 ISO 10642,-26,-2.02,-2.77,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M3x8 ISO 4762,-44,-3.42,-4.68,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N15, N18, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M4x10 ISO 4762,-48,-3.73,-5.11,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,screw M5x16 ISO 4762,-8,-0.62,-0.85,"only for H-Finishing, H-Turning"
-"19 places wait whose job a cell does, or that nothing uses",order,MGN12 rail 374 mm,-1,-9.22,-12.61,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,MGN12H carriage,-1,-0.80,-1.09,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,MGN15 rail 637 mm,-2,-30.32,-41.48,only for N06
-"19 places wait whose job a cell does, or that nothing uses",order,MGN15H carriage,-2,-0.00,-0.00,only for N06
-"19 places wait whose job a cell does, or that nothing uses",order,MGN5 rail 48 mm,-2,-7.17,-9.81,only for N18
-"19 places wait whose job a cell does, or that nothing uses",order,MGN5C carriage,-2,-0.00,-0.00,only for N18
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 100 mm,-1,-4.66,-6.37,only for E-Linear
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 107 mm,-2,-9.51,-13.01,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 108 mm,-1,-5.21,-7.13,only for H-Datum-fixture
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 121 mm,-2,-9.88,-13.52,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 122 mm,-1,-4.96,-6.78,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 137 mm,-1,-5.16,-7.06,only for C-Offline-controls
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 147 mm,-1,-5.29,-7.24,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 151 mm,-2,-10.69,-14.62,only for C-Forge-verification
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 159 mm,-1,-5.45,-7.46,only for A-Regrip-cradle
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 166 mm,-2,-11.09,-15.17,only for N06
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 214 mm,-1,-6.63,-9.07,only for H-Finishing
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 357 mm,-1,-8.11,-11.09,only for C-Offline-controls
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 47 mm,-1,-3.95,-5.40,only for N15
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 52 mm,-1,-4.02,-5.50,only for H-Finishing
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 55 mm,-2,-8.11,-11.10,only for E-Metrology
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 56 mm,-1,-4.51,-6.17,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 61 mm,-1,-4.14,-5.66,only for N18
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 66 mm,-2,-9.29,-12.71,only for E-Rotary
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 69 mm,-1,-4.24,-5.80,only for S-Service-cassette
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 72 mm,-1,-4.73,-6.47,only for N18
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9C carriage,-23,-5.57,-7.62,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, H-Finishing, H-Mill-drill, H-Turning, N06, N15, N18, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",order,MGN9H carriage,-6,-0.00,-0.00,"only for E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N18"
-"19 places wait whose job a cell does, or that nothing uses",order,MGMN200-G,-1,-7.95,-10.88,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",order,LED-BAR-28,-3,-17.50,-23.95,"only for N05, N20"
-"19 places wait whose job a cell does, or that nothing uses",order,Q-20-20-10-N,-1,-6.19,-8.46,only for E-Linear
-"19 places wait whose job a cell does, or that nothing uses",control,DDR-60G-12,-6,-191.65,-262.18,"only for A-Regrip-cradle, C-Forge-verification, E-Winder, N06, N15, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,DDR-15G-5,-8,-150.04,-205.26,"only for C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, N06, N15, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,25821,-14,-349.86,-478.61,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Turning, N06, N15, N20, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,26211,-6,-113.82,-155.71,"only for A-Regrip-cradle, C-Forge-verification, E-Winder, N06, N15, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,RS485 terminal block,-19,-40.61,-55.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,26244,-24,-548.77,-750.72,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,"feed terminal pair, 24 V lamp",-19,-40.61,-55.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,"4-channel load cell transmitter, RS485",-1,-57.95,-79.28,only for C-Forge-verification
-"19 places wait whose job a cell does, or that nothing uses",control,"unmanaged 8 port switch, 24 V",-3,-33.06,-45.23,"only for C-Forge-verification, C-Offline-controls, N05"
-"19 places wait whose job a cell does, or that nothing uses",control,Modbus RTU Relay (D),-5,-166.45,-227.70,"only for C-Offline-controls, H-Datum-fixture, H-Finishing, N02-D, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,AKH06-00,-2,-29.83,-40.81,"only for H-Datum-fixture, H-Finishing"
-"19 places wait whose job a cell does, or that nothing uses",control,PSE541-M5,-2,-137.44,-188.02,"only for H-Datum-fixture, H-Finishing"
-"19 places wait whose job a cell does, or that nothing uses",control,24 V vacuum pump 3-6 L/min,-3,-177.00,-242.14,"only for H-Datum-fixture, H-Finishing"
-"19 places wait whose job a cell does, or that nothing uses",control,drawing in README,-2,-26.26,-35.93,"only for H-Datum-fixture, H-Finishing"
-"19 places wait whose job a cell does, or that nothing uses",control,VT307V-5G1-01,-2,-64.24,-87.88,"only for H-Datum-fixture, H-Finishing"
-"19 places wait whose job a cell does, or that nothing uses",control,17HS08-1004-ME1K,-2,-36.00,-49.25,"only for E-Metrology, E-Rotary"
-"19 places wait whose job a cell does, or that nothing uses",control,17HS19-2004-ME1K,-18,-337.50,-461.70,"only for A-Regrip-cradle, E-Winder, N06, N18, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,42CME06,-22,-491.92,-672.95,"only for C-Forge-verification, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N20, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,42CME08-BZ,-30,-1593.60,-2180.04,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,57 mm 2 Nm,-1,-38.77,-53.04,only for H-Finishing
-"19 places wait whose job a cell does, or that nothing uses",control,57 mm 2 Nm with brake,-1,-90.00,-123.12,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",control,A6-EC400H2A1-M17,-1,-112.94,-154.51,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",control,A6-EC400H2B1-M17,-1,-134.42,-183.88,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",control,CS-3MB,-2,-27.62,-37.78,"only for A-Regrip-cradle, N15"
-"19 places wait whose job a cell does, or that nothing uses",control,A6-5M,-1,-16.24,-22.22,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",control,CS-5M,-19,-212.99,-291.37,"only for A-Regrip-cradle, E-Linear, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, N06, N18, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,CS-5MB,-14,-256.77,-351.26,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, H-Mill-drill, N15, N18, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",control,CS-10M,-24,-274.68,-375.76,"only for C-Forge-verification, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N18, N20, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,A6-10MB,-1,-27.62,-37.79,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",control,CS-10MB,-15,-218.12,-298.39,"only for E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N18, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,CL57E-4A,-10,-1135.90,-1553.91,"only for C-Forge-verification C-Offline-controls, E-Linear E-Metrology, E-Metrology E-Rotary, E-Winder H-Datum-fixture, H-Datum-fixture H-Finishing, N05 N06, N18, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,PR08-2DP,-1,-21.87,-29.92,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",control,SS-01GL micro switch,-62,-134.97,-184.64,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,"USB cable 3 m, thin",-11,-33.61,-45.98,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, N05, N06, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,pressure switch 20-200 Pa,-6,-172.80,-236.39,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N18, N20"
-"19 places wait whose job a cell does, or that nothing uses",control,power cable 4 x 0.75 mm2,-108.02,-101.47,-138.82,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,earth wire 6 mm2,-167.2,-198.60,-271.69,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,ring lug M6 6 mm2,-104,-23.20,-31.74,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",control,bus cable 2 x 2 x 0.25 mm2,-43.505,-13.47,-18.43,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",central,"Rails, ducts, terminals, labels",-19,-320.26,-438.11,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",central,Extraction,-0.286,-316.09,-432.42,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N18, N20"
-"19 places wait whose job a cell does, or that nothing uses",contract,Clear anodising,-24.181,-313.54,-376.24,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",contract,"Bench and Winding stations, bought parts",-0.74,-409.27,-491.12,only for Winding
-"19 places wait whose job a cell does, or that nothing uses",contract,Circuit boards,-2,-116.69,-140.03,"only for C-Forge-verification, C-Offline-controls"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium cut to size,-443.243,-2327.56,-2793.07,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-203.522,-976.38,-1171.65,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,S275JR,-208.895,-400.87,-481.04,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,POM-C natural,-7.794,-167.96,-201.56,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Winder, H-Turning, N02-D, N15, N20, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",material,"C45 ground, h6",-6.438,-54.36,-65.23,"only for E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05"
-"19 places wait whose job a cell does, or that nothing uses",material,G10/FR-4 glass laminate,-0.168,-56.57,-67.88,"only for C-Forge-verification, E-Linear, E-Rotary, E-Winder"
-"19 places wait whose job a cell does, or that nothing uses",material,CW004A half hard,-7.748,-354.04,-424.85,"only for E-Linear, E-Winder, H-Mill-drill, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,NBR 70 Shore A,-0.435,-77.97,-93.57,"only for E-Metrology, H-Finishing, N06, N15, N20, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",material,"borosilicate, ground edge",-0.007,-2.13,-2.55,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",material,polycarbonate sheet,-6.577,-63.66,-76.39,"only for H-Turning, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x10,-4,-0.31,-0.37,only for E-Linear
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x5,-16,-1.24,-1.49,"only for E-Rotary, N06, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x6,-12,-0.93,-1.12,"only for N18, N20"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x8,-10,-0.78,-0.93,"only for H-Turning, N20"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2x5,-4,-0.31,-0.37,only for N20
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M3x10,-7,-0.54,-0.65,only for C-Forge-verification
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M3x6,-24,-1.87,-2.24,only for N02-D
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M3x8,-2,-0.16,-0.19,only for N15
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x10,-67,-5.21,-6.26,"only for A-Regrip-cradle, C-Offline-controls, E-Metrology, E-Rotary, N05, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x12,-18,-1.40,-1.68,"only for C-Offline-controls, E-Linear, E-Rotary, E-Winder, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x16,-8,-0.62,-0.75,"only for E-Winder, H-Turning"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x20,-48,-3.73,-4.48,only for N02-D
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x25,-2,-0.16,-0.19,only for A-Regrip-cradle
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x35,-2,-0.16,-0.19,only for N18
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x8,-7,-0.54,-0.65,"only for C-Offline-controls, E-Linear, E-Winder, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M5x16,-56,-4.36,-5.23,"only for N02-D, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M6x16,-16,-1.24,-1.49,only for N18
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x10,-10,-0.78,-0.93,"only for H-Mill-drill, N05, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x12,-31,-2.41,-2.89,"only for A-Regrip-cradle, H-Mill-drill, N02-D, N18, N20"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x30,-4,-0.31,-0.37,only for N06
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x5,-2,-0.16,-0.19,only for E-Rotary
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x6,-56,-4.36,-5.23,"only for E-Rotary, H-Mill-drill, N02-D"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x8,-48,-3.73,-4.48,"only for E-Rotary, N02-D"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x10,-6,-0.47,-0.56,only for N05
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x5,-2,-0.16,-0.19,only for S-Dry-exchange
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x6,-2,-0.16,-0.19,only for N15
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x8,-20,-1.56,-1.87,"only for H-Mill-drill, N05"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x10,-42,-3.27,-3.92,"only for E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N15"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x12,-171,-13.30,-15.96,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x16,-33,-2.57,-3.08,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x25,-3,-0.23,-0.28,only for N18
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x6,-2,-0.16,-0.19,only for E-Metrology
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x8,-9,-0.70,-0.84,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x10,-462,-35.94,-43.13,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x12,-132,-10.27,-12.32,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-323,-25.13,-30.16,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x20,-241,-18.75,-22.50,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x25,-8,-0.62,-0.75,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x30,-3,-0.23,-0.28,"only for A-Regrip-cradle, N15"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x35,-2,-0.16,-0.19,only for N05
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-96,-7.47,-8.96,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-74,-5.76,-6.91,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x12,-156,-12.14,-14.56,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x120,-2,-0.16,-0.19,only for E-Winder
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-335,-26.06,-31.28,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-148,-11.51,-13.82,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x25,-24,-1.87,-2.24,"only for A-Regrip-cradle, H-Finishing, H-Turning"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x35,-1,-0.08,-0.09,only for A-Regrip-cradle
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x55,-4,-0.31,-0.37,only for H-Mill-drill
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x8,-1,-0.08,-0.09,only for N18
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M6x25,-2,-0.16,-0.19,only for S-Service-cassette
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M3x10,-8,-0.62,-0.75,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x10,-2,-0.16,-0.19,only for S-Dry-exchange
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x12,-14,-1.09,-1.31,"only for H-Turning, S-Dry-exchange"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M5x16,-10,-0.78,-0.93,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",material,S275JR,-0.282,-0.54,-0.65,"only for H-Turning, N05, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-134.195,-643.79,-772.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,steel,-5.821,-26.64,-31.97,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,Actuonix L12-30-100-12-I,-3,-240.00,-328.32,"only for A-Regrip-cradle, E-Winder"
+"20 places wait whose job a cell does, or that nothing uses",order,Actuonix L12-30-210-12-I,-1,-80.00,-109.44,only for E-Winder
+"20 places wait whose job a cell does, or that nothing uses",order,Actuonix L12-30-50-12-I,-8,-640.00,-875.52,"only for A-Regrip-cradle, C-Forge-verification, N06, N15, N20"
+"20 places wait whose job a cell does, or that nothing uses",order,IMX708-M12,-1,-42.16,-57.67,only for N05
+"20 places wait whose job a cell does, or that nothing uses",order,20060310,-2,-114.08,-156.06,only for N15
+"20 places wait whose job a cell does, or that nothing uses",order,DYHW-108-H3.5-10kg,-1,-123.81,-169.37,only for C-Forge-verification
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9C,-4,-6.20,-8.48,"only for A-Regrip-cradle, N05"
+"20 places wait whose job a cell does, or that nothing uses",order,MGNR-09-R1200-H-M,-0.46,-7.06,-9.66,"only for A-Regrip-cradle, N05"
+"20 places wait whose job a cell does, or that nothing uses",order,P70-1000045R,-16,-15.97,-21.85,only for C-Offline-controls
+"20 places wait whose job a cell does, or that nothing uses",order,CRBH258AUUT1,-2,-60.00,-82.08,"only for E-Metrology, E-Rotary"
+"20 places wait whose job a cell does, or that nothing uses",order,ITS-LS2924B-D-24VDC,-8,-95.44,-130.56,only for N02-D
+"20 places wait whose job a cell does, or that nothing uses",order,606ZZ,-9,-1.71,-2.34,"only for C-Forge-verification, C-Offline-controls, H-Finishing, H-Mill-drill, N06"
+"20 places wait whose job a cell does, or that nothing uses",order,BCUC-706-DF,-46,-119.14,-162.98,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N06, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,BCUC-708-DB,-5,-26.35,-36.05,"only for N15, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-98,-2,-67.42,-92.23,only for N18
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-109,-2,-67.42,-92.23,only for N18
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-148,-1,-33.71,-46.12,only for E-Linear
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-158,-2,-67.42,-92.23,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-185,-1,-33.71,-46.12,only for C-Offline-controls
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-199,-2,-67.42,-92.23,only for C-Forge-verification
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-214,-2,-67.42,-92.23,only for N06
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-08-5-251,-1,-33.71,-46.12,only for H-Finishing
+"20 places wait whose job a cell does, or that nothing uses",order,8 x 5 ball screw to drawing,-1,-150.00,-205.20,only for C-Offline-controls
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-10-10-108,-1,-51.86,-70.95,only for S-Service-cassette
+"20 places wait whose job a cell does, or that nothing uses",order,BPGF-C5-10-10-396,-1,-51.86,-70.95,only for N15
+"20 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L100,-6,-277.98,-380.28,"only for E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning"
+"20 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L134,-1,-46.33,-63.38,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L135,-1,-46.33,-63.38,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",order,BSHD-C7-8-2-L136,-1,-46.33,-63.38,only for A-Regrip-cradle
+"20 places wait whose job a cell does, or that nothing uses",order,CALB-C2-JQ-1.0-500-GA,-0.363,-3.38,-4.63,"only for H-Datum-fixture, N15"
+"20 places wait whose job a cell does, or that nothing uses",order,CALB-C2-JQ-1.0-1000-GA,-1.207,-22.52,-30.80,only for N06
+"20 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d5,-38,-72.58,-99.29,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,CBTH-AH1-S3M100-20-d8,-14,-21.56,-29.49,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, H-Finishing, H-Turning, N05, N15, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,CCLD-S1W-DF-1.0-20-B10-B10,-3,-6.72,-9.19,"only for N05, N06"
+"20 places wait whose job a cell does, or that nothing uses",order,CCLU-C2-C-1.0-20-B8-B-P8,-2,-11.35,-15.53,"only for H-Datum-fixture, N15"
+"20 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-141,-5,-1.80,-2.46,"only for E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Turning"
+"20 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-144,-7,-2.52,-3.45,"only for C-Forge-verification, C-Offline-controls, N06, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-156,-7,-2.52,-3.45,"only for C-Offline-controls, E-Linear, H-Datum-fixture, H-Finishing, H-Turning, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-168,-5,-1.80,-2.46,"only for E-Linear, N05, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",order,CDTC-P1-S3M-100-174,-2,-0.72,-0.98,"only for C-Forge-verification, N15"
+"20 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d5-e5,-9,-24.57,-33.61,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d5-e6,-2,-5.46,-7.47,"only for N15, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D19-d8-e8,-12,-32.76,-44.82,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,CXJH-C-D25-d5-e8,-9,-27.98,-38.28,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Finishing, N05, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-150-A1-F0,-1,-55.00,-75.24,only for N05
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-500-A1-F0,-1,-81.52,-111.52,only for S-Dry-exchange
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-10-C-600-A1-F0,-2,-184.30,-252.12,"only for H-Datum-fixture, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-150-A1-F0,-2,-107.34,-146.84,"only for N15, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-200-A1-F0,-1,-58.47,-79.99,only for E-Linear
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-200-A1-F5,-1,-58.47,-79.99,only for N05
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-300-A1-F0,-3,-198.09,-270.99,"only for C-Forge-verification, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-300-A1-F5,-2,-132.06,-180.66,"only for E-Metrology, E-Rotary"
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-400-A1-F0,-1,-71.56,-97.89,only for E-Linear
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-400-A1-F5,-6,-429.36,-587.36,"only for A-Regrip-cradle, E-Winder, H-Finishing, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,JKK60-5-C-500-A1-F0,-1,-81.52,-111.52,only for C-Offline-controls
+"20 places wait whose job a cell does, or that nothing uses",order,SR1-500,-0.78,-44.30,-60.60,only for N05
+"20 places wait whose job a cell does, or that nothing uses",order,1266240,-7,-122.53,-167.62,"only for C-Offline-controls, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,K0818.122,-1,-25.85,-35.36,only for H-Datum-fixture
+"20 places wait whose job a cell does, or that nothing uses",order,ILD1220-10,-3,-1506.71,-2061.18,only for E-Metrology
+"20 places wait whose job a cell does, or that nothing uses",order,0906-0-15-20-76-14-11-0,-8,-4.67,-6.39,only for C-Forge-verification
+"20 places wait whose job a cell does, or that nothing uses",order,D2MQ-1,-74,-203.50,-278.39,"only for N02-D, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",order,E2S-W15 1M,-7,-191.46,-261.92,"only for A-Regrip-cradle, N15, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,F03-16PE,-1,-25.79,-35.28,only for N15
+"20 places wait whose job a cell does, or that nothing uses",order,DEV-16771,-2,-68.65,-93.92,only for C-Forge-verification
+"20 places wait whose job a cell does, or that nothing uses",order,EX-14A-PN,-5,-103.70,-141.86,"only for C-Offline-controls, H-Mill-drill, N05, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",order,EX-19B-PN,-9.5,-246.35,-337.01,"only for N02-D, N18, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,HG-C1030-P,-5,-1256.80,-1719.30,"only for C-Forge-verification, H-Datum-fixture, H-Turning"
+"20 places wait whose job a cell does, or that nothing uses",order,RADXA-X4,-1,-142.63,-195.11,only for C-Offline-controls
+"20 places wait whose job a cell does, or that nothing uses",order,SC1111,-1,-105.15,-143.85,only for C-Offline-controls
+"20 places wait whose job a cell does, or that nothing uses",order,SC1176,-1,-48.62,-66.52,only for N05
+"20 places wait whose job a cell does, or that nothing uses",order,7001 CDGA/P4A,-2,-9.08,-12.42,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",order,7008 CDGA/P4A,-2,-65.48,-89.57,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",order,10.01.01.00158,-4,-26.04,-35.62,only for H-Datum-fixture
+"20 places wait whose job a cell does, or that nothing uses",order,EG17-G5,-5,-146.30,-200.14,"only for E-Winder, N05, N06, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,MGL17-G5,-2,-26.00,-35.57,"only for H-Datum-fixture, N15"
+"20 places wait whose job a cell does, or that nothing uses",order,FX293X-040B-0010-L,-1,-20.45,-27.98,only for E-Winder
+"20 places wait whose job a cell does, or that nothing uses",order,FX293X-100A-0050-L,-10,-204.50,-279.76,"only for E-Linear, N06, N15, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,FX293X-100A-0200-L,-3,-96.00,-131.33,only for H-Datum-fixture
+"20 places wait whose job a cell does, or that nothing uses",order,DRV5055A4QLPG,-4,-2.66,-3.63,"only for C-Offline-controls, E-Linear, E-Rotary"
+"20 places wait whose job a cell does, or that nothing uses",order,NAT6.0AM,-2,-44.07,-60.29,only for N15
+"20 places wait whose job a cell does, or that nothing uses",order,IMX335-USB,-11,-538.67,-736.90,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, N05, N06, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,DPS-301,-3,-60.00,-82.08,"only for H-Finishing, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,688ZZ,-24,-3.36,-4.60,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,nut M6x0.75 DIN 934,-23,-7.54,-10.31,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, H-Turning, N06, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,nut M8x1 DIN 934,-2,-1.24,-1.70,"only for N15, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,retaining ring 6 DIN 471,-9,-0.13,-0.17,"only for C-Forge-verification, C-Offline-controls, H-Finishing, H-Mill-drill, N06"
+"20 places wait whose job a cell does, or that nothing uses",order,retaining ring 8 DIN 471,-1,-0.01,-0.02,only for N15
+"20 places wait whose job a cell does, or that nothing uses",order,screw M3x10 ISO 10642,-44,-3.42,-4.68,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N15, N18, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,screw M3x10 ISO 4762,-56,-4.36,-5.96,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Finishing, H-Turning, N06, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,screw M3x12 ISO 4762,-96,-7.47,-10.22,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,screw M3x25 ISO 10642,-26,-2.02,-2.77,"only for C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,screw M3x8 ISO 4762,-44,-3.42,-4.68,"only for A-Regrip-cradle, C-Offline-controls, H-Mill-drill, N15, N18, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,screw M4x10 ISO 4762,-48,-3.73,-5.11,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N15, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,screw M5x16 ISO 4762,-8,-0.62,-0.85,"only for H-Finishing, H-Turning"
+"20 places wait whose job a cell does, or that nothing uses",order,MGN12 rail 374 mm,-1,-9.22,-12.61,only for N15
+"20 places wait whose job a cell does, or that nothing uses",order,MGN12H carriage,-1,-0.80,-1.09,only for N15
+"20 places wait whose job a cell does, or that nothing uses",order,MGN15 rail 637 mm,-2,-30.32,-41.48,only for N06
+"20 places wait whose job a cell does, or that nothing uses",order,MGN15H carriage,-2,-0.00,-0.00,only for N06
+"20 places wait whose job a cell does, or that nothing uses",order,MGN5 rail 48 mm,-2,-7.17,-9.81,only for N18
+"20 places wait whose job a cell does, or that nothing uses",order,MGN5C carriage,-2,-0.00,-0.00,only for N18
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 100 mm,-1,-4.66,-6.37,only for E-Linear
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 107 mm,-2,-9.51,-13.01,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 108 mm,-1,-5.21,-7.13,only for H-Datum-fixture
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 121 mm,-2,-9.88,-13.52,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 122 mm,-1,-4.96,-6.78,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 137 mm,-1,-5.16,-7.06,only for C-Offline-controls
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 147 mm,-1,-5.29,-7.24,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 151 mm,-2,-10.69,-14.62,only for C-Forge-verification
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 159 mm,-1,-5.45,-7.46,only for A-Regrip-cradle
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 166 mm,-2,-11.09,-15.17,only for N06
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 214 mm,-1,-6.63,-9.07,only for H-Finishing
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 357 mm,-1,-8.11,-11.09,only for C-Offline-controls
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 47 mm,-1,-3.95,-5.40,only for N15
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 52 mm,-1,-4.02,-5.50,only for H-Finishing
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 55 mm,-2,-8.11,-11.10,only for E-Metrology
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 56 mm,-1,-4.51,-6.17,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 61 mm,-1,-4.14,-5.66,only for N18
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 66 mm,-2,-9.29,-12.71,only for E-Rotary
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 69 mm,-1,-4.24,-5.80,only for S-Service-cassette
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9 rail 72 mm,-1,-4.73,-6.47,only for N18
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9C carriage,-23,-5.57,-7.62,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, H-Finishing, H-Mill-drill, H-Turning, N06, N15, N18, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",order,MGN9H carriage,-6,-0.00,-0.00,"only for E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N18"
+"20 places wait whose job a cell does, or that nothing uses",order,MGMN200-G,-1,-7.95,-10.88,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",order,LED-BAR-28,-3,-17.50,-23.95,"only for N05, N20"
+"20 places wait whose job a cell does, or that nothing uses",order,Q-20-20-10-N,-1,-6.19,-8.46,only for E-Linear
+"20 places wait whose job a cell does, or that nothing uses",control,DDR-60G-12,-6,-191.65,-262.18,"only for A-Regrip-cradle, C-Forge-verification, E-Winder, N06, N15, N20"
+"20 places wait whose job a cell does, or that nothing uses",control,DDR-15G-5,-8,-150.04,-205.26,"only for C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, N06, N15, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,25821,-14,-349.86,-478.61,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Turning, N06, N15, N20, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,26211,-6,-113.82,-155.71,"only for A-Regrip-cradle, C-Forge-verification, E-Winder, N06, N15, N20"
+"20 places wait whose job a cell does, or that nothing uses",control,RS485 terminal block,-19,-40.61,-55.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,26244,-24,-548.77,-750.72,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,"feed terminal pair, 24 V lamp",-19,-40.61,-55.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,"4-channel load cell transmitter, RS485",-1,-57.95,-79.28,only for C-Forge-verification
+"20 places wait whose job a cell does, or that nothing uses",control,"unmanaged 8 port switch, 24 V",-3,-33.06,-45.23,"only for C-Forge-verification, C-Offline-controls, N05"
+"20 places wait whose job a cell does, or that nothing uses",control,Modbus RTU Relay (D),-5,-166.45,-227.70,"only for C-Offline-controls, H-Datum-fixture, H-Finishing, N02-D, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,AKH06-00,-2,-29.83,-40.81,"only for H-Datum-fixture, H-Finishing"
+"20 places wait whose job a cell does, or that nothing uses",control,PSE541-M5,-2,-137.44,-188.02,"only for H-Datum-fixture, H-Finishing"
+"20 places wait whose job a cell does, or that nothing uses",control,24 V vacuum pump 3-6 L/min,-3,-177.00,-242.14,"only for H-Datum-fixture, H-Finishing"
+"20 places wait whose job a cell does, or that nothing uses",control,drawing in README,-2,-26.26,-35.93,"only for H-Datum-fixture, H-Finishing"
+"20 places wait whose job a cell does, or that nothing uses",control,VT307V-5G1-01,-2,-64.24,-87.88,"only for H-Datum-fixture, H-Finishing"
+"20 places wait whose job a cell does, or that nothing uses",control,17HS08-1004-ME1K,-2,-36.00,-49.25,"only for E-Metrology, E-Rotary"
+"20 places wait whose job a cell does, or that nothing uses",control,17HS19-2004-ME1K,-18,-337.50,-461.70,"only for A-Regrip-cradle, E-Winder, N06, N18, N20"
+"20 places wait whose job a cell does, or that nothing uses",control,42CME06,-22,-491.92,-672.95,"only for C-Forge-verification, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N20, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,42CME08-BZ,-30,-1593.60,-2180.04,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,57 mm 2 Nm,-1,-38.77,-53.04,only for H-Finishing
+"20 places wait whose job a cell does, or that nothing uses",control,57 mm 2 Nm with brake,-1,-90.00,-123.12,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",control,A6-EC400H2A1-M17,-1,-112.94,-154.51,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",control,A6-EC400H2B1-M17,-1,-134.42,-183.88,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",control,CS-3MB,-2,-27.62,-37.78,"only for A-Regrip-cradle, N15"
+"20 places wait whose job a cell does, or that nothing uses",control,A6-5M,-1,-16.24,-22.22,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",control,CS-5M,-19,-212.99,-291.37,"only for A-Regrip-cradle, E-Linear, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, N06, N18, N20"
+"20 places wait whose job a cell does, or that nothing uses",control,CS-5MB,-14,-256.77,-351.26,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, H-Mill-drill, N15, N18, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",control,CS-10M,-24,-274.68,-375.76,"only for C-Forge-verification, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N18, N20, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,A6-10MB,-1,-27.62,-37.79,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",control,CS-10MB,-15,-218.12,-298.39,"only for E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Turning, N05, N06, N18, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,CL57E-4A,-10,-1135.90,-1553.91,"only for C-Forge-verification C-Offline-controls, E-Linear E-Metrology, E-Metrology E-Rotary, E-Winder H-Datum-fixture, H-Datum-fixture H-Finishing, N05 N06, N18, N20"
+"20 places wait whose job a cell does, or that nothing uses",control,PR08-2DP,-1,-21.87,-29.92,only for E-Winder
+"20 places wait whose job a cell does, or that nothing uses",control,SS-01GL micro switch,-62,-134.97,-184.64,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,"USB cable 3 m, thin",-11,-33.61,-45.98,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, N05, N06, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,pressure switch 20-200 Pa,-6,-172.80,-236.39,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N18, N20"
+"20 places wait whose job a cell does, or that nothing uses",control,power cable 4 x 0.75 mm2,-108.02,-101.47,-138.82,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,earth wire 6 mm2,-167.2,-198.60,-271.69,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,ring lug M6 6 mm2,-104,-23.20,-31.74,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",control,bus cable 2 x 2 x 0.25 mm2,-43.505,-13.47,-18.43,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",central,"Rails, ducts, terminals, labels",-19,-320.26,-438.11,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",central,Extraction,-0.286,-316.09,-432.42,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N18, N20"
+"20 places wait whose job a cell does, or that nothing uses",contract,Clear anodising,-24.181,-313.54,-376.24,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",contract,"Bench and Winding stations, bought parts",-0.74,-409.27,-491.12,only for Winding
+"20 places wait whose job a cell does, or that nothing uses",contract,Circuit boards,-2,-116.69,-140.03,"only for C-Forge-verification, C-Offline-controls"
+"20 places wait whose job a cell does, or that nothing uses",material,aluminium cut to size,-443.243,-2327.56,-2793.07,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-203.522,-976.38,-1171.65,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,S275JR,-208.895,-400.87,-481.04,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,POM-C natural,-7.794,-167.96,-201.56,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Winder, H-Turning, N02-D, N15, N20, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",material,"C45 ground, h6",-6.438,-54.36,-65.23,"only for E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05"
+"20 places wait whose job a cell does, or that nothing uses",material,G10/FR-4 glass laminate,-0.168,-56.57,-67.88,"only for C-Forge-verification, E-Linear, E-Rotary, E-Winder"
+"20 places wait whose job a cell does, or that nothing uses",material,CW004A half hard,-7.748,-354.04,-424.85,"only for E-Linear, E-Winder, H-Mill-drill, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,NBR 70 Shore A,-0.435,-77.97,-93.57,"only for E-Metrology, H-Finishing, N06, N15, N20, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",material,"borosilicate, ground edge",-0.007,-2.13,-2.55,only for E-Winder
+"20 places wait whose job a cell does, or that nothing uses",material,polycarbonate sheet,-6.577,-63.66,-76.39,"only for H-Turning, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x10,-4,-0.31,-0.37,only for E-Linear
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x5,-16,-1.24,-1.49,"only for E-Rotary, N06, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x6,-12,-0.93,-1.12,"only for N18, N20"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2.5x8,-10,-0.78,-0.93,"only for H-Turning, N20"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M2x5,-4,-0.31,-0.37,only for N20
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M3x10,-7,-0.54,-0.65,only for C-Forge-verification
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M3x6,-24,-1.87,-2.24,only for N02-D
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M3x8,-2,-0.16,-0.19,only for N15
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x10,-67,-5.21,-6.26,"only for A-Regrip-cradle, C-Offline-controls, E-Metrology, E-Rotary, N05, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x12,-18,-1.40,-1.68,"only for C-Offline-controls, E-Linear, E-Rotary, E-Winder, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x16,-8,-0.62,-0.75,"only for E-Winder, H-Turning"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x20,-48,-3.73,-4.48,only for N02-D
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x25,-2,-0.16,-0.19,only for A-Regrip-cradle
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x35,-2,-0.16,-0.19,only for N18
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M4x8,-7,-0.54,-0.65,"only for C-Offline-controls, E-Linear, E-Winder, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M5x16,-56,-4.36,-5.23,"only for N02-D, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 10642 M6x16,-16,-1.24,-1.49,only for N18
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x10,-10,-0.78,-0.93,"only for H-Mill-drill, N05, N06"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x12,-31,-2.41,-2.89,"only for A-Regrip-cradle, H-Mill-drill, N02-D, N18, N20"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x30,-4,-0.31,-0.37,only for N06
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x5,-2,-0.16,-0.19,only for E-Rotary
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x6,-56,-4.36,-5.23,"only for E-Rotary, H-Mill-drill, N02-D"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2.5x8,-48,-3.73,-4.48,"only for E-Rotary, N02-D"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x10,-6,-0.47,-0.56,only for N05
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x5,-2,-0.16,-0.19,only for S-Dry-exchange
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x6,-2,-0.16,-0.19,only for N15
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M2x8,-20,-1.56,-1.87,"only for H-Mill-drill, N05"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x10,-42,-3.27,-3.92,"only for E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N15"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x12,-171,-13.30,-15.96,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x16,-33,-2.57,-3.08,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x25,-3,-0.23,-0.28,only for N18
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x6,-2,-0.16,-0.19,only for E-Metrology
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M3x8,-9,-0.70,-0.84,"only for C-Offline-controls, E-Metrology, H-Datum-fixture, N06"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x10,-462,-35.94,-43.13,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x12,-132,-10.27,-12.32,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-323,-25.13,-30.16,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x20,-241,-18.75,-22.50,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Turning, N02-D, N05, N06, N15, N18, N20, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x25,-8,-0.62,-0.75,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x30,-3,-0.23,-0.28,"only for A-Regrip-cradle, N15"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x35,-2,-0.16,-0.19,only for N05
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-96,-7.47,-8.96,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-74,-5.76,-6.91,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, N05, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x12,-156,-12.14,-14.56,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Winder, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x120,-2,-0.16,-0.19,only for E-Winder
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-335,-26.06,-31.28,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-148,-11.51,-13.82,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x25,-24,-1.87,-2.24,"only for A-Regrip-cradle, H-Finishing, H-Turning"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x35,-1,-0.08,-0.09,only for A-Regrip-cradle
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x55,-4,-0.31,-0.37,only for H-Mill-drill
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x8,-1,-0.08,-0.09,only for N18
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M6x25,-2,-0.16,-0.19,only for S-Service-cassette
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M3x10,-8,-0.62,-0.75,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x10,-2,-0.16,-0.19,only for S-Dry-exchange
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x12,-14,-1.09,-1.31,"only for H-Turning, S-Dry-exchange"
+"20 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M5x16,-10,-0.78,-0.93,only for H-Turning
+"20 places wait whose job a cell does, or that nothing uses",material,S275JR,-0.282,-0.54,-0.65,"only for H-Turning, N05, N06"
+"20 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-134.195,-643.79,-772.55,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N18, S-Dry-exchange, S-Service-cassette"
+"20 places wait whose job a cell does, or that nothing uses",material,steel,-5.821,-26.64,-31.97,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 6 options that only other products need are left out,order,Actuonix L12-30-50-12-I,-4,-320.00,-437.76,"only for C-Dry-pattern-bench, E-Storage"
 6 options that only other products need are left out,order,CA2-B0-34-650-322-C,-2,-37.60,-51.44,only for E-Distribution
 6 options that only other products need are left out,order,P19-0121,-26,-97.93,-133.97,"only for C-Receiver-adapter, E-Distribution"
@@ -1370,8 +1370,8 @@ Rail boards R1,own boards,rail board R1-MV,9,279.81,382.78,
 Rail boards R1,own boards,rail board R1-N,9,170.10,232.70,
 Rail boards R1,own boards,crimped terminals and plugs for the boards R1,0.597,31.91,43.65,
 Rail boards R1,own boards,"relay for the oven fan, spacers and screws of the boards R1",1,89.00,121.75,
-"Step drives D4 where no axis can fall, 17 of 41",control,CL57E-4A,-16,-1817.44,-2486.26,"our own drive D4: D1-05, D1-06, D1-11, D1-14, D1-16, D1-21, D1-22, D2-07, D2-15, D2-16, D2-17, D2-20, D2-24, D2-25, D2-26, D2-27"
-"Step drives D4 where no axis can fall, 17 of 41",own boards,step drive D4,17,714.90,977.99,
+"Step drives D4 where no axis can fall, 16 of 38",control,CL57E-4A,-16,-1817.44,-2486.26,"our own drive D4: D1-05, D1-06, D1-11, D1-14, D1-16, D1-21, D1-22, D2-07, D2-15, D2-16, D2-17, D2-20, D2-24, D2-25, D2-26, D2-27"
+"Step drives D4 where no axis can fall, 16 of 38",own boards,step drive D4,17,714.90,977.99,
 "Our own sensors, and N22 that calibrates them",order,HG-C1030-P,-3,-754.08,-1031.58,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",order,ILD1220-50,-1,-502.24,-687.06,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",own boards,gap sensor T1,4,437.54,598.55,
@@ -2299,10 +2299,10 @@ correction: every line in cents: the price list has whole dollars,material,alumi
 correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.23,0.28,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.03,0.03,cents
 correction: every line in cents: the price list has whole dollars,material,steel,0,-0.12,-0.14,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.36,-0.43,cents
-correction: every line in cents: the price list has whole dollars,material,steel,0,-0.13,-0.15,cents
-correction: every line in cents: the price list has whole dollars,material,printed holders,0,0.39,0.47,cents
-correction: every line in cents: the price list has whole dollars,material,plastic,0,-0.20,-0.24,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.02,0.03,cents
+correction: every line in cents: the price list has whole dollars,material,steel,0,-0.16,-0.20,cents
+correction: every line in cents: the price list has whole dollars,material,printed holders,0,0.49,0.59,cents
+correction: every line in cents: the price list has whole dollars,material,plastic,0,-0.49,-0.58,cents
 correction: every line in cents: the price list has whole dollars,slides,bush,0,0.13,0.18,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x6,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x8,0,-0.38,-0.52,cents
@@ -2536,7 +2536,7 @@ correction: every line in cents: the price list has whole dollars,slides,"heat b
 correction: every line in cents: the price list has whole dollars,slides,"heater cartridge 24 V 50 W, 6 mm",0,-0.30,-0.40,cents
 correction: every line in cents: the price list has whole dollars,slides,hose fitting M12x1 for 6 mm hose,0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,hose fitting M12x1 for 9 mm hose,0,-0.35,-0.48,cents
-correction: every line in cents: the price list has whole dollars,slides,insert M3x5.7 for heat,0,0.08,0.11,cents
+correction: every line in cents: the price list has whole dollars,slides,insert M3x5.7 for heat,0,0.17,0.23,cents
 correction: every line in cents: the price list has whole dollars,slides,key 6x6x18,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,lever M5x45 with ball,0,-0.02,-0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,lock nut M12x1,0,-0.11,-0.15,cents

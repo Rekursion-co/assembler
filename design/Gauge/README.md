@@ -80,7 +80,7 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 | How exact is a bore of 22 mm? | 1.9 µm, 19 of 20 times |
 | How many bad sizes does it pass? | At worst 109 in a million. The parts that come in are assumed to have 2,700 |
 | How many good ones does it hand back? | 3 of 100 |
-| What if it measures twice as badly? | Then it can judge 82 of the 226 sizes. The edges stay as they are |
+| What if it measures twice as badly? | Then it can judge 87 of the 238 sizes. The edges stay as they are |
 | Do the neighbours disturb it? | Hardly. It waits when the shelf shakes three times as hard as usual |
 | Does it make sparks or dust that can burn? | In the model there is 21 times less dust in the air than allowed. That does not cover the filter, see below |
 

@@ -1006,16 +1006,23 @@ def filament():
     f = F(1, (xa + xb) / 2, za + 114.0)
     lid = yb - 3.9
     ax = [(a * 71.5, -85) for a in (-1, 1)]
+    corner = [(a, x, b, z) for a, x in ((-1, xa + 7), (1, xb - 7)) for b, z in ((-1, za + 7), (1, zb - 7))]  # the screws of the lid need something behind the wall of 4 mm
+    # box, lid and hood are printed: nobody of us cuts and glues acrylic, and no list had bought any
     m.add(
         'cartridge',
         cut(
-            box(xa, xb, ya, lid - 0.1, za, zb),
-            box(xa + 4, xb - 4, ya + 4, yb, za + 4, zb - 4),
+            fuse(
+                cut(box(xa, xb, ya, lid - 0.1, za, zb), box(xa + 4, xb - 4, ya + 4, yb, za + 4, zb - 4)),
+                *(box(*sorted((x + 5 * a, x - 5 * a)), ya + 2, lid - 0.1, *sorted((z + 5 * b, z - 5 * b))) for a, x, b, z in corner),
+                *(f.cy(16, *u, ya + 3, ya + 14) for u in ax),
+            ),
             hx(10, y0, zf, xb - 5, xb + 1),
             *(hx(4.5, y0, z, xa - 1, xa + 5) for z in (985.0, 1081.0)),
+            *(hy(4.0, x, z, lid - 7.5, lid + 1) for _, x, _, z in corner),
+            *(f.cy(8.1, *u, ya + 4, ya + 15) for u in ax),
         ),
-        'acrylic 4 mm, laser cut and glued',
-        'Five panels. Rough the edges, glue with acrylic cement. The spool stands on two rollers.',
+        'PETG, printed',
+        'One piece, printed with its opening up and with four lines of wall, so that no damp air comes through. Press the four inserts into the corner posts with a soldering iron. The spool stands on two rollers.',
     )
     m.add(
         'lid',
@@ -1025,14 +1032,15 @@ def filament():
             *(f.cy(8.2, *u, lid - 1, yb + 1) for u in ax),
             Part.makeSphere(2.6, V(760, yb + 1.0, 935)),
         ),
-        'acrylic 4 mm, laser cut',
-        'Foam seal 1 mm all round. Four thumb screws. A small dimple for the ball that holds the cartridge in its place.',
+        'PETG, printed',
+        'Print it flat. Foam seal 1 mm all round. Four thumb screws. A small dimple for the ball that holds the cartridge in its place.',
     )
     m.screws['thumb screw M3x8'] += 4
+    m.screws['insert M3x5.7 for heat'] += 4
     m.screws['foam seal 1x6 mm, self-adhesive, 1 m'] += 1
     m.screws['drying agent bag 50 g'] += 1
     for a, u in zip((-1, 1), ax):
-        m.add(f'axle_{a}', f.cy(8, *u, ya + 4, yb), 'steel, 8 mm rod', 'Glued into a ring on the inner panel.')
+        m.add(f'axle_{a}', f.cy(8, *u, ya + 4, yb), 'steel, 8 mm rod', 'Glued into its ring in the cartridge.')
         [
             m.add(f'roller_{a}_{j}', cut(f.cy(22, *u, w, w + 7), f.cy(8, *u, w - 1, w + 8)), BU, '608', buy=True, group='spool')  # fmt: skip
             for j, w in enumerate((ya + 19, ya + 73))
@@ -1092,8 +1100,8 @@ def filament():
             hx(2.5, y0, zf, 950, 970),
             *(hx(2.5, y0 + a, zf, 939, 950) for a in (-11.5, 11.5)),
         ),
-        'POM',
-        'Milled block with a funnel. It leads the loose end of the filament into the extruder.',
+        'PETG, printed',
+        'Funnel. It leads the loose end of the filament into the extruder. Print it with the wide end down. The two screws cut their threads into it.',
     )
     m.screws['M3x10 countersunk'] += 2
     # the motor is on the side of the guide, the filament passes 23 mm in front of its face and 4.25 mm above its shaft, as the maker of the extruder draws it
@@ -1142,14 +1150,14 @@ def filament():
         'hood',
         cut(
             fuse(
-                cut(box(hx0, hx1, hy0, hy1, hz0, hz1), box(hx0 + 1, hx1 - 1, hy0 + 1, hy1 - 1, hz0 - 1, hz1 - 1)),
-                *(box(*sorted((x, x + a * 12)), hy0, hy1, hz0, hz0 + 1) for x, a in ((hx0, -1), (hx1, 1))),
+                cut(box(hx0, hx1, hy0, hy1, hz0, hz1), box(hx0 + 1.6, hx1 - 1.6, hy0 + 1.6, hy1 - 1.6, hz0 - 1, hz1 - 1)),
+                *(box(*sorted((x, x + a * 12)), hy0, hy1, hz0, hz0 + 1.6) for x, a in ((hx0, -1), (hx1, 1))),
             ),
             box(*W.SLIT, hy0 - 1, hy0 + 2, hz1 - 17, hz1 - 1),
             *(hz(3.4, *q, hz0 - 1, hz0 + 2) for q in rim),
         ),
-        'aluminium sheet 1 mm, bent',
-        'Closes the window in the lid. The tube comes in through the slit, and the extractor draws a little air in there. Fold a hem round the slit, so that it does not cut the tube.',
+        'PETG, printed',
+        'Closes the window in the lid. Print it with its roof down, with support under the two rims. The tube comes in through the slit, and the extractor draws a little air in there. Round the edges of the slit with a file, so that they do not cut the tube.',
     )
     m.screws['M3x6'] += 4
     [m.hole(f'lid body {1 if q[0] < W.WINDOW[0][0] else 2}', 'z', (*q, hz0), 2.5, 6, 'M3 thread, through, hood over the window') for q in rim]  # fmt: skip
