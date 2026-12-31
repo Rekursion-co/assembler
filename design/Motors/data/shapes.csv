@@ -1537,6 +1537,10 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 627,Floor plate,add,box,4806,90,20,5894,800,28,0,0
 628,Laser source,add,box,4850,200,28,5138,457,157.5,0,0
 629,Cell cabinet,add,box,4830,120,230,5430,320,630,0,0
+629,Cell cabinet,cut,box,4883,318.5,283,5007,321,407,0,0
+629,Cell cabinet,cut,box,4870,253,270,5020,318.5,420,0,0
+629,Cell cabinet,cut,box,5187.5,318.5,452.5,5312.5,321,577.5,0,0
+629,Cell cabinet,cut,box,5175,253,440,5325,318.5,590,0,0
 630,Cabinet frame,add,box,4810,110,28,4830,340,640,0,0
 630,Cabinet frame,cut,rod,4809,145,270,4831,145,270,3.3,0
 630,Cabinet frame,cut,rod,4809,145,270,4816,145,270,5.5,0
@@ -1953,3 +1957,25 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 766,Test hub M60,cut,box,5366.3,719,31.6,5376,730,42.1,0,0
 766,Test hub M60,cut,rod,5360,724,31.6,5360,724,42.1,2.5,0
 766,Test hub M60,cut,rod,5360,746,31.6,5360,746,42.1,2.5,0
+767,Cabinet fan grille,add,box,4884.1,320,284.1,5005.9,338,405.9,0,0
+767,Cabinet fan grille,add,box,4871,320,271,5019,323,419,0,0
+767,Cabinet fan grille,add,rod,4879,323,279,4879,327,279,3.5,0
+767,Cabinet fan grille,add,rod,4879,323,411,4879,327,411,3.5,0
+767,Cabinet fan grille,add,rod,5011,323,279,5011,327,279,3.5,0
+767,Cabinet fan grille,add,rod,5011,323,411,5011,327,411,3.5,0
+768,Cabinet fan,add,box,4871,314.5,271,4889.5,318.5,419,0,0
+768,Cabinet fan,add,box,5000.5,314.5,271,5019,318.5,419,0,0
+768,Cabinet fan,add,box,4889.5,314.5,271,5000.5,318.5,289.5,0,0
+768,Cabinet fan,add,box,4889.5,314.5,400.5,5000.5,318.5,419,0,0
+768,Cabinet fan,add,rod,4945,292,345,4945,318.5,345,58.5,55.5
+768,Cabinet fan,add,box,4887,292,340,5003,296,350,0,0
+768,Cabinet fan,add,box,4940,292,287,4950,296,403,0,0
+768,Cabinet fan,add,box,4927,261.55,327,4963,292,363,0,0
+768,Cabinet fan,add,box,4928,254.55,328,4962,261.55,362,0,0
+768,Cabinet fan,add,rod,4945,302,345,4945,314,345,54,0
+769,Cabinet outlet grille,add,box,5189.1,320,454.1,5310.9,338,575.9,0,0
+769,Cabinet outlet grille,add,box,5176,320,441,5324,323,589,0,0
+769,Cabinet outlet grille,add,rod,5184,323,449,5184,327,449,3.5,0
+769,Cabinet outlet grille,add,rod,5184,323,581,5184,327,581,3.5,0
+769,Cabinet outlet grille,add,rod,5316,323,449,5316,327,449,3.5,0
+769,Cabinet outlet grille,add,rod,5316,323,581,5316,327,581,3.5,0

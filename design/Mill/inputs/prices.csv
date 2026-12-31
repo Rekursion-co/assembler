@@ -75,3 +75,6 @@ retaining ring 12,0.05,0.0005,guess,"DIN 471, 12 x 1, for a shaft. No price seen
 shaft nut M10 x 0.75,3.09,0.004,exact,"KM 0, DIN 981, 18 mm outside, 4 mm wide, GBP 2.42 without tax, no maker named, in stock. SKF GBP 2.62. https://acorn-ind.co.uk/p/skf/locknuts-and-washers/km0-skf seen 29 December 2026"
 shaft nut M12 x 1,3.09,0.006,exact,"KM 1, DIN 981, 22 mm outside, 4 mm wide, GBP 2.42 without tax, no maker named, in stock. SKF GBP 2.62. https://acorn-ind.co.uk/p/km1-fag seen 29 December 2026"
 needle bearing HK1612,5.49,0.012,exact,"NTN HK1612, 16 x 22 x 12, US$5.49 read in a search result at zoro.com, seen 29 December 2026"
+M36D,0,0.342,made,"Its price stands with the wiring, design/inputs/cell_prices.csv, and its parts are ordered with those of our other motors: design/Motors/made/M36D.pdf"
+grille of the M36D,0,0.1,made,"part of the M36D, design/Motors/made/M36D.pdf"
+outlet of the M36D,0,0.065,made,"part of the M36D, design/Motors/made/M36D.pdf"

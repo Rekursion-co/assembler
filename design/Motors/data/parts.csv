@@ -765,3 +765,6 @@ no,name,group,make,material,size,kg,usd,note
 764,Test hub M42,load,bar,EN AW-6082,30x30x8.5,0.0121,,"bore Ø5 H7 for the shaft of the M42, M42P, M36 and M20. Bore first, then the screw, the slit last"
 765,Test hub M57,base,bar,EN AW-6082,30x30x8.5,0.0113,,"bore Ø8 H7 for the shaft of the M57. Bore first, then the screw, the slit last"
 766,Test hub M60,base,bar,EN AW-6082,30x30x8.5,0.0089,,"bore Ø14 H7 for the shaft of the M60 and M60F. Bore first, then the screw, the slit last"
+767,Cabinet fan grille,base,buy,grille of the M36C,148x18x148,0.1,0,"part of the M36C: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"
+768,Cabinet fan,base,buy,M36C,148x63.9x148,0.24,0,"our own fan as one unit: frame, wheel and motor with its board"
+769,Cabinet outlet grille,base,buy,grille of the V120,148x18x148,0.1,0,"part of the V120: grille and filter mat. 4.3 mm are free between two of its slats, and each one covers the gap of the next"

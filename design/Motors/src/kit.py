@@ -8,8 +8,11 @@ import csv
 import io
 import math
 import pathlib
+import sys
 
 HOME = pathlib.Path(__file__).resolve().parents[1]
+sys.path.append(str(HOME.parent / 'src'))
+import ownheads  # noqa: E402  the sizes of our own fans and exhaust filters
 # g/cm³
 DENSITY = {
     'EN AW-6082': 2.70, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41,
@@ -58,6 +61,12 @@ def write(path, rows, head=None):
 
 def box(x0, x1, y0, y1, z0, z1):
     return ('box', min(x0, x1), min(y0, y1), min(z0, z1), max(x0, x1), max(y0, y1), max(z0, z1), 0, 0)
+
+
+def rim(place, out, inn, a, b):
+    """A frame as four boxes. out, inn: half width and half height outside and inside, a to b: along w."""
+    (u, v), (x, y) = out, inn
+    return [place.box(*sorted((i * x, i * u)), -v, v, a, b) for i in (-1, 1)] + [place.box(-x, x, *sorted((j * y, j * v)), a, b) for j in (-1, 1)]
 
 
 def rod(axis, a, b, r, start, end, inner=0):
@@ -320,9 +329,51 @@ class Cell:
         u, w, x, y = OPENING[kind]
         a, b = mid
         q, ends = self.names[part], sorted((start - thick, start + 2 * thick))
-        q['cut'].append(box(*ends, a - u, a + u, b - w, b + w) if axis == 'x' else box(a - u, a + u, *ends, b - w, b + w))
+        for low, high in ownheads.slots(kind) if kind in ownheads.GRILLE else [(-w, w)]:
+            q['cut'].append(box(*ends, a - u, a + u, b + low, b + high) if axis == 'x' else box(a - u, a + u, *ends, b + low, b + high))
+            q['kg'] -= 2 * u * (high - low) * abs(thick) * DENSITY[q['material']] * 1e-6
         q['cut'] += [rod(axis, a + i, b + j, hole, *ends) for i in (-x, x) for j in (-y, y)]
-        q['kg'] -= 4 * u * w * abs(thick) * DENSITY[q['material']] * 1e-6
+
+    def cabinet_fan(self, group, cabinet, sheet, kind, place, what='fan'):
+        """One of our own fans or exhaust filters where it stands in the door, lid or end wall of a cabinet, sizes from src/ownheads.py. sheet: the part with its opening.
+        place: its origin is the middle of the opening on the outer face of that sheet, u across, v up, w into the cabinet. The grille outside is one part, with its mat and the
+        heads of its screws. Its slats are drawn as one block, no finger gets between them. What stands inside is the other one. Screws and nuts are in the parts list of the fan."""
+        q, own = ownheads.GRILLE[kind], f'Motors/made/{kind}.pdf'
+        w, h = (v / 2 + 0.5 + ownheads.WALL for v in q['mat'][:2])
+        x, y = q['holes']
+        s = [place.box(-w, w, -h, h, -q['mat'][2] - ownheads.SLAT['deep'], 0)]
+        s += [place.box(-q['flange'][0], q['flange'][0], -q['flange'][1], q['flange'][1], -ownheads.RIM, 0)]
+        s += [place.rod('w', i, j, 3.5, -ownheads.RIM - 4, -ownheads.RIM) for i in (-x, x) for j in (-y, y)]
+        clear = ownheads.slats(kind)[3]
+        g = self.buy(f'Cabinet {what} grille', group, s, f'grille of the {kind}', note=f'part of the {kind}: grille and filter mat. {clear:.1f} mm are free between two of its slats, and each one covers the gap of the next')
+        self.hold(g, sheet, f'its own four screws, see {own}')
+        R, motor = ownheads.FAN[kind]['round'] / 2 if kind in ownheads.FAN else 0, FRONT['M36']
+        half, long = float(motor['wide']) / 2, float(motor['long'])
+
+        def drive(face):
+            """Motor with its board, and the wheel. face: w of the front of the motor."""
+            f = ownheads.FAN[kind]
+            return [place.box(-half, half, -half, half, face, face + long), place.box(-BOARD[0], BOARD[0], -BOARD[0], BOARD[0], face + long, face + long + BOARD[1]), place.rod('w', 0, 0, R, face + f['z'], face + f['z'] + f['deep'])]
+
+        if kind == 'M36C':  # the frame lies inside on the door
+            t, face = q['thick'], 28.0
+            s = [*rim(place, (74, 74), (R + 1.5, R + 1.5), t, t + 4), place.rod('w', 0, 0, R + 4.5, t, face, R + 1.5)]
+            s += [place.box(-58, 58, -5, 5, face - 4, face), place.box(-5, 5, -58, 58, face - 4, face), *drive(face)]
+            i = self.buy(f'Cabinet {what}', group, s, kind, note='our own fan as one unit: frame, wheel and motor with its board')
+            self.hold(i, sheet, f'its own four screws, see {own}')
+        elif kind == 'M36D':  # a box between the door of the cell and the cabinet, with the fan in the lower one
+            c, t = ownheads.CHANNEL, 2.4
+            a = q['thick'] + c['soft']
+            b, X, Y = a + c['long'], c['wide'], c['high']
+            s = rim(place, (X, Y), (X - t, Y - t), a, b)
+            s += [place.box(*sorted((i * 38, i * (X - t))), *sorted((j * 72, j * (Y - t))), b - 13, b) for i in (-1, 1) for j in (-1, 1)]
+            if what == 'fan':
+                face = b - 10
+                s += [*rim(place, (X - t, Y - t), (R + 1.5, R + 1.5), face - 25, face - 22.6), place.rod('w', 0, 0, R + 3.9, face - 25, face, R + 1.5)]
+                s += [place.box(-47, 47, -7, 7, face - 4, face), place.box(-5, 5, -47, 47, face - 4, face), *drive(face)]
+            i = self.buy(f'Cabinet {what}', group, s, kind if what == 'fan' else f'outlet of the {kind}', note=f'part of the {kind}: printed box between the cabinet and the door, ' + ('with the fan' if what == 'fan' else 'the way out for the air') + '. Foam of 3 mm on the door closes its edge')
+            self.hold(i, cabinet, f'its own four screws from the inside of the cabinet, see {own}')
+            self.hold(i, sheet, 'its edge presses 1 mm into the foam on the door')
 
     def pump_screws(self, pump, place, under, long, thick, sink=0.0):
         """Four M4 from below through the part under a pump and its rubber washers. thick: of that part. The brass inserts in the pump are 8 deep."""

@@ -193,7 +193,7 @@ def way(kind, vent=True):
     """Mat and holes on the way of the air: grille and mat, ring, and the same grille and mat where it leaves the cabinet."""
     w, t = h.GRILLE[kind]['mat'][:2]
     mats = 1 + vent
-    end = [(1.5, math.prod(h.CHANNEL['fan']) - 36 * 36), (1.5, math.prod(h.CHANNEL['outlet']))] if kind == 'M36D' else []  # both openings in the end wall of the cabinet
+    end = [(1.5, math.prod(h.CHANNEL['fan']) - 36 * 36), (1.5, math.prod(h.CHANNEL['outlet'])), *[(1.5, h.GRILLE[kind]['sheet'][0] * sum(b - a for a, b in h.slots(kind)))] * 2] if kind == 'M36D' else []  # both openings in the end wall of the cabinet, and both in the door
     return w * t, mats, [(1.5, ring(kind)), *[(BEND, h.between(kind))] * mats, *end]
 
 

@@ -152,4 +152,7 @@ Cabinet nut 8,4337.5,753.0,0.002
 Cabinet plate,4433.5,410.0,3.3254
 Cabinet strip,4437.5,217.5,0.2261
 Cabinet strip 2,4437.5,647.5,0.2261
+Cabinet fan grille,4321.0,185.0,0.1
+Cabinet fan,4363.5,185.0,0.24
+Cabinet outlet grille,4321.0,645.0,0.1
 coolant,5060,745,8.0

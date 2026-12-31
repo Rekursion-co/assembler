@@ -7,6 +7,7 @@ import cabinets
 import cellcabinet
 import celldevices
 import leads
+import ownheads
 
 SIGN = 'Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.'
 OPEN = {  # what a person still has to do, by cell
@@ -221,7 +222,8 @@ def door_cuts(cabinet):
     x, y = ('44', '78') if end else (f'{cabinets.FAN_SQUARE / 2:g}',) * 2
     T += table([(f'[{k}](../../Motors/made/{k}.pdf)', 'air in' if not i else 'air out', f'{a:g} / {b:g}', f'{w:g} x {h:g}', f'four of {cabinets.FAN_HOLE:g}, {x} to both sides, {y} up and down') for i, (k, a, b, w, h) in enumerate(Q)], ('for', '', 'middle x / y', 'opening', 'holes'))
     if end:
-        T += ['', 'The door in the back wall has two openings of 88 x 146 at the same places and eight holes of 6 mm for rivet nuts M4: [drawings of the cell](../build/drawings.pdf). A straight wire finds no way through its grilles.']
+        S = ownheads.slots('M36D')
+        T += ['', f"The door in the back wall has {len(S)} level slots of {ownheads.GRILLE['M36D']['sheet'][0]:g} x {S[0][1] - S[0][0]:.1f} at each of the same places and eight holes of 6 mm for rivet nuts M4: [drawings of the cell](../build/drawings.pdf). The bars of {ownheads.GRILLE['M36D']['bars'][1]:g} mm between the slots are steel and stay: a kick may break the printed grille, but no arm gets past them to the axes. A straight wire finds no way through the grilles."]
     elif bought:
         T += ['', 'Nobody sells it with these openings, so the workshop cuts them: take the door off, put tape on it, mark both openings and the eight holes, drill the corners, cut with a jigsaw and break the edges. Paint them. Look first that no stiffener and no lock stands behind them: no data sheet shows the inside of the door. Then the cabinet is no longer IP66. The grilles keep every straight wire out, but not water from a hose.']
     else:

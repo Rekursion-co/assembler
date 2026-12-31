@@ -114,3 +114,6 @@ parallel pin 5x8,0.1,0.0012,guess,"ISO 2338, 5 h8 x 8, sold in bags. No price se
 parallel pin 8x45,0.3,0.018,guess,"ISO 2338, 8 h8 x 45, sold in bags. No price seen, assumption"
 "PTFE foil 0.1 mm, disc",0.05,0.0002,guess,"cut by hand from the foil of 300 x 1000 in inputs/own_glue.csv, which the material of our own motors pays. No price seen, assumption"
 claw set M4,1.5,0.05,guess,"DIN 912, two each of M4 x 20, 25, 35, 55 and 60, and two washers DIN 9021 for M4. No price seen, assumption"
+M36C,0,0.24,made,"Its price stands with the wiring, design/inputs/cell_prices.csv, and its parts are ordered with those of our other motors: design/Motors/made/M36C.pdf"
+grille of the M36C,0,0.1,made,"part of the M36C, design/Motors/made/M36C.pdf"
+grille of the V120,0,0.1,made,"Its price stands with the wiring, design/inputs/cell_prices.csv, and its parts are ordered with those of our other motors: design/Motors/made/V120.pdf"

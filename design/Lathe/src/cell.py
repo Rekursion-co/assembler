@@ -946,6 +946,8 @@ def build():
     c.names['Cabinet lid']['note'] += '. Openings of 124 x 124 for our own fan M36C and of 125 x 125 for our exhaust filter V120, four holes round each'
     more_pumps(c, tray)
     tool_nozzle(c)
+    for (kind, x, y), what in zip(cabinet_air('Lathe: Cabinet'), ('fan', 'outlet')):
+        c.cabinet_fan('base', 'Cabinet', 'Cabinet lid', kind, Place((FOLDED[0], FOLDED[3] - x, FOLDED[4] + y), '+y', '+z', '+x'), what)
     return c
 
 
