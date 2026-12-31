@@ -672,8 +672,8 @@ M4,16,5333.0,191.0,1205.0,0 -1 0,0.0,Wire pulley post + Wire plate
 M3,16,5305.0,207.0,1217.0,1 0 0,0.0,Wire pulley 2 + Wire pulley post
 M5,25,5483.0,440.0,915.0,0 0 1,5,Wind deck + Cutter post
 M5,25,5483.0,460.0,915.0,0 0 1,5,Wind deck + Cutter post
-M4,16,5483.0,437.0,1127.0,0 0 -1,0.0,Cutter blade + Cutter post
-M4,16,5483.0,448.0,1127.0,0 0 -1,0.0,Cutter blade + Cutter post
+M4,16,5483.0,442.0,1127.0,0 0 -1,0.0,Cutter blade + Cutter post
+M4,16,5483.0,452.0,1127.0,0 0 -1,0.0,Cutter blade + Cutter post
 M3,10,5464.0,430.0,1131.0,0 0 -1,0.0,Lever bearing 2 + Cutter blade
 M3,10,5497.333,458.5,1109.0,0 0 1,5.3,Cutter post + Cutter drive
 M3,10,5497.333,476.5,1109.0,0 0 1,5.3,Cutter post + Cutter drive
