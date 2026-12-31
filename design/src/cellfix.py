@@ -55,6 +55,7 @@ HOLDS = {  # what has to stand in the words of a fixing without a screw
     'hook': r'hook|hang|tongue|slot',
     'snap': r'snap',
     'cast': r'epoxy|resin|mm',
+    'own': r'Motors/made/\w+\.pdf',  # our own fans bring their screws: they stand in the parts list of the fan, and its sheets show them
 }
 
 

@@ -926,3 +926,25 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 304,Tool hose,add,rod,4922,329,1745,5055,323,1742,4,0
 304,Tool hose,add,rod,5055,323,1742,5087,313,1726,4,0
 304,Tool hose,add,rod,5087,313,1726,5100,306,1702,4,0
+305,Cabinet fan grille,add,box,4312,124.1,1466.1,4330,245.9,1587.9,0,0
+305,Cabinet fan grille,add,box,4327,111,1453,4330,259,1601,0,0
+305,Cabinet fan grille,add,rod,4323,119,1461,4327,119,1461,3.5,0
+305,Cabinet fan grille,add,rod,4323,119,1593,4327,119,1593,3.5,0
+305,Cabinet fan grille,add,rod,4323,251,1461,4327,251,1461,3.5,0
+305,Cabinet fan grille,add,rod,4323,251,1593,4327,251,1593,3.5,0
+306,Cabinet fan,add,box,4331.5,111,1453,4335.5,129.5,1601,0,0
+306,Cabinet fan,add,box,4331.5,240.5,1453,4335.5,259,1601,0,0
+306,Cabinet fan,add,box,4331.5,129.5,1453,4335.5,240.5,1471.5,0,0
+306,Cabinet fan,add,box,4331.5,129.5,1582.5,4335.5,240.5,1601,0,0
+306,Cabinet fan,add,rod,4331.5,185,1527,4358,185,1527,58.5,55.5
+306,Cabinet fan,add,box,4354,127,1522,4358,243,1532,0,0
+306,Cabinet fan,add,box,4354,180,1469,4358,190,1585,0,0
+306,Cabinet fan,add,box,4358,167,1509,4388.45,203,1545,0,0
+306,Cabinet fan,add,box,4388.45,168,1510,4395.45,202,1544,0,0
+306,Cabinet fan,add,rod,4336,185,1527,4348,185,1527,54,0
+307,Cabinet outlet grille,add,box,4312,584.1,1639.1,4330,705.9,1760.9,0,0
+307,Cabinet outlet grille,add,box,4327,571,1626,4330,719,1774,0,0
+307,Cabinet outlet grille,add,rod,4323,579,1634,4327,579,1634,3.5,0
+307,Cabinet outlet grille,add,rod,4323,579,1766,4327,579,1766,3.5,0
+307,Cabinet outlet grille,add,rod,4323,711,1634,4327,711,1634,3.5,0
+307,Cabinet outlet grille,add,rod,4323,711,1766,4327,711,1766,3.5,0

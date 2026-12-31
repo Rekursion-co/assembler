@@ -14,6 +14,9 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'design/src'))
+import hall  # noqa: E402
+
 PAGE = ROOT / 'docs/build-partner.md'
 LINE = 'design/FirstLine/'
 OUT = 'not in v1'
@@ -200,7 +203,7 @@ def page():
         '- **Signatures:** a laser safety officer, a licensed electrician, a person who may judge machine safety, a person for the wheel guard and the dust, an engineer for frame and anchors.',
         '- **Milling programs:** ours are held back until a machinist has read them ([F04](../planning/findings.csv)). Write your own from the solid models, or ask for them for a review.',
         '- **Law:** which rules of your country apply, what has to be registered, and which declarations the owner needs. We name kinds of papers and no laws.',
-        '- **The hall:** floor, mains, cooling, way out for fumes, access for a truck.',
+        '- **The hall:** floor, mains, cooling, way out for fumes, access for a truck. ' + hall.sentence(),
         '',
         '## Every concern that is still open',
         '',

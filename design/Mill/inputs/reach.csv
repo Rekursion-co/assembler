@@ -9,3 +9,6 @@ person in the aisle,housing,its side of the aisle,-28 2141 0 6056 3200 3100,"a d
 person in the aisle,danger,every axis,,
 *,still,Hatch,,a person opens it while its lock lets go
 *,still,Out,,a person pulls the pallet out
+*,closes,Cabinet * grille,,"it fills its opening in the door. Four screws M4 with a hexagon socket hold it, so it takes a tool. 4.2 mm are free between two slats: a fingertip gets 10 mm in (ISO 13857, table 4), the grille is 18 deep and its mat lies behind the slats"
+*,closes,Cabinet fan,,"box with the fan between cabinet and door: four screws M4 from the inside of the cabinet hold it, and it stands on the end of the cabinet, so a kick presses it on, not in. It is printed all the same. So five steel bars of the door stay across each opening and leave 19.3 mm: a hand gets 120 mm in, and the next axis is 490 mm away"
+*,closes,Cabinet outlet,,"the same box without the fan, held in the same way"

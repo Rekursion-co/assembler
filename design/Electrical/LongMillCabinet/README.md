@@ -27,7 +27,7 @@ MOSAIC M1S, MI8, US$610. It uses 11 inputs. Free: 5 inputs, 0 double outputs, 0 
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| long mill cabinet | 58 | 1 | 32.1 | 45 |
+| long mill cabinet | 58 | 1 | 32.1 | 40 |
 | LongMill: Cabinet | 224 | 1 | 39.8 | 45 |
 
 The long mill cabinet has 1 fan(s) of 55 m³/h.

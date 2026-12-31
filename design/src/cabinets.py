@@ -15,6 +15,7 @@ import math
 import pathlib
 import re
 import sys
+import textwrap
 
 import leads
 
@@ -33,12 +34,13 @@ SMALL = 40  # height of every other duct, 60 deep
 SIDE = 40  # width of the ducts at the sides
 FULL = 0.5  # share of a duct that may be filled
 MOTOR_CABLE, FIELD_CABLE = 67.0, 38.0  # mm2 outside: motor and encoder cable 7 and 6 mm, any other cable 7 mm
-ROOM_C, INSIDE_C, FAN_M3H, FANS = (
+ROOM_C, INSIDE_C, FAN_M3H = (
     30,
     45,
     55,
-    2,
-)  # hottest room, hottest air inside (supplies carry full load to 50 C), air of one fan with its filter: order it by this figure
+)  # hottest room, hottest air inside when no part says less, see limit() (supplies carry full load to 50 C), air of one fan with its filter: order it by this figure
+WALLS = 5.5 * (1.2 * 0.8 + 2 * 1.2 * 0.3 + 0.8 * 0.3)  # W/K through the painted walls of a cabinet of 1200 x 800 x 300, without its back
+AIR = 0.34  # Wh/m3K
 TOGETHER = 0.7  # as in supply.py
 SMALLEST = 'C2'  # breaker of a circuit without a supply of its own, supply.py
 DOOR, EDGE = (800, 1200), 25  # mm, door of the cabinet. Its lower left corner stands so far outside that of the plate
@@ -81,9 +83,21 @@ SIZE = {
 }
 
 
-FAN_AT = ((1, 150), (2, 500))  # number and x of the left edge of each fan in a door
+FAN_AT = ((1, 150), (2, 500))  # number and x of the left edge of each fan in a door that cabinet_air.csv does not have yet, see fans_of()
 FAN_Y, OUT_Y = 60, 990  # their lower edges: fans at the bottom, filters at the top
 FAN_SQUARE, FAN_HOLE = 132, 4.5  # mm: the four screws M4 x 12 of our own fan M36C and of our exhaust filter V120, Motors/made
+
+
+def fans_of(name, what='fan'):
+    """FAN_AT for the door of this cabinet, from the one table of all fans and exhaust filters. what: fan or filter."""
+    r = next((r for r in csv.DictReader(open(H / 'Motors/inputs/cabinet_air.csv', encoding='utf-8-sig', newline='')) if r['cabinet'] == name), None)
+    return tuple((i, int(x) - SIZE['filter fan'][0] // 2) for i, x in enumerate(r[f'{what}_x'].split(), 1)) if r else FAN_AT
+
+
+def limit(kinds):
+    """°C that the weakest part in a cabinet takes, from the data sheets in Motors/inputs/cabinet_limits.csv. At most INSIDE_C, because some parts have no figure."""
+    L = csv.DictReader(open(H / 'Motors/inputs/cabinet_limits.csv', encoding='utf-8-sig', newline=''))
+    return min([INSIDE_C, *(int(r['high_C']) for r in L if r['counts'] == 'limit' and any(re.fullmatch(r['kind'], k) for k in kinds))])
 
 
 def fan_holes(x, y):
@@ -151,8 +165,8 @@ class Cabinet:
 
     def air(s):
         """Fans blow in at the bottom, filters let out at the top."""
-        for i, x in FAN_AT:
-            s.door([(f'{s.name} fan {i}', 'filter fan', x, FAN_Y), (f'{s.name} outlet {i}', 'exhaust filter', x, OUT_Y)])
+        s.door([(f'{s.name} fan {i}', 'filter fan', x, FAN_Y) for i, x in fans_of(s.name)])
+        s.door([(f'{s.name} outlet {i}', 'exhaust filter', x, OUT_Y) for i, x in fans_of(s.name, 'filter')])
 
 
 class Strip:
@@ -495,15 +509,16 @@ def connections(fuse):
             continue
         if f['feed'] == 'Cabinet fans':
             w(P, b_, i, *comb(P, 'X24F'), wide(q), DC, f['carries'])
-            for n in (1, 2):
+            for n, _ in fans_of(P):
                 w(P, *comb(P, 'X24F'), f'power fan {n}', '+', 1, DC, 'fan in the door')
                 w(P, f'power fan {n}', '-', *Z(), 1, DZ, 'fan in the door')
             for c in ('D1', 'D2'):
                 cable = f'cable 2 x 0.75 mm2, fans of {c}'
                 w(P, *comb(P, 'X24F'), f'{c} fan 1', '+', 0.75, DC, cable)
                 w(P, f'{c} fan 1', '-', *Z(), 0.75, DZ, cable)
-                w(c, f'{c} fan 1', '+', f'{c} fan 2', '+', 1, DC, 'fan in the door')
-                w(c, f'{c} fan 1', '-', f'{c} fan 2', '-', 1, DZ, 'fan in the door')
+                for n, _ in fans_of(c)[1:]:
+                    w(c, f'{c} fan {n - 1}', '+', f'{c} fan {n}', '+', 1, DC, 'fan in the door')
+                    w(c, f'{c} fan {n - 1}', '-', f'{c} fan {n}', '-', 1, DZ, 'fan in the door')
             continue
         if to.startswith('relay board'):
             b, c = re.match(r'relay board (\d+) in (D\d)', to).groups()
@@ -719,17 +734,19 @@ def heat(cabs):
             big = step * (1 / 0.92 - 1) + 0.05 * step + 3 * sum(k['kind'] == 'CL57E-4A' for k in c.items)
             say = f'motors {step:.0f} W together, supplies at 92 %, drives lose 5 % and 3 W each (assumption, measure in test T1)'
         W = own + big
-        need = 3.1 * W / (INSIDE_C - ROOM_C)
+        n, most = len(fans_of(c.name)), limit({i['kind'] for i in c.items})
+        need = max(0.0, (W / (most - ROOM_C) - WALLS) / AIR)
         H_.append(
             dict(
                 cabinet=c.name,
                 loss_W=round(W),
+                walls_W_K=round(WALLS, 1),
                 air_needed_m3_h=round(need),
-                fans=FANS,
-                air_of_the_fans_m3_h=FANS * FAN_M3H,
+                fans=n,
+                air_of_the_fans_m3_h=n * FAN_M3H,
                 room_C=ROOM_C,
-                inside_C_with_fans=round(ROOM_C + 3.1 * W / (FANS * FAN_M3H), 1),
-                limit_C=INSIDE_C,
+                inside_C_with_fans=round(ROOM_C + W / (WALLS + n * FAN_M3H * AIR), 1),
+                limit_C=most,
                 basis=say,
             )
         )
@@ -827,7 +844,7 @@ def draw(cabs, W, no, heats, R):
             q = next(h for h in heats if h['cabinet'] == c.name)
             t += [
                 '',
-                f"Loss {q['loss_W']} W. {q['fans']} fans of {FAN_M3H} m3/h with their filters: {q['inside_C_with_fans']} C inside at {ROOM_C} C in the room, limit {INSIDE_C} C.",
+                f"Loss {q['loss_W']} W. {q['fans']} fans of {FAN_M3H} m3/h with their filters: {q['inside_C_with_fans']} C inside at {ROOM_C} C in the room, limit {q['limit_C']} C, from its weakest part.",
                 'Fans blow in at the bottom of the door, filter mats let out at the top.',
                 f'Ducts beside the drives {DUCT[0]} x {DUCT[1]} mm, all others {SMALL} x 60 mm. Mains in the left duct, 24 and 48 V and signals in the right one.',
                 '',
@@ -835,8 +852,10 @@ def draw(cabs, W, no, heats, R):
             ]
             for k, v in C.Counter(i['kind'] for i in c.items).items():
                 t.append(f'{v} x {k}, {SIZE[k][0]} x {SIZE[k][1]} x {SIZE[k][2]} mm ({SIZE[k][6]})')
+            t = [x for line in t for x in textwrap.wrap(line, 135, subsequent_indent='      ') or ['']]
+            step = min(6, 255 / len(t))  # so that the last line stays above the foot of the sheet
             for r, line in enumerate(t):
-                a.text(x0, 270 - 6 * r, line, fontsize=6.5)
+                a.text(x0, 270 - step * r, line, fontsize=min(6.5, 1.3 * step))
             done(f)
         # circuit diagrams: every wire is a line between two boxes, in the order of the list
         names = C.OrderedDict()

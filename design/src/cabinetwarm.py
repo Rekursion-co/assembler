@@ -97,7 +97,7 @@ def warm(X):
         q, (known, none) = case(X, c), limits(X, c)
         new, full, dead = rise(q, ownduty.CLEAN), rise(q, ownduty.FULL), rise(q, ownduty.CLEAN, 1)
         later = f'{rise(case(X, c, True), ownduty.FULL):.1f}' if c in X['whole'] else ''
-        out.append(dict(cabinet=c, loss_W=round(q[0]), walls_W_K=round(q[1], 1), fans=q[2], rise_new_mats_K=round(new, 1), rise_full_mats_K=round(full, 1), rise_one_fan_dead_K=round(dead, 1), rise_no_fan_K=round(q[0] / q[1], 1), rise_full_mats_whole_line_K=later, lowest_limit_C=round(known[0][0]), its_part=known[0][1], warn_C=r['warn_C'], stop_C=r['stop_C'], warn_rise_K=r['rise_K'], room_at_stop_new_mats_C=round(float(r['stop_C']) - new, 1), room_at_stop_full_mats_C=round(float(r['stop_C']) - full, 1), room_day_mean_C=round(float(r['day_C']) - new, 1) if r['day_C'] else '', parts_without_a_figure='; '.join(none)))  # fmt: skip
+        out.append(dict(cabinet=c, loss_W=round(q[0]), walls_W_K=round(q[1], 1), fans=q[2], rise_new_mats_K=round(new, 1), rise_full_mats_K=round(full, 1), rise_one_fan_dead_K=round(dead, 1), rise_no_fan_K=round(q[0] / q[1], 1), rise_full_mats_whole_line_K=later, lowest_limit_C=round(known[0][0]), its_part=known[0][1], warn_C=r['warn_C'], stop_C=r['stop_C'], warn_rise_K=r['rise_K'], room_at_stop_new_mats_C=round(float(r['stop_C']) - new, 1), room_at_stop_full_mats_C=round(float(r['stop_C']) - full, 1), room_day_mean_new_mats_C=round(float(r['day_C']) - new, 1) if r['day_C'] else '', room_day_mean_full_mats_C=round(float(r['day_C']) - full, 1) if r['day_C'] else '', parts_without_a_figure='; '.join(none)))  # fmt: skip
     return out
 
 
@@ -159,6 +159,9 @@ def faults(X):
         err = ERROR['10k' if r['reads'] == '10k' else 'PT1000']
         if stop + err > most + 0.01:
             bad.append(f'{c}: with {err:g} K of error the program stops at {stop + err:.1f} °C, its parts take {most:g}')
+        heat = X['cells'].get(c) or X['whole'][c]
+        if float(heat['limit_C']) != known[0][0]:
+            bad.append(f'{c}: its heat.csv compares with {heat["limit_C"]} °C, the weakest part takes {known[0][0]:g}')
         if warn > stop - 1:
             bad.append(f'{c}: warning and stop are {stop - warn:g} K apart')
         if ROOM + new >= stop:
@@ -234,7 +237,7 @@ def test():
         'the old limit of 45 °C for the power cabinet': (lambda X: row(X, 'power').update(limit_C='45'), 'lowest limit'),
         'a stop at 40 °C without room for the error': (lambda X: row(X, 'D1').update(stop_C='40'), 'of error'),
         'warning and stop at the same temperature': (lambda X: row(X, 'D2').update(warn_C='39'), 'apart'),
-        'a stop that comes with new mats': (lambda X: row(X, 'power').update(stop_C='37', warn_C='35'), 'with new mats the line stops'),
+        'a stop that comes with new mats': (lambda X: row(X, 'power').update(stop_C='35.5', warn_C='34'), 'with new mats the line stops'),
         'a warning that comes with new mats': (lambda X: row(X, 'D2').update(rise_K='4'), 'comes with new mats'),
         'a warning that does not see a dead fan': (lambda X: row(X, 'cells cabinet').update(rise_K='14'), 'a dead fan'),
         'a warning that does not see full mats': (lambda X: row(X, 'D1').update(rise_K='7.5'), 'full mats'),
@@ -242,6 +245,8 @@ def test():
         'a new kind of part without a limit': (lambda X: X['kinds']['D1'].add('coffee machine'), 'no row in cabinet_limits'),
         'a part that takes less than all others': (lambda X: X['limits'].append(dict(X['limits'][0], kind='NDR-480', high_C='35', part='weak supply')), 'weak supply'),
         'more heat in the power cabinet': (lambda X: X['first']['power'].update(loss_W='520'), 'power'),
+        'heat.csv compares with 45 °C again': (lambda X: X['whole']['power'].update(limit_C='45'), 'its heat.csv compares'),
+        'two fans in the power cabinet, as before': (lambda X: X['fans']['power'].update(fans='2'), 'power'),
         'only one fan in D1': (lambda X: X['fans']['D1'].update(fans='1'), 'D1'),
         'the mean of a day is forgotten': (lambda X: row(X, 'power').update(day_C=''), 'mean of a day'),
         'only the motor cell stops': (lambda X: row(X, 'cells cabinet').update(stops='Motors'), 'not all four'),
@@ -281,7 +286,7 @@ def main():
         for p, rows in ((WARM, W), (MATS, M)):
             p.write_text(text(rows), encoding='utf-8', newline='\n')
         for r in W:
-            print(f"{r['cabinet']:22} {r['loss_W']:4} W  over the room: new mats {r['rise_new_mats_K']:4}  full {r['rise_full_mats_K']:4}  one fan dead {r['rise_one_fan_dead_K']:4} K | limit {r['lowest_limit_C']} {r['its_part'][:34]:34} warns {r['warn_C']} or +{r['warn_rise_K']}, stops {r['stop_C']} °C | room at the stop {r['room_at_stop_new_mats_C']}, full mats {r['room_at_stop_full_mats_C']}, mean of a day {r['room_day_mean_C'] or '-'}")
+            print(f"{r['cabinet']:22} {r['loss_W']:4} W  over the room: new mats {r['rise_new_mats_K']:4}  full {r['rise_full_mats_K']:4}  one fan dead {r['rise_one_fan_dead_K']:4} K | limit {r['lowest_limit_C']} {r['its_part'][:34]:34} warns {r['warn_C']} or +{r['warn_rise_K']}, stops {r['stop_C']} °C | room at the stop {r['room_at_stop_new_mats_C']}, full mats {r['room_at_stop_full_mats_C']}, mean of a day {r['room_day_mean_new_mats_C'] or '-'}")
         for r in M:
             print(f"{r['cabinet']:22} {r['until']:34} {r['rise_then_K']:4} K, {r['m3_h_then']} m3/h, months: " + ', '.join(f'{v} at {k[10:-6]} mg/m3' for k, v in r.items() if k.startswith('months')))
         print(f'all fans of the power cabinet stand at once: 39 °C after {minutes(X, to=39.0):.0f} min, 45 °C after {minutes(X):.0f} min, 50 °C after {minutes(X, to=50.0):.0f} min')

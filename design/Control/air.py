@@ -314,7 +314,7 @@ class Air:
 
 
 # --- test ---
-CAB = {'power': (436, 10.6), 'D1': (305, 10.6), 'D2': (237, 10.6)}  # W at full work and W/K of the walls, src/cabinetwarm.py
+CAB = {'power': (436, 10.6, 3), 'D1': (305, 10.6, 2), 'D2': (237, 10.6, 2)}  # W at full work, W/K of the walls and fans, src/cabinetwarm.py
 NEW, FULL, MASS = 63.5, 52.3, 40e3  # m3/h of a fan with new and with full mats, J/K of a cabinet
 
 
@@ -324,7 +324,7 @@ class World:
     def __init__(s, made=Air, warm=22.0, swing=3.0, share=1.0, rows=None, lazy=False):
         s.t, s.warm, s.swing, s.share, s.lazy = 1.8e9, warm, swing, share, lazy
         s.made, s.rows, s.mem, s.lines = made, rows, {}, []
-        s.fans, s.air = dict.fromkeys(CAB, 2), dict.fromkeys(CAB, NEW)
+        s.fans, s.air = {c: q[2] for c, q in CAB.items()}, dict.fromkeys(CAB, NEW)
         s.wire, s.stuck, s.loose = set(), {}, set()  # broken wires, thermometers that show the same, thermometers that hang in the room
         s.C = {c: s.room() + 3.0 for c in CAB}
         s.most = dict.fromkeys(CAB, -99.0)
@@ -354,7 +354,7 @@ class World:
             s.t += step
             n += 1
             busy = s.t / 3600 % 24 >= 6 and s.t / 3600 % 24 < 22 and s.still is None
-            for c, (loss, wall) in CAB.items():
+            for c, (loss, wall, _) in CAB.items():
                 w = loss * s.share * (1.0 if busy else 0.4)
                 g = wall + s.fans[c] * s.air[c] * 0.34
                 s.C[c] += (s.room() + w / g - s.C[c]) * (1 - math.exp(-g * step / MASS))
@@ -399,7 +399,7 @@ def scenes(made=Air):
 
     for c in CAB:  # a dead fan in each cabinet, in an ordinary room
         w = World(made).go(2)
-        w.fans[c] = 1
+        w.fans[c] -= 1
         t = w.t - w.t0
         w.go(2, lambda w: w.said('warmer than the room', t) is not None)
         yield from wrong(not late(w.said('warmer than the room', t), 24), f'{c}: a dead fan is not noticed in a day')
@@ -409,7 +409,7 @@ def scenes(made=Air):
         w.a.accept(CLEAN, c)
     w.go(9)
     yield from wrong(not [k for _, k in w.log], f'a line with less heat, and the page says {w.log[:2]}')
-    w.fans['power'], t = 1, w.t - w.t0
+    w.fans['power'], t = 2, w.t - w.t0
     w.go(2)
     yield from wrong(not late(w.said('warmer than the room', t), 24), 'a dead fan is not noticed when the line makes less heat than calculated')
     w = World(made, warm=26.0, lazy=True).go(1)
@@ -417,22 +417,24 @@ def scenes(made=Air):
     w.go(2)
     yield from wrong(not late(w.said('warmer than the room'), 48), 'a full mat is not noticed')
 
-    w = World(made, warm=30.0, swing=0.0).go(0.3)  # the hottest room
+    w = World(made, warm=33.0, swing=0.0).go(0.5)  # so warm may the hall be with new mats
+    yield from wrong(w.still is None, 'the line stands in a hall of 33 °C with good fans and new mats')
+    w = World(made, warm=30.0, swing=0.0).go(0.3)  # the hottest room of the plan
     yield from wrong(w.still is None, 'the line stands in the hottest room with good fans and new mats')
     w.t0, w.log = w.t, []
-    w.fans['power'] = 1
+    w.fans['D1'] = 1
     w.go(0.3, lambda w: w.still, 30.0)
-    yield from wrong(w.still and w.C['power'] < 40.0, f"a dead fan in the hottest room: {w.C['power']:.1f} C at the stop")
+    yield from wrong(w.still and w.C['D1'] < 40.0, f"a dead fan in the hottest room: {w.C['D1']:.1f} C at the stop")
     t = w.t
     w.go(0.002, step=60.0)
-    yield from wrong(w.a.accept(GO, 'power') and w.a.accept(GO, 'D1') and w.a.blocked(), 'somebody lets it go on while it is hot')
-    w.fans['power'], w.warm = 2, 22.0
+    yield from wrong(w.a.accept(GO, 'D1') and w.a.accept(GO, 'power') and w.a.blocked(), 'somebody lets it go on while it is hot')
+    w.fans['D1'], w.warm = 2, 22.0
     w.go(1)
-    yield from wrong(w.C['power'] < 35 and w.a.blocked(), 'it goes on by itself when it is cool again')
+    yield from wrong(w.C['D1'] < 35 and w.a.blocked(), 'it goes on by itself when it is cool again')
     w.start()
     w.go(0.1)
     yield from wrong(w.a.blocked(), 'a new start of the program forgets the stop')
-    yield from wrong(not w.a.accept(GO, 'power') and not w.a.blocked(), 'it does not go on when it is cool and somebody has pressed the button')
+    yield from wrong(not w.a.accept(GO, 'D1') and not w.a.blocked(), 'it does not go on when it is cool and somebody has pressed the button')
 
     w = World(made, warm=26.0).go(0.3)
     for c in CAB:

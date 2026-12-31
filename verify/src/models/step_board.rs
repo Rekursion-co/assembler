@@ -44,7 +44,7 @@ fn logic() -> (f64, f64) {
 
 /// The board stands in moving air of the cabinet: 160 x 120 mm, both sides, 10 W/m2K.
 const BOARD: f64 = 1.0 / (2.0 * 0.16 * 0.12 * 10.0);
-const AIR: f64 = 45.0; // limit of Electrical/Cabinets/heat.csv
+const AIR: f64 = 45.0; // more than any cabinet is allowed: the limits in Electrical/Cabinets/heat.csv are 40
 
 fn heat(d: &Design) -> Vec<Finding> {
     let runs: BTreeMap<String, f64> =

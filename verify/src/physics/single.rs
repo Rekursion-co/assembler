@@ -229,7 +229,7 @@ fn air(c: &Case) -> Vec<Finding> {
     vec![
         most("physics.cabinet_air", "Air in the warmest cabinet against its limit", inside.value(), "K", 0.0)
             .worst(format!("{}. At {:.0} °C in the room and weak fans: {:.0} °C", inside.at, hot.p.get("air.room_C"), one_fan.v))
-            .basis("losses of Electrical/Cabinets/heat.csv, two filter fans, painted walls")
+            .basis("losses, fans and limits of Electrical/Cabinets/heat.csv, painted walls")
             .note("The air flow of the fans behind their mats is assumed"),
         most("physics.room", "Room after eight hours of work on a day of 28 °C, without cooling", usual, "°C", planned)
             .worst(format!("cooling of {:.1} kW keeps it at {planned:.0} °C, {:.1} kW when it is 35 °C outside", cold(28.0), cold(35.0)))

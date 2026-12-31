@@ -7,6 +7,7 @@ import csv, io, itertools, json, pathlib, sys
 
 sys.dont_write_bytecode = True
 import guard
+import hall
 from electrical import CAB, POWER
 
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -266,6 +267,7 @@ def table(P, D, hose, Q):
                '| What | x | y | Height | Keep free |', '|---|---|---|---:|---|', *(line(p) for p in Q), '',
                'The axis cell takes no floor: it hangs over the crane of N18, and the tray lift passes the trays over the guard. The doors of the long mill look at the line, and the cells cabinet opens onto the same floor. Nobody works at that cabinet while the mill is being loaded.']  # fmt: skip
     md += ['', f'The hoses go up to {TRUNK / 1000:.2f} m, run above the frame and come down outside the guard. Lengths are calculated along the axes with 10 % more. The buying list has {hose_listed():.0f} m. [Fumes.md](Fumes.md) says what each hood needs.', '',
+           '## Before anybody chooses a hall', '', hall.sentence() + ' Somebody measures the hottest week of the hall, or it gets cooling.', '',
            '## Before anybody drills the floor', '',
            '- An electrician confirms the free floor before the cabinets.',
            '- Look for the way out in a fire, for windows near the outlet of the fumes, and for the load that the floor may carry: [frame drawings](../Frame/README.md) say what stands on each foot.',

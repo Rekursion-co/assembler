@@ -957,8 +957,8 @@ def main():
                 '1200 x 800 x 300 mm',
                 'two for drives, one for power and safety',
             ),
-            ('Cabinet fan with filter', 6, 'any', 'filter fan 120 mm, 24 V', 'two each', 'all cabinets'),
-            ('Exhaust filter with grille', 6, 'any', 'exhaust filter 120 mm', 'two each, above the fans in the same door', 'all cabinets'),  # fmt: skip
+            ('Cabinet fan with filter', supply.OWN_FANS, 'any', 'filter fan 120 mm, 24 V', 'two each, three for power', 'all cabinets'),
+            ('Exhaust filter with grille', supply.OWN_FANS, 'any', 'exhaust filter 120 mm', 'one above each fan in the same door', 'all cabinets'),  # fmt: skip
             (
                 'Brake relay board, 16 relays',
                 math.ceil(brk / 16),

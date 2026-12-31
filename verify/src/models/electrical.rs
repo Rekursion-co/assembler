@@ -790,7 +790,7 @@ fn cabinets(d: &Design) -> Finding {
     let hot = warm.iter().filter(|h| h.f("inside_C_with_fans") > h.f("limit_C"));
     bad.extend(hot.map(|h| format!("{} gets {} C", &h["cabinet"], &h["inside_C_with_fans"])));
     none(id, "Faults in the lists of the cabinets: places, wires with two ends, fuse numbers, heat", "faults", &bad, 3)
-        .basis("IEC 60204-1 11.2 and 17.2, 3.1 W per m3/h and K")
+        .basis("IEC 60204-1 11.2 and 17.2, heat over fans and walls as in cabinets.py")
         .note(format!(
             "{} devices, {} wires. Sizes marked as assumption in cabinets.py have to be measured on the real parts.",
             lay.len(),
