@@ -678,8 +678,9 @@ def supply(c, tray):
         c.screw('M4', 10, (x + 10, 431, 1450), (0, 0, -1), [pan, q])
     k = c.add('Coolant tank', g, box(4720, 5400, 640, 850, 1388, 1450), 'sheet', SHEET, cut=[box(4722, 5398, 642, 848, 1390, 1451), box(4722, 5398, 639, 643, 1440.5, 1451)], note='8 litres at 60 mm, water with 4 % of synthetic concentrate')  # fmt: skip
     c.hold(k, tray, 'stands on it, comes out to the aisle when the front is off')
-    p = c.buy('Pump head', g, box(5420, 5500, 700, 770, 1390, 1450), 'pump head')
-    m = c.buy('Pump motor', g, rod('x', 735, 1420, 18, 5500, 5527), 'M36P')
+    p, at = c.pump('Coolant pump', g, (5466, 735, 1419), '+x', '+z', note='1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9')
+    q = c.add('Pump bracket', g, [box(5430, 5472, 706, 764, 1394, 1396), box(5430, 5472, 704, 706, 1386, 1396), box(5430, 5472, 764, 766, 1386, 1396), box(5430, 5472, 688, 704, 1386, 1388), box(5430, 5472, 766, 782, 1386, 1388)], 'sheet', AL, cut=rod('z', 5447.8, 735, 6, 1393, 1397), note='folded from 2 mm. The hole in its middle lets coolant of a torn diaphragm drip into the tray')
+    c.pump_screws(p, at, q, 12, 2)
     # A person unscrews its bowl downwards and takes it out to the aisle with the cartridge in it
     xf, yf = 5826.5, 776  # in the middle between two webs of the shelf, which leave 139 mm
     f = c.buy('Coolant filter', g, [rod('z', xf, yf, 65, 1512, 1812), box(xf - 40, xf + 40, 705, 740, 1772, 1802)], 'coolant filter', note='housing of 10 inch with a cartridge of 20 um')  # fmt: skip
@@ -698,9 +699,7 @@ def supply(c, tray):
         c.screw('M6', 20, (x, 697, 1787), (0, 1, 0), [back, f], sink=0)
     r = c.buy('Radiator', g, box(5600, 5720, 690, 718, 1390, 1510), 'radiator 120 mm')
     v = c.motor('Radiator fan', g, 'M36', 'y', (5660, 1450), 744, -1, item='M36F')
-    c.hold(p, tray, 'on foam rubber, glued on both sides with contact glue')
     c.hold(r, tray, 'on foam rubber')
-    c.hold(m, p, 'four M3')
     cab = c.cabinet(
         'Cabinet',
         g,
@@ -830,6 +829,18 @@ def last(c, tray):
         c.hold(n, i, 'thread M4, with a washer')
         c.through(q, 'M4', 'z', [(x, 674)], 1385, 1389)
         c.hold(q, tray, 'stands on it, its stud pulls it down')
+    q = 'Pump bracket'
+    for y in (696, 774):
+        i = c.buy('Pump stud', g, rod('z', 5451, y, 2, 1384, 1398), 'clinch stud M4x12')
+        c.names[tray]['cut'].append(rod('z', 5451, y, 2, 1383, 1387))
+        c.hold(i, tray, 'pressed in from below, its head flush and sealed')
+        n = c.buy('Pump nut', g, rod('z', 5451, y, 4, 1388, 1391.2, 2), 'nut M4')
+        c.hold(n, i, 'thread M4, with a washer')
+    c.through(q, 'M4', 'z', [(5451, 696), (5451, 774)], 1385, 1389)
+    c.hold(q, tray, 'stands on it, its two studs pull it down')
+    # over the rim of the tank and down into the coolant
+    h = c.buy('Suction hose', g, [rod('x', 737, 1459.9, 4.5, 5380.5, 5410.5), rod('z', 5380.5, 737, 4.5, 1400, 1459.9)], 'silicone hose 6 x 9', note='100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out')
+    c.hold(h, 'Coolant pump', 'pushed on its hose tail')
     for x in (4342, 4434):
         q = c.add('Cabinet foot', g, box(x - 8, x + 8, 42, 790, 1384, 1400), 'bar', AL, note='flat bar 16 x 16')
         c.through(q, 'M6', 'z', [(x, 50), (x, 778)], 1383, 1401, head=(1393, 1401))

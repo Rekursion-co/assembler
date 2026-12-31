@@ -265,6 +265,10 @@ M4,45,4760.0,442.0,1439.0,0 -1 0,8,Pan foot + Bed
 M4,10,4770.0,431.0,1450.0,0 0 -1,0.0,Pan + Pan foot
 M4,45,5660.0,442.0,1439.0,0 -1 0,8,Pan foot 2 + Bed
 M4,10,5670.0,431.0,1450.0,0 0 -1,0.0,Pan + Pan foot 2
+M4,12,5440.5,750.5,1394.0,0 0 1,0.0,Pump bracket + Coolant pump
+M4,12,5460.5,750.5,1394.0,0 0 1,0.0,Pump bracket + Coolant pump
+M4,12,5440.5,719.5,1394.0,0 0 1,0.0,Pump bracket + Coolant pump
+M4,12,5460.5,719.5,1394.0,0 0 1,0.0,Pump bracket + Coolant pump
 M6,20,5801.5,697.0,1787.0,0 1 0,0,Filter bracket + Coolant filter
 M6,20,5851.5,697.0,1787.0,0 1 0,0,Filter bracket + Coolant filter
 M4,10,4560.0,863.0,1436.0,0 -1 0,0.0,Tray + Front nut

@@ -673,10 +673,10 @@ def supply(c, t):
     c.hold(n, h, 'plugged in')
     w = c.add('Brush nozzle', g, [box(5600, 5607, 2178, 2232, 1440, 1494), box(5560, 5600, 2190, 2220, 1418, 1444), box(5560, 5588, 2220, 2412, 1418, 1444)], 'print', 'PETG')  # fmt: skip
     c.hold(w, n, 'plugged in')
-    k = c.buy('Air pump', g, box(5225, 5300, 2600, 2680, PLATE + 3, 1468), 'air pump head')
-    m = c.buy('Air pump motor', g, rod('x', 2640, 1440, 18, 5300, 5327), 'M36P')
-    c.hold(k, t, 'on foam rubber, glued on both sides with contact glue')
-    c.hold(m, k, 'four M3')
+    k, at = c.pump('Air pump', g, (5275, 2640, PLATE + 23), '+x', '+z', inlet=False, note='1.2 litres of air a minute at 1.5 bar and 3,600 rpm')
+    c.pump_screws(k, at, t, 16, 12, sink=5)
+    m = c.buy('Air pump silencer', g, at.rod('w', 40.9, -2, 6.5, -55.5, -30.5), 'silencer G1/8', note='it lets the air in and keeps dust out')
+    c.hold(m, k, 'screwed into it by hand')
     for n, x in (('Puff valve', 5228), ('Cutter air valve', 5253)):
         v = c.add(n, g, box(x, x + 15, 2545, 2590, PLATE, PLATE + 50), 'buy', 'valve 24 V 5 mm hose', kg=0.06, note='its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen')  # fmt: skip
         c.hold(v, t, 'two M3 through its body into the plate')

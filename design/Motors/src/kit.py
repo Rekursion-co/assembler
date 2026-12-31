@@ -25,6 +25,7 @@ def table(path):
 
 # sizes of our own motors from their drawings: src/ownmotors.py writes this table
 FRONT = {r['motor']: r for r in table('made/front.csv')}
+PUMP = [(v, w) for v in (-15.5, 15.5) for w in (-25.5, -5.5)]  # the four threads M4 below our own pump, src/ownheads.py
 BOARD = 17.0, 7.0  # half width of the drive board on the back of an M36, and how deep it is with the air below it
 
 
@@ -285,6 +286,28 @@ class Cell:
             S.append(rod(axis, *mid, float(r['shaft']) / 2, *sorted((face, face + out * shaft))))
         cut = f'its shaft cut to {shaft:g} mm' if 0 < shaft < full else ''
         return self.buy(name, group, S, item or kind, note='. '.join(t for t in (cut, note) if t))
+
+    def pump(self, name, group, at, along, up, inlet=True, note=''):
+        """Our own pump M36A, motor and head as one unit, sizes from src/ownheads.py. at: middle of the shaft at the front face of the motor.
+        along: from there to the back of the motor. up: from the shaft to the cover with the two ports. The four rubber washers of 3 mm below it, and
+        25 mm of hose straight before each port, belong to its shape: so nothing else can stand there. Returns its number and its place in the world."""
+        i, k = 'xyz'.index(along[1]), 'xyz'.index(up[1])
+        j = 3 - i - k
+        turn = 1 if (i, k, j) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)) else -1
+        turn *= (1 if along[0] == '+' else -1) * (1 if up[0] == '+' else -1)
+        p = Place(at, up, ('+' if turn > 0 else '-') + 'xyz'[j], along)
+        r = FRONT['M36']
+        half, long = float(r['wide']) / 2, float(r['long'])
+        S = [p.box(-20, 47.5, -20, 20, -30.5, 0), p.box(18.6, 47.5, -20, 20, 0, 9.5), p.box(-half, half, -half, half, 0, long), p.box(-BOARD[0], BOARD[0], -BOARD[0], BOARD[0], long, long + BOARD[1])]
+        S += [p.rod('u', v, w, 2.75, 47.5, 51) for v in (-16.5, 16.5) for w in (-27, 6)] + [p.rod('u', v, w, 6, -23, -20) for v, w in PUMP]
+        S += [p.rod('w', 40.9, 4, 4.5, 9.5, 34.5)] + ([p.rod('w', 40.9, -2, 4.5, -55.5, -30.5)] if inlet else [])
+        return self.buy(name, group, S, 'M36A', note=note), p
+
+    def pump_screws(self, pump, place, under, long, thick, sink=0.0):
+        """Four M4 from below through the part under a pump and its rubber washers. thick: of that part. The brass inserts in the pump are 8 deep."""
+        assert 6 <= long - (thick - sink) - 3 <= 7.5, f'{long} mm are not right for {thick} mm'
+        for v, w in PUMP:
+            self.screw('M4', long, place.point(-23 - thick, v, w), place.way('u'), [under, pump], sink=sink)
 
     def screw(self, size, long, at, way, parts, sink=0.0):
         """at: where the head sits before it is sunk. way: direction of the screw. parts: in the order that it meets them."""

@@ -47,7 +47,7 @@ Lathe,Wheel speed sensor 2,encoder,,Grinding spindle,inductive sensor for safe s
 Lathe,Small wheel switch,lock,,Small wheel switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: the limit of the large wheel counts,yes,"the small wheel may turn at 16000 rpm, the large one bursts there. Its magnet sits in the cover of the small wheel"
 Lathe,Tray code 1,limit,,Tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for grinding steel stands in",,no,"finding F145: aluminium and steel dust must not meet"
 Lathe,Tray code 2,limit,,Tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for turning aluminium stands in",,no,"both 0: no tray. Both 1: a fault"
-Lathe,Coolant flow,pressure switch,,Pump head,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no grinding,no,dry grinding burns the steel
+Lathe,Coolant flow,pressure switch,,Coolant pump,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no grinding,no,dry grinding burns the steel
 Lathe,Coolant level,limit,,Coolant tank,float switch,24,0,0.01,"di:1 while there is enough coolant",,no,the pump must not run dry
 Lathe,Turret pin sensor,limit,,Turret lock,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 when the pin stands in its hole",0: no cut,no,the turret is held by this pin
 Lathe,Turret lock diode,other,,control,coil diode 3 A,24,0,,none,,no,"takes the spark of the solenoid, so the contact of the relay does not burn (F210). The line on it belongs to the contact. Turned round it is a short circuit and the fuse opens. The pin comes a little later, its sensor waits for it"

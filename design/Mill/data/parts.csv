@@ -243,7 +243,7 @@ no,name,group,make,material,size,kg,usd,note
 242,Air hose,base,buy,air hose 10 m,140x8x8,0.4,34.17,"from the tank of the motor cell, with the cables over the frame"
 243,Air vent foot,base,mill,EN AW-6082,30x80x26,0.1685,,
 244,Air vent,base,buy,valve 3/2 G1/4 24 V,22x120x62,0.3,,"its price stands with the wiring. Its size of 22 x 120 x 62 mm is an assumption, the drawing of the maker has not been seen"
-245,Water tank,base,print,PETG,120x150x48,0.4133,,0.5 litres of water with inhibitor. The thick floor and the block above take brass inserts
+245,Water tank,base,print,PETG,120x150x48,0.4343,,0.5 litres of water with inhibitor. The thick floor and the block above take brass inserts
 246,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,holes for the screws of a fan of 120 mm on both sides: a square of 105 mm
 247,Tank insert,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
 248,Tank insert 2,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
@@ -253,167 +253,172 @@ no,name,group,make,material,size,kg,usd,note
 252,Tank insert 5,base,buy,brass insert M4,5.6x8x5.6,0.001,0.12,
 253,Radiator bracket 2,base,sheet,S275,15x2x65.5,0.0154,,
 254,Tank insert 6,base,buy,brass insert M4,5.6x8x5.6,0.001,0.12,
-255,Radiator fan,base,buy,M36F,36x61x36,0.12,20.3,
+255,Radiator fan,base,buy,M36F,36x61x36,0.13,19.4,
 256,Fan shroud,base,print,PETG,120x26x120,0.0,,
 257,Radiator fan wheel,base,print,PETG,69.8x12.1x71.1,0.029,,"100 % filled, disc side down. Balance it on two edges. It goes on after the screws of the motor, the board of the motor says which way it turns"
-258,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
-259,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
-260,Blow air shuttle,base,buy,shuttle valve 6 mm,22x45x22,0.02,13.53,"in the hoses 6 x 4 of cone air and seal air, behind their valves and before the throttles. Its size is an assumption"
-261,Blow air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"at the way out of the shuttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-262,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
-263,Chip bin,base,sheet,S275,234x233x520,4.2019,,"28 litres, comes out through its own hatch. Make two, one for aluminium and one for steel, each with its own lid"
-264,Chip rack,base,sheet,S275,242x6x750,8.4952,,
-265,Chip rack foot,base,sheet,S275,242x50x6,0.5699,,
-266,Chip rack shelf,base,sheet,S275,242x238x6,2.7128,,
-267,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
-268,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,"falls shut when the air stops. Make two, one for each bin"
-269,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,"make two, one for each bin"
-270,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide. Make two
-271,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. A pull of 29 mm shuts the lid. Make two
-272,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
-273,Rivets strap,base,buy,blind rivet 3.2x6,20.4x7.5x6.4,0.0016,0.06,2 pieces
-274,Suction case,base,sheet,S275,234x234x180,2.5485,,
-275,Suction nut,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-276,Suction nut 2,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-277,Suction nut 3,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-278,Suction nut 4,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-279,Suction lid,base,sheet,S275,234x13.5x180,0.5355,,comes off without a tool for the filter
-280,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
-281,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
-282,Filter thermometer,base,buy,PT1000 4x30,30x4x4,0.02,,in the warm air just behind the filter. Its price stands with the wiring
-283,Suction inlet,base,print,PETG,231x24x176,0.1571,,
-284,Rivets inlet,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
-285,Rivets inlet 2,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
-286,Suction motor plate,base,mill,EN AW-6082,231x8x176,0.8684,,the air of the wheel sweeps it and cools motor and drive
-287,Suction motor,base,buy,M60F,60x108x60,0.97,50.5,"its shaft cut to 27 mm. A thread M5, 16 deep, in its end for the washer of the wheel"
-288,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
-289,Suction washer,base,turn,S275,22x2x22,0.006,,
-290,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
-291,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
-292,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
-293,Cabinet,base,sheet,S275,109.5x728x700,10.1345,,"a rubber edge round the opening in its floor. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested"
-294,Cabinet foot,base,sheet,S275,108x708x3,1.8007,,
-295,Cabinet foot side,base,sheet,S275,3x708x77,1.2839,,
-296,Cabinet foot side 2,base,sheet,S275,3x708x77,1.2839,,
-297,Cabinet foot end,base,sheet,S275,102x3x77,0.185,,
-298,Cabinet foot end 2,base,sheet,S275,102x3x77,0.185,,
-299,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
-300,Housing left,base,sheet,S275,1.5x769x781,7.071,,sheet 1.5 mm with a felt edge
-301,Housing right,base,sheet,S275,1.5x771x780,7.0812,,sheet 1.5 mm with a felt edge
-302,Housing roof,base,sheet,S275,1098x726x1.5,9.3864,,sheet 1.5 mm with a felt edge
-303,Housing low roof,base,sheet,S275,91x769x1.5,0.824,,sheet 1.5 mm with a felt edge
-304,Housing back left,base,sheet,S275,552x3x787,4.1706,,"ends 3 mm over the floor, a rubber edge closes the rest"
-305,Housing back right,base,sheet,S275,36x3x787,0.6672,,"ends 3 mm over the floor, a rubber edge closes the rest"
-306,Housing back low,base,sheet,S275,512x3x267,3.2194,,"ends 3 mm over the floor, a rubber edge closes the rest"
-307,Housing back high,base,sheet,S275,512x3x360,4.3407,,
-308,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,171.9,
-309,Hinge bar,base,bar,EN AW-6082,120x7x11.5,0.0261,,
-310,Hatch hinge,base,buy,hatch hinge,120x2x11.5,0.05,16.95,
-311,Hatch hinge leaf,Hatch,buy,S275,120x2x13.5,0.02,,the other leaf of the same hinge
-312,Hinge nut,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-313,Hinge nut 2,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-314,Hinge nut 3,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-315,Hinge bar 2,base,bar,EN AW-6082,120x7x11.5,0.0261,,
-316,Hatch hinge 2,base,buy,hatch hinge,120x2x11.5,0.05,16.95,
-317,Hatch hinge leaf 2,Hatch,buy,S275,120x2x13.5,0.02,,the other leaf of the same hinge
-318,Hinge nut 4,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-319,Hinge nut 5,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-320,Hinge nut 6,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
-321,Pallet lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-322,Pallet lock plate,base,mill,S275,154.7x47x17,0.5223,,one piece or welded from three
-323,Pallet key arm,Hatch,mill,EN AW-6082,40x65x89,0.1996,,
-324,Pallet lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-325,Pallet lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
-326,Pallet lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
-327,Chip hatch,base,buy,polycarbonate,312x6x714,1.6039,171.9,
-328,Pivot block,base,mill,EN AW-6082,32x19x14,0.0222,,
-329,Pivot ear,base,mill,EN AW-6082,32x12x31,0.0304,,
-330,Pivot pin,base,buy,dowel pin 5x32,5x5x32,0.0049,0.2,
-331,Pivot block 2,base,mill,EN AW-6082,32x19x14,0.0222,,
-332,Pivot ear 2,base,mill,EN AW-6082,32x12x31,0.0304,,
-333,Pivot pin 2,base,buy,dowel pin 5x32,5x5x32,0.0049,0.2,
-334,Chip lock,base,buy,guard lock body,44x42x192,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-335,Chip lock plate,base,mill,S275,17x54.5x154.7,0.5961,,one piece or welded from three
-336,Chip key bar,base,mill,EN AW-6082,40x10x20,0.0214,,
-337,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-338,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-339,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-340,Cabinet door,base,sheet,S275,114x2x735,1.3155,,
-341,Door tongue,base,sheet,S275,20x6x40,0.0105,,
-342,Rivets door,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
-343,Door nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-344,Door tongue 2,base,sheet,S275,20x6x40,0.0105,,
-345,Rivets door 2,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
-346,Door nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-347,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-348,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-349,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-350,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
-351,Probe,base,buy,receiver of the infrared touch probe,50x31x50,0.08,0,"only its receiver, the probe itself stands in the tool disc. Its size is an assumption, so it needs no holes in the wall"
-352,Valve foot,base,mill,EN AW-6082,40x24x46,0.1192,,
-353,Valve foot 2,base,mill,EN AW-6082,40x24x46,0.1192,,
-354,Housing angle front,base,sheet,S275,574x29.5x30,0.5362,,folded from 2 mm
-355,Rivets angle front,base,buy,blind rivet 3.2x6,422.4x7.5x6.4,0.0024,0.09,3 pieces
-356,Housing angle front 2,base,sheet,S275,504x29.5x30,0.4708,,folded from 2 mm
-357,Rivets angle front 2,base,buy,blind rivet 3.2x6,422.4x7.5x6.4,0.0024,0.09,3 pieces
-358,Housing angle right,base,sheet,S275,30x399x31,0.3821,,folded from 2 mm
-359,Rivets angle right,base,buy,blind rivet 3.2x6,7.5x226.4x6.4,0.0016,0.06,2 pieces
-360,Housing angle right 2,base,sheet,S275,30x299x31,0.2864,,folded from 2 mm
-361,Rivets angle right 2,base,buy,blind rivet 3.2x6,7.5x226.4x6.4,0.0016,0.06,2 pieces
-362,Housing angle rear,base,sheet,S275,30x32x399,0.3884,,folded from 2 mm
-363,Rivets angle rear,base,buy,blind rivet 3.2x6,7.5x6.4x226.4,0.0016,0.06,2 pieces
-364,Housing angle rear 2,base,sheet,S275,30x32x299,0.291,,folded from 2 mm
-365,Rivets angle rear 2,base,buy,blind rivet 3.2x6,7.5x6.4x226.4,0.0016,0.06,2 pieces
-366,Housing angle roof,base,sheet,S275,564x30x30.5,0.5357,,folded from 2 mm
-367,Rivets angle roof,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
-368,Housing angle roof 2,base,sheet,S275,494x30x30.5,0.4692,,folded from 2 mm
-369,Rivets angle roof 2,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
-370,Housing angle roof 3,base,sheet,S275,564x30x30.5,0.5357,,folded from 2 mm
-371,Rivets angle roof 3,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
-372,Housing angle roof 4,base,sheet,S275,494x30x30.5,0.4692,,folded from 2 mm
-373,Rivets angle roof 4,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
-374,Housing angle back,base,sheet,S275,230x24x30,0.195,,folded from 2 mm
-375,Rivets angle back,base,buy,blind rivet 3.2x8,206.4x9x6.4,0.0027,0.09,3 pieces
-376,Housing angle back 2,base,sheet,S275,54x24x30,0.0458,,folded from 2 mm
-377,Rivets angle back 2,base,buy,blind rivet 3.2x8,44.4x9x6.4,0.0018,0.06,2 pieces
-378,Housing angle back 3,base,sheet,S275,464x24x30,0.3934,,folded from 2 mm
-379,Rivets angle back 3,base,buy,blind rivet 3.2x8,438.4x9x6.4,0.0036,0.12,4 pieces
-380,Housing angle back 4,base,sheet,S275,30x24x150,0.1272,,folded from 2 mm
-381,Rivets angle back 4,base,buy,blind rivet 3.2x8,6.4x9x126.4,0.0018,0.06,2 pieces
-382,Housing strip long,base,sheet,S275,2x700x44,0.4836,,"flat, 2 mm"
-383,Rivets strip long,base,buy,blind rivet 3.2x6,7.5x666.4x6.4,0.004,0.15,5 pieces
-384,Housing strip low,base,sheet,S275,2x49x62,0.0477,,"flat, 2 mm"
-385,Rivets strip low,base,buy,blind rivet 3.2x6,7.5x6.4x48.4,0.0016,0.06,2 pieces
-386,Housing corner left,base,sheet,S275,30x29.5x550,0.5138,,folded from 2 mm
-387,Rivets corner left,base,buy,blind rivet 3.2x6,7.5x6.4x516.4,0.0032,0.12,4 pieces
-388,Front nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-389,Front nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-390,Front nut 3,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-391,Housing corner right,base,sheet,S275,30x29.5x550,0.5138,,folded from 2 mm
-392,Rivets corner right,base,buy,blind rivet 3.2x6,7.5x6.4x516.4,0.0032,0.12,4 pieces
-393,Front nut 4,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-394,Front nut 5,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-395,Front nut 6,base,buy,rivet nut M4,6x11x6,0.002,0.1,
-396,Housing splice left,base,bar,EN AW-6082,40x5x300,0.162,,flat bar 5 mm
-397,Housing splice left 2,base,bar,EN AW-6082,40x5x210,0.1134,,flat bar 5 mm
-398,Housing splice right,base,bar,EN AW-6082,56x5x300,0.2268,,flat bar 5 mm
-399,Housing splice right 2,base,bar,EN AW-6082,56x5x210,0.1588,,flat bar 5 mm
-400,Tie rod anchor,base,bar,S275,40x108x25,0.7689,,"flat bar 40 x 25, two threads M16 through it. Each rod turns in until it is flush below"
-401,Tie rod anchor 2,base,bar,S275,40x108x25,0.7689,,"flat bar 40 x 25, two threads M16 through it. Each rod turns in until it is flush below"
-402,Foot nut,base,buy,long nut M16,26x26x48,0.12,1.2,
-403,Foot nut 2,base,buy,long nut M16,26x26x48,0.12,1.2,
-404,Foot nut 3,base,buy,long nut M16,26x26x48,0.12,1.2,
-405,Foot nut 4,base,buy,long nut M16,26x26x48,0.12,1.2,
-406,Cabinet lid,base,sheet,S275,1.5x728x700,6.0005,,"1.5 mm. Painted, bare metal below one screw, and a wire to the earth of the plate"
-407,Cabinet seal,base,buy,sealing strip 9x3,1x704x676,0.02,3,
-408,Cabinet nut,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-409,Cabinet nut 2,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-410,Cabinet nut 3,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-411,Cabinet nut 4,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-412,Cabinet nut 5,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-413,Cabinet nut 6,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-414,Cabinet nut 7,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-415,Cabinet nut 8,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-416,Cabinet plate,base,sheet,S275,2x672x636,6.7101,,"2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front"
-417,Cabinet strip,base,bar,S275,6x15x620,0.438,,flat bar 15 x 6
-418,Cabinet strip 2,base,bar,S275,6x15x620,0.438,,flat bar 15 x 6
+258,Water pump,base,buy,M36A,43x92.5x74,0.29,24.7,"1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
+259,Pump plate,base,sheet,S275,70x53x2,0.0543,,the slot lets water of a torn diaphragm run out at the back
+260,Tank insert 7,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
+261,Tank insert 8,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
+262,Tank insert 9,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
+263,Suction hose,base,buy,silicone hose 6 x 9,9x34.5x102.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end"
+264,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
+265,Blow air shuttle,base,buy,shuttle valve 6 mm,22x45x22,0.02,13.53,"in the hoses 6 x 4 of cone air and seal air, behind their valves and before the throttles. Its size is an assumption"
+266,Blow air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"at the way out of the shuttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+267,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
+268,Chip bin,base,sheet,S275,234x233x520,4.2019,,"28 litres, comes out through its own hatch. Make two, one for aluminium and one for steel, each with its own lid"
+269,Chip rack,base,sheet,S275,242x6x750,8.4952,,
+270,Chip rack foot,base,sheet,S275,242x50x6,0.5699,,
+271,Chip rack shelf,base,sheet,S275,242x238x6,2.7128,,
+272,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
+273,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,"falls shut when the air stops. Make two, one for each bin"
+274,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,"make two, one for each bin"
+275,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide. Make two
+276,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. A pull of 29 mm shuts the lid. Make two
+277,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
+278,Rivets strap,base,buy,blind rivet 3.2x6,20.4x7.5x6.4,0.0016,0.06,2 pieces
+279,Suction case,base,sheet,S275,234x234x180,2.5485,,
+280,Suction nut,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+281,Suction nut 2,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+282,Suction nut 3,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+283,Suction nut 4,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+284,Suction lid,base,sheet,S275,234x13.5x180,0.5355,,comes off without a tool for the filter
+285,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
+286,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
+287,Filter thermometer,base,buy,PT1000 4x30,30x4x4,0.02,,in the warm air just behind the filter. Its price stands with the wiring
+288,Suction inlet,base,print,PETG,231x24x176,0.1571,,
+289,Rivets inlet,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
+290,Rivets inlet 2,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
+291,Suction motor plate,base,mill,EN AW-6082,231x8x176,0.8684,,the air of the wheel sweeps it and cools motor and drive
+292,Suction motor,base,buy,M60F,60x108x60,0.97,50.5,"its shaft cut to 27 mm. A thread M5, 16 deep, in its end for the washer of the wheel"
+293,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
+294,Suction washer,base,turn,S275,22x2x22,0.006,,
+295,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
+296,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
+297,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
+298,Cabinet,base,sheet,S275,109.5x728x700,10.1345,,"a rubber edge round the opening in its floor. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested"
+299,Cabinet foot,base,sheet,S275,108x708x3,1.8007,,
+300,Cabinet foot side,base,sheet,S275,3x708x77,1.2839,,
+301,Cabinet foot side 2,base,sheet,S275,3x708x77,1.2839,,
+302,Cabinet foot end,base,sheet,S275,102x3x77,0.185,,
+303,Cabinet foot end 2,base,sheet,S275,102x3x77,0.185,,
+304,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
+305,Housing left,base,sheet,S275,1.5x769x781,7.071,,sheet 1.5 mm with a felt edge
+306,Housing right,base,sheet,S275,1.5x771x780,7.0812,,sheet 1.5 mm with a felt edge
+307,Housing roof,base,sheet,S275,1098x726x1.5,9.3864,,sheet 1.5 mm with a felt edge
+308,Housing low roof,base,sheet,S275,91x769x1.5,0.824,,sheet 1.5 mm with a felt edge
+309,Housing back left,base,sheet,S275,552x3x787,4.1706,,"ends 3 mm over the floor, a rubber edge closes the rest"
+310,Housing back right,base,sheet,S275,36x3x787,0.6672,,"ends 3 mm over the floor, a rubber edge closes the rest"
+311,Housing back low,base,sheet,S275,512x3x267,3.2194,,"ends 3 mm over the floor, a rubber edge closes the rest"
+312,Housing back high,base,sheet,S275,512x3x360,4.3407,,
+313,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,171.9,
+314,Hinge bar,base,bar,EN AW-6082,120x7x11.5,0.0261,,
+315,Hatch hinge,base,buy,hatch hinge,120x2x11.5,0.05,16.95,
+316,Hatch hinge leaf,Hatch,buy,S275,120x2x13.5,0.02,,the other leaf of the same hinge
+317,Hinge nut,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+318,Hinge nut 2,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+319,Hinge nut 3,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+320,Hinge bar 2,base,bar,EN AW-6082,120x7x11.5,0.0261,,
+321,Hatch hinge 2,base,buy,hatch hinge,120x2x11.5,0.05,16.95,
+322,Hatch hinge leaf 2,Hatch,buy,S275,120x2x13.5,0.02,,the other leaf of the same hinge
+323,Hinge nut 4,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+324,Hinge nut 5,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+325,Hinge nut 6,Hatch,buy,lock nut M3,6x4x6,0.0004,0.04,
+326,Pallet lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+327,Pallet lock plate,base,mill,S275,154.7x47x17,0.5223,,one piece or welded from three
+328,Pallet key arm,Hatch,mill,EN AW-6082,40x65x89,0.1996,,
+329,Pallet lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+330,Pallet lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+331,Pallet lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+332,Chip hatch,base,buy,polycarbonate,312x6x714,1.6039,171.9,
+333,Pivot block,base,mill,EN AW-6082,32x19x14,0.0222,,
+334,Pivot ear,base,mill,EN AW-6082,32x12x31,0.0304,,
+335,Pivot pin,base,buy,dowel pin 5x32,5x5x32,0.0049,0.2,
+336,Pivot block 2,base,mill,EN AW-6082,32x19x14,0.0222,,
+337,Pivot ear 2,base,mill,EN AW-6082,32x12x31,0.0304,,
+338,Pivot pin 2,base,buy,dowel pin 5x32,5x5x32,0.0049,0.2,
+339,Chip lock,base,buy,guard lock body,44x42x192,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+340,Chip lock plate,base,mill,S275,17x54.5x154.7,0.5961,,one piece or welded from three
+341,Chip key bar,base,mill,EN AW-6082,40x10x20,0.0214,,
+342,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+343,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+344,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+345,Cabinet door,base,sheet,S275,114x2x735,1.3155,,
+346,Door tongue,base,sheet,S275,20x6x40,0.0105,,
+347,Rivets door,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
+348,Door nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+349,Door tongue 2,base,sheet,S275,20x6x40,0.0105,,
+350,Rivets door 2,base,buy,blind rivet 3.2x6,6.4x7.5x19.4,0.0016,0.06,2 pieces
+351,Door nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+352,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+353,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+354,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+355,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+356,Probe,base,buy,receiver of the infrared touch probe,50x31x50,0.08,0,"only its receiver, the probe itself stands in the tool disc. Its size is an assumption, so it needs no holes in the wall"
+357,Valve foot,base,mill,EN AW-6082,40x24x46,0.1192,,
+358,Valve foot 2,base,mill,EN AW-6082,40x24x46,0.1192,,
+359,Housing angle front,base,sheet,S275,574x29.5x30,0.5362,,folded from 2 mm
+360,Rivets angle front,base,buy,blind rivet 3.2x6,422.4x7.5x6.4,0.0024,0.09,3 pieces
+361,Housing angle front 2,base,sheet,S275,504x29.5x30,0.4708,,folded from 2 mm
+362,Rivets angle front 2,base,buy,blind rivet 3.2x6,422.4x7.5x6.4,0.0024,0.09,3 pieces
+363,Housing angle right,base,sheet,S275,30x399x31,0.3821,,folded from 2 mm
+364,Rivets angle right,base,buy,blind rivet 3.2x6,7.5x226.4x6.4,0.0016,0.06,2 pieces
+365,Housing angle right 2,base,sheet,S275,30x299x31,0.2864,,folded from 2 mm
+366,Rivets angle right 2,base,buy,blind rivet 3.2x6,7.5x226.4x6.4,0.0016,0.06,2 pieces
+367,Housing angle rear,base,sheet,S275,30x32x399,0.3884,,folded from 2 mm
+368,Rivets angle rear,base,buy,blind rivet 3.2x6,7.5x6.4x226.4,0.0016,0.06,2 pieces
+369,Housing angle rear 2,base,sheet,S275,30x32x299,0.291,,folded from 2 mm
+370,Rivets angle rear 2,base,buy,blind rivet 3.2x6,7.5x6.4x226.4,0.0016,0.06,2 pieces
+371,Housing angle roof,base,sheet,S275,564x30x30.5,0.5357,,folded from 2 mm
+372,Rivets angle roof,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
+373,Housing angle roof 2,base,sheet,S275,494x30x30.5,0.4692,,folded from 2 mm
+374,Rivets angle roof 2,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
+375,Housing angle roof 3,base,sheet,S275,564x30x30.5,0.5357,,folded from 2 mm
+376,Rivets angle roof 3,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
+377,Housing angle roof 4,base,sheet,S275,494x30x30.5,0.4692,,folded from 2 mm
+378,Rivets angle roof 4,base,buy,blind rivet 3.2x6,414.4x6.4x7.5,0.0024,0.09,3 pieces
+379,Housing angle back,base,sheet,S275,230x24x30,0.195,,folded from 2 mm
+380,Rivets angle back,base,buy,blind rivet 3.2x8,206.4x9x6.4,0.0027,0.09,3 pieces
+381,Housing angle back 2,base,sheet,S275,54x24x30,0.0458,,folded from 2 mm
+382,Rivets angle back 2,base,buy,blind rivet 3.2x8,44.4x9x6.4,0.0018,0.06,2 pieces
+383,Housing angle back 3,base,sheet,S275,464x24x30,0.3934,,folded from 2 mm
+384,Rivets angle back 3,base,buy,blind rivet 3.2x8,438.4x9x6.4,0.0036,0.12,4 pieces
+385,Housing angle back 4,base,sheet,S275,30x24x150,0.1272,,folded from 2 mm
+386,Rivets angle back 4,base,buy,blind rivet 3.2x8,6.4x9x126.4,0.0018,0.06,2 pieces
+387,Housing strip long,base,sheet,S275,2x700x44,0.4836,,"flat, 2 mm"
+388,Rivets strip long,base,buy,blind rivet 3.2x6,7.5x666.4x6.4,0.004,0.15,5 pieces
+389,Housing strip low,base,sheet,S275,2x49x62,0.0477,,"flat, 2 mm"
+390,Rivets strip low,base,buy,blind rivet 3.2x6,7.5x6.4x48.4,0.0016,0.06,2 pieces
+391,Housing corner left,base,sheet,S275,30x29.5x550,0.5138,,folded from 2 mm
+392,Rivets corner left,base,buy,blind rivet 3.2x6,7.5x6.4x516.4,0.0032,0.12,4 pieces
+393,Front nut,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+394,Front nut 2,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+395,Front nut 3,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+396,Housing corner right,base,sheet,S275,30x29.5x550,0.5138,,folded from 2 mm
+397,Rivets corner right,base,buy,blind rivet 3.2x6,7.5x6.4x516.4,0.0032,0.12,4 pieces
+398,Front nut 4,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+399,Front nut 5,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+400,Front nut 6,base,buy,rivet nut M4,6x11x6,0.002,0.1,
+401,Housing splice left,base,bar,EN AW-6082,40x5x300,0.162,,flat bar 5 mm
+402,Housing splice left 2,base,bar,EN AW-6082,40x5x210,0.1134,,flat bar 5 mm
+403,Housing splice right,base,bar,EN AW-6082,56x5x300,0.2268,,flat bar 5 mm
+404,Housing splice right 2,base,bar,EN AW-6082,56x5x210,0.1588,,flat bar 5 mm
+405,Tie rod anchor,base,bar,S275,40x108x25,0.7689,,"flat bar 40 x 25, two threads M16 through it. Each rod turns in until it is flush below"
+406,Tie rod anchor 2,base,bar,S275,40x108x25,0.7689,,"flat bar 40 x 25, two threads M16 through it. Each rod turns in until it is flush below"
+407,Foot nut,base,buy,long nut M16,26x26x48,0.12,1.2,
+408,Foot nut 2,base,buy,long nut M16,26x26x48,0.12,1.2,
+409,Foot nut 3,base,buy,long nut M16,26x26x48,0.12,1.2,
+410,Foot nut 4,base,buy,long nut M16,26x26x48,0.12,1.2,
+411,Cabinet lid,base,sheet,S275,1.5x728x700,6.0005,,"1.5 mm. Painted, bare metal below one screw, and a wire to the earth of the plate"
+412,Cabinet seal,base,buy,sealing strip 9x3,1x704x676,0.02,3,
+413,Cabinet nut,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+414,Cabinet nut 2,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+415,Cabinet nut 3,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+416,Cabinet nut 4,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+417,Cabinet nut 5,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+418,Cabinet nut 6,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+419,Cabinet nut 7,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+420,Cabinet nut 8,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+421,Cabinet plate,base,sheet,S275,2x672x636,6.7101,,"2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front"
+422,Cabinet strip,base,bar,S275,6x15x620,0.438,,flat bar 15 x 6
+423,Cabinet strip 2,base,bar,S275,6x15x620,0.438,,flat bar 15 x 6

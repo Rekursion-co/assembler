@@ -976,7 +976,7 @@ def store(c, bed, beam):
 
 def cooler(c, g, tray):
     """Water for the spindle: tank, pump, radiator and fan. Fan and pump have own motors."""
-    tank = c.add('Water tank', g, box(4922, 5042, 2404, 2554, 14, 62), 'print', 'PETG', cut=[box(4924, 5040, 2406, 2552, 26, 48), box(4924, 5040, 2406, 2490, 47.9, 60), box(4924, 4956, 2489.9, 2552, 47.9, 60), box(5008, 5040, 2489.9, 2552, 47.9, 60)],
+    tank = c.add('Water tank', g, box(4922, 5042, 2404, 2554, 14, 62), 'print', 'PETG', cut=[box(4924, 5040, 2406, 2552, 26, 48), box(4924, 5040, 2406, 2490, 47.9, 60), box(4998, 5040, 2489.9, 2552, 47.9, 60)],
                  note='0.5 litres of water with inhibitor. The thick floor and the block above take brass inserts')  # fmt: skip
     c.hold(tank, tray, 'stands on it')
     rad = c.buy(
@@ -1004,8 +1004,18 @@ def cooler(c, g, tray):
         c.screw('M3', 8, (x, 2402, 73.5), (0, 1, 0), [q, rad])
     c.motor('Radiator fan', g, 'M36', 'y', (4982, 126), 2458, -1, item='M36F')
     c.shroud(g, rad, 'Radiator fan', 4982, 2432, 126, [(a, b) for a in (-52.5, 52.5) for b in (-52.5, 52.5)])
-    p = c.buy('Water pump', g, [rod('y', 4982, 82, 18, 2525, 2552), box(4962, 5002, 2495, 2525, 62, 102)], 'M36P', note='head with diaphragm, 1 litre a minute')  # fmt: skip
-    c.hold(p, tank, 'two M4 with rubber washers')
+    # the motor stands out over the back of the tank, so that nothing drips on it. The water is at most 100 mm below the pump
+    p, at = c.pump('Water pump', g, (4946, 2551, 87), '+y', '+z', note='1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9')
+    q = c.add('Pump plate', g, box(4924, 4994, 2500, 2553, 62, 64), 'sheet', ST, cut=box(4941, 4951, 2527.8, 2554, 61, 65), note='the slot lets water of a torn diaphragm run out at the back')
+    c.pump_screws(p, at, q, 12, 2)
+    for x, y in ((4930.5, 2525.5), (4930.5, 2545.5), (4961.5, 2525.5), (4961.5, 2545.5)):
+        c.names[tank]['cut'].append(rod('z', x, y, 4.5, 57, 63))  # room for the heads
+    for x, y in ((4934, 2507), (4984, 2507), (4984, 2546)):
+        c.screw('M4', 8, (x, y, 64), (0, 0, -1), [q, insert((x, y, 62), (0, 0, -1))])
+    x, y, z = at.point(40.9, -2, -85.5)
+    h = c.buy('Suction hose', g, [rod('y', x, z, 4.5, y, y + 30), rod('z', x, y, 4.5, 30, z)], 'silicone hose 6 x 9', note='100 mm at most, with a sieve of 0.5 mm at its lower end')
+    c.names[tank]['cut'].append(rod('z', x, y, 4.75, 59, 63))
+    c.hold(h, p, 'pushed on its hose tail')
 
 
 def suction(c, g, rack):

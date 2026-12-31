@@ -322,7 +322,7 @@ no,name,group,make,material,size,kg,usd,note
 321,Air hose,base,buy,air hose 10 m,140x8x8,0.4,34.17,"from the tank of the motor cell, with the cables over the frame"
 322,Air vent foot,base,mill,EN AW-6082,30x80x26,0.1685,,
 323,Air vent,base,buy,valve 3/2 G1/4 24 V,22x120x62,0.3,,"its price stands with the wiring. Its size of 22 x 120 x 62 mm is an assumption, the drawing of the maker has not been seen"
-324,Water tank,base,print,PETG,120x150x48,0.4133,,0.5 litres of water with inhibitor. The thick floor and the block above take brass inserts
+324,Water tank,base,print,PETG,120x150x48,0.4343,,0.5 litres of water with inhibitor. The thick floor and the block above take brass inserts
 325,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,holes for the screws of a fan of 120 mm on both sides: a square of 105 mm
 326,Tank insert,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
 327,Tank insert 2,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
@@ -332,461 +332,466 @@ no,name,group,make,material,size,kg,usd,note
 331,Tank insert 5,base,buy,brass insert M4,5.6x8x5.6,0.001,0.12,
 332,Radiator bracket 2,base,sheet,S275,15x2x65.5,0.0154,,
 333,Tank insert 6,base,buy,brass insert M4,5.6x8x5.6,0.001,0.12,
-334,Radiator fan,base,buy,M36F,36x61x36,0.12,20.3,
+334,Radiator fan,base,buy,M36F,36x61x36,0.13,19.4,
 335,Fan shroud,base,print,PETG,120x26x120,0.0,,
 336,Radiator fan wheel,base,print,PETG,69.8x12.1x71.1,0.029,,"100 % filled, disc side down. Balance it on two edges. It goes on after the screws of the motor, the board of the motor says which way it turns"
-337,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
-338,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
-339,Blow air shuttle,base,buy,shuttle valve 6 mm,22x45x22,0.02,13.53,"in the hoses 6 x 4 of cone air and seal air, behind their valves and before the throttles. Its size is an assumption"
-340,Blow air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"at the way out of the shuttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-341,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
-342,Chip bin,base,sheet,S275,234x233x520,4.2019,,"28 litres, comes out through its own hatch. Make two, one for aluminium and one for steel, each with its own lid"
-343,Chip rack,base,sheet,S275,242x6x750,8.4952,,
-344,Chip rack foot,base,sheet,S275,242x50x6,0.5699,,
-345,Chip rack shelf,base,sheet,S275,242x238x6,2.7128,,
-346,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
-347,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,"falls shut when the air stops. Make two, one for each bin"
-348,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,"make two, one for each bin"
-349,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide. Make two
-350,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. A pull of 29 mm shuts the lid. Make two
-351,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
-352,Rivets strap,base,buy,blind rivet 3.2x6,20.4x7.5x6.4,0.0016,0.06,2 pieces
-353,Suction case,base,sheet,S275,234x234x180,2.5485,,
-354,Suction nut,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-355,Suction nut 2,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-356,Suction nut 3,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-357,Suction nut 4,base,buy,rivet nut M5,7x13x7,0.004,0.12,
-358,Suction lid,base,sheet,S275,234x13.5x180,0.5355,,comes off without a tool for the filter
-359,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
-360,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
-361,Filter thermometer,base,buy,PT1000 4x30,30x4x4,0.02,,in the warm air just behind the filter. Its price stands with the wiring
-362,Suction inlet,base,print,PETG,231x24x176,0.1571,,
-363,Rivets inlet,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
-364,Rivets inlet 2,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
-365,Suction motor plate,base,mill,EN AW-6082,231x8x176,0.8684,,the air of the wheel sweeps it and cools motor and drive
-366,Suction motor,base,buy,M60F,60x108x60,0.97,50.5,"its shaft cut to 27 mm. A thread M5, 16 deep, in its end for the washer of the wheel"
-367,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
-368,Suction washer,base,turn,S275,22x2x22,0.006,,
-369,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
-370,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
-371,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
-372,Cabinet,base,sheet,S275,109.5x728x700,10.1345,,"a rubber edge round the opening in its floor. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested"
-373,Cabinet foot,base,sheet,S275,108x708x3,1.8007,,
-374,Cabinet foot side,base,sheet,S275,3x708x77,1.2839,,
-375,Cabinet foot side 2,base,sheet,S275,3x708x77,1.2839,,
-376,Cabinet foot end,base,sheet,S275,102x3x77,0.185,,
-377,Cabinet foot end 2,base,sheet,S275,102x3x77,0.185,,
-378,Y home bracket,base,mill,EN AW-6082,42x36x34,0.028,,
-379,Y home 1,base,buy,micro switch,6.4x19.8x10.2,0.002,0,"its lever looks up, its hinge to the middle of the machine"
-380,Y home bracket 2,base,mill,EN AW-6082,42x36x34,0.028,,
-381,Y home 2,base,buy,micro switch,6.4x19.8x10.2,0.002,0,"its lever looks up, its hinge to the middle of the machine"
-382,Bin switch block,base,mill,EN AW-6082,96x19x12,0.0591,,
-383,Bin code 1,base,buy,micro switch,19.8x10.2x6.4,0.002,0,pressed by the bin for aluminium
-384,Bin code 2,base,buy,micro switch,19.8x10.2x6.4,0.002,0,pressed by the bin for steel
-385,Chip bin tab,base,sheet,S275,20x3x16,0.0075,,on the bin for aluminium. The bin for steel has it 40 mm further to the right
-386,House post,base,bar,S275,40x40x1392,4.8517,,square tube 40 x 40 x 3
-387,House foot,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
-388,House post 2,base,bar,S275,40x40x1392,4.8517,,square tube 40 x 40 x 3
-389,House foot 2,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
-390,House post 3,base,bar,S275,40x40x1392,4.8517,,square tube 40 x 40 x 3
-391,House foot 3,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
-392,House post 4,base,bar,S275,40x40x1392,4.8517,,square tube 40 x 40 x 3
-393,House foot 4,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
-394,House post 5,base,bar,S275,40x40x1352,4.7123,,square tube 40 x 40 x 3
-395,House foot 5,base,mill,S275,90x90x8,0.5087,,flat bar 90 x 8
-396,House post 6,base,bar,S275,40x40x1352,4.7123,,square tube 40 x 40 x 3
-397,House foot 6,base,mill,S275,90x90x8,0.5087,,flat bar 90 x 8
-398,House beam,base,bar,S275,40x3420x40,11.9201,,square tube 40 x 40 x 3
-399,House beam 2,base,bar,S275,40x3420x80,18.3633,,tube 80 x 40 x 3
-400,House cross beam,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
-401,Cross plug,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
-402,Cross plug 2,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
-403,House cross beam 2,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
-404,Cross plug 3,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
-405,Cross plug 4,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
-406,House cross beam 3,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
-407,Cross plug 5,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
-408,Cross plug 6,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
-409,House cross beam 4,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
-410,Cross plug 7,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
-411,Cross plug 8,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
-412,House rail,base,bar,S275,40x1080x40,3.7642,,square tube 40 x 40 x 3
-413,House rail 2,base,bar,S275,40x1090x40,3.7991,,square tube 40 x 40 x 3
-414,House rail 3,base,bar,S275,40x1090x40,3.7991,,square tube 40 x 40 x 3
-415,House rail 4,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
-416,House rail 5,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
-417,Hatch rail,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
-418,Hatch rail 2,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
-419,Housing left,base,sheet,S275,1.5x1139x1400,18.7465,,felt at the edges
-420,Wall nut,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-421,Wall nut 2,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-422,Wall nut 3,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-423,Wall nut 4,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-424,Wall nut 5,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-425,Wall nut 6,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-426,Wall nut 7,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-427,Wall nut 8,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-428,Wall nut 9,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-429,Wall nut 10,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-430,Wall nut 11,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-431,Wall nut 12,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-432,Wall nut 13,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-433,Wall nut 14,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-434,Wall nut 15,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-435,Wall nut 16,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-436,Wall nut 17,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-437,Wall nut 18,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-438,Housing left 2,base,sheet,S275,1.5x1129x1400,18.6014,,felt at the edges. Edge strip round the hole of 70 mm for the hoses
-439,Wall nut 19,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-440,Wall nut 20,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-441,Wall nut 21,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-442,Wall nut 22,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-443,Wall nut 23,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-444,Wall nut 24,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-445,Wall nut 25,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-446,Wall nut 26,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-447,Wall nut 27,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-448,Wall nut 28,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-449,Wall nut 29,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-450,Wall nut 30,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-451,Wall nut 31,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-452,Wall nut 32,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-453,Wall nut 33,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-454,Wall nut 34,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-455,Wall nut 35,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-456,Wall nut 36,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-457,Housing left 3,base,sheet,S275,1.5x1149x1400,18.8713,,felt at the edges
-458,Wall nut 37,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-459,Wall nut 38,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-460,Wall nut 39,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-461,Wall nut 40,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-462,Wall nut 41,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-463,Wall nut 42,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-464,Wall nut 43,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-465,Wall nut 44,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-466,Wall nut 45,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-467,Wall nut 46,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-468,Wall nut 47,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-469,Wall nut 48,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-470,Wall nut 49,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-471,Wall nut 50,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-472,Wall nut 51,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-473,Wall nut 52,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-474,Wall nut 53,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-475,Wall nut 54,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-476,Housing front,base,sheet,S275,1340x1.5x1400,22.0899,,felt at the edges
-477,Wall nut 55,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-478,Wall nut 56,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-479,Wall nut 57,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-480,Wall nut 58,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-481,Wall nut 59,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-482,Wall nut 60,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-483,Wall nut 61,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-484,Wall nut 62,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-485,Wall nut 63,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-486,Wall nut 64,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-487,Wall nut 65,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-488,Wall nut 66,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-489,Wall nut 67,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-490,Wall nut 68,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-491,Wall nut 69,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-492,Wall nut 70,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-493,Housing back,base,sheet,S275,1340x1.5x1400,20.4332,,felt at the edges
-494,Wall nut 71,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-495,Wall nut 72,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-496,Wall nut 73,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-497,Wall nut 74,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-498,Wall nut 75,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-499,Wall nut 76,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-500,Wall nut 77,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-501,Wall nut 78,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-502,Wall nut 79,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-503,Wall nut 80,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-504,Wall nut 81,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-505,Wall nut 82,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-506,Wall nut 83,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-507,Wall nut 84,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-508,Wall nut 85,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-509,Wall nut 86,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-510,Wall nut 87,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-511,Wall nut 88,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-512,Wall nut 89,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-513,Wall nut 90,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-514,Wall nut 91,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-515,Wall nut 92,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-516,Housing roof,base,sheet,S275,1340x1139x1.5,17.9717,,felt at the edges
-517,Wall nut 93,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-518,Wall nut 94,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-519,Wall nut 95,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-520,Wall nut 96,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-521,Wall nut 97,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-522,Wall nut 98,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-523,Wall nut 99,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-524,Wall nut 100,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-525,Wall nut 101,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-526,Wall nut 102,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-527,Wall nut 103,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-528,Wall nut 104,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-529,Wall nut 105,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-530,Wall nut 106,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-531,Housing roof 2,base,sheet,S275,1340x1129x1.5,17.8139,,felt at the edges
-532,Wall nut 107,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-533,Wall nut 108,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-534,Wall nut 109,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-535,Wall nut 110,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-536,Wall nut 111,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-537,Wall nut 112,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-538,Wall nut 113,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-539,Wall nut 114,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-540,Wall nut 115,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-541,Wall nut 116,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-542,Wall nut 117,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-543,Wall nut 118,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-544,Wall nut 119,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-545,Wall nut 120,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-546,Housing roof 3,base,sheet,S275,1340x1149x1.5,18.1295,,felt at the edges
-547,Wall nut 121,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-548,Wall nut 122,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-549,Wall nut 123,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-550,Wall nut 124,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-551,Wall nut 125,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-552,Wall nut 126,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-553,Wall nut 127,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-554,Wall nut 128,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-555,Wall nut 129,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-556,Wall nut 130,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-557,Wall nut 131,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-558,Wall nut 132,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-559,Wall nut 133,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-560,Wall nut 134,base,buy,rivet nut M4,6x6x10,0.002,0.1,
-561,Door sill,base,bar,S275,80x3420x40,18.3633,,"tube 80 x 40 x 3, flat"
-562,Sill nut,base,buy,rivet nut M6,14x8.8x8.8,0.006,0.0467,
-563,Sill nut 2,base,buy,rivet nut M6,14x8.8x8.8,0.006,0.0467,
-564,Sill nut 3,base,buy,rivet nut M6,14x8.8x8.8,0.006,0.0467,
-565,Sill nut 4,base,buy,rivet nut M6,14x8.8x8.8,0.006,0.0467,
-566,Sill post,base,bar,S275,40x40x300,1.0456,,square tube 40 x 40 x 3
-567,House foot 7,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
-568,Sill post 2,base,bar,S275,40x40x300,1.0456,,square tube 40 x 40 x 3
-569,House foot 8,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
-570,Sill post 3,base,bar,S275,40x40x300,1.0456,,square tube 40 x 40 x 3
-571,House foot 9,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
-572,Sill apron,base,sheet,S275,1.5x1668x326,6.4029,,felt at the lower edge. Nobody reaches in under the doors
-573,Rivets apron,base,buy,blind rivet 3.2x8,8.5x1555.4x6.4,0.0081,0.27,9 pieces
-574,Sill apron 2,base,sheet,S275,1.5x1668x326,6.4029,,felt at the lower edge. Nobody reaches in under the doors
-575,Rivets apron 2,base,buy,blind rivet 3.2x8,8.5x1555.4x6.4,0.0081,0.27,9 pieces
-576,Door rail,base,bar,S275,6x3280x20,3.0898,,flat bar 20 x 6 on its edge. Chips fall off it
-577,Door guide,base,bar,EN AW-6082,25x3420x25,1.3112,,U 25 x 25 x 2
-578,Door stop,base,bar,S275,10x20x35,0.0549,,
-579,Stop pad 5,base,buy,rubber pad,10x5x17,0.01,0.75,
-580,Door stop 2,base,bar,S275,10x20x35,0.0549,,
-581,Stop pad 6,base,buy,rubber pad,10x5x17,0.01,0.75,
-582,Door rail 2,base,bar,S275,6x3280x20,3.0898,,flat bar 20 x 6 on its edge. Chips fall off it
-583,Door guide 2,base,bar,EN AW-6082,25x3420x25,1.3112,,U 25 x 25 x 2
-584,Door stop 3,base,bar,S275,10x20x35,0.0549,,
-585,Stop pad 7,base,buy,rubber pad,10x5x17,0.01,0.75,
-586,Door stop 4,base,bar,S275,10x20x35,0.0549,,
-587,Stop pad 8,base,buy,rubber pad,10x5x17,0.01,0.75,
-588,Guide bracket,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
-589,Guide bracket 2,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
-590,Guide bracket 3,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
-591,Guide bracket 4,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
-592,Guide bracket 5,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
-593,Guide cover,base,sheet,EN AW-5754,71.5x1710x1.5,0.4897,,closes the gap above the doors
-594,Guide cover 2,base,sheet,EN AW-5754,71.5x1710x1.5,0.4897,,closes the gap above the doors
-595,Door post,base,bar,S275,40x40x1037,3.6144,,square tube 40 x 40 x 3
-596,Door 1 lock plate,base,mill,S275,17x44x166,0.5187,,one piece or welded from three
-597,Door 1 lock,base,buy,guard lock,44x42x192,0.484,153.6,"a spring locks it, 24 V open it. Also locked without power"
-598,Door strip,base,sheet,S275,2x94x1020,1.3836,,
-599,Wall nut 135,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-600,Wall nut 136,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-601,Wall nut 137,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-602,Wall nut 138,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-603,Wall nut 139,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-604,Wall nut 140,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-605,Door 1,Door 1,sheet,EN AW-5754,2x1702x1024,7.865,,2 mm. Its edges run behind the strips at the posts
-606,Door 1 front stile,Door 1,bar,EN AW-6082,20x20x964,0.3748,,square tube 20 x 20 x 2
-607,Rivets front stile,Door 1,buy,blind rivet 3.2x8,8x6.4x910.4,0.0081,0.27,9 pieces
-608,Door 1 rear stile,Door 1,bar,EN AW-6082,20x20x964,0.3748,,square tube 20 x 20 x 2
-609,Rivets rear stile,Door 1,buy,blind rivet 3.2x8,8x6.4x910.4,0.0081,0.27,9 pieces
-610,Door 1 middle stile,Door 1,bar,EN AW-6082,20x20x904,0.3515,,square tube 20 x 20 x 2
-611,Rivets middle stile,Door 1,buy,blind rivet 3.2x8,8x6.4x850.4,0.0072,0.24,8 pieces
-612,Door 1 foot rail,Door 1,bar,EN AW-6082,20x1662x40,1.0052,,tube 40 x 20 x 2
-613,Rivets foot rail,Door 1,buy,blind rivet 3.2x8,8x1588.4x6.4,0.0135,0.45,15 pieces
-614,Door 1 head rail,Door 1,bar,EN AW-6082,20x1662x20,0.6462,,square tube 20 x 20 x 2
-615,Rivets head rail,Door 1,buy,blind rivet 3.2x8,8x1588.4x6.4,0.0135,0.45,15 pieces
-616,Door 1 pane,Door 1,buy,pane 6 mm,6x950x350,2.4,35.3,polycarbonate
-617,Door 1 pane bar,Door 1,bar,S275,8x950x25,1.4915,,flat bar 25 x 8
-618,Door 1 pane bar 2,Door 1,bar,S275,8x950x25,1.4915,,flat bar 25 x 8
-619,Door 1 pane bar 3,Door 1,bar,S275,8x25x300,0.471,,flat bar 25 x 8
-620,Door 1 pane bar 4,Door 1,bar,S275,8x25x300,0.471,,flat bar 25 x 8
-621,Door 1 wheel plate,Door 1,mill,S275,6x60x98,0.2769,,flat bar 60 x 6
-622,Door nut,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-623,Door nut 2,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-624,Door nut 3,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-625,Door nut 4,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-626,Door wheel,Door 1,turn,POM-C,16x50x50,0.0277,,runs on the rail 20 x 6
-627,Door bearing,Door 1,buy,bearing 608,7x22x22,0.012,0.1489,
-628,Door axle,Door 1,turn,S275,15.5x12x12,0.0093,,
-629,Door axle ring,Door 1,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
-630,Door peg,Door 1,turn,POM-C,18x18x18,0.0065,,
-631,Peg nut,Door 1,buy,rivet nut M4,6x6x10,0.002,0.1,
-632,Door 1 wheel plate 2,Door 1,mill,S275,6x60x98,0.2769,,flat bar 60 x 6
-633,Door nut 5,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-634,Door nut 6,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-635,Door nut 7,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-636,Door nut 8,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-637,Door wheel 2,Door 1,turn,POM-C,16x50x50,0.0277,,runs on the rail 20 x 6
-638,Door bearing 2,Door 1,buy,bearing 608,7x22x22,0.012,0.1489,
-639,Door axle 2,Door 1,turn,S275,15.5x12x12,0.0093,,
-640,Door axle ring 2,Door 1,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
-641,Door peg 2,Door 1,turn,POM-C,18x18x18,0.0065,,
-642,Peg nut 2,Door 1,buy,rivet nut M4,6x6x10,0.002,0.1,
-643,Door 1 key bar,Door 1,bar,EN AW-6082,15x38x188.2,0.2896,,"flat bar, also the handle"
-644,Door nut 9,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-645,Door nut 10,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-646,Door 1 key,Door 1,buy,lock key,15x71.5x6,0.03,7.6,"ACS-1. Its screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-647,Key pin,Door 1,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
-648,Key pin 2,Door 1,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
-649,Door 1 lip,Door 1,bar,EN AW-6082,12x20x898,0.5819,,flat bar 20 x 12. It narrows the gap between the two doors
-650,Door nut 11,Door 1,buy,rivet nut M4,10x6x6,0.002,0.1,
-651,Door nut 12,Door 1,buy,rivet nut M4,10x6x6,0.002,0.1,
-652,Door nut 13,Door 1,buy,rivet nut M4,10x6x6,0.002,0.1,
-653,Door 2 lock plate,base,mill,S275,17x44x166,0.5187,,one piece or welded from three
-654,Door 2 lock,base,buy,guard lock,44x42x192,0.484,153.6,"a spring locks it, 24 V open it. Also locked without power"
-655,Door strip 2,base,sheet,S275,2x94x1020,1.3836,,
-656,Wall nut 141,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-657,Wall nut 142,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-658,Wall nut 143,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-659,Wall nut 144,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-660,Wall nut 145,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-661,Wall nut 146,base,buy,rivet nut M4,10x6x6,0.002,0.1,
-662,Door 2,Door 2,sheet,EN AW-5754,2x1702x1024,7.865,,2 mm. Its edges run behind the strips at the posts
-663,Door 2 front stile,Door 2,bar,EN AW-6082,20x20x964,0.3748,,square tube 20 x 20 x 2
-664,Rivets front stile 2,Door 2,buy,blind rivet 3.2x8,8x6.4x910.4,0.0081,0.27,9 pieces
-665,Door 2 rear stile,Door 2,bar,EN AW-6082,20x20x964,0.3748,,square tube 20 x 20 x 2
-666,Rivets rear stile 2,Door 2,buy,blind rivet 3.2x8,8x6.4x910.4,0.0081,0.27,9 pieces
-667,Door 2 middle stile,Door 2,bar,EN AW-6082,20x20x904,0.3515,,square tube 20 x 20 x 2
-668,Rivets middle stile 2,Door 2,buy,blind rivet 3.2x8,8x6.4x850.4,0.0072,0.24,8 pieces
-669,Door 2 foot rail,Door 2,bar,EN AW-6082,20x1662x40,1.0052,,tube 40 x 20 x 2
-670,Rivets foot rail 2,Door 2,buy,blind rivet 3.2x8,8x1588.4x6.4,0.0135,0.45,15 pieces
-671,Door 2 head rail,Door 2,bar,EN AW-6082,20x1662x20,0.6462,,square tube 20 x 20 x 2
-672,Rivets head rail 2,Door 2,buy,blind rivet 3.2x8,8x1588.4x6.4,0.0135,0.45,15 pieces
-673,Door 2 pane,Door 2,buy,pane 6 mm,6x950x350,2.4,35.3,polycarbonate
-674,Door 2 pane bar,Door 2,bar,S275,8x950x25,1.4915,,flat bar 25 x 8
-675,Door 2 pane bar 2,Door 2,bar,S275,8x950x25,1.4915,,flat bar 25 x 8
-676,Door 2 pane bar 3,Door 2,bar,S275,8x25x300,0.471,,flat bar 25 x 8
-677,Door 2 pane bar 4,Door 2,bar,S275,8x25x300,0.471,,flat bar 25 x 8
-678,Door 2 wheel plate,Door 2,mill,S275,6x60x98,0.2769,,flat bar 60 x 6
-679,Door nut 14,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-680,Door nut 15,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-681,Door nut 16,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-682,Door nut 17,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-683,Door wheel 3,Door 2,turn,POM-C,16x50x50,0.0277,,runs on the rail 20 x 6
-684,Door bearing 3,Door 2,buy,bearing 608,7x22x22,0.012,0.1489,
-685,Door axle 3,Door 2,turn,S275,15.5x12x12,0.0093,,
-686,Door axle ring 3,Door 2,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
-687,Door peg 3,Door 2,turn,POM-C,18x18x18,0.0065,,
-688,Peg nut 3,Door 2,buy,rivet nut M4,6x6x10,0.002,0.1,
-689,Door 2 wheel plate 2,Door 2,mill,S275,6x60x98,0.2769,,flat bar 60 x 6
-690,Door nut 18,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-691,Door nut 19,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-692,Door nut 20,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-693,Door nut 21,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-694,Door wheel 4,Door 2,turn,POM-C,16x50x50,0.0277,,runs on the rail 20 x 6
-695,Door bearing 4,Door 2,buy,bearing 608,7x22x22,0.012,0.1489,
-696,Door axle 4,Door 2,turn,S275,15.5x12x12,0.0093,,
-697,Door axle ring 4,Door 2,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
-698,Door peg 4,Door 2,turn,POM-C,18x18x18,0.0065,,
-699,Peg nut 4,Door 2,buy,rivet nut M4,6x6x10,0.002,0.1,
-700,Door 2 key bar,Door 2,bar,EN AW-6082,15x38x188.2,0.2896,,"flat bar, also the handle"
-701,Door nut 22,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-702,Door nut 23,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
-703,Door 2 key,Door 2,buy,lock key,15x71.5x6,0.03,7.6,"ACS-1. Its screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-704,Key pin 3,Door 2,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
-705,Key pin 4,Door 2,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
-706,Door 2 lip,Door 2,bar,EN AW-6082,12x20x898,0.5819,,flat bar 20 x 12. It narrows the gap between the two doors
-707,Door nut 24,Door 2,buy,rivet nut M4,10x6x6,0.002,0.1,
-708,Door nut 25,Door 2,buy,rivet nut M4,10x6x6,0.002,0.1,
-709,Door nut 26,Door 2,buy,rivet nut M4,10x6x6,0.002,0.1,
-710,Hatch,Hatch,sheet,S275,700x119.5x240,4.582,,"folded, corners riveted, a rubber edge towards the wall"
-711,Hatch hinge,base,buy,hatch hinge,120x2x12,0.05,16.95,
-712,Hatch hinge leaf,Hatch,buy,S275,120x12.8x2,0.02,,the other leaf of the same hinge
-713,Hinge nut,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-714,Hinge nut 2,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-715,Rivets hinge,Hatch,buy,blind rivet 3.2x6,96.4x6.4x7.5,0.0024,0.09,3 pieces
-716,Hatch hinge 2,base,buy,hatch hinge,120x2x12,0.05,16.95,
-717,Hatch hinge leaf 2,Hatch,buy,S275,120x12.8x2,0.02,,the other leaf of the same hinge
-718,Hinge nut 3,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-719,Hinge nut 4,base,buy,rivet nut M4,6x10x6,0.002,0.1,
-720,Rivets hinge 2,Hatch,buy,blind rivet 3.2x6,96.4x6.4x7.5,0.0024,0.09,3 pieces
-721,Hatch lock,base,buy,guard lock,192x42x44,0.484,153.6,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-722,Hatch lock plate,base,mill,S275,154.7x47x59,0.9304,,one piece or welded from three
-723,Hatch key arm,Hatch,mill,EN AW-6082,40x46x67,0.0985,,
-724,Hatch lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-725,Hatch lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
-726,Hatch lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
-727,Lock nut,base,buy,rivet nut M6,8.8x14x8.8,0.006,0.0467,
-728,Lock nut 2,base,buy,rivet nut M6,8.8x14x8.8,0.006,0.0467,
-729,Arm nut,Hatch,buy,lock nut M4,7x7x4,0.001,0.05,
-730,Arm nut 2,Hatch,buy,lock nut M4,7x7x4,0.001,0.05,
-731,Tray angle,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
-732,Tray angle 2,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
-733,Chip tray,base,sheet,S275,740x816x60,6.1736,,of the set for aluminium. The set for steel has its notch 24 mm nearer to the front of the mill
-734,Tray switch block,base,mill,EN AW-6082,12.5x48x50,0.081,,the tray stops at it
-735,Tray 1 code 1,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for aluminium
-736,Tray 1 code 2,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for steel
-737,Tray angle 3,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
-738,Tray angle 4,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
-739,Chip tray 2,base,sheet,S275,740x826x60,6.2409,,of the set for aluminium. The set for steel has its notch 24 mm nearer to the front of the mill
-740,Tray switch block 2,base,mill,EN AW-6082,12.5x48x50,0.081,,the tray stops at it
-741,Tray 2 code 1,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for aluminium
-742,Tray 2 code 2,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for steel
-743,Tray angle 5,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
-744,Tray angle 6,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
-745,Chip tray 3,base,sheet,S275,740x476x60,3.8836,,of the set for aluminium. The set for steel has its notch 24 mm nearer to the front of the mill
-746,Tray switch block 3,base,mill,EN AW-6082,12.5x48x50,0.081,,the tray stops at it
-747,Tray 3 code 1,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for aluminium
-748,Tray 3 code 2,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for steel
-749,Tray angle 7,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
-750,Tray angle 8,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
-751,Chip tray 4,base,sheet,S275,740x436x60,3.6142,,of the set for aluminium. The set for steel has its notch 24 mm nearer to the front of the mill
-752,Tray switch block 4,base,mill,EN AW-6082,12.5x48x50,0.081,,the tray stops at it
-753,Tray 4 code 1,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for aluminium
-754,Tray 4 code 2,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for steel
-755,Tray arm,base,bar,S275,194x10x30,0.4569,,flat bar 30 x 10 on its edge
-756,Tray arm 2,base,bar,S275,194x10x30,0.4569,,flat bar 30 x 10 on its edge
-757,Tray arm 3,base,bar,S275,194x10x30,0.4569,,flat bar 30 x 10 on its edge
-758,Hose arm,base,bar,S275,80x20x6,0.0754,,flat bar 20 x 6. It passes through a slot of the housing
-759,Hose arm 2,base,bar,S275,80x20x6,0.0754,,flat bar 20 x 6. It passes through a slot of the housing
-760,Chain tray,base,sheet,S275,80x640x20,0.8817,,
-761,Chain tray 2,base,sheet,S275,80x860x20,1.1848,,
-762,Hose tray,base,sheet,S275,70x1545x20,1.9466,,
-763,Valve block,base,mill,EN AW-6082,47x24x100,0.3046,,
-764,Valve block 2,base,mill,EN AW-6082,47x24x100,0.3046,,
-765,Cable bar,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-766,Cable bar 2,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
-767,Cable foam,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
-768,Cable foam 2,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
-769,Cable foam 3,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
-770,Stop button,base,buy,button box,68x68x53,0.15,0,
-771,Button nut,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
-772,Button nut 2,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
-773,Reset button,base,buy,button box,68x68x53,0.15,0,
-774,Button nut 3,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
-775,Button nut 4,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
-776,Open button,base,buy,button box,68x68x53,0.15,0,
-777,Button nut 5,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
-778,Button nut 6,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
-779,Open button 2,base,buy,button box,68x68x53,0.15,0,
-780,Button nut 7,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
-781,Button nut 8,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
-782,Stop button 2,base,buy,button box,68x53x68,0.15,0,
-783,Button nut 9,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
-784,Button nut 10,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
-785,Seen button,base,buy,button box,68x53x68,0.15,0,
-786,Button nut 11,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
-787,Button nut 12,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
-788,Open button 3,base,buy,button box,68x53x68,0.15,0,
-789,Button nut 13,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
-790,Button nut 14,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
-791,Probe,base,buy,receiver of the infrared touch probe,50x31x50,0.05,0,
+337,Water pump,base,buy,M36A,43x92.5x74,0.29,24.7,"1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
+338,Pump plate,base,sheet,S275,70x53x2,0.0543,,the slot lets water of a torn diaphragm run out at the back
+339,Tank insert 7,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
+340,Tank insert 8,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
+341,Tank insert 9,base,buy,brass insert M4,5.6x5.6x8,0.001,0.12,
+342,Suction hose,base,buy,silicone hose 6 x 9,9x34.5x102.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end"
+343,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
+344,Blow air shuttle,base,buy,shuttle valve 6 mm,22x45x22,0.02,13.53,"in the hoses 6 x 4 of cone air and seal air, behind their valves and before the throttles. Its size is an assumption"
+345,Blow air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"at the way out of the shuttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+346,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
+347,Chip bin,base,sheet,S275,234x233x520,4.2019,,"28 litres, comes out through its own hatch. Make two, one for aluminium and one for steel, each with its own lid"
+348,Chip rack,base,sheet,S275,242x6x750,8.4952,,
+349,Chip rack foot,base,sheet,S275,242x50x6,0.5699,,
+350,Chip rack shelf,base,sheet,S275,242x238x6,2.7128,,
+351,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
+352,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,"falls shut when the air stops. Make two, one for each bin"
+353,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,"make two, one for each bin"
+354,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide. Make two
+355,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. A pull of 29 mm shuts the lid. Make two
+356,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
+357,Rivets strap,base,buy,blind rivet 3.2x6,20.4x7.5x6.4,0.0016,0.06,2 pieces
+358,Suction case,base,sheet,S275,234x234x180,2.5485,,
+359,Suction nut,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+360,Suction nut 2,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+361,Suction nut 3,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+362,Suction nut 4,base,buy,rivet nut M5,7x13x7,0.004,0.12,
+363,Suction lid,base,sheet,S275,234x13.5x180,0.5355,,comes off without a tool for the filter
+364,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
+365,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
+366,Filter thermometer,base,buy,PT1000 4x30,30x4x4,0.02,,in the warm air just behind the filter. Its price stands with the wiring
+367,Suction inlet,base,print,PETG,231x24x176,0.1571,,
+368,Rivets inlet,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
+369,Rivets inlet 2,base,buy,blind rivet 3.2x8,8.5x6.4x126.4,0.0027,0.09,3 pieces
+370,Suction motor plate,base,mill,EN AW-6082,231x8x176,0.8684,,the air of the wheel sweeps it and cools motor and drive
+371,Suction motor,base,buy,M60F,60x108x60,0.97,50.5,"its shaft cut to 27 mm. A thread M5, 16 deep, in its end for the washer of the wheel"
+372,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
+373,Suction washer,base,turn,S275,22x2x22,0.006,,
+374,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
+375,Suction outlet,base,sheet,S275,150x155x42,0.4575,,leads the air out of the cell at its back
+376,Rivets outlet,base,buy,blind rivet 3.2x6,144.4x132.4x7,0.0064,0.24,8 pieces
+377,Cabinet,base,sheet,S275,109.5x728x700,10.1345,,"a rubber edge round the opening in its floor. All cables come up through it out of the foot, with a loop of 700 mm for rolling it out. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested"
+378,Cabinet foot,base,sheet,S275,108x708x3,1.8007,,
+379,Cabinet foot side,base,sheet,S275,3x708x77,1.2839,,
+380,Cabinet foot side 2,base,sheet,S275,3x708x77,1.2839,,
+381,Cabinet foot end,base,sheet,S275,102x3x77,0.185,,
+382,Cabinet foot end 2,base,sheet,S275,102x3x77,0.185,,
+383,Y home bracket,base,mill,EN AW-6082,42x36x34,0.028,,
+384,Y home 1,base,buy,micro switch,6.4x19.8x10.2,0.002,0,"its lever looks up, its hinge to the middle of the machine"
+385,Y home bracket 2,base,mill,EN AW-6082,42x36x34,0.028,,
+386,Y home 2,base,buy,micro switch,6.4x19.8x10.2,0.002,0,"its lever looks up, its hinge to the middle of the machine"
+387,Bin switch block,base,mill,EN AW-6082,96x19x12,0.0591,,
+388,Bin code 1,base,buy,micro switch,19.8x10.2x6.4,0.002,0,pressed by the bin for aluminium
+389,Bin code 2,base,buy,micro switch,19.8x10.2x6.4,0.002,0,pressed by the bin for steel
+390,Chip bin tab,base,sheet,S275,20x3x16,0.0075,,on the bin for aluminium. The bin for steel has it 40 mm further to the right
+391,House post,base,bar,S275,40x40x1392,4.8517,,square tube 40 x 40 x 3
+392,House foot,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
+393,House post 2,base,bar,S275,40x40x1392,4.8517,,square tube 40 x 40 x 3
+394,House foot 2,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
+395,House post 3,base,bar,S275,40x40x1392,4.8517,,square tube 40 x 40 x 3
+396,House foot 3,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
+397,House post 4,base,bar,S275,40x40x1392,4.8517,,square tube 40 x 40 x 3
+398,House foot 4,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
+399,House post 5,base,bar,S275,40x40x1352,4.7123,,square tube 40 x 40 x 3
+400,House foot 5,base,mill,S275,90x90x8,0.5087,,flat bar 90 x 8
+401,House post 6,base,bar,S275,40x40x1352,4.7123,,square tube 40 x 40 x 3
+402,House foot 6,base,mill,S275,90x90x8,0.5087,,flat bar 90 x 8
+403,House beam,base,bar,S275,40x3420x40,11.9201,,square tube 40 x 40 x 3
+404,House beam 2,base,bar,S275,40x3420x80,18.3633,,tube 80 x 40 x 3
+405,House cross beam,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
+406,Cross plug,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
+407,Cross plug 2,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
+408,House cross beam 2,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
+409,Cross plug 3,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
+410,Cross plug 4,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
+411,House cross beam 3,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
+412,Cross plug 5,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
+413,Cross plug 6,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
+414,House cross beam 4,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
+415,Cross plug 7,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
+416,Cross plug 8,base,mill,S275,15x33.8x33.8,0.1345,,two threads M6 right through
+417,House rail,base,bar,S275,40x1080x40,3.7642,,square tube 40 x 40 x 3
+418,House rail 2,base,bar,S275,40x1090x40,3.7991,,square tube 40 x 40 x 3
+419,House rail 3,base,bar,S275,40x1090x40,3.7991,,square tube 40 x 40 x 3
+420,House rail 4,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
+421,House rail 5,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
+422,Hatch rail,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
+423,Hatch rail 2,base,bar,S275,1260x40x40,4.3916,,square tube 40 x 40 x 3
+424,Housing left,base,sheet,S275,1.5x1139x1400,18.7465,,felt at the edges
+425,Wall nut,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+426,Wall nut 2,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+427,Wall nut 3,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+428,Wall nut 4,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+429,Wall nut 5,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+430,Wall nut 6,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+431,Wall nut 7,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+432,Wall nut 8,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+433,Wall nut 9,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+434,Wall nut 10,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+435,Wall nut 11,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+436,Wall nut 12,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+437,Wall nut 13,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+438,Wall nut 14,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+439,Wall nut 15,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+440,Wall nut 16,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+441,Wall nut 17,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+442,Wall nut 18,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+443,Housing left 2,base,sheet,S275,1.5x1129x1400,18.6014,,felt at the edges. Edge strip round the hole of 70 mm for the hoses
+444,Wall nut 19,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+445,Wall nut 20,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+446,Wall nut 21,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+447,Wall nut 22,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+448,Wall nut 23,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+449,Wall nut 24,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+450,Wall nut 25,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+451,Wall nut 26,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+452,Wall nut 27,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+453,Wall nut 28,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+454,Wall nut 29,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+455,Wall nut 30,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+456,Wall nut 31,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+457,Wall nut 32,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+458,Wall nut 33,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+459,Wall nut 34,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+460,Wall nut 35,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+461,Wall nut 36,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+462,Housing left 3,base,sheet,S275,1.5x1149x1400,18.8713,,felt at the edges
+463,Wall nut 37,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+464,Wall nut 38,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+465,Wall nut 39,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+466,Wall nut 40,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+467,Wall nut 41,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+468,Wall nut 42,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+469,Wall nut 43,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+470,Wall nut 44,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+471,Wall nut 45,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+472,Wall nut 46,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+473,Wall nut 47,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+474,Wall nut 48,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+475,Wall nut 49,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+476,Wall nut 50,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+477,Wall nut 51,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+478,Wall nut 52,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+479,Wall nut 53,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+480,Wall nut 54,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+481,Housing front,base,sheet,S275,1340x1.5x1400,22.0899,,felt at the edges
+482,Wall nut 55,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+483,Wall nut 56,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+484,Wall nut 57,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+485,Wall nut 58,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+486,Wall nut 59,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+487,Wall nut 60,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+488,Wall nut 61,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+489,Wall nut 62,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+490,Wall nut 63,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+491,Wall nut 64,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+492,Wall nut 65,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+493,Wall nut 66,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+494,Wall nut 67,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+495,Wall nut 68,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+496,Wall nut 69,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+497,Wall nut 70,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+498,Housing back,base,sheet,S275,1340x1.5x1400,20.4332,,felt at the edges
+499,Wall nut 71,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+500,Wall nut 72,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+501,Wall nut 73,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+502,Wall nut 74,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+503,Wall nut 75,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+504,Wall nut 76,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+505,Wall nut 77,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+506,Wall nut 78,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+507,Wall nut 79,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+508,Wall nut 80,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+509,Wall nut 81,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+510,Wall nut 82,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+511,Wall nut 83,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+512,Wall nut 84,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+513,Wall nut 85,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+514,Wall nut 86,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+515,Wall nut 87,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+516,Wall nut 88,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+517,Wall nut 89,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+518,Wall nut 90,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+519,Wall nut 91,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+520,Wall nut 92,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+521,Housing roof,base,sheet,S275,1340x1139x1.5,17.9717,,felt at the edges
+522,Wall nut 93,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+523,Wall nut 94,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+524,Wall nut 95,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+525,Wall nut 96,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+526,Wall nut 97,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+527,Wall nut 98,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+528,Wall nut 99,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+529,Wall nut 100,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+530,Wall nut 101,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+531,Wall nut 102,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+532,Wall nut 103,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+533,Wall nut 104,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+534,Wall nut 105,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+535,Wall nut 106,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+536,Housing roof 2,base,sheet,S275,1340x1129x1.5,17.8139,,felt at the edges
+537,Wall nut 107,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+538,Wall nut 108,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+539,Wall nut 109,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+540,Wall nut 110,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+541,Wall nut 111,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+542,Wall nut 112,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+543,Wall nut 113,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+544,Wall nut 114,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+545,Wall nut 115,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+546,Wall nut 116,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+547,Wall nut 117,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+548,Wall nut 118,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+549,Wall nut 119,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+550,Wall nut 120,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+551,Housing roof 3,base,sheet,S275,1340x1149x1.5,18.1295,,felt at the edges
+552,Wall nut 121,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+553,Wall nut 122,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+554,Wall nut 123,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+555,Wall nut 124,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+556,Wall nut 125,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+557,Wall nut 126,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+558,Wall nut 127,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+559,Wall nut 128,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+560,Wall nut 129,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+561,Wall nut 130,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+562,Wall nut 131,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+563,Wall nut 132,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+564,Wall nut 133,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+565,Wall nut 134,base,buy,rivet nut M4,6x6x10,0.002,0.1,
+566,Door sill,base,bar,S275,80x3420x40,18.3633,,"tube 80 x 40 x 3, flat"
+567,Sill nut,base,buy,rivet nut M6,14x8.8x8.8,0.006,0.0467,
+568,Sill nut 2,base,buy,rivet nut M6,14x8.8x8.8,0.006,0.0467,
+569,Sill nut 3,base,buy,rivet nut M6,14x8.8x8.8,0.006,0.0467,
+570,Sill nut 4,base,buy,rivet nut M6,14x8.8x8.8,0.006,0.0467,
+571,Sill post,base,bar,S275,40x40x300,1.0456,,square tube 40 x 40 x 3
+572,House foot 7,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
+573,Sill post 2,base,bar,S275,40x40x300,1.0456,,square tube 40 x 40 x 3
+574,House foot 8,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
+575,Sill post 3,base,bar,S275,40x40x300,1.0456,,square tube 40 x 40 x 3
+576,House foot 9,base,mill,S275,90x60x8,0.3391,,flat bar 60 x 8
+577,Sill apron,base,sheet,S275,1.5x1668x326,6.4029,,felt at the lower edge. Nobody reaches in under the doors
+578,Rivets apron,base,buy,blind rivet 3.2x8,8.5x1555.4x6.4,0.0081,0.27,9 pieces
+579,Sill apron 2,base,sheet,S275,1.5x1668x326,6.4029,,felt at the lower edge. Nobody reaches in under the doors
+580,Rivets apron 2,base,buy,blind rivet 3.2x8,8.5x1555.4x6.4,0.0081,0.27,9 pieces
+581,Door rail,base,bar,S275,6x3280x20,3.0898,,flat bar 20 x 6 on its edge. Chips fall off it
+582,Door guide,base,bar,EN AW-6082,25x3420x25,1.3112,,U 25 x 25 x 2
+583,Door stop,base,bar,S275,10x20x35,0.0549,,
+584,Stop pad 5,base,buy,rubber pad,10x5x17,0.01,0.75,
+585,Door stop 2,base,bar,S275,10x20x35,0.0549,,
+586,Stop pad 6,base,buy,rubber pad,10x5x17,0.01,0.75,
+587,Door rail 2,base,bar,S275,6x3280x20,3.0898,,flat bar 20 x 6 on its edge. Chips fall off it
+588,Door guide 2,base,bar,EN AW-6082,25x3420x25,1.3112,,U 25 x 25 x 2
+589,Door stop 3,base,bar,S275,10x20x35,0.0549,,
+590,Stop pad 7,base,buy,rubber pad,10x5x17,0.01,0.75,
+591,Door stop 4,base,bar,S275,10x20x35,0.0549,,
+592,Stop pad 8,base,buy,rubber pad,10x5x17,0.01,0.75,
+593,Guide bracket,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
+594,Guide bracket 2,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
+595,Guide bracket 3,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
+596,Guide bracket 4,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
+597,Guide bracket 5,base,bar,S275,72x30x6,0.1017,,flat bar 30 x 6
+598,Guide cover,base,sheet,EN AW-5754,71.5x1710x1.5,0.4897,,closes the gap above the doors
+599,Guide cover 2,base,sheet,EN AW-5754,71.5x1710x1.5,0.4897,,closes the gap above the doors
+600,Door post,base,bar,S275,40x40x1037,3.6144,,square tube 40 x 40 x 3
+601,Door 1 lock plate,base,mill,S275,17x44x166,0.5187,,one piece or welded from three
+602,Door 1 lock,base,buy,guard lock,44x42x192,0.484,153.6,"a spring locks it, 24 V open it. Also locked without power"
+603,Door strip,base,sheet,S275,2x94x1020,1.3836,,
+604,Wall nut 135,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+605,Wall nut 136,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+606,Wall nut 137,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+607,Wall nut 138,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+608,Wall nut 139,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+609,Wall nut 140,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+610,Door 1,Door 1,sheet,EN AW-5754,2x1702x1024,7.865,,2 mm. Its edges run behind the strips at the posts
+611,Door 1 front stile,Door 1,bar,EN AW-6082,20x20x964,0.3748,,square tube 20 x 20 x 2
+612,Rivets front stile,Door 1,buy,blind rivet 3.2x8,8x6.4x910.4,0.0081,0.27,9 pieces
+613,Door 1 rear stile,Door 1,bar,EN AW-6082,20x20x964,0.3748,,square tube 20 x 20 x 2
+614,Rivets rear stile,Door 1,buy,blind rivet 3.2x8,8x6.4x910.4,0.0081,0.27,9 pieces
+615,Door 1 middle stile,Door 1,bar,EN AW-6082,20x20x904,0.3515,,square tube 20 x 20 x 2
+616,Rivets middle stile,Door 1,buy,blind rivet 3.2x8,8x6.4x850.4,0.0072,0.24,8 pieces
+617,Door 1 foot rail,Door 1,bar,EN AW-6082,20x1662x40,1.0052,,tube 40 x 20 x 2
+618,Rivets foot rail,Door 1,buy,blind rivet 3.2x8,8x1588.4x6.4,0.0135,0.45,15 pieces
+619,Door 1 head rail,Door 1,bar,EN AW-6082,20x1662x20,0.6462,,square tube 20 x 20 x 2
+620,Rivets head rail,Door 1,buy,blind rivet 3.2x8,8x1588.4x6.4,0.0135,0.45,15 pieces
+621,Door 1 pane,Door 1,buy,pane 6 mm,6x950x350,2.4,35.3,polycarbonate
+622,Door 1 pane bar,Door 1,bar,S275,8x950x25,1.4915,,flat bar 25 x 8
+623,Door 1 pane bar 2,Door 1,bar,S275,8x950x25,1.4915,,flat bar 25 x 8
+624,Door 1 pane bar 3,Door 1,bar,S275,8x25x300,0.471,,flat bar 25 x 8
+625,Door 1 pane bar 4,Door 1,bar,S275,8x25x300,0.471,,flat bar 25 x 8
+626,Door 1 wheel plate,Door 1,mill,S275,6x60x98,0.2769,,flat bar 60 x 6
+627,Door nut,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+628,Door nut 2,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+629,Door nut 3,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+630,Door nut 4,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+631,Door wheel,Door 1,turn,POM-C,16x50x50,0.0277,,runs on the rail 20 x 6
+632,Door bearing,Door 1,buy,bearing 608,7x22x22,0.012,0.1489,
+633,Door axle,Door 1,turn,S275,15.5x12x12,0.0093,,
+634,Door axle ring,Door 1,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
+635,Door peg,Door 1,turn,POM-C,18x18x18,0.0065,,
+636,Peg nut,Door 1,buy,rivet nut M4,6x6x10,0.002,0.1,
+637,Door 1 wheel plate 2,Door 1,mill,S275,6x60x98,0.2769,,flat bar 60 x 6
+638,Door nut 5,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+639,Door nut 6,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+640,Door nut 7,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+641,Door nut 8,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+642,Door wheel 2,Door 1,turn,POM-C,16x50x50,0.0277,,runs on the rail 20 x 6
+643,Door bearing 2,Door 1,buy,bearing 608,7x22x22,0.012,0.1489,
+644,Door axle 2,Door 1,turn,S275,15.5x12x12,0.0093,,
+645,Door axle ring 2,Door 1,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
+646,Door peg 2,Door 1,turn,POM-C,18x18x18,0.0065,,
+647,Peg nut 2,Door 1,buy,rivet nut M4,6x6x10,0.002,0.1,
+648,Door 1 key bar,Door 1,bar,EN AW-6082,15x38x188.2,0.2896,,"flat bar, also the handle"
+649,Door nut 9,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+650,Door nut 10,Door 1,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+651,Door 1 key,Door 1,buy,lock key,15x71.5x6,0.03,7.6,"ACS-1. Its screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+652,Key pin,Door 1,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
+653,Key pin 2,Door 1,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
+654,Door 1 lip,Door 1,bar,EN AW-6082,12x20x898,0.5819,,flat bar 20 x 12. It narrows the gap between the two doors
+655,Door nut 11,Door 1,buy,rivet nut M4,10x6x6,0.002,0.1,
+656,Door nut 12,Door 1,buy,rivet nut M4,10x6x6,0.002,0.1,
+657,Door nut 13,Door 1,buy,rivet nut M4,10x6x6,0.002,0.1,
+658,Door 2 lock plate,base,mill,S275,17x44x166,0.5187,,one piece or welded from three
+659,Door 2 lock,base,buy,guard lock,44x42x192,0.484,153.6,"a spring locks it, 24 V open it. Also locked without power"
+660,Door strip 2,base,sheet,S275,2x94x1020,1.3836,,
+661,Wall nut 141,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+662,Wall nut 142,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+663,Wall nut 143,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+664,Wall nut 144,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+665,Wall nut 145,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+666,Wall nut 146,base,buy,rivet nut M4,10x6x6,0.002,0.1,
+667,Door 2,Door 2,sheet,EN AW-5754,2x1702x1024,7.865,,2 mm. Its edges run behind the strips at the posts
+668,Door 2 front stile,Door 2,bar,EN AW-6082,20x20x964,0.3748,,square tube 20 x 20 x 2
+669,Rivets front stile 2,Door 2,buy,blind rivet 3.2x8,8x6.4x910.4,0.0081,0.27,9 pieces
+670,Door 2 rear stile,Door 2,bar,EN AW-6082,20x20x964,0.3748,,square tube 20 x 20 x 2
+671,Rivets rear stile 2,Door 2,buy,blind rivet 3.2x8,8x6.4x910.4,0.0081,0.27,9 pieces
+672,Door 2 middle stile,Door 2,bar,EN AW-6082,20x20x904,0.3515,,square tube 20 x 20 x 2
+673,Rivets middle stile 2,Door 2,buy,blind rivet 3.2x8,8x6.4x850.4,0.0072,0.24,8 pieces
+674,Door 2 foot rail,Door 2,bar,EN AW-6082,20x1662x40,1.0052,,tube 40 x 20 x 2
+675,Rivets foot rail 2,Door 2,buy,blind rivet 3.2x8,8x1588.4x6.4,0.0135,0.45,15 pieces
+676,Door 2 head rail,Door 2,bar,EN AW-6082,20x1662x20,0.6462,,square tube 20 x 20 x 2
+677,Rivets head rail 2,Door 2,buy,blind rivet 3.2x8,8x1588.4x6.4,0.0135,0.45,15 pieces
+678,Door 2 pane,Door 2,buy,pane 6 mm,6x950x350,2.4,35.3,polycarbonate
+679,Door 2 pane bar,Door 2,bar,S275,8x950x25,1.4915,,flat bar 25 x 8
+680,Door 2 pane bar 2,Door 2,bar,S275,8x950x25,1.4915,,flat bar 25 x 8
+681,Door 2 pane bar 3,Door 2,bar,S275,8x25x300,0.471,,flat bar 25 x 8
+682,Door 2 pane bar 4,Door 2,bar,S275,8x25x300,0.471,,flat bar 25 x 8
+683,Door 2 wheel plate,Door 2,mill,S275,6x60x98,0.2769,,flat bar 60 x 6
+684,Door nut 14,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+685,Door nut 15,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+686,Door nut 16,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+687,Door nut 17,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+688,Door wheel 3,Door 2,turn,POM-C,16x50x50,0.0277,,runs on the rail 20 x 6
+689,Door bearing 3,Door 2,buy,bearing 608,7x22x22,0.012,0.1489,
+690,Door axle 3,Door 2,turn,S275,15.5x12x12,0.0093,,
+691,Door axle ring 3,Door 2,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
+692,Door peg 3,Door 2,turn,POM-C,18x18x18,0.0065,,
+693,Peg nut 3,Door 2,buy,rivet nut M4,6x6x10,0.002,0.1,
+694,Door 2 wheel plate 2,Door 2,mill,S275,6x60x98,0.2769,,flat bar 60 x 6
+695,Door nut 18,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+696,Door nut 19,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+697,Door nut 20,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+698,Door nut 21,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+699,Door wheel 4,Door 2,turn,POM-C,16x50x50,0.0277,,runs on the rail 20 x 6
+700,Door bearing 4,Door 2,buy,bearing 608,7x22x22,0.012,0.1489,
+701,Door axle 4,Door 2,turn,S275,15.5x12x12,0.0093,,
+702,Door axle ring 4,Door 2,buy,retaining ring 8,0.8x11.6x11.6,0.0002,0.05,
+703,Door peg 4,Door 2,turn,POM-C,18x18x18,0.0065,,
+704,Peg nut 4,Door 2,buy,rivet nut M4,6x6x10,0.002,0.1,
+705,Door 2 key bar,Door 2,bar,EN AW-6082,15x38x188.2,0.2896,,"flat bar, also the handle"
+706,Door nut 22,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+707,Door nut 23,Door 2,buy,rivet nut M5,13x6.8x6.8,0.004,0.12,
+708,Door 2 key,Door 2,buy,lock key,15x71.5x6,0.03,7.6,"ACS-1. Its screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+709,Key pin 3,Door 2,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
+710,Key pin 4,Door 2,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
+711,Door 2 lip,Door 2,bar,EN AW-6082,12x20x898,0.5819,,flat bar 20 x 12. It narrows the gap between the two doors
+712,Door nut 24,Door 2,buy,rivet nut M4,10x6x6,0.002,0.1,
+713,Door nut 25,Door 2,buy,rivet nut M4,10x6x6,0.002,0.1,
+714,Door nut 26,Door 2,buy,rivet nut M4,10x6x6,0.002,0.1,
+715,Hatch,Hatch,sheet,S275,700x119.5x240,4.582,,"folded, corners riveted, a rubber edge towards the wall"
+716,Hatch hinge,base,buy,hatch hinge,120x2x12,0.05,16.95,
+717,Hatch hinge leaf,Hatch,buy,S275,120x12.8x2,0.02,,the other leaf of the same hinge
+718,Hinge nut,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+719,Hinge nut 2,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+720,Rivets hinge,Hatch,buy,blind rivet 3.2x6,96.4x6.4x7.5,0.0024,0.09,3 pieces
+721,Hatch hinge 2,base,buy,hatch hinge,120x2x12,0.05,16.95,
+722,Hatch hinge leaf 2,Hatch,buy,S275,120x12.8x2,0.02,,the other leaf of the same hinge
+723,Hinge nut 3,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+724,Hinge nut 4,base,buy,rivet nut M4,6x10x6,0.002,0.1,
+725,Rivets hinge 2,Hatch,buy,blind rivet 3.2x6,96.4x6.4x7.5,0.0024,0.09,3 pieces
+726,Hatch lock,base,buy,guard lock,192x42x44,0.484,153.6,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+727,Hatch lock plate,base,mill,S275,154.7x47x59,0.9304,,one piece or welded from three
+728,Hatch key arm,Hatch,mill,EN AW-6082,40x46x67,0.0985,,
+729,Hatch lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+730,Hatch lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+731,Hatch lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+732,Lock nut,base,buy,rivet nut M6,8.8x14x8.8,0.006,0.0467,
+733,Lock nut 2,base,buy,rivet nut M6,8.8x14x8.8,0.006,0.0467,
+734,Arm nut,Hatch,buy,lock nut M4,7x7x4,0.001,0.05,
+735,Arm nut 2,Hatch,buy,lock nut M4,7x7x4,0.001,0.05,
+736,Tray angle,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
+737,Tray angle 2,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
+738,Chip tray,base,sheet,S275,740x816x60,6.1736,,of the set for aluminium. The set for steel has its notch 24 mm nearer to the front of the mill
+739,Tray switch block,base,mill,EN AW-6082,12.5x48x50,0.081,,the tray stops at it
+740,Tray 1 code 1,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for aluminium
+741,Tray 1 code 2,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for steel
+742,Tray angle 3,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
+743,Tray angle 4,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
+744,Chip tray 2,base,sheet,S275,740x826x60,6.2409,,of the set for aluminium. The set for steel has its notch 24 mm nearer to the front of the mill
+745,Tray switch block 2,base,mill,EN AW-6082,12.5x48x50,0.081,,the tray stops at it
+746,Tray 2 code 1,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for aluminium
+747,Tray 2 code 2,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for steel
+748,Tray angle 5,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
+749,Tray angle 6,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
+750,Chip tray 3,base,sheet,S275,740x476x60,3.8836,,of the set for aluminium. The set for steel has its notch 24 mm nearer to the front of the mill
+751,Tray switch block 3,base,mill,EN AW-6082,12.5x48x50,0.081,,the tray stops at it
+752,Tray 3 code 1,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for aluminium
+753,Tray 3 code 2,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for steel
+754,Tray angle 7,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
+755,Tray angle 8,base,bar,S275,958x25x25,1.0604,,angle 25 x 25 x 3
+756,Chip tray 4,base,sheet,S275,740x436x60,3.6142,,of the set for aluminium. The set for steel has its notch 24 mm nearer to the front of the mill
+757,Tray switch block 4,base,mill,EN AW-6082,12.5x48x50,0.081,,the tray stops at it
+758,Tray 4 code 1,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for aluminium
+759,Tray 4 code 2,base,buy,micro switch,10.2x19.8x6.4,0.002,0,pressed by a tray for steel
+760,Tray arm,base,bar,S275,194x10x30,0.4569,,flat bar 30 x 10 on its edge
+761,Tray arm 2,base,bar,S275,194x10x30,0.4569,,flat bar 30 x 10 on its edge
+762,Tray arm 3,base,bar,S275,194x10x30,0.4569,,flat bar 30 x 10 on its edge
+763,Hose arm,base,bar,S275,80x20x6,0.0754,,flat bar 20 x 6. It passes through a slot of the housing
+764,Hose arm 2,base,bar,S275,80x20x6,0.0754,,flat bar 20 x 6. It passes through a slot of the housing
+765,Chain tray,base,sheet,S275,80x640x20,0.8817,,
+766,Chain tray 2,base,sheet,S275,80x860x20,1.1848,,
+767,Hose tray,base,sheet,S275,70x1545x20,1.9466,,
+768,Valve block,base,mill,EN AW-6082,47x24x100,0.3046,,
+769,Valve block 2,base,mill,EN AW-6082,47x24x100,0.3046,,
+770,Cable bar,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+771,Cable bar 2,base,bar,EN AW-6082,20x128x10,0.0691,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+772,Cable foam,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
+773,Cable foam 2,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
+774,Cable foam 3,base,buy,foam strip 25x20,20x120x25,0.004,0.6,
+775,Stop button,base,buy,button box,68x68x53,0.15,0,
+776,Button nut,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
+777,Button nut 2,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
+778,Reset button,base,buy,button box,68x68x53,0.15,0,
+779,Button nut 3,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
+780,Button nut 4,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
+781,Open button,base,buy,button box,68x68x53,0.15,0,
+782,Button nut 5,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
+783,Button nut 6,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
+784,Open button 2,base,buy,button box,68x68x53,0.15,0,
+785,Button nut 7,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
+786,Button nut 8,base,buy,rivet nut M4,6x6x10.5,0.002,0.1,
+787,Stop button 2,base,buy,button box,68x53x68,0.15,0,
+788,Button nut 9,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
+789,Button nut 10,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
+790,Seen button,base,buy,button box,68x53x68,0.15,0,
+791,Button nut 11,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
+792,Button nut 12,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
+793,Open button 3,base,buy,button box,68x53x68,0.15,0,
+794,Button nut 13,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
+795,Button nut 14,base,buy,rivet nut M4,6x10.5x6,0.002,0.1,
+796,Probe,base,buy,receiver of the infrared touch probe,50x31x50,0.05,0,

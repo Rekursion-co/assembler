@@ -176,8 +176,8 @@ no,name,group,make,material,size,kg,usd,note
 175,Pan foot,base,bar,EN AW-6082,24x47x18,0.0548,,
 176,Pan foot 2,base,bar,EN AW-6082,24x47x18,0.0548,,
 177,Coolant tank,base,sheet,EN AW-5754,680x210x62,1.2789,,"8 litres at 60 mm, water with 4 % of synthetic concentrate"
-178,Pump head,base,buy,pump head,80x70x60,0.6,162,
-179,Pump motor,base,buy,M36P,27x36x36,0.16,25.7,
+178,Coolant pump,base,buy,M36A,92.5x43x74,0.29,24.7,"1.4 litres a minute at 1,400 rpm. The first 300 mm of hose behind it have to be the soft one of silicone 6 x 9"
+179,Pump bracket,base,sheet,EN AW-6082,42x94x10,0.024,,folded from 2 mm. The hole in its middle lets coolant of a torn diaphragm drip into the tray
 180,Coolant filter,base,buy,coolant filter,130x136x300,0.4,39.54,housing of 10 inch with a cartridge of 20 um
 181,Filter bracket,base,sheet,EN AW-6082,120x8x420,1.0886,,
 182,Filter foot,base,sheet,EN AW-6082,120x40x8,0.1037,,
@@ -186,7 +186,7 @@ no,name,group,make,material,size,kg,usd,note
 185,Filter stud 2,base,buy,clinch stud M6x16,6x6x18,0.005,0.3,
 186,Filter nut 2,base,buy,nut M6,12x12x6,0.0025,0.05,
 187,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
-188,Radiator fan,base,buy,M36F,36x61x36,0.12,20.3,
+188,Radiator fan,base,buy,M36F,36x61x36,0.13,19.4,
 189,Cabinet,base,sheet,S275,109.5x700x400,6.4893,,"drives, bus, supplies 48 V, stop relay. A rubber edge round its opening, which stands in line with the one in the housing. All cables from outside come up into it from below. Close its open corners with sealant, then paint it. Its tightness against dust and water is not tested"
 190,Seal air set,base,buy,seal air set,72x62x80,0.4,14.25,"filter with regulator, set to 3 bar, a throttle that leaves 0.1 bar in the spindle. Its hose comes from the tank of the motor cell. Its size is an assumption"
 191,Seal air valve,base,buy,valve 24 V 5 mm hose,40x38x55,0.1,,between regulator and throttle. Its price stands with the wiring. Its size is an assumption
@@ -271,19 +271,24 @@ no,name,group,make,material,size,kg,usd,note
 270,Radiator bracket 2,base,sheet,EN AW-6082,15x26x18,0.0036,,folded from 2 mm
 271,Radiator stud 2,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
 272,Radiator nut 2,base,buy,nut M4,8x8x3.2,0.001,0.05,
-273,Cabinet foot,base,bar,EN AW-6082,16x748x16,0.517,,flat bar 16 x 16
-274,Cabinet foot 2,base,bar,EN AW-6082,16x748x16,0.517,,flat bar 16 x 16
-275,Tail quill,Tail,turn,C45,104x17.9x17.9,0.1541,,"slides 6 mm in the snout against a spring with 60 N. Cone MT1 in front, bored and ground in line with the outside within 0.005"
-276,Cabinet lid,base,sheet,S275,1.5x700x400,3.297,,"1.5 mm. Painted, bare metal below one screw, and a wire to the earth of the plate"
-277,Cabinet seal,base,buy,sealing strip 9x3,1x676x376,0.02,3,
-278,Cabinet nut,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-279,Cabinet nut 2,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-280,Cabinet nut 3,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-281,Cabinet nut 4,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-282,Cabinet nut 5,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-283,Cabinet nut 6,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-284,Cabinet nut 7,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-285,Cabinet nut 8,base,buy,rivet nut M4,12x9x9,0.002,0.1,
-286,Cabinet plate,base,sheet,S275,2x644x336,3.3254,,"2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front"
-287,Cabinet strip,base,bar,S275,6x15x320,0.2261,,flat bar 15 x 6
-288,Cabinet strip 2,base,bar,S275,6x15x320,0.2261,,flat bar 15 x 6
+273,Pump stud,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
+274,Pump nut,base,buy,nut M4,8x8x3.2,0.001,0.05,
+275,Pump stud 2,base,buy,clinch stud M4x12,4x4x14,0.003,0.3,
+276,Pump nut 2,base,buy,nut M4,8x8x3.2,0.001,0.05,
+277,Suction hose,base,buy,silicone hose 6 x 9,34.5x9x64.4,0.01,6.03,"100 mm at most, with a sieve of 0.5 mm at its lower end. Lift it out before the tank comes out"
+278,Cabinet foot,base,bar,EN AW-6082,16x748x16,0.517,,flat bar 16 x 16
+279,Cabinet foot 2,base,bar,EN AW-6082,16x748x16,0.517,,flat bar 16 x 16
+280,Tail quill,Tail,turn,C45,104x17.9x17.9,0.1541,,"slides 6 mm in the snout against a spring with 60 N. Cone MT1 in front, bored and ground in line with the outside within 0.005"
+281,Cabinet lid,base,sheet,S275,1.5x700x400,3.297,,"1.5 mm. Painted, bare metal below one screw, and a wire to the earth of the plate"
+282,Cabinet seal,base,buy,sealing strip 9x3,1x676x376,0.02,3,
+283,Cabinet nut,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+284,Cabinet nut 2,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+285,Cabinet nut 3,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+286,Cabinet nut 4,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+287,Cabinet nut 5,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+288,Cabinet nut 6,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+289,Cabinet nut 7,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+290,Cabinet nut 8,base,buy,rivet nut M4,12x9x9,0.002,0.1,
+291,Cabinet plate,base,sheet,S275,2x644x336,3.3254,,"2 mm, zinc plated. It is drilled and wired on the bench and goes in through the open front"
+292,Cabinet strip,base,bar,S275,6x15x320,0.2261,,flat bar 15 x 6
+293,Cabinet strip 2,base,bar,S275,6x15x320,0.2261,,flat bar 15 x 6

@@ -335,6 +335,13 @@ M3,8,4994.0,2454.0,126.0,0 1 0,0.0,Fan shroud + Radiator fan
 M3,8,4970.0,2454.0,126.0,0 1 0,0.0,Fan shroud + Radiator fan
 M3,8,4982.0,2454.0,138.0,0 1 0,0.0,Fan shroud + Radiator fan
 M3,8,4982.0,2454.0,114.0,0 1 0,0.0,Fan shroud + Radiator fan
+M4,12,4930.5,2525.5,62.0,0 0 1,0.0,Pump plate + Water pump
+M4,12,4930.5,2545.5,62.0,0 0 1,0.0,Pump plate + Water pump
+M4,12,4961.5,2525.5,62.0,0 0 1,0.0,Pump plate + Water pump
+M4,12,4961.5,2545.5,62.0,0 0 1,0.0,Pump plate + Water pump
+M4,8,4934.0,2507.0,64.0,0 0 -1,0.0,Pump plate + Tank insert 7
+M4,8,4984.0,2507.0,64.0,0 0 -1,0.0,Pump plate + Tank insert 8
+M4,8,4984.0,2546.0,64.0,0 0 -1,0.0,Pump plate + Tank insert 9
 M5,16,4936.0,2700.0,582.0,0 1 0,0.0,Chip rack + Suction nut
 M5,16,4936.0,2700.0,730.0,0 1 0,0.0,Chip rack + Suction nut 2
 M5,16,5138.0,2700.0,582.0,0 1 0,0.0,Chip rack + Suction nut 3

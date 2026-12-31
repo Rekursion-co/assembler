@@ -364,6 +364,10 @@ M3,5,4745.8,2635.8,1390.0,0 0 1,0.0,Control box + Board spacer 4
 M3,5,4745.8,2635.8,1405.1,0 0 -1,0.0,Input board + Board spacer 4
 M3,16,5390.0,2667.5,1455.0,0 0 -1,0,Hose clip + Tool plate rib
 M3,16,5495.0,2667.5,1455.0,0 0 -1,0,Hose clip 2 + Tool plate rib 2
+M4,16,5249.5,2655.5,1403.0,0 0 1,5,Tool plate + Air pump
+M4,16,5269.5,2655.5,1403.0,0 0 1,5,Tool plate + Air pump
+M4,16,5249.5,2624.5,1403.0,0 0 1,5,Tool plate + Air pump
+M4,16,5269.5,2624.5,1403.0,0 0 1,5,Tool plate + Air pump
 M5,12,4741.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin
 M5,12,4986.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 2
 M5,12,5231.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 3

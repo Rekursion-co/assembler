@@ -222,8 +222,8 @@ no,name,group,make,material,size,kg,usd,note
 221,Hose clip 2,base,print,PETG,10x68x37.5,0.0098,,"open above, the hose snaps into it"
 222,Nozzle,base,print,PETG,52x90x60,0.1157,,"beside the cutter, a second branch goes to the brush"
 223,Brush nozzle,base,print,PETG,47x234x76,0.2431,,
-224,Air pump,base,buy,air pump head,75x80x50,0.4,18,
-225,Air pump motor,base,buy,M36P,27x36x36,0.16,25.7,
+224,Air pump,base,buy,M36A,68.5x43x74,0.29,24.7,"1.2 litres of air a minute at 1.5 bar and 3,600 rpm"
+225,Air pump silencer,base,buy,silencer G1/8,25x13x13,0.01,2.6,it lets the air in and keeps dust out
 226,Puff valve,base,buy,valve 24 V 5 mm hose,15x45x50,0.06,,"its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen"
 227,Cutter air valve,base,buy,valve 24 V 5 mm hose,15x45x50,0.06,,"its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen"
 228,Shake sensor,base,buy,acceleration sensor on a board,24x24x10,0.01,,"beside the probe, its price stands with the wiring. Its size of 24 x 24 mm with a cover is an assumption"
