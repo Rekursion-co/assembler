@@ -343,9 +343,20 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
             None => have.push((r["kind"].into(), r.f("pieces"))),
         }
     }
+    // these motors stay bought, each kind for a reason that somebody has written down
+    let stay = d.rows("Motors/inputs/still_bought.csv");
+    let mut stays: Vec<(String, f64)> = (stay.iter())
+        .filter(|r| !r["reason"].trim().is_empty())
+        .map(|r| (r["bought"].to_string(), r.f("pieces")))
+        .collect();
+    let kept: f64 = stays.iter().map(|s| s.1).sum();
     let mut want: Vec<(String, f64)> = vec![];
     for r in d.rows("data/motor_space.csv").iter() {
         let m = &r["motor"];
+        if let Some(s) = stays.iter_mut().find(|s| s.0 == m && s.1 > 0.0) {
+            s.1 -= 1.0;
+            continue;
+        }
         let kind = if m.starts_with("Actuonix") { "L12" } else { m };
         match want.iter_mut().find(|h| h.0 == kind) {
             Some(h) => h.1 += 1.0,
@@ -363,7 +374,10 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
         .map(|(k, n)| format!("{k}: {n}"))
         .collect();
     let mut bad = bad;
-    let mut all: f64 = want.iter().map(|w| w.1).sum();
+    bad.extend(
+        stays.iter().filter(|s| s.1 > 0.0).map(|s| format!("{} more {} stay bought than there are places", s.1, s.0)),
+    );
+    let mut all: f64 = want.iter().map(|w| w.1).sum::<f64>() + kept;
     // the hand stations have buying lists of their own
     let list = d.rows("Motors/inputs/replaces.csv");
     for station in ["Bench", "Winding"] {
@@ -409,7 +423,7 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
     }
     vec![
         none("maker.none_bought", "Motors of axes, hand stations, cells and extractors without a made one in replaces.csv", "kinds", &bad, 5)
-            .basis(format!("{all} places of data/motor_space.csv, Stations/*/purchased.csv and the parts of the motor cell, mill cell, lathe cell, gauge cell, axis cell, tray lift and extractors"))
+            .basis(format!("{all} places of data/motor_space.csv, Stations/*/purchased.csv and the parts of the motor cell, mill cell, lathe cell, gauge cell, axis cell, tray lift and extractors. {kept} of them stay bought, Motors/inputs/still_bought.csv says why"))
             .note("Motors inside bought appliances: fast.none_hidden"),
     ]
 }

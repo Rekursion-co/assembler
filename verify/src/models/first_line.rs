@@ -392,19 +392,26 @@ pub fn without(d: &Design, wait: &BTreeSet<String>) -> Design {
     let less = gone(d, wait);
     let whole = total(&lines, |i| less[i]);
     let of = |name: &str| (lines.iter().zip(&less)).filter(|(l, _)| &l["name"] == name).map(|(_, n)| n).sum::<f64>();
-    let pushers = |long: bool| {
-        (lines.iter().zip(&less))
-            .filter(|(l, _)| l["name"].starts_with("Actuonix L12") && l["name"].contains("L12-50-50") == long)
-            .map(|(_, n)| n)
-            .sum::<f64>()
+    // small actuators: the stronger A15L stands at the places that its row names, the L12-50-50 stays bought, all others are an A15
+    let list = d.rows("Motors/inputs/replaces.csv");
+    let strong = |axis: &str| {
+        let mut words = list.iter().filter(|r| &r["made"] == "A15L").flat_map(|r| r["note"].split(' '));
+        words.any(|w| w.trim_matches([',', '.', '(', ')']) == axis)
     };
+    let strong_gone =
+        d.rows("data/motor_space.csv").iter().filter(|r| wait.contains(&r["machine"]) && strong(&r["axis"])).count()
+            as f64;
+    let pushers: f64 = (lines.iter().zip(&less))
+        .filter(|(l, _)| l["name"].starts_with("Actuonix L12") && !l["name"].contains("L12-50-50"))
+        .map(|(_, n)| n)
+        .sum();
     let drives_gone = of("CL57E-4A");
     let mut motors: BTreeMap<String, f64> = BTreeMap::new();
-    for r in d.rows("Motors/inputs/replaces.csv").iter() {
+    for r in list.iter() {
         let name = &r["price_line"];
         let n = match &r["made"] {
-            "A15" if &r["kind"] == "L12" => pushers(false),
-            "A15L" => pushers(true),
+            "A15" if &r["kind"] == "L12" => (pushers - strong_gone).max(0.0),
+            "A15L" => strong_gone,
             _ if r["kind"].starts_with("station") && wait.contains("Winding") => r.f("pieces"),
             _ if name.is_empty() => 0.0,
             _ => of(name),

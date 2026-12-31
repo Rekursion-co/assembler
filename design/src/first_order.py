@@ -366,7 +366,11 @@ def motors(B):
     skip = ('mill cell', 'lathe cell', 'gauge cell', 'axis cell', 'tray lift', 'motor cell', 'shop')
     # N07/Z7 and N08/Z4 move by 37 and 36 mm. Our own actuators reach 30, so the bought ones with 50 stay
     act = [i for i, l in enumerate(L) if l['name'].startswith('Actuonix L12') and 'L12-50-50' not in l['name']]
-    for r in table(M + 'inputs/replaces.csv'):
+    # the stronger A15L stands at the places that its row names, all other actuators are an A15
+    R_ = table(M + 'inputs/replaces.csv')
+    strong = {w.strip(',.()') for r in R_ if r['made'] == 'A15L' for w in r['note'].split() if '/' in w}
+    strong = sum(r['axis'] in strong and P.waits(r['machine']) for r in table('data/motor_space.csv'))
+    for r in R_:
         kind, mk, pl = r['kind'], r['made'], r['price_line']
         if kind in skip:
             if kind in ('mill cell', 'lathe cell', 'gauge cell') and r['first_line'] != 'buy':
@@ -374,7 +378,7 @@ def motors(B):
             continue
         n = f(r['pieces'])
         if kind == 'L12':
-            n -= sum(f(L[i]['quantity']) - left(B, i) for i in act) if mk == 'A15' else 0  # the places of the A15L are all in the first line
+            n -= strong if mk == 'A15L' else sum(f(L[i]['quantity']) - left(B, i) for i in act) - strong
         elif kind.startswith('station'):
             n = 0 if P.waits('Winding') else n
         elif pl:
