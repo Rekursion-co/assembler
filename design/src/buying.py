@@ -184,16 +184,14 @@ def harden():
 
 
 def anodise():
-    """Aluminium parts that slide or touch the product."""
+    """Aluminium parts that slide or touch the product: those that the list of their machine and their sheet call anodised."""
     out = []
-    for p in sorted(glob.glob(str(H / 'Machines/*/joints.csv'))):
+    for p in sorted(glob.glob(str(H / 'Machines/*/parts.csv'))):
         d = pathlib.Path(p).parent
-        parts = {r['no']: r for r in rd(d / 'parts.csv')}
-        no = finish.touched([j for j in rd(p) if real(j)])
-        for k in sorted(no & set(parts)):
-            r = parts[k]
+        for r in sorted(rd(p), key=lambda r: r['no']):
+            k = r['no']
             s = sorted((float(v) for v in re.findall(r'[\d.]+', r['size'])[:3]), reverse=True)
-            if r['make'] == 'MAKE' and finish.of(r['grade'], True) == finish.ANODISED and len(s) == 3:
+            if r['make'] == 'MAKE' and 'anodise' in r['finish'] and len(s) == 3:
                 n = 32 if d.name == 'N02' else 1
                 m2 = 2 * n * (s[0] * s[1] + s[1] * s[2] + s[0] * s[2]) / 1e6
                 out.append(
