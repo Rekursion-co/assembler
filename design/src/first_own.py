@@ -201,6 +201,10 @@ def feed_terminals(rails):
     return [r for r in rails if one[r] == 1 and r not in keep]
 
 
+PAIRS = {'Beam sender': 'Beam sender and receiver', 'Beam receiver': 'Beam sender and receiver', 'Gap eye0': 'Gap eye0 and Gap eye1', 'Gap eye1': 'Gap eye0 and Gap eye1'}
+SENDERS = 'Beam sender', 'Gap eye0'  # these shine only. src/gateholder.py says which of a pair does
+
+
 def sensors(P):
     """Each wire of our own sensors, from the terminal of the sensor to the pin of the board on the rail."""
     ours = {(r['place'], r['item']): r['kind'] for r in table('../planning/first_sensors.csv') if r['first_line'] == 'ours'}  # fmt: skip
@@ -209,14 +213,14 @@ def sensors(P):
         place, name = owner(r['rail']), re.sub(r'^N02-\d+ ', '', r['device'])
         if P.waits(place) or not P.rail(r['rail']):
             continue
-        k = ours.get((place, name)) or ours.get((place, 'Beam sender and receiver')) if name.startswith('Beam ') else ours.get((place, name))  # fmt: skip
+        k = ours.get((place, name)) or ours.get((place, PAIRS.get(name)))
         if not k:
             continue
         end, why = {'+': '5 V' if k == 'F1' else '24 V', '-': '0 V'}.get(r['device_end']), ''
         if not end and k == 'T1':
             end = '0 to 5 V'
             why = 'the program reads this input in mV. The terminal 4 to 20 mA of the sensor stays free'
-        elif not end and 'sender' in name:
+        elif not end and name in SENDERS:
             end, why = 'none', 'a sender has no output: insulate this core at both ends'
         elif not end:
             end = 'S' if k == 'I1' else 'OUT'

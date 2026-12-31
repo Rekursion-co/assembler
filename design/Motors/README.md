@@ -41,7 +41,14 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 | File | What it says |
 |---|---|
 | [M42.pdf](made/M42.pdf), [M42B](made/M42B.pdf), [M42P](made/M42P.pdf), [M57](made/M57.pdf), [M57B](made/M57B.pdf), [M60F](made/M60F.pdf), [M60S](made/M60S.pdf) | Motors of the first line and its cells |
-| [M60](made/M60.pdf), [M60B](made/M60B.pdf), [M36](made/M36.pdf), [M20](made/M20.pdf), [A15](made/A15.pdf), [A15L](made/A15L.pdf) | Motors and actuators for later. The first line buys them |
+| [M36](made/M36.pdf), [M20](made/M20.pdf), [A15](made/A15.pdf), [A15L](made/A15L.pdf) | Small motors and actuators |
+| [M36P](made/M36P.pdf), [M36A](made/M36A.pdf) | Pump head on the M36: M36P for vacuum, M36A for water, coolant and compressed air |
+| [M20G](made/M20G.pdf) | Worm gear on the M20, 60 rpm and 0.2 Nm. It holds without current |
+| [M36F](made/M36F.pdf), [M36C](made/M36C.pdf) | Fan wheel for the cells, and the fan with grille and filter mat for the door of a cabinet |
+| [A15G](made/A15G.pdf) | Gripper with two jaws, 3 mm of stroke each |
+| [M20F](made/M20F.pdf) | M20 with the feed roller of the labels |
+| [M60](made/M60.pdf), [M60B](made/M60B.pdf), [M20A](made/M20A.pdf), [M36B](made/M36B.pdf), [M36H](made/M36H.pdf) | Drawn, but the first line buys the original. [replaces.csv](inputs/replaces.csv) says why |
+| [duty.csv](made/duty.csv) | **What each place asks of pumps, gears, fans and grippers, and what ours give by calculation** |
 | [parts.csv](made/parts.csv) | Every part: maker and number, or sheet and blank, with its price |
 | [steps.csv](made/steps.csv) | The order of the work: what the cell does, what a hand does, glue, force, torque, check |
 | [front.csv](made/front.csv) | Pilot, holes, shaft and length, to hold against the bought motor |
@@ -51,10 +58,13 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 
 What a builder should know first:
 
-- **The small motors, actuators, pumps and grippers are made here too.** Their drive boards, a pump head, a worm gear stage and a shorter gripper are being drawn ([decision of 31 December 2026](../../docs/decisions.md)). Until they are there, the rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say what stands in for them.
+- **The first line makes its small motors, pumps and grippers itself.** These stay bought: servos (M60, M60B), the motor with a hollow shaft at N08/R5 (it needs 0.2 degrees), the inlet fan of the oven N09 (ours gives 15 m³/h and 20 are wanted) and the hot air fan of the oven (its circuit gives 230 V, ours needs 24 V). The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
 - **The rotor of a step motor is a pile of cups with ring magnets between them.** The cell cuts the cups with the room of the magnets taken off: 64 sheets for the M42, and its stator has 75. Then it stops, and a person lays a ring of PTFE foil between two cups, so that they come apart after the press. Glued cups need a day, so the first motor of each kind waits for its rotor.
 - **The cell has loose parts for each size of motor**, in a box on its floor plate: rings, plugs and arbors for the grinder, risers for the joining table, plates for the test, cup pins, foils and a test lead. The program names the right one at each stop. Nobody has tried them.
 - **The epoxy on the rims is scraped, not masked.** A mask would go by hand onto a stack of 200 °C.
+- **The vacuum pump has 3 % to spare against the data sheet of the bought one,** 2.05 against 1.99 L/min at 58 kPa. A machine with the leak that we assume needs half of it. Nobody has measured that leak. If the first pump gives less, turn it faster: at 5,500 rpm it gives 2.6 by calculation.
+- **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
+- **The actuators A15 cannot be finished yet.** Their drive board is being drawn ([decision of 31 December 2026](../../docs/decisions.md)). Ours do not know their place after a power cut: they drive against their stop once after power on.
 - **The hands have more work than we thought:** 40 to 55 minutes for a step motor, not 6.
 - **Three motors are longer than the machines count with:** M42P 26.4 mm and not 24, M60F 81 and not 77, M36 30 and not 27.
 - **The brakes are calculated with a friction of 0.35.** At a worn gap of 0.35 mm a hot coil does not open them any more. The gap has to be set again before that.
@@ -111,13 +121,15 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 | `src/draw.py` | The picture above |
 | [made/](made) | Drawings, parts and steps of the motors. Generated, do not change |
 | `../src/ownparts.py` | **The one place that says of which parts each motor consists** |
-| `../src/ownmotors.py`, `../src/ownmotorcheck.py` | Write the papers in made/, and read them back as a workshop would |
+| `../src/ownheads.py`, `../src/ownduty.py` | What sits on a finished motor: pump head, worm gear, fans, roller, and the gripper. What each place needs and what they give |
+| `../src/ownmotors.py`, `../src/ownmotorcheck.py`, `../src/headfit.py` | Write the papers in made/, and read them back as a workshop would |
 | `inputs/own_*.csv` | Change these: numbers and prices of bought parts, glue, bars, steps, open points |
 | [data/](data) | Generated, do not change |
 
 ```sh
 python design/Motors/src/program.py --check            # writes parts and moves again
-python design/src/ownmotors.py                         # draws the motors, needs FreeCAD, about 5 minutes
+python design/src/ownduty.py                           # what pumps, gears, fans and grippers give
+python design/src/ownmotors.py                         # draws the motors, needs FreeCAD, about 8 minutes
 python design/src/ownmotorcheck.py                     # reads the papers and the order back
 cd verify
 cargo run --release -- motors                          # calculates every motor

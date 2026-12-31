@@ -23,6 +23,39 @@ def shape(o):
     if kind == 'box':
         x0, x1, y0, y1, a, b = v
         return Part.makeBox(x1 - x0, y1 - y0, b - a, V(x0, y0, a))
+    if kind == 'cylx':
+        r, a, b, y, z = v
+        return Part.makeCylinder(r, b - a, V(a, y, z), V(1, 0, 0))
+    if kind == 'cyly':
+        r, a, b, x, z = v
+        return Part.makeCylinder(r, b - a, V(x, a, z), V(0, 1, 0))
+    if kind == 'polyx':  # an outline in y and z, drawn out along x
+        P, a, b = v
+        P = [V(a, y, z) for y, z in P]
+        return Part.Face(Part.makePolygon(P + P[:1])).extrude(V(b - a, 0, 0))
+    if kind == 'polyy':  # an outline in x and z, drawn out along y
+        P, a, b = v
+        P = [V(x, a, z) for x, z in P]
+        return Part.Face(Part.makePolygon(P + P[:1])).extrude(V(0, b - a, 0))
+    if kind == 'fan':  # blades of a wheel round z, each twisted from the hub to its tip: number, radii, middle in z, (long, degrees from the plane of the wheel) at both ends, thickness
+        n, r0, r1, z, foot, tip, thick = v
+        W = []
+        for r, (long, deg) in ((r0, foot), (r1, tip)):
+            c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+            Q = [(a * long / 2, b * thick / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            Q = [V(r, a * c - b * s, z + a * s + b * c) for a, b in Q]
+            W.append(Part.makePolygon(Q + Q[:1]))
+        B = [Part.makeLoft(W, True, True) for _ in range(int(n))]
+        for i, b in enumerate(B):
+            b.rotate(V(0, 0, 0), V(0, 0, 1), 360 * i / n)
+        return B[0].multiFuse(B[1:]).common(Part.makeCylinder(r1 - 0.05, 200, V(0, 0, z - 100)))
+    if kind in ('turnx', 'turnz'):  # (radius, place along the axis) turned round an axis along x at (y, z), or along z at (x, y)
+        P, p, q = v
+        if kind == 'turnx':
+            P, o, d = [V(a, p + r, q) for r, a in P], V(0, p, q), V(1, 0, 0)
+        else:
+            P, o, d = [V(p + r, q, a) for r, a in P], V(p, q, 0), V(0, 0, 1)
+        return Part.Face(Part.makePolygon(P + P[:1])).revolve(o, d, 360)
     return poly(*v)
 
 
@@ -62,12 +95,15 @@ def one(m, folder):
         b = s.optimalBoundingBox(False, False)
         out['parts'][k] = dict(volume=round(s.Volume, 2), solids=len(s.Solids), valid=s.isValid(), box=[round(v, 3) for v in (b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax)])  # fmt: skip
         if k in m['draw']:
-            s.exportStep(f"{folder}/{m['kind']}_{k}.step")
-        out['cut'][k] = [half(s, a, 60.0) for a in m['angles']]
+            # a soft part is drawn as it is cut, and stands bent in its place
+            flat = m.get('flat', {}).get(k)
+            (solid(flat) if flat else s).exportStep(f"{folder}/{m['kind']}_{k}.step")
+        out['cut'][k] = [half(s, a, m.get('far', 60.0)) for a in m['angles']]
     K = list(S)
+    ghost = set(m.get('ghost', ()))  # parts of the motor behind the head: they were looked at with their own kind
     for i, a in enumerate(K):
         for b in K[i + 1 :]:
-            if S[a].BoundBox.intersect(S[b].BoundBox):
+            if not {a, b} <= ghost and S[a].BoundBox.intersect(S[b].BoundBox):
                 v = S[a].common(S[b]).Volume
                 if v > 0.01:
                     out['clash'].append([a, b, round(v, 2)])

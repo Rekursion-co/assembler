@@ -104,6 +104,8 @@ def cells(X, say):
     for k in sorted({r['motor'] for r in X['steps']}):
         S = [r for r in X['steps'] if r['motor'] == k]
         w = [r['where'] for r in S]
+        if 'cell: grind' not in w:  # a pump head, a gear or a fan on a motor that is finished
+            continue
         a, b = w.index('cell: coat') if 'cell: coat' in w else 99, w.index('cell: grind') if 'cell: grind' in w else 0
         t = ' '.join(r['work'] + ' ' + r['check'] for r in S[a:b]).lower()
         if 'scrape' not in t:

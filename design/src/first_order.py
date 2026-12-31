@@ -473,7 +473,7 @@ def cell_line(B, step, cell, item, n, usd, R, pr):
     """Bought parts of a cell that are the same: one line."""
     q = pr.get(item) or next((r for r in pr.values() if f(r['usd']) == usd and usd), {})
     name = q.get('item', item) or item
-    own = q.get('how') == 'made' and item in ('M42', 'M42B', 'M42P', 'M57', 'M57B', 'M20', 'M36', 'M36P', 'M36F', 'M60S', 'M60F', 'A15')  # fmt: skip
+    own = q.get('how') == 'made' and item in ('M42', 'M42B', 'M42P', 'M57', 'M57B', 'M20', 'M36', 'M36P', 'M36A', 'M36F', 'M60S', 'M60F', 'A15')  # fmt: skip
     if own and any(r['made'] == item and r['kind'] == f'{cell.lower()} cell' and r['first_line'] != 'buy' for r in table('Motors/inputs/replaces.csv')):  # fmt: skip
         return  # motors() orders its parts, one line for each
     who = ', '.join(dict.fromkeys(re.sub(r' \d+$', '', r['name']) for r in R))
