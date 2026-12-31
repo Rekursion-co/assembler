@@ -906,6 +906,7 @@ def phases(q, name):
         c['at'].discard('hand')
         c['cooks'] = any(r[2] in ('hot plate down', 'cures', 'stator cools', 'wheel in') for r in L[c['a'] : c['b']])
         c['heats'] = any(r[1] == 'press' and r[4] == 'put' and r[5] == 'stator' for r in L[c['a'] : c['b']])
+        c['port'] = any(r[2] in CLEARS for r in L[c['a'] : c['b']])  # the hand waits at the port for a person
         c['after'] = [
             k for k in range(i) if cut[k]['at'] & c['at'] or not k
         ]  # the first one waits for the tools of this motor

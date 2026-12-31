@@ -298,157 +298,270 @@ fn speed_of_laser(d: &Design) -> f64 {
     p("laser_W") / (p("cut_energy") * p("sheet") * p("kerf"))
 }
 
-/// What is done for one motor: from which station the piece comes, where it goes, what has to be over before, what has to have begun.
-/// A person does something first where the last word is true. The foils of a rotor without cups need nobody.
-type Step = (usize, usize, &'static [usize], &'static [usize], bool);
-const STEPS: [Step; 15] = [
-    (NONE, 0, &[], &[], false),   // 0 the cutter makes both stacks
-    (0, 0, &[0], &[], true),      // 1 foils go between the cups of the rotor
-    (0, 1, &[1], &[], false),     // 2 the press bonds the stator
-    (1, 2, &[2], &[], false),     // 3 powder and oven
-    (2, 3, &[3], &[], false),     // 4 it cools on the block
-    (3, 4, &[4], &[], false),     // 5 to the grinding table
-    (4, 4, &[5], &[], true),      // 6 a person scrapes the rims, then the wheel
-    (0, 1, &[1], &[3], false),    // 7 the press bonds the rotor
-    (1, NONE, &[7], &[], false),  // 8 the glue of the rotor holds
-    (4, 5, &[6], &[], true),      // 9 a person takes the claws off, then the needle winds
-    (NONE, 4, &[8], &[9], false), // 10 the wheel goes round the rotor
-    (5, 6, &[9], &[], false),     // 11 to the joining press
-    (6, 6, &[11, 10], &[], true), // 12 a person puts the rotor in, then the press
-    (6, 7, &[12], &[], true),     // 13 a person moves the motor to the test
-    (7, NONE, &[13], &[], true),  // 14 a person takes it out
+/// Who has to do something before a step begins.
+#[derive(Clone, Copy, PartialEq)]
+enum Who {
+    Nobody,
+    Inside, // a person opens the cell
+    Port,   // a person clears the port, and the cell works on
+}
+use Who::{Inside, Nobody, Port};
+
+/// What is done for one motor: from which station the piece comes, where it goes, what has to be over before, what has to have begun, who.
+type Step = (usize, usize, &'static [usize], &'static [usize], Who);
+const STEPS: [Step; 19] = [
+    (NONE, NONE, &[], &[], Inside),   // 0 needle, wheels, rings and strip of a new kind
+    (NONE, 0, &[0], &[], Nobody),     // 1 the cutter makes both stacks
+    (0, 0, &[1], &[], Inside),        // 2 foils go between the cups of the rotor
+    (0, 1, &[2], &[], Nobody),        // 3 the press bonds the stator
+    (1, 2, &[3], &[], Nobody),        // 4 powder and oven
+    (2, 3, &[4], &[], Nobody),        // 5 it cools on the block
+    (3, 4, &[5], &[], Nobody),        // 6 to the grinding table
+    (4, 4, &[6], &[], Inside),        // 7 a person scrapes the rims, then the wheel
+    (4, 5, &[7], &[], Inside),        // 8 a person takes the claws off, then the needle winds
+    (NONE, 4, &[8], &[], Nobody),     // 9 the wheel goes round the rotor
+    (0, 1, &[2], &[4], Nobody),       // 10 the press bonds the rotor
+    (1, PORT, &[10], &[], Nobody),    // 11 the hand brings it to the port
+    (PORT, NONE, &[11], &[], Port),   // 12 a person takes it and lays the cap there
+    (5, 6, &[8, 12], &[], Nobody),    // 13 to the joining press
+    (6, 6, &[13, 9], &[], Inside),    // 14 a person puts the rotor in, then the press
+    (6, 7, &[14], &[], Inside),       // 15 a person moves the motor to the test
+    (7, NONE, &[15], &[], Inside),    // 16 a person takes it out
+    (5, PORT, &[8, 11], &[], Nobody), // 17 a small stator goes to the port
+    (PORT, NONE, &[17], &[], Port),   // 18 a person takes it
 ];
-const NONE: usize = 8; // no station
+const JOINED: [usize; 17] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+const SMALL: [usize; 13] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 17, 18]; // a person puts these together
+const BY_HAND: [usize; 9] = [3, 4, 5, 6, 10, 11, 12, 13, 17]; // the hand of the cell carries the piece
+const PORT: usize = 8;
+const NONE: usize = 9; // no station
 const NEVER: f64 = f64::INFINITY;
 
+/// How the set is played.
+#[derive(Clone, Copy)]
+struct Way {
+    there: f64, // so many hours of the day somebody comes when the cell asks. The hours for refilling are part of them, and the play leaves those out
+    together: bool, // one coming for everything that waits. Before 2027 the cell asked for each step alone
+    first: bool, // the first set of a cell: no rotor is in hand yet
+}
+
 /// One set of motors, played.
+#[derive(Default, Debug)]
 struct Set {
     days: f64,
     share: Vec<(&'static str, f64)>, // of the time in which each station has a piece
     good: f64,
-    visits: f64, // of a person, for one day
+    visits: f64,  // of a person, for one day
+    minutes: f64, // of one visit, with the short waits in it
+    steps: f64,   // things to do in one visit
 }
 
 /// Plays the whole set through the stations as the control program does it, design/Control/shop.py and cells.py. A station stays taken until the hand has fetched the piece.
-/// Before a person may reach in, all work in the cell ends: only glue, the cutter between two sheets and a stator that is no longer hot may wait. So nothing new begins while somebody is asked for.
-/// first: no rotor is in hand yet. Then the first motor of each kind that the cell joins waits a day until the glue of its rotor holds. Later sets begin with the rotors that the one before has left.
-/// there: so many hours of the day somebody comes when the cell asks. The hours for refilling are part of them, and the play leaves those out.
-fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, first: bool, there: f64) -> Set {
-    const NAMES: [&str; 8] = ["cut", "press", "coat", "block", "grind", "wind", "join", "test"];
+/// Before a person may reach in, all work in the cell ends: only the cutter between two sheets and a stator that is no longer hot may wait. The cell asks when nothing else can go on, and then for everything that waits.
+/// The first set begins with one rotor of each kind that the cell joins, and with the small motors: the glue of these rotors needs a day. Later sets begin with the rotors that the one before has left.
+fn set(d: &Design, all: &[Core], works: &BTreeMap<String, Work>, way: Way) -> Set {
+    const NAMES: [&str; 9] = ["cut", "press", "coat", "block", "grind", "wind", "join", "test", "port"];
     let p = |n: &str| process(d, n);
     let mut jobs: Vec<(&str, &str)> = vec![]; // core and kind
     let list = d.rows("Motors/inputs/replaces.csv");
     for r in list.iter() {
         jobs.extend(vec![(core_of(all, &r["made"]).name.as_str(), &r["made"]); r.f("pieces") as usize]);
     }
+    let kinds: Vec<(&str, &str)> = jobs.iter().fold(vec![], |mut v, j| {
+        if !v.contains(j) {
+            v.push(*j);
+        }
+        v
+    });
+    let nth = |j: &(&str, &str)| {
+        let core = kinds.iter().position(|q| q.0 == j.0);
+        (works[j.0].joined, core, kinds.iter().position(|q| q == j))
+    };
+    jobs.sort_by_key(nth);
     let good = jobs.len() as f64;
     let more = (good * p("scrap")).ceil() as usize;
     jobs.extend(jobs.clone().iter().step_by((good as usize / more).max(1)).take(more));
-    let (day, visit, at_once) = (p("hours_a_day") * 3600.0, p("visit_s"), p("at_once") as usize);
-    let awake = day - (24.0 - there) * 3600.0;
-    let glue = p("rotor_glue_h") / 24.0 * day;
-    let mut end = vec![[NEVER; 15]; jobs.len()]; // when each step of each motor is over
-    let mut on: [Option<(usize, usize)>; 9] = [None; 9]; // what lies on each station: motor and step
-    let (mut busy, mut visits, mut glued) = ([0.0f64; 9], 0.0f64, Vec::<&str>::new());
-    let (mut t, mut hand, mut stands, mut low) = (0.0f64, 0.0f64, 0.0f64, 0usize);
+    jobs.sort_by_key(nth);
+    let day = p("hours_a_day") * 3600.0;
+    let awake = day - (24.0 - way.there) * 3600.0;
+    let (door, task, at_once) = (p("door_s"), p("visit_s") - p("door_s"), p("at_once") as usize);
+    let cups = |k: usize| core_of(all, jobs[k].1).cups.0;
+    let who = |k: usize, o: usize| match o {
+        0 if k > 0 && jobs[k] == jobs[k - 1] => Nobody,
+        2 if cups(k) < 2.0 => Nobody,
+        _ => STEPS[o].4,
+    };
+    let does = |o: usize| match o {
+        0 => p("new_kind_s"),
+        7 => p("grind_hand_s"),
+        12 | 16 | 18 => p("port_s"),
+        _ => task,
+    };
+    let takes = |k: usize, o: usize| {
+        let w = &works[jobs[k].0];
+        match o {
+            1 => w.cut,
+            3 => w.press[0],
+            4 => w.coat,
+            5 => w.block,
+            7 => w.grind[0] - p("grind_hand_s"),
+            8 => w.wind,
+            9 => w.grind[1],
+            10 => w.press[1],
+            14 => w.join,
+            15 => w.test,
+            _ => 0.0,
+        }
+    };
+    let of = |k: usize| if works[jobs[k].0].joined { &JOINED[..] } else { &SMALL[..] };
+    let mut end = vec![[NEVER; 19]; jobs.len()]; // when each step of each motor is over
+    let mut on: [Option<usize>; 10] = [None; 10]; // whose piece lies on each station
+    let (mut busy, mut since) = ([0.0f64; 10], [0.0f64; 10]);
+    let (mut t, mut hand, mut stands, mut low, mut dry) = (0.0f64, 0.0f64, 0.0f64, 0usize, 0.0f64);
+    if way.first {
+        // one rotor of each kind: the press works on one while the cutter makes the next
+        t = kinds
+            .iter()
+            .filter(|j| works[j.0].joined)
+            .map(|j| {
+                let w = &works[j.0];
+                (w.cut / 2.0).max(w.press[1] + 2.0 * w.hand + p("visit_s"))
+            })
+            .sum();
+        dry = t + p("rotor_glue_h") / 24.0 * day;
+    }
+    let (mut came, mut last): (Option<f64>, f64) = (None, 0.0); // a person is here since then, and did something until then
+    let (mut visits, mut inside, mut steps) = (0.0f64, 0.0f64, 0.0f64);
     while low < jobs.len() {
         let now = low..jobs.len().min(low + at_once);
-        let person = |k: usize, o: usize| STEPS[o].4 && (o != 1 || core_of(all, jobs[k].1).cups.0 > 1.0);
-        let may = |k: usize, o: usize| {
-            let (from, to, over, begun, _) = STEPS[o];
-            let w = &works[jobs[k].0];
-            if end[k][o] < NEVER || !over.iter().all(|x| end[k][*x] <= t) || begun.iter().any(|x| end[k][*x] == NEVER) {
+        let rests = |k: usize, o: usize, e: f64| o == 1 || o == 5 && t >= e - takes(k, 5) + works[jobs[k].0].hot;
+        let may = |k: usize, o: usize, end: &Vec<[f64; 19]>, on: &[Option<usize>; 10]| {
+            let (_, to, over, begun, _) = STEPS[o];
+            let (e, w) = (&end[k], &works[jobs[k].0]);
+            if e[o] < NEVER || over.iter().any(|x| e[*x] > t) || begun.iter().any(|x| e[*x] == NEVER) {
                 return false;
             }
-            if on[to].is_some_and(|(j, _)| to != NONE && (from != to || j != k)) {
+            if o == 0 {
+                return k == low || jobs[k] == jobs[k - 1] && end[k - 1][1] < NEVER;
+            }
+            if o == 14 && dry > t || to != NONE && on[to].is_some_and(|j| j != k) || o == 6 && on[4].is_some() {
                 return false;
             }
             if k == 0 {
                 return true;
             }
+            // the motor before goes first, and its rotor leaves the cutter before new sheets come
             let (was, b) = (&works[jobs[k - 1].0], &end[k - 1]);
-            // the motor before goes first, its rotor leaves the cutter before new sheets and its wheel ends before the next stator comes
-            if b[o] == NEVER || [0, 2].contains(&o) && b[7] == NEVER || o == 5 && b[10] > t {
+            if of(k - 1).contains(&o) && b[o] == NEVER || [1, 3].contains(&o) && b[10] == NEVER {
                 return false;
             }
             // no stack waits hot: it goes into the press when the oven and the block will be free for it
-            let coated = if b[3] < NEVER { b[3] } else { t + was.coat };
-            let left = if b[4] < NEVER { b[4] - t } else { (coated - t).max(0.0) + was.block };
-            o != 2 || left <= w.press[0] + w.coat + 2.0 * w.hand
+            let coated = if b[4] < NEVER { b[4] } else { t + was.coat };
+            let left = if b[5] < NEVER { b[5] - t } else { (coated - t).max(0.0) + was.block };
+            o != 3 || left <= w.press[0] + w.coat + 2.0 * w.hand
         };
-        let mut go = None;
-        if t >= stands && t >= hand {
-            let can: Vec<(usize, usize)> =
-                now.clone().flat_map(|k| (0..15).map(move |o| (k, o))).filter(|&(k, o)| may(k, o)).collect();
-            go = match can.iter().find(|&&(k, o)| person(k, o)) {
-                None => can.first().copied(),
-                Some(&asks) => {
-                    let quiet = now.clone().all(|k| {
-                        let w = &works[jobs[k].0];
-                        (0..15).all(|o| {
-                            let e = end[k][o];
-                            e == NEVER || e <= t || o == 8 || o == 0 || o == 4 && t >= e - w.block + w.hot
-                        })
-                    });
-                    // a stator that is ready in the oven still goes to its block
-                    if quiet && t % day < awake { Some(asks) } else { can.iter().find(|q| q.1 == 4).copied() }
+        let mut go =
+            |k: usize, o: usize, at: f64, end: &mut Vec<[f64; 19]>, on: &mut [Option<usize>; 10], hand: &mut f64| {
+                let (from, to, ..) = STEPS[o];
+                let mut leaves = |s: usize| {
+                    if on[s].take().is_some() {
+                        busy[s] += at - since[s];
+                    }
+                };
+                if from != to && from != NONE && o != 3 {
+                    leaves(from); // the stator leaves the rotor in the cutter
                 }
+                if o == 14 {
+                    leaves(4); // the person takes the ground rotor along
+                }
+                if to != NONE && on[to] != Some(k) {
+                    (on[to], since[to]) = (Some(k), at);
+                }
+                let mut begins = at;
+                if BY_HAND.contains(&o) {
+                    *hand = hand.max(at) + works[jobs[k].0].hand;
+                    begins = *hand;
+                }
+                end[k][o] = begins + takes(k, o);
             };
-        }
-        let Some((k, o)) = go else {
-            if on[4].is_some_and(|(j, _)| end[j][10] <= t) {
-                on[4] = None; // the hand has laid the ground rotor aside
+        if t >= stands {
+            let mut moved = false;
+            for (k, o) in now.clone().flat_map(|k| of(k).iter().map(move |o| (k, *o))) {
+                let free = t >= hand || !BY_HAND.contains(&o);
+                if free && who(k, o) == Nobody && may(k, o, &end, &on) {
+                    go(k, o, t, &mut end, &mut on, &mut hand);
+                    moved = true;
+                }
             }
-            while low < jobs.len() && end[low][14] <= t {
-                low += 1;
+            if moved {
+                continue;
             }
-            t += 20.0;
-            continue;
-        };
-        let (w, kind, (from, to, ..)) = (&works[jobs[k].0], jobs[k].1, STEPS[o]);
-        let stay = match (person(k, o), o) {
-            (false, _) => 0.0,
-            (true, 6) => p("grind_hand_s"),
-            _ => visit,
-        };
-        let ways = if [2, 3, 4, 5, 7, 8, 11].contains(&o) { w.hand } else { 0.0 };
-        let mut takes = match o {
-            0 => w.cut,
-            2 => w.press[0],
-            3 => w.coat,
-            4 => w.block,
-            6 => w.grind[0],
-            7 => w.press[1],
-            8 => p("glue_s"),
-            9 => w.wind + stay,
-            10 => w.grind[1],
-            12 => w.join + stay,
-            13 => w.test + stay,
-            _ => stay,
-        };
-        if o == 8 && first && w.joined && !glued.contains(&kind) {
-            glued.push(kind);
-            takes += glue;
-        }
-        hand = t + ways;
-        end[k][o] = hand + takes;
-        if stay > 0.0 {
-            (stands, visits) = (t + stay, visits + 1.0);
-            for j in now {
-                if end[j][0] > t && end[j][0] < NEVER {
-                    end[j][0] += stay; // the cutter rests
+            let ask = |w: Who| -> Vec<(usize, usize)> {
+                let list = now.clone().flat_map(|k| of(k).iter().map(move |o| (k, *o)));
+                list.filter(|&(k, o)| who(k, o) == w && may(k, o, &end, &on)).collect()
+            };
+            let (doors, port) = (ask(Inside), ask(Port));
+            let run: Vec<(usize, usize, f64)> = now
+                .clone()
+                .flat_map(|k| (0..19).map(move |o| (k, o)))
+                .map(|(k, o)| (k, o, end[k][o]))
+                .filter(|q| q.2 > t && q.2 < NEVER)
+                .collect();
+            let quiet = t >= hand && run.iter().all(|&(k, o, e)| rests(k, o, e));
+            let comes = t % day < awake;
+            let waits = !doors.is_empty() || !port.is_empty();
+            let at_port = !port.is_empty() && (came.is_some() && t >= hand || !way.together && doors.is_empty());
+            if comes && waits && (quiet || at_port) {
+                came.get_or_insert(t);
+                let mut over = t;
+                let mut takes_up = if quiet { doors.clone() } else { vec![] };
+                if !way.together {
+                    takes_up.truncate(1);
+                }
+                if takes_up.is_empty() {
+                    takes_up.push(port[0]);
+                } else {
+                    over += door;
+                }
+                steps += takes_up.len() as f64;
+                over += takes_up.iter().map(|q| does(q.1)).sum::<f64>();
+                if who(takes_up[0].0, takes_up[0].1) == Inside {
+                    stands = over;
+                    for j in now.clone() {
+                        if end[j][1] > t && end[j][1] < NEVER {
+                            end[j][1] += over - t; // the cutter rests
+                        }
+                    }
+                }
+                for (k, o) in takes_up {
+                    go(k, o, over, &mut end, &mut on, &mut hand);
+                }
+                (t, last) = (over, over);
+                continue;
+            }
+            if let Some(since) = came {
+                // the person goes when the next thing is more than some minutes away
+                let next = |k: usize, o: usize| of(k).iter().any(|x| who(k, *x) != Nobody && STEPS[*x].2.contains(&o));
+                let soon = run.iter().filter(|q| next(q.0, q.1)).map(|q| q.2 - t).fold(NEVER, f64::min);
+                let work = run.iter().filter(|q| !rests(q.0, q.1, q.2)).map(|q| q.2 - t);
+                let stay = p("stay_s");
+                let all_long = work.clone().fold(NEVER, f64::min) > stay && work.clone().count() > 0;
+                if !comes || !waits && soon > stay || waits && (work.clone().any(|x| x > stay) || !quiet && all_long) {
+                    (visits, inside, came) = (visits + 1.0, inside + last - since, None);
                 }
             }
         }
-        busy[to] += takes;
-        if from != to && o != 2 {
-            on[from] = None; // the stator leaves the rotor in the cutter
+        let was = low;
+        while low < jobs.len() && end[low][*of(low).last().unwrap()] <= t {
+            low += 1;
         }
-        on[to] = Some((k, o));
-        on[NONE] = None;
+        if low == was {
+            t += 20.0;
+        }
     }
     let share = NAMES.iter().zip(busy).map(|(n, b)| (*n, b / t)).collect();
-    Set { days: t / day, share, good, visits: visits / (t / day) }
+    let (days, each) = (t / day, visits.max(1.0));
+    Set { days, share, good, visits: visits / days, minutes: inside / 60.0 / each, steps: steps / each }
 }
 
 pub fn run(d: &Design) -> Vec<Finding> {
@@ -459,9 +572,12 @@ pub fn run(d: &Design) -> Vec<Finding> {
     let mut out = tools(d, &cell, &all);
     out.extend(heat(d, &all, &works));
     out.extend(winding(d, &all));
-    let Set { days, share, good, visits } = set(d, &all, &works, false, 24.0);
-    let first = set(d, &all, &works, true, 24.0).days;
-    let shift = set(d, &all, &works, false, 16.0).days;
+    let always = Way { there: 24.0, together: true, first: false };
+    let Set { days, share, good, visits, minutes, steps } = set(d, &all, &works, always);
+    let alone = set(d, &all, &works, Way { together: false, ..always });
+    let first = set(d, &all, &works, Way { first: true, ..always }).days;
+    let shift = |there| set(d, &all, &works, Way { there, ..always });
+    let (two, one) = (shift(16.0), shift(8.0));
     let text: Vec<String> = share.iter().map(|(n, s)| format!("{n} {:.0} %", s * 100.0)).collect();
     out.push(
         most(
@@ -472,8 +588,12 @@ pub fn run(d: &Design) -> Vec<Finding> {
             p("days_goal"),
         )
         .worst(format!(
-            "{good:.0} motors. Time in use: {}. A person comes {visits:.0} times a day, and the cell comes to rest for it. The first set takes {first:.1} days, because the first rotor of each kind waits a day for its glue. If somebody comes only 16 hours a day, a later set takes {shift:.1} days",
-            text.join(", ")
+            "{good:.0} motors. Time in use: {}. A person comes {visits:.0} times a day for {minutes:.0} minutes and does {steps:.1} things each time. If the cell asked for each thing alone it would be {:.0} times and {:.1} days. The first set takes {first:.1} days with a rotor of each kind made before all others. With somebody there for 16 hours a day a later set takes {:.1} days, for 8 hours {:.1}",
+            text.join(", "),
+            alone.visits,
+            alone.days,
+            two.days,
+            one.days
         ))
         .basis("computed cutting, heating, cooling, grinding and winding times, moves of data/moves.csv, every stop for a person, waits of one sheet read in the simulated cell")
         .note("Nobody has timed a real step. The count assumes that somebody comes at once, day and night"),
@@ -917,19 +1037,18 @@ mod tests {
         let d = Design::here();
         let (cell, all) = (Cell::read(&d), cores(&d));
         let works: BTreeMap<String, Work> = all.iter().map(|c| (c.name.clone(), work(&d, &cell, c))).collect();
-        let Set { days, share, visits, .. } = set(&d, &all, &works, false, 24.0);
+        let always = Way { there: 24.0, together: true, first: false };
+        let Set { days, share, visits, steps, .. } = set(&d, &all, &works, always);
         assert!(share.iter().all(|s| s.1 > 0.0 && s.1 <= 1.0), "{share:?}");
-        assert!(visits > 50.0, "{visits} times a day"); // four or five for each motor
-        let shift = set(&d, &all, &works, false, 8.0).days;
+        // one coming for several things: fewer comings, and the set does not take longer
+        let alone = set(&d, &all, &works, Way { together: false, ..always });
+        assert!(steps > 2.0 && visits < 0.75 * alone.visits, "{visits} times a day, each thing alone {alone:?}");
+        assert!(days < alone.days, "{days} days, each thing alone {alone:?}");
+        let shift = set(&d, &all, &works, Way { there: 8.0, ..always }).days;
         assert!(shift > 2.0 * days, "{shift} days with a person for 8 hours a day, {days} with one always there");
-        // the glue of the first rotors: a day for each kind that the cell joins, less because other work goes on and small numbers wait side by side
-        let list = d.rows("Motors/inputs/replaces.csv");
-        let mut kinds: Vec<&str> =
-            list.iter().map(|r| &r["made"]).filter(|m| works[&core_of(&all, m).name].joined).collect();
-        kinds.sort_unstable();
-        kinds.dedup();
-        let more = set(&d, &all, &works, true, 24.0).days - days;
-        assert!(more > 0.5 * kinds.len() as f64 && more <= kinds.len() as f64, "{more} days for {kinds:?}");
+        // the first rotors side by side: their glue sets while the small motors are made, so less than two days
+        let more = set(&d, &all, &works, Way { first: true, ..always }).days - days;
+        assert!(more > 0.0 && more < 2.0, "{more} days more for the first set");
     }
 
     #[test]
