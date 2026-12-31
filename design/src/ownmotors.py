@@ -313,8 +313,8 @@ def need(B, count, good):
 
 def order(count, good):
     """The lines of the first line's order for these motors, as first_order.py takes them: [(quantity, price of one, the rest)]."""
-    buy, bars, glue = need(B, count, good)
     B = kinds()
+    buy, bars, glue = need(B, count, good)
     papers = {k: 0 for k in count} | {base(B[k]): 0 for k in count if base(B[k])}
     out, papers = [], ' '.join(f'Motors/made/{k}.pdf' for k in papers)
     for r in [*buy.values(), *glue]:
@@ -372,7 +372,7 @@ def cut_page(doc, M, cut, n_of):
     s = M.said
     a, b, c = n_of
     many = f'{a} for the first line, {b} for the other cells' + (f', {c} are bought instead' if c else '')
-    page, sh, y = new_page(doc, f'{M.kind}: {NAME[M.kind]}', [f"Cut through the axis. {'Upper half: along x. Lower half: 180 degrees from it. The motor is grey-blue, it has its own papers: ' + str(base(M)) + '.pdf.' if base(M) else 'Upper half: through a screw of the motor. Lower half: 180 degrees from the x axis.' if M.kind != 'M60S' else 'Only what turns and what drives it: shaft, bearings and housing are parts of the spindle.'} {g(s['long'])} long without {'the motor' if base(M) else 'shaft'}. {many}. Calculated only, nobody has built one."])  # fmt: skip
+    page, sh, y = new_page(doc, f'{M.kind}: {NAME[M.kind]}', [f"Cut through the axis. {'Upper half: along ' + ('y' if M.kind == 'M20G' else 'x') + '. Lower half: 180 degrees from it. The motor is grey-blue, it has its own papers: ' + str(base(M)) + '.pdf.' if base(M) else 'Upper half: through a screw of the motor. Lower half: ' + ('along -y.' if M.kind == 'A15G' else '180 degrees from the x axis.') if M.kind != 'M60S' else 'Only what turns and what drives it: shaft, bearings and housing are parts of the spindle.'} {g(s['long'])} long without {'the motor' if base(M) else 'shaft'}. {many}. Calculated only, nobody has built one."])  # fmt: skip
     Z = [p[1] for c_ in cut.values() for h in c_ for w in h for p in w[0]]
     far = max(p[0] for c_ in cut.values() for h in c_ for w in h for p in w[0])
     z0, z1 = min(Z), max(Z)
@@ -569,6 +569,8 @@ def solids(B, folder):
     for k, M in B.items():
         x, y = ownparts.body_places(k)[0] if k != 'M60S' and not base(M) else (1.0, 0.0)
         a = [math.atan2(y, x), math.pi]
+        if k in ('M20G', 'A15G'):  # wheel and jaws stand along y
+            a = [math.pi / 2 if k == 'M20G' else a[0], -math.pi / 2]
         G = [dict(key=f"m:{p['key']}", ops=p['ops']) for p in B_all()[base(M)].parts if p['ops']] if base(M) else []
         L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
     folder = pathlib.Path(folder)

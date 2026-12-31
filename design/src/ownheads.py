@@ -88,7 +88,7 @@ def pump(kind, Motor, screws, base):
         *[(-1, ('cyl', 1.7, -3.3, 0.1, x, y)) for x, y in ((12, 0), (0, 12), (-12, 0), (0, -12))],
         (-1, cylx(h['clamp'], 21.6, L, 0, m)), (-1, cylx(9.5, 14, L, 0, m)), (-1, box(8, 22, -14, 14, -16, -6.2)),
         *[(-1, cylx(1.7, 15.0, L, y, z)) for y, z in at4],
-        *[(-1, box(18.4, 21.0, *sorted((math.copysign(13.2, y), math.copysign(H, y))), z - 2.8, z + 2.8)) for y, z in at4],
+        *[(-1, box(18.4, 21.5, *sorted((math.copysign(13.2, y), math.copysign(H, y))), z - 2.8, z + 2.8)) for y, z in at4],
         *[(-1, cylx(2.8, -20, -11.8, y, z)) for y in (-15.5, 15.5) for z in (-25.5, -5.5)],
         (-1, cylx(2.5, -20, -10, 0, -18.2)), (-1, cyly(2.0, -H, H, 0, -23.0)),
     ]  # fmt: skip
@@ -171,7 +171,7 @@ def pump(kind, Motor, screws, base):
     wash = p3 + 0.5
     M.add('head_washers', 'Washer under the long screws', 4, 'buy', 'washer M3', ops=[(1 if i == 0 else -1, cylx(rr, p3, wash, y, z)) for y, z in at4 for i, rr in enumerate((3.5, 1.6))])  # fmt: skip
     M.add('head_screws', 'Screws through the head', 4, 'buy', 'DIN 912 M3x30', ops=[(1, o) for y, z in at4 for o in (cylx(1.48, wash - 30, wash, y, z), cylx(2.75, wash, wash + 3, y, z))], torque=0.6)  # fmt: skip
-    M.add('nuts', 'Nut in the slot of the case', 4, 'buy', 'nut M3', ops=[(1 if i == 0 else -1, o) for y, z in at4 for i, o in enumerate((('polyx', [(y + 3.17 * math.cos(math.radians(a_)), z + 3.17 * math.sin(math.radians(a_))) for a_ in range(0, 360, 60)], 18.55, 20.95), cylx(1.55, 18.4, 21, y, z)))])  # fmt: skip
+    M.add('nuts', 'Nut in the slot of the case', 4, 'buy', 'nut M3', ops=[(1 if i == 0 else -1, o) for y, z in at4 for i, o in enumerate((('polyx', [(y + 3.17 * math.cos(math.radians(a_)), z + 3.17 * math.sin(math.radians(a_))) for a_ in range(0, 360, 60)], 19.05, 21.45), cylx(1.55, 18.4, 21.5, y, z)))])  # fmt: skip
     M.add('lid', 'Lid of the case', 1, 'make', ASA, 'Pressed in with a thin bead of silicone, so that it can come off again. The notch is for a screwdriver.', [(1, ('cyl', 16.4, lo, lo + 3, 0, 0)), (-1, box(-17, -13, -4, 4, lo, lo + 1.5))], minutes=(12, 0.5), who='printer', mm3=2496)  # fmt: skip
     M.add('seals', 'Sealing washer G1/8', 2, 'buy', 'seal G1/8')
     if kind == 'M36P':
@@ -249,10 +249,10 @@ def gripper(kind, Motor, screws, base):
     tip = zc + 2.4
     M.add(
         'shaft', 'Screw and shaft in one piece', 1, 'make', '1.4305, turned and ground',
-        'Ø3 h6 for the bearing, Ø2 h6 for the rotor and the rear bearing. In front M3-6g, turned or rolled, 0.5 pitch, 18 long from the front end, Ra 0.8 on its flanks, run-out 0.03.',
-        [(1, cyl(1.5, tip, F - 0.2)), (1, cyl(1.0, F - 0.2, end))],
+        'Ø3 h6 for the bearing, Ø2 h6 for the rotor and the rear bearing. In front, Ø2.93, the thread M3-6g, turned or whirled, 0.5 pitch, 18 long from the front end, Ra 0.8 on its flanks, run-out 0.03.',
+        [(1, cyl(1.465, tip, tip + 18)), (1, cyl(1.5, tip + 18, F - 0.2)), (1, cyl(1.0, F - 0.2, end))],
         minutes=(9, 1), who='lathe cell', stock=('1.4305 round 4', end - tip + 6),
-        steps=['Saw round bar Ø4, face both ends, centre the front end', 'Hold it short in a collet. Turn Ø2 h6 in steps of 10 mm out of the collet, never the whole length free', 'Turn Ø3 h6 with the centre in the end, to 0.01 over, the front 18 mm to 2.98', 'Roll or whirl the thread M3-6g, 18 long', 'Grind or polish both seats to size. Run-out 0.03 between centres', 'Measure it only after it has cooled'],
+        steps=['Saw round bar Ø4, face both ends, centre the front end', 'Hold it short in a collet. Turn Ø2 h6 in steps of 10 mm out of the collet, never the whole length free', 'Turn Ø3 h6 with the centre in the end, to 0.01 over, the front 18 mm to Ø2.93', 'Turn or whirl the thread M3-6g, 18 long', 'Grind or polish both seats to size. Run-out 0.03 between centres', 'Measure it only after it has cooled'],
     )  # fmt: skip
     # closed: pin at (5, 14). open: the wedge 6 lower, pin at (8, 20)
     k = q['travel'] / q['wedge']
@@ -272,9 +272,9 @@ def gripper(kind, Motor, screws, base):
         Y = lambda u, v: sorted((s * u, s * v))
         M.add(
             key, f'Jaw, {side}', 1, 'make', 'bronze CuSn8',
-            'Two bores Ø3 F7 for the guide pins, parallel within 0.02, one bore Ø2.5 H7 for the pin of the wedge. Two threads M3 through the foot for the finger. The foot stands 5.5 beside the middle: this jaw is no copy of the other, but its mirror image.',
+            'Two bores Ø3 F7 for the guide pins, parallel within 0.02, one bore across for the pin of the wedge, reamed to H7. Two threads M3 through the foot for the finger. The foot stands 5.5 beside the middle: this jaw is no copy of the other, but its mirror image.',
             [(1, box(-10, 10, *Y(0.45, 0.45 + q['bore']), 0.6, 17.0)), (1, box(0.5, 10, *Y(3, 7), -16, 1.0)), (-1, box(-2.25, 2.25, *Y(0, 10), 3.6, 17.0)),
-             *[(-1, cyly(1.51, *Y(0, 10), x, z5)) for x in pins], (-1, cylx(1.25, -8, 8, s * 5.0, zc)), *[(-1, cyly(1.25, *Y(2, 8), x0, z)) for z in (-14, -8)]],
+             *[(-1, cyly(1.51, *Y(0, 10), x, z5)) for x in pins], (-1, cylx(1.26, -8, 8, s * 5.0, zc)), *[(-1, cyly(1.25, *Y(2, 8), x0, z)) for z in (-14, -8)]],
             minutes=(16, 1.5), who='mill cell', stock=('CuSn8 flat 20x10', 36),
         )  # fmt: skip
     M.add('guide_pins', 'Guide pin of the jaws', 2, 'buy', 'DIN 6325 3x32', ops=[(1, cyly(1.5, -16, 16, x, z5)) for x in pins])  # fmt: skip
@@ -326,7 +326,7 @@ def worm(kind, Motor, screws, base):
     M.add('motor_screws', 'Screws into the motor', 2, 'buy', 'DIN 912 M2x5', ops=[(1, o) for x in (-8, 8) for o in (('cyl', 0.98, -3, 2, x, -8), ('cyl', 1.9, -5, -3, x, -8))], torque=0.25)  # fmt: skip
     M.add(
         'worm', 'Worm', 1, 'make', 'steel C45, turned',
-        f"Thread M8-6g over 14 mm: this is the worm, pitch {q['pitch']:g}. Flanks polished, Ra 0.8. Spigot Ø2.58 0/-0.02 for the hollow shaft of the motor, spigot Ø5 h6 for the bearing. All three run true within 0.02.",
+        f"M8 thread outside, over 14 mm: this is the worm, pitch {q['pitch']:g}. Flanks polished, Ra 0.8. Spigot Ø2.58 0/-0.02 for the hollow shaft of the motor, spigot Ø5 h6 for the bearing. All three run true within 0.02.",
         [(1, ('cyl', 1.29, -13.6, -2.0, 0, 0)), (1, ('cyl', 4.0, -28.5, -13.6, 0, 0)), (1, ('cyl', 3.1, -28.7, -28.5, 0, 0)), (1, ('cyl', 2.5, -31.2, -28.7, 0, 0))],
         minutes=(12, 1), who='lathe cell', stock=('C45 round 10', 32),
         steps=['Round bar Ø10 in a collet: face it, centre it', 'Turn the spigot Ø5 h6, 2.5 long, and the shoulder Ø6.2', 'Turn Ø7.95 over 15 mm, cut the thread M8-6g with its relief at both ends, polish the flanks with paste on wood', 'Turn it round in the collet on the outside of the thread, centre it, turn the spigot Ø2.58 0/-0.02, 11.6 long, with light cuts', 'Run-out of both spigots 0.02'],
@@ -489,12 +489,12 @@ def hot(kind, Motor, screws, base):
     M.add('motor_screws', 'Screws into the motor', 4, 'buy', 'DIN 912 M3x5', ops=[(1, o) for x, y in ((12, 0), (0, 12), (-12, 0), (0, -12)) for o in (('cyl', 1.48, -1.5, 3.5, x, y), ('cyl', 2.75, -4.5, -1.5, x, y))], torque=0.8)  # fmt: skip
     M.add(
         'sleeve', 'Sleeve with cooling fins', 1, 'make', AL,
-        'Joins both shafts. Bore Ø5 H7 from above, 16 deep, bore Ø6 H7 from below, 12 deep, both true within 0.02. Four fins Ø40 give the heat of the shaft to the air before it reaches the motor. Two set screws M3 on each shaft.',
-        [(1, ('cyl', 7.0, -36, -7, 0, 0)), *[(1, ('cyl', 20.0, w, w + 1.5, 0, 0)) for w in (-34, -30, -26, -22)], (-1, ('cyl', 2.5, -24, -6.9, 0, 0)), (-1, ('cyl', 3.0, -36.1, -24, 0, 0)), (-1, cyly(1.25, 0, 8, 0, -11)), (-1, cylx(1.25, 0, 8, 0, -11)), (-1, cyly(1.25, 0, 21, 0, -28)), (-1, cylx(1.25, 0, 21, 0, -28))],
+        'Joins both shafts. Bore Ø5 H7 from above, 16 deep, bore Ø6 H7 from below, 12 deep, both true within 0.02. Four fins Ø40 give the heat of the shaft to the air before it reaches the motor. Two set screws M3 on each shaft, the lower two between the fins.',
+        [(1, ('cyl', 7.0, -36, -7, 0, 0)), *[(1, ('cyl', 20.0, w, w + 1.5, 0, 0)) for w in (-34, -30, -26, -22)], (-1, ('cyl', 2.5, -24, -6.9, 0, 0)), (-1, ('cyl', 3.0, -36.1, -24, 0, 0)), (-1, cyly(1.25, 0, 8, 0, -11)), (-1, cylx(1.25, 0, 8, 0, -11)), (-1, cyly(1.25, 0, 8, 0, -27.25)), (-1, cylx(1.25, 0, 8, 0, -27.25))],
         minutes=(16, 1.5), who='lathe cell', stock=(f'{AL} round 45', 32), work='Lathe and mill',
         steps=['Round bar Ø45: face it, drill and ream Ø5 H7 through', 'Turn Ø14 above, the four fins 1.5 thick with grooves 2.5 wide down to Ø14', 'Bore Ø6 H7 from the other end, 12 deep, in the same clamping of the outside', 'Four threads M3 across, two and two, 90 degrees apart'],
     )  # fmt: skip
-    M.add('sleeve_screws', 'Set screw of the sleeve', 4, 'buy', 'DIN 913 M3x4', ops=[(1, cyly(1.24, 2.5, 6.5, 0, -11)), (1, cylx(1.24, 2.5, 6.5, 0, -11)), (1, cyly(1.24, 3.0, 7.0, 0, -28)), (1, cylx(1.24, 3.0, 7.0, 0, -28))], torque=0.9)  # fmt: skip
+    M.add('sleeve_screws', 'Set screw of the sleeve', 4, 'buy', 'DIN 913 M3x4', ops=[(1, cyly(1.24, 2.5, 6.5, 0, -11)), (1, cylx(1.24, 2.5, 6.5, 0, -11)), (1, cyly(1.24, 3.0, 7.0, 0, -27.25)), (1, cylx(1.24, 3.0, 7.0, 0, -27.25))], torque=0.9)  # fmt: skip
     low = inside - 24.0
     M.add('hot_shaft', 'Shaft in the hot air', 1, 'make', '1.4305, turned and ground', 'Cut from ground bar Ø6 h8. Straight within 0.03. Thread M4 at the lower end, 8 long, for the wheel.', [(1, ('cyl', 3.0, low + 8, -24.2, 0, 0)), (1, ('cyl', 2.0, low, low + 8, 0, 0))], minutes=(6, 0.5), who='lathe cell', stock=('1.4305 round 6 h8', -24.2 - low + 3))  # fmt: skip
     M.add(

@@ -94,7 +94,7 @@ M20F,10,hand,Look at the finished motor: it has passed its test,papers of the M2
 M20F,20,hand,"Cheek on the motor, three screws from the side of the roller",thread lock 243,0.25 Nm,the two countersunk screws M3 of the cheek lie flush below the motor: put them in first,2
 M20F,30,hand,"Core with its rubber glued on the shaft, 2.5 from the cheek",retaining compound 638 with activator,24 hours,rubber runs true within 0.05,2
 M20F,40,hand,Put it into the label head and pull a strip of labels with a spring balance,spring balance,2 N,"the motor pulls 2 N, the strip does not slip",3
-M36F,10,hand,"Nut into the hub, wheel on the shaft, set screw",key 1.5,0.5 Nm,the wheel runs true within 0.5,2
+M36F,10,hand,"Nut into the hub, wheel on the shaft of the motor, set screw",key 1.5,0.5 Nm,the wheel runs true within 0.5,2
 M36F,20,hand,"Balance the wheel, then run it for 5 minutes behind a cover",two edges,"5,000 rpm",no shaking that can be felt,3
 M36C,10,hand,"Motor on the arms of the frame, four countersunk screws",thread lock 243,0.6 Nm,flat,2
 M36C,20,hand,"Nut into the hub, wheel on the shaft, set screw",key 1.5,0.5 Nm,1 of air all round,2

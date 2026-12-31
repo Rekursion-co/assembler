@@ -4,20 +4,21 @@ python src/ownmotorcheck.py                    looks at Motors/made and FirstLin
 python src/ownmotorcheck.py --order <folder>   takes order.csv and own_motors.csv from a trial run of firstline.py --out <folder>
 python src/ownmotorcheck.py --test             plants faults, each has to be noticed
 
+headfit.py asks the same of pump head, worm gear, fans, gripper and feed roller.
 It takes sizes from the text of the PDF and from the DXF, not from ownparts.py that drew them. The cell, the magnets and the bought motors come from their own tables.
 """
 
 import ast, collections as C, copy, csv, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
-import fits
+import fits, headfit
 
 H = pathlib.Path(__file__).resolve().parents[1]
 MADE = H / 'Motors/made'
 f = lambda v: float(v or 0)
 LINE = re.compile(r'^ *(\d+) ([xyz-]) +((?:[xyz] -?[\d.]+ +)*)(-?[\d.]+) +(-?[\d.]+)  (.*)$')
 WASTE = 0.08
-CORE = lambda k: {'A15': 'M15', 'A15L': 'M15L'}.get(k, k if k in ('M42P', 'M60F', 'M60S') else k.rstrip('B'))
+CORE = lambda k: {'A15': 'M15', 'A15L': 'M15L', **headfit.SAME}.get(k, k if k in ('M42P', 'M60F', 'M60S') else k.rstrip('B'))
 
 
 def rd(p):
@@ -75,6 +76,7 @@ def read(order=None):
     X = {n: rd(MADE / f'{n}.csv') for n in ('parts', 'steps', 'open', 'front', 'work', 'brakes', 'cost', 'index')}
     I = H / 'Motors/inputs'
     X |= {n: rd(I / f'{n}.csv') for n in ('own_bought', 'own_glue', 'motor_parts', 'replaces')}
+    X |= headfit.read()
     X['magnetic'] = {r['motor']: r for n in ('step', 'magnet') for r in rd(I / f'{n}_motors.csv')}
     X['cell'] = {(r['motor'], r['piece']): r for r in rd(H / 'Motors/data/pieces.csv')}
     X['motors'] = {r['motor']: r for r in rd(H / 'Motors/data/motors.csv')}
@@ -96,13 +98,15 @@ def ring(spec):
     return [float(v) for v in re.search(r'bearing ([\d.]+) x ([\d.]+) x ([\d.]+)', spec).groups()]
 
 
-def blank(stock, long, size):
-    """True when the part comes out of its piece of bar, flat or sheet."""
+def blank(stock, long, size, text=''):
+    """True when the part comes out of its piece of bar, flat or sheet. A folded one is longer before it is bent."""
     v = [float(x) for x in re.findall(r'(?<=[ x])[\d.]+', stock)][-2:]
+    if 'flat' in stock and re.search(r'\bBend \w+ times', text):
+        return v[0] >= sorted(size)[1] and long >= size[0] + 2 * size[2]
     if 'flat' in stock:
         return all(a >= b for a, b in zip(sorted([*v, long]), sorted(size)))
     if 'round' in stock or 'square' in stock:
-        return v[-1] >= max(size[:2]) and long >= size[2] + 0.4
+        return any(v[-1] >= max(size[:i] + size[i + 1 :]) and long >= size[i] + 0.4 for i in range(3))
     return long >= max(size)
 
 
@@ -136,7 +140,7 @@ def check(X):
                     say(k, f'{n}: the sheet has another number of pieces than the list')
                 if not (r['stock'] and r['first'] and r['later'] and f(r['usd_each'])):
                     say(k, f'{n}: metal, machine or price is missing')
-                if r['stock_mm'] and s and not blank(r['stock'], f(r['stock_mm']), s['size']):
+                if r['stock_mm'] and s and not blank(r['stock'], f(r['stock_mm']), s['size'], s['text']):
                     say(k, f'{n}: the blank is smaller than the part')
             elif r['comes'] == 'not drawn yet' and not any(o['motor'] == k and 'board' in o['what'] for o in X['open']):
                 say(k, f'{n} is not drawn, and open.csv does not say so')
@@ -145,11 +149,14 @@ def check(X):
             say(r['motor'], f"{r['part']} runs into {r['clash']}")
     # 2 sizes fit together
     for k in P:
+        if k in headfit.BASE:  # a finished motor with something on it
+            continue
         c, m = CORE(k), {a: f(b) for a, b in X['magnetic'][CORE(k)].items() if re.fullmatch(r'[\d.]+', b or '')}
         cell = lambda n: X['cell'][c, n]
         fit(k, c, m, P[k], X, cell, say)
         lamination(k, c, m, P[k], X, say)
         work(k, c, P[k], X, say)
+    headfit.heads(X, P, say)
     order(P, X, say)
     return bad
 
@@ -226,7 +233,10 @@ def fit(k, c, m, L, X, cell, say):
         body = cap + stack + high_b
         extra = {'M42B': 30, 'M57B': 36, 'M60B': 38}.get(k, 0)
         end = long - out - body - extra
-        if not -1.7 <= end <= 0.1:
+        if k == 'M20A':  # its shaft goes on into the elbow of a hose behind the motor
+            if not 3.2 <= long - out - f(front['long']) <= 3.6:
+                say(k, f'the shaft stands {long - out - f(front["long"]):.1f} out behind, the elbow is 3.2 deep')
+        elif not -1.7 <= end <= 0.1:
             say(k, f'the shaft ends {-end:.2f} before the rear face')
         rear_room = f(front['long']) - body - extra
         if not 4.5 <= rear_room <= 12.5:
@@ -296,7 +306,7 @@ def shop_name(X, r):
 
 def lamination(k, c, m, L, X, say):
     """The outlines for the laser against the calculation."""
-    n = {'M42B': 'M42', 'M57B': 'M57', 'M60B': 'M60'}.get(k, k)
+    n = {'M42B': 'M42', 'M57B': 'M57', 'M60B': 'M60', 'M20A': 'M20'}.get(k, k)
     if n + '_stator' not in X['dxf']:
         return say(k, 'no outline of its sheets')
     (S, holes), (R, bore) = X['dxf'][n + '_stator'], X['dxf'][n + '_rotor']
@@ -349,7 +359,7 @@ def work(k, c, L, X, say):
         if i == len(cell) and cell:
             say(k, f'the program of the cell does not come to the station {s} in this order')
             break
-    for s in ('cut', 'press', 'coat', 'grind', 'wind') + (() if k in ('A15', 'A15L', 'M60S') else ('test',)):
+    for s in ('cut', 'press', 'coat', 'grind', 'wind') + (() if k in ('A15', 'A15L', 'A15G', 'M60S') else ('test',)):
         if s not in way:
             say(k, f'no step at the station {s}')
     WORD = dict(stator='stator', rotor='rotor|core', magnet='magnet', winding='wind', front_cap='front cap|caps|first cap', rear_cap='rear cap|caps', shaft='shaft|screw', front_bearing='bearing', rear_bearing='bearing', wave_washer='wave washer', body_screws='screws|tie rods', encoder='board', sensor_magnet='magnet of the (encoder|sensor)|sensor', holder='holder|sensor', cover='cover', leads='wires|cable', plugs='plug', counter_plate='counter plate', hub='hub', disc='disc', sleeve='sleeve', armature='armature', magnet_body='magnet body', coil='coil', springs='spring', body='body', bush='bush', nut='nut', rod='rod', board='board|sensor', band='band', casting='cast')  # fmt: skip
@@ -383,8 +393,11 @@ def order(P, X, say):
     have = C.Counter()
     for r in O:
         have[r['item']] += f(r['quantity'])
-    need, metal = C.Counter(), C.Counter()
+    need, metal, count = C.Counter(), C.Counter(), C.Counter(X['count'])
     for k, n in X['count'].items():
+        if k in P and k in headfit.BASE:
+            count[headfit.BASE[k]] += n
+    for k, n in count.items():
         buy = [r for r in X['replaces'] if r['made'] == k and not r['kind'].endswith(('cell', 'lift', 'shop'))]
         if k not in P:
             if not all(r['first_line'] == 'buy' for r in buy):
@@ -402,7 +415,7 @@ def order(P, X, say):
         if have[n] > q * 1.05 + 1:
             say('order.csv', f'{q:g} of {n} are needed, {have[n]:g} are too many')
     for g_ in X['own_glue']:
-        if any(k in g_['kinds'].split() for k in X['count']) and not have[g_['item']]:
+        if any(k in g_['kinds'].split() for k in count) and not have[g_['item']]:
             say('order.csv', f"{g_['item']} is missing")
     # the price of the whole line counts with the same money
     cost = {r['motor']: r for r in X['cost']}
@@ -522,6 +535,7 @@ def test(X):
         plant('no retaining compound', lambda Y: Y.update(order=[r for r in Y['order'] if not r['item'].startswith('retaining compound 638, 50')]), 'missing')  # fmt: skip
     plant('a kind that nobody has drawn', lambda Y: Y['count'].update(M99=3) or Y['replaces'].append(dict(Y['replaces'][0], made='M99')), 'nobody has drawn')  # fmt: skip
     plant('another price in the sum of the line', lambda Y: Y['motor_parts'][0].update(magnets='1.00'), 'by its parts')
+    headfit.plants(plant, X, (put, word, move, size))
     print(f'ownmotorcheck --test: {tried} planted faults, {tried - len(missed)} noticed' + ('; missed: ' + '; '.join(missed) if missed else ''))  # fmt: skip
     return bool(missed)
 
