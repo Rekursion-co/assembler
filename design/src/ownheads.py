@@ -23,10 +23,10 @@ box = lambda *v: ('box', *v)
 
 # ---------------------------------------------------------------- the pump head
 
-# throw: how far the pin stands beside the shaft. M36P pulls a vacuum. M36A presses air and water: half the way, so that the motor can start against 1.5 bar
+# throw: how far the pin stands beside the shaft. M36P pulls a vacuum. M36A presses air and water: about half the way, so that the motor can start against 1.5 bar
 PUMP = {
-    'M36P': dict(throw=2.0, plate=8.0, rpm=3900),
-    'M36A': dict(throw=1.0, plate=7.0, rpm=3000),
+    'M36P': dict(throw=1.8, plate=8.0, rpm=4400),
+    'M36A': dict(throw=1.0, plate=7.0, rpm=3600, water=1400),
 }
 HEAD = dict(
     mid=-10.5,  # z of the rod, and of the middle of the head
@@ -79,7 +79,8 @@ def pump(kind, Motor, screws, base):
         'It spreads the pull of the four screws on the printed floor. Countersinks 90 degrees: the heads stand flush or lower.',
         [(1, ('cyl', 16.2, ring, -3.2, 0, 0)), (-1, ('cyl', 6.5, ring, -3.2, 0, 0)), *[(-1, ('cyl', 1.7, ring, -3.2, x, y)) for x, y in ((12, 0), (0, 12), (-12, 0), (0, -12))],
          *[(-1, ('turnz', [(0, ring - 0.01), (3.3, ring - 0.01), (1.7, ring + 1.6), (0, ring + 1.6)], x, y)) for x, y in ((12, 0), (0, 12), (-12, 0), (0, -12))]],
-        minutes=(4, 0.5), who='mill cell', stock=('S235 flat 40x3', 36),
+        minutes=(4, 0.5), who='mill cell', stock=('S235 flat 40x3', 36), work='Mill',
+        steps=['Saw flat bar 40 x 3, 38 long. Screw it on a board of waste through the middle', 'Drill the four holes Ø3.4, countersink them with 90 degrees until the head of a screw M3 lies flush', 'Mill the hole Ø13 and the outside Ø32.4, with a tab that is filed off', 'Take the burr off both faces'],
     )  # fmt: skip
     case = [
         (1, box(-20, L, -H, H, lo, 0)), (1, box(18.6, L, -H, H, -0.1, hi)),
@@ -257,10 +258,10 @@ def gripper(kind, Motor, screws, base):
     k = q['travel'] / q['wedge']
     a, b = (5.0 - q['more'], zc - q['more'] / k), (8.1, zc + q['wedge'] + 0.2)
     r = 1.3
-    w = r * math.sqrt(1 + k * k)
+    u, w = r / math.sqrt(1 + k * k), r * k / math.sqrt(1 + k * k)  # square to the slot
     slots = []
     for s in (1, -1):
-        slots += [(-1, cylx(r, -2, 2, s * a[0], a[1])), (-1, cylx(r, -2, 2, s * b[0], b[1])), (-1, ('polyx', [(s * (a[0] - w), a[1]), (s * (a[0] + w), a[1]), (s * (b[0] + w), b[1]), (s * (b[0] - w), b[1])], -2, 2))]  # fmt: skip
+        slots += [(-1, cylx(r, -2, 2, s * a[0], a[1])), (-1, cylx(r, -2, 2, s * b[0], b[1])), (-1, ('polyx', [(s * (a[0] - u), a[1] + w), (s * (a[0] + u), a[1] - w), (s * (b[0] + u), b[1] - w), (s * (b[0] - u), b[1] + w)], -2, 2))]  # fmt: skip
     M.add(
         'wedge', 'Nut and wedge in one piece', 1, 'make', 'bronze CuSn8',
         'Thread M3-6H through the round end. Two slots 2.6 +0.03/0 wide, slanting 3 across on 6 along, both the same within 0.03. Sides Ra 0.8. Grease before assembly.',
@@ -389,11 +390,11 @@ def roller(kind, Motor, screws, base):
 
 # ---------------------------------------------------------------- fans
 
-# round: outside of the wheel, hub, deep, middle: z of the wheel, blades: number, (long, degrees) at the hub and at the tip
+# The wheel of 108 is the one of the radiators in mill and lathe cell, wheel() in Motors/src/kit.py. round: outside of the wheel, hub, deep, middle: z of the wheel, blades: number, (long, degrees) at the hub and at the tip
 FAN = {
-    'M36F': dict(round=108.0, hub=40.0, deep=12.0, z=-22.0, blades=7, foot=(17.0, 38.0), tip=(24.0, 24.0), way=1),
-    'M36C': dict(round=108.0, hub=40.0, deep=12.0, z=-22.0, blades=7, foot=(17.0, 38.0), tip=(24.0, 24.0), way=1),
-    'M36B': dict(round=55.0, hub=26.0, deep=12.0, z=-18.0, blades=6, foot=(12.0, 45.0), tip=(17.0, 30.0), way=-1),
+    'M36F': dict(round=108.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(26.0, 22.0), way=1, thick=2.4),
+    'M36C': dict(round=108.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(26.0, 22.0), way=1, thick=2.4),
+    'M36B': dict(round=55.0, hub=26.0, deep=12.0, z=-18.0, blades=6, foot=(12.0, 45.0), tip=(17.0, 30.0), way=-1, thick=1.8),
 }
 
 
@@ -404,8 +405,8 @@ def wheel(M, kind):
     s = q['way']
     M.add(
         'wheel', 'Fan wheel', 1, 'make', 'PETG, printed',
-        f"Printed with the closed side of the hub down, five walls, blades full. {q['blades']} blades 2.0 thick. Bore Ø5 H7, reamed after printing. A nut M3 lies in the slot of the hub, the key comes through the hole Ø3.4 between two blades. Balance it on two edges: cut from the rim of the hub until it stays in every place.",
-        [(1, ('cyl', h, a, b, 0, 0)), (-1, ('cyl', h - 2, a + 2.4, b + 0.1, 0, 0)), (1, ('cyl', 7.5, a, b, 0, 0)), (1, ('fan', q['blades'], h - 1.0, R, (a + b) / 2, (q['foot'][0], s * q['foot'][1]), (q['tip'][0], s * q['tip'][1]), 2.0)),
+        f"Printed with the closed side of the hub down, five walls, blades full. {q['blades']} blades {q['thick']:g} thick. Bore Ø5 H7, reamed after printing. A nut M3 lies in the slot of the hub, the key comes through the hole Ø3.4 between two blades. Balance it on two edges: cut from the rim of the hub until it stays in every place.",
+        [(1, ('cyl', h, a, b, 0, 0)), (-1, ('cyl', h - 2, a + 2.4, b + 0.1, 0, 0)), (1, ('cyl', 7.5, a, b, 0, 0)), (1, ('fan', q['blades'], h - 1.0, R, (a + b) / 2, (q['foot'][0], s * q['foot'][1]), (q['tip'][0], s * q['tip'][1]), q['thick'])),
          (-1, ('cyl', 60.0, b, b + 9, 0, 0)), (-1, ('cyl', 60.0, a - 9, a, 0, 0)), (-1, ('cyl', 2.5, a - 1, b + 1, 0, 0)), (-1, cyly(1.7, 0, h + 0.5, 0, mid)), (-1, box(-2.85, 2.85, 3.9, 6.5, mid - 3.3, b + 0.1))],
         minutes=(110 if R > 40 else 45, 4), who='printer', mm3=16256 if R > 40 else 6495,
     )  # fmt: skip
@@ -438,7 +439,7 @@ def fan(kind, Motor, screws, base):
             'Stands outside the door. The mat 116 x 116 lies in it and comes out to the front when the four screws are open. Slats 8 apart: no finger gets through. The drip edge above keeps splashes out, this is no IP54.',
             [(1, box(-61.5, 61.5, -61.5, 61.5, door - 15, door)), (1, box(-74, 74, -74, 74, door - 4, door)), (-1, box(-58.5, 58.5, -58.5, 58.5, door - 9, door + 0.1)), (-1, box(-57, 57, -57, 57, door - 15.1, door - 8.9)), *[(1, v) for v in slats], (1, box(-2, 2, -57.5, 57.5, door - 15, door - 9)),
              *[(-1, ('cyl', 2.25, door - 4.1, door + 0.1, *p)) for p in ear]],
-            minutes=(300, 3), who='printer', mm3=70000,
+            minutes=(300, 3), who='printer', mm3=71180,
         )  # fmt: skip
         M.add('mat', 'Filter mat 116 x 116', 1, 'buy', 'filter mat G3', ops=[(1, box(-58, 58, -58, 58, door - 9, door))])
         M.add('door_screws', 'Screws through the door', 4, 'buy', 'DIN 912 M4x12', ops=[(1, o) for p in ear for o in (('cyl', 1.96, door - 4, door + 8, *p), ('cyl', 3.5, door - 8, door - 4, *p))], torque=0.8)  # fmt: skip

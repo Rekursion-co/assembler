@@ -255,3 +255,134 @@ M60S,3,magnet,"Block magnet, 2 in a row on each of 8 flats",16,bought,,block 22.
 M60S,4,winding,"Winding, 6 coils of 30 turns, wire 0.8 mm",1,motor cell,"enamelled copper wire 0.8 mm, class 155",,,,,,,,,,,motor cell,motor cell,,
 M60S,5,band,Band round the rotor,1,made,glass fibre with epoxy,glass fibre with epoxy,,,,,,1.500,guess,Motors/made/M60S.pdf,3,by hand,by hand,0,15
 M60S,6,casting,Casting of the winding heads,1,made,"epoxy, filled","epoxy, filled",,,,,,1.500,guess,Motors/made/M60S.pdf,4,by hand,by hand,0,20
+M20A,1,stator,Stator stack of 44 sheets,1,motor cell,"M270-35A with bonding varnish, 0.35 mm",,,,,,,,,,,motor cell,motor cell,,
+M20A,2,rotor,Rotor core of 44 sheets,1,motor cell,"M270-35A with bonding varnish, 0.35 mm",,,,,,,,,,,motor cell,motor cell,,
+M20A,3,magnet,"Block magnet, 1 in a row on each of 8 flats",8,bought,,block 16x2.8x1.5,,any maker of NdFeB magnets,,"NdFeB N42SH, 16 x 2.8 x 1.5, all 0/-0.1, magnetised through the 1.5, nickel or epoxy. Mark the north face",https://kjmagnetics.com/bx042sh-neodymium-high-temp-block-magnet,0.6,guess,,,,,,
+M20A,4,winding,"Winding, 9 coils of 40 turns, wire 0.17 mm",1,motor cell,"enamelled copper wire 0.17 mm, class 155",,,,,,,,,,,motor cell,motor cell,,
+M20A,5,front_cap,Front cap,1,made,EN AW-6082-T6,EN AW-6082-T6 flat 20x10,25,,,,,0.070,similar,,,used mill of the workshop,mill cell,13,1.5
+M20A,6,front_bearing,"Ball bearing, front",1,bought,,MR85ZZ,,JLCMC,MR85ZZ,"deep groove ball bearing 5 x 8 x 2.5, two steel shields",https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,0.1773,exact,,,,,,
+M20A,7,rear_cap,Rear cap,1,made,EN AW-6082-T6,EN AW-6082-T6 flat 20x10,25,,,,,0.070,similar,,,used mill of the workshop,mill cell,11,1.5
+M20A,8,rear_bearing,"Ball bearing, rear",1,bought,,MR85ZZ,,JLCMC,MR85ZZ,"deep groove ball bearing 5 x 8 x 2.5, two steel shields",https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,0.1773,exact,,,,,,
+M20A,9,wave_washer,Wave washer,1,bought,,wave washer 8,,Miniature Bearings Australia,"3 wave washer, outside 8","stainless steel, three waves, 6 x 8, at least 0.7 high without load, 0.5 high in the motor, for an MR85",https://minibearings.com.au/collections/washers-spring-3-wave?page=2,0.78,similar,,,,,,
+M20A,10,body_screws,Screws beside the stack,4,bought,,DIN 912 M2x20,,any,DIN 912 M2x20,"socket head cap screw ISO 4762, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.04,similar,,,,,,
+M20A,11,shaft,Shaft,1,made,"1.4305, turned",1.4305 round 6,51.9,,,,,0.255,similar,,,"bench lathe of the workshop, from bought ground bar h6",lathe cell,9,0.5
+M20A,12,board,"Drive board, step and direction",1,not drawn yet,,board M20,,ask,,"three phases, 24 V, 1 A, step and direction in, round, 19 mm, with a hole for the hollow shaft",,9.32,guess,,,,,,
+M20A,13,leads,"Loose wires, 300 mm",1,bought,,lead set,,any,PTFE or silicone wire,"4 wires 0.5 mm2 and 4 wires 0.14 mm2, 300 mm each, stand 150 degrees, with sleeves for the joints of the coils",,0.9,guess,,,,,,
+M36P,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
+M36P,2,clamp_ring,Ring under the screws of the motor,1,made,"steel S235, plate",S235 flat 40x3,38,,,,,0.093,similar,Motors/made/M36P.pdf,2,used mill of the workshop,mill cell,4,0.5
+M36P,3,case,Case of the pump,1,made,"ASA, printed",ASA,,,,,,0.729,similar,Motors/made/M36P.pdf,3,printer,printer,150,3
+M36P,4,inserts,Brass insert M4 for heat,4,bought,,insert M4x8,,any,"M4 x 8, outside 6.3","knurled brass insert, M4, 8 long, for a hole of 5.6",https://jlcmc.com/product/s/E07/EMLZ,0.06,guess,,,,,,
+M36P,5,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x10,,any,DIN 965 M3x10,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36P,6,eccentric,"Pin beside the shaft, with its counterweight",1,made,"steel C45, turned",C45 round 30,20.6,,,,,0.297,similar,Motors/made/M36P.pdf,4,bench lathe of the workshop,lathe cell,14,3
+M36P,7,set_screws,Set screw on the shaft,2,bought,,DIN 913 M3x8,,JLCMC,EDLR M3x8,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,similar,,,,,,
+M36P,8,rod_bearing,Ball bearing of the rod,1,bought,,6801ZZ,,JLCMC,6801ZZ,"deep groove ball bearing 12 x 21 x 5, two steel shields",https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,0.1629,exact,,,,,,
+M36P,9,rod,Rod,1,made,EN AW-6082-T6,EN AW-6082-T6 flat 30x8,41,,,,,0.138,similar,Motors/made/M36P.pdf,5,used mill of the workshop,mill cell,12,1
+M36P,10,lower_disc,Lower disc of the diaphragm,1,made,"1.4305, turned",1.4305 round 18,7.5,,,,,0.332,similar,Motors/made/M36P.pdf,6,bench lathe of the workshop,lathe cell,3,0.3
+M36P,11,upper_disc,Upper disc with its thread,1,made,"1.4305, turned",1.4305 round 18,18.5,,,,,0.818,similar,Motors/made/M36P.pdf,7,bench lathe of the workshop,lathe cell,6,0.5
+M36P,12,diaphragm,Diaphragm,1,made,"NBR 70 Shore with nylon cloth, sheet 1 mm",NBR-PA sheet 1 mm,44,,,,,0.144,guess,Motors/made/M36P.pdf,8,by hand,by hand,0,4
+M36P,13,valve_plate,Valve plate,1,made,"POM-C, milled",POM-C flat 45x10,45,,,,,0.615,exact,Motors/made/M36P.pdf,9,used mill of the workshop,mill cell,12,1.5
+M36P,14,valve_sheet,Sheet with both valves,1,made,"NBR 70 Shore, sheet 0.5 mm",NBR sheet 0.5 mm,44,,,,,0.060,similar,Motors/made/M36P.pdf,10,by hand,by hand,0,5
+M36P,15,cover,Cover with both ports,1,made,"POM-C, milled",POM-C flat 45x15,45,,,,,0.923,exact,Motors/made/M36P.pdf,11,used mill of the workshop,mill cell,14,2
+M36P,16,head_washers,Washer under the long screws,4,bought,,washer M3,,JLCMC,EPDA-S1W-B-3,"flat washer ISO 7089, 3.2 inside, 7 outside, 0.5 thick",https://jlcmc.com/product/s/E06/EPDA/flat-washer-level-a,0.0016,exact,,,,,,
+M36P,17,head_screws,Screws through the head,4,bought,,DIN 912 M3x30,,any,DIN 912 M3x30,"socket head cap screw ISO 4762, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36P,18,nuts,Nut in the slot of the case,4,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
+M36P,19,lid,Lid of the case,1,made,"ASA, printed",ASA,,,,,,0.068,similar,Motors/made/M36P.pdf,12,printer,printer,12,0.5
+M36P,20,seals,Sealing washer G1/8,2,bought,,seal G1/8,,JLCMC,AMFK-10,"bonded seal, steel and NBR, for G1/8",https://jlcmc.com/product/s/A05/AMFK/sealing-gasket-national-standard,0.0156,exact,,,,,,
+M36P,21,hose_fitting,"Push fitting at the inlet, for the hose of 6 mm",1,bought,,push-in G1/8-6,,SMC,KQ2H06-G01A,"one-touch fitting, male G1/8 with seal, hose 6 mm outside, stands vacuum to -100 kPa",https://www.motion.com,1.76,similar,,,,,,
+M36P,22,silencer,Silencer at the outlet,1,bought,,silencer G1/8,,Legris,0677 00 10,"flat silencer, brass and sintered bronze, G1/8 male, 12 bar",https://uk.rs-online.com/web/p/pneumatic-silencers/4564867,2.3,similar,,,,,,
+M36P,23,foot,Foot for the mounting rail,1,made,"ASA, printed",ASA,,,,,,0.402,similar,Motors/made/M36P.pdf,13,printer,printer,95,0.5
+M36P,24,foot_screws,Screws of the foot into the case,4,bought,,DIN 912 M4x12,,any,DIN 912 M4x12,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36P,25,claw,Small plate behind the rail,1,made,"steel S235, plate",S235 flat 12x4,13,,,,,0.013,similar,Motors/made/M36P.pdf,14,used mill of the workshop,mill cell,2,0.5
+M36P,26,claw_screw,Screw of the small plate,1,bought,,DIN 912 M4x12,,any,DIN 912 M4x12,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36P,27,feet,Rubber washer under the case,4,bought,,rubber washer M4,,any,"12 x 4.3 x 3, NBR 60","rubber washer, 12 outside, 4.3 inside, 3 thick, 60 Shore",,0.05,guess,,,,,,
+M36A,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
+M36A,2,clamp_ring,Ring under the screws of the motor,1,made,"steel S235, plate",S235 flat 40x3,38,,,,,0.093,similar,Motors/made/M36A.pdf,2,used mill of the workshop,mill cell,4,0.5
+M36A,3,case,Case of the pump,1,made,"ASA, printed",ASA,,,,,,0.729,similar,Motors/made/M36A.pdf,3,printer,printer,150,3
+M36A,4,inserts,Brass insert M4 for heat,4,bought,,insert M4x8,,any,"M4 x 8, outside 6.3","knurled brass insert, M4, 8 long, for a hole of 5.6",https://jlcmc.com/product/s/E07/EMLZ,0.06,guess,,,,,,
+M36A,5,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x10,,any,DIN 965 M3x10,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36A,6,eccentric,"Pin beside the shaft, with its counterweight",1,made,"steel C45, turned",C45 round 30,20.6,,,,,0.297,similar,Motors/made/M36A.pdf,4,bench lathe of the workshop,lathe cell,14,3
+M36A,7,set_screws,Set screw on the shaft,2,bought,,DIN 913 M3x8,,JLCMC,EDLR M3x8,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,similar,,,,,,
+M36A,8,rod_bearing,Ball bearing of the rod,1,bought,,6801ZZ,,JLCMC,6801ZZ,"deep groove ball bearing 12 x 21 x 5, two steel shields",https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,0.1629,exact,,,,,,
+M36A,9,rod,Rod,1,made,EN AW-6082-T6,EN AW-6082-T6 flat 30x8,41,,,,,0.138,similar,Motors/made/M36A.pdf,5,used mill of the workshop,mill cell,12,1
+M36A,10,lower_disc,Lower disc of the diaphragm,1,made,"1.4305, turned",1.4305 round 18,7.5,,,,,0.332,similar,Motors/made/M36A.pdf,6,bench lathe of the workshop,lathe cell,3,0.3
+M36A,11,upper_disc,Upper disc with its thread,1,made,"1.4305, turned",1.4305 round 18,18.5,,,,,0.818,similar,Motors/made/M36A.pdf,7,bench lathe of the workshop,lathe cell,6,0.5
+M36A,12,diaphragm,Diaphragm,1,made,"NBR 70 Shore with nylon cloth, sheet 1 mm",NBR-PA sheet 1 mm,44,,,,,0.144,guess,Motors/made/M36A.pdf,8,by hand,by hand,0,4
+M36A,13,valve_plate,Valve plate,1,made,"POM-C, milled",POM-C flat 45x10,45,,,,,0.615,exact,Motors/made/M36A.pdf,9,used mill of the workshop,mill cell,12,1.5
+M36A,14,valve_sheet,Sheet with both valves,1,made,"NBR 70 Shore, sheet 0.5 mm",NBR sheet 0.5 mm,44,,,,,0.060,similar,Motors/made/M36A.pdf,10,by hand,by hand,0,5
+M36A,15,cover,Cover with both ports,1,made,"POM-C, milled",POM-C flat 45x15,45,,,,,0.923,exact,Motors/made/M36A.pdf,11,used mill of the workshop,mill cell,14,2
+M36A,16,head_washers,Washer under the long screws,4,bought,,washer M3,,JLCMC,EPDA-S1W-B-3,"flat washer ISO 7089, 3.2 inside, 7 outside, 0.5 thick",https://jlcmc.com/product/s/E06/EPDA/flat-washer-level-a,0.0016,exact,,,,,,
+M36A,17,head_screws,Screws through the head,4,bought,,DIN 912 M3x30,,any,DIN 912 M3x30,"socket head cap screw ISO 4762, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36A,18,nuts,Nut in the slot of the case,4,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
+M36A,19,lid,Lid of the case,1,made,"ASA, printed",ASA,,,,,,0.068,similar,Motors/made/M36A.pdf,12,printer,printer,12,0.5
+M36A,20,seals,Sealing washer G1/8,2,bought,,seal G1/8,,JLCMC,AMFK-10,"bonded seal, steel and NBR, for G1/8",https://jlcmc.com/product/s/A05/AMFK/sealing-gasket-national-standard,0.0156,exact,,,,,,
+M36A,21,hose_fitting,Hose tail,2,bought,,hose tail G1/8-6,,Flowjet,71000,"brass, male 1/8 BSP parallel, tail for hose of 6 mm inside",https://flowjet.co.uk/p/hose-tail-brass-1-8-male-6mm,2.0,similar,,,,,,
+M36A,22,clips,Hose clip,2,bought,,hose clip 9 mm,,Mikalor,RS 282-0843,"steel hose clip, 7 to 9 mm",https://uk.rs-online.com/web/p/hose-clips-jubilee-clips/2820691,0.4,similar,,,,,,
+M36A,23,soft_hose,"Soft hose behind the outlet, 300 mm: it takes the pulses of the water",1,bought,,silicone hose 6x9,,Saint-Gobain,"Versilon SR-1060, RS 062-9722","silicone hose, 6 inside, 9 outside, 60 Shore, 0.3 m of a roll of 25 m",https://uk.rs-online.com/web/p/hose-pipes/0629722,1.56,similar,,,,,,
+M36A,24,feet,Rubber washer under the case,4,bought,,rubber washer M4,,any,"12 x 4.3 x 3, NBR 60","rubber washer, 12 outside, 4.3 inside, 3 thick, 60 Shore",,0.05,guess,,,,,,
+A15G,1,stator,Stator stack of 69 sheets,1,motor cell,"M270-35A with bonding varnish, 0.35 mm",,,,,,,,,,,motor cell,motor cell,,
+A15G,2,rotor,Rotor core of 69 sheets,1,motor cell,"M270-35A with bonding varnish, 0.35 mm",,,,,,,,,,,motor cell,motor cell,,
+A15G,3,magnet,"Block magnet, 3 in a row on each of 4 flats",12,bought,,block 6.35x3.18x1.59,,K&J Magnetics,B421SH,"NdFeB N42SH, 6.35 x 3.175 x 1.588, magnetised through the 1.588, nickel",https://kjmagnetics.com/b421sh-neodymium-high-temp-block-magnet,0.25,exact,,,,,,
+A15G,4,winding,"Winding, 6 coils of 14 turns, wire 0.2 mm",1,motor cell,"enamelled copper wire 0.2 mm, class 155",,,,,,,,,,,motor cell,motor cell,,
+A15G,5,body,Body,1,made,EN AW-6082-T6,EN AW-6082-T6 flat 35x25,54,,,,,0.663,similar,,,used mill of the workshop,mill cell,38,3
+A15G,6,front_bearing,"Ball bearing of the screw, takes the thrust",1,bought,,693ZZ,,JLCMC,693ZZ,"deep groove ball bearing 3 x 8 x 4, two steel shields",https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,0.1913,similar,,,,,,
+A15G,7,shaft,Screw and shaft in one piece,1,made,"1.4305, turned and ground",1.4305 round 4,68.8,,,,,0.150,similar,,,bench lathe of the workshop,lathe cell,9,1
+A15G,8,wedge,Nut and wedge in one piece,1,made,bronze CuSn8,CuSn8 flat 22x10,26,,,,,1.007,guess,,,used mill of the workshop,mill cell,14,1.5
+A15G,9,jaw_a,"Jaw, on the side of +y",1,made,bronze CuSn8,CuSn8 flat 20x10,38,,,,,1.338,guess,,,used mill of the workshop,mill cell,16,1.5
+A15G,10,jaw_b,"Jaw, the mirror image of the other",1,made,bronze CuSn8,CuSn8 flat 20x10,38,,,,,1.338,guess,,,used mill of the workshop,mill cell,16,1.5
+A15G,11,guide_pins,Guide pin of the jaws,2,bought,,DIN 6325 3x32,,JLCMC,FDWN-S6-D3-L32,"cylindrical pin, hardened, ground, h7, stainless",https://jlcmc.com/product/s/F02/FDWN/positioning-pin-straight-rod-h7,0.3176,similar,,,,,,
+A15G,12,cross_pins,Pin in the slot of the wedge,2,bought,,DIN 6325 2.5x16,,JLCMC,FDWN-S6-D2.5-L16,"cylindrical pin, hardened, ground, h7, stainless",https://jlcmc.com/product/s/F02/FDWN/positioning-pin-straight-rod-h7,0.3176,similar,,,,,,
+A15G,13,rear_cap,Rear cap,1,made,EN AW-6082-T6,EN AW-6082-T6 flat 20x20,8,,,,,0.045,similar,,,used mill of the workshop,mill cell,8,1
+A15G,14,rear_bearing,"Ball bearing, rear",1,bought,,MR52ZZ,,JLCMC,MR52ZZ,"deep groove ball bearing 2 x 5 x 2.5, two steel shields",https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,0.2725,similar,,,,,,
+A15G,15,body_screws,Tie rod M1.6 with nut,4,bought,,rod M1.6,,any,DIN 976 M1.6,"threaded rod M1.6, A2, cut to 35 or 55, with one nut DIN 934 M1.6",,0.15,guess,,,,,,
+A15G,16,sensor_magnet,Magnet of the angle sensor,1,bought,,magnet 4x2,,any maker of NdFeB magnets,,"disc of NdFeB N35, 4 x 2, magnetised across its diameter, nickel",https://www.digikey.com/en/products/detail/radial-magnets-inc/8995/5126077,0.4,similar,,,,,,
+A15G,17,board,Drive board with angle sensor,1,not drawn yet,,board A15,,ask,,"three phases, 12 V, 1.7 A, angle sensor on the shaft of the motor, place in as 4 to 20 mA, place back as 0 to 3.3 V, at most 14 x 70 x 2.3 mm",,6.54,guess,,,,,,
+A15G,18,cover,Cover over board and sensor,1,made,"PETG, printed",PETG,,,,,,0.009,similar,,,printer,printer,8,0.5
+A15G,19,finger_screws,Screws of the fingers,4,bought,,DIN 965 M3x6,,any,DIN 965 M3x6,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+A15G,20,leads,"Cable with 5 wires, 300 mm",1,bought,,lead set,,any,PTFE or silicone wire,"4 wires 0.5 mm2 and 4 wires 0.14 mm2, 300 mm each, stand 150 degrees, with sleeves for the joints of the coils",,0.9,guess,,,,,,
+M20G,1,motor,"Motor M20, finished and tested, with its drive board",1,our own motor,M20,,,,,,,17.55,similar,Motors/made/M20.pdf,1,,,,
+M20G,2,case,Case of the gear,1,made,EN AW-6082-T6,EN AW-6082-T6 flat 35x30,39,,,,,0.575,similar,,,used mill of the workshop,mill cell,24,2
+M20G,3,lid,Lid of the gear,1,made,EN AW-6082-T6,EN AW-6082-T6 flat 25x10,39,,,,,0.137,similar,,,used mill of the workshop,mill cell,8,1
+M20G,4,lid_screws,Screws of the lid,3,bought,,DIN 912 M3x12,,any,DIN 912 M3x12,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M20G,5,motor_screws,Screws into the motor,2,bought,,DIN 912 M2x5,,any,DIN 912 M2x5,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.04,similar,,,,,,
+M20G,6,worm,Worm,1,made,"steel C45, turned",C45 round 10,34,,,,,0.055,similar,,,bench lathe of the workshop,lathe cell,12,1
+M20G,7,worm_bearing,"Ball bearing at the end of the worm, takes its thrust",1,bought,,MR85ZZ,,JLCMC,MR85ZZ,"deep groove ball bearing 5 x 8 x 2.5, two steel shields",https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover,0.1773,exact,,,,,,
+M20G,8,wheel,"Worm wheel, 40 teeth",1,made,"POM-C, milled",POM-C round 20,14,,,,,0.134,exact,,,used mill of the workshop,mill cell,18,4
+M20G,9,out_shaft,Shaft of the gear,1,made,"1.4305, turned and ground",1.4305 round 6 h8,43,,,,,0.211,similar,,,used mill of the workshop,mill cell,5,1
+M20G,10,bushes,"Bush 6x10x10, cut to 8",2,bought,,bush 6x10x10,,JLCMC,POM bush 6x10x10,"sliding bush of POM, 6 inside, 10 outside, 10 long, cut to 8 here",https://jlcmc.com,0.1337,exact,,,,,,
+M20F,1,motor,"Motor M20, finished and tested, with its drive board",1,our own motor,M20,,,,,,,17.55,similar,Motors/made/M20.pdf,1,,,,
+M20F,2,cheek,Right cheek of the label head,1,made,"steel S235, sheet 2 mm",S235 flat 50x2,44,,,,,0.090,similar,,,used mill of the workshop,mill cell,6,1
+M20F,3,motor_screws,Screws into the motor,3,bought,,DIN 912 M2x4,,any,DIN 912 M2x4,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.04,similar,,,,,,
+M20F,4,roller,Core of the roller,1,made,"steel C45, turned",C45 round 10,41,,,,,0.066,similar,,,bench lathe of the workshop,lathe cell,9,1
+M20F,5,tyre,Rubber of the roller,1,made,"polyurethane 70 Shore A, cast","polyurethane 70 Shore A, cast",,,,,,1.500,guess,,,by hand,by hand,0,12
+M36F,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
+M36F,2,wheel,Fan wheel,1,made,"PETG, printed",PETG,,,,,,0.332,similar,,,printer,printer,110,4
+M36F,3,wheel_nut,Nut in the hub,1,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
+M36F,4,wheel_screw,Set screw of the wheel,1,bought,,DIN 913 M3x6,,JLCMC,EDLR M3x6,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,exact,,,,,,
+M36C,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
+M36C,2,frame,Frame with the seat of the motor,1,made,"ASA, printed",ASA,,,,,,2.233,similar,,,printer,printer,420,4
+M36C,3,grille,Grille with the seat of the mat,1,made,"ASA, printed",ASA,,,,,,1.900,similar,,,printer,printer,300,3
+M36C,4,mat,Filter mat 116 x 116,1,bought,,filter mat G3,,RS PRO,827-9510,"polyester mat, class G3, 10 thick, cut from a roll of 1 x 2 m",https://ph.rs-online.com/web/p/products/8279510,0.55,similar,,,,,,
+M36C,5,door_screws,Screws through the door,4,bought,,DIN 912 M4x12,,any,DIN 912 M4x12,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36C,6,door_nuts,Nut in the frame,4,bought,,nut M4,,any,DIN 934 M4,"hexagon nut ISO 4032, 7 across flats, 3.2 high, zinc",,0.01,guess,,,,,,
+M36C,7,wheel,Fan wheel,1,made,"PETG, printed",PETG,,,,,,0.332,similar,,,printer,printer,110,4
+M36C,8,wheel_nut,Nut in the hub,1,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
+M36C,9,wheel_screw,Set screw of the wheel,1,bought,,DIN 913 M3x6,,JLCMC,EDLR M3x6,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,exact,,,,,,
+M36C,10,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x8,,any,DIN 965 M3x8,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36B,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
+M36B,2,frame,Housing 60 x 60 x 64,1,made,"ASA, printed",ASA,,,,,,1.123,similar,,,printer,printer,210,3
+M36B,3,grille,Grille over the mat,1,made,"ASA, printed",ASA,,,,,,0.107,similar,,,printer,printer,35,1
+M36B,4,mat,"Filter mat 56 x 56, pressed to 8",1,bought,,filter mat G3,,RS PRO,827-9510,"polyester mat, class G3, 10 thick, cut from a roll of 1 x 2 m",https://ph.rs-online.com/web/p/products/8279510,0.55,similar,,,,,,
+M36B,5,wheel,Fan wheel,1,made,"PETG, printed",PETG,,,,,,0.133,similar,,,printer,printer,45,4
+M36B,6,wheel_nut,Nut in the hub,1,bought,,nut M3,,any,DIN 934 M3,"hexagon nut ISO 4032, 5.5 across flats, 2.4 high, zinc",,0.01,guess,,,,,,
+M36B,7,wheel_screw,Set screw of the wheel,1,bought,,DIN 913 M3x6,,JLCMC,EDLR M3x6,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,exact,,,,,,
+M36B,8,motor_screws,Screws into the motor,4,bought,,DIN 965 M3x8,,any,DIN 965 M3x8,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36H,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
+M36H,2,stand,Stand of the motor,1,made,"steel S235, sheet 1.5 mm",S235 flat 80x1.5,217,,,,,0.531,similar,,,used mill of the workshop,mill cell,14,5
+M36H,3,motor_screws,Screws into the motor,4,bought,,DIN 912 M3x5,,any,DIN 912 M3x5,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M36H,4,sleeve,Sleeve with cooling fins,1,made,EN AW-6082-T6,EN AW-6082-T6 round 45,34,,,,,0.759,similar,,,bench lathe of the workshop,lathe cell,16,1.5
+M36H,5,sleeve_screws,Set screw of the sleeve,4,bought,,DIN 913 M3x4,,JLCMC,EDLR M3x4,"set screw ISO 4026, hexagon socket, flat end, 45H",https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,0.0068,similar,,,,,,
+M36H,6,hot_shaft,Shaft in the hot air,1,made,"1.4305, turned and ground",1.4305 round 6 h8,68.8,,,,,0.338,similar,,,bench lathe of the workshop,lathe cell,6,0.5
+M36H,7,plate,Plate in the roof,1,made,"1.4301, sheet 1.5 mm",1.4301 flat 90x1.6,112,,,,,1.147,guess,,,used mill of the workshop,mill cell,5,1
+M36H,8,wheel,Wheel in the hot air,1,made,"1.4301, sheet 0.8 mm",1.4301 flat 80x0.8,84,,,,,0.382,guess,,,used mill of the workshop,mill cell,4,8
+M36H,9,wheel_nuts,"Nut below the wheel, and one more to lock it",2,bought,,nut M4 A2,,any,DIN 934 M4 A2,"hexagon nut ISO 4032, 7 across flats, 3.2 high, stainless A2",,0.03,guess,,,,,,
+M36H,10,roof_screws,Screws through the roof,4,bought,,screw M4x40 A2 with nut,,any,DIN 912 M4x40 A2 + DIN 934 M4 A2,"cap screw ISO 4762 and nut, stainless A2, for hot air",,0.12,guess,,,,,,

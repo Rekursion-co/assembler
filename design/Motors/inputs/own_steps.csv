@@ -36,21 +36,21 @@ A15 A15L,90,hand,"Nut and rod together, grease, onto the screw from the front",g
 A15 A15L,100,hand,"Stator, rear bearing, rear cap, four tie rods",tie rods M1.6,0.06 Nm crosswise,"{gap15} of air at the magnets: shaft free all round",5
 A15 A15L,110,hand,"Magnet of the sensor, drive board, cable, cover",,nobody has drawn the board: this step waits for it,"place in 4 to 20 mA, place back 0 to 3.3 V",6
 A15 A15L,120,hand,"Run it in and test it: push with {push} N, full way, 50 times",scale or weight,0.25 for the place,"current below 1.7 A, stands still against {push} N without current",4
-M60 M60B M60F M36 M20 M20A,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,{sheets} sheets each,"P12: teeth within 0.02, burr below 0.03",0
-M60 M60B M60F M36 M20 M20A,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height {stack} +0.1/-0.2,0
-M60 M60B M60F M36 M20 M20A,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
-M60 M60B M60F M36 M20 M20A,40,hand,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock,3
-M60 M60B M60F M36 M20 M20A,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge {bore} +0.015/0,0
-M60 M60B M60F M36 M20 M20A,60,cell: wind,"Wind the coils, {turns} turns each",wire {wire} with the brake of the cell at {pull} N,three phases in star,"{ohm} ohm for a phase within 8 %",0
-M60 M60B M60F M36 M20 M20A,70,hand,"Glue the block magnets on the core, {row} in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø{over},8
-M60 M60B M60F M36 M20 M20A,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
-M60 M60B M60F M36 M20 M20A,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws {torque} Nm crosswise","{gap15} of air at the magnets, shaft free",10
+M60 M60B M60F M36 M20,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,{sheets} sheets each,"P12: teeth within 0.02, burr below 0.03",0
+M60 M60B M60F M36 M20,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height {stack} +0.1/-0.2,0
+M60 M60B M60F M36 M20,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
+M60 M60B M60F M36 M20,40,hand,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock,3
+M60 M60B M60F M36 M20,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge {bore} +0.015/0,0
+M60 M60B M60F M36 M20,60,cell: wind,"Wind the coils, {turns} turns each",wire {wire} with the brake of the cell at {pull} N,three phases in star,"{ohm} ohm for a phase within 8 %",0
+M60 M60B M60F M36 M20,70,hand,"Glue the block magnets on the core, {row} in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø{over},8
+M60 M60B M60F M36 M20,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
+M60 M60B M60F M36 M20,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws {torque} Nm crosswise","{gap15} of air at the magnets, shaft free",10
 M60B,100,hand,"Brake: counter plate, hub, disc, sleeves, armature, springs, magnet body",screws M{brake_M} x {brake_screw},{brake_torque} Nm,"gap {gap} within 0.03, holds {need} Nm",15
 M60 M60B M60F,110,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip {air} over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
 M60 M60B M60F,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
 M60 M60B M60F,114,hand,Cover on,screws M2 or silicone,,shaft turns freely,1
-M36 M20 M20A,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
-M60 M60B M60F M36 M20 M20A,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,{test} s,at least 80 % of the calculated torque,1
+M36 M20,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
+M60 M60B M60F M36 M20,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,{test} s,at least 80 % of the calculated torque,1
 M60S,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,{sheets} sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60S,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height {stack} +0.1/-0.2,0
 M60S,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
@@ -61,15 +61,15 @@ M60S,70,hand,Cast the winding heads,"filled epoxy, printed mould",as its data sh
 M36P M36A,10,hand,Look at the finished motor: it has passed its test,papers of the M36,shaft turns freely,no play that can be felt,1
 M36P M36A,20,hand,"Inserts into the case, nuts into their slots",soldering iron 240 °C,flush +0/-0.2,a screw M4 goes in by hand,3
 M36P M36A,30,hand,"Case on the motor, clamp ring in, four countersunk screws",thread lock 243,0.6 Nm crosswise,the shaft stands in the middle of the collar,2
-M36P M36A,40,hand,"Bearing into the rod, then the eccentric with its pin into the bearing","arbor press, compound 638 on the pin only",200 N at most,the bearing turns freely after 24 hours,3
+M36P M36A,40,hand,"Bearing into the rod. The eccentric stays out of it: it does not go through the case together with the rod",arbor press,200 N at most,the bearing turns freely,3
 M36P M36A,50,hand,"Lower disc, diaphragm, upper disc onto the rod outside of the case","thread lock 243, key with two pins","1.2 Nm, hold the rod",the four holes of the diaphragm look the same way as the case,3
-M36P M36A,60,hand,"Rod into the case from above, eccentric on the shaft, two set screws through the hole below",thread lock 243,"0.9 Nm, one of them on the flat side if there is one","0.3 of air between eccentric and ring, turns by hand",3
+M36P M36A,60,hand,"Rod into the case from above. Then the eccentric from the open side: its pin into the bearing and its bore on the shaft, two set screws through the hole below","compound 638 on the pin only, thread lock 243 on the screws","0.9 Nm, one of them on the flat side if there is one","0.3 of air between eccentric and ring, turns by hand",3
 M36P M36A,70,hand,"Valve plate, valve sheet, cover, washers, four long screws. The tongues lie the same way as on the sheet",key 2.5,0.6 Nm crosswise in two rounds,turn it by hand: air leaves at OUT only,4
 M36P M36A,80,hand,"Lid with a thin bead of silicone, fittings with their seals","silicone, key 13",2 Nm at most in the plastic,no gap,2
 M36P,90,hand,"Foot with four rubber washers below the case, small plate with its screw",key 3,0.8 Nm,it hangs on a piece of rail and does not turn,2
 M36A,90,hand,Four rubber washers and the soft hose of 300 mm with its clip at OUT,pliers,,the hose cannot be pulled off with 50 N,1
-M36P,100,hand,"Test: 2 minutes free, then against a gauge with the inlet shut, then with a leak of 2 L/min","vacuum gauge, flow meter","3,900 rpm","75 kPa below the air of the room in 30 s with 0.3 L, 58 kPa at 1.9 L/min, less than 1.5 A",6
-M36A,100,hand,"Test with water for the mill and lathe cell, with air for the gauge cell. Then shut the outlet for 5 s","bucket and watch, gauge 0 to 4 bar","1,700 rpm in water, 3,600 rpm in air","water 1.3 L/min, air 1.5 bar into 1 L in 60 s. Shut: the board stops the motor and tries again",6
+M36P,100,hand,"Test: 2 minutes free, then against a gauge with the inlet shut, then with a leak of 2 L/min","vacuum gauge, flow meter","4,400 rpm","75 kPa below the air of the room in 30 s with 0.3 L, 58 kPa at 1.9 L/min, less than 1.5 A",6
+M36A,100,hand,"Test with water for the mill and lathe cell, with air for the gauge cell. Then shut the outlet for 5 s","bucket and watch, gauge 0 to 4 bar","1,400 rpm in water, 3,600 rpm in air","water 1.3 L/min, air 1.5 bar into 1 L in 60 s. Shut: the board stops the motor and tries again",6
 A15G,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,{sheets} sheets each,"P12: teeth within 0.02, burr below 0.03",0
 A15G,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height {stack} +0.1/-0.2,0
 A15G,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0

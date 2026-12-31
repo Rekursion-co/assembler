@@ -100,8 +100,8 @@ fn against_others(d: &Design) -> Vec<Finding> {
 }
 
 fn name(kind: &str) -> &str {
-    // letters behind the size name a version with brake, gear, pump or fan
-    kind.trim_end_matches(['B', 'G', 'F']).trim_end_matches(['P']).trim_end_matches('A')
+    // letters behind the size name a version with brake, gear, pump or fan, C and H are fans of a cabinet and of an oven
+    kind.trim_end_matches(['B', 'G', 'F', 'C', 'H']).trim_end_matches(['P']).trim_end_matches('A')
 }
 
 /// The motor behind a name of replaces.csv: M42B is an M42 with a brake, A15 has an M15.

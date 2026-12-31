@@ -205,3 +205,72 @@ M60S,40,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug g
 M60S,50,cell: wind,"Wind the coils, 30 turns each",wire 0.8 with the brake of the cell at 16.2 N,three phases in star,0.007 ohm for a phase within 8 %,0
 M60S,60,hand,"Glue the block magnets on the core, 2 in a row, then wind the band of glass fibre","epoxy, 20 N of pull",24 hours,"outside at most Ø28.31. P19: 28,800 rpm in the closed steel box before use",25
 M60S,70,hand,Cast the winding heads,"filled epoxy, printed mould",as its data sheet says,no bubble over 1 mm,20
+M20A,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,44 sheets each,"P12: teeth within 0.02, burr below 0.03",0
+M20A,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 16 +0.1/-0.2,0
+M20A,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
+M20A,40,hand,Scrape the epoxy off both rims where the caps sit,scraper,bare steel,a straight edge does not rock,3
+M20A,50,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 11.2 +0.015/0,0
+M20A,60,cell: wind,"Wind the coils, 40 turns each",wire 0.17 with the brake of the cell at 1.4 N,three phases in star,3.684 ohm for a phase within 8 %,0
+M20A,70,hand,"Glue the block magnets on the core, 1 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, then 24 hours",outside at most Ø10.48,8
+M20A,80,hand,Glue the core on the shaft,retaining compound 638 with activator,24 hours,run-out 0.02,3
+M20A,90,hand,"Bearings, caps, wave washer, four screws beside the stack","arbor press, mandrel for the first cap","500 N at most, screws 0.25 Nm crosswise","0.41 of air at the magnets, shaft free",10
+M20A,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
+M20A,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,90 s,at least 80 % of the calculated torque,1
+M36P,10,hand,Look at the finished motor: it has passed its test,papers of the M36,shaft turns freely,no play that can be felt,1
+M36P,20,hand,"Inserts into the case, nuts into their slots",soldering iron 240 °C,flush +0/-0.2,a screw M4 goes in by hand,3
+M36P,30,hand,"Case on the motor, clamp ring in, four countersunk screws",thread lock 243,0.6 Nm crosswise,the shaft stands in the middle of the collar,2
+M36P,40,hand,"Bearing into the rod, then the eccentric with its pin into the bearing","arbor press, compound 638 on the pin only",200 N at most,the bearing turns freely after 24 hours,3
+M36P,50,hand,"Lower disc, diaphragm, upper disc onto the rod outside of the case","thread lock 243, key with two pins","1.2 Nm, hold the rod",the four holes of the diaphragm look the same way as the case,3
+M36P,60,hand,"Rod into the case from above, eccentric on the shaft, two set screws through the hole below",thread lock 243,"0.9 Nm, one of them on the flat side if there is one","0.3 of air between eccentric and ring, turns by hand",3
+M36P,70,hand,"Valve plate, valve sheet, cover, washers, four long screws. The tongues lie the same way as on the sheet",key 2.5,0.6 Nm crosswise in two rounds,turn it by hand: air leaves at OUT only,4
+M36P,80,hand,"Lid with a thin bead of silicone, fittings with their seals","silicone, key 13",2 Nm at most in the plastic,no gap,2
+M36P,90,hand,"Foot with four rubber washers below the case, small plate with its screw",key 3,0.8 Nm,it hangs on a piece of rail and does not turn,2
+M36P,100,hand,"Test: 2 minutes free, then against a gauge with the inlet shut, then with a leak of 2 L/min","vacuum gauge, flow meter","3,900 rpm","75 kPa below the air of the room in 30 s with 0.3 L, 58 kPa at 1.9 L/min, less than 1.5 A",6
+M36A,10,hand,Look at the finished motor: it has passed its test,papers of the M36,shaft turns freely,no play that can be felt,1
+M36A,20,hand,"Inserts into the case, nuts into their slots",soldering iron 240 °C,flush +0/-0.2,a screw M4 goes in by hand,3
+M36A,30,hand,"Case on the motor, clamp ring in, four countersunk screws",thread lock 243,0.6 Nm crosswise,the shaft stands in the middle of the collar,2
+M36A,40,hand,"Bearing into the rod, then the eccentric with its pin into the bearing","arbor press, compound 638 on the pin only",200 N at most,the bearing turns freely after 24 hours,3
+M36A,50,hand,"Lower disc, diaphragm, upper disc onto the rod outside of the case","thread lock 243, key with two pins","1.2 Nm, hold the rod",the four holes of the diaphragm look the same way as the case,3
+M36A,60,hand,"Rod into the case from above, eccentric on the shaft, two set screws through the hole below",thread lock 243,"0.9 Nm, one of them on the flat side if there is one","0.3 of air between eccentric and ring, turns by hand",3
+M36A,70,hand,"Valve plate, valve sheet, cover, washers, four long screws. The tongues lie the same way as on the sheet",key 2.5,0.6 Nm crosswise in two rounds,turn it by hand: air leaves at OUT only,4
+M36A,80,hand,"Lid with a thin bead of silicone, fittings with their seals","silicone, key 13",2 Nm at most in the plastic,no gap,2
+M36A,90,hand,Four rubber washers and the soft hose of 300 mm with its clip at OUT,pliers,,the hose cannot be pulled off with 50 N,1
+M36A,100,hand,"Test with water for the mill and lathe cell, with air for the gauge cell. Then shut the outlet for 5 s","bucket and watch, gauge 0 to 4 bar","1,700 rpm in water, 3,600 rpm in air","water 1.3 L/min, air 1.5 bar into 1 L in 60 s. Shut: the board stops the motor and tries again",6
+A15G,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,69 sheets each,"P12: teeth within 0.02, burr below 0.03",0
+A15G,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height 25 +0.1/-0.2,0
+A15G,30,cell: coat,"Dip, then cure",epoxy powder for motors,"6 s, then 30 minutes over 165 °C",500 V holds,0
+A15G,40,cell: grind,Grind the bore,wheel of this motor,0.05 on the radius,plug gauge 8 +0.015/0,0
+A15G,50,cell: wind,"Wind six coils, 14 turns each",wire 0.2 with the brake of the cell at 1.4 N,three phases in star,0.902 ohm for a phase within 8 %,0
+A15G,60,hand,"Glue the block magnets on the core, 3 in a row, neighbours with the other pole outside","epoxy DP420, a printed frame","2 hours in the frame, keep below 60 °C","outside at most Ø7.35, no magnet stands up",8
+A15G,70,hand,Glue the core on the screw,retaining compound 638 with activator,24 hours at 20 °C,run-out 0.03,2
+A15G,80,hand,Bearing 693ZZ on the screw and into the body,"arbor press, sleeves","200 N at most, compound 638 under the inner ring",screw turns freely,2
+A15G,90,hand,"Pins into both jaws, wedge between them, all three from below into the body: turn the screw until the wedge has taken it",grease NLGI 2,the slots of the wedge on the pins of both jaws,"both jaws move the same way, within 0.1",4
+A15G,100,hand,"Two guide pins through body and jaws, a drop of 638 at their ends only",light hammer,flush,jaws slide without jamming when the screw is turned by hand,3
+A15G,110,hand,"Stator, rear bearing, rear cap, four tie rods",tie rods M1.6,0.06 Nm crosswise,0.38 of air at the magnets: shaft free all round,5
+A15G,120,hand,"Magnet of the sensor, drive board, cable, cover",board of the A15 with the program for the gripper,,it closes and opens on command and says when it holds,6
+A15G,130,hand,"Fingers on the jaws, two countersunk screws each",thread lock 243,0.6 Nm,"faces parallel within 0.1, they meet over their whole length",3
+A15G,140,hand,"Test: open and close 50 times, then hold a wire of 1.2 mm and pull at it, then cut the 24 V",spring balance,8 N at each finger,"the wire holds 6 N, before and after the 24 V are cut",4
+M20G,10,hand,Look at the finished motor: it has passed its test,papers of the M20,shaft turns freely,no play that can be felt,1
+M20G,20,hand,"Bearing on the worm, worm into the case from the side of the motor",sleeve,"push, no hammer",the ring lies on the floor of its seat,1
+M20G,30,hand,"Motor on the case, the spigot of the worm glued into its hollow shaft, two screws",retaining compound 638 with activator,"0.25 Nm, turn the shaft while the screws are tightened",it turns freely after 24 hours,3
+M20G,40,hand,"Cut both bushes to 8, press them into case and lid",vice,flush,the shaft slides through both,2
+M20G,50,hand,"Wheel on its shaft, both into the case, grease on the teeth, lid, three screws","grease for plastic, NLGI 2",1.0 Nm,the shaft can be moved 0.1 to 0.3 along itself,3
+M20G,60,hand,"Run it in for 10 minutes each way, then hang 1.7 kg on a drum of 12 mm","scale, drum","0.1 Nm, 60 rpm","it lifts, and it stands still for 10 minutes without current",5
+M20F,10,hand,Look at the finished motor: it has passed its test,papers of the M20,shaft turns freely,,1
+M20F,20,hand,"Cheek on the motor, three screws from the side of the roller",thread lock 243,0.25 Nm,the two countersunk screws M3 of the cheek lie flush below the motor: put them in first,2
+M20F,30,hand,"Core with its rubber glued on the shaft, 2.5 from the cheek",retaining compound 638 with activator,24 hours,rubber runs true within 0.05,2
+M20F,40,hand,Put it into the label head and pull a strip of labels with a spring balance,spring balance,2 N,"the motor pulls 2 N, the strip does not slip",3
+M36F,10,hand,"Nut into the hub, wheel on the shaft, set screw",key 1.5,0.5 Nm,the wheel runs true within 0.5,2
+M36F,20,hand,"Balance the wheel, then run it for 5 minutes behind a cover",two edges,"5,000 rpm",no shaking that can be felt,3
+M36C,10,hand,"Motor on the arms of the frame, four countersunk screws",thread lock 243,0.6 Nm,flat,2
+M36C,20,hand,"Nut into the hub, wheel on the shaft, set screw",key 1.5,0.5 Nm,1 of air all round,2
+M36C,30,hand,"Balance the wheel, then run it for 5 minutes",two edges,"4,500 rpm",no shaking that can be felt,3
+M36C,40,hand,"Mat into the grille, grille outside and frame inside of the door, four screws",key 3,0.8 Nm,a strip of paper at each slat is drawn in,4
+M36B,10,hand,"Motor into the housing from above, four countersunk screws from the side of the wheel",thread lock 243,0.6 Nm,flat,2
+M36B,20,hand,"Nut into the hub, wheel on the shaft, set screw",key 1.5,0.5 Nm,0.5 of air all round,2
+M36B,30,hand,"Mat and grille, then run it for 5 minutes. It blows away from the motor",a drop of silicone,"7,500 rpm",no shaking that can be felt,3
+M36H,10,hand,"Motor on its stand, four screws",thread lock 243,0.8 Nm,flat,2
+M36H,20,hand,"Hot shaft into the sleeve, sleeve on the shaft of the motor, four set screws",no thread lock below: it gets hot,0.9 Nm,the end of the shaft runs true within 0.15,3
+M36H,30,cell or hand,"Stand, seal of ceramic fibre and plate on the roof of the oven, four screws","screws M4, stainless",1.0 Nm,the shaft stands in the middle of its hole of 8,5
+M36H,40,hand,"Wheel from inside on the thread, two nuts against each other",spanner 7,1.5 Nm,the wheel runs true within 0.5 and turns freely,3
+M36H,50,hand,"Oven at 257 °C for 30 minutes, then feel for the heat at the motor",thermometer on the front cap,"2,600 rpm",motor below 60 °C,5

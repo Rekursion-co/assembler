@@ -117,6 +117,12 @@ def volume(ops):
     return max(t, 300.0)
 
 
+def mine(k, r):
+    """A row of steps, glue or open points counts for this kind. An M20A is an M20 with a longer shaft: what is said of the M20 holds for it."""
+    K = r['kinds'].split()
+    return k in K or k == 'M20A' and 'M20' in K
+
+
 def kinds():
     B = ownparts.all_kinds()
     for M in B.values():
@@ -214,25 +220,26 @@ def tables(B, page):
                 r |= dict(first='motor cell', later='motor cell')
             T['parts'].append(r)
         for r in rd('Motors/inputs/own_steps.csv'):
-            if k in r['kinds'].split():
+            if mine(k, r):
                 r = {c: fill(v, w) for c, v in r.items() if c != 'kinds'}
                 r['with'] = r.pop('with')
                 T['steps'].append(dict(motor=k, no=r['no'], where=r['where'], work=r['work'], with_=r['with'], value=r['value'], check=r['check'], minutes=r['minutes']))  # fmt: skip
         for r in rd('Motors/inputs/own_open.csv'):
-            if k in r['kinds'].split():
+            if mine(k, r):
                 T['open'].append(dict(motor=k, **{c: fill(v, w) for c, v in r.items() if c != 'kinds'}))
         s, q = M.said, ownparts.FRONT.get(ownparts.core(k), {})
         d = ownparts.motor(k)['shaft']
         if not base(M):
             T['front'].append(dict(motor=k, pilot=q['pilot'][0] if q.get('pilot') else '', pilot_high=q['pilot'][1] if q.get('pilot') else '', holes={True: 'on the axes', False: 'square'}[bool(q.get('axes'))] if q else '', half_pitch=q.get('at', ''), thread=f"M{q['thread']}" if q else 'M4' if k.startswith('A15') else '', shaft=g(d) if q else '', shaft_out=q.get('shaft', ''), wide=q.get('wide', {'A': 15}.get(k[0], 59.6)), long=g(s['long']), long_in_the_table=g(s['table']), screw_in=g(screw_in(M)) if q else ''))  # fmt: skip
-        mach = sum(p['minutes'][0] * p['n'] for p in M.parts if p['how'] == 'make')
+        mach = sum(p['minutes'][0] * p['n'] for p in M.parts if p['how'] == 'make' and p['who'] != 'printer')
+        print_ = sum(p['minutes'][0] * p['n'] for p in M.parts if p['how'] == 'make' and p['who'] == 'printer')
         hand = sum(p['minutes'][1] * p['n'] for p in M.parts if p['how'] == 'make')
         put = sum(f(r['minutes']) for r in T['steps'] if r['motor'] == k)
         if base(M):  # the motor below it comes from the same hands
             u = next(r for r in T['work'] if r['motor'] == base(M))
-            mach, hand, put = mach + f(u['machine_min']), hand + f(u['hand_min_parts']), put + f(u['hand_min_assembly'])
+            mach, print_, hand, put = (a + f(u[c]) for a, c in ((mach, 'machine_min'), (print_, 'printer_min'), (hand, 'hand_min_parts'), (put, 'hand_min_assembly')))
         a, b, c = n_of[k]
-        T['work'].append(dict(motor=k, for_the_line=a, for_the_cells=b, bought_instead=c, machine_min=g(mach), hand_min_parts=g(hand), hand_min_assembly=g(put), machine_h=g((a + b) * mach / 60, 1), hand_h=g((a + b) * (hand + put) / 60, 1)))  # fmt: skip
+        T['work'].append(dict(motor=k, for_the_line=a, for_the_cells=b, bought_instead=c, machine_min=g(mach), printer_min=g(print_), hand_min_parts=g(hand), hand_min_assembly=g(put), machine_h=g((a + b) * mach / 60, 1), hand_h=g((a + b) * (hand + put) / 60, 1)))  # fmt: skip
         if hasattr(M, 'said_brake'):
             b = M.said_brake
             T['brakes'].append(dict(motor=k, holds_Nm=g(b['holds']), needs_Nm=g(b['need']), springs_N=b['push'], turns=b['turns'], wire=b['wire'], ohm=g(b['ohm'], 1), A=g(b['amps'], 3), W=g(b['watts'], 1), gap=b['gap'], pull_N=g(b['pull'][0.25, 1.0], 0), pull_hot_N=g(b['pull'][0.25, 1.35], 0), pull_worn_N=g(b['pull'][0.35, 1.0], 0), pull_worn_hot_N=g(b['pull'][0.35, 1.35], 0), note='Calculated. Hot: wire at 110 °C. Worn: gap 0.35. Below the force of the springs it does not open'))  # fmt: skip
@@ -258,7 +265,7 @@ def cost(B):
                 else stock_of(p)[3] if p['how'] == 'make' else 0
             )
             t['other' if base(M) else next((n for n, w in GROUPS.items() if p['key'] in w.split()), 'caps')] += p['n'] * usd
-        t['other'] += sum(f(r['usd']) / f(r['serves']) for r in glue if k in r['kinds'].split())
+        t['other'] += sum(f(r['usd']) / f(r['serves']) for r in glue if mine(k, r))
         if base(M):
             t.update({n: f(v) for n, v in next(r for r in out if r['motor'] == base(M)).items() if n not in ('motor', 'all')})
         out.append(dict(motor=k, **{n: f'{t[n]:.2f}' for n in ('bearings', 'magnets', 'shaft', 'caps', 'electronics', 'brake', 'other')}, all=f'{sum(t.values()):.2f}'))  # fmt: skip
@@ -298,7 +305,7 @@ def need(B, count, good):
                 r['parts'] += q
                 r['who'].append(f"{q} x {p['key'].replace('_', ' ')} {k}")
     for r in rd('Motors/inputs/own_glue.csv'):
-        n = sum(math.ceil(n * good - 1e-6) for k, n in count.items() if k in r['kinds'].split())
+        n = sum(math.ceil(n * good - 1e-6) for k, n in count.items() if mine(k, r))
         if n:
             glue.append(dict(r, pieces=math.ceil(n / f(r['serves'])), who=[f'{n} motors']))
     return buy, bars, glue
