@@ -1193,6 +1193,18 @@ pub fn list() -> Vec<Fault> {
         keep(|r| &r["made"] != "M57"),
         "maker.none_bought",
     );
+    plant(
+        "three actuators stay bought and nobody says why",
+        "Motors/inputs/still_bought.csv",
+        every(set("reason", "")),
+        "maker.none_bought",
+    );
+    plant(
+        "one actuator more stays bought than there are places",
+        "Motors/inputs/still_bought.csv",
+        every(more("pieces", 1.0)),
+        "maker.none_bought",
+    );
     let station = "Motors/inputs/stations.csv";
     plant(
         "the slides of the winding station keep their motors",
@@ -1247,7 +1259,8 @@ pub fn list() -> Vec<Fault> {
     plant(
         "the belt of the arm ends early",
         axes,
-        first(is("axis", "Runner X"), more("high", -200.0)),
+        // the hand does not go to the test station any more, so 266 mm of its way are spare
+        first(is("axis", "Runner X"), more("high", -300.0)),
         "motorcell.reach",
     );
     plant(

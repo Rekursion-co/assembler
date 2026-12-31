@@ -83,6 +83,7 @@ Mill,Post foot*,floor,holes,anchor,2,M8,,,,,"the rails stand upright within 0.1 
 *Mill,Chip bin slide,Chip bin strap,holes,rivet,2,,,,,,
 Mill,Cabinet door,Door tongue*,holes,rivet,2,,,,,,
 *Mill,Clip screws*,Tool disc,none,thread,,,,,,,
+Motors,Stacker rod fork,Stacker lever,none,thread,,,,,,,"the rod turns 8 mm into the fork, and the lift stands at 0 with the rod out by 1 mm"
 Motors,Cut deck,shelf,holes,shelf,5,M6,,,,,"flat within 0.1 over its length, shims under it if not"
 Motors,Press deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
 Motors,Coat deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"

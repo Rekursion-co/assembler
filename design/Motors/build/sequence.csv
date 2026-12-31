@@ -396,12 +396,12 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 395,bench,lay down,Stacker foot,"drawings.pdf, page 67",,,,,,,,,,,,0.0135,
 396,bench,mount,Stacker rod,"drawings.pdf, page 68",,Stacker foot,1 x M4x16,190,2.8,hex key 3,yes,long arm in the screw,,,the front,0.066,
 397,cell,mount the group,Stacker foot,"drawings.pdf, page 67",Stacker rod,Stacker slide rail,1 x M3x12,189,1,hex key 2.5,yes,long arm in the screw,,,above,0.0795,
-398,cell,mount,Stacker lever post,"drawings.pdf, page 70",,Stacker arm,2 x M3x16,196 197,1,hex key 2.5,yes,long arm in the screw,,,above,0.0226,
-399,bench,lay down,Stacker lever,"drawings.pdf, page 71",,,,,,,,,,,,0.0122,
-400,bench,mount,Stacker rod fork,"drawings.pdf, page 72",,Stacker lever,,,,,,,,"Stacker lever: turned 8 mm onto the thread M4 of the rod of the Stacker lift, and its roller runs in the slot of the lever",,0.0048,"no straight way in along x, y or z: Stacker lever in the way, turn or tilt it"
-401,bench,mount,Lever roller,bearing 693,,Stacker rod fork,1 x M3x10,199,1,hex key 2.5,yes,long arm in the screw,,,,0.0008,"no straight way in along x, y or z: Stacker lever in the way, turn or tilt it"
+398,cell,mount,Stacker lever post,"drawings.pdf, page 70",,Stacker arm,2 x M3x16,196 197,1,hex key 2.5,yes,long arm in the screw,,,above,0.0188,
+399,bench,lay down,Stacker rod fork,"drawings.pdf, page 72",,,,,,,,,,,,0.0162,
+400,bench,mount,Stacker lever,"drawings.pdf, page 71",,Stacker rod fork,,,,,,,,Stacker lever: turned 8 mm onto the thread M4 of its rod. The roller of the fork runs in the slot of the lever,,0.0122,"no straight way in along x, y or z: Stacker rod fork in the way, turn or tilt it"
+401,bench,mount,Lever roller,bearing 693,,Stacker rod fork,1 x M3x10,199,1.2,hex key 2.5,yes,long arm in the screw,,,,0.0008,"no straight way in along x, y or z: Stacker lever in the way, turn or tilt it"
 402,bench,press in,Lever bearing,bearing 693,,Stacker lever,,,,,,,,Stacker lever: pressed into the lever,the right,0.0008,
-403,cell,mount the group,Stacker lever,"drawings.pdf, page 71",Lever bearing + Stacker rod fork + Lever roller,Stacker lever post,1 x M3x16,198,1,hex key 2.5,yes,long arm in the screw,,,the right,0.0186,
+403,cell,mount the group,Stacker rod fork,"drawings.pdf, page 72",Stacker lever + Lever bearing + Lever roller,Stacker lever post,1 x M3x16,198,1,hex key 2.5,yes,long arm in the screw,,,the right,0.03,
 404,cell,mount,Join Z rail bar 2,"drawings.pdf, page 146",,Join Z base plate,5 x M4x20,703 705 707 709 711,2.4,hex key 3,yes,long arm in the screw,,,the right,0.233,
 405,cell,mount,Join Z rail bar,"drawings.pdf, page 146",,Join Z base plate,5 x M4x20,685 687 689 691 693,2.4,hex key 3,yes,long arm in the screw,,,the left,0.233,
 406,cell,mount,Join Z rail 2,rail MGN12,,Join Z rail bar 2,5 x M3x10,702 704 706 708 710,1,hex key 2.5,yes,"short arm in the screw, long arm in the screw",,,the right,0.194,

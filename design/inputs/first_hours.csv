@@ -32,6 +32,7 @@ print_g_h,20,g/h,"assumption: one printer with a nozzle of 0.4 mm, day and night
 board_min,10,min,assumption: look at one board and test it on the bench before it goes in
 bench_n22_h,24,h,assumption: build the calibrating bench N22 and compare it with its references
 frame_again_h,2,h,"assumption: look at level, anchors and guard once more on the first day of the clock"
+motor_h,8,h,"decision: the motor cell runs so many hours a day, and only with somebody beside it. 8 = one late shift, 16 = a late and a night shift with one person in each"
 cells_rest,1.5,times,"a cell that makes motors or screws stands still for the 8 of 24 hours in which people work inside the same guard: 24 / 16"
 runs,40,runs,as many as in design/src/all_cells.py
 trial_people,1,people,"assumption: one of the assemblers makes the trials P12 to P35. The two others are busy with T1 to T20"

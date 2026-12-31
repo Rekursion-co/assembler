@@ -82,7 +82,7 @@ Laser fibre,Collimator,plug of the maker
 Stacker hub,Stacker motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Stacker slide rail,Stacker slide block,slides in the block
 Lever bearing,Stacker lever,pressed into the lever
-Stacker rod fork,Stacker lever,"turned 8 mm onto the thread M4 of the rod of the Stacker lift, and its roller runs in the slot of the lever"
+Stacker rod fork,Stacker lever,turned 8 mm onto the thread M4 of its rod. The roller of the fork runs in the slot of the lever
 Rivets,Back wall,closed in its holes
 Back wall,West wall,5 blind rivets 3.2 x 6
 Rivets 2,Back wall,closed in its holes
@@ -254,6 +254,9 @@ Wire pulley pin,Wire pulley holder,"pressed into both cheeks, Ø3 N7/m6"
 Wire pulley,Wire pulley holder,"its ball bearing turns on the pin with a little play, Ø3 G7/m6"
 Wire pulley 2,Wire pulley post,"turns on the shank of its M3, which has thread lock"
 Wire eye 4,Wire pulley post,glued into its hole
+Lever bearing 2,Cutter lever,pressed into the lever
+Cutter pad,Cutter blade,glued on the blade and against its wall
+Cutter rod fork,Cutter drive,turned 8 mm onto the thread M4 of its rod. Its roller runs in the slot of the lever
 Join deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Join Z coupling,Join Z motor,clamped on the shaft
 Join Z bearing,Join Z bearing block,pressed in

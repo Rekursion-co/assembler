@@ -394,15 +394,15 @@ Motors,wind,,wind,needle over the bore,,,,before,dial,Wire brake,{pull_N},,,,
 Motors,wind,,wind,down through the slot,,,,before,guard,Wire sensor,1,,,,
 Motors,wind,,wind,needle over the slot,,,,before,guard,Wire load cell,,pull_N*0.6,pull_N*1.6,2*pull_s,
 Motors,wind,,wind,needle over the slot,,,,before,trim,Wire brake,Wire load cell/Wire sensor,pull_N,,,"The brake of the wire and its load cell do not agree: hang 1 kg on the wire and look what the page shows, then look at the brake. This stator is scrap"
+Motors,wind,,wind,cutter lets the end go,,,,after,dial,Cutter drive place out,0,,,,
+Motors,wind,,wind,cutter lets the end go,,,,after,within,Cutter drive place,,-1,2,,The wire cutter does not go back: look for a jam
 Motors,wind,,wind,needle back over the bore,,,,before,free,Wire sensor,,,,,
 Motors,wind,,wind,needle back over the bore,,,,before,free,Wire load cell,,,,,
 Motors,wind,,wind,needle back over the bore,,,,before,free,Wire brake,,,,,
-Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,25,,,,
-Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,23,27,,
-Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,0,,,,
-Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,-1,2,,The wire cutter does not go back: look for a jam
-Motors,wind,,wind,needle up,,,,after,dial,Wire brake,0,,,,
-Motors,wind,,wind,needle up,,,,after,within,Wire load cell,,-0.5,1.5,,"The wire is still pulled although the brake is off: the brake sticks, or the arm of the load cell is not free"
+Motors,wind,,wind,down to the blade,,,,after,dial,Cutter drive place out,25,,,,
+Motors,wind,,wind,down to the blade,,,,after,within,Cutter drive place,,23,27,,
+Motors,wind,,wind,down to the blade,,,,after,dial,Wire brake,0,,,,
+Motors,wind,,wind,down to the blade,,,,after,within,Wire load cell,,-0.5,1.5,,"The wire is still pulled although the brake is off: the brake sticks, or the arm of the load cell is not free"
 Motors,join,,start,,,,,,prove,Join spring switch,0,,,,
 Motors,join,,start,,,,,,guard,Join spring switch,0,,,,
 Motors,join,,join,rotor stands in the stator,make,,,before,person,,,,,,"Put a rotor of {motor} with shaft and bearings into the stator on the joining table, and the second cap on it. Take the ground rotor out of the grinder if one stands there: it gets its shaft next. Then shut the cell"
@@ -453,7 +453,7 @@ Motors,hand,,coat,down,,,powder,after,wait,the powder sticks,dip_s,,,,
 Motors,hand,,coat,down,,,powder,after,off,Air dryer and valves powder air,,,,,
 Motors,hand,,port,hand waits,,,new_kind,before,person,,,,,,"Put the needle, the needle bar, the grinding wheels, the carriers and the sheet strip for {motor} into the stations, and its rings out of the change box on the tables of grinder and joiner, then shut the cell"
 Motors,hand,,port,hand waits,,,,before,coil,Strip sensor,sheet,sheet*0.915,sheet*1.085,,"Measure the sheet of the coil that is in now with a micrometer at three places, type the middle value, and write it on the coil"
-Motors,hand,,port,lift,,,port_full,before,ask,,,,,,Take the last stator out of the port
+Motors,hand,,port,lift,,,port_full,before,ask,,,,,,Take the stator or the rotor out of the port
 Motors,hand,,port,caps come from the port,make,,,before,ask,,,,,,"Take the pressed rotor out of the port, it is hot, and lay the front cap for {motor} on the rest"
 Motors,hand,,port,port is empty for the stator,gone,,,before,ask,,,,,,"Take the pressed rotor out of the port, it is hot"
 Motors,hand,,port,down,,,,before,prove,Cell may run,1,,,,

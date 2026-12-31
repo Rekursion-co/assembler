@@ -820,7 +820,7 @@ def stacker_lever(c, bar, foot, px, ym):
     a = c.buy('Stacker lift', 'Stacker', box(x - 7.5, x + 7.5, 264.5, 346.5, 1100, 1118), 'A15')
     for y_ in (320, 338):
         c.screw('M3', 10, (x, y_, 1090), (0, 0, 1), [pad, a], sink=3)
-    post = c.add('Stacker lever post', 'Stacker', [box(px, px + 11.5, y - 8, y + 8, 1090, 1135), rod('x', y, z, 2.6, px + 11.5, px + 16)], 'mill', AL)  # fmt: skip
+    post = c.add('Stacker lever post', 'Stacker', [box(px, px + 9.5, y - 8, y + 8, 1090, 1135), rod('x', y, z, 2.6, px + 9.5, px + 16)], 'mill', AL)  # fmt: skip
     for d in (-4.5, 4.5):
         c.screw('M3', 16, (px + 6, y + d, 1082), (0, 0, 1), [bar, post], sink=2)
     q = c.add(
@@ -828,17 +828,17 @@ def stacker_lever(c, bar, foot, px, ym):
         [box(px + 16.2, px + 19.8, y - 8, y + 72, z - 7, z + 7), box(px + 16.2, px + 19.8, y - 7, y + 7, z - 29, z)],
         'mill', AL,
         cut=[rod('x', y, z, 4, px + 15, px + 21), box(px + 15, px + 21, y + 52.5, y + 68.5, z - 4.02, z + 4.02), box(px + 15, px + 21, y - 4.02, y + 4.02, z - 26, z - 14.5)],
-        note='3.6 thick, so that it goes free between the cheeks of the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease',
+        note='3.6 thick, so that it goes free beside the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease',
     )  # fmt: skip
     b = c.buy('Lever bearing', 'Stacker lever', rod('x', y, z, 4, px + 16, px + 20), 'bearing 693')
     c.hold(b, q, 'pressed into the lever')
     c.screw('M3', 16, (px + 20, y, z), (-1, 0, 0), [b, post])
-    fork = c.add('Stacker rod fork', 'Stacker pull', box(px + 13, px + 23, pin - 20, pin + 5, 1102.5, 1112.5), 'mill', AL,
-                 cut=[box(px + 15.95, px + 20.05, pin - 11, pin + 6, 1102, 1113), rod('y', x, 1107.5, 1.65, pin - 21, pin - 11)],
+    fork = c.add('Stacker rod fork', 'Stacker pull', [box(px + 9.9, px + 23, pin - 20, pin - 11, 1102.5, 1112.5), box(px + 9.9, px + 15.95, pin - 11, pin + 5, 1102.5, 1112.5)], 'mill', 'C45',
+                 cut=rod('y', x, 1107.5, 1.65, pin - 21, pin - 10),
                  note='M4 for the rod of the actuator, 8 deep, thread lock 222')  # fmt: skip
-    c.hold(fork, q, 'turned 8 mm onto the thread M4 of the rod of the Stacker lift, and its roller runs in the slot of the lever')
+    c.hold(fork, q, 'turned 8 mm onto the thread M4 of its rod. The roller of the fork runs in the slot of the lever')
     roll = c.buy('Lever roller', 'Stacker pull', rod('x', pin, 1107.5, 4, px + 16, px + 20), 'bearing 693')
-    c.screw('M3', 10, (px + 23, pin, 1107.5), (-1, 0, 0), [fork, roll, fork])
+    c.screw('M3', 10, (px + 20, pin, 1107.5), (-1, 0, 0), [roll, fork])
     link = c.add('Stacker link', 'Stacker lift', [box(px + 10.4, px + 15, ym - 22, ym - 12, 1149, 1181.9), box(px + 12, px + 15, ym - 22, ym + 8, 1181.9, 1190), rod('x', ym - 17, top, 2.6, px + 15, px + 16)], 'mill', AL)  # fmt: skip
     for y_ in (ym - 9, ym + 4.5):
         c.screw('M3', 8, (px + 15, y_, 1186), (-1, 0, 0), [link, foot])
@@ -1540,21 +1540,7 @@ def wind(c):
     c.hold(g, stem, 'turns on the shank of its M3, which has thread lock')
     c.hold(eye(c, 'Wind tool', 'y', x - 11, 1296.5, Y - 27, 1), stem, 'glued into its hole')
     wire_way(c, x)
-    # cutter for the end of the wire
-    post = c.add('Cutter post', 'base', [box(x + 58, x + 76, Y - 9, Y + 9, DECK, 1010), box(x + 73, x + 81, Y - 9, 475, 996, 1028)], 'mill', AL)  # fmt: skip
-    c.screw('M5', 25, (x + 67, Y, FLOOR), (0, 0, 1), [d, post], sink=5)
-    a = c.buy('Cutter drive', 'base', box(x + 58, x + 73, 445 - 6, 445 + 76, 1010, 1028), 'A15')
-    for y in (450, 467):
-        c.screw('M3', 8, (x + 81, y, 1019), (-1, 0, 0), [post, a], sink=3)
-    kn = c.add(
-        'Wire cutter',
-        'base',
-        box(x + 58, x + 73, Y - 8, Y + 8, 1010, 1030),
-        'mill',
-        'C45',
-        note='holds and cuts the wire',
-    )
-    c.screw('M3', 25, (x + 62, Y, 1030), (0, 0, -1), [kn, post], sink=2)
+    wire_cutter(c, d, x)
 
 
 def eye(c, group, axis, a, b, face, way):
@@ -1566,6 +1552,47 @@ def eye(c, group, axis, a, b, face, way):
         [rod(axis, a, b, 3.5, *lie(-1.6, 0), 1), rod(axis, a, b, 2.5, *lie(-1.6, 2), 1)],
         'ceramic wire eye',
     )
+
+
+CUT_AT = 1127.0  # z of the plane in which the wire is cut, above the palm of the hand and below the needle
+CUT_ARMS = (10.0, 100 / 3)  # mm from the pivot to the thickest wire and to the rod: 10 to 3
+
+
+def wire_cutter(c, d, x):
+    """Cuts the end of the wire, and holds the end that comes from the needle until the first tooth of the next stator is wound.
+
+    The needle goes out over the edge of the stator and down until it stands 5 mm above the cut. The wire goes up to it through the open jaw. A copper wire of 0.8 mm needs 100 N,
+    and the small actuator gives 41. So it pushes the long end of a lever, like the one of the lift. The rod goes 25 mm, the lever turns by 37 degrees and its edge passes the edge of the fixed blade by 2 mm.
+    Then the wire above the cut lies between lever and pad. The screw of the actuator holds it there without current.
+    """
+    px, z = x + 56, CUT_AT
+    rx = px + CUT_ARMS[1]
+    bar = lambda x0, x1, v0, v1, z0, z1: box(x0, x1, Y + v0, Y + v1, z0, z1)
+    post = c.add('Cutter post', 'base', [bar(x + 68, x + 82, 2, 38, DECK, z - 4), bar(x + 68, x + 97, 22, 55, z - 18, z - 5.7)], 'mill', AL)  # fmt: skip
+    for v in (10, 30):
+        c.screw('M5', 25, (x + 75, Y + v, FLOOR), (0, 0, 1), [d, post], sink=5)
+    blade = c.add('Cutter blade', 'base', [bar(x + 39, x + 82, 1.5, 22, z - 4, z), bar(x + 50.5, x + 62, -6, 6, z - 6, z), bar(x + 39, x + 50, 10, 14, z, z + 3.5)], 'mill', 'C45',
+                  cut=rod('z', px, Y, 4.4, z - 0.3, z + 0.1, 2.6),
+                  note='the edge on the side of the lever is hardened to 58 HRC over 12 mm from its free end, then ground. The ring of 0.3 round the pivot lets the outer ring of the bearing go free')  # fmt: skip
+    for v in (7, 18):
+        c.screw('M4', 16, (x + 75, Y + v, z), (0, 0, -1), [blade, post])
+    lever = c.add('Cutter lever', 'base', [bar(px - 6, px + 8, -10, 7, z, z + 3.6), bar(x + 38, px - 6, -10, -3, z, z + 3.6), bar(px + 8, rx + 14, -7, 7, z, z + 3.6)], 'mill', 'C45',
+                  cut=[rod('z', px, Y, 4, z - 1, z + 5), bar(rx - 4.5, rx + 13, -4.02, 4.02, z - 1, z + 5)],
+                  note='the edge that looks to the fixed blade is hardened to 58 HRC, then ground. Its lower face slides on the blade. The bearing is pressed into Ø8 P7, the slot is 8.04 wide and smooth: a roller of 8 runs in it. Grease')  # fmt: skip
+    b = c.buy('Lever bearing', 'base', rod('z', px, Y, 4, z, z + 4), 'bearing 693')
+    c.hold(b, lever, 'pressed into the lever')
+    c.screw('M3', 10, (px, Y, z + 4), (0, 0, -1), [b, blade])
+    pad = c.buy('Cutter pad', 'base', [bar(x + 43.5, x + 50, 4, 10, z, z + 3.5), bar(x + 39, x + 43.5, 7, 10, z, z + 3.5)], 'rubber block NBR 11x6x3.5', note='its front is cut parallel to the closed lever')  # fmt: skip
+    c.hold(pad, blade, 'glued on the blade and against its wall')
+    a = c.buy('Cutter drive', 'base', bar(rx - 7.5, rx + 7.5, 20, 102, z - 5.7, z + 12.3), 'A15')
+    for v in (28.5, 46.5):
+        c.screw('M3', 10, (rx, Y + v, z - 18), (0, 0, 1), [post, a], sink=5.3)
+    fork = c.add('Cutter rod fork', 'base', [bar(rx - 3.5, rx + 5, 11.5, 20, z - 6.3, z + 6.8), bar(rx - 5, rx + 5, -5, 11.5, z - 6.3, z - 0.25)], 'mill', 'C45',
+                 cut=rod('y', rx, z + 1.8, 1.65, Y + 11, Y + 21),
+                 note='M4 for the rod of the actuator, 8 deep, thread lock 222')  # fmt: skip
+    c.hold(fork, a, 'turned 8 mm onto the thread M4 of its rod. Its roller runs in the slot of the lever')
+    roll = c.buy('Lever roller', 'base', rod('z', rx, Y, 4, z - 0.2, z + 3.8), 'bearing 693')
+    c.screw('M3', 10, (rx, Y, z + 3.8), (0, 0, -1), [roll, fork])
 
 
 # The force button F1 of electronics/F1, measured from the floor that its ring stands on: cap 3.05 high, button to 4.95, a board of 2 mm whose tail of 18 x 24 mm
@@ -2499,7 +2526,7 @@ def runner(c):
             note='teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. ' + ('The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, thread lock 222: set it so that the fingers are shut 0.1 before the rod is in' if i == 1 else 'Set it with the first one so that both fingers meet in the middle within 0.1'),
         )  # fmt: skip
         for y_ in (PIVOT - 7, PIVOT + 5):
-            c.screw('M3', 8, (tip + s * 47.5, y_, h - 27), (0, 0, 1), [rk, foot], sink=1)
+            c.screw('M3', 8, (tip + s * 46.5, y_, h - 27), (0, 0, 1), [rk, foot], sink=1)
         c.hold(pinion, rk, 'teeth in mesh')
         c.axis(
             f'Runner finger {i}',

@@ -882,11 +882,15 @@ def motors(q, unit, spec):
                     r[3]['cut/Cut feed'] = feed
                 out.append(r)
 
-        for k in range(len(T)):
-            lay(G[0], sum(T[:k]), p.get('feed_same') if k >= len(R) else None)  # a stator follows on a stator
+        rotor = (
+            p.get('only') == 'rotor'
+        )  # the first rotor of a kind is made alone, so that its glue sets while the cell makes other motors
+        for k in range(len(R) if rotor else len(T)):
+            if not rotor:
+                lay(G[0], sum(T[:k]), p.get('feed_same') if k >= len(R) else None)  # a stator follows on a stator
             if k < len(R):
                 lay(G[1 + R[k][0] % (len(G) - 1)], sum(t for _, t in R[:k]))
-        L = out + L[ends[-1] :]
+        L = out + [r for r in L[ends[-1] :] if not (rotor and r[5] == 'stator')]
     if unit == 'wind' and p.get('turns'):
         i = next(i for i, r in enumerate(L) if r[2] == 'down through the slot')
         e = next(i for i, r in enumerate(L) if r[2] == 'round the tooth above') + 1
@@ -897,7 +901,9 @@ def motors(q, unit, spec):
                 out.append([L[1][0], 'wind', 'to the next tooth', on(L[1])[3], '', '', '', unit])
             for _ in range(p['turns']):
                 out += [on(r) for r in L[i:e]]
-        L = out + L[e:]
+            if not tooth:  # the cutter has held the end of the wire until here
+                out.append(on(L[e]))
+        L = out + L[e + 1 :]
     if unit == 'grind':
         k = 'grind_bore' if any(r[2] == 'wheel in' for r in L) else 'grind_rotor'
         if k in p:  # a stroke every 8 s, the table turns on
@@ -959,6 +965,8 @@ def phases(q, name):
         c['at'].discard('hand')
         c['cooks'] = any(r[2] in ('hot plate down', 'cures', 'stator cools', 'wheel in') for r in L[c['a'] : c['b']])
         c['heats'] = any(r[1] == 'press' and r[4] == 'put' and r[5] == 'stator' for r in L[c['a'] : c['b']])
+        c['port'] = any(r[2] in CLEARS for r in L[c['a'] : c['b']])  # the hand waits at the port for a person
+        c['puts'] = any(r[1] == 'port' and r[4] == 'put' for r in L[c['a'] : c['b']])
         c['after'] = [
             k for k in range(i) if cut[k]['at'] & c['at'] or not k
         ]  # the first one waits for the tools of this motor
@@ -992,6 +1000,22 @@ def phases(q, name):
     )  # a finished stator waits in the port: the queue asks for it
     q['phases'][name] = cut
     return cut
+
+
+def parts_of(q, spec):
+    """The pieces of phases() that this job does: all of them, or with par['only'] = 'rotor' those that make the pressed rotor and bring it to the port."""
+    L = phases(q, spec['list'])
+    if spec.get('par', {}).get('only') != 'rotor':
+        return range(len(L))
+    known = q.setdefault('alone', {})
+    if spec['list'] in known:
+        return known[spec['list']]
+    rows, core = q['lists'][spec['list']], ('cups', 'rotor')
+    has = lambda c, act: any(r[4] == act and r[5] in core and r[1] != 'grind' for r in rows[c['a'] : c['b']])
+    first = next(i for i, c in enumerate(L) if c['unit'] == 'hand' and has(c, 'take'))
+    last = next(i for i, c in enumerate(L) if c['unit'] == 'hand' and 'port' in c['at'] and has(c, 'put'))
+    known[spec['list']] = {0, next(i for i, c in enumerate(L) if c['unit'] == 'cut'), *range(first, last + 1)}
+    return known[spec['list']]
 
 
 def rooms(q, unit, spec):

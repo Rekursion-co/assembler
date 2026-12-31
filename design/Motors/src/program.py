@@ -32,6 +32,7 @@ from cell import (
     STUB,
     TESTS,
     WALL,
+    CUT_AT,
     WIND,
     Y,
     frame,
@@ -289,8 +290,14 @@ class Program:
         self.do('round the tooth below', {'Wind C': half}, station=s)
         self.do('up through the next slot', {'Wind Z': high}, station=s)
         self.do('round the tooth above', {'Wind C': -half}, station=s)
+        self.do('cutter lets the end go', station=s)  # after the first tooth, jobs.py
         self.do('needle back over the bore', {'Wind X': 0}, station=s)
-        self.do('needle up', {'Wind Z': 0, 'Wind C': 0}, station=s)
+        # the wire goes from the last coil over the edge of the stator up to the needle, through the open jaw of the cutter
+        self.do('needle over the cutter', {'Wind Z': 42, 'Wind C': 0}, station=s)
+        self.do('wire into the cutter', {'Wind X': 40}, station=s)
+        self.do('down to the blade', {'Wind Z': 1182 - CUT_AT - 5.5}, station=s)
+        self.do('needle up', {'Wind Z': 0}, station=s)
+        self.do('needle home', {'Wind X': 0}, station=s)
 
     def join(self):
         s, floor = 'join', NEST + RISER + 9

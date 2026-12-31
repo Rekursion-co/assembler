@@ -2265,7 +2265,7 @@ class Unit(trays.Orders, R.Machine):
         """The cutter of the motor cell works 40 minutes on one stack. A person whom only the cutter keeps away comes in between two sheets: then the beam is off and no sheet hangs on the magnet."""
         L = s.cfg['moves'].get(s.job, ())
         here = s.k < len(L) and L[s.k]['what'].split(': ')[-1] == 'head over the strip'
-        s.rests = bool(here and not s.moving and (s.cell.visit or s.cell.wanted and s.cell.quiet(s)))
+        s.rests = bool(here and not s.moving and (s.cell.visit or s.cell.wanted and s.cell.quiet(s) and s.cell.calls()))
         return s.rests
 
     def _quiet(s):
@@ -2481,7 +2481,9 @@ class Unit(trays.Orders, R.Machine):
     def words(s):
         """State in words, and the next thing for a person: (state, sentence)."""
         f = s.latch or s.fault
-        if s.cell and s.cell.visit and s.cell.visit['unit'] is s:
+        if s.cell and s.cell.visit and s in s.cell.visit['units']:
+            if s.cell.visit['unit'] is not s:
+                return 'waiting for a person', ''  # the first of them says it all
             return 'waiting for a person', s.cell.visit['say'] + (
                 '. Press Open at the cell, wait until the lock may open, press it again, hold it and pull'
                 if not s.cell.visit['opened']
@@ -2599,6 +2601,26 @@ def away(m, n, z, at):
 
 # --- one cell ---
 QUIET = 'waits until the cell is quiet'
+FIRST = (
+    'test',
+    'join',
+    'wind',
+    'grind',
+    'cut',
+    'hand',
+)  # in this order a person does what waits: the last station first
+
+
+def in_one(L):
+    """The sentences of several units as one, for a person who comes once."""
+    if len(L) == 1:
+        return L[0]
+    text = [re.sub(r'(\. Then|, then|, and then) shut the cell\.?$', '', t) for t in L]
+    return (
+        f'{len(L)} things wait for you. '
+        + ' '.join(f'{i}) {t}.' for i, t in enumerate(text, 1))
+        + ' Then shut the cell'
+    )
 
 
 class Cell:
@@ -2619,6 +2641,9 @@ class Cell:
         s.keep = lambda mm: None  # the list of jobs puts it on the disk
         s.over = False
         s.lamp = {}
+        s.together = False  # the motor cell: one coming of a person for all units that wait for one
+        s.calls = lambda: True  # and the list says when: nothing else can go on
+        s.came = False  # a person has just pressed Done. The list takes note of it
 
     def thread(s, mm):
         s.coil = mm
@@ -2659,29 +2684,44 @@ class Cell:
         return bool(o.hold) and o.state == 'READY' and not o.moving
 
     @staticmethod
-    def staying(o, do='stay'):
+    def step(o):
+        """The order of its recipe that this unit works at now, or None."""
         L = o.cfg['recipe'].get(o.job, {}).get(str(o.k), ())
-        return o.cooked[1] < len(L) and L[o.cooked[1]]['do'] == do
+        return L[o.cooked[1]] if o.cooked[1] < len(L) else None
+
+    @classmethod
+    def staying(cls, o, do='stay'):
+        r = cls.step(o)
+        return r is not None and r['do'] == do
+
+    def asking(s, o):
+        """This unit stands at a step for a person and waits for one."""
+        return bool(o.job) and o.state == 'RUN' and o.doing == QUIET and s.staying(o, 'person') and not o.moving
 
     # --- a person opens a hatch because the job asks for it ---
     def visited(s, m, r):
         if s.visit is None:
             m.doing = QUIET
-            if s.quiet(m):
+            if s.quiet(m) and s.calls():
+                M = [o for o in s.m.values() if o is m or s.together and s.asking(o)]
+                M.sort(key=lambda o: FIRST.index(o.unit) if o.unit in FIRST else -1)
                 s.visit = dict(
-                    unit=m,
-                    say=r['say'],
+                    unit=M[0],
+                    units=M,
+                    say=in_one([r['say'] if o is m else s.step(o)['say'] for o in M]),
                     opened=False,
                     done=False,
                     held={o.unit for o in s.m.values() if o.unit != 'hall' and s.held(o)},
                 )
-                m.release = False
+                for o in M:
+                    o.release = False
             return False
         v = s.visit
-        if v['unit'] is not m:
+        if m not in v['units']:
             return False
         if v['opened'] and v['done'] and all(q.state in ('READY', 'RUN') for q in s.m.values()):
-            s.visit = None
+            v['units'].remove(m)
+            s.visit = v if v['units'] else None
             return True
         if m.release and not v['opened']:
             m.release = False
@@ -2766,9 +2806,11 @@ class Cell:
                     continue
                 m.typed = x
             if m.at_wait:
-                m.release = True
+                m.release = s.came = True
         if s.visit:
-            s.visit['unit'].release = True
+            s.came = True
+            for m in s.visit['units']:
+                m.release = True
             s.visit['done'] = s.visit['opened']
         return why
 

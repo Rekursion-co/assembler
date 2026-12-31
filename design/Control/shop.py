@@ -5,7 +5,7 @@ Gauge, Lathe and Mill have one unit each and do one job at a time. In the motor 
 Before a motor takes a station the list looks whether all motors on the way can still be finished one after the other. If not it waits. So they never block each other.
 """
 
-import json, pathlib, collections as C
+import json, pathlib, time, collections as C
 
 import care, cells, disc, jobs, longbed
 
@@ -29,8 +29,9 @@ def fits(q, spec):
             return why
     try:
         if q['cell'] == 'Motors':
-            for c in jobs.phases(q, name):
-                cells.make(q, c['unit'], part(q, spec, c))
+            for i, c in enumerate(jobs.phases(q, name)):
+                if i in jobs.parts_of(q, spec):
+                    cells.make(q, c['unit'], part(q, spec, c))
         else:
             cells.make(q, next(iter(q['units'])), spec)
     except (ValueError, KeyError, OSError, StopIteration, IndexError) as e:
@@ -85,7 +86,14 @@ def first_line(q, nc=None):
             if w not in own:
                 bore = any(q['sizes'][n]['kind'] == 'bore' for n in w[2].get('sizes', '').split() if n in q['sizes'])
                 L += [rings, w] if bore and not q['lists'].why(w[1]) else [w]
-    return [(name, dict(list=l, par=par), minutes) for name, l, par, minutes, _ in L]
+    out = [(name, dict(list=l, par=par), minutes) for name, l, par, minutes, _ in L]
+    if q['cell'] == 'Motors':
+        # one rotor of each kind that the cell joins comes first, then the small motors: until they are done the glue of these rotors is hard
+        joins = lambda spec: any(r[2] == 'driver over a screw' for r in q['lists'][spec['list']])
+        kinds = {spec['par']['motor']: spec for _, spec, _ in out if joins(spec)}
+        alone = sorted(kinds.items(), key=lambda k: k[1]['list'].removesuffix('B'))
+        out = [(f'First rotor of {k}', spec | dict(par=spec['par'] | dict(only='rotor')), 0) for k, spec in alone] + sorted(out, key=lambda w: joins(w[1]))  # fmt: skip
+    return out
 
 
 def shop(cell, path=None):
@@ -444,8 +452,17 @@ class Flow(Shop):
     """Several motors at once in the motor cell."""
 
     MOST = 4  # motors on the way
+    CALM = 1.0  # s without anything new: then nothing else can go on without a person
+    STAYS = 300.0  # s that a person stays after the last Done. In this time the cell asks for the next things at once
+    MINUTES = dict(grind=4.0, hand=5.0)  # that a person needs for the work at these stations, and TASK at the others
+    TASK, DOOR = 2.0, 0.4  # min, and to open and shut the cell. inputs/process.csv has the same times
 
     def found(s):
+        s.now_ = s.here = -1e9  # when something new began or ended, and when a person was here
+        s.took = {}  # (list, chunk, leg) -> (s, does it end with a step for a person), timed on the motors before
+        s.legs = {}  # (nr, chunk) -> [leg, since when, does it wait for a person now]
+        s.told = None  # when words() looked for the next visit, and what it found
+        s.cell.together, s.cell.calls = True, lambda: s.now - s.now_ > s.CALM
         s.port = False  # a finished stator lies in the port
         s.works = C.Counter()  # seconds that each unit worked
         # (nr, chunk) -> when it began. After a new start of the program a wait begins again, and so does its time here
@@ -454,7 +471,7 @@ class Flow(Shop):
         for r in s.L:
             has = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')]  # fmt: skip
             if r['state'] == 'waits' and has:
-                r.update(state='runs', chunks={})
+                r.update(state='runs', chunks=s.skipped(r))
             if r['state'] == 'runs':
                 for m in has:
                     r['chunks'][str(m.spec['chunk'])] = 'runs'
@@ -469,6 +486,11 @@ class Flow(Shop):
                 s.port = s.port or r.get('port', False)
         s.last = next((r['spec']['list'] for r in reversed(s.L) if r.get('chunks', {}).get('0') == 'done' and not r.get('care')), '')  # fmt: skip
 
+    def skipped(s, r):
+        """The chunks that this job leaves out: they count as done from the beginning."""
+        L, mine = jobs.phases(s.cell.q, r['spec']['list']), jobs.parts_of(s.cell.q, r['spec'])
+        return {str(i): 'done' for i in range(len(L)) if i not in mine}
+
     def places(s, r):
         L = sorted(q for q, nr in s.claims().items() if nr == r['nr'])
         hot = '. Heat gloves: what lies in press, coat or cool can have 200 °C' if {'press', 'coat', 'cool'} & {*L} else ''  # fmt: skip
@@ -478,8 +500,8 @@ class Flow(Shop):
         """Station -> motor that has a piece there. more: chunks that are counted as started, (nr, chunk). over: as it will be when everything that works now has ended."""
         out = {}
         for r in s.run():
-            L = jobs.phases(s.cell.q, r['spec']['list'])
-            seen = [int(k) for k in r['chunks']] + ([more[1]] if more and more[0] == r['nr'] else [])
+            L, mine = jobs.phases(s.cell.q, r['spec']['list']), jobs.parts_of(s.cell.q, r['spec'])
+            seen = [int(k) for k in r['chunks'] if int(k) in mine] + ([more[1]] if more and more[0] == r['nr'] else [])
             for i in sorted(seen):
                 for q in L[i]['at']:
                     out[q] = r['nr']
@@ -540,9 +562,17 @@ class Flow(Shop):
         h = s.cell.m['hand']
         return set(h.spec.get('near', ())) if h.job and h.spec else set()
 
+    def near(s):
+        """Is somebody here, or can nothing else go on? Only then the hand goes to the port and waits there for a person, because the other stations need it too."""
+        if s.now - s.here < s.STAYS:
+            return True
+        return s.cell.calls() and not s.cell.wanted and s.cell.quiet(s.cell.m['hand'])
+
     def ready(s, r, i, c, held):
         """May this piece of this motor start now?"""
         q, m = s.cell.q, s.cell.m[c['unit']]
+        if (c['port'] or c['puts'] and s.port) and not s.near():
+            return False
         if not s.free(m) or any(r['chunks'].get(str(k)) != 'done' for k in c['after']):
             return False
         L = jobs.phases(q, r['spec']['list'])
@@ -604,6 +634,95 @@ class Flow(Shop):
                     return r['nr'], i
         return None
 
+    def timed(s, r, k, m, over=False):
+        """Notes how long a unit works until it needs a person, and from there to its end."""
+        leg = s.legs.setdefault((r['nr'], int(k)), [0, s.now, False])
+        asks = not over and s.cell.asking(m)
+        if over or asks and not leg[2]:
+            s.took[r['spec']['list'], int(k), leg[0]] = s.now - leg[1], not over
+            leg[2] = asks
+        elif leg[2] and not asks:
+            leg[:] = leg[0] + 1, s.now, False
+
+    def coming(s):
+        """When the cell will ask the next time, as far as the times of the motors before tell it: (s from now, minutes of work, the stations). None: it waits already, or a piece of work was not timed yet.
+        It plays the pieces of work forward by the same rules, without the motors that have not begun."""
+        q, R_ = s.cell.q, s.run()
+        if s.cell.visit or not R_ or s.home:
+            return None
+        real, run, asks = (s.now, s.begun, [r['chunks'] for r in R_]), {}, []
+        phases = {r['nr']: jobs.phases(q, r['spec']['list']) for r in R_}
+        try:
+            s.begun = dict(s.begun)
+            for r in R_:
+                r['chunks'] = dict(r['chunks'])
+                for k in [k for k, v in r['chunks'].items() if v == 'runs']:
+                    n, since, waits = s.legs.get((r['nr'], int(k)), (0, s.now, False))
+                    if waits:
+                        asks.append(phases[r['nr']][int(k)]['unit'])
+                        continue
+                    took = s.took.get((r['spec']['list'], int(k), n))
+                    if took is None:
+                        return None
+                    run[r['nr'], int(k)] = max(since + took[0], s.now), took[1], r
+            while True:
+                for r in R_:
+                    for i, c in enumerate(phases[r['nr']]):
+                        busy = {phases[nr][k]['unit'] for nr, k in run} | {*asks}
+                        if str(i) in r['chunks'] or c['unit'] in busy or c['port'] or not s.can(r, i, c):
+                            continue
+                        took = s.took.get((r['spec']['list'], i, 0))
+                        if took is None:
+                            return None
+                        r['chunks'][str(i)], s.begun[r['nr'], i] = 'runs', s.now
+                        run[r['nr'], i] = s.now + took[0], took[1], r
+                rests = lambda nr, k: phases[nr][k]['unit'] == 'cut' or phases[nr][k]['unit'] == 'cool' and not s.hot()
+                work = [t for (nr, k), (t, _, _) in run.items() if not rests(nr, k)]
+                if not work and (asks or not run):
+                    break
+                (nr, k), (t, ends, r) = min(run.items(), key=lambda w: w[1][0])
+                if s.hot() and t - s.now > 5.0:  # a stator gets cold enough before the next piece of work ends
+                    t, nr = s.now + 5.0, None
+                s.now = max(s.now, t)
+                if nr is None:
+                    continue
+                del run[nr, k]
+                if ends:
+                    asks.append(phases[nr][k]['unit'])
+                else:
+                    r['chunks'][str(k)] = 'done'
+            minutes = s.DOOR + sum(s.MINUTES.get(u, s.TASK) for u in asks)
+            return (s.now - real[0], minutes, sorted(asks, key=cells.FIRST.index)) if asks else None
+        finally:
+            s.now, s.begun = real[:2]
+            for r, chunks in zip(R_, real[2]):
+                r['chunks'] = chunks
+
+    def can(s, r, i, c):
+        """ready() without the units: as far as the list alone knows it."""
+        L, held = jobs.phases(s.cell.q, r['spec']['list']), s.claims()
+        need = set(c['at'])
+        if any(r['chunks'].get(str(k)) != 'done' for k in c['after']):
+            return False
+        if c.get('full'):
+            need |= L[next(j for j in range(i + 1, len(L)) if L[j]['unit'] == 'hand')]['at']
+        if any(held.get(p, r['nr']) != r['nr'] for p in need) or c['heats'] and s.early(r):
+            return False
+        must = s.must()
+        return not (c['unit'] == 'hand' and must and must != (r['nr'], i)) and s.safe(r['nr'], i)
+
+    def words(s):
+        text = super().words()
+        if s.said or not s.run():
+            return text
+        if not s.told or s.now - s.told[0] > 5.0:  # the screen asks more often than that
+            s.told = s.now, s.coming()
+        next_ = s.told[1]
+        if next_ and next_[0] > 60.0:
+            at = time.strftime('%H:%M', time.localtime(time.time() + next_[0]))
+            text += f'. The next visit is at about {at} and takes about {next_[1]:.0f} minutes, for: ' + ', '.join(next_[2])  # fmt: skip
+        return text
+
     def start(s, r, i, c):
         q, m = s.cell.q, s.cell.m[c['unit']]
         spec = part(q, r['spec'], c)
@@ -619,7 +738,7 @@ class Flow(Shop):
             spec |= dict(route=way, at={n: 0.0 if n in still else z for n, z in m.goal.items()})
         par = spec['par'] | dict(
             new_kind=i == 0 and s.last != r['spec']['list'] and not r.get('care'),  # a look needs no other tools
-            port_full=c is jobs.phases(q, r['spec']['list'])[-1] and s.port,
+            port_full=c['puts'] and s.port,
         )
         got = {k['what']: k['high'] for k in r['results'] if 'high' in k}
         if 'high' in par and i == 0 and par['new_kind']:
@@ -627,7 +746,7 @@ class Flow(Shop):
         if 'high' in par and c['unit'] == 'cut' and s.cell.coil:
             par['sheet'] = [[0, s.cell.coil]]
         if 'high' in par and c['unit'] in ('press', 'join'):
-            if 'sheets' not in got:
+            if ('rotor sheets' if par.get('piece', '') == 'rotor stack' or par.get('only') else 'sheets') not in got:
                 return 'nobody knows how high this stack is, because the thickness of its sheets was not typed: drop this job'
             if c['unit'] == 'join':
                 high = got.get('stator stack', got['sheets'])
@@ -647,6 +766,8 @@ class Flow(Shop):
     def tick(s, dt):
         s.now += dt
         q, M = s.cell.q, s.cell.m
+        if s.cell.came:
+            s.cell.came, s.here = False, s.now
         s.watch(M['hall'])
         for u, m in M.items():
             if m.state == 'RUN' and u != 'hall':
@@ -658,6 +779,7 @@ class Flow(Shop):
                 m = M[L[int(k)]['unit']]
                 if v == 'runs':
                     s.begun.setdefault((r['nr'], int(k)), s.now)
+                    s.timed(r, k, m)
                 if v == 'runs' and m.job is None and not s.ended(m, r['nr'], int(k)):
                     if not any(q.state in ('RUN', 'STOPPING') for q in M.values() if q.job and q.unit != 'hall'):
                         s.off(r)
@@ -665,6 +787,8 @@ class Flow(Shop):
                     break
                 if v == 'runs' and m.job is None and m.state == 'READY':
                     r['chunks'][k] = 'done'
+                    s.now_ = s.now
+                    s.timed(r, k, m, True)
                     r['results'] += m.results
                     if m.unit == 'cool':  # so long it has cooled: the wheel asks for it
                         r['cooled'] = round(s.cooling(r)[1] + dt / m.short, 1)
@@ -673,7 +797,7 @@ class Flow(Shop):
                     ):  # the tools and the strip for this kind of motor are in the stations now
                         s.last = r['spec']['list']
                     if L[int(k)]['unit'] == 'hand' and 'port' in L[int(k)]['at']:
-                        s.port = r['port'] = int(k) == len(L) - 1
+                        s.port = r['port'] = int(k) == max(jobs.parts_of(q, r['spec']))
                     s.set(r, 'runs')
             if len(r['chunks']) == len(L) and all(v == 'done' for v in r['chunks'].values()):
                 bad = [w for w in r['results'] if not w['ok']]
@@ -688,13 +812,12 @@ class Flow(Shop):
             return s.go_home()
         if s.cell.visit or not s.cell.staying(hall):
             return
-        # a unit waits for a person: nothing new begins, only the clock of a stator that the hand has just put on the block
-        wanted = s.cell.wanted
+        # a unit waits for a person: all others go on until nothing else can begin, and then the cell asks once for everything
         held = s.claims()
         for r in s.run():
             L = jobs.phases(q, r['spec']['list'])
             for i, c in enumerate(L):
-                if str(i) in r['chunks'] or wanted and c['unit'] != 'cool' or not s.ready(r, i, c, held):
+                if str(i) in r['chunks'] or not s.ready(r, i, c, held):
                     continue
                 why = s.start(r, i, c)
                 if why:
@@ -703,20 +826,21 @@ class Flow(Shop):
                     return
                 s.said = ''
                 r['chunks'][str(i)] = 'runs'
-                s.begun[r['nr'], i] = s.now
+                s.begun[r['nr'], i] = s.now_ = s.now
                 s.set(r, 'runs')
                 held = s.claims()
         n, on = s.next(), s.run()
-        if wanted or s.going and n and s.waits_for_look(n):
+        if s.going and n and s.waits_for_look(n):
             return
         if s.going and n and len(on) < s.MOST and all(r['spec']['list'] == n['spec']['list'] for r in on):
             if on and '1' not in on[-1]['chunks']:
                 return
-            n['chunks'] = {}
-            n['state'] = 'runs'
             L = jobs.phases(q, n['spec']['list'])
+            n['chunks'] = s.skipped(n)
+            n['state'] = 'runs'
             if s.ready(n, 0, L[0], s.claims()) and not s.start(n, 0, L[0]):
                 n['chunks']['0'] = 'runs'
+                s.now_ = s.now
                 s.set(n, 'runs')
             else:
                 n['state'] = 'waits'
