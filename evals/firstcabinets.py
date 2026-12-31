@@ -57,6 +57,10 @@ def f(s):
 def load():
     D = {k: rd(f'{E}{k}.csv') for k in ('layout', 'wires', 'connections', 'circuits', 'feeds', 'terminals', 'bus', 'rails', 'phases', 'drilling', 'cutouts', 'labels', 'drives', 'cables', 'leads', 'earth')}  # fmt: skip
     D |= dict(order=rd('FirstLine/order.csv'), address=rd('Control/address.csv'), own=rd('Motors/inputs/replaces.csv'), air=rd('Motors/inputs/cabinet_air.csv'), ducts=rd('Electrical/Cabinets/ducts.csv'), safety=rd('Electrical/Safety/wiring.csv'), cells=rd('Electrical/Cells/wires.csv'), boards=rd('../electronics/R1/boards.csv'))  # fmt: skip
+    rolls = {r['roll']: r for r in rd('inputs/by_roll.csv')}  # the shop sells the roll, here the pieces of it count
+    for r in D['order']:
+        t = rolls.get(r['item'])
+        r.update(dict(item=t['item'], quantity=str(f(r['quantity']) * int(t['per_roll']))) if t else {})
     D['machines'] = [r for p in sorted(H.glob('Machines/*/wires*.csv')) for r in ({'rail': rail_of(p)} | q for q in rd(p.relative_to(H)))]
     site = (H / 'Control/run.py').read_text(encoding='utf-8')
     D['safety_line'] = re.search(r'safety=dict\(\s*line=(\d+),\s*address=(\d+)', site).groups()

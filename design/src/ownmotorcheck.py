@@ -402,8 +402,10 @@ def order(P, X, say):
             say('order.csv', f"{r['item']} is a set without part numbers")
             break
     have = C.Counter()
+    rolls = {r['roll']: r for r in rd(H / 'inputs/by_roll.csv')}  # the shop sells the roll, and the motors take pieces of it
     for r in O:
-        have[r['item']] += f(r['quantity'])
+        t = rolls.get(r['item'])
+        have[t['item'] if t else r['item']] += f(r['quantity']) * (int(t['per_roll']) if t else 1)
     need, metal, count = C.Counter(), C.Counter(), C.Counter(X['count'])
     for k, n in X['count'].items():
         if k in P and k in headfit.BASE:
@@ -423,7 +425,7 @@ def order(P, X, say):
     for n, q in [*need.items(), *metal.items()]:
         if have[n] < q - 0.02:
             say('order.csv', f'{q:g} of {n} are needed, {have[n]:g} are ordered')
-        if have[n] > q * 1.05 + 1:
+        if have[n] > q * 1.05 + 1 + next((int(t['per_roll']) - 1 for t in rolls.values() if t['item'] == n), 0):  # less than one roll is left over
             say('order.csv', f'{q:g} of {n} are needed, {have[n]:g} are too many')
     for g_ in X['own_glue']:
         if any(k in g_['kinds'].split() for k in count) and not have[g_['item']]:

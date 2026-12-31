@@ -920,7 +920,16 @@ def correct(B, U, V, T):
     B.put('cabinets', ('line', i), 0, -n * each_terminal(S), READY, f'{say(n)} rail terminals fewer in the cabinets')
     ends = first_own.feed_terminals([r['rail'] for r in table('Electrical/rails.csv') if B.P.rail(r['rail'])])
     B.add('cabinets', 4 * len(ends), each_terminal(S), READY, who=names(C.Counter(owner(x) for x in ends)), group='own boards', item='rail terminals for the feed of the boards R1', what='four on each rail: the feed cable has 0.75 mm2, the plug of R1 takes at most 0.5', how='standard', maker='any to this standard', part_number='IEC 60947-7-1 rail terminal 2.5 mm2', specification='2 wires, 5.2 mm wide, grey', price_is='similar')  # fmt: skip
-    # 5 whole pieces
+    # 5 whole rolls: a shop does not cut 28 pieces from one
+    rolls = {r['item']: r for r in table('inputs/by_roll.csv')}
+    for key, r in B.rows.items():
+        t = rolls.get(r['item'])
+        if t and r['counted'] == 'yes' and r['quantity'] > 1e-6:
+            n = math.ceil(r['quantity'] / f(t['per_roll']) - 1e-6)
+            why = f"{say(math.ceil(r['quantity'] - 1e-6))} pieces are cut from {say(n)} x {t['roll']}"
+            B.put('whole', key, n - r['quantity'], n * f(t['each_USD']) - r['line_USD'], factor_of(key, r), why)
+            r.update({k: t[k] for k in ('specification', 'maker', 'part_number', 'price_is', 'source', 'note')}, item=t['roll'], what=why, each_USD=f(t['each_USD']))  # fmt: skip
+    # 6 whole pieces
     for key, r in B.rows.items():
         if r['counted'] != 'yes' or r['unit'] not in ('pieces', 'sets', 'piece') or r['item'].startswith(EARLY):
             continue
