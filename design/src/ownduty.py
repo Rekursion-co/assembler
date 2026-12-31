@@ -150,20 +150,50 @@ def fan(kind, rpm, m3h):
     return 0.17 * 0.6 * tip**2 * max(0.0, 1 - (phi / 0.20) ** 1.5)
 
 
-def filter_loss(m3h, side, mats, open_mm2):
-    """Pa through mats of G3 with half their dust, and through the smallest opening behind them."""
-    v = m3h / 3600 / (side * 1e-3) ** 2
-    w = m3h / 3600 / (open_mm2 * 1e-6)
-    return mats * 18.0 * v + 1.5 * 0.6 * w * w
+DUST, CLEAN = 18.0, 12.0  # Pa at 1 m/s through a mat of G3 with half its dust, and new. Assumptions
+BEND = 3.2  # loss of the way between two slats, in and out and twice round a corner, in dynamic pressures. Assumption
 
 
-def flows(kind, rpm, side, mats, open_mm2):
-    """m3/h where fan and filter agree."""
+def filter_loss(m3h, mat, mats, holes, dust=DUST):
+    """Pa through mats of G3 and through what the air passes behind each other. mat: mm2 of one, holes: [(loss in dynamic pressures, mm2)]."""
+    q = m3h / 3600
+    return mats * dust * q / (mat * 1e-6) + sum(k * 0.6 * (q / (a * 1e-6)) ** 2 for k, a in holes)
+
+
+def ring(kind):
+    """mm2 in the ring round a wheel, without its hub."""
+    q = h.FAN[kind]
+    return math.pi / 4 * (q['round'] ** 2 - q['hub'] ** 2)
+
+
+def way(kind, vent=True):
+    """Mat and holes on the way of the air: grille and mat, ring, and the same grille and mat where it leaves the cabinet."""
+    w, t = h.GRILLE[kind]['mat'][:2]
+    mats = 1 + vent
+    end = [(1.5, math.prod(h.CHANNEL['fan']) - 36 * 36), (1.5, math.prod(h.CHANNEL['outlet']))] if kind == 'M36D' else []  # both openings in the end wall of the cabinet
+    return w * t, mats, [(1.5, ring(kind)), *[(BEND, h.between(kind))] * mats, *end]
+
+
+def flows(kind, rpm, *way, more=lambda m3h: 0.0, dust=DUST):
+    """m3/h where fan and filter agree. more: Pa of something bought at this flow."""
     a, b = 1.0, 400.0
     for _ in range(50):
         m = (a + b) / 2
-        a, b = (m, b) if fan(kind, rpm, m) > filter_loss(m, side, mats, open_mm2) else (a, m)
+        a, b = (m, b) if fan(kind, rpm, m) > filter_loss(m, *way, dust) + more(m) else (a, m)
     return a
+
+
+def ef118(m3h):
+    """Pa of the bought exhaust filter STEGO EF 118. Its maker gives no curve, but says that his filter fan falls from 55 to 42 m3/h with it.
+    With the usual curve of a fan of 120 mm, 70 Pa and 160 m3/h (assumption), it takes 18 Pa at 42 m3/h."""
+    usual = lambda q: 70.0 * (1 - (q / 160.0) ** 1.5)
+    return (usual(42) - usual(55) / 55 * 42) / 42 * m3h
+
+
+def drives(kind, m3h):
+    """Torque of an unlucky motor over the torque of its wheel: a quarter of the power of the shaft goes into the air."""
+    rpm = h.FAN[kind]['rpm']
+    return torque('M36', rpm) / (m3h / 3600 * fan(kind, rpm, m3h) / 0.25 / (rpm * 2 * math.pi / 60))
 
 
 def given():
@@ -190,9 +220,15 @@ def given():
     g['grip_way'], g['grip_lock'], g['grip_long'] = h.GRIP['travel'], grip_locks(), ownparts.build('A15G').said['long']
     turns = h.GRIP['wedge'] / 0.5
     g['grip_time'] = turns / (2400 / 60) + 0.05
-    g['cabinet_flow'] = flows('M36C', 5000, 116, 2, math.pi / 4 * (108**2 - 34**2))
-    g['inlet_flow'] = flows('M36B', 7500, 56, 1, 56.4**2 - 36**2)
-    g['fan_torque'] = torque('M36', 7500) / (g['inlet_flow'] / 3600 * fan('M36B', 7500, g['inlet_flow']) / 0.25 / (7500 * 2 * math.pi / 60))  # fmt: skip
+    C, D = h.FAN['M36C']['rpm'], h.FAN['M36D']['rpm']
+    g['cabinet_flow'], g['mill_flow'] = flows('M36C', C, *way('M36C')), flows('M36D', D, *way('M36D'))
+    g['cabinet_dust'], g['mill_dust'] = flows('M36C', C, *way('M36C'), dust=2 * DUST), flows('M36D', D, *way('M36D'), dust=2 * DUST)  # fmt: skip
+    g['bought_vent'] = g['cabinet_flow'] / flows('M36C', C, *way('M36C', vent=False), more=lambda q: ef118(q) * DUST / CLEAN)
+    g['cabinet_torque'], g['mill_torque'] = drives('M36C', g['cabinet_flow']), drives('M36D', g['mill_flow'])
+    g['vent_loss'] = filter_loss(42, h.GRILLE['V120']['mat'][0] * h.GRILLE['V120']['mat'][1], 1, [(BEND, h.between('V120'))], CLEAN)
+    g['vent_wire'], g['mill_wire'] = h.wire('V120'), h.wire('M36D')
+    g['inlet_flow'] = flows('M36B', h.FAN['M36B']['rpm'], 56 * 56, 1, [(1.5, 56.4**2 - 36**2)])
+    g['fan_torque'] = drives('M36B', g['inlet_flow'])
     g['oven_round'] = 2 * max(p[1][1][1][0] for p in [M for M in ownparts.build('M36H')['wheel']['ops'] if M[1][0] == 'poly'])
     g['oven_heat'] = hot_end()
     g['label_pull'] = torque('M20', 60) / 4.7e-3

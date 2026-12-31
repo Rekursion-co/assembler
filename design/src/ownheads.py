@@ -391,12 +391,63 @@ def roller(kind, Motor, screws, base):
 
 # ---------------------------------------------------------------- fans
 
-# The wheel of 108 is the one of the radiators in mill and lathe cell, wheel() in Motors/src/kit.py. round: outside of the wheel, hub, deep, middle: z of the wheel, blades: number, (long, degrees) at the hub and at the tip
+# The wheel of 108 is the one of the radiators in mill and lathe cell, wheel() in Motors/src/kit.py. round: outside of the wheel, hub, deep, middle: z of the wheel, blades: number, (long, degrees) at the hub and at the tip, rpm: how fast it turns in its place
 FAN = {
-    'M36F': dict(round=108.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(26.0, 22.0), way=1, thick=2.4),
-    'M36C': dict(round=108.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(26.0, 22.0), way=1, thick=2.4),
-    'M36B': dict(round=55.0, hub=26.0, deep=12.0, z=-18.0, blades=6, foot=(12.0, 45.0), tip=(17.0, 30.0), way=-1, thick=1.8),
+    'M36F': dict(round=108.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(26.0, 22.0), way=1, thick=2.4, rpm=5000),
+    'M36C': dict(round=108.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(26.0, 22.0), way=1, thick=2.4, rpm=6000),
+    'M36D': dict(round=90.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(24.0, 24.0), way=1, thick=2.2, rpm=7000, minutes=520, mm3=102800),
+    'M36B': dict(round=55.0, hub=26.0, deep=12.0, z=-18.0, blades=6, foot=(12.0, 45.0), tip=(17.0, 30.0), way=-1, thick=1.8, rpm=7500),
 }
+# Grille of a cabinet. mat: wide, high and thick. flange: half wide and half high. holes: x and y of its four screws. sheet: opening in the door or lid
+GRILLE = {
+    'M36C': dict(mat=(116.0, 116.0, 9.0), flange=(74.0, 74.0), holes=(66.0, 66.0), sheet=(124.0, 124.0), thick=1.5, minutes=350, mm3=82572),
+    'M36D': dict(mat=(92.0, 150.0, 9.0), flange=(55.0, 98.0), holes=(40.0, 92.0), sheet=(88.0, 146.0), thick=2.0, minutes=345, mm3=81900),
+}
+GRILLE['V120'] = GRILLE['M36C'] | dict(sheet=(125.0, 125.0))
+RIM, WALL = 3.0, 2.4  # mm: the rim that lies on the sheet, the walls round the mat
+SLAT = dict(pitch=6.1, thick=1.2, deep=9.0)  # slats like small roofs, all with the same distance. No straight wire passes: see wire()
+
+
+def slats(kind):
+    """How the slats of a grille stand: number, distance, high in the drawing, clear way between two of them."""
+    q = GRILLE[kind]
+    high = SLAT['thick'] * math.sqrt(2)
+    rise = SLAT['deep'] / 2
+    way = q['mat'][1] - 2 + 0.6 - rise - high  # the lowest one starts in the lower wall, the top of the highest one ends in the upper wall
+    n = math.ceil(way / SLAT['pitch'])
+    return n + 1, way / n, high, way / n - high
+
+
+def wire(kind):
+    """mm by which the top of a slat stands over the lower edge of the next one. Over 0 no straight wire gets through, however thin, and nobody sees the mat."""
+    return SLAT['deep'] / 2 - slats(kind)[3]
+
+
+def between(kind):
+    """mm2 across the air between the slats of a grille."""
+    n, _, _, clear = slats(kind)
+    return (n - 1) * clear / math.sqrt(2) * (GRILLE[kind]['mat'][0] - 4)
+
+
+def grille(M, kind, door, n=1):
+    """Grille, mat and its screws outside of a door or lid. door: z of the outer face of the sheet. The same part for fan and exhaust filter."""
+    q = GRILLE[kind]
+    w, h, t = q['mat'][0] / 2, q['mat'][1] / 2, q['mat'][2]
+    a, b = door - t - SLAT['deep'], door - t
+    x, y = q['holes']
+    N, pitch, high, _ = slats(kind)
+    rise = SLAT['deep'] / 2
+    P = [-h + 1 - 0.3 + i * pitch for i in range(N)]
+    roof = [('polyx', [(v, a), (v + rise, (a + b) / 2), (v, b), (v + high, b), (v + rise + high, (a + b) / 2), (v + high, a)], -w - 1, w + 1) for v in P]  # fmt: skip
+    M.add(
+        'grille', 'Grille with the seat of the mat', n, 'make', ASA,
+        f'Stands outside of the sheet, its slats level like small roofs. The mat {2 * w:g} x {2 * h:g} lies in it behind four noses and comes out when the four screws are open. {N} slats {SLAT["thick"]:g} thick, {pitch:.2f} apart, up at 45 degrees to the middle of the {SLAT["deep"]:g} and down again: each covers the gap of the next one, so no finger and no straight wire gets through, and drops run off to the front. Print it on its front, with support below the rim only. It is no IP54.',
+        [(1, box(-w - 0.5 - WALL, w + 0.5 + WALL, -h - 0.5 - WALL, h + 0.5 + WALL, a, door)), (1, box(-q['flange'][0], q['flange'][0], -q['flange'][1], q['flange'][1], door - RIM, door)), (-1, box(-w - 0.5, w + 0.5, -h - 0.5, h + 0.5, b, door + 0.1)), (-1, box(-w + 1, w - 1, -h + 1, h - 1, a - 0.1, b + 0.1)),
+         *[(1, v) for v in roof], (1, box(-1, 1, -h + 0.5, h - 0.5, a, b)), *[(1, box(-8, 8, *sorted((s * (h - 1.5), s * (h + 1))), door - 1.2, door)) for s in (-1, 1)], *[(1, box(*sorted((s * (w - 1.5), s * (w + 1))), -8, 8, door - 1.2, door)) for s in (-1, 1)],
+         *[(-1, ('cyl', 2.25, door - RIM - 0.1, door + 0.1, u, v)) for u in (-x, x) for v in (-y, y)]],
+        minutes=(q['minutes'], 3), who='printer', mm3=q['mm3'], slats='^(slanted face|face slanted)',
+    )  # fmt: skip
+    M.add('mat', f'Filter mat {2 * w:g} x {2 * h:g}', n, 'buy', 'filter mat G3', ops=[(1, box(-w, w, -h, h, b, door - 1.3))])
 
 
 def wheel(M, kind):
@@ -409,14 +460,80 @@ def wheel(M, kind):
         f"Printed with the closed side of the hub down, five walls, blades full. {q['blades']} blades {q['thick']:g} thick. Bore Ø5 H7, reamed after printing. A nut M3 lies in the slot of the hub, the key comes through the hole Ø3.4 between two blades. Balance it on two edges: cut from the rim of the hub until it stays in every place.",
         [(1, ('cyl', h, a, b, 0, 0)), (-1, ('cyl', h - 2, a + 2.4, b + 0.1, 0, 0)), (1, ('cyl', 7.5, a, b, 0, 0)), (1, ('fan', q['blades'], h - 1.0, R, (a + b) / 2, (q['foot'][0], s * q['foot'][1]), (q['tip'][0], s * q['tip'][1]), q['thick'])),
          (-1, ('cyl', 60.0, b, b + 9, 0, 0)), (-1, ('cyl', 60.0, a - 9, a, 0, 0)), (-1, ('cyl', 2.5, a - 1, b + 1, 0, 0)), (-1, cyly(1.7, 0, h + 0.5, 0, mid)), (-1, box(-2.85, 2.85, 3.9, 6.5, mid - 3.3, b + 0.1))],
-        minutes=(110 if R > 40 else 45, 4), who='printer', mm3=16256 if R > 40 else 6495,
+        minutes=({108: 110, 90: 95, 55: 45}[2 * R], 4), who='printer', mm3={108: 16256, 90: 13664, 55: 6495}[2 * R],
     )  # fmt: skip
     M.add('wheel_nut', 'Nut in the hub', 1, 'buy', 'nut M3', ops=[(1, ('polyy', [(3.17 * math.sin(math.radians(v)), mid + 3.17 * math.cos(math.radians(v))) for v in range(0, 360, 60)], 4.0, 6.4)), (-1, cyly(1.55, 3, 7, 0, mid))])  # fmt: skip
     M.add('wheel_screw', 'Set screw of the wheel', 1, 'buy', 'DIN 913 M3x6', ops=[(1, cyly(1.48, 2.5, 8.5, 0, mid))], torque=0.5)  # fmt: skip
 
 
+def hexagon(x, y, r, a, b):
+    return ('poly', [(x + r * math.cos(math.radians(v)), y + r * math.sin(math.radians(v))) for v in range(0, 360, 60)], a, b)
+
+
+def bolt(p, seat, way=1):
+    """M4 x 12: shank and head. seat: where the head lies."""
+    return ('cyl', 1.96, *sorted((seat, seat + 12 * way)), *p), ('cyl', 3.5, *sorted((seat, seat - 4 * way)), *p)
+
+
+CHANNEL = dict(screws=(44.0, 78.0), fan=(88.0, 110.0), outlet=(88.0, 140.0), wide=50.0, high=84.0, long=43.0, soft=2.0, apart=440.0, minutes=260, mm3=57100)  # its screws and its two openings in the end wall of the cabinet, half width, half height and length of the two boxes between cabinet and door, the foam of 3 mm pressed between box and door, height of the outlet over the fan
+
+
+def channel(M, kind, screws, ways):
+    """The mill cell: behind the narrow end of its cabinet stands the sheet that closes the cell, 45 mm away. Two printed boxes bridge that gap, so that no air and no chip of the cell gets into the cabinet.
+    The lower one holds the fan. Both have the same grille outside. z: door, foam, box, end wall of the cabinet."""
+    c, q = CHANNEL, FAN[kind]
+    X, Y, R = c['wide'], c['high'], q['round'] / 2
+    front = -33.0
+    back, door = front + c['long'], front - c['soft'] - GRILLE[kind]['thick']  # face on the cabinet, outer face of the door
+    at = [(x, y) for x in (-c['screws'][0], c['screws'][0]) for y in (-c['screws'][1], c['screws'][1])]
+    t = 2.4
+
+    def shell(up=0.0):
+        """Box, its four seats for the nuts, with the slots for them from the side, and the holes for the screws."""
+        ends = [(1, box(*sorted((s * 38, s * X)), up + min(v * 72, v * Y), up + max(v * 72, v * Y), back - 13, back)) for s in (-1, 1) for v in (-1, 1)]
+        out = [(1, box(-X, X, up - Y, up + Y, front, back)), (-1, box(t - X, X - t, up + t - Y, up + Y - t, front - 0.1, back + 0.1)), *ends]
+        cut = [(-1, ('cyl', 2.25, back - 13.1, back + 0.1, x, up + y)) for x, y in at]
+        return out, cut + [(-1, box(*sorted((math.copysign(39.8, x), math.copysign(X + 0.1, x))), up + y - 3.65, up + y + 3.65, back - 9.9, back - 6.5)) for x, y in at]
+
+    add, cut = shell()
+    arm = [box(*v) for v in ((16, 47, -7, 7, -4, 0), (-47, -16, -7, 7, -4, 0), (-5, 5, 16, 47, -4, 0), (-5, 5, -47, -16, -4, 0))]
+    M.add(
+        'frame', 'Box with the seat of the motor', 1, 'make', ASA,
+        f'Between the end wall of the cabinet and the door of the cell, screwed to the cabinet. Printed on its face towards the door, with support below plate and arms. The wheel runs in the ring Ø{2 * R + 3:g}: 1.5 of air all round. Its edge towards the door presses 1 mm into the foam there.',
+        [*add, (1, box(-X, X, -Y, Y, -25, -22.6)), (1, ('cyl', R + 3.9, -25, 0, 0, 0)), (-1, ('cyl', R + 1.5, -25.1, 0.1, 0, 0)), *[(1, v) for v in arm], (1, ('cyl', 18.5, -4, 0, 0, 0)), (-1, ('cyl', 5.0, -4.1, 0.1, 0, 0)),
+         *[(-1, ('cyl', 1.7, -4.1, 0.1, *p)) for p in ways], *[(-1, ('turnz', [(0, -4.01), (3.3, -4.01), (1.7, -2.4), (0, -2.4)], *p)) for p in ways], *cut],
+        minutes=(q['minutes'], 4), who='printer', mm3=q['mm3'],
+    )  # fmt: skip
+    up = c['apart']
+    add, cut = shell(up)
+    M.add('outlet', 'Box of the outlet', 1, 'make', ASA, f'The same box without the fan, {up:g} above it. Its edge towards the door presses 1 mm into the foam there.', [*add, *cut], minutes=(c['minutes'], 2), who='printer', mm3=c['mm3'])  # fmt: skip
+    grille(M, kind, door, 2)
+    M.add('foam', 'Foam strip round both openings, inside on the door, 1.2 m', 1, 'buy', 'foam strip 3x10')
+    x, y = GRILLE[kind]['holes']
+    P = [(u, v + w) for w in (0, up) for u in (-x, x) for v in (-y, y)]
+    M.add('door_screws', 'Screws of the two grilles', 8, 'buy', 'DIN 912 M4x12', ops=[(1, o) for p in P[:4] for o in bolt(p, door - RIM)], torque=0.8)  # fmt: skip
+    M.add('door_nuts', 'Rivet nut in the door', 8, 'buy', 'rivet nut M4', ops=[(1, ('cyl', 3.0, door, door + 11, *p)) if i == 0 else (-1, ('cyl', 2.05, door - 1, door + 12, *p)) for p in P[:4] for i in (0, 1)])  # fmt: skip
+    wall = back + 1.5
+    M.add('box_screws', 'Screws from the inside of the cabinet into the two boxes', 8, 'buy', 'DIN 912 M4x12', ops=[(1, o) for p in at for o in bolt(p, wall, -1)], torque=0.8)  # fmt: skip
+    M.add('box_nuts', 'Nut in its slot in the box', 8, 'buy', 'nut M4', ops=[(1, hexagon(*p, 4.04, back - 9.8, back - 6.6)) if i == 0 else (-1, ('cyl', 2.05, back - 11, back - 5, *p)) for p in at for i in (0, 1)])  # fmt: skip
+    M.said = dict(long=31 - door + 18, rpm=f"{q['rpm']:,}", up=f'{up:g}')
+
+
+def vent(kind, Motor, screws, base):
+    """The way out for the air of a cabinet: grille and mat of the fan M36C in an opening of 125 x 125, where the STEGO EF 118 sits today. It has no motor."""
+    M = Motor(kind)
+    M.plain = True
+    grille(M, kind, 0.0)
+    x, y = GRILLE[kind]['holes']
+    ear, t = [(u, v) for u in (-x, x) for v in (-y, y)], GRILLE[kind]['thick']
+    M.add('door_screws', 'Screws through the door', 4, 'buy', 'DIN 912 M4x12', ops=[(1, o) for p in ear for o in bolt(p, -RIM)], torque=0.8)  # fmt: skip
+    M.add('door_nuts', 'Nut behind the door', 4, 'buy', 'nut M4', ops=[(1, hexagon(*p, 4.04, t, t + 3.2)) if i == 0 else (-1, ('cyl', 2.05, t - 1, t + 5, *p)) for p in ear for i in (0, 1)])  # fmt: skip
+    M.said = dict(long=18.0)
+    return M
+
+
 def fan(kind, Motor, screws, base):
-    """M36F: only the wheel, for the radiators and boxes of the cells. M36C: with frame, grille and mat, for the door of a cabinet. M36B: for the cooling inlet of the oven N09."""
+    """M36F: only the wheel, for the radiators and boxes of the cells. M36C: with frame, grille and mat, for the door of a cabinet. M36B: for the cooling inlet of the oven N09. M36D: fan and outlet in the narrow end of the cabinet of the mill cell."""
     M, q = Motor(kind), FAN[kind]
     M.base = base
     M.add('motor', 'Motor M36, finished and tested, with its drive board', 1, 'own', 'M36')
@@ -429,23 +546,17 @@ def fan(kind, Motor, screws, base):
         arm = [box(*v) for v in ((16, 58, -5, 5, -4, 0), (-58, -16, -5, 5, -4, 0), (-5, 5, 16, 58, -4, 0), (-5, 5, -58, -16, -4, 0))]  # fmt: skip
         M.add(
             'frame', 'Frame with the seat of the motor', 1, 'make', ASA,
-            'Stands inside the door. Printed on its flange, with support below the four arms. The wheel runs in the ring Ø111: 1.5 of air all round.',
-            [(1, box(-74, 74, -74, 74, inn, inn + 4)), (1, ('cyl', 58.5, inn, 0, 0, 0)), (-1, ('cyl', R + 1.5, inn - 0.1, 0.1, 0, 0)), *[(1, v) for v in arm], (1, ('cyl', 18.5, -4, 0, 0, 0)), (-1, ('cyl', 5.0, -4.1, 0.1, 0, 0)),
+            'Stands inside the door. Printed on its flange, with support below the four arms. The wheel runs in the ring Ø111: 1.5 of air all round. The thin cross keeps the mat away from the wheel.',
+            [(1, box(-74, 74, -74, 74, inn, inn + 4)), (1, ('cyl', 58.5, inn, 0, 0, 0)), (-1, ('cyl', R + 1.5, inn - 0.1, 0.1, 0, 0)), *[(1, v) for v in arm], (1, box(-57, 57, -1, 1, inn, inn + 2)), (1, box(-1, 1, -57, 57, inn, inn + 2)), (1, ('cyl', 18.5, -4, 0, 0, 0)), (-1, ('cyl', 5.0, -4.1, 0.1, 0, 0)),
              *[(-1, ('cyl', 1.7, -4.1, 0.1, *p)) for p in ways], *[(-1, ('turnz', [(0, -4.01), (3.3, -4.01), (1.7, -2.4), (0, -2.4)], *p)) for p in ways], *[(-1, ('cyl', 2.25, inn - 0.1, inn + 4.1, *p)) for p in ear], *[(-1, ('poly', [(p[0] + 4.1 * math.cos(math.radians(v)), p[1] + 4.1 * math.sin(math.radians(v))) for v in range(0, 360, 60)], inn + 1.6, inn + 4.1)) for p in ear]],
-            minutes=(420, 4), who='printer', mm3=82276,
+            minutes=(424, 4), who='printer', mm3=83156,
         )  # fmt: skip
-        slats = [box(-57, 57, y, y + 2.0, door - 15, door - 9) for y in range(-55, 56, 10)]
-        M.add(
-            'grille', 'Grille with the seat of the mat', 1, 'make', ASA,
-            'Stands outside the door. The mat 116 x 116 lies in it and comes out to the front when the four screws are open. Slats 8 apart: no finger gets through. The drip edge above keeps splashes out, this is no IP54.',
-            [(1, box(-61.5, 61.5, -61.5, 61.5, door - 15, door)), (1, box(-74, 74, -74, 74, door - 4, door)), (-1, box(-58.5, 58.5, -58.5, 58.5, door - 9, door + 0.1)), (-1, box(-57, 57, -57, 57, door - 15.1, door - 8.9)), *[(1, v) for v in slats], (1, box(-2, 2, -57.5, 57.5, door - 15, door - 9)),
-             *[(-1, ('cyl', 2.25, door - 4.1, door + 0.1, *p)) for p in ear]],
-            minutes=(300, 3), who='printer', mm3=71180,
-        )  # fmt: skip
-        M.add('mat', 'Filter mat 116 x 116', 1, 'buy', 'filter mat G3', ops=[(1, box(-58, 58, -58, 58, door - 9, door))])
-        M.add('door_screws', 'Screws through the door', 4, 'buy', 'DIN 912 M4x12', ops=[(1, o) for p in ear for o in (('cyl', 1.96, door - 4, door + 8, *p), ('cyl', 3.5, door - 8, door - 4, *p))], torque=0.8)  # fmt: skip
+        grille(M, kind, door)
+        M.add('door_screws', 'Screws through the door', 4, 'buy', 'DIN 912 M4x12', ops=[(1, o) for p in ear for o in bolt(p, door - RIM)], torque=0.8)  # fmt: skip
         M.add('door_nuts', 'Nut in the frame', 4, 'buy', 'nut M4', ops=[(1 if i == 0 else -1, o) for p in ear for i, o in enumerate((('poly', [(p[0] + 4.04 * math.cos(math.radians(v)), p[1] + 4.04 * math.sin(math.radians(v))) for v in range(0, 360, 60)], inn + 1.6, inn + 4.8), ('cyl', 2.05, inn, inn + 6, *p)))])  # fmt: skip
-        M.said = dict(long=31 - door + 15)
+        M.said = dict(long=31 - door + 18, rpm=f"{q['rpm']:,}")
+    elif kind == 'M36D':
+        channel(M, kind, screws, ways)
     elif kind == 'M36B':
         lo, hi = -21.0, 43.0
         arm = [box(*v) for v in ((16, 29, -3, 3, -4, 0), (-29, -16, -3, 3, -4, 0), (-3, 3, 16, 29, -4, 0), (-3, 3, -29, -16, -4, 0))]
@@ -522,7 +633,7 @@ def hot(kind, Motor, screws, base):
     return M
 
 
-HEADS = {'M36P': (pump, 'M36'), 'M36A': (pump, 'M36'), 'A15G': (gripper, None), 'M20G': (worm, 'M20'), 'M20F': (roller, 'M20'), 'M36F': (fan, 'M36'), 'M36C': (fan, 'M36'), 'M36B': (fan, 'M36'), 'M36H': (hot, 'M36')}  # fmt: skip
+HEADS = {'M36P': (pump, 'M36'), 'M36A': (pump, 'M36'), 'A15G': (gripper, None), 'M20G': (worm, 'M20'), 'M20F': (roller, 'M20'), 'M36F': (fan, 'M36'), 'M36C': (fan, 'M36'), 'M36D': (fan, 'M36'), 'M36B': (fan, 'M36'), 'V120': (vent, None), 'M36H': (hot, 'M36')}  # fmt: skip
 
 
 def maker(kind):

@@ -19,19 +19,19 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 18,cells cabinet door,bolt,PEC,2,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
 19,cells cabinet mounting plate,bolt,PEC,3,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
 20,cells cabinet housing,bolt,PEC,4,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
-21,G0,+V,F0,bar,cabinet,blue,2.5,0.8,24,6.12,0.32,no,24 V of G0
-22,G0,-V,X0C,0,cabinet,white-blue,2.5,0.8,24,6.12,0.32,no,zero of G0
+21,G0,+V,F0,bar,cabinet,blue,2.5,0.8,24,6.46,0.34,no,24 V of G0
+22,G0,-V,X0C,0,cabinet,white-blue,2.5,0.8,24,6.46,0.34,no,zero of G0
 23,F0,1,X24A,+,cabinet,blue,1.0,0.8,24,3.48,0.45,no,"24 V for safety controller, coils of contactors and relays"
 24,F0,2,X24B,+,cabinet,blue,1.0,0.8,24,1.09,0.14,no,"24 V for contacts, feedback, solenoids of one cell"
-25,F0,3,X24K,+,cabinet,blue,1.0,0.8,24,1.55,0.2,no,"24 V for computer, bus and fans"
+25,F0,3,X24K,+,cabinet,blue,1.0,0.8,24,1.89,0.25,no,"24 V for computer, bus and fans"
 26,X24K,+,G12,in +,cabinet,blue,1.0,0.8,24,0.95,0.12,no,supply of G12
 27,G12,in -,X0C,0,cabinet,white-blue,1.0,0.8,24,0.95,0.12,no,supply of G12
 28,X24K,+,A20,+,cabinet,blue,1.0,0.8,24,0.1,0.01,no,supply of A20
 29,A20,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.1,0.01,no,supply of A20
-30,X24K,+,cells cabinet fan 1,+,cabinet,blue,1.0,0.8,24,0.25,0.03,no,supply of cells cabinet fan 1
-31,cells cabinet fan 1,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,no,supply of cells cabinet fan 1
-32,X24K,+,cells cabinet fan 2,+,cabinet,blue,1.0,0.8,24,0.25,0.03,no,supply of cells cabinet fan 2
-33,cells cabinet fan 2,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,no,supply of cells cabinet fan 2
+30,X24K,+,cells cabinet fan 1,+,cabinet,blue,1.0,0.8,24,0.42,0.05,no,supply of cells cabinet fan 1
+31,cells cabinet fan 1,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.42,0.05,no,supply of cells cabinet fan 1
+32,X24K,+,cells cabinet fan 2,+,cabinet,blue,1.0,0.8,24,0.42,0.05,no,supply of cells cabinet fan 2
+33,cells cabinet fan 2,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.42,0.05,no,supply of cells cabinet fan 2
 34,G12,out +,PC4,12 V +,cabinet,blue,1.0,0.8,12,1.7,0.44,no,"supply of the computer, over a cable with its plug"
 35,G12,out -,PC4,12 V -,cabinet,white-blue,1.0,0.8,12,1.7,0.44,no,"supply of the computer, over a cable with its plug"
 36,PC4,USB 1,A20,USB,cabinet,cable,cable,0.8,5,0.0,,no,RS485 ports

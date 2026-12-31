@@ -205,8 +205,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 204,XsensorsC,2.2,Seal air switch,1,W Seal air switch,core 1,0.34,4.6,24,0.02,0.04,no,1 while the seal air is there in front of its throttle
 205,Seal air switch,2,X1C,3,W Seal air switch,core 2,0.34,4.6,24,0.02,0.04,no,1 while the seal air is there in front of its throttle
 206,X1C,3,M3,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the seal air is there in front of its throttle
-207,F1,6,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.0,24,1.15,1.25,no,24 V for outputs
-208,X0,5.2,X0C,6.1,W Xoutputs,core 2,0.75,5.0,24,1.15,1.25,no,zero for outputs
+207,F1,6,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.0,24,1.14,1.24,no,24 V for outputs
+208,X0,5.2,X0C,6.1,W Xoutputs,core 2,0.75,5.0,24,1.14,1.24,no,zero for outputs
 209,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
 210,Stack light,red,M5,11,W Stack light,core 2,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
 211,Stack light,yellow,M5,12,W Stack light,core 3,0.5,4.0,24,0.2,0.26,no,"yellow, wants a person"
@@ -239,9 +239,9 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 238,Seal air,-,M5,14,W Seal air,core 2,0.5,4.5,24,0.04,0.06,no,open
 239,XoutputsC,2.1,Work light,+,W Work light,core 1,0.5,4.3,24,0.42,0.59,no,light
 240,Work light,-,M5,15,W Work light,core 2,0.5,4.3,24,0.42,0.59,no,light
-241,F1,6,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.15,0.12,no,24 V for outputs
-242,Xoutputs,1.2,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
-243,Cabinet fan,-,X0,6.1,cabinet,white-blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
+241,F1,6,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,1.14,0.12,no,24 V for outputs
+242,Xoutputs,1.2,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.42,0.07,no,"fan of the cabinet, always on"
+243,Cabinet fan,-,X0,6.1,cabinet,white-blue,0.5,0.5,24,0.42,0.07,no,"fan of the cabinet, always on"
 244,A11,13,XA,44,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
 245,XA,44,Hatch lock,door 1,WB Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
 246,Hatch lock,door 2,XA,45,WB Hatch lock,core 2,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"

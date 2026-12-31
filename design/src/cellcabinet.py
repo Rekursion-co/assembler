@@ -3,6 +3,9 @@
 Breakers, contactors, 24 V supplies and the safety circuit go into the cells cabinet: only there they stand together behind a door with a key. The rest goes into the cabinet of the cell, row by row, as long as there is room. What finds no room goes to the cells cabinet as well.
 """
 
+import csv
+import functools
+import pathlib
 import re
 
 import cellsets
@@ -258,6 +261,34 @@ def arrange(cells, front, set_=cellsets.CELLS):
         at |= {'cell frame': tuple(lo), 'cell frame 2': (hi[0], hi[1], lo[2]), 'PE': here, 'PEC': CF}
         out[c] = at
     return out, shelves
+
+
+@functools.cache
+def air_table():
+    p = pathlib.Path(__file__).resolve().parents[1] / 'Motors/inputs/cabinet_air.csv'
+    return {r['cabinet']: r for r in csv.DictReader(open(p, encoding='utf-8'))}
+
+
+def air(cabinet):
+    """(own fan, how many, own exhaust filter, how many) of a cabinet, from the one table that every list takes them from. None: nobody has decided yet, as in the second line."""
+    r = air_table().get(cabinet)
+    return r and (r['fan'], int(r['fans']), r['filter'], int(r['filters']))
+
+
+def openings(cabinet):
+    """Openings in the door, lid or end wall of a small cabinet: [(own part, x and y of the middle, width, height)], mm from its lower left corner, seen from outside."""
+    import ownheads
+
+    r = air_table().get(cabinet) or {}
+    out = []
+    for k in ('fan', 'filter'):
+        if r.get(f'{k}_x') and ' ' not in r[f'{k}_x']:
+            own = r[k] or r['fan']
+            out.append((own, float(r[f'{k}_x']), float(r[f'{k}_y']), *(ownheads.CHANNEL['fan' if k == 'fan' else 'outlet'] if own == 'M36D' else ownheads.GRILLE[own]['sheet'])))
+    return out
+
+
+OWN_FAN, OWN_FILTER = 'own fan {}', 'own exhaust filter {}'  # their names in inputs/cell_prices.csv
 
 
 def heat(loss, shelf, fans):

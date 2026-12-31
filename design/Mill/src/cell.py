@@ -15,7 +15,7 @@ sys.path.insert(0, str(HOME.parent / 'Motors/src'))
 sys.path.append(str(HOME / 'src'))  # at the end: the long mill has programs of the same names
 import clip  # noqa: E402
 import kit  # noqa: E402
-from kit import Cell, Place, block, box, cable_entry, hatch_lock, rod, table  # noqa: E402
+from kit import Cell, Place, block, box, cabinet_air, cable_entry, hatch_lock, rod, table  # noqa: E402
 
 kit.HOME = HOME
 kit.DENSITY.update({'mineral': 2.3, 'magnet': 7.5, 'EPDM': 1.2, 'carbide': 14.5})
@@ -1385,6 +1385,13 @@ def build():
     housing_joints(c)
     bed_inserts(c)
     c.cabinet_rest('Cabinet', 'base', FOLDED, 1, (2300, 2773))
+    # Its lid faces the chips. So fan and outlet M36D stand in its narrow end, and their grilles outside on the door behind it
+    for (kind, x, y), what in zip(cabinet_air('Mill: Cabinet'), ('fan', 'outlet')):
+        mid = FOLDED[1] - x, FOLDED[4] + y
+        c.opening('Cabinet', f'{kind} wall {what}', 'y', mid, FOLDED[3], -1.5)
+        c.opening('Cabinet door', kind, 'y', mid, 2953, 2.0, hole=3.0)
+    c.names['Cabinet']['note'] += '. Two openings and eight holes in its narrow end for our own fan M36D'
+    c.names['Cabinet door']['note'] += 'Two openings for the grilles of our own fan M36D, eight holes of 6 mm for rivet nuts M4'
     return c
 
 

@@ -95,6 +95,6 @@ LA093,95,Radiator fan wheel,1,PETG,filament,,,,15 % for supports and waste (assu
 LA094,96,Radiator bracket + Radiator bracket 2,2,EN AW-6082-T6,sheet,2,15,42,"flat size, to be corrected for the bend radius. 1 piece of 15 x 42 mm, 1 fold of 15 mm",0.003267,0.006804,"dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop","dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop",
 LA095,97,Cabinet foot + Cabinet foot 2,2,EN AW-6082-T6,flat,16,16,748,"sawn to size, 0/+0.5",0.5101,1.034,used mill of the workshop,used mill of the workshop,
 LA096,98,Tail quill,1,C45 bright,round,20,,106,"sawn, 2 mm longer to turn",0.1564,0.2614,bench lathe of the workshop,lathe cell,
-LA097,99,Cabinet lid,1,S275JR,sheet,1.5,400,700,cut to size,3.296,3.297,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
+LA097,99,Cabinet lid,1,S275JR,sheet,1.5,400,700,cut to size,2.929,3.297,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
 LA098,100,Cabinet plate,1,S275JR,sheet,2,336,644,cut to size,3.324,3.397,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
 LA099,101,Cabinet strip + Cabinet strip 2,2,S275JR,flat,6,15,320,"sawn to size, 0/+0.5",0.2249,0.4522,"used mill of the workshop, welder of the workshop","mill cell, welding outside",Cabinet: welded

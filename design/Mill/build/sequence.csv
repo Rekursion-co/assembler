@@ -166,11 +166,11 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 165,cell,mount the group,Cabinet foot,"drawings.pdf, page 115",Cabinet foot side + Cabinet foot side 2 + Cabinet foot end + Cabinet foot end 2,floor,,,,,,,,floor: four anchors M8,above,4.74,"mark the holes of Cabinet foot from the part itself, take it off again, drill: marked.csv, line 8"
 166,cell,rivet on,Suction outlet,"drawings.pdf, page 113",,Suction case,,,,,,,,Suction case: 8 blind rivets 3.2 x 6,the left,0.458,
 167,cell,rivet on,Housing angle back 2,"drawings.pdf, page 150",,Housing back left + floor,,,,,,,,Housing angle back 2: 2 blind rivets 3.2 x 8; floor: 1 M5 into threads cut through the wall of the frame,the front,0.0458,"mark the holes of Housing angle back 2 from the part itself, take it off again, drill: marked.csv, line 22"
-168,bench,lay down,Cabinet,"drawings.pdf, page 114",,,,,,,,,,,,10.1,
+168,bench,lay down,Cabinet,"drawings.pdf, page 114",,,,,,,,,,,,9.88,
 169,bench,glue in,Cabinet seal,sealing strip 9x3,,Cabinet,,,,,,,,"Cabinet: glued on its rim, pressed from 3 to 1 mm by the lid",above,0.02,
 170,bench,weld on,Cabinet strip 2,"drawings.pdf, page 164",,Cabinet,,,,,,,,Cabinet: welded,the front,0.438,"welds.csv, line 16"
 171,bench,weld on,Cabinet strip,"drawings.pdf, page 164",,Cabinet,,,,,,,,Cabinet: welded,the front,0.438,"welds.csv, line 15"
-172,cell,mount the group,Cabinet,"drawings.pdf, page 114",Cabinet seal + Cabinet strip + Cabinet strip 2,Cabinet foot side + Cabinet foot side 2,,,,,,,,Cabinet foot side: rolls out to the back on two rails; Cabinet foot side 2: rolls out to the back on two rails,the back,11,
+172,cell,mount the group,Cabinet,"drawings.pdf, page 114",Cabinet seal + Cabinet strip + Cabinet strip 2,Cabinet foot side + Cabinet foot side 2,,,,,,,,Cabinet foot side: rolls out to the back on two rails; Cabinet foot side 2: rolls out to the back on two rails,the back,10.8,
 173,cell,mount,Cabinet nut 3,rivet nut M4,,Cabinet,,,,,,,,Cabinet: squeezed into its hole of 6 mm,the right,0.002,
 174,cell,mount,Cabinet nut 2,rivet nut M4,,Cabinet,,,,,,,,Cabinet: squeezed into its hole of 6 mm,the right,0.002,
 175,cell,mount,Cabinet nut,rivet nut M4,,Cabinet,,,,,,,,Cabinet: squeezed into its hole of 6 mm,the right,0.002,
@@ -405,7 +405,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 404,cell,mount,Rivets strip long,blind rivet 3.2x6,,Housing left,,,,,,,,Housing left: closed in its holes,the left,0.004,
 405,cell,mount,Radiator bracket,"drawings.pdf, page 94",,Tank insert 5 + Radiator,"1 x M4x8, 1 x M3x8",325 326,2.4 / 1,"hex key 3, hex key 2.5",yes,long arm in the screw,,,above,0.0154,
 406,cell,mount,Cable foam,foam strip 25x20,,Cable bar,,,,,,,,Cable bar: clamped between the two bars,the front,0.004,
-407,cell,mount,Cabinet door,"drawings.pdf, page 135",,Door nut + Door nut 2,2 x M4x10,395 396,2.4,hex key 3,yes,long arm in the screw,,,the back,1.32,
+407,cell,mount,Cabinet door,"drawings.pdf, page 135",,Door nut + Door nut 2,2 x M4x10,395 396,2.4,hex key 3,yes,long arm in the screw,,,the back,0.912,
 408,cell,mount,Air hose,air hose 10 m,,Air inlet,,,,,,,,Air inlet: plugged in,above,0.4,
 409,cell,mount,Y end block,"drawings.pdf, page 47",,Y drive seat + Y end bearing,2 x M5x16,149 150,5.5,hex key 4,yes,long arm in the screw,,Y end block: slides in its bore when the screw gets warm,the back,0.106,
 410,cell,mount,Blow air switch,pressure switch G1/4,,Air valves,,,,,,,,Air valves: in a block G1/4 that is screwed to the strip on the valves,above,0.1,

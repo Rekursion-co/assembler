@@ -544,8 +544,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 543,XsensorsC,2.2,Glue air switch,1,W Glue air switch,core 1,0.34,4.2,24,0.02,0.04,no,1 while the syringe of the glue has more than 2 bar
 544,Glue air switch,2,X1C,18,W Glue air switch,core 2,0.34,4.2,24,0.02,0.04,no,1 while the syringe of the glue has more than 2 bar
 545,X1C,18,M3,14,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the syringe of the glue has more than 2 bar
-546,F1,4,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.2,24,0.73,0.82,no,24 V for outputs
-547,X0,14.2,X0C,8.1,W Xoutputs,core 2,0.75,5.2,24,0.73,0.82,no,zero for outputs
+546,F1,4,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.2,24,0.72,0.81,no,24 V for outputs
+547,X0,14.2,X0C,8.1,W Xoutputs,core 2,0.75,5.2,24,0.72,0.81,no,zero for outputs
 548,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,7.3,24,0.2,0.47,no,"red, stopped by a fault"
 549,Stack light,red,M7,15,W Stack light,core 2,0.5,7.3,24,0.2,0.47,no,"red, stopped by a fault"
 550,Stack light,yellow,M7,16,W Stack light,core 3,0.5,7.3,24,0.2,0.47,no,"yellow, wants a person"
@@ -649,9 +649,9 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 648,Xmodules,1.2,5 V converter,in +,cabinet,blue,0.75,0.5,24,0.02,0.0,no,converter for 5 V
 649,5 V converter,in -,X0,15.2,cabinet,white-blue,0.75,0.5,24,0.02,0.0,no,converter for 5 V
 650,5 V converter,out -,X0,16.1,cabinet,white-blue,0.75,0.5,24,0.02,0.0,no,converter for 5 V
-651,F1,4,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,0.73,0.08,no,24 V for outputs
-652,Xoutputs,1.2,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
-653,Cabinet fan,-,X0,16.2,cabinet,white-blue,0.5,0.5,24,0.43,0.07,no,"fan of the cabinet, always on"
+651,F1,4,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,0.72,0.08,no,24 V for outputs
+652,Xoutputs,1.2,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.42,0.07,no,"fan of the cabinet, always on"
+653,Cabinet fan,-,X0,16.2,cabinet,white-blue,0.5,0.5,24,0.42,0.07,no,"fan of the cabinet, always on"
 654,Laser limit resistor,1,Laser source,power in,plug,core 1,0.34,0.6,5,0.02,0.03,no,in the plug of the source: 20 mA give 3.74 V
 655,Laser limit resistor,2,Laser source,signal zero,plug,core 2,0.34,0.6,5,0.02,0.03,no,in the plug of the source: 20 mA give 3.74 V
 656,A15,9,XA,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 1"

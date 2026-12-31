@@ -50,7 +50,7 @@ CENTRAL = (  # 24 V inside the power cabinet: feed, what hangs on it, A. Behind 
     ('Safety circuit', 'safety controller, its contactors and relays, one door lock of 12 W and the horns', 1.6),
     ('Door locks and lamps', 'three lamp towers, smoke alarms, input module, receivers in the three door locks', 1.15),
     ('Computers and network', 'converter for two computers and the network switch, RS485 ports, input module', 1.9),
-    ('Cabinet fans', 'six fans of 0.35 A', 2.1),
+    ('Cabinet fans', 'six own fans M36C of 0.42 A', 2.52),
 )
 SOCKET_M = 4.0  # of mains cable for each socket of a USB hub, in the tray over the line. Assumption: measure it
 FRAME_BAR = 23  # earth wires on one bar of 24 screws, beside the main bond
