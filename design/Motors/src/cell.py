@@ -820,7 +820,7 @@ def stacker_lever(c, bar, foot, px, ym):
     a = c.buy('Stacker lift', 'Stacker', box(x - 7.5, x + 7.5, 264.5, 346.5, 1100, 1118), 'A15')
     for y_ in (320, 338):
         c.screw('M3', 10, (x, y_, 1090), (0, 0, 1), [pad, a], sink=3)
-    post = c.add('Stacker lever post', 'Stacker', [box(px, px + 11.5, y - 8, y + 8, 1090, 1135), rod('x', y, z, 2.6, px + 11.5, px + 16)], 'mill', AL)  # fmt: skip
+    post = c.add('Stacker lever post', 'Stacker', [box(px, px + 9.5, y - 8, y + 8, 1090, 1135), rod('x', y, z, 2.6, px + 9.5, px + 16)], 'mill', AL)  # fmt: skip
     for d in (-4.5, 4.5):
         c.screw('M3', 16, (px + 6, y + d, 1082), (0, 0, 1), [bar, post], sink=2)
     q = c.add(
@@ -828,17 +828,17 @@ def stacker_lever(c, bar, foot, px, ym):
         [box(px + 16.2, px + 19.8, y - 8, y + 72, z - 7, z + 7), box(px + 16.2, px + 19.8, y - 7, y + 7, z - 29, z)],
         'mill', AL,
         cut=[rod('x', y, z, 4, px + 15, px + 21), box(px + 15, px + 21, y + 52.5, y + 68.5, z - 4.02, z + 4.02), box(px + 15, px + 21, y - 4.02, y + 4.02, z - 26, z - 14.5)],
-        note='3.6 thick, so that it goes free between the cheeks of the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease',
+        note='3.6 thick, so that it goes free beside the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease',
     )  # fmt: skip
     b = c.buy('Lever bearing', 'Stacker lever', rod('x', y, z, 4, px + 16, px + 20), 'bearing 693')
     c.hold(b, q, 'pressed into the lever')
     c.screw('M3', 16, (px + 20, y, z), (-1, 0, 0), [b, post])
-    fork = c.add('Stacker rod fork', 'Stacker pull', box(px + 13, px + 23, pin - 20, pin + 5, 1102.5, 1112.5), 'mill', AL,
-                 cut=[box(px + 15.95, px + 20.05, pin - 11, pin + 6, 1102, 1113), rod('y', x, 1107.5, 1.65, pin - 21, pin - 11)],
+    fork = c.add('Stacker rod fork', 'Stacker pull', [box(px + 9.9, px + 23, pin - 20, pin - 11, 1102.5, 1112.5), box(px + 9.9, px + 15.95, pin - 11, pin + 5, 1102.5, 1112.5)], 'mill', 'C45',
+                 cut=rod('y', x, 1107.5, 1.65, pin - 21, pin - 10),
                  note='M4 for the rod of the actuator, 8 deep, thread lock 222')  # fmt: skip
-    c.hold(fork, q, 'turned 8 mm onto the thread M4 of the rod of the Stacker lift, and its roller runs in the slot of the lever')
+    c.hold(fork, q, 'turned 8 mm onto the thread M4 of its rod. The roller of the fork runs in the slot of the lever')
     roll = c.buy('Lever roller', 'Stacker pull', rod('x', pin, 1107.5, 4, px + 16, px + 20), 'bearing 693')
-    c.screw('M3', 10, (px + 23, pin, 1107.5), (-1, 0, 0), [fork, roll, fork])
+    c.screw('M3', 10, (px + 20, pin, 1107.5), (-1, 0, 0), [roll, fork])
     link = c.add('Stacker link', 'Stacker lift', [box(px + 10.4, px + 15, ym - 22, ym - 12, 1149, 1181.9), box(px + 12, px + 15, ym - 22, ym + 8, 1181.9, 1190), rod('x', ym - 17, top, 2.6, px + 15, px + 16)], 'mill', AL)  # fmt: skip
     for y_ in (ym - 9, ym + 4.5):
         c.screw('M3', 8, (px + 15, y_, 1186), (-1, 0, 0), [link, foot])
@@ -2499,7 +2499,7 @@ def runner(c):
             note='teeth of module 0.5 along the side that looks to the pinion, 62 long, drawn to the pitch line. ' + ('The rod of the drive goes into the thread M4 of its upright lug, flush with the outside, thread lock 222: set it so that the fingers are shut 0.1 before the rod is in' if i == 1 else 'Set it with the first one so that both fingers meet in the middle within 0.1'),
         )  # fmt: skip
         for y_ in (PIVOT - 7, PIVOT + 5):
-            c.screw('M3', 8, (tip + s * 47.5, y_, h - 27), (0, 0, 1), [rk, foot], sink=1)
+            c.screw('M3', 8, (tip + s * 46.5, y_, h - 27), (0, 0, 1), [rk, foot], sink=1)
         c.hold(pinion, rk, 'teeth in mesh')
         c.axis(
             f'Runner finger {i}',

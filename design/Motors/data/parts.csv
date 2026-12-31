@@ -142,10 +142,10 @@ no,name,group,make,material,size,kg,usd,note
 141,Stacker rod,Stacker lift,bar,C45,10x10x107,0.066,,
 142,Stacker drive foot,Stacker,mill,EN AW-6082,38x28x10,0.0287,,
 143,Stacker lift,Stacker,buy,A15,15x82x18,0.06,15.8,
-144,Stacker lever post,Stacker,mill,EN AW-6082,16x16x45,0.0226,,
-145,Stacker lever,Stacker lever,mill,EN AW-6082,3.6x80x36,0.0122,,"3.6 thick, so that it goes free between the cheeks of the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease"
+144,Stacker lever post,Stacker,mill,EN AW-6082,16x16x45,0.0188,,
+145,Stacker lever,Stacker lever,mill,EN AW-6082,3.6x80x36,0.0122,,"3.6 thick, so that it goes free beside the fork. The bearing is pressed into Ø8 P7, both slots are 8.04 wide and smooth: a roller of 8 runs in them. Grease"
 146,Lever bearing,Stacker lever,buy,bearing 693,4x8x8,0.0008,0.2,
-147,Stacker rod fork,Stacker pull,mill,EN AW-6082,10x25x10,0.0048,,"M4 for the rod of the actuator, 8 deep, thread lock 222"
+147,Stacker rod fork,Stacker pull,mill,C45,13.1x25x10,0.0162,,"M4 for the rod of the actuator, 8 deep, thread lock 222"
 148,Lever roller,Stacker pull,buy,bearing 693,4x8x8,0.0008,0.2,
 149,Stacker link,Stacker lift,mill,EN AW-6082,5.6x30x41,0.0061,,
 150,Lever roller 2,Stacker lift,buy,bearing 693,4x8x8,0.0008,0.2,

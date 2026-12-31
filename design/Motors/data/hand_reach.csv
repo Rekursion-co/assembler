@@ -5,6 +5,8 @@ line runs,group Cut bridge,0 to 4,fingertip,2,more than 52,,no
 line runs,group Cut head,0 to 4,fingertip,2,more than 52,,no
 line runs,group Stacker,0 to 4,fingertip,2,more than 52,,no
 line runs,group Stacker lift,0 to 4,fingertip,2,more than 52,,no
+line runs,group Stacker lever,0 to 4,fingertip,2,more than 52,,no
+line runs,group Stacker pull,0 to 4,fingertip,2,more than 52,,no
 line runs,group door,0 to 4,fingertip,2,more than 52,,no
 line runs,group Press head,0 to 4,fingertip,2,more than 52,,no
 line runs,group Grind head,0 to 4,fingertip,2,more than 52,,no
@@ -32,6 +34,8 @@ line runs,group Cut bridge,4 to 6,fingertip,10,more than 60,,no
 line runs,group Cut head,4 to 6,fingertip,10,more than 60,,no
 line runs,group Stacker,4 to 6,fingertip,10,more than 60,,no
 line runs,group Stacker lift,4 to 6,fingertip,10,more than 60,,no
+line runs,group Stacker lever,4 to 6,fingertip,10,more than 60,,no
+line runs,group Stacker pull,4 to 6,fingertip,10,more than 60,,no
 line runs,group door,4 to 6,fingertip,10,more than 60,,no
 line runs,group Press head,4 to 6,fingertip,10,more than 60,,no
 line runs,group Grind head,4 to 6,fingertip,10,more than 60,,no
@@ -59,6 +63,8 @@ line runs,group Cut bridge,6 to 8,finger up to the knuckle,20,more than 70,,no
 line runs,group Cut head,6 to 8,finger up to the knuckle,20,more than 70,,no
 line runs,group Stacker,6 to 8,finger up to the knuckle,20,more than 70,,no
 line runs,group Stacker lift,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Stacker lever,6 to 8,finger up to the knuckle,20,more than 70,,no
+line runs,group Stacker pull,6 to 8,finger up to the knuckle,20,more than 70,,no
 line runs,group door,6 to 8,finger up to the knuckle,20,more than 70,,no
 line runs,group Press head,6 to 8,finger up to the knuckle,20,more than 70,,no
 line runs,group Grind head,6 to 8,finger up to the knuckle,20,more than 70,,no
@@ -86,6 +92,8 @@ line runs,group Cut bridge,8 to 10,finger up to the knuckle,80,more than 130,,no
 line runs,group Cut head,8 to 10,finger up to the knuckle,80,more than 130,,no
 line runs,group Stacker,8 to 10,finger up to the knuckle,80,more than 130,,no
 line runs,group Stacker lift,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Stacker lever,8 to 10,finger up to the knuckle,80,more than 130,,no
+line runs,group Stacker pull,8 to 10,finger up to the knuckle,80,more than 130,,no
 line runs,group door,8 to 10,finger up to the knuckle,80,more than 130,,no
 line runs,group Press head,8 to 10,finger up to the knuckle,80,more than 130,,no
 line runs,group Grind head,8 to 10,finger up to the knuckle,80,more than 130,,no
@@ -113,6 +121,8 @@ line runs,group Cut bridge,10 to 12,hand,100,more than 150,,no
 line runs,group Cut head,10 to 12,hand,100,more than 150,,no
 line runs,group Stacker,10 to 12,hand,100,more than 150,,no
 line runs,group Stacker lift,10 to 12,hand,100,more than 150,,no
+line runs,group Stacker lever,10 to 12,hand,100,more than 150,,no
+line runs,group Stacker pull,10 to 12,hand,100,more than 150,,no
 line runs,group door,10 to 12,hand,100,more than 150,,no
 line runs,group Press head,10 to 12,hand,100,more than 150,,no
 line runs,group Grind head,10 to 12,hand,100,more than 150,,no
@@ -140,6 +150,8 @@ line runs,group Cut bridge,12 to 20,hand,120,more than 170,,no
 line runs,group Cut head,12 to 20,hand,120,more than 170,,no
 line runs,group Stacker,12 to 20,hand,120,more than 170,,no
 line runs,group Stacker lift,12 to 20,hand,120,more than 170,,no
+line runs,group Stacker lever,12 to 20,hand,120,more than 170,,no
+line runs,group Stacker pull,12 to 20,hand,120,more than 170,,no
 line runs,group door,12 to 20,hand,120,more than 170,,no
 line runs,group Press head,12 to 20,hand,120,more than 170,,no
 line runs,group Grind head,12 to 20,hand,120,more than 170,,no
@@ -167,6 +179,8 @@ line runs,group Cut bridge,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group Cut head,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group Stacker,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group Stacker lift,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Stacker lever,20 to 30,arm up to the shoulder,850,more than 900,,no
+line runs,group Stacker pull,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group door,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group Press head,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group Grind head,20 to 30,arm up to the shoulder,850,more than 900,,no
@@ -182,18 +196,20 @@ line runs,group Join tool,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group Driver bit,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group load,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group contacts,20 to 30,arm up to the shoulder,850,more than 900,,no
-line runs,group runner,20 to 30,arm up to the shoulder,850,905,6061 704 14,no
+line runs,group runner,20 to 30,arm up to the shoulder,850,903,6061 782 14,no
 line runs,group runner lift,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group arm,20 to 30,arm up to the shoulder,850,more than 900,,no
 line runs,group hand,20 to 30,arm up to the shoulder,850,more than 900,,no
-line runs,group finger 1,20 to 30,arm up to the shoulder,850,861,6061 55 14,no
-line runs,group finger 2,20 to 30,arm up to the shoulder,850,861,6061 55 14,no
+line runs,group finger 1,20 to 30,arm up to the shoulder,850,861,6061 61 14,no
+line runs,group finger 2,20 to 30,arm up to the shoulder,850,861,6061 61 14,no
 line runs,group coil,30 to 40,arm up to the shoulder,850,more than 900,,no
 line runs,group rolls,30 to 40,arm up to the shoulder,850,more than 900,,no
 line runs,group Cut bridge,30 to 40,arm up to the shoulder,850,more than 900,,no
 line runs,group Cut head,30 to 40,arm up to the shoulder,850,more than 900,,no
 line runs,group Stacker,30 to 40,arm up to the shoulder,850,more than 900,,no
 line runs,group Stacker lift,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Stacker lever,30 to 40,arm up to the shoulder,850,more than 900,,no
+line runs,group Stacker pull,30 to 40,arm up to the shoulder,850,more than 900,,no
 line runs,group door,30 to 40,arm up to the shoulder,850,more than 900,,no
 line runs,group Press head,30 to 40,arm up to the shoulder,850,more than 900,,no
 line runs,group Grind head,30 to 40,arm up to the shoulder,850,more than 900,,no
@@ -221,6 +237,8 @@ line runs,group Cut bridge,40 to 120,arm up to the shoulder,850,more than 900,,n
 line runs,group Cut head,40 to 120,arm up to the shoulder,850,more than 900,,no
 line runs,group Stacker,40 to 120,arm up to the shoulder,850,more than 900,,no
 line runs,group Stacker lift,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Stacker lever,40 to 120,arm up to the shoulder,850,more than 900,,no
+line runs,group Stacker pull,40 to 120,arm up to the shoulder,850,more than 900,,no
 line runs,group door,40 to 120,arm up to the shoulder,850,more than 900,,no
 line runs,group Press head,40 to 120,arm up to the shoulder,850,more than 900,,no
 line runs,group Grind head,40 to 120,arm up to the shoulder,850,more than 900,,no
