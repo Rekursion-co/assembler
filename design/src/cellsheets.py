@@ -452,7 +452,10 @@ def unfold(p):
     if not hasattr(p, 'laid'):
         s = p.laid = cellfold.unfold(p)
         fam = next((f for k, f in FAMILY.items() if p.material.startswith(k)), 'plastic')
-        s.t = (cellfold.stock(s.t, fam) if fam in ('aluminium', 'steel') and s.t <= 10 else cl.up(s.t, cl.PLATE[fam])) or s.t  # fmt: skip
+        if fam == 'plastic' and re.match('spring steel', p.material):
+            fam = 'steel'
+        thin = next((v for v in cl.THIN if abs(v - s.t) < 0.011), None)  # strip, foil and shim are bought as thick as the part
+        s.t = thin or (cellfold.stock(s.t, fam) if fam in ('aluminium', 'steel') and s.t <= 10 else cl.up(s.t, cl.PLATE[fam])) or s.t  # fmt: skip
     return p.laid
 
 

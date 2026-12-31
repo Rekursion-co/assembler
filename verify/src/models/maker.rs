@@ -418,12 +418,15 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
 fn stations(d: &Design, unlucky: &[Made]) -> Vec<Finding> {
     let (mut strong, mut room) = (Worst::least(), Worst::least());
     let list = d.rows("Motors/inputs/replaces.csv");
+    let front = d.rows("Motors/made/front.csv"); // as they are drawn, with the encoder board behind them
     for r in d.rows("Motors/inputs/stations.csv").iter() {
         let Some(by) = list.iter().find(|l| l["kind"] == r["kind"]) else { continue }; // `all_replaced` tells
         let m = motor(unlucky, &by["made"]);
         let need = r.f("load_N") * (r.f("arm_mm") + r.f("lead_mm") / (2.0 * PI * r.f("eff"))) / 1000.0;
         strong.see(m.curve[0].1 / need, format!("{} as {}", m.name, &r["kind"]));
-        room.see(r.f("room_mm") - m.length - r.f("extra_mm"), format!("{} as {}", m.name, &r["kind"]));
+        let drawn = front.iter().find(|q| q["motor"] == by["made"] && by["made"].starts_with('M'));
+        let long = drawn.map_or(m.length, |q| q.f("long"));
+        room.see(r.f("room_mm") - long - r.f("extra_mm"), format!("{} as {}", m.name, &r["kind"]));
     }
     vec![
         least(
@@ -437,7 +440,7 @@ fn stations(d: &Design, unlucky: &[Made]) -> Vec<Finding> {
         .basis("wire tension at the end of the range of the load cell. The station turns with 5 rpm"),
         least("maker.station_room", "Length left for the made motors in the winding station", room.value(), "mm", 1.0)
             .worst(room.at)
-            .basis("inputs/stations.csv, sizes from Stations/Winding/purchased.csv"),
+            .basis("inputs/stations.csv, sizes from Stations/Winding/purchased.csv, the motors as they are drawn in Motors/made/front.csv"),
     ]
 }
 

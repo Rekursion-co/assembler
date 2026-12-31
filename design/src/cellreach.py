@@ -6,6 +6,7 @@ housing: a box that people stand outside of. open: a part that is away. guard: t
 whole frame of the line count too (guard.py, rails.py).
 danger: a part, a group on the whole way of its axes, a box, or "every axis". still: a group with an axis that only a person moves.
 closes: a small part that does close a gap. wall: a box that is no part of the cell.
+stops: a wall that this danger cannot get through: what its axes could reach on paper beyond this box does not count.
 inputs/openings.csv has the lengths of ISO 13857, table 4.
 For each line of that table a cube as big as the smallest opening of the line looks for its way through all gaps between the parts of
 data/parts.csv, the bodies of data/around.csv and the floor. It may go as deep as the standard says for the largest opening of
@@ -147,6 +148,13 @@ class Cell:
                     if not r['box'] and not of:
                         sys.exit(f"{s.name}, inputs/reach.csv: no part and no group is called {r['what']}")
                     danger[r['what']] = [box(r)] if r['box'] else [b for n in of for b in s.swept(n)]
+            for r in L:
+                if r['kind'] == 'stops':
+                    if r['what'] not in danger:
+                        sys.exit(f"{s.name}, inputs/reach.csv: {r['what']} is no danger, so nothing stops it")
+                    q = box(r)
+                    cut_ = [np.array([np.maximum(b[0], q[0]), np.minimum(b[1], q[1])]) for b in danger[r['what']]]
+                    danger[r['what']] = [b for b in cut_ if (b[1] > b[0]).all()]
             hides = {n for n in s.group if any(fnmatch.fnmatchcase(n, a) for a in away)}
             small = {n for n in s.group for r in L if r['kind'] == 'closes' and fnmatch.fnmatchcase(n, r['what'])}
             wall = [
@@ -218,16 +226,21 @@ def ways(housing, wall, danger, size, deep):
             new.append(to[ok])
         front = np.unique(np.concatenate(new))
     out = {}
-    meets = lambda b: np.ix_(*((x[1:] > b[0, k]) & (x[:-1] < b[1, k]) for k, x in enumerate(K)))
+    meets = lambda b: tuple(
+        slice(int(np.searchsorted(x[1:], b[0, k], 'right')), int(np.searchsorted(x[:-1], b[1, k])))
+        for k, x in enumerate(K)
+    )
+    reach = np.where(inside, far, np.float32(np.inf))  # an axis may be longer than the housing, which then stops it
     for name, B in danger.items():
-        near = np.full(n, np.inf, np.float32)
+        best = np.inf, 0
         for b in B:
             at = meets(b + grow)
-            near[at] = np.where(
-                inside[at], far[at], np.inf
-            )  # an axis may be longer than the housing, which then stops it
-        i = np.unravel_index(int(near.argmin()), n)
-        d = float(near[i])
+            part = reach[at]
+            if part.size:
+                q = np.unravel_index(int(part.argmin()), part.shape)
+                best = min(best, (float(part[q]), int(np.ravel_multi_index([a.start + v for a, v in zip(at, q)], n))))
+        i = np.unravel_index(best[1], n)
+        d = best[0]
         if d == np.inf:
             out[name] = np.inf, ''
             continue
@@ -299,7 +312,20 @@ def test(name):
 
         return change
 
-    kinds = dict(gone=gone, shapes=shapes, window=window)
+    def bare(what, sheet):
+        """The parts that fill an opening are away, and so are the bars of the sheet across it."""
+
+        def change(T):
+            at = [six(r) for r in T['shapes'] if r['what'] == 'add' and fnmatch.fnmatchcase(r['name'], what)]
+            lo, hi = np.min([b[0] for b in at], 0), np.max([b[1] for b in at], 0)
+            cut = [r for r in T['shapes'] if (r['name'], r['what'], r['shape']) == (sheet, 'cut', 'box') and (six(r)[0] < hi).all() and (six(r)[1] > lo).all()]
+            gone(what)(T)
+            q = np.array([np.min([six(r)[0] for r in cut], 0), np.max([six(r)[1] for r in cut], 0)])
+            T['shapes'].append(cut[0] | {f'{a}{i}': str(q[i, j]) for i in (0, 1) for j, a in enumerate('xyz')})
+
+        return change
+
+    kinds = dict(gone=gone, shapes=shapes, window=window, bare=bare)
     plants = [(t, kinds[f](*a)) for t, f, *a in PLANTS[name]]
     good = 0
     for what, change in plants:
@@ -320,6 +346,7 @@ PLANTS = {
         ('a wall to the hall that ends 10 mm over the floor', 'shapes', 'Housing back low', 'add', 'z0', 7.0),
         ('no chip hatch and no bin behind it', 'gone', 'Chip *'),
         ('a gap of 60 mm over the wall to the aisle', 'shapes', 'Housing front', 'add', 'z1', -60.0),
+        ('no grille and no box at the fan, and no bars in the door before it', 'bare', 'Cabinet fan*', 'Cabinet door'),
     ],
     'Lathe': [
         ('a window of 50 x 50 in the wall to the aisle', 'window', 'Housing front', 5600, 1700),

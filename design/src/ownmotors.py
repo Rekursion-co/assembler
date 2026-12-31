@@ -455,7 +455,7 @@ def sheet_page(doc, M):
     m, s = ownparts.MOTORS[k], M.said
     A, B = ownparts.lamination(k)
     step = k in ownparts.STEP
-    T = ['M270-35A, 0.35 mm, with bonding varnish on both sides. Cut from the strip of 72 mm. The outline of the laser stands in Motors/made as DXF, layer CUT, unit mm. It is the finished size: the cell leaves 0.05 on bore and rotor for the wheel.']  # fmt: skip
+    T = ['M270-35A, 0.35 mm, with bonding varnish on both sides. Cut from the strip of 62 mm. The outline of the laser stands in Motors/made as DXF, layer CUT, unit mm. It is the finished size: the cell leaves 0.05 on bore and rotor for the wheel.']  # fmt: skip
     page, sh, y = new_page(doc, f'{M.kind}: sheets of stator and rotor', T)
     h = m['half']
     q = 330 / (2 * h)

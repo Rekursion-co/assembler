@@ -1,5 +1,5 @@
 item,usd_per_kg,usd,how,source
-strip,4.4,,kg,"35H300 coil, 0.35 mm, C5 coating, US$3.90 to 4.40 per kg, upper end taken. Next grade down, price list of 2025. Bonding varnish and slitting to 72 mm are not in it: ask for a quote. Bulk 35W300 US$0.5 to 1.5 from 500 kg, marketplace. https://www.huaxiao-alloy.com/blog/how-much-does-electrical-steel-cost.html seen 28 December 2026"
+strip,4.4,,kg,"35H300 coil, 0.35 mm, C5 coating, US$3.90 to 4.40 per kg, upper end taken. Next grade down, price list of 2025. Bonding varnish and slitting to 62 mm are not in it: ask for a quote. Bulk 35W300 US$0.5 to 1.5 from 500 kg, marketplace. https://www.huaxiao-alloy.com/blog/how-much-does-electrical-steel-cost.html seen 28 December 2026"
 wire,20.8,,kg,"Essex Soderon FS/155, AWG 24 = 0.51 mm, single build, 10 lb spool US$94.35, read in the search result. Smaller sizes cost more per kg. In 500 g spools EUR 42 to 64 per kg (Buerklin). https://www.electro-wind.com/wpgrp-magnet-winding-wire/l/wcond-copper/wmodel-soderon-fs-155/wsize-24 seen 28 December 2026"
 aluminium,5.2,,kg,"cut to size, AUD 8.1 a kg, see aluminium in design/inputs/prices.csv"
 steel,1.361,,kg,"Estimate on the page of a steel importer, plate AUD 1,650 to 2,100 per t, upper end taken; sections up to 2,400. Bought in small cut pieces it costs clearly more. https://camasteel.com/?p=8077 seen 28 December 2026"

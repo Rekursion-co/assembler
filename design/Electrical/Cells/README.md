@@ -51,7 +51,7 @@ Which number belongs to which side is a proposal, in the order front, back, left
 |---|---|---|---|---|
 | cells cabinet | 424 | 2 | 39.0 | 40 |
 | Motors: Cell cabinet | 65 | 1 | 33.0 | 45 |
-| Mill: Cabinet | 230 | 1 | 41.2 | 45 |
+| Mill: Cabinet | 230 | 1 | 41.4 | 45 |
 | Lathe: Cabinet | 65 | 1 | 33.1 | 45 |
 | Gauge: Control box | 4 | 0 | 35.3 | 45 |
 

@@ -806,6 +806,7 @@ BLIND = [
     ('.*Mill', 'Oil mist unit has no effect', 'a person looks once a week, cells/care.csv'),
     ('.*Mill', 'Filter thermostat stuck at 1', 'the thermometer beside it sees the same fire'),
     ('.*Mill', 'Air pressure stuck at 1', 'the switch behind the shuttle valve misses the air, or Tool released does'),
+    ('Motors', 'a stator cools three times as slowly', 'a person holds a hand on it before the plug goes into its bore, cells/steps.csv'),  # fmt: skip
     ('Motors', 'Laser source ready stuck at 1', 'no beam cuts no sheet, and the lift of the stack finds none'),
     ('Motors', 'Laser source fault stuck at 0', 'no beam cuts no sheet, and the lift of the stack finds none'),
     ('Motors', 'Laser has mains stuck at 1', 'only the signal lies: the contactors open without the program'),
@@ -1147,6 +1148,17 @@ def more_motors(film):
 
         rig.B.move = move
 
+    # before the grinding table gets its job, which begins with the wait
+    w = film.at[0][1].w
+    cool = next(t for t, m, *_ in film.used if m == 'grind') - w.short * w.q['cools'][film.spec['list']] - 5.0
+
+    def minute(rig):
+        rig.S.L[0]['spec']['par']['cool_s'] = 60.0
+
+    def at_once(rig):
+        m = next(m for m in rig.cell.m.values() if m.unit == 'grind')
+        m.q = m.q | dict(rules=[r for r in m.q['rules'] if r.get('name') != 'the stator cools'])
+
     return [
         (
             'the brake of the wire pulls twice as hard',
@@ -1207,6 +1219,9 @@ def more_motors(film):
         ),
         *springs('Press', 'press'),
         *springs('Join', 'joining table'),
+        ('a job gives the hot stator one minute to cool', minute, cool, ['the stator comes from the oven']),
+        ('the wait for the hot stator is not in the tables', at_once, cool, ['the wheel would touch a hot stator']),
+        ('a stator cools three times as slowly', set_('lag', 3.0), cool, ['']),
     ]
 
 

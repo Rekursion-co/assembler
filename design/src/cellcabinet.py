@@ -305,7 +305,7 @@ def openings(cabinet):
     return out
 
 
-FLOW = {'M36D': 48}  # m3/h of a fan that gives less than FAN_M3H with half the dust in its mats, src/ownduty.py
+FLOW = {'M36D': 47}  # m3/h of a fan that gives less than FAN_M3H with half the dust in its mats, src/ownduty.py
 OWN_FAN, OWN_FILTER = 'own fan {}', 'own exhaust filter {}'  # their names in inputs/cell_prices.csv
 
 

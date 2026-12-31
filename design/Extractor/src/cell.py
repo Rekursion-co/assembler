@@ -55,10 +55,10 @@ def filter_(c, lid):
     for x in (-118, 118):
         arm = c.add('Filter arm', g, box(min(x, x * 0.66), max(x, x * 0.66), -10, 10, 181, 187), 'bar', ST,
                     cut=rod('z', x, 0, 3.3, 180, 188))  # fmt: skip
-        c.hold(arm, b, 'welded')
+        c.hold(b, arm, 'welded')
         r = c.add('Filter rod', g, rod('z', x, 0, 3, 170, 510), 'bar', ST, note='threaded rod M6 with a nut below')
         c.hold(r, lid, 'thread in the lid, 8 mm deep')
-        c.hold(b, r, 'nut under the arm')
+        c.hold(arm, r, 'nut under the arm')
 
 
 def fan(c, lid):
@@ -83,8 +83,8 @@ def fan(c, lid):
                 cut=[box(D - 1, D + 58.5, -124.5, 124.5, LID + 1.5, TOP - 1.5), rod('x', 0, (LID + TOP) / 2, 73.5, D + 50, D + 111)],
                 kg=1.1, note='from 244 x 72 mm to a pipe of 150 mm')  # fmt: skip
     c.hold(out, walls[3], 'eight rivets')
-    p = c.add('Motor plate', g, box(-D, D, -D, D, TOP, TOP + 8), 'mill', AL, cut=rod('z', 0, 0, 12, TOP - 1, TOP + 9),
-              note='the air of the wheel sweeps its lower side and cools motor, drive and supply')  # fmt: skip
+    p = c.add('Motor plate', g, box(-D, D, -D, D, TOP, TOP + 8), 'mill', AL, cut=rod('z', 0, 0, 11.02, TOP - 1, TOP + 9),
+              note='bore 22 H8 for the pilot of the motor. The air of the wheel sweeps its lower side and cools motor, drive and supply')  # fmt: skip
     posts = []
     for x in (-128, 128):
         for y in (-134, 134):
@@ -92,18 +92,27 @@ def fan(c, lid):
             c.screw('M5', 20, (x, y, 510), (0, 0, 1), [lid, q], sink=5)
             c.screw('M5', 20, (x, y, TOP + 8), (0, 0, -1), [p, q], sink=5)
             posts.append(q)
-    m = c.buy('Fan motor', g, [rod('z', 0, 0, 29.8, TOP + 8, TOP + 85), rod('z', 0, 0, 11, TOP + 5, TOP + 8)], 'M60F', cut=rod('z', 0, 0, 7.1, TOP + 4, TOP + 86))  # fmt: skip
-    for x, y in ((15.6, 15.6), (-15.6, 15.6), (15.6, -15.6), (-15.6, -15.6)):
-        c.screw('M4', 14, (x, y, TOP), (0, 0, 1), [p, m], sink=2.5)
+    face = TOP + 8  # the front of the motor lies on the plate, its shaft points down
+    end = face + float(kit.FRONT['M60F']['long'])
+    low = face - float(kit.FRONT['M60F']['shaft_out'])
+    m = c.motor('Fan motor', g, 'M60F', 'z', (0, 0), face, -1, shaft=0, hole=rod('z', 0, 0, 7.1, face - 1, end + 1))
+    for x, y in kit.corners('M60F'):  # more than 6 mm in the cap would meet the winding
+        c.screw('M4', 10, (x, y, TOP), (0, 0, 1), [p, m], sink=2.5)
     w0 = LID + 12  # lower rim of the wheel
     back = w0 + 14 + WIDE  # its disc
-    s = c.buy('Motor shaft', 'Wheel', rod('z', 0, 0, 7, w0 + 24, TOP + 84), 'shaft of the motor')
+    s = c.buy(
+        'Motor shaft',
+        'Wheel',
+        rod('z', 0, 0, 7, low, end - 2),
+        'shaft of the motor',
+        note='with a thread M5, 16 deep, in its end',
+    )
     c.hold(s, m, 'two bearings')
     wheel = c.add(
-        'Fan wheel', 'Wheel', [rod('z', 0, 0, R, back, back + 4), rod('z', 0, 0, 14, back - 22, back + 9), rod('z', 0, 0, R, w0 + 11, w0 + 14, IN), rod('z', 0, 0, IN + 3, w0, w0 + 11, IN),
+        'Fan wheel', 'Wheel', [rod('z', 0, 0, R, back, back + 4), rod('z', 0, 0, 14, low - 1, back + 9), rod('z', 0, 0, R, w0 + 11, w0 + 14, IN), rod('z', 0, 0, IN + 3, w0, w0 + 11, IN),
         *(b for k in range(7) for b in blade(k, w0 + 14, back))], 'mill', AL, cut=rod('z', 0, 0, 7.02, w0, back + 10), kg=0.42,
         note='disc, seven blades and hub milled from one block, cover ring riveted on the blades. Balanced to G6.3')  # fmt: skip
-    c.hold(wheel, s, 'clamped with a screw M8 in the end of the shaft')
+    c.hold(wheel, s, 'clamped with a washer and a screw M5 in the end of the shaft')
     c.axis(
         'Wheel', 'Wheel', 'base', 'turn', (0, 0, 1), (0, 0, 0), 0, 360, 0, 'M60F', 360, 'fan', speed=54000, accel=9000
     )

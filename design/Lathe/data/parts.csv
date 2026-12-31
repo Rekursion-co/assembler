@@ -142,7 +142,7 @@ no,name,group,make,material,size,kg,usd,note
 141,Set screw 8,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
 142,Touch probe,Turret,buy,EN AW-6082,12x19x7.5,0.05,57.02,for turned parts
 143,Set screw 9,Turret,buy,set screw M5x5,5x5x5,0.0005,0.05,
-144,Rest arm,Z,bar,S275,36x416x20,2.3512,,flat bar 36 x 20 under the right prong
+144,Rest arm,Z,bar,S275,36x416x20,2.3503,,flat bar 36 x 20 under the right prong. The motor of the rest reaches over a pocket 0.5 deep
 145,Rest base,Z,mill,EN AW-6082,102x181x14,0.6979,,
 146,Rest rail,Z,buy,rail MGN12,12x178x8,0.07,8,
 147,Rest block,Rest,buy,block MGN12H,27x45.4x10,0.054,12,

@@ -2,7 +2,7 @@ bought,kind,made,pieces,price_line,note,first_line
 42CME06,CS-42,M42,56,42CME06,"Same flange, 5 mm shaft and drive. 51 mm long instead of up to 97 mm",
 42CME08-BZ,CS-42,M42B,93,42CME08-BZ,M42 with the brake behind the encoder side bearing,
 17HS19-2004-ME1K,CS-42S,M42,37,17HS19-2004-ME1K,The 52 mm of the units stay,
-17HS08-1004-ME1K,CS-42P,M42P,2,17HS08-1004-ME1K,24 mm long,
+17HS08-1004-ME1K,CS-42P,M42P,2,17HS08-1004-ME1K,"26.4 mm long with our encoder board. The slot in the two heads is 27.3 high and 43.2 wide",
 57 mm 2 Nm,CS-57,M57,1,57 mm 2 Nm,,
 57 mm 2 Nm brake,CS-57,M57B,5,57 mm 2 Nm with brake,,
 23HS30-5004-ME1K,CS-57S,M57,5,23HS30-5004-ME1K,The 76 mm of the units stay,
@@ -21,7 +21,7 @@ motor cell cabinet M36C,cells cabinet,M36C,1,,fan in the door of the small cabin
 614NHH,fan,M36B,1,614NHH,"Drawn, but it gives 12 to 13 m3/h through its mat by calculation and the oven wants 20 to 40: a motor of 36 mm shuts a third of a hole of 60 mm. The first line buys the fan",buy
 YJ61-16,oven fan,M36H,1,YJ61-16,"Drawn: the motor stands 40 mm over the roof, only a shaft and a wheel of stainless steel are in the hot air. But the oven gives its fan 230 V (circuit P-O1), and this motor stands 24 V. The first line buys the fan until that circuit is drawn again",buy
 EPG02 gripper,gripper,A15G,4,EPG02,"The motor of the A15, its nut is a wedge that draws two jaws together. 24 x 32 x 82 mm, both jaws in the front end. It holds without current",
-closed loop 42 mm step motor,station turner,M42P,1,,"Winding station. 24 mm long, so the drive board fits behind it",
+closed loop 42 mm step motor,station turner,M42P,1,,"Winding station. 26.4 mm long with our encoder board. Of the 48 mm, 20 stay for the drive board behind it",
 small screw slide with 28 mm step motor,station slide,M20,3,,"Winding station. The slide is made here, the M20 lies beside its screw",
 30 mm micro actuator,station lift,A15,1,,"Winding station, wedge lift",
 mill cell M42,mill cell,M42,4,,"clamps, arm and disc of design/Mill",

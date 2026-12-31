@@ -285,9 +285,10 @@ class Cell:
         r = self.prices[item]
         return self.add(name, group, shapes, 'buy', r['item'], cut, item, float(r['kg']) if kg is None else kg, note)
 
-    def motor(self, name, group, kind, axis, mid, face, out, shaft=None, item='', note=''):
+    def motor(self, name, group, kind, axis, mid, face, out, shaft=None, item='', note='', hole=()):
         """One of our own motors as it is drawn in Motors/made. mid: its shaft in the two other directions. face: where its front lies.
-        out: +1 or -1, the way its shaft points. shaft: mm that are left of it where the place is too short, 0 if it ends in a gearbox."""
+        out: +1 or -1, the way its shaft points. shaft: mm that are left of it where the place is too short, 0 if it ends in a gearbox.
+        hole: room for a shaft that is a part of its own, because it turns in the check of the moves."""
         r, k = FRONT[kind], 'xyz'.index(axis)
         half, back, full = float(r['wide']) / 2, face - out * float(r['long']), float(r['shaft_out'])
         shaft = full if shaft is None else shaft
@@ -306,7 +307,7 @@ class Cell:
             S.append(rod(axis, *mid, float(r['shaft']) / 2, *sorted((face, face + out * shaft))))
         cut = f'its shaft cut to {shaft:g} mm' if 0 < shaft < full else ''
         self.fronts[name] = k, face, float(r['screw_in'])
-        return self.buy(name, group, S, item or kind, note='. '.join(t for t in (cut, note) if t))
+        return self.buy(name, group, S, item or kind, cut=hole, note='. '.join(t for t in (cut, note) if t))
 
     def pump(self, name, group, at, along, up, inlet=True, note=''):
         """Our own pump M36A, motor and head as one unit, sizes from src/ownheads.py. at: middle of the shaft at the front face of the motor.

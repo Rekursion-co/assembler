@@ -63,6 +63,9 @@ def params(q, spec):
         for k in ('cure_s', 'glue_s', 'test_s'):
             p.setdefault(k, v[k])
         p.setdefault('bond_s', v['bond_hold_s'])
+        need = q.get('cools', {}).get(spec['list'], v['cool_s'])
+        if p.setdefault('cool_s', need) < need:
+            raise ValueError(f"the stator comes from the oven with {v['bond_C']:g} °C and needs {need / 60:.0f} minutes on the grinding table until it is cold, this job gives it {p['cool_s'] / 60:.0f}")  # fmt: skip
         p.setdefault('grind_turns', 10)
         p.setdefault('grind_s', 8)
     return p
@@ -753,6 +756,8 @@ def _gcode(path, ids):
 
 FILL = 0.96  # share of steel in a pressed stack: varnish, burr and waves are the rest. Assumption, as in design/Motors
 
+COOLS = 'the stator cools'  # name of the wait in cells/steps.csv
+
 
 def sheets(q, par):
     """Height that each sheet of the stack takes, in mm. par['sheet']: (from this sheet on, what the micrometer showed). A coil can end in the middle: the next one fills up what is left."""
@@ -807,15 +812,19 @@ def motors(q, unit, spec):
         ]  # one sheet for the stator, one for the rotor, one for its next cup
         out, T, R = L[:i], sheets(q, p), rotor_sheets(q, p)
 
-        def lay(rows, high):  # the stacks grow, so each sheet stops a little higher
+        def lay(
+            rows, high, feed=None
+        ):  # the stacks grow, so each sheet stops a little higher. feed: degrees to the next sheet, if it is not the way of the list
             for r in rows:
                 r = [*r[:3], dict(r[3]), *r[4:]]
                 if r[2].startswith('sheet down'):
                     r[3]['cut/Stacker lift'] = round(r[3]['cut/Stacker lift'] - high, 3)
+                elif r[2] == 'strip moves on' and feed:
+                    r[3]['cut/Cut feed'] = feed
                 out.append(r)
 
         for k in range(len(T)):
-            lay(G[0], sum(T[:k]))
+            lay(G[0], sum(T[:k]), p.get('feed_same') if k >= len(R) else None)  # a stator follows on a stator
             if k < len(R):
                 lay(G[1 + R[k][0] % (len(G) - 1)], sum(t for _, t in R[:k]))
         L = out + L[ends[-1] :]
@@ -838,6 +847,16 @@ def motors(q, unit, spec):
             L = L[:i] + [[*r[:3], dict(r[3]), *r[4:]] for _ in range(s) for r in L[i : i + 2]] + L[i + 2 :]
             L = [[*r, None, dict(grind_s=8.0, grind_turns=1)] for r in L]
     return way + L
+
+
+def cold(job, par):
+    """The wheel must not touch a stator that is still hot from the oven: its bore would be too tight when it is cold. So no list goes to the wheel without the whole wait before it."""
+    k = next((i for i, m in enumerate(job['moves']) if m['what'].split(': ')[-1] == 'wheel in'), None)
+    if k is None:
+        return
+    has = sum(r['value'] for i in range(k + 1) for r in job['recipe'].get(str(i), ()) if r['do'] == 'wait' and r['what'] == COOLS)  # fmt: skip
+    if has < par['cool_s']:
+        raise ValueError(f"the wheel would touch a hot stator: this list waits {has / 60:.0f} minutes before it, and {par['cool_s'] / 60:.0f} are needed")  # fmt: skip
 
 
 def pose(q, name, row):
@@ -876,6 +895,8 @@ def phases(q, name):
         cut[-1]['full'] = r[7] == 'hand' and bool(holds)
     for i, c in enumerate(cut):
         c['at'].discard('hand')
+        c['cooks'] = any(r[2] in ('hot plate down', 'cures', 'stator cools') for r in L[c['a'] : c['b']])
+        c['heats'] = any(r[1] == 'press' and r[4] == 'put' and r[5] == 'stator' for r in L[c['a'] : c['b']])
         c['after'] = [
             k for k in range(i) if cut[k]['at'] & c['at'] or not k
         ]  # the first one waits for the tools of this motor
