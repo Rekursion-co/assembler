@@ -1586,7 +1586,7 @@ def coils(long):
     if rig.run(until=lambda: len(rig.w.laid.get(0, ())) > 1) or not rig.cell.coil or abs(rig.cell.coil - 0.352) > 0.003:
         bad.append(f'after the button for a new coil nobody is asked for its sheet: {rig.cell.coil}')
     q = cells.load('Motors')  # and by counting: every motor with every coil that the page takes
-    for key, p in {w[1]: w[2] for w in q['work']}.items():
+    for key, p in {w[1]: w[2] for w in q['work'] if 'high' in w[2]}.items():  # the tests of small motors cut nothing
         for i in range(320, 381):
             off = sum(jobs.sheets(q, p | dict(sheet=[[0, i / 1000]]))) - p['high']
             if abs(off) > 0.2:

@@ -426,9 +426,9 @@ no,name,group,make,material,size,kg,usd,note
 425,Felt disc,base,turn,EN AW-6082,14x1x14,0.0003,,
 426,Felt spring,base,buy,compression spring 0.3x9x12,9x8x9,0.0002,0.15,
 427,Felt cap,base,turn,EN AW-6082,12x1.5x12,0.0005,,
-428,Load cell seat,base,mill,EN AW-6082,37.5x52x8,0.0147,,floor of the round pocket flat within 0.02: the ring of the force button stands on it. A cable tie through the two small holes holds the three wires
+428,Load cell seat,base,mill,EN AW-6082,37.5x55x8,0.0171,,floor of the round pocket flat within 0.02: the ring of the force button stands on it. A cable tie through the two small holes holds the three wires
 429,Wire load cell,base,buy,force button F1 44 N,19x43.5x5,0.005,14.09,calibrated on the bench N22 before it comes here. Its zero is taken without wire. Then hang 1 kg on the wire behind the second pulley: it has to show 13.7 N within 0.4
-430,Wire pad,base,turn,C45,8x8x3.5,0.0013,,"hardened. Below a recess Ø4.1, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button"
+430,Wire pad,base,turn,C45,8x8x3.5,0.0013,,"hardened. Below a recess Ø4.25, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button"
 431,Wire hinge block,base,mill,EN AW-6082,9.7x20x15,0.0079,,
 432,Wire arm,base,mill,EN AW-6082,85.5x31x27.7,0.0409,,
 433,Arm screw,base,buy,set screw M4x12 with a cone,4x4x12,0.0008,0.05,its point stands in the centre of the Wire pad. Close the arm while the silicone is wet: the point pulls the button into the middle
@@ -559,7 +559,7 @@ no,name,group,make,material,size,kg,usd,note
 558,Contact post,base,mill,EN AW-6082,30x62x169,0.377,,
 559,Load seat,base,mill,C45,14.1x81.5x26.5,0.1108,,"floor of the round pocket flat within 0.02: the ring of the force button stands on it. Its lip stops the arm after 0.25 mm, before the button gets more than 63 N"
 560,Load cell,base,buy,force button F1 44 N,4.9x43.5x19,0.005,14.09,"our own button for 44 N, calibrated on the bench N22. It measures the torque of the motor on the nest. The tail of its board lies in the slot towards the post, its three wires are tied to the post"
-561,Load pad,base,turn,C45,3.5x8x8,0.0013,,"hardened. Below a recess Ø4.1, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button"
+561,Load pad,base,turn,C45,3.5x8x8,0.0013,,"hardened. Below a recess Ø4.25, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button"
 562,Load plunger,base,buy,spring plunger M10,20.9x10x10,0.007,4,"GN 615-M10-KS with the blue coating. Its ball gives way at 57 N, more than the button measures and less than the 66 N that it stands"
 563,Leak test,base,buy,resistors of the leak test,15x26x40,0.02,,"a small box with two resistors and a capacitor of 10 uF over the 20 kohm, their price stands with the wiring. Its size is an assumption"
 564,Contact drive,base,buy,A15,15x82x18,0.06,15.8,
@@ -721,11 +721,11 @@ no,name,group,make,material,size,kg,usd,note
 720,Centring plug M15,base,bar,C45,13.2x13.2x51,0.0261,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
 721,Centring plug M36,base,bar,C45,33.6x33.6x38,0.1433,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
 722,Centring plug M20,base,bar,C45,18.8x18.8x42,0.0479,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
-723,Rotor arbor M42,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
-724,Rotor arbor M42 2,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
-725,Rotor arbor M42 3,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
-726,Rotor arbor M42P,base,bar,C45,37.9x37.9x35,0.1197,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
-727,Rotor arbor M57,base,bar,C45,50.4x50.4x77.4,0.2298,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M6 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor"
+723,Rotor arbor M42,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+724,Rotor arbor M42 2,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+725,Rotor arbor M42 3,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+726,Rotor arbor M42P,base,bar,C45,37.9x37.9x35,0.1197,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+727,Rotor arbor M57,base,bar,C45,50.4x50.4x77.4,0.2298,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M6 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
 728,Cup pin M42,base,buy,parallel pin 5x20,5x5x20,0.003,0.1,
 729,Cup pin M42P,base,buy,parallel pin 5x8,5x5x8,0.0012,0.1,
 730,Cup pin M57,base,buy,parallel pin 8x45,8x8x45,0.018,0.3,

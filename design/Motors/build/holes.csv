@@ -2245,7 +2245,7 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 2244,428,Load cell seat,178,make,25.5,40,8,-z,6.5,3,no,counterbore,,,,649,Wire plate
 2245,428,Load cell seat,178,make,33.5,40,5,-z,3.4,5,yes,clearance,,,,650,Wire plate
 2246,428,Load cell seat,178,make,33.5,40,8,-z,6.5,3,no,counterbore,,,,650,Wire plate
-2247,430,Wire pad,179,make,4,4,0,+z,4,0.5,no,bore,,,H7,,Wire load cell
+2247,430,Wire pad,179,make,4,4,0,+z,4.25,0.5,no,bore,,,,,"free for Wire load cell, 0.24 play"
 2248,430,Wire pad,179,make,4,4,2.5,+z,3.4,1,no,bore,,,,,"free for Arm screw, 2.2 play"
 2249,431,Wire hinge block,180,make,0,4,8,+x,3.4,9.7,yes,clearance,,,,651,Hinge clamp and Wire hinge and Wind cheek
 2250,431,Wire hinge block,180,make,0,16,8,+x,3.4,9.7,yes,clearance,,,,652,Hinge clamp and Wire hinge and Wind cheek
@@ -2854,7 +2854,7 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 2853,559,Load seat,220,make,8,8,12.5,-x,10,3,no,counterbore,,,,824,Contact post
 2854,559,Load seat,220,make,5,22,12.5,-x,5.5,5,yes,clearance,,,,825,Contact post
 2855,559,Load seat,220,make,8,22,12.5,-x,10,3,no,counterbore,,,,825,Contact post
-2856,561,Load pad,221,make,0,4,4,+x,4,0.5,no,bore,,,H7,,Load cell
+2856,561,Load pad,221,make,0,4,4,+x,4.25,0.5,no,bore,,,,,"free for Load cell, 0.24 play"
 2857,561,Load pad,221,make,2.5,4,4,+x,3.4,1,no,bore,,,,,"free for Load plunger, 0.2 play"
 2858,563,Leak test,,"bought, must have it",12,13,5,-x,3.4,12,yes,clearance,,,,828,Contact post
 2859,563,Leak test,,"bought, must have it",15,13,5,-x,6.5,3,no,counterbore,,,,828,Contact post

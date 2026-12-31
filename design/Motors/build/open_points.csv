@@ -61,3 +61,4 @@ M059,3,no straight way in,Strip sensor,1,"cannot move in along x, y or z: Strip 
 M060,3,no straight way in,Wheel ring,1,"cannot move in along x, y or z: Wire wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",,,,
 M061,3,no straight way in,Wheel ring 2,1,"cannot move in along x, y or z: Wire wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",,,,
 M062,3,no straight way in,Wind Z coupling,1,"cannot move in along x, y or z: Wind Z motor and Wind Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",,,,
+M063,3,no straight way in,Wire pulley holder,1,"cannot move in along x, y or z: Grind cheek 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",,,,

@@ -1537,7 +1537,7 @@ PLUNGER = (
     23.5,
 )  # N at which its ball gives way, and N for each mm more. The page of the maker says 57 to 104 N over 2 mm
 LIP = 0.25  # mm that the arm of the torque disc may go on before it meets the lip of the seat
-PAD_NOTE = 'hardened. Below a recess Ø4.1, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button'
+PAD_NOTE = 'hardened. Below a recess Ø4.25, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button'
 
 
 def along(axis, at, a, b, r, inner=0):
@@ -1555,7 +1555,7 @@ def button(axis, at, floor):
 def pad_on(axis, at, floor):
     """The pad on the button: a recess goes over it by 0.5 mm."""
     a = floor + TALL
-    return [along(axis, at, a - 0.5, a, 4, 2.05), along(axis, at, a, a + PAD, 4)]
+    return [along(axis, at, a - 0.5, a, 4, 2.125), along(axis, at, a, a + PAD, 4)]
 
 
 def wire_way(c, x):
@@ -1661,7 +1661,7 @@ def wire_way(c, x):
     seat = c.add(
         'Load cell seat',
         'base',
-        [box(r - 86.5, r - 49, 171, 191, 1211, 1219), box(r - 86.5, r - 67.5, 139, 171, 1211, 1215.5)],
+        [box(r - 86.5, r - 49, 171, 194, 1211, 1219), box(r - 86.5, r - 67.5, 139, 171, 1211, 1215.5)],
         'mill',
         AL,
         cut=[rod('z', r - 77, 181, 9.93, 1216, 1220), box(r - 87, r - 66.5, 138, 171.6, 1215.5, 1220), *(rod('z', r - 77 + s, 142.5, 1.6, 1210, 1216) for s in (-5, 5))],
@@ -2823,7 +2823,7 @@ def loose(c):
         M = {5: 4, 8: 6}[f['shaft']]
         end = z + ARBOR + f['stack']
         p = c.add(f'Rotor arbor {k}', 'base', [rod('z', x, y, f['pocket'] - 0.01, z, z + 13), rod('z', x, y, r + 2.5, z + 13, z + ARBOR), rod('z', x, y, r - 0.01, z + ARBOR, end - 1), rod('z', x, y, M / 2, end - 1, end + 8)], 'bar', 'C45',
-                  note=f"turned in one go, the long step runs true to the lowest one within 0.01. Thread M{M} on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so no glue holds the rotor")  # fmt: skip
+                  note=f"turned in one go, the long step runs true to the lowest one within 0.01. Thread M{M} on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again")  # fmt: skip
         c.hold(p, b, 'lies in it')
     for i, (k, long) in enumerate(CUP_PINS.items()):
         d = frame(k)['shaft']
