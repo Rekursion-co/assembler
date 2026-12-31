@@ -187,3 +187,5 @@ item 3256810373303840,,(\d+ )?12 V \+,takes,11.4,12.6,DC,,,search,"small compute
 UH400,,-,none,,,DC,,,search,takes its power from the computer
 UE306,,-,none,,,DC,,,search,takes its power from the computer
 28214,,\+,takes,5,36,DC,,,read,"https://www.waveshare.com/usb-to-8ch-rs485.htm seen 29 December 2026: 5 to 36 V at its terminals, or 5 V from USB"
+"A coded, for a wall, with 0.5 m of wire",,.*,bears,0,30,DC,,,assumed,round plugs M12 with 8 poles are usually rated for 30 V. No maker is chosen yet: read it in the sheet of the one that is bought
+belongs to the table,,.*,bears,0,26.4,DC,,,assumed,the relay sits in the table and has to be one for 24 V DC. That is a demand on whoever builds the table

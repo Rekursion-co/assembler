@@ -224,7 +224,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x12,-14,-1.09,-1.31,"only for H-Turning, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M5x16,-10,-0.78,-0.93,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",material,S275JR,-0.282,-0.54,-0.65,"only for H-Turning, N05, N06"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-121.461,-582.70,-699.24,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-122.727,-588.77,-706.52,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,steel,-5.821,-26.64,-31.97,"only for C-Forge-verification, C-Offline-controls, E-Linear, H-Datum-fixture, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 6 options that only other products need are left out,order,Actuonix L12-30-50-12-I,-4,-320.00,-437.76,"only for C-Dry-pattern-bench, E-Storage"
 6 options that only other products need are left out,order,CA2-B0-34-650-322-C,-2,-37.60,-51.44,only for E-Distribution
@@ -713,7 +713,7 @@ Mill cell,cell Mill,cutter H10M,1,34.00,45.08,
 Mill cell,cell Mill,cutter H10X,1,38.00,50.39,
 Mill cell,cell Mill,cutter E6,2,16.00,21.22,
 Mill cell,cell Mill,cutter E6X,2,24.00,31.82,
-Mill cell,cell Mill,cutter E4,2,14.00,18.56,
+Mill cell,cell Mill,cutter E4,1,7.00,9.28,
 Mill cell,cell Mill,cutter E4X,1,10.00,13.26,
 Mill cell,cell Mill,cutter E3X,2,18.00,23.87,
 Mill cell,cell Mill,cutter E2X,1,9.00,11.93,
@@ -2284,7 +2284,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 7
 correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.18,-0.21,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.17,-0.20,cents
 correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.23,0.28,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.45,-0.54,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.18,-0.21,cents
 correction: every line in cents: the price list has whole dollars,material,steel,0,-0.12,-0.14,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.07,-0.09,cents
 correction: every line in cents: the price list has whole dollars,material,steel,0,0.21,0.25,cents
