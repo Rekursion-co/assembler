@@ -10,9 +10,9 @@ A board on the back of our own motor M36. It gets 24 V and turns a pump head or 
 |---|---|
 | Needed for the first line | 23 boards. Made as 3 panels with 30, see [use.csv](use.csv) |
 | Size | 34 x 26 x 4.3 mm, 34 x 34 x 6 were allowed. Four layers |
-| Price of one board | US$6.84 from a board house, US$3.00 made here |
-| Share of the price that is a guess | none. 59 % is the price of a similar thing: bare board and placing |
-| Main parts | processor STM32G031G8U6, driver EG3033, three pairs of transistors JMTQ170C04D, two Hall sensors MT9101 |
+| Price of one board | US$7.02 from a board house, US$3.16 made here |
+| Share of the price that is a guess | none. 58 % is the price of a similar thing: bare board and placing |
+| Main parts | processor STM32G031G8U6, driver EG3033, four pairs of transistors JMTQ170C04D: three drive the motor, the fourth lets the supply in slowly, two Hall sensors MT9101 |
 
 Prices and their sources: [parts.csv](parts.csv), read on 31 December 2026. The circuit, the program and their simulation are shared with the A15: [drive](../drive/README.md).
 
@@ -36,7 +36,20 @@ One program serves all. The three bridges lie at the edge beside the wires, brid
 | TURNS | the cells only: a pulse of 24 V for each turn, as the bought drives have it |
 | three pads at the short edge | the three wires of the motor, in any order: the board finds out |
 
-The wires of the machine stay as they are. Relay RL8 of R1 gives 24 V and at most 1.2 A for each vacuum pump, and the program keeps below 1.15 A.
+The wires of the machine stay as they are. Relay RL8 of R1 gives 24 V and at most 1.2 A for each vacuum pump, and the program keeps below 1.15 A. With a wire for the speed (bridges 1 and 3) it lets 2.0 A in at most, which is what one output of the relay module of the cells carries.
+
+## When the supply comes
+
+The board has six capacitors of 10 µF. Empty, they are a short circuit for a moment: **38 A through the contact of a relay, and an output of R1 lets go again and again.** Contacts weld from that. So transistor Q4 behind the diode opens slowly, within 14 ms, calculated with [inrush.py](../drive/inrush.py):
+
+| | Calculated | Limit |
+|---|---:|---:|
+| Highest current at the contact of a relay | 1.8 A | 3.3 A |
+| The same at an output of R1 | 1.8 A, it never lets go | 3.1 A |
+| After a pause of 0.5 s | 3.7 A | 10 A |
+| After a pause of 5 ms | 6.0 A | 10 A |
+
+**Leave 24 V off for half a second before they come back.** After 50 ms the capacitors are empty and the gate of Q4 is not: 31 A for about 50 µs.
 
 ## Simulated
 
@@ -72,5 +85,5 @@ The load of pumps and fans is taken from their sheets in [design/Motors](../../d
 ## What is open
 
 - The first of everything: whether the program starts on a chip, how hot the board gets, what the bridges do to the Hall sensors 5 mm away.
-- **Bridges 1 and 3 at full speed: 1.6 A from the supply.** That is more than a relay of R1 gives a pump. Use it only on a supply of its own.
+- **Bridges 1 and 3 at full speed: 1.6 A from the supply.** That is more than a relay of R1 gives a pump. The relay module of the cells carries it, 2 A for each output. The cutter and the brush of the gauge cell run there.
 - The first line buys the oven fan as long as the oven gives it 230 V. Seven boards of the three panels are spares.

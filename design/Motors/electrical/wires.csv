@@ -76,8 +76,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 75,U1,ENC 1 A-,Press Z motor encoder,A-,WE Press Z motor,core 4,0.14,2.3,5,0.06,0.77,no,encoder of Press Z motor
 76,U1,ENC 1 B+,Press Z motor encoder,B+,WE Press Z motor,core 5,0.14,2.3,5,0.06,0.77,no,encoder of Press Z motor
 77,U1,ENC 1 B-,Press Z motor encoder,B-,WE Press Z motor,core 6,0.14,2.3,5,0.06,0.77,no,encoder of Press Z motor
-78,G2,+V,F2,bar,W G2 out,core 1,2.5,5.2,24,8.88,3.0,no,24 V of G2
-79,G2,-V,X0,2.1,W G2 out,core 2,2.5,5.2,24,8.88,3.0,no,zero of G2
+78,G2,+V,F2,bar,W G2 out,core 1,2.5,5.2,24,8.67,2.93,no,24 V of G2
+79,G2,-V,X0,2.1,W G2 out,core 2,2.5,5.2,24,8.67,2.93,no,zero of G2
 80,F2,1,Xbrakes,1.1,cabinet,blue,0.75,0.5,24,1.86,0.2,no,24 V for brakes
 81,Xbrakes,1.2,KB,24V,W Xbrakes,core 1,1.0,5.2,24,1.86,1.57,no,"relay board, off in a stop"
 82,KB,0V,X0,2.2,W KB,core 1,1.0,5.2,24,1.86,1.57,no,relay board
@@ -445,8 +445,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 444,Stacker lift,signal zero,XAGNDC,1.2,W Stacker lift,core 2,0.34,7.1,24,0.02,0.07,no,"place, 4 to 20 mA"
 445,Stacker lift,place out,X1C,3,W Stacker lift,core 3,0.34,7.1,24,0.02,0.07,no,"place, 0 to 3.3 V"
 446,X1C,3,M3,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 0 to 3.3 V"
-447,F2,2,XvalvesC,1.1,W Xvalves,core 1,1.5,5.2,24,3.56,2.01,no,24 V for valves
-448,X0,12.2,X0C,5.2,W Xvalves,core 2,1.5,5.2,24,3.56,2.01,no,zero for valves
+447,F2,2,XvalvesC,1.1,W Xvalves,core 1,1.0,5.2,24,3.46,2.92,no,24 V for valves
+448,X0,12.2,X0C,5.2,W Xvalves,core 2,1.0,5.2,24,3.46,2.92,no,zero for valves
 449,XvalvesC,1.2,M4,1 COM,cabinet,blue,0.75,0.8,24,0.5,0.09,no,hold
 450,M4,1 NO,Stacker magnet,+,W Stacker magnet,core 1,0.75,7.1,24,0.5,0.77,no,hold
 451,M4,1 NO,Stacker magnet diode,band,W M4,core 1,0.5,5.2,24,0.02,0.03,no,takes the spark of the coil
@@ -457,11 +457,11 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 456,Press thermocouple,-,M6,1-,W Press thermocouple,core 2,0.22,2.6,0,0.0,,no,"C, cable of the same metals as the thermocouple"
 457,Oven thermocouple,+,M7,1+,W Oven thermocouple,core 1,0.22,2.3,0,0.0,,no,"C, cable of the same metals as the thermocouple"
 458,Oven thermocouple,-,M7,1-,W Oven thermocouple,core 2,0.22,2.3,0,0.0,,no,"C, cable of the same metals as the thermocouple"
-459,F2,3,Spindle motor drive,+,cabinet,blue,0.75,0.5,24,2.4,0.26,no,24 V of Spindle motor drive
-460,Spindle motor drive,-,X0,13.1,cabinet,white-blue,0.75,0.5,24,2.4,0.26,no,"24 V of Spindle motor drive, zero"
-461,Spindle motor drive,U,Spindle motor,U,WM Spindle motor,core 1,0.75,2.9,24,2.4,1.51,no,motor cable of Spindle motor
-462,Spindle motor drive,V,Spindle motor,V,WM Spindle motor,core 2,0.75,2.9,24,2.4,1.51,no,motor cable of Spindle motor
-463,Spindle motor drive,W,Spindle motor,W,WM Spindle motor,core 3,0.75,2.9,24,2.4,1.51,no,motor cable of Spindle motor
+459,F2,3,Spindle motor drive,+,cabinet,blue,0.75,0.5,24,2.0,0.22,no,24 V of Spindle motor drive
+460,Spindle motor drive,-,X0,13.1,cabinet,white-blue,0.75,0.5,24,2.0,0.22,no,"24 V of Spindle motor drive, zero"
+461,Spindle motor drive,U,Spindle motor,U,WM Spindle motor,core 1,0.75,2.9,24,2.0,1.26,no,motor cable of Spindle motor
+462,Spindle motor drive,V,Spindle motor,V,WM Spindle motor,core 2,0.75,2.9,24,2.0,1.26,no,motor cable of Spindle motor
+463,Spindle motor drive,W,Spindle motor,W,WM Spindle motor,core 3,0.75,2.9,24,2.0,1.26,no,motor cable of Spindle motor
 464,Spindle motor drive,5 V,Spindle motor,5 V,WE Spindle motor,core 1,0.14,2.9,5,0.02,0.32,no,angle of Spindle motor
 465,Spindle motor drive,0 V,Spindle motor,0 V,WE Spindle motor,core 2,0.14,2.9,5,0.02,0.32,no,angle of Spindle motor
 466,Spindle motor drive,H1,Spindle motor,H1,WE Spindle motor,core 3,0.14,2.9,5,0.02,0.32,no,angle of Spindle motor
@@ -519,11 +519,11 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 518,X1C,16,M8,10,cabinet,blue,0.5,0.8,24,0.02,0.01,no,beam asked
 519,M9,1 A,Laser source,RS485 A,W laser bus,core 1,0.25,5.6,5,0.0,,no,state
 520,M9,1 B,Laser source,RS485 B,W laser bus,core 2,0.25,5.6,5,0.0,,no,state
-521,F2,5,Filter fan drive,+,W Filter fan drive,core 1,0.75,5.2,24,2.4,2.7,no,24 V of Filter fan drive
-522,Filter fan drive,-,X0,14.1,W Filter fan drive,core 2,0.75,5.2,24,2.4,2.7,no,"24 V of Filter fan drive, zero"
-523,Filter fan drive,U,Filter fan,U,WM Filter fan,core 1,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
-524,Filter fan drive,V,Filter fan,V,WM Filter fan,core 2,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
-525,Filter fan drive,W,Filter fan,W,WM Filter fan,core 3,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
+521,F2,5,Filter fan drive,+,W Filter fan drive,core 1,0.75,5.2,24,2.0,2.25,no,24 V of Filter fan drive
+522,Filter fan drive,-,X0,14.1,W Filter fan drive,core 2,0.75,5.2,24,2.0,2.25,no,"24 V of Filter fan drive, zero"
+523,Filter fan drive,U,Filter fan,U,WM Filter fan,core 1,0.75,4.4,24,2.0,1.91,no,motor cable of Filter fan
+524,Filter fan drive,V,Filter fan,V,WM Filter fan,core 2,0.75,4.4,24,2.0,1.91,no,motor cable of Filter fan
+525,Filter fan drive,W,Filter fan,W,WM Filter fan,core 3,0.75,4.4,24,2.0,1.91,no,motor cable of Filter fan
 526,Filter fan drive,5 V,Filter fan,5 V,WE Filter fan,core 1,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
 527,Filter fan drive,0 V,Filter fan,0 V,WE Filter fan,core 2,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
 528,Filter fan drive,H1,Filter fan,H1,WE Filter fan,core 3,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
@@ -632,19 +632,19 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 631,Oven thermostat,2,Heater contactor 2,A1,W heat limit 2,core 1,0.75,6.4,24,0.1,0.14,yes,thermostats that a person resets
 632,Heater contactor 1,A2,X0C,11.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,yes,coil
 633,Heater contactor 2,A2,X0C,11.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,yes,coil
-634,F2,2,Xvalves,1.1,cabinet,blue,0.75,0.5,24,3.56,0.39,no,24 V for valves
-635,Xvalves,1.2,12 V converter,in +,cabinet,blue,0.75,0.5,24,2.6,0.28,no,converter for 12 V
-636,12 V converter,in -,X0,15.1,cabinet,white-blue,0.75,0.5,24,2.6,0.28,no,converter for 12 V
-637,12 V converter,out +,X12,1.1,cabinet,black,0.75,0.5,12,5.2,1.13,no,12 V of the small actuators
-638,X12,1.2,Stacker lift,+,W Stacker lift,core 4,0.5,3.0,12,1.3,2.53,no,12 V of the small actuators
-639,12 V converter,out -,X12Z,1.1,cabinet,black,0.75,0.5,12,5.2,1.13,no,12 V of the small actuators
-640,X12Z,1.2,Stacker lift,-,W Stacker lift,core 5,0.5,3.0,12,1.3,2.53,no,12 V of the small actuators
-641,X12,2.1,Cutter drive,+,W Cutter drive,core 4,0.5,3.4,12,1.3,2.87,no,12 V of the small actuators
-642,X12Z,2.1,Cutter drive,-,W Cutter drive,core 5,0.5,3.4,12,1.3,2.87,no,12 V of the small actuators
-643,X12,2.2,Contact drive,+,W Contact drive,core 4,0.5,2.7,12,1.3,2.28,no,12 V of the small actuators
-644,X12Z,2.2,Contact drive,-,W Contact drive,core 5,0.5,2.7,12,1.3,2.28,no,12 V of the small actuators
-645,X12,3.1,Hand drive,+,W Hand drive,core 4,0.5,2.4,12,1.3,2.03,no,12 V of the small actuators
-646,X12Z,3.1,Hand drive,-,W Hand drive,core 5,0.5,2.4,12,1.3,2.03,no,12 V of the small actuators
+634,F2,2,Xvalves,1.1,cabinet,blue,0.75,0.5,24,3.46,0.37,no,24 V for valves
+635,Xvalves,1.2,12 V converter,in +,cabinet,blue,0.75,0.5,24,2.5,0.27,no,converter for 12 V
+636,12 V converter,in -,X0,15.1,cabinet,white-blue,0.75,0.5,24,2.5,0.27,no,converter for 12 V
+637,12 V converter,out +,X12,1.1,cabinet,black,0.75,0.5,12,4.4,0.95,no,12 V of the small actuators
+638,X12,1.2,Stacker lift,+,W Stacker lift,core 4,0.5,3.0,12,1.1,2.15,no,12 V of the small actuators
+639,12 V converter,out -,X12Z,1.1,cabinet,black,0.75,0.5,12,4.4,0.95,no,12 V of the small actuators
+640,X12Z,1.2,Stacker lift,-,W Stacker lift,core 5,0.5,3.0,12,1.1,2.15,no,12 V of the small actuators
+641,X12,2.1,Cutter drive,+,W Cutter drive,core 4,0.5,3.4,12,1.1,2.43,no,12 V of the small actuators
+642,X12Z,2.1,Cutter drive,-,W Cutter drive,core 5,0.5,3.4,12,1.1,2.43,no,12 V of the small actuators
+643,X12,2.2,Contact drive,+,W Contact drive,core 4,0.5,2.7,12,1.1,1.93,no,12 V of the small actuators
+644,X12Z,2.2,Contact drive,-,W Contact drive,core 5,0.5,2.7,12,1.1,1.93,no,12 V of the small actuators
+645,X12,3.1,Hand drive,+,W Hand drive,core 4,0.5,2.4,12,1.1,1.72,no,12 V of the small actuators
+646,X12Z,3.1,Hand drive,-,W Hand drive,core 5,0.5,2.4,12,1.1,1.72,no,12 V of the small actuators
 647,F1,2,Xmodules,1.1,cabinet,blue,0.75,0.5,24,0.85,0.09,no,24 V for modules
 648,Xmodules,1.2,5 V converter,in +,cabinet,blue,0.75,0.5,24,0.02,0.0,no,converter for 5 V
 649,5 V converter,in -,X0,15.2,cabinet,white-blue,0.75,0.5,24,0.02,0.0,no,converter for 5 V

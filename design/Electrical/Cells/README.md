@@ -12,7 +12,7 @@ Its place is an assumption: outside the right end of the guard, middle at x 6250
 |---|---|---|---|---|
 | L1 | 17.0 | 14.4 | 31.4 | 27.7 |
 | L2 | 13.9 | 17.4 | 31.3 | 26.9 |
-| L3 | 15.3 | 16.2 | 31.5 | 21.3 |
+| L3 | 15.3 | 16.2 | 31.5 | 21.4 |
 
 Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3, supply of the safety circuit on L1.
 
@@ -64,11 +64,11 @@ The air leaves above the fans, at the same x and at y 1065 mm: openings of 125 x
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Motors | 3,431 | 1,528 | 1,903 |
+| Motors | 3,429 | 1,528 | 1,901 |
 | Mill | 2,260 | 1,554 | 706 |
 | Lathe | 2,127 | 1,438 | 689 |
 | Gauge | 1,472 | 631 | 841 |
 | all four | 4,498 | 0 | 4,498 |
-| **sum** | **13,788** | 5,151 | **8,637** |
+| **sum** | **13,786** | 5,151 | **8,635** |
 
 [buying.csv](buying.csv) has every line. 19 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

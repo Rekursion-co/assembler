@@ -374,6 +374,7 @@ def worm(kind, Motor, screws, base):
         [(1, box(-7.5, 7.5, face, -10.0, z0 + CUT15, 24.0)), (-1, box(-6.45, 6.45, face - 0.1, -9.9, z0 + CUT15 + 2.6, 24.1))],
         minutes=(9, 0.5), who='printer',
     )  # fmt: skip
+    M.add('resistor', 'Resistor in the wire P24 between both pieces of the drive board', 1, 'buy', 'resistor 10R 2W')
     M.said = dict(long=-lo, ratio=q['teeth'])
     return M
 

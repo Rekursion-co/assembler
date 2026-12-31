@@ -80,7 +80,7 @@ W bus,M4,M6,4,0.25,5.2,"yes, on earth at the drive","RS485 line 1, address 6"
 W Xsensors,F1,XsensorsC,2,0.75,5.2,,24 V for sensors
 W Laser head,XsensorsC,Laser head,3,0.34,7.2,,"distance to the sheet, 0 to 10 V"
 W Stacker lift,Stacker lift,X1C,5,0.5,7.1,,"place, 4 to 20 mA"
-W Xvalves,F2,XvalvesC,2,1.5,5.2,,24 V for valves
+W Xvalves,F2,XvalvesC,2,1.0,5.2,,24 V for valves
 W Stacker magnet,M4,Stacker magnet,2,0.75,7.1,,hold
 W M4,M4,Stacker magnet diode,1,0.5,5.2,,takes the spark of the coil
 W Stacker magnet diode,Stacker magnet diode,X0C,1,0.5,5.2,,takes the spark of the coil

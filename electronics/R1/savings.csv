@@ -17,26 +17,26 @@ boards.MV,11,boards,usual board with vacuum sensor,boards.csv
 boards.N,12,boards,"board of the stations N02, 32 inputs",boards.csv
 boards.M5,1,boards,usual board with 5 V on the pins for 12 V,boards.csv
 boards.all,67,boards,for one factory,boards.csv
-board.M.parts_USD,13.39,USD,parts of one board,parts.csv
-board.M.assembled_USD,19.06,USD,"parts, bare board and assembly by a board house",parts.csv
-board.MV.parts_USD,19.15,USD,parts of one board,parts.csv
-board.MV.assembled_USD,31.09,USD,"parts, bare board and assembly by a board house",parts.csv
+board.M.parts_USD,13.52,USD,parts of one board,parts.csv
+board.M.assembled_USD,19.22,USD,"parts, bare board and assembly by a board house",parts.csv
+board.MV.parts_USD,19.28,USD,parts of one board,parts.csv
+board.MV.assembled_USD,31.36,USD,"parts, bare board and assembly by a board house",parts.csv
 board.N.parts_USD,9.07,USD,parts of one board,parts.csv
 board.N.assembled_USD,18.90,USD,"parts, bare board and assembly by a board house",parts.csv
 board.M5.parts_USD,12.49,USD,parts of one board,parts.csv
-board.M5.assembled_USD,18.16,USD,"parts, bare board and assembly by a board house",parts.csv
+board.M5.assembled_USD,18.19,USD,"parts, bare board and assembly by a board house",parts.csv
 board.bare_USD,2.04,USD,bare board,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs
-board.each_USD,19.06,USD,"one usual board M: parts, bare board and assembly by a board house, in an order for one factory",parts.csv
-board.each_here_USD,15.44,USD,the same board made here: parts and bare board only,parts.csv
-r1.parts_USD,907.98,USD,parts of all boards,parts.csv
+board.each_USD,19.22,USD,"one usual board M: parts, bare board and assembly by a board house, in an order for one factory",parts.csv
+board.each_here_USD,15.56,USD,the same board made here: parts and bare board only,parts.csv
+r1.parts_USD,914.77,USD,parts of all boards,parts.csv
 r1.bare_USD,136.74,USD,all bare boards,parts.csv
-r1.assembly_USD,361.76,USD,"assembly by a board house, four orders",https://jlcpcb.com/help/article/pcb-assembly-price
+r1.assembly_USD,364.85,USD,"assembly by a board house, four orders",https://jlcpcb.com/help/article/pcb-assembly-price
 r1.cable_USD,53.45,USD,2467 crimped terminals and 443 plugs,use.csv
 r1.other_USD,89.00,USD,"relay for the oven fan, spacers and screws",parts.csv
-r1.all_first_factory_USD,1548.94,USD,"R1 for all 59 rails, boards from a board house",sum
-r1.all_made_here_USD,1187.18,USD,"R1 for all 59 rails, boards made here",sum
-saving.first_factory_USD,5160.02,USD,"saving of one factory, boards from a board house",difference
-saving.made_here_USD,5521.78,USD,"saving of one factory, boards made here",difference
+r1.all_first_factory_USD,1558.81,USD,"R1 for all 59 rails, boards from a board house",sum
+r1.all_made_here_USD,1193.96,USD,"R1 for all 59 rails, boards made here",sum
+saving.first_factory_USD,5150.15,USD,"saving of one factory, boards from a board house",difference
+saving.made_here_USD,5515.00,USD,"saving of one factory, boards made here",difference
 share.exact,62.1,%,of the money for R1 (first factory) rests on prices of the kind: exact,parts.csv
 share.similar,33.6,%,of the money for R1 (first factory) rests on prices of the kind: similar,parts.csv
 share.guess,4.3,%,of the money for R1 (first factory) rests on prices of the kind: guess,parts.csv

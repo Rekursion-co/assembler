@@ -1,6 +1,6 @@
 board,what,value,unit,source,answer
 A15,pieces of the first line,36,pieces,"design/FirstLine/Making/own_motors.csv: A15 31, A15L 5",42 on seven panels
-A15,supply,12,V,"electronics/R1 plugs J7 to J9 pin 1, self-resetting fuse 0.8 A at 50 C for two actuators","board takes 9 to 28 V. 0.33 A for an A15 with 10 N and an A15L with 15 N, so two stay below 0.75 A. 1.3 and 1.5 A with 30 and 45 N: see the fuse in README.md"
+A15,supply,12,V,"electronics/R1 plugs J7 to J9 pin 1, self-resetting fuse 2.15 A at 50 C for J7 and J8, one more for J9","board takes 9 to 28 V. 0.8 A for an A15 with 30 N, 0.9 A for an A15L with 45 N, 1.1 and 1.2 A with a poor grease: see the table in README.md"
 A15,place wanted,4 to 20,mA,"design/Control/build_plant.py AO8: 4 mA is rod in, 20 mA is full stroke","120 Ohm to 0 V, read by the processor"
 A15,"place wanted, below 3.9 mA",hold,,"design/Control/bus.py and build_plant.py: outputs go to 0 mA at the end, the bought actuator then stays where it is",the same
 A15,place back,0 to 3.3,V,design/Control/build_plant.py FULL = 3300 mV over the stroke; R1 loads it with 94 kOhm,"pulses through two filters, 2 kOhm: reads 2.1 % low, taken out by the calibration on the bench as today"
@@ -8,10 +8,10 @@ A15,stroke,30 (A15L 10),mm,design/src/ownparts.py actuator(),the same
 A15,speed,4.3 to 17,mm/s,design/Control/build_plant.py SPEED of the three gears of the bought one,"15 mm/s, A15L 12 mm/s"
 A15,slack,0.2,mm,design/Control/build_plant.py,calculated in sim.py
 A15,repeat,"0.1 (10 mm stroke), 0.2 (30 mm)",mm,design/Control/build_plant.py AGAIN,calculated in sim.py
-A15,load while moving,30 (A15L 45),N,design/src/ownmotors.py,sim.py
-A15,load while off,30 (A15L 45),N,same,"the screw M3 x 0.5 holds by itself: slope 3.4 degrees, friction angle 5.7 degrees and more (0.10 greased)"
+A15,load while moving,35 (A15L 45),N,"design/data/axes.csv: N10/Z7 with 60 N and 1 kg on two, N16/F8 with 90 N on two","41 N, A15L 57 N at friction 0.20: 1.17 and 1.26 times"
+A15,load while off,35 (A15L 45),N,same,"the screw M2 x 0.4 holds by itself: slope 4.2 degrees, friction angle 6.6 degrees and more (0.10 greased)"
 A15,place known when power comes back,yes,,the bought actuator has a potentiometer,four Hall sensors along the rod and a pair of magnets on the nut. No drive to a stop
-A15,current of a phase,5 (A15L 7.5),A peak,"peak_A of design/Motors/inputs/magnet_motors.csv, which gives hold_Nm of design/Motors/data/motors.csv","2.8 A, A15L 3.6 A, A15G 4.2 A. The comparator trips at 5.7 A"
+A15,current of a phase,5 (A15L 7.5),A peak,"peak_A of design/Motors/inputs/magnet_motors.csv, which gives hold_Nm of design/Motors/data/motors.csv","3.4 A, A15L 3.8 A, A15G 4.2 A. The comparator trips at 5.7 A"
 A15,size asked,14 x 70 x 2.3,mm,design/Motors/inputs/own_bought.csv,"14 x 75.5 x 3.85. The body has a pocket and the rear cap is lowered, the outside of the actuator stays"
 A15,wires,"12 V, 0 V, place wanted, place back",,electronics/R1 pins 1 to 4 of an actuator,the same four. The fifth wire of the bought one (switch of its end) is not used by R1
 M36,pieces of the first line,23,pieces,"design/FirstLine/Making/own_motors.csv and design/Motors/made/duty.csv: 13 vacuum pumps M36P, 3 pumps M36A, 6 filter fans M36C, 1 oven fan M36H",30 on three panels

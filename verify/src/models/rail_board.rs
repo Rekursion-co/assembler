@@ -30,9 +30,11 @@ const BUCK_KW: f64 = 42.5;
 const BUCK_KHZ: f64 = 400.0; // least, with the resistor for 500 kHz
 const LDO_KW: f64 = 231.1; // TLV755P, SOT-23-5
 const NPN: (f64, f64) = (417.0, 150.0); // PBSS4140T on the smallest lands: K/W, °C
-const COIL: (f64, f64) = (2.5, 0.8); // FXL0630 22 µH: saturates at 2.5 A, inductance 20 % below its name
+const COIL: (f64, f64) = (4.9, 0.8); // FXL0630 10 µH: saturates at 4.9 A, inductance 20 % below its name
 const PTC_HOLD: [(f64, f64); 6] = [(23.0, 1.10), (40.0, 0.93), (50.0, 0.83), (60.0, 0.73), (70.0, 0.63), (85.0, 0.50)];
 const PTC_OHM: f64 = 0.200; // SMD1812B110TF/33, most after soldering
+/// SMD1812P260TF/16 in the two groups of 12 V, which feed our own actuators
+const PTC2_HOLD: [(f64, f64); 6] = [(23.0, 2.60), (40.0, 2.30), (50.0, 2.15), (60.0, 2.00), (70.0, 1.85), (85.0, 1.63)];
 const PIN_A: f64 = 5.0; // 3025WVS and crimp terminal 43030, one pin
 const LED_V: (f64, f64) = (1.5, 2.4); // red lamp: at a few µA (assumed) and most at 20 mA
 const PIN_NA: (f64, f64) = (70.0, 150.0); // STM32G070 data sheet, most leakage of a pin of the type FT_a (AI1 to AI5) and TT_a (AI6, AI7)
@@ -510,8 +512,9 @@ fn bus(d: &Design) -> Vec<Finding> {
 
 // --- current and heat ------------------------------------------------------------------------------------------------
 
-fn hold(c: f64) -> f64 {
-    let t = PTC_HOLD;
+/// Current that the fuse in front of a net holds for ever at `c` degrees.
+fn hold(net: &str, c: f64) -> f64 {
+    let t = if net.starts_with("V12") { PTC2_HOLD } else { PTC_HOLD };
     let i = t.windows(2).position(|p| c <= p[1].0).unwrap_or(t.len() - 2);
     let (a, b) = (t[i], t[i + 1]);
     a.1 + (c - a.0) * (b.1 - a.1) / (b.0 - a.0)
@@ -535,10 +538,10 @@ fn supply(d: &Design, all: &[Load]) -> Vec<Finding> {
     for l in all {
         l.fuses
             .iter()
-            .for_each(|(n, a)| fuse.see(a / hold(l.box_c), format!("{} {n}, {a:.2} A at {:.0} °C", l.name, l.box_c)));
+            .for_each(|(n, a)| fuse.see(a / hold(n, l.box_c), format!("{} {n}, {a:.2} A at {:.0} °C", l.name, l.box_c)));
         l.solenoids
             .iter()
-            .for_each(|(n, a)| pulled.see(a / hold(l.box_c), format!("{} {n}, {a:.2} A at {:.0} °C", l.name, l.box_c)));
+            .for_each(|(n, a)| pulled.see(a / hold(n, l.box_c), format!("{} {n}, {a:.2} A at {:.0} °C", l.name, l.box_c)));
         let mut flows: Vec<(String, f64)> = l.fuses.iter().map(|(n, a)| (n.clone(), *a)).collect();
         for (n, a) in [("L24IN", l.logic), ("S24IN", l.switched)] {
             pin.see(a, format!("{} {n}", l.name));
@@ -643,7 +646,7 @@ fn heat(c: &Circuit, all: &[Load]) -> Vec<Finding> {
             .basis("LMR14030 0.735 to 0.765 V, resistors 0.1 and 1 % from netlist.csv. Limit: 4.75 to 5.25 V in the data sheet of the vacuum sensor"),
         most("rail_board.coil", "Highest current in a coil", coil.value(), "A", COIL.0)
             .worst(coil.at)
-            .basis("I + ½·V·(1−D)/(L·f), L 20 % low, 400 kHz, 28.8 V. FXL0630-220 saturates at 2.5 A"),
+            .basis("I + ½·V·(1−D)/(L·f), L 20 % low, 400 kHz, 28.8 V. FXL0630-100 saturates at 4.9 A"),
         most("rail_board.regulator_heat", "Junction of the 3.3 V regulator while the bus driver never rests", ldo, "°C", 125.0)
             .basis(format!("(5.3 − 3.25) V · {ma33:.0} mA · 231 K/W, TLV755P")),
     ]

@@ -121,7 +121,7 @@ def room(kind, x, y):
     return 2.5 if d < 3.4 else 4.1 if d < 5.0 else FACE - FLOOR  # over the nut with its magnets, beside them, over the wall of the channel
 
 
-PANELS = 7
+PANELS = 6
 STUFF_OF = ('A15', 'A15L', 'A15G', 'M20G')
 PANEL = ('A15',) * 5 + ('A15L', 'A15G', 'M20G')
 PADS = (33, 34, 35, 36, 37, 38, 39, 40)  # of the test field, one data wire for each board

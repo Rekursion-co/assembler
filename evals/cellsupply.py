@@ -25,6 +25,7 @@ OFF = ('motor', 'brake', 'valve', 'heater')  # kinds of loads that a stop has to
 ON = ('module', 'lamp', 'thermometer')  # and those that must go on, so that the program and people see what is going on
 COILS = ('brake', 'valve', 'lock')
 LOADS = ('brake', 'valve', 'lamp', 'fan', 'heater')  # these are nothing but a load, whatever terminal it is
+OWN = {'m36_wire': ('M36',), 'm36_cabinet': ('M36F',), 'm36_oven': ('M36F',), 'm36_water': ('M36A',), 'm36_air': ('M36A',), 'm36_vacuum': ('M36A',)}  # setting of the board M36: item of the cells
 RETURN = {
     '-',
     '0 V',
@@ -35,7 +36,7 @@ MAINS = [('1', '2'), ('N', "N'"), ('1/L1', '2/T1'), ('3/L2', '4/T2'), ('3', '4')
 
 def load():
     T = dict(
-        sets={}, table=rd('inputs/cell_supply.csv'), outs=rd('inputs/cell_outputs.csv'), can=rd('Control/cells/can.csv')
+        sets={}, table=rd('inputs/cell_supply.csv'), outs=rd('inputs/cell_outputs.csv'), can=rd('Control/cells/can.csv'), drive=rd('../electronics/drive/settings.csv')
     )
     for s, cells in W.SETS.items():
         for c in (*cells, s):
@@ -70,7 +71,8 @@ class Set:
             for d in t['devices']:
                 s.dev[s.full(c, d['name'])] = dict(d, cell=c)
         for d, row in s.dev.items():
-            s.rows[d] = [r for r in table if ': ' in d and r['part'] == d] or [r for r in table if r['part'] == key(row) and r['kind'] in ('', row.get('kind', ''))]  # fmt: skip
+            mine = [r for r in table if r['part'] == f'{key(row)} {row["name"]}']  # the same part wired in another way at this place
+            s.rows[d] = [r for r in table if ': ' in d and r['part'] == d] or mine + [r for r in table if r['part'] == key(row) and r['kind'] in ('', row.get('kind', '')) and r['terminal'] not in {m['terminal'] for m in mine}]  # fmt: skip
         for c, t in cells.items():
             for w in t['wires']:
                 if w['mm2'] == 'cable':
@@ -109,7 +111,7 @@ class Set:
             for r in s.rows.get(d, ()):
                 for t in s.at[d] if r['role'] == 'passes' else ():
                     if fits(r['terminal'], t):
-                        s.net.join(s.end(d, r['out_of'].replace('#', (re.match(r'\d+', t) or ['#'])[0])), s.end(d, t))
+                        s.net.join(s.end(d, r['out_of'].replace('#', (re.search(r'\d+', t) or ['#'])[0])), s.end(d, t))
         for d in s.at:
             for t in s.at[d] - {'PE'} if re.search(r'(^|: )XP$', d) else ():
                 s.volts[s.node(d, t)].add((230.0, 'AC'))
@@ -279,6 +281,14 @@ def check(T, only=None):
                         bad.append(f'{d}: has power although {k} is open')
                     if row.get('kind') in ON and not all(live):
                         bad.append(f'{d}: goes dark in a stop, when {k} opens')
+    # our own motors with a board: its program lets no more in than the relay and the wires were chosen for
+    for r in T['drive']:
+        for part in OWN.get(r['name'], ()):
+            for s in T['sets'].values():
+                for c, t in s.items():
+                    for d in t['devices']:
+                        if d['item'] == part and any(w['to_device'] == d['name'] and w['to_terminal'] == 'P24' for w in t['wires']) and num(r['i_in_mA']) / 1000 > num(d['amps']) + 1e-9:
+                            bad.append(f'{c}: the program {r["name"]} lets {num(r["i_in_mA"]) / 1000:g} A into {d["name"]}, the lists say {d["amps"]} A')
     # the fast drives: what the program tells them to take at most is what the supply was chosen for
     for r in T['can']:
         d = next((d for s in T['sets'].values() for d in s.get(r['cell'], {'devices': ()})['devices'] if d['name'] == r['device']), None)  # fmt: skip
@@ -385,7 +395,7 @@ def plants():
         ('two motors more than the supply of the lathe gives', dev('Lathe', 'Work motor', watts='1400'), 'hang on it'),
         ('the program lets the wheel take more than its share', lambda T: T['can'][1].update(supply_A='29'), 'was chosen for'),  # fmt: skip
         ('a supply of 24 V bought in place of 48 V', dev('Gauge', 'G3', part_number='NDR-240-24'), '24 V'),
-('the type for 24 V in place of the one for 230 V', dev('Motors', 'M5', part_number='TK4S-T2RN'), '230 V'),
+('the type for 24 V in place of the one for 230 V', lambda T: next(d for d in T['sets'][L4]['Motors']['devices'] if d['part_number'] == 'TK4S-T4RN').update(part_number='TK4S-T2RN'), '230 V'),
         ('a part that nobody has looked up', dev('Lathe', 'Seal air', part_number='V114-6G'), 'does not know'),
         ('a fast drive without its supply', lose('Mill', to_device='U4', to_terminal=r'DC\+'), 'nothing feeds'),
         ('a sensor of the lift without its supply', lose('Lift', to_device='Axis lift gap switch', to_terminal=r'\+'), 'nothing feeds'),  # fmt: skip
@@ -396,6 +406,9 @@ def plants():
         ('a lamp of 0.8 A on an output of 0.5 A', dev('Mill', 'Work light', amps='0.8'), 'takes 0.8 A'),
         ('F206: the wire brake on the analog output, as it was drawn', straight, 'output 3 gives 0.02 A'),  # fmt: skip
         ('every output of a module has 0.5 A', lambda T: [d.update(amps='0.5') for d in T['sets'][L4]['Lathe']['devices'] if d['name'] in ('Stack light', 'Work light', 'Seal air')], 'together'),  # fmt: skip
+        ('the fuse of the cutter does not reach its relay', lose('Gauge', to_device='KM', to_terminal='COM1'), 'nothing feeds'),
+        ('the relay of the cutter gets its 24 V from the side that stays on in a stop', put('Gauge', dict(to_device='KM', to_terminal='COM1'), from_device='F1', from_terminal='1'), 'is open'),
+        ('the board of the cutter lets more in than its relay carries', lambda T: next(r for r in T['drive'] if r['name'] == 'm36_wire').update(i_in_mA='2400'), 'lets 2.4 A'),
         ('the turret lock on a relay with a coil of 3 A', dev('Lathe', 'Turret lock', amps='3'), 'takes 3 A'),
         ('a motor brake of 1 A on our own drive', dev('Axis', 'Tray motor 1 brake', amps='1'), 'takes 1 A'),
         ('F210: the magnet of the stacker without its diode', lose('Motors', to_device='Stacker magnet diode'), 'nothing takes the spark'),

@@ -90,6 +90,9 @@ OWN = {
     ('N20', 'Level eye'): 'glued flat on the outside of End1 over a 10 mm hole, drilled at assembly',
     ('A-Datum-press', 'Load cell'): 'unit A-Datum-press_cell_seat: housing, plunger and cover, Units/feeds.pdf',
     ('N12', 'LWorm'): 'plate under the gearbox feet, its own holes',
+    ('H-Polymer', 'Shutter hoist motor'): 'unit H-Polymer_Z4: bracket, Units/feeds.pdf',
+    ('N17', 'Outer leaf winch'): 'unit N17_Z2: bracket, Units/feeds.pdf',
+    ('N17', 'Inner leaf winch'): 'unit N17_Z3: bracket, Units/feeds.pdf',
 }
 HOT = ('N09', 'H-Polymer')  # places with a heater of supply.py above 80 degrees: PETG would get soft there
 # Holders drawn by hand: centre of the part they are drawn for, blocks (low corner, high corner), what they are glued to

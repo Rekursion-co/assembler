@@ -1,12 +1,12 @@
 match,suffix,kind,volts,watts,amps,signals,safe_state,safety,basis
 M42|M42B|M42P|M57|M57B|M20,,motor,48,,,step,"no current, the axis stands",no,design/Motors/data/made.csv
-M36,,motor,24,45,2.4,"ao:speed, 0 to 5 V;do:run;di:pulses, 1 for each turn","no current, runs down",no,"supply_V and rated_A in design/Motors/inputs/magnet_motors.csv, at 70 % of the rated current. On its board the bridges 1 and 3 are closed: 5 V at RUN are 6,500 rpm"
+M36,,motor,24,48,2.0,"ao:speed, 0 to 5 V;do:run;di:pulses, 1 for each turn","no current, runs down",no,"its board lets 2.0 A in at most, i_in_mA of m36_wire in electronics/drive/settings.csv. Calculated at the cutter: 1.6 A. On its board the bridges 1 and 3 are closed: 5 V at RUN are 6,500 rpm"
 M36F,,fan,24,30,1.4,do:run;di:turns,no current,no,"as M36, with a fan wheel of about 100 mm. Assumption. On its board the bridges 1 and 2 are closed: 5,000 rpm as soon as it gets 24 V"
 M36A,,pump,24,35,1.6,do:run;di:turns,no current,no,"M36 with our own pump head. Calculated: at most 0.06 Nm at 3,600 rpm, about 22 W. The rest is reserve. On its board bridge 1 is closed for water and coolant, bridge 2 for air, and a short wire joins P24 and RUN"
 M60,,motor,230,300,2.4,servo,"no current, the pump stands",no,"bought servo A6-EC400H2A1-M17 with its drive on 230 V. 300 W: assumption of design/Motors/src for the pump"
 M60F,,motor,48,500,11.0,"fast","no current, runs down",no,"fan_drive_A in design/Motors/inputs/fast.csv. Watts: most that its supply gives"
 M60S,,motor,48,1400,31.0,"fast","no current, runs down behind a locked hatch",no,"drive_A and supply_W in design/Motors/inputs/fast.csv"
-A15,,motor,12,16,1.3,"ao:place, 4 to 20 mA;av:place, 0 to 3.3 V","no current, its screw holds",no,"own actuator, takes the place of Actuonix L12-30-50-12-I. Calculated: 1.3 A at 12 V while it pushes with 30 N, 0.33 A with 10 N"
+A15,,motor,12,13.2,1.1,"ao:place, 4 to 20 mA;av:place, 0 to 3.3 V","no current, its screw holds",no,"own actuator, takes the place of Actuonix L12-30-50-12-I. Calculated: 1.1 A at 12 V while it pushes with 30 N and its grease is poor (friction 0.20), 0.8 A at 0.15"
 electromagnet.*,,valve,24,12,0.5,"rl:hold","no current, the sheet falls 60 mm at most, inside the laser box",no,"APW EM237-24-212, 24 V. 12 W is the usual figure for 60 mm: assumption"
 heater cartridge,,heater,48,100,2.1,heater,"off",no,"press_heater_W in design/Motors/inputs/process.csv: four of 100 W. A cartridge for 48 V is not on the shelf anywhere: ask, see the README"
 thermocouple,,thermometer,,,,"tc:C","",no,"type K, its leads run uncut to the module"
