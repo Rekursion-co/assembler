@@ -1665,7 +1665,7 @@ def label_head():
         '',
     )
     m.screws['M3x6'] += 2
-    m.add('cheek_right', own['cheek'], BU, 'Comes with the motor M20F, and so do its two screws DIN 965 M3 x 6.', buy=True)
+    m.add('cheek_right', own['cheek'], BU, 'Comes with the motor M20F, and so do its two screws DIN 965 M3 x 6. It goes on the block before the motor, which covers their heads, and the left cheek goes on last.', buy=True)
     m.add(
         'peel_edge',
         box(934, 966, 2275.2, 2276.8, 806, 816),

@@ -352,7 +352,7 @@ M20G,10,bushes,"Bush 6x10x10, cut to 8",2,bought,,bush 6x10x10,,JLCMC,BWYD-B-d6-
 M20F,1,motor,"Motor M20, finished and tested, with its drive board",1,our own motor,M20,,,,,,,17.55,similar,Motors/made/M20.pdf,1,,,,
 M20F,2,cheek,Right cheek of the label head,1,made,"steel S235, sheet 2 mm",S235 flat 50x2,44,,,,,0.090,similar,Motors/made/M20F.pdf,2,used mill of the workshop,mill cell,6,1
 M20F,3,motor_screws,Screws into the motor,3,bought,,DIN 912 M2x4,,any,DIN 912 M2x4,"cap screw ISO 4762, hexagon socket, 8.8, zinc",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.04,similar,,,,,,
-M20F,4,block_screws,Screws of the cheek into the block of the label head,2,bought,,DIN 965 M3x6,,any,DIN 965 M3x6,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
+M20F,4,block_screws,"Screws of the cheek into the block of the label head, before the motor goes on",2,bought,,DIN 965 M3x6,,any,DIN 965 M3x6,"countersunk screw ISO 7046, cross recess, A2",https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw,0.03,similar,,,,,,
 M20F,5,roller,Core of the roller,1,made,"steel C45, turned",C45 round 10,41,,,,,0.066,similar,Motors/made/M20F.pdf,3,bench lathe of the workshop,lathe cell,9,1
 M20F,6,tyre,Rubber of the roller,1,made,"polyurethane 70 Shore A, cast","polyurethane 70 Shore A, cast",,,,,,1.500,guess,Motors/made/M20F.pdf,4,by hand,by hand,0,12
 M36F,1,motor,"Motor M36, finished and tested, with its drive board",1,our own motor,M36,,,,,,,18.66,similar,Motors/made/M36.pdf,1,,,,
