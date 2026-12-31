@@ -1,8 +1,10 @@
 machine,item,old,quantity,sensors,use,why
 first line,M36P vacuum pumps,,13,M36,yes,"own pumps, design/FirstLine/Making/own_motors.csv. No solder bridge"
-cells,M36A pumps for water and coolant,,2,M36,yes,mill cell and lathe cell: solder bridge 1
+cells,M36A pumps for water and coolant,,4,M36,yes,"mill cell 1, lathe cell 3: solder bridge 1"
 cells,M36A air pump,,1,M36,yes,gauge cell: solder bridge 2
-cabinets,M36C filter fans,,6,M36,yes,solder bridges 1 and 2
-N09,M36H oven fan,,1,M36,yes,solder bridge 3. The first line buys the fan as long as the oven gives it 230 V
-cells,"M36F fans of radiators and suction, motor cell",,5,M36,later,solder bridges 1 and 3. Seven boards are left over on three panels
-gauge cell,M36 cutter and brush,,2,M36,later,solder bridges 1 and 3
+cabinets,M36C filter fans,,12,M36,yes,"cabinets power and cells 3 each, D1 and D2 2 each, motor cell and lathe cell 1 each, design/Motors/inputs/cabinet_air.csv: solder bridges 1 and 2"
+cabinets,M36D fan of the mill cell,,1,M36,yes,solder bridges 1 and 3
+N09,M36H oven fan,,1,M36,later,solder bridge 3. The first line buys the fan as long as the oven gives it 230 V
+cells,"M36F fans of radiators and suction in mill, lathe and gauge cell",,3,M36,yes,solder bridges 1 and 3
+motor cell,M36F fans,,2,M36,later,"solder bridges 1 and 3. The cell starts with two bought motors. Four boards are left over on four panels"
+gauge cell,M36 cutter and brush,,2,M36,yes,solder bridges 1 and 3

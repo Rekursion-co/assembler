@@ -83,23 +83,29 @@ start,"m36_water: current from the supply, mean of 20 ms",0.151,A,at most 2,yes
 start,m36_air: starts that reach the speed,8,of 8,at least 8,yes
 start,m36_air: winding when it runs for ever at this load,59.6,degrees C,at most 110,yes
 start,"m36_air: current from the supply, mean of 20 ms",0.511,A,at most 2,yes
-start,m36_cabinet: starts that reach the speed,24,of 24,at least 24,yes
-start,m36_cabinet: winding when it runs for ever at this load,50.8,degrees C,at most 110,yes
-start,"m36_cabinet: current from the supply, mean of 20 ms",0.507,A,at most 1.2,yes
-open,m36_cabinet: starts that reach the speed when the board has no sensor and turns the field by itself,4,of 8,only told,yes
+start,m36_fan: starts that reach the speed,8,of 8,at least 8,yes
+start,m36_fan: winding when it runs for ever at this load,50.8,degrees C,at most 110,yes
+start,"m36_fan: current from the supply, mean of 20 ms",0.504,A,at most 1.2,yes
 start,m36_oven: starts that reach the speed,8,of 8,at least 8,yes
 start,m36_oven: winding when it runs for ever at this load,52.3,degrees C,at most 110,yes
 start,"m36_oven: current from the supply, mean of 20 ms",0.295,A,at most 1.2,yes
 start,m36_wire: starts that reach the speed,8,of 8,at least 8,yes
 start,m36_wire: winding when it runs for ever at this load,87.3,degrees C,at most 110,yes
 start,"m36_wire: current from the supply, mean of 20 ms",1.59,A,at most 2,yes
+start,m36_cabinet: starts that reach the speed,24,of 24,at least 24,yes
+start,m36_cabinet: winding when it runs for ever at this load,53.3,degrees C,at most 110,yes
+start,"m36_cabinet: current from the supply, mean of 20 ms",0.673,A,at most 1.2,yes
+open,m36_cabinet: starts that reach the speed when the board has no sensor and turns the field by itself,4,of 8,only told,yes
+start,m36_narrow: starts that reach the speed,8,of 8,at least 8,yes
+start,m36_narrow: winding when it runs for ever at this load,50.8,degrees C,at most 110,yes
+start,"m36_narrow: current from the supply, mean of 20 ms",0.601,A,at most 1.2,yes
 start,"m20g: starts that reach the speed, every second one with its wires changed over",24,of 24,at least 24,yes
 start,m20g: winding when it runs for ever at this load,88,degrees C,at most 110,yes
 start,"m20g: current from the supply, mean of 20 ms",0.186,A,at most 1.2,yes
 half,m36_water: starts that reach the speed at 2.5 V,1,of 1,at least 1,yes
 orders,"m36_water: moves without an order (0 and 3.5 mA, or 0 V)",0,turns,at most 0.02,yes
 brake,m36_wire: highest voltage when it slows down,23.6,V,at most 26,yes
-rush,m36_cabinet: current from the supply when the program asks for the speed at once,1.29,A,at most 1.5,yes
+rush,m36_narrow: current from the supply when the program asks for the speed at once,1.41,A,at most 1.5,yes
 stall,"m36_vacuum locked: winding after hours, tries and pauses go on",59,degrees C,at most 110,yes
 stall,"m36_vacuum locked: heat of the winding, mean of hours",0.934,W,only told,yes
 stall,"m36_vacuum locked: current from the supply, mean of 20 ms",0.498,A,at most 2,yes

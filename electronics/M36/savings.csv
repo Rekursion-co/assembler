@@ -1,14 +1,14 @@
 name,value,unit,what,source
-boards.factory,23,boards,fitted in one factory,use.csv
-boards.all,30,boards,"made for it: 3 panels, the rest are spares",panel.csv
+boards.factory,36,boards,fitted in one factory,use.csv
+boards.all,40,boards,"made for it: 4 panels, the rest are spares",panel.csv
 board.parts_USD,2.96,USD,"electronic parts, mean of one board",parts.csv
 board.bare_USD,0.2,USD,"share of the panel, mean of one board",parts.csv
-board.assembly_USD,3.86,USD,"placing and soldering by a board house, mean of one board",parts.csv
+board.assembly_USD,2.98,USD,"placing and soldering by a board house, mean of one board",parts.csv
 board.side_USD,0.0,USD,"lenses, mirrors, printed parts, screws and wire, mean of one board",parts.csv
-board.each_USD,7.02,USD,"one board, board soldered by a board house, put together here",parts.csv
+board.each_USD,6.14,USD,"one board, board soldered by a board house, put together here",parts.csv
 board.each_here_USD,3.16,USD,the same board made here,parts.csv
-m36.first_factory_USD,210.59,USD,"30 boards, boards from a board house",sum
-m36.made_here_USD,94.82,USD,30 boards made here,sum
-share.exact,42.1,%,of the money for M36 (first factory) rests on prices of the kind: exact,parts.csv
-share.similar,57.9,%,of the money for M36 (first factory) rests on prices of the kind: similar,parts.csv
+m36.first_factory_USD,245.63,USD,"40 boards, boards from a board house",sum
+m36.made_here_USD,126.42,USD,40 boards made here,sum
+share.exact,48.1,%,of the money for M36 (first factory) rests on prices of the kind: exact,parts.csv
+share.similar,51.9,%,of the money for M36 (first factory) rests on prices of the kind: similar,parts.csv
 share.guess,0.0,%,of the money for M36 (first factory) rests on prices of the kind: guess,parts.csv

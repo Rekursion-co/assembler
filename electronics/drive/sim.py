@@ -40,8 +40,8 @@ def settings():
 
 
 # Nm of friction, highest of the crank within a turn, of the air at full speed; inertia of the load in kgm2.
-# Pumps: design/Motors/made/duty.csv gives how many times the torque of an unlucky motor (0.079 Nm) is over the highest one. Fans: 72 m3/h against about 40 Pa and a wheel of 25 % for the cabinet, the others assumed
-LOAD = {'m36_vacuum': (0.010, 0.053, 0, 2e-6), 'm36_water': (0.008, 0.019, 0, 2e-6), 'm36_air': (0.010, 0.046, 0, 2e-6), 'm36_cabinet': (0.003, 0, 0.012, 3e-5), 'm36_oven': (0.003, 0, 0.015, 2e-5), 'm36_wire': (0.003, 0, 0.037, 3e-5)}
+# Pumps: design/Motors/made/duty.csv gives how many times the torque of an unlucky motor (0.079 Nm) is over the highest one. Fans: design/src/ownduty.py gives 0.009, 0.011 and 0.007 Nm for m36_fan, m36_cabinet and m36_narrow with new mats and a wheel of 25 %, here they have a third to two thirds more. The others are assumed
+LOAD = {'m36_vacuum': (0.010, 0.053, 0, 2e-6), 'm36_water': (0.008, 0.019, 0, 2e-6), 'm36_air': (0.010, 0.046, 0, 2e-6), 'm36_fan': (0.003, 0, 0.012, 3e-5), 'm36_cabinet': (0.003, 0, 0.0145, 3e-5), 'm36_narrow': (0.003, 0, 0.011, 2e-5), 'm36_oven': (0.003, 0, 0.015, 2e-5), 'm36_wire': (0.003, 0, 0.037, 3e-5)}
 SET = settings()
 MOT = M.motors()
 
@@ -144,7 +144,7 @@ def cases():
     add('grip rests', 'supply goes while it holds, little friction', 'a15g', 2500, [*shut(150), mark(1200), (1210, 'V', 0.0), mark(2490)], plant=jaw(4.0, touch=1.2))
     add('stall', 'gripper cannot open', 'a15g', 2500, open_(150), plant=jaw(1.0, touch=1.2) | dict(high=1.0, low=0.99))
     # ---- M36 and M20G: from 24 angles
-    for kind, ms in (('m36_vacuum', 2100), ('m36_water', 1500), ('m36_air', 2100), ('m36_cabinet', 4600), ('m36_oven', 3400), ('m36_wire', 4600), ('m20g', 1200)):
+    for kind, ms in (('m36_vacuum', 2100), ('m36_water', 1500), ('m36_air', 2100), ('m36_fan', 4600), ('m36_oven', 3400), ('m36_wire', 4600), ('m36_cabinet', 5200), ('m36_narrow', 5900), ('m20g', 1200)):
         base = 'm20g' if kind == 'm20g' else 'm36_vacuum'
         for i in range(24 if kind in ('m36_vacuum', 'm36_cabinet', 'm20g') else 8):
             deg = 15 * i if kind in ('m36_vacuum', 'm36_cabinet', 'm20g') else 45 * i
@@ -156,7 +156,7 @@ def cases():
     add('orders', 'm36_water 0 V at RUN', 'm36_vacuum', 900, [mark(150), mark(890)], like='m36_water', plant=plant('m36_water'))
     add('brake', 'm36_wire from full speed to 1 V at RUN', 'm36_vacuum', 5400, [(20, 'ua', 24000), (4400, 'ua', 1000)], like='m36_wire', plant=plant('m36_wire'))
     add('brake', 'm36_wire runs out', 'm36_vacuum', 4800, [(20, 'ua', 24000), (4400, 'ua', 0)], like='m36_wire', plant=plant('m36_wire'))
-    out.append(dict(group='rush', name='m36_cabinet asked for its speed at once', uses='m36_vacuum', set=SET['m36_cabinet'] | dict(ramp=2000), ms=1500, todo=[mark(990), mark(1490)], plant=plant('m36_cabinet')))
+    out.append(dict(group='rush', name='m36_narrow asked for its speed at once', uses='m36_vacuum', set=SET['m36_narrow'] | dict(ramp=2000), ms=1500, todo=[mark(990), mark(1490)], plant=plant('m36_narrow')))
     for kind in ('m36_vacuum', 'm20g'):
         base = kind
         add('stall', f'{kind} locked', base, 2500, plant=plant(kind, at=1.0) | dict(locked=1))

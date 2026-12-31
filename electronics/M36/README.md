@@ -1,6 +1,6 @@
 # M36 drive for pumps and fans
 
-A board on the back of our own motor M36. It gets 24 V and turns a pump head or a fan with a set speed. In the first line it drives 13 vacuum pumps, 3 pumps of the cells and 6 filter fans.
+A board on the back of our own motor M36. It gets 24 V and turns a pump head or a fan with a set speed. In the first line it drives 13 vacuum pumps, 5 pumps, 3 fans, a cutter and a brush in the cells, and 13 fans of the cabinets.
 
 > **Nobody has built or measured this board.** Everything here is drawn, calculated or simulated, and no chip has run its program. [Use it at your own risk](../../DISCLAIMER.md).
 
@@ -8,10 +8,10 @@ A board on the back of our own motor M36. It gets 24 V and turns a pump head or 
 
 | | |
 |---|---|
-| Needed for the first line | 23 boards. Made as 3 panels with 30, see [use.csv](use.csv) |
+| Needed for the first line | 36 boards. Made as 4 panels with 40, see [use.csv](use.csv) |
 | Size | 34 x 26 x 4.3 mm, 34 x 34 x 6 were allowed. Four layers |
-| Price of one board | US$7.02 from a board house, US$3.16 made here |
-| Share of the price that is a guess | none. 58 % is the price of a similar thing: bare board and placing |
+| Price of one board | US$6.14 from a board house, US$3.16 made here |
+| Share of the price that is a guess | none. 52 % is the price of a similar thing: bare board and placing |
 | Main parts | processor STM32G031G8U6, driver EG3033, four pairs of transistors JMTQ170C04D: three drive the motor, the fourth lets the supply in slowly, two Hall sensors MT9101 |
 
 Prices and their sources: [parts.csv](parts.csv), read on 31 December 2026. The circuit, the program and their simulation are shared with the A15: [drive](../drive/README.md).
@@ -23,9 +23,13 @@ Prices and their sources: [parts.csv](parts.csv), read on 31 December 2026. The 
 | vacuum pump M36P | 4,400 rpm | none |
 | pump for water or coolant M36A | 1,400 rpm | 1 |
 | pump for air M36A | 3,600 rpm | 2 |
-| filter fan M36C | 5,000 rpm | 1 and 2 |
+| fan M36F of a radiator or a suction | 5,000 rpm | 1 and 2 |
 | oven fan M36H | 2,600 rpm | 3 |
 | any with a wire for the speed: 0 to 5 V | up to 6,500 rpm | 1 and 3 |
+| fan M36C in the door of a cabinet | 6,000 rpm | 2 and 3 |
+| fan M36D of the mill cell | 7,000 rpm | 1, 2 and 3 |
+
+**A cabinet fan with the wrong bridges blows too little.** At 5,000 rpm an M36C gives a quarter less air, and its cabinet gets about 2 K warmer than calculated.
 
 One program serves all. The three bridges lie at the edge beside the wires, bridge 1 is next to them.
 
@@ -56,9 +60,10 @@ The board has six capacitors of 10 µF. Empty, they are a short circuit for a mo
 | | Calculated | Needed |
 |---|---:|---:|
 | Starts of the vacuum pump against its load, from 24 angles | 24 | 24 |
-| Starts of the filter fan | 24 | 24 |
+| Starts of the cabinet fan M36C | 24 | 24 |
 | The same without Hall sensors, 8 angles | 0 and 0 | |
-| Current of the vacuum pump, of the filter fan | 0.66 and 0.51 A | 1.2 A |
+| Current of the vacuum pump, of the cabinet fan M36C with a third more load than calculated | 0.66 and 0.67 A | 1.2 A |
+| Current of an M36C and an M36D that run, load as calculated | 0.42 and 0.33 A | 0.42 and 0.33 A in the wiring lists |
 | Winding of the vacuum pump that runs for ever, room of 45 °C | 63 °C | 110 °C |
 | The hottest use, bridges 1 and 3 at 6,500 rpm with 0.04 Nm | 87 °C | 110 °C |
 | Locked for hours: winding | 59 °C | 110 °C |
@@ -86,4 +91,4 @@ The load of pumps and fans is taken from their sheets in [design/Motors](../../d
 
 - The first of everything: whether the program starts on a chip, how hot the board gets, what the bridges do to the Hall sensors 5 mm away.
 - **Bridges 1 and 3 at full speed: 1.6 A from the supply.** That is more than a relay of R1 gives a pump. The relay module of the cells carries it, 2 A for each output. The cutter and the brush of the gauge cell run there.
-- The first line buys the oven fan as long as the oven gives it 230 V. Seven boards of the three panels are spares.
+- The first line buys the oven fan as long as the oven gives it 230 V. Four boards of the four panels are spares.

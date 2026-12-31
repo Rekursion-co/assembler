@@ -25,7 +25,7 @@ OFF = ('motor', 'brake', 'valve', 'heater')  # kinds of loads that a stop has to
 ON = ('module', 'lamp', 'thermometer')  # and those that must go on, so that the program and people see what is going on
 COILS = ('brake', 'valve', 'lock')
 LOADS = ('brake', 'valve', 'lamp', 'fan', 'heater')  # these are nothing but a load, whatever terminal it is
-OWN = {'m36_wire': ('M36',), 'm36_cabinet': ('M36F',), 'm36_oven': ('M36F',), 'm36_water': ('M36A',), 'm36_air': ('M36A',), 'm36_vacuum': ('M36A',)}  # setting of the board M36: item of the cells
+OWN = {'m36_wire': ('M36',), 'm36_fan': ('M36F',), 'm36_oven': ('M36F',), 'm36_water': ('M36A',), 'm36_air': ('M36A',), 'm36_vacuum': ('M36A',)}  # setting of the board M36: item of the cells
 RETURN = {
     '-',
     '0 V',

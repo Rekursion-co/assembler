@@ -32,7 +32,8 @@ def read():
                     b[2 * i], b[2 * i + 1] = b[2 * i] - f(r['r']), b[2 * i + 1] + f(r['r'])
     shapes = {c: rd(f'{c}/data/shapes.csv') for c in ('Mill', 'Lathe')}
     layout = {c: rd(f'{c}/electrical/layout.csv') for c in ('Motors', 'Lathe')}
-    return dict(bodies=bodies, shapes=shapes, layout=layout, duty=rd('Motors/made/duty.csv'), air=rd('Motors/inputs/cabinet_air.csv'), heat=heat, roofs={k: [o[1] for s, o in ownheads.maker(k)(k)['grille']['ops'] if o[0] == 'polyx'] for k in ownheads.GRILLE})
+    boards = next(f(r['value']) for r in rd('../electronics/M36/savings.csv') if r['name'] == 'boards.all')
+    return dict(settings=rd('../electronics/drive/settings.csv'), boards=boards, bodies=bodies, shapes=shapes, layout=layout, duty=rd('Motors/made/duty.csv'), air=rd('Motors/inputs/cabinet_air.csv'), heat=heat, roofs={k: [o[1] for s, o in ownheads.maker(k)(k)['grille']['ops'] if o[0] == 'polyx'] for k in ownheads.GRILLE})
 
 
 def rows(s, what, along=None):
@@ -66,6 +67,7 @@ def heads(X, P, say):
             say('A15G', f'a line is missing on its sheets, nothing to measure: {e!r}')
     duty(X, P, say)
     air(X, P, say)
+    drive(X, say)
 
 
 def sees_through(S):
@@ -376,6 +378,24 @@ def gripper(L, S, say):
         say(k, 'the threads for the holder of the machine are not 16 apart on both sides')
 
 
+def drive(X, say):
+    """The drive board on the motor has to give the speed that the air and the water are calculated with, and there have to be boards enough."""
+    S = {}
+    for r in X['settings']:
+        for k in re.findall(r'\b(M36[A-Z])\b', r['note']):
+            S.setdefault(k, set()).add(round(f(r['speed']) * 60 / 1000))
+    for k, q in (ownheads.FAN | ownheads.PUMP).items():
+        want = {q['rpm']} | ({q['water']} if 'water' in q else set())
+        if k in X['count'] and S.get(k, set()) != want:
+            say('settings.csv', f'{k} is calculated with {sorted(want)} rpm, the program of its board gives {sorted(S.get(k, ()))}')
+    codes = [int(r['bridges']) for r in X['settings'] if r['motor'] == 'M36']
+    if len(set(codes)) != len(codes):
+        say('settings.csv', 'two uses of the board M36 have the same solder bridges')
+    n = sum(v for k, v in X['count'].items() if k.startswith('M36'))
+    if n > X['boards']:
+        say('electronics/M36', f'{n} motors M36 take a board each, the panels give {X["boards"]:g}')
+
+
 def steps(k, X, L, say):
     R = [r for r in X['steps'] if r['motor'] == k]
     if not R:
@@ -451,6 +471,9 @@ def plants(plant, X, tools):
     plant('a cabinet with a way in and no way out', lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'cells cabinet').update(filters='0'), 'ways out')
     plant('the fan of the lathe cell is not on the list of motors', lambda Y: Y.update(replaces=[r for r in Y['replaces'] if (r['kind'], r['made']) != ('lathe cell', 'M36C')]), 'fans for cabinets')
     plant('one fan fewer to make than the cabinets take', lambda Y: Y['count'].update(M36C=Y['count'].get('M36C', 0) - 1), 'the cabinets take')
+    plant('the board of the cabinet fan turns it with 5,000 rpm, as it was', lambda Y: next(r for r in Y['settings'] if 'M36C' in r['note']).update(speed='83333'), 'the program of its board gives')
+    plant('two fans with the same solder bridges', lambda Y: next(r for r in Y['settings'] if 'M36D' in r['note']).update(bridges='6'), 'the same solder bridges')
+    plant('three panels of drive boards, as it was', lambda Y: Y.update(boards=30), 'take a board each')
     plant('a cabinet without its fan', lambda Y: Y['heat']['Mill: Cabinet'].update(fans='0', inside_C='85.5'), 'warm')
     plant('an old temperature in the reason', lambda Y: Y['heat']['D2'].update(inside_C_with_fans='43.1'), 'another temperature')
     shape = lambda Y, cell, part, i: [r for r in Y['shapes'][cell] if r['name'] == part and r['what'] == 'cut' and (f(r['r']) == 0) == (i < 2)]

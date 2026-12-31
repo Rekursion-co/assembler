@@ -14,7 +14,7 @@ A15,place known when power comes back,yes,,the bought actuator has a potentiomet
 A15,current of a phase,5 (A15L 7.5),A peak,"peak_A of design/Motors/inputs/magnet_motors.csv, which gives hold_Nm of design/Motors/data/motors.csv","3.4 A, A15L 3.8 A, A15G 4.2 A. The comparator trips at 5.7 A"
 A15,size asked,14 x 70 x 2.3,mm,design/Motors/inputs/own_bought.csv,"14 x 75.5 x 3.85. The body has a pocket and the rear cap is lowered, the outside of the actuator stays"
 A15,wires,"12 V, 0 V, place wanted, place back",,electronics/R1 pins 1 to 4 of an actuator,the same four. The fifth wire of the bought one (switch of its end) is not used by R1
-M36,pieces of the first line,23,pieces,"design/FirstLine/Making/own_motors.csv and design/Motors/made/duty.csv: 13 vacuum pumps M36P, 3 pumps M36A, 6 filter fans M36C, 1 oven fan M36H",30 on three panels
+M36,pieces of the first line,36,pieces,"design/FirstLine/Making/own_motors.csv: 13 vacuum pumps M36P, 5 pumps M36A, 12 cabinet fans M36C, 1 M36D, 3 fans M36F, 2 M36 for cutter and brush",40 on four panels
 M36,supply,24,V,design/Electrical/drives.csv and electronics/R1: on and off only,"24 V, at most 28 V"
 M36,current of a phase,5,A peak,"peak_A of design/Motors/inputs/magnet_motors.csv, which gives 0.0943 Nm",4.5 A
 M36,current from R1,1.2,A,"relay RL8 of R1: 24 V, 1.2 A for each pump","limit in the program: 1.15 A, 1.5 A for the air pump, 2.0 A with a wire for the speed"
