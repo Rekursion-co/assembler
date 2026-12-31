@@ -30,7 +30,10 @@ def turns():
     return out
 
 
-with_switch = {r['axis'] for r in csv.DictReader(open(H / 'Electrical/home_switches.csv', encoding='utf-8-sig'))}
+_rows = [*csv.DictReader(open(H / 'Electrical/home_switches.csv', encoding='utf-8-sig'))]
+with_switch = {r['axis'] for r in _rows}
+LEVER, PLUNGER, SENSOR = 'SS-01GL micro switch', 'SS-01 micro switch', 'PR08-2DP'  # as they are named in the lists to buy
+PIN = {r['axis'] for r in _rows if r.get('switch') == PLUNGER}  # less than 1 mm to the switch: a lever goes off too late there
 FAST = {n: v for n, v in turns().items() if v > SWITCH_PER_MIN and n in with_switch}
 NEAR = (
     'inductive sensor M8 (Autonics PR08-2DP), PNP, normally open, 2 mm, without contact: this axis turns too fast for a lever switch. Steel flag of 30 degrees on the output shaft, '

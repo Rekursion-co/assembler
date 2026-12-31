@@ -55,6 +55,7 @@ class Hard:
                 for d in a['drives']:
                     s.per[d], s.axis[d] = a, n
         s.dr, s.can, s.act = {}, {}, {}
+        s.homes = {}  # the home switches, each remembers whether it is on
         s.shift = {d: s.rng.uniform(-0.2, 0.2) * min(1.0, abs(a.get('edge', 1.5)) / 1.5) for d, a in s.per.items()}
         for d, f in s.fact.items():
             a = s.per.get(d)
@@ -119,12 +120,12 @@ class Hard:
 
     # --- what the wires show ---
     def switch(s, d):
-        """The home switch. A round axis has a flag of half a turn that comes by every time."""
+        """The home switch, see simhw.HomeSwitch: it goes off later than it comes on."""
         a = s.per[d]
-        z, e = s.dr[d].p / a['per_mm'], a['edge'] + s.shift[d]
-        if s.w.blind(s.axis[d]):
-            return False
-        return ((z - e) * (1 if e > 0 else -1)) % 360 >= 180 if a.get('round') else z * (1 if e > 0 else -1) < abs(e)
+        if d not in s.homes:
+            s.homes[d] = simhw.HomeSwitch(a, lambda: s.dr[d].p / a['per_mm'], lambda: s.shift[d] * (1 if a['edge'] > 0 else -1))
+        on = s.homes[d]()
+        return on and not s.w.blind(s.axis[d])
 
     def rings(s):
         """Torque rings: load cells at a module that only counts."""

@@ -80,7 +80,7 @@ class CellBench(bench.Bench):
             return True
         was, s.hold = sorted(s.hold), set()
         w = [k.split('/')[1] for k, a in s.A.items() if {*a['drives']} & {*was} and all(d in s.has['edge'] for d in a['drives'])]  # fmt: skip
-        if not s.shut(f". {' and '.join(w)} then goes slowly over its home switch, up to 3 mm or degrees: its drive has forgotten where it stands, and it may have been pushed" if w else ''):  # fmt: skip
+        if not s.shut(f". {' and '.join(w)} then goes slowly over its home switch, up to 3 mm, or 14 degrees where it turns: its drive has forgotten where it stands, and it may have been pushed" if w else ''):  # fmt: skip
             return False
         if was and not s.on(was, True):
             s.fault('after the hatch was shut these drives do not switch on again:', ', '.join(was))
@@ -108,7 +108,7 @@ class CellBench(bench.Bench):
     def over(s, n, a, d):
         """A slow pass over the home switch, all drives of the axis together. Where it changes, in counts, or None."""
         e = a['edge']
-        far = min(abs(e) + 0.9 * min(1.0, abs(e) / 1.5), s.free(n)[1]) * (1 if e > 0 else -1)
+        far = min(abs(e) + ethercat.swing(a), s.free(n)[1]) * (1 if e > 0 else -1)  # by then the switch is off again
         s.slide(a['drives'], a, far)
         s.bus.met(d, True)
         s.slide(a['drives'], a, 0.0, 1.0)

@@ -10,7 +10,7 @@ sys.dont_write_bytecode = True
 import numpy as np
 from devices import classify, CLASS
 import rails, supply, cores, watches
-from homeswitch import FAST
+from homeswitch import FAST, PIN
 
 H = pathlib.Path(__file__).resolve().parents[1]
 F = H / 'study'
@@ -935,10 +935,18 @@ def main():
             ),
             (
                 'Home switch',
-                sum(z['axis'] not in FAST for z in ST),
+                sum(z['axis'] not in FAST and z['axis'] not in PIN for z in ST),
                 'Omron type',
                 'SS-01GL micro switch',
                 'one on every step motor axis, wired to the input of its own drive',
+                'machines',
+            ),
+            (
+                'Home switch with a pin',
+                sum(z['axis'] in PIN for z in ST),
+                'Omron type',
+                'SS-01 micro switch',
+                'where an axis has less than 1 mm to its switch: one with a lever goes off up to 0.8 mm later than it comes on, this one 0.12 mm',
                 'machines',
             ),
             (

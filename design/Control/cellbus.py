@@ -192,6 +192,7 @@ class Wires(B.Bus):
                     if a['kind'] == 'small':
                         s.small[d] = dict(machine=u, axis=n, how='follow', w=names[d])
                     elif chain:
+                        chain.d[d].round = a['unit'] == 'degree'
                         if a.get('feed') or a.get('turns'):
                             chain.d[d].free, chain.d[d].per = a.get('turns') or 'feed', a['per_mm']
                         if 'edge' in a:

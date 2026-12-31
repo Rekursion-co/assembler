@@ -13,6 +13,7 @@ H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
 import runtime as R
 from bus import FULL
+from ethercat import swing
 
 SAG, LAG, SLOW = (
     0.1,
@@ -210,16 +211,19 @@ class Bench:
                     for d in (
                         D if 'edge' in a else ()
                     ):  # where the home switch really changes: a slow pass, then the place is noted
-                        q = (1 if a['edge'] > 0 else -1) * min(1.0, abs(a['edge']) / 1.5)
+                        way = 1 if a['edge'] > 0 else -1
+                        q = way * min(1.0, abs(a['edge']) / 1.5)
+                        out = a['edge'] + way * swing(a)
+                        T = max(1.0, swing(a) / (8.0 if a['unit'] == 'degree' else 1.4)) + 0.5
                         (
-                            [s.go(d_, a, (a['edge'] + 0.7 * q) * u, 1.0) for d_ in [d]]
+                            [s.go(d_, a, out * u, T) for d_ in [d]]
                             if len(D) == 1
-                            else [s.bus.move(d_, (a['edge'] + 0.7 * q) * u, 1.0, 0.0) for d_ in D]
+                            else [s.bus.move(d_, out * u, T, 0.0) for d_ in D]
                         )
-                        s.wait(2.5, lambda: all(s.bus.standstill(d_) for d_ in D))
+                        s.wait(T + 1.5, lambda: all(s.bus.standstill(d_) for d_ in D))
                         s.bus.met(d, True)
-                        [s.bus.move(d_, (a['edge'] - 0.7 * q) * u, 1.0, 0.0) for d_ in D]
-                        s.wait(2.5, lambda: all(s.bus.standstill(d_) for d_ in D))
+                        [s.bus.move(d_, (a['edge'] - 0.7 * q) * u, T, 0.0) for d_ in D]
+                        s.wait(T + 1.5, lambda: all(s.bus.standstill(d_) for d_ in D))
                         m = s.bus.met(d)
                         if m is None:
                             s.fault(n, f'drive {d}: the home switch does not change near {a["edge"]:g}')

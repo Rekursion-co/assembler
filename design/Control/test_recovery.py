@@ -2,7 +2,7 @@
 Crash in the middle of a move, a record cut short, an axis pushed by hand while the power was off. Nothing may move until a person has looked, and at the end every axis stands where the program says.
 
 python test_recovery.py             all machines
-python test_recovery.py --planted   puts five old faults back, one at a time. Each one must be noticed
+python test_recovery.py --planted   puts nine old faults back, one at a time. Each one must be noticed
 """
 
 import json, pathlib, random, struct, sys, tempfile, time, concurrent.futures as F
@@ -53,13 +53,69 @@ def slow():
                 d.into(struct.pack(E.TX, 0x27, round(d.target), 0, E.HOME if on else 0), k * E.CYCLE)
             return d.met
 
-        for a, z in ((0.0, 73.0), (73.0, 27.0)):
-            m = go(a, z)
-            lost += m is None or abs(m - flag) > 1.5
+        wrong += go(0.0, 73.0) is not None  # away from home it does not count
+        m = go(73.0, 27.0)
+        lost += m is None or abs(m - flag) > 1.5
         wrong += go(turn / 2 - 20, turn / 2 + 80) is not None
-    return [f'{lost} of 200 slow ways over the flag not noticed'] * (lost > 0) + [
-        f'{wrong} times the wrong end of the flag'
+    return [f'{lost} of 100 slow ways over the flag not noticed'] * (lost > 0) + [
+        f'{wrong} times the wrong end of the flag, or on the wrong way'
     ] * (wrong > 0)
+
+
+def late():
+    """Every kind of axis with a real home switch, which goes off later than it comes on: out as far as swing() says and back, then its whole way and back. The switch is met where it stands, and no axis that is in order stops.
+    At last a belt jumps by 2 mm or degrees: that has to be noticed on the next way home."""
+    bad = []
+    for unit, lo, hi, edge in (
+        ('mm', 0, 400, 1.5),
+        ('mm', -50, 0, -1.5),
+        ('mm', -50, 0, -0.6),
+        ('mm', 0, 3, 1.0),
+        ('degree', 0, 90, 1.5),
+        ('degree', 0, 360, 1.5),
+        ('degree', 0, 3600, 1.5),
+        ('degree', -3600, 0, -1.5),
+    ):
+        a = dict(unit=unit, edge=edge)
+        side, per = (1 if edge > 0 else -1), 100.0
+        d = E.Drive('X.1')
+        d.ok, d.per, d.edge, d.want, d.round = True, per, edge * per, True, unit == 'degree'
+        slip = [0.0]
+        sw = simhw.HomeSwitch(a, lambda: d.target / per + slip[0], lambda: 0.0)
+
+        def go(z, sec):
+            d.plan = 'go', d.target, z * per, 0.0, sec
+            d.status = 0x27
+            for k in range(int((sec + 1.0) / E.CYCLE)):  # and it stands there for a second
+                d.out(k * E.CYCLE)
+                d.into(struct.pack(E.TX, 0x27, round(d.target), 0, E.HOME if sw() else 0), k * E.CYCLE)
+
+        say = lambda t: bad.append(f'{unit} from {lo} to {hi}, switch at {edge}: {t}')
+        go(edge + side * E.swing(a), 2.0)
+        d.met = None
+        go(edge - side * 0.7 * min(1.0, abs(edge) / 1.5), 2.0)
+        if d.met is None or abs(d.met / per - edge) > 0.05:
+            say(f'the reference finds {d.met and round(d.met / per, 2)}')
+        d.sure = True
+        go(0.0, 1.0)
+        far = hi if side > 0 else lo
+        for z in (far, 0.0):
+            go(z, max(2.0, abs(far) / 400))
+        if d.slip:
+            say(f'lost its place by {d.slip:.1f} although it is in order')
+        d.slip = 0.0
+        for by in (2.0, -2.0) if abs(far) > 10 else ():  # to either side
+            d.slip, d.off_home, slip[0] = 0.0, False, 0.0
+            go(edge + side * E.swing(a), 1.0)
+            go(0.0, 1.0)
+            if d.slip or d.off_home:
+                say('stops at home although it is in order')
+            go(far, max(2.0, abs(far) / 400))
+            slip[0] = by
+            go(0.0, max(2.0, abs(far) / 400))
+            if not d.slip and not d.off_home:
+                say(f'a belt that jumped by {by:g} is not noticed')
+    return bad
 
 
 def anew(c, m, what, old, J):
@@ -284,7 +340,26 @@ def plant(fault):
         into = E.Drive.into
         E.Drive.into = lambda s, b, now: (setattr(s, 'was', s.raw), into(s, b, now))[1]
         E.Drive.back = property(lambda s: s.raw < s.__dict__.get('was', 0), lambda s, v: None)
-    bad = journal() + slow()
+    if fault == 'a switch counts both ways':
+        into_ = E.Drive.into
+
+        def both(s, b, now):
+            was, old = s.di, s.raw
+            into_(s, b, now)
+            if was and not s.di and s.edge is not None:
+                s.met = (s.raw + old) / 2 - s.home
+                off = s.met - s.edge
+                if s.sure and abs(off) > E.SLIP * s.per + abs(s.raw - old):
+                    s.slip = off / s.per
+
+        E.Drive.into = both
+    if fault == 'the swing ends before the switch is off':
+        E.swing = R.swing = lambda a: 0.7 * min(1.0, abs(a['edge']) / 1.5)
+    if fault == 'nobody looks at the switch at home':
+        E.DARK = 1e9
+    if fault == 'the flag of a turning axis comes only once':
+        E.Drive.round = property(lambda s: False, lambda s, v: None)
+    bad = journal() + slow() + late()
     for m in ('N04', 'N19'):
         bad += machine(m)[2]
     return fault, len(bad)
@@ -296,6 +371,10 @@ FAULTS = (
     'reading ends at a broken line',
     'way back forgets the home mark',
     'way taken from two readings',
+    'a switch counts both ways',
+    'the swing ends before the switch is off',
+    'the flag of a turning axis comes only once',
+    'nobody looks at the switch at home',
 )
 
 
@@ -310,7 +389,7 @@ def main():
     if '--planted' in sys.argv:
         return planted()
     t = time.time()
-    bad = journal() + slow()
+    bad = journal() + slow() + late()
     M = sorted(T.CFG['machines'], key=lambda m: -sum(len(L) for L in T.CFG['machines'][m]['moves'].values()))
     with F.ProcessPoolExecutor(15) as ex:
         Z = ex.map(machine, M)

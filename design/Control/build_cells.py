@@ -263,7 +263,7 @@ def axes(t):
         if r['axis'] in reach and c['limits'][1] > 1e6:
             t.wrong(f"axis {r['axis']} may turn without an end, but a cable is tied to it")
         if switch:
-            e = EDGE if hi >= 2.5 or hi >= -lo else -EDGE
+            e = EDGE if hi >= (15.0 if c['unit'] == 'degree' else 2.5) or hi >= -lo else -EDGE  # the side with room for the swing over the switch, ethercat.swing
             c['edge'] = e if max(hi, -lo) >= 3.5 else math.copysign(1.0, e)
         elif kind == 'servo' and r['round'] == 'no' and r['how'] == 'drive':
             t.wrong(f"axis {r['axis']} has no home switch and is not free to turn")

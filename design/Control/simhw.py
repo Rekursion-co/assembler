@@ -392,6 +392,31 @@ def act_(a, lo, hi, rng):
     return Act(rng.uniform(L + g, U - g), sg, S * rng.uniform(0.99, 1.01))
 
 
+class HomeSwitch:
+    """A home switch as it really is: on at the home side of its place, and off again only some way behind it. A turning axis has half a disc for a flag, which comes by at every turn, both its ends late.
+    place(): where the axis stands, mm or degrees. off(): how far the switch sits from its drawn place."""
+
+    LATE = dict(mm=0.8, degree=6.0)  # the most that the data sheet of the lever switch SS-01GL allows, and more than our coil I1 needs at its flags
+    PIN = 0.12  # mm, switch with a pin, for an axis with less than 1 mm to its switch
+
+    def __init__(s, a, place, off):
+        s.a, s.place, s.off, s.on = a, place, off, None
+        s.late = s.PIN if abs(a['edge']) < 1.0 else s.LATE[a['unit']]
+
+    def __call__(s):
+        e, turns = s.a['edge'], s.a['unit'] == 'degree'
+        x = s.place() * (1 if e > 0 else -1) - abs(e) - s.off()
+        if turns:
+            x = (x + 180) % 360 - 180
+        if x < 0:
+            s.on = True
+        elif s.late <= x and not (turns and x > 180 - s.late):
+            s.on = False
+        elif s.on is None:
+            s.on = x < s.late
+        return s.on
+
+
 class World:
     """The hardware of the machines in cfg, wired as the terminal tables say."""
 
@@ -432,24 +457,9 @@ class World:
                             a.get('feed') or a.get('turns') and '.' in d
                         )  # the big servos keep their count without power
                         s.off[d] = rng.uniform(-0.3, 0.3) * min(1.0, abs(a.get('edge', 1.5)) / 1.5)
-                        s.dr[
-                            d
-                        ].sw = (  # a turning axis has a slotted flag, half a turn long, that comes by at every turn
-                            (
-                                lambda d=d, a=a: d not in s.dead
-                                and (s.place(d) * (1 if a['edge'] > 0 else -1) - abs(a['edge']) - s.off[d]) % 360 >= 180
-                            )
-                            if 'edge' in a and a.get('turns')
-                            else (
-                                (
-                                    lambda d=d, a=a: s.place(d) * (1 if a['edge'] > 0 else -1)
-                                    < abs(a['edge']) + s.off[d]
-                                    and d not in s.dead
-                                )
-                                if 'edge' in a
-                                else lambda: False
-                            )
-                        )
+                        if 'edge' in a:
+                            h = HomeSwitch(a, lambda d=d: s.place(d), lambda d=d: s.off[d])
+                            s.dr[d].sw = lambda d=d, h=h: h() and d not in s.dead
                     elif a['kind'] == 'small':
                         s.act[d] = act_(a, lo, hi, rng)
                         s.act[d].v = 0.0

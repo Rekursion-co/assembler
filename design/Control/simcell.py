@@ -13,7 +13,7 @@ import bisect, copy, json, math, pathlib, random, re, sys, zlib, collections as 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, jobs, pull, runtime as R, simaxis, torque, track, trays, turn
+import cells, jobs, pull, runtime as R, simaxis, simhw, torque, track, trays, turn
 
 STAR, CONE = (0.03, -0.02), (
     -0.04,
@@ -131,11 +131,14 @@ class CellBus:
                 if stop is None and d['plan'] is None:
                     d['rest'] = (d['on'], d['want'], d['err'], d['stuck'], d['p'], d['dem'], d['e'], power[d['cell']])
             if d['edge'] is not None and not w.blind(d['axis']):
-                e = d['edge'] * d['per']
-                if w.axis[d['axis']].get('round'):  # it comes by once in every turn
+                e, side, deg = d['edge'] * d['per'], 1 if d['edge'] > 0 else -1, w.axis[d['axis']]['unit'] == 'degree'
+                if deg:  # it comes by once in every turn
                     turn = 360.0 * d['per']
                     e += turn * round((d['p'] - e) / turn)
-                if (old - e) * (d['p'] - e) <= 0 and old != d['p']:
+                # it counts when it comes on, on the way home, and before that it has to be off: that takes some way, see simhw.HomeSwitch
+                if (d['p'] - e) * side >= simhw.HomeSwitch.LATE['degree' if deg else 'mm'] * d['per']:
+                    d['off'] = True
+                elif (d['p'] - e) * side < 0 and d.pop('off', False) and (d['p'] - old) * side < 0:
                     d['met'] = e + d['e']
 
     def here(s, k, z):

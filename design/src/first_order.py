@@ -127,9 +127,8 @@ def uses():
             drives[r['drive'].rsplit('.', 1)[0]].add(owner(m))
     for w in drives.values():
         take('control', 'CL57E-4A', ' '.join(sorted(w)), 1)
-    for p, n in (('home_switches', 'SS-01GL micro switch'), ('home_sensors', 'PR08-2DP')):
-        for r in table(f'Electrical/{p}.csv'):
-            take('control', n, r['axis'].split('/')[0], 1)
+    for r in table('Electrical/home_switches.csv'):  # with a lever, with a pin, or a sensor for an axis that turns fast
+        take('control', r['switch'], r['axis'].split('/')[0], 1)
     for r in table('Electrical/vacuum.csv'):
         q = re.match(r'(\d+) x', r['pump'])
         take('control', '24 V vacuum pump 3-6 L/min', r['machine'], int(q[1]) if q else 1)
