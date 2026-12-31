@@ -673,7 +673,9 @@ def mark(B):
     """Changes with every size and every word that stands on a sheet."""
     t = {k: [(p['key'], p['n'], p['how'], p['what'], p['text'], p['ops'], p.get('flat'), p.get('stock')) for p in M.parts] for k, M in B.items()}  # fmt: skip
     rest = [(H / 'Motors/inputs' / f'own_{x}.csv').read_text(encoding='utf-8') for x in ('steps', 'open', 'bought')]
-    return {k: hashlib.sha256(json.dumps([v, rest]).encode()).hexdigest()[:16] for k, v in t.items()}
+    # another computer gives a sine another last digit, and that is no change
+    calm = lambda x: round(x, 6) + 0.0 if isinstance(x, float) else [calm(q) for q in x] if isinstance(x, (list, tuple)) else {str(k): calm(q) for k, q in x.items()} if isinstance(x, dict) else x  # fmt: skip
+    return {k: hashlib.sha256(json.dumps([calm(v), rest]).encode()).hexdigest()[:16] for k, v in t.items()}
 
 
 def lines(R):
