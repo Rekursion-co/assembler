@@ -16,7 +16,7 @@ H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'Motors/made'
 rd = sheets.rd
 f = lambda v: float(v or 0)
-g = lambda v, n=2: f'{v:.{n}f}'.rstrip('0').rstrip('.')
+g = lambda v, n=2: f'{v:.{n}f}'.rstrip('0').rstrip('.') if n else f'{v:.0f}'
 SAW = 2.0  # mm that the saw takes from the bar for each piece
 FIRST = {
     'mill cell': 'used mill of the workshop',

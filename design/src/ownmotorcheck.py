@@ -363,6 +363,8 @@ def work(k, c, L, X, say):
             say(k, 'the brake is too weak')
         elif f(b['pull_hot_N']) < 1.15 * f(b['springs_N']):
             say(k, 'the magnet of the brake does not open it when it is hot')
+        elif not f(b['pull_N']) > f(b['pull_hot_N']) > f(b['pull_worn_hot_N']):
+            say(k, 'the pull of the brake does not fall with heat and wear, so a number is wrong')
         elif f(b['W']) > 9 or f(b['ohm']) < 60:
             say(k, 'the coil of the brake takes too much')
     for g_ in X['own_glue']:
@@ -510,6 +512,7 @@ def test(X):
     plant('no test at the end', lambda Y: Y.update(steps=[r for r in Y['steps'] if (r['motor'], r['where']) != ('M57B', 'cell: test')]), 'test')  # fmt: skip
     plant('a weak brake', lambda Y: Y['brakes'][0].update(holds_Nm='0.4'), 'weak')
     plant('a brake that stays shut when it is hot', lambda Y: Y['brakes'][1].update(pull_hot_N='190'), 'hot')
+    plant('a cold pull of 15 N in place of 150', lambda Y: Y['brakes'][0].update(pull_N='15'), 'number is wrong')
     plant('two parts in one place', lambda Y: Y['index'][3].update(clash='rotor:12.0'), 'runs into')
     plant('a set without numbers is back', lambda Y: Y['order'].append(dict(Y['order'][0], group='own motors', item='caps for motor M42', unit='sets', quantity='61', note='price of a set, single part numbers are not chosen yet')), 'set without')  # fmt: skip
     if any(r['item'].startswith('ball bearing') for r in X['order'] if r['group'] == 'own motors'):

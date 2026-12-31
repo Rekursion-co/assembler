@@ -1,4 +1,4 @@
 motor,holds_Nm,needs_Nm,springs_N,turns,wire,ohm,A,W,gap,pull_N,pull_hot_N,pull_worn_N,pull_worn_hot_N,note
-M42B,0.52,0.45,60,1610,0.15,116.7,0.206,4.9,0.25,15,82,76,42,Calculated. Hot: wire at 110 °C. Worn: gap 0.35. Below the force of the springs it does not open
+M42B,0.52,0.45,60,1610,0.15,116.7,0.206,4.9,0.25,150,82,76,42,Calculated. Hot: wire at 110 °C. Worn: gap 0.35. Below the force of the springs it does not open
 M57B,2.43,2.2,204,1540,0.2,87.6,0.274,6.6,0.25,409,262,244,134,Calculated. Hot: wire at 110 °C. Worn: gap 0.35. Below the force of the springs it does not open
-M60B,1.83,1.6,150,1540,0.2,87.6,0.274,6.6,0.25,33,231,215,118,Calculated. Hot: wire at 110 °C. Worn: gap 0.35. Below the force of the springs it does not open
+M60B,1.83,1.6,150,1540,0.2,87.6,0.274,6.6,0.25,330,231,215,118,Calculated. Hot: wire at 110 °C. Worn: gap 0.35. Below the force of the springs it does not open
