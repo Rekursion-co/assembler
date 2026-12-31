@@ -7,7 +7,7 @@ Whole line,Brakes of the hanging axes,6 months,python bench.py for each machine 
 Whole line,"Ball screws, ball nuts and rails",6 months or 500 hours,"Wipe off the old grease, a thin film of new grease, move once over the whole stroke",No rough place by hand,assumption,
 Whole line,Toothed belts,3 months,"Look at teeth and edges, press with a finger","No crack, no missing tooth",assumption,
 Whole line,Screws of moved parts,"after the first 50 hours, then 12 months","Look at the marks of paint, torque of each loose one from Machines/<name>/screws.csv",No mark has moved,assumption,
-Whole line,Filter mats of the cabinets,1 month,"Take out, knock out, new mat after three times",Cabinet below 45 °C,assumption,
+Whole line,Filter mats of the cabinets,1 month,"Earlier when the page asks for it. Take out, knock out, put back, new mats every third time. Look whether each fan blows and warm air comes out at the top, then press the button on the page",Not warmer over the room than Control/air.csv allows. At 39 °C nothing new begins,data,Control/air.py#DAYS = 30
 Whole line,Suction cups and hoses,1 week,Look for cracks. The vacuum switch has to hold with the pump off for 60 s,No drop below the switch,assumption,
 Whole line,"Hoods, extractor and its filter",3 months,Air meter at each hood,Air of fumes.csv,assumption,
 Whole line,Battery unit,12 months,Switch the mains off while nothing is made,Locks and computer hold for the time of the plan. New battery after 4 years,assumption,

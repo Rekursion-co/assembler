@@ -76,6 +76,8 @@ SIZE = {
     'USB network adapter': (25, 70, 16, 10, 10, 1, 'assumption, held by a cable tie'),
     'DDR-60G-12': (52.5, 90, 54.5, 10, 10, 5, 'Mean Well data sheet'),
     'network switch 16 ports': (100, 180, 30, 10, 10, 12, 'assumption'),
+    'rail board R1': (160, 120, 45, 5, 5, 2, 'our own board R1-M on spacers of 10 mm, electronics/R1. Height with its plugs is an assumption'),
+    'thermometer': (10, 10, 85, 0, 0, 0, 'our own: a bead of 3 mm at the end of its two wires, 20 mm in front of the cover, held by a cable tie on a glued base'),
 }
 
 
@@ -289,8 +291,29 @@ def layout(W, fuse, strips, bars):
     a = SIZE['bar with 24 screws']
     for i, b in enumerate(bars['power'][2:]):  # the row at the bottom has room for two
         p.items.append(dict(cabinet='power', device=b, kind='bar with 24 screws', on='right wall', x=5, y=PLATE[1] - 360 - 60 * i, width=a[0], height=a[1], depth=a[2]))  # fmt: skip
+    a = SIZE['rail board R1']  # reads the thermometers, Control/air.csv
+    p.items.append(dict(cabinet='power', device='A4', kind='rail board R1', on='right wall', x=60, y=PLATE[1] - 560, width=a[0], height=a[1], depth=a[2]))  # fmt: skip
     cabs.append(p)
+    a = SIZE['thermometer']
+    for k in cabs:  # in front of the first duct: under the residual current breakers, or under the filters where the air leaves
+        x = next((i['x'] + i['width'] / 2 for i in k.items if i['device'] == rcd[-1]), PLATE[0] / 2)
+        _, y, _, h = k.ducts[0]
+        k.items.append(dict(cabinet=k.name, device=f'{k.name} thermometer', kind='thermometer', on='duct cover', x=round(x - a[0] / 2, 1), y=round(y + h / 2 - a[1] / 2, 1), width=a[0], height=a[1], depth=a[2]))  # fmt: skip
     return cabs
+
+
+def thermometers(w, comb, zero):
+    """The rail board A4 and the thermistors that tell how warm the cabinets are. Channel, plug and pin as in Electrical/cabinet_board.csv, limits in Control/air.csv."""
+    P, WH, BN = 'power', 'white', 'brown'
+    w(P, *comb(P, 'X24C'), 'A4', 'J1: 1', 0.5, 'blue', 'supply of the board that reads the thermometers')
+    w(P, 'A4', 'J1: 3', *zero(), 0.5, 'white-blue', 'supply of the board that reads the thermometers')
+    for pin, t, col in ((1, 'A', WH), (2, 'B', BN)):
+        w(P, 'A2', t, 'A4', f'J2: {pin}', 0.25, col, 'RS485 line 8, on to the board that reads the thermometers')
+    for name, plug, pin in (('power', 'J10', 1), ('D1', 'J10', 6), ('D2', 'J11', 1), ('room', 'J11', 6)):
+        use = 'cable 2 x 0.25 mm2, ' * (name != P) + ('thermometer of the room' if name == 'room' else f'thermometer in {name}')
+        w(P, 'A4', f'{plug}: {pin + 2}', f'{name} thermometer', 1, 0.25, WH, use + f'. In the same crimp: 10 kohm from {plug}: {pin + 3}, 5 V')
+        w(P, 'A4', f'{plug}: {pin + 1}', f'{name} thermometer', 2, 0.25, BN, use)
+    w(P, 'A4', 'J10: 4', 'A4', 'J7: 3', 0.25, 'white', 'the board measures the 5 V of its thermometers')
 
 
 LOOP = 'loop from breaker to breaker'
@@ -610,8 +633,8 @@ def connections(fuse):
     w(P, 'G12', '+Vo', *comb(P, 'X12'), 1, DC, '12 V')
     w(P, *comb(P, 'X12Z'), 'G12', '-Vo', 1, DZ, 'zero of 12 V')
     w(P, 'Z1', "N'", *comb(P, 'X230N'), 6, BL, 'neutral')
-    for t in 'AB':  # the last line starts at the module in this cabinet and goes on to the rails
-        w(P, 'A2', t, 'line 8', f'X:{t}', 0.25, 'white' if t == 'A' else 'brown', 'RS485 line 8, first rail of Control/address.csv')  # fmt: skip
+    for t in 'AB':  # the last line goes over the module and the board in this cabinet and then to the rails
+        w(P, 'A4', f'J2: {4 if t == "A" else 5}', 'line 8', f'X:{t}', 0.25, 'white' if t == 'A' else 'brown', 'RS485 line 8, first rail of Control/address.csv')  # fmt: skip
     # feed and signals of the cells cabinet, from its own list. The other end of each cable stands there
     for r in cells_feed():
         far = r['cable'] != 'cabinet'
@@ -621,6 +644,7 @@ def connections(fuse):
             ends += comb(P, d) if d in ('X230N', 'X0V') else bar(P) if d == 'PE' else (d if here else f'cells cabinet {d}', t)  # fmt: skip
         q = r['mm2'] if r['mm2'] == 'cable' else float(r['mm2'])
         w(P, *ends, q if q == 'cable' else f'{q:g}', q if q == 'cable' else r['colour'], f"{'cable ' + r['cable'] + ', ' if far else ''}{r['use']}. Cells wire {r['wire']}")  # fmt: skip
+    thermometers(w, comb, Z)
     for c in pe:
         bars[c] += [f'PE{i + 1}' for i in range(math.ceil(pe[c] / 24))]
     order = sorted(strips.values(), key=lambda s: (s.cab, s.name))

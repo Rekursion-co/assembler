@@ -42,7 +42,10 @@ def part(q, spec, c):
     A = q['units'][c['unit']]
     par = spec.get('par', {})
     if c['unit'] == 'press':
-        par = par | dict(piece=jobs.lies(q, spec['list'], c['a'], 'press') + ' stack')
+        piece = jobs.lies(q, spec['list'], c['a'], 'press')
+        par = par | dict(piece=piece + ' stack')
+        if piece != 'stator' and 'rotor_high' in par:
+            par['high'] = par['rotor_high']
     return dict(list=spec['list'], rows=[c['a'], c['b']], par=par, at={n: z for n, z in jobs.pose(q, spec['list'], c['a']).items() if n in A})  # fmt: skip
 
 
@@ -98,6 +101,7 @@ class Shop:
         s.now = s.saved = 0.0
         s.home = None  # units that have to go home after a dropped job
         s.said = ''
+        s.air = None  # air.Air: how warm the cabinets are
         s.care = care.Care(cell.name, s.keep)  # what somebody has to look at now and then
         if s.path and s.path.exists():
             for l in s.path.read_text(encoding='utf-8').splitlines():
@@ -197,7 +201,7 @@ class Shop:
 
     def waits_for_look(s, r):
         """True when this job must not begin yet, because a look at the cell comes first. The cell does by itself what it can."""
-        if s.care.stops(but=r.get('care')):
+        if s.air and s.air.blocked() or s.care.stops(but=r.get('care')):
             return True
         job = s.care.job()
         if job and not r.get('care'):
@@ -355,6 +359,8 @@ class Shop:
         R_, n = s.run(), s.next()
         if R_:
             return ', '.join(r['name'] for r in R_)
+        if n and s.going and s.air and (why := s.air.blocked()):
+            return why
         if n and s.going and s.care.stops(but=n.get('care')):
             return s.care.stops(but=n.get('care'))
         return (
@@ -440,7 +446,7 @@ class Flow(Shop):
     MOST = 4  # motors on the way
 
     def found(s):
-        s.port = False  # a finished motor lies in the port
+        s.port = False  # a finished stator lies in the port
         s.works = C.Counter()  # seconds that each unit worked
         for r in s.L:
             has = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')]  # fmt: skip
@@ -573,7 +579,10 @@ class Flow(Shop):
         if 'high' in par and c['unit'] in ('press', 'join'):
             if 'sheets' not in got:
                 return 'nobody knows how high this stack is, because the thickness of its sheets was not typed: drop this job'
-            high = got.get('stator stack', got['sheets']) if c['unit'] == 'join' else got['sheets']
+            if c['unit'] == 'join':
+                high = got.get('stator stack', got['sheets'])
+            else:
+                high = got['sheets'] if par['piece'] == 'stator stack' else got['rotor sheets']
             par['tall'] = round(high - par['high'], 3)
         spec |= dict(par=par, nr=r['nr'], chunk=i, near=sorted(c['at']) if c['unit'] == 'hand' else [])
         return s.begin(m, f"{r['nr']}.{i} {r['spec']['list']}", spec)

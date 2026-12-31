@@ -1,0 +1,14 @@
+name,value,unit,what,source
+boards.factory,169,boards,fitted in one factory,use.csv
+boards.all,182,boards,"made for it: 7 panels, the rest are spares",panel.csv
+board.parts_USD,3.6,USD,"electronic parts, mean of one board",parts.csv
+board.bare_USD,0.08,USD,"share of the panel, mean of one board",parts.csv
+board.assembly_USD,0.54,USD,"placing and soldering by a board house, mean of one board",parts.csv
+board.side_USD,0.0,USD,"lenses, mirrors, printed parts, screws and wire, mean of one board",parts.csv
+board.each_USD,4.22,USD,"one board, board soldered by a board house, put together here",parts.csv
+board.each_here_USD,3.68,USD,the same board made here,parts.csv
+e1.first_factory_USD,767.71,USD,"182 boards, boards from a board house",sum
+e1.made_here_USD,670.1,USD,182 boards made here,sum
+share.exact,85.4,%,of the money for E1 (first factory) rests on prices of the kind: exact,parts.csv
+share.similar,14.6,%,of the money for E1 (first factory) rests on prices of the kind: similar,parts.csv
+share.guess,0.0,%,of the money for E1 (first factory) rests on prices of the kind: guess,parts.csv

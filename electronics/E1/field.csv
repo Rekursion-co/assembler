@@ -1,0 +1,36 @@
+pad,net,what,x_mm,y_mm
+3,GND,0 V,-73.27,-34.29
+4,GND,0 V,-73.27,-31.75
+5,GND,0 V,-73.27,-29.21
+6,GND,0 V,-73.27,-26.67
+12,V5,"5 V of all boards on the panel, never 24 V",-73.27,-11.43
+16,SCK,clock of all boards,-73.27,-1.27
+17,MOSI,data to all boards,-73.27,1.27
+18,MISO,data from the board that is asked,-73.27,3.81
+19,TYPE,resistor of 0.1 kOhm to 0 V,-73.27,6.35
+33,CSN1,"CSN of board 1, E1",-70.73,-39.37
+34,CSN2,"CSN of board 2, E1",-70.73,-36.83
+35,CSN3,"CSN of board 3, E1",-70.73,-34.29
+36,CSN4,"CSN of board 4, E1",-70.73,-31.75
+37,CSN5,"CSN of board 5, E1",-70.73,-29.21
+38,CSN6,"CSN of board 6, E1",-70.73,-26.67
+39,CSN7,"CSN of board 7, E1",-70.73,-24.13
+40,CSN8,"CSN of board 8, E1",-70.73,-21.59
+41,CSN9,"CSN of board 9, E1",-70.73,-19.05
+42,CSN10,"CSN of board 10, E1",-70.73,-16.51
+43,CSN11,"CSN of board 11, E1",-70.73,-13.97
+44,CSN12,"CSN of board 12, E1",-70.73,-11.43
+45,CSN13,"CSN of board 13, E1",-70.73,-8.89
+46,CSN14,"CSN of board 14, E1",-70.73,-6.35
+47,CSN15,"CSN of board 15, E1",-70.73,-3.81
+48,CSN16,"CSN of board 16, E1",-70.73,-1.27
+49,CSN17,"CSN of board 17, E1",-70.73,1.27
+50,CSN18,"CSN of board 18, E1",-70.73,3.81
+51,CSN19,"CSN of board 19, E1",-70.73,6.35
+52,CSN20,"CSN of board 20, E1",-70.73,8.89
+53,CSN21,"CSN of board 21, E1",-70.73,11.43
+54,CSN22,"CSN of board 22, E1",-70.73,13.97
+55,CSN23,"CSN of board 23, E1",-70.73,16.51
+56,CSN24,"CSN of board 24, E1",-70.73,19.05
+57,CSN25,"CSN of board 25, E1",-70.73,21.59
+58,CSN26,"CSN of board 26, E1",-70.73,24.13

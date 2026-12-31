@@ -43,6 +43,7 @@ TRIM = (
 BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
 WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is broken or shorted
 LIFT_S = 0.6
+MEANS, EVEN = 10, 0.05  # so many readings make a mean, and so far an axis may be off its speed meanwhile, as a share
 QUICK = 0.04  # s to stop an axis that comes slowly to the ball of the probe
 SILENT = 0.1  # s without a new reading of the probe while a part comes to it: 16 rounds of its board
 UNDONE = (
@@ -419,6 +420,7 @@ def between(q, name):
 
 
 # --- from played rows to moves and orders ---
+PLACE = 3300.0  # mV that our own actuator A15 gives with its rod fully out, electronics/A15
 CHANGE = ('feed', 'pace', 'time', 'turns', 'lift', 'short', 'skip', 'kept')
 
 
@@ -671,6 +673,10 @@ class Maker:
             return [dict(do=d, what=X, low=lo, high=hi, say=s.say(r, q))]
         if d == 'least':
             return [dict(do=d, what=X, low=lo, begin=True, say=s.say(r, q))]
+        if d == 'mean':  # while this axis runs with this speed, some time after it has reached it
+            return [dict(do=d, what=X, axis=f"{s.unit}/{r['axis']}", speed=v, settle=lo, begin=True, say=s.say(r, q))]
+        if d == 'rise':
+            return [dict(do=d, what=X, low=lo, high=hi, say=s.say(r, q))]
         if d in ('measure', 'verdict', 'same', 'step', 'chart'):
             return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
@@ -819,7 +825,7 @@ class Maker:
                 s.put(r, len(s.moves))
             if r['do'] == 'watch':
                 s.orders[len(s.moves)].append(dict(do='free', what=fill(r['name'], s.par)))
-            if r['do'] == 'least' and to:
+            if r['do'] in ('least', 'mean') and to:
                 s.orders[len(s.moves)] += [q | dict(begin=False) for q in s.expand(r)]
 
     def done(s):
@@ -891,6 +897,9 @@ class Unit(trays.Orders, R.Machine):
         s.lifted = None
         s.marks = []
         s.peak = {}  # signal -> the most that it has shown since the order 'least'
+        s.means, s.meant = {}, C.defaultdict(
+            list
+        )  # signal -> its readings since the order 'mean', and the means before
         s.base = {}  # axis -> what its glass scale showed at home, less the place of the motor
         s.wants = s.typed = None  # the size that a person has to type, and what was typed
         s.results = []
@@ -943,6 +952,7 @@ class Unit(trays.Orders, R.Machine):
             s.cooked = [s.k, r.get('order', 0), None]
             s.tau, s.swing = r.get('tau', 0.0), r.get('swing')
             s.marks, s.results, s.base = r.get('marks', []), r.get('results', []), r.get('base', {})
+            s.meant.update(r.get('meant', {}))
             s.faces, s.front, s.unseen = r.get('faces', []), r.get('front'), set(r.get('unseen', ()))
             s.lows, s.sized = r.get('lows', []), r.get('sized', {})
             s.acted = s.k
@@ -1021,6 +1031,7 @@ class Unit(trays.Orders, R.Machine):
         if spec.get('home') or 'at' in spec:
             s.trail = None  # the job begins where the unit stands
         s.guards, s.regs, s.marks, s.results, s.peak = {}, {}, [], [], {}
+        s.means, s.meant = {}, C.defaultdict(list)
         s.faces, s.front, s.first, s.unseen, s.lows, s.sized = [], None, False, set(), [], {}
         s.tau, s.run, s.re, s.lifted = 0.0, None, None, None
         s.nominal = s.wants = None
@@ -1038,6 +1049,7 @@ class Unit(trays.Orders, R.Machine):
             results=s.results,
             swing=s.swing,
             **(dict(base=s.base) if s.base else {}),
+            **(dict(meant=s.meant) if s.meant else {}),
             **(dict(faces=s.faces, front=s.front, unseen=sorted(s.unseen)) if s.faces else {}),
             **(dict(lows=s.lows) if s.lows else {}),
             **(dict(sized=s.sized) if s.sized else {}),
@@ -1184,6 +1196,8 @@ class Unit(trays.Orders, R.Machine):
         ):  # a force button with its own amplifier: 0.5 V without a load, 4.5 V at its full range
             zero = getattr(s.bus, 'cal', {}).get('zero', {}).get(n, 500.0)  # each button has its own, 300 to 700 mV
             return (u - zero) / 4000 * full if 150 <= u <= 4900 else None
+        if q.get('range') == 'place':  # mV, see PLACE. A broken wire shows 0, so it shows with the next move
+            return u / PLACE * full if u < 1.1 * PLACE else None
         if q.get('range') == 'mA':
             return u / 1000  # mV at the resistor of 1 kohm
         if not WIRE[0] <= u <= WIRE[1]:
@@ -1226,6 +1240,8 @@ class Unit(trays.Orders, R.Machine):
             s.beam = None
         for n in s.peak:
             s.peak[n] = max(s.peak[n], abs(s.sees(n) or 0.0))
+        for n, q in s.means.items():
+            s.sample(n, q)
         for n, g in s.guards.items():
             if g['do'] == 'feel':
                 if s.felt(n, g):
@@ -1494,6 +1510,40 @@ class Unit(trays.Orders, R.Machine):
         top = s.peak.pop(r['what'], None)
         return top is None or top >= r['low'] or s.fail(r)  # None: there was a stop on the way
 
+    def _mean(s, r, new):
+        """The mean of a signal while an axis runs with an even speed, see sample()."""
+        if r['begin']:
+            s.means[r['what']] = dict(r, seen=[], last=None, even=None)
+        elif q := s.means.pop(r['what'], None):
+            s.meant[r['what']].append(sum(q['seen']) / len(q['seen']) if len(q['seen']) >= MEANS else None)
+        return True
+
+    def sample(s, n, q):
+        """A reading counts when the axis has had its speed for so long. After a stop on the way it has to get it again."""
+        z = s.stands(q['axis'])
+        if q['last'] and s.t > q['last'][0]:
+            v = abs(z - q['last'][1]) / (s.t - q['last'][0])
+            if abs(v - q['speed']) > EVEN * q['speed']:
+                q['even'] = None
+            elif q['even'] is None:
+                q['even'] = s.t
+        if not q['last'] or s.t > q['last'][0]:
+            q['last'] = s.t, z
+            if q['even'] is not None and s.t - q['even'] > q['settle'] and (v := s.sees(n)) is not None:
+                q['seen'].append(v)
+
+    def _rise(s, r, new):
+        """By how much the last mean is higher than the one before."""
+        L = s.meant.pop(r['what'], [])[-2:]
+        if len(L) < 2 or None in L:
+            s.latch = f"Nobody has read {r['what']} while the axis had its speed. Look whether it turns, then test this piece again"
+            return False
+        d = L[1] - L[0]
+        ok = r['low'] <= d <= r['high']
+        s.results.append(dict(what=f"{r['what']}, fast less slow", off=round(d, 3), ok=ok, why=r['say']))
+        s.j.note(machine=s.name, job=s.job, step=s.k, check=f"{r['what']}, fast less slow", value=round(d, 3), ok=ok)
+        return True
+
     def _feel(s, r, new):
         """From now on the probe is watched until the axis has arrived. rest: so far may the ball be pushed at the end of the way."""
         v = s.sees(r['what'])
@@ -1643,15 +1693,17 @@ class Unit(trays.Orders, R.Machine):
         par = s.spec.get('par', {})
         old = par.get('sheet', [])
         if s.unit == 'cut' and 'high' in par and (not old or old[-1][1] != c.coil):
-            n = (
-                sum(q['what'].endswith('strip moves on') for q in s.cfg['moves'][s.job][: s.k]) + 1
-            ) // 2  # it moves twice for each sheet
+            n = sum(
+                q['what'].endswith('sheet down on the stators') for q in s.cfg['moves'][s.job][: s.k]
+            )  # so many lie in the stator, and the next one comes from the new coil
             s.fit(s.job, s.spec | dict(par=par | dict(sheet=[q for q in old if q[0] < n] + [[n, c.coil]])))
         return True
 
     def _count(s, r, new):
-        T = jobs.sheets(s.q, s.spec['par'])
-        s.results.append(dict(what=r['what'], off=0.0, ok=True, n=len(T), high=round(sum(T), 3)))
+        p = s.spec['par']
+        T = [t for _, t in jobs.rotor_sheets(s.q, p)] if r['what'].startswith('rotor') else jobs.sheets(s.q, p)
+        foils = p['rotor_high'] - p['cups'] * p['cup_high'] if r['what'].startswith('rotor') and p.get('cups', 1) > 1 else 0.0  # fmt: skip
+        s.results.append(dict(what=r['what'], off=0.0, ok=True, n=len(T), high=round(sum(T) + foils, 3)))
         return True
 
     def _person(s, r, new):
@@ -2166,6 +2218,11 @@ class Unit(trays.Orders, R.Machine):
             back = [dict(do='join', what='', to=dict(zip(w.names, w.place(s.tau))))]
         elif off:
             back = [dict(do='lift', what='', axis=off[0]['axis'], to=s.goal[off[0]['axis']])]
+        Q = s.cfg['recipe'].get(s.job, {}).get(str(s.k), ()) if s.cooked[0] == s.k else ()
+        if means := [r for r in Q[: s.cooked[1]] if r['do'] == 'mean' and r['begin']]:
+            # what is left of the turn may be too short to read anything: back to where it began, and the whole turn once more
+            start = s.planned(s.job, s.k)
+            back = [dict(do='join', what='', to={r['axis']: start[r['axis']] for r in means}), *means]
         return [*first, *off, *put, *turn, *proof, *back, *watch] or None
 
     def _cook(s):

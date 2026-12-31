@@ -31,7 +31,7 @@ TORQUE = {
     5: 5.5,
     6: 9.5,
     8: 23.0,
-}  # Nm, class 8.8 in steel. The cells read this table, the machines use tight()
+}  # Nm, class 8.8 in steel. The cells read this table, the machines and the frame of the line use tight()
 
 
 def tight(q):

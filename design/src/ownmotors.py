@@ -177,7 +177,8 @@ def words(M):
     pull = {r['motor']: r for r in rd('Control/cells/pull.csv')}.get(core)
     pc = {r['name']: r['value'] for r in rd('Motors/inputs/process.csv')}
     s = M.said
-    w = dict(sheets=s['sheets'], stack=g(s['stack']), turns=g(m['turns']), wire=g(m['wire']), ohm=g(f(own['ohm']), 3), head=g(ownparts.HEAD[core] + 0.5), pull=pull['load_cell_N'] if pull else '?', test=pc['test_s'], shaft=g(m['shaft']))  # fmt: skip
+    x, y = ownparts.body_places(core)[0] if core in ownparts.FRONT else (1, 1)
+    w = dict(angle=g(math.degrees(math.atan2(y, x))), claw=ownparts.claw(s['stack']), sheets=s['sheets'], stack=g(s['stack']), turns=g(m['turns']), wire=g(m['wire']), ohm=g(f(own['ohm']), 3), head=g(ownparts.HEAD[core] + 0.5), pull=pull['load_cell_N'] if pull else '?', test=pc['test_s'], shaft=g(m['shaft']))  # fmt: skip
     if core in ownparts.STEP:
         cup, n = round(m['cap'] * ownparts.FILL / ownparts.SHEET), int(2 * m['units'])
         w |= dict(cups=n, cup=cup, foils=n - 1, cap=g(m['cap']), bore=g(2 * (m['rotor'] + m['gap'])), rotor=g(2 * m['rotor']), play=g(2 * m['gap']), place=g(s['front'] + q['shaft']), fewer=s['sheets'] - n * cup)  # fmt: skip
@@ -185,7 +186,7 @@ def words(M):
         w['poles'] = 'The north faces of the two magnets look at each other' if m['units'] > 1 else 'One magnet between two cups, any way round'  # fmt: skip
         front = k == 'M42P'
         w |= dict(frontwave=', the wave washer first' if front else '', rearwave='' if front else 'wave washer into its seat, ')  # fmt: skip
-        w |= dict(screw=g(M['body_screws']['screw']['long']), torque=g(M['body_screws']['torque']), brakepins=', 7 and 8 brake' if hasattr(M, 'said_brake') else '')  # fmt: skip
+        w |= dict(screw=g(M['body_screws']['screw']['long']), torque=g(M['body_screws']['torque']), brakepins='. MOTOR: 7 and 8 brake' if hasattr(M, 'said_brake') else '', brakecable=' and put the wires of the brake into the motor plug' if hasattr(M, 'said_brake') else '')  # fmt: skip
     else:
         r = math.hypot(m['flat'], m['block'] / 2) + m.get('band', 0)
         rows = M['magnet']['n'] / (m['poles'] * m['split'])
@@ -331,7 +332,7 @@ def order(count, good):
         more = {}
         if r['how'] == 'ask':
             more['open'] = (
-                'nobody has drawn this board yet. Draw it, or buy the finished actuators: design/Motors/made/open.csv'
+                'nobody has drawn this part yet: design/Motors/made/open.csv'
             )
         seen = 'search' if 'search result' in r['note'] else 'page' if r['source'] else ''
         out.append((r['pieces'], f(r['usd']), dict(item=r['item'], unit='pieces', what='for the motors that we make', who=', '.join(r['who']), how=r['how'], maker=r['maker'], part_number=r['part_number'], specification=r['specification'], source=r['source'], seen=seen, file='Motors/made/parts.csv', price_is=r['price_is'], note=r['note'], **more)))  # fmt: skip
@@ -584,7 +585,7 @@ def solids(B, folder):
         if k in ownheads.GRILLE:  # the slats show in a cut beside the rib in their middle
             a = [math.radians(76), math.radians(-104)]
         G = [dict(key=f"m:{p['key']}", ops=p['ops']) for p in B_all()[base(M)].parts if p['ops']] if base(M) else []
-        L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) or plain(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
+        L.append(dict(kind=k, ghost=[p['key'] for p in G], far=120.0 if base(M) or plain(M) else 60.0, flat={p['key']: p['flat'] for p in M.parts if p.get('flat')}, parts=[dict(key=p['key'], ops=p['ops']) for p in M.parts] + ([dict(key='m:strip', ops=M.strip)] if M.strip else []) + G, draw=[p['key'] for p in M.parts if p['how'] == 'make' and p['ops']], angles=a))  # fmt: skip
     folder = pathlib.Path(folder)
     n = max(1, min(sheets.WORKERS, 2, len(L)))
     J = []

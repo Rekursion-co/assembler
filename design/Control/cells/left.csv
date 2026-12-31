@@ -7,3 +7,4 @@ Motors,Camera,no picture program for the strip exists yet. The height of the sta
 Motors,Laser source state,the interface of the source is not published. Its two contacts ready and fault are used
 Motors,Press heater relay,the relay of a heater
 Motors,Oven heater relay,the relay of a heater
+Gauge,Cells cabinet thermometer,"no step waits for it: air.py reads it all the time and tells all four cells, see air.csv"

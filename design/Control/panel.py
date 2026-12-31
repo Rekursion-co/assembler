@@ -60,7 +60,7 @@ class Panel:
             say=say,
             needs=word in ORDER[:3]
             or bool(s.S.said)
-            or bool(s.S.care.stops() and s.S.next())
+            or bool((s.S.care.stops() or s.S.air and s.S.air.blocked()) and s.S.next())
             or any(r['state'] == 'look' for r in L),
             units=[dict(name=m.unit, state=w, say=t, job=(m.job or '').split(' ', 1)[-1]) for m, w, t in U],
             list=s.S.count(),

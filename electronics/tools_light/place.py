@@ -42,6 +42,8 @@ def run(u, near=(), steps=400_000, seed=1, grid=0.125, weight=None):
     fixed = {}
     for k, (x, y, n) in enumerate(u.nest):
         fixed.setdefault(n, []).append((x, y))
+    for n, _, sh in u.bare:
+        fixed.setdefault(n, []).append((sh[1], sh[2]))
     for v, n in zip(kit.SLOTS, u.ports):
         fixed.setdefault(n, []).append((0.0, u.tab + v))
     nets = {n: v for n, v in nets.items() if len(v) + len(fixed.get(n, [])) > 1}
@@ -51,6 +53,7 @@ def run(u, near=(), steps=400_000, seed=1, grid=0.125, weight=None):
     keep = [k.bounds for k in u.keep] + [
         (x - d / 2 - 0.3, y - d / 2 - 0.3, x + d / 2 + 0.3, y + d / 2 + 0.3) for x, y, d in u.holes
     ]
+    tall = {at[r]: [b.bounds for b in boxes_] for r, boxes_ in u.tall.items()}
     e = kit.EDGE - 0.1
 
     def spot(i, k):
@@ -61,7 +64,8 @@ def run(u, near=(), steps=400_000, seed=1, grid=0.125, weight=None):
     def rect(i):
         p = P[i]
         a, b, c, d = box[p['shape'], p['turn']]
-        return p['x'] + a, p['y'] + b, p['x'] + c, p['y'] + d
+        m = u.air.get(p['ref'], 0)
+        return p['x'] + a - m, p['y'] + b - m, p['x'] + c + m, p['y'] + d + m
 
     R = [rect(i) for i in range(len(P))]
 
@@ -78,7 +82,7 @@ def run(u, near=(), steps=400_000, seed=1, grid=0.125, weight=None):
                 w, h = min(c, q[2]) - max(a, q[0]), min(d, q[3]) - max(b, q[1])
                 if w > 1e-9 and h > 1e-9:
                     s += w * h + 0.3 * min(w, h)
-        for q in keep:
+        for q in keep + tall.get(i, []):
             w, h = min(c, q[2]) - max(a, q[0]), min(d, q[3]) - max(b, q[1])
             if w > 1e-9 and h > 1e-9:
                 s += w * h + 0.3 * min(w, h)

@@ -15,7 +15,7 @@ import copy, csv, functools, hashlib, importlib.util, io, json, math, pathlib, r
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, disc, jobs, lie, longbed, loops as cable, probing, pull, trays as tray, turn
+import cells, disc, jobs, lie, longbed, loops as cable, probing, pull, torque, trays as tray, turn
 
 D = H.parent
 CELLS = cells.CELLS
@@ -24,7 +24,13 @@ EDGE = 1.5  # mm or degrees from home, on the side to which the axis travels: th
 TRAY = dict(
     kind='turn', per_turn='360', low='-1e9', high='1e9', home='0', speed='7200', accel='20000'
 )  # the motor of an axis in a tray, 1200 turns a minute at most
-OWN = {('coat', 'cures'): 'coat'}  # rows without an axis that belong to a unit of their own
+OWN = {
+    ('coat', 'cures'): 'coat',
+    ('grind', 'stator stands true'): 'grind',
+    ('grind', 'rotor leaves the grinding table'): 'join',
+    ('join', 'rotor stands in the stator'): 'join',
+    ('join', 'motor goes to the test nest'): 'test',
+}  # rows without an axis that belong to a unit of their own
 
 
 def rd(p):
@@ -185,13 +191,15 @@ def drive_of(cell, d):
 
 
 def names(t):
-    """Name of each channel: the device, and one word of the signal where a device has more than one."""
+    """Name of each channel: the device, and one word of the signal where a device has more than one. A place that goes out and comes back: what comes back has the short name, in
+    whatever order the modules stand."""
     n = C.Counter(r['device'] for r in t.channels)
+    name = lambda r: r['device'] if n[r['device']] == 1 else f"{r['device']} {re.split(r'[ ,]', r['signal'])[0]}"
+    back = {name(r) for r in t.channels if r['direction'] == 'in'}
     out = {}
     for r in t.channels:
-        word = re.split(r'[ ,]', r['signal'])[0]
-        k = r['device'] if n[r['device']] == 1 else f"{r['device']} {word}"
-        if k in out:
+        k = name(r)
+        if k in out or r['direction'] == 'out' and k in back:
             k += ' ' + r['direction']
         out[k] = r
     return out
@@ -257,7 +265,7 @@ def axes(t):
         if r['axis'] in reach and c['limits'][1] > 1e6:
             t.wrong(f"axis {r['axis']} may turn without an end, but a cable is tied to it")
         if switch:
-            e = EDGE if hi >= 2.5 or hi >= -lo else -EDGE
+            e = EDGE if hi >= (15.0 if c['unit'] == 'degree' else 2.5) or hi >= -lo else -EDGE  # the side with room for the swing over the switch, ethercat.swing
             c['edge'] = e if max(hi, -lo) >= 3.5 else math.copysign(1.0, e)
         elif kind == 'servo' and r['round'] == 'no' and r['how'] == 'drive':
             t.wrong(f"axis {r['axis']} has no home switch and is not free to turn")
@@ -270,6 +278,8 @@ def span(c):
     s = c['signal']
     if '0.5 to 4.5 V' in s:
         return 'button'  # in: a force button. Outside of these volts its wire is broken
+    if '0 to 3.3 V' in s:
+        return 'place'  # in: our own actuator says where its rod stands. A broken wire shows 0
     if re.search(r'\b0 to \d+ V\b', s):
         return 'volt'  # in: halved by two resistors, the module reads 0 to 5 V. out: a resistor makes the volts from 0 to 20 mA
     return 'mA' if s.endswith(' mA') and '4 to 20' not in s else '4-20'
@@ -729,7 +739,11 @@ def motors(t):
         f = lambda k: float(r[k])
         core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')), pull=hold(f('wire')))  # fmt: skip
     played = {r['motor'] for r in t.moves}
+    [t.wrong(x) for x in torque.old()]
+    for k in sorted({torque.kind(r['motor']) for r in t.moves if r['what'] == 'turns fast'}):
+        torque.par(k) or t.wrong(f'the {k} is turned at the test, and cells/torque.csv has no limits for it')
     out, top = [], {}
+    rotor = own('Motors', 'program').rotor
     for r in rd(p / 'replaces.csv'):
         if not r['made'] or r['first_line'] == 'buy':
             continue
@@ -748,8 +762,15 @@ def motors(t):
             round(2 * math.pi * c[k] * c['stack'] * P['grind_stock'] / P['grind_mm3_s'], 1) for k in ('bore', 'rotor')
         ]
         par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * jobs.FILL / P['sheet']), high=round(c['stack'], 3), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), pull_N=c['pull'], grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
-        top.setdefault(key, set()).update(round(to(q['to'])['Press Z'] + c['stack'], 2) for q in t.moves if q['motor'] in (key, key + 'B') and q['what'] == 'hot plate down')  # fmt: skip
+        n, cup, tall = rotor(key.removesuffix('B'))
+        par |= dict(cups=n, foils=n - 1, cup_high=cup, rotor_high=tall) | torque.par(key)
+        for name in {key, key + 'B'} & played:  # first the stator, then the rotor
+            down = [to(q['to'])['Press Z'] for q in t.moves if q['motor'] == name and q['what'] == 'hot plate down']
+            top.setdefault(key, set()).update(round(z + h, 2) for z, h in zip(down, (c['stack'], tall), strict=True))
         out += [[f"{r['made']} {i + 1} for {r['bought']}", key, par, 0, 0] for i in range(int(r['pieces']))]
+        if f'test {key}' in played:  # a person puts this one together, then it comes back for its test
+            own_ = dict(motor=r['made'], metal='steel') | torque.par(key)
+            out += [[f"Test of {r['made']} {i + 1} for {r['bought']}", f'test {key}', own_, 0, 0] for i in range(int(r['pieces']))]  # fmt: skip
     if (
         len(set().union(*top.values())) > 1
     ):  # the program looks for the force where the stack of step_motors.csv and magnet_motors.csv ends
@@ -1002,7 +1023,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'length', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'length', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'mean', 'rise', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")

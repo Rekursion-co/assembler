@@ -1,0 +1,12 @@
+net,needed_A,narrowest_mm,may_carry_A,ok
+P24,1.7,copper areas join F1.1 W4.1,,yes
+VF,1.7,copper areas join F1.2 D1.2,,yes
+PA,2.4,copper areas join Q1.5 Q1.7 W1.1,,yes
+PB,2.4,copper areas join Q2.5 Q2.7 W2.1,,yes
+PC,2.4,copper areas join Q3.5 Q3.7 W3.1,,yes
+SA,2.4,copper areas join Q1.1 R1.1,,yes
+SB,2.4,copper areas join Q2.1 R2.1,,yes
+V5,0.08,0.2,0.74,yes
+V33,0.07,0.3,1.0,yes
+way of VM through the areas,1.7,,"27.5 mV, hottest mm2 15.07 mW at 11.7/3.9",yes
+way of GND through the areas,1.7,,"5.3 mV, hottest mm2 0.91 mW at 6.8/3.1",yes

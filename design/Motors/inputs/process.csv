@@ -21,7 +21,7 @@ grind_J_mm3,40,J/mm3,usual for grinding steel
 wire_N_mm2,60,N/mm2,"tension of the wire where it comes to the tooth. A maker of such wire allows 65 for the thickest to 82 for the thinnest (Elektrisola). design/Control/pull.py says what the brake is asked for"
 bearing_N,500,N,force of the joining press
 glue_s,300,s,"retaining adhesive holds after 5 minutes, usual data sheet value"
-test_s,90,s,"resistance, insulation, back voltage, no-load current, torque at two speeds"
+test_s,90,s,"leak test, then voltage and drag at two speeds: about 20 s. The rest is for the hand that changes the motor. Resistance and insulation are measured by hand"
 nozzle,0.5,mm,cutting head
 air_bar,8,bar,cutting air over the atmosphere
 air_use,0.6,,share of the time in which the nozzle blows
@@ -69,5 +69,6 @@ pull_s,2,s,"so long may the wire hang loose while the needle turns round, one tu
 block_press_mm,2.07,mm,"so far the force block gives way under the 2.58 kN at which the switch under the press comes. Sums of Almen and Laszlo for its five stacks of eight disc springs 20 x 10.2 x 0.8, the one in the middle and four outside"
 block_pin_mm,2.03,mm,the same for its middle stack alone under the 513 N of the pin
 block_wide_mm,0.5,mm,so far the switch may come beside that place. Springs with half of their force are 1.1 mm off
+settle_s,1.2,s,the load has its speed for so long before the voltage of the motor counts: the capacitor of the leak test needs 0.18 s for two thirds. ../Control/torque.py
 leak_low_V,25.7,V,behind both windings a good motor shows 48 V x 200 / 347 kohm = 27.7 V. 2 V less is a leak of 1.1 Mohm at winding B
 leak_high_V,29.4,V,more than that shows a loose pin on the stack

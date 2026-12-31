@@ -1,0 +1,11 @@
+[package]
+name = "drive-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Turns the motors of the drive boards A15 and M36: currents, angle, speed, place, protection. Runs on the chip and in the tests"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+doctest = false

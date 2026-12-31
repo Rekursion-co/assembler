@@ -41,7 +41,7 @@ function dist(a, b) { // between two strokes with round ends
 
 // layers here: 0 top, 1 bottom, 2 inside between the supplies
 const pads = B.pads.map((p) => ({ ...p, layers: p.layers })); // {id, net, layers, shape, heavy}
-const hardItems = [...pads.map((p) => [p.net, p.layers, p.shape]), ...B.fixed.map((f) => [f.net, f.layers, f.shape])];
+const hardItems = [...pads.map((p) => [p.net, p.layers, p.shape]), ...B.fixed.map((f) => [f.net, f.layers, f.shape, f.lane])];
 const inPad = new Uint8Array(N); // no hole in any pad: the solder would run away
 for (const p of pads) if (p.layers.includes(0)) each(p.shape, ring + 0.05, (k) => { inPad[k] = 1; });
 const rim = (h, a) => { const e = EDGE + h; for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) if (Math.abs(X(i)) > B.W / 2 - e || Math.abs(Y(j)) > B.D / 2 - e) a[i * NY + j] = 1; };
@@ -73,7 +73,8 @@ for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) { const e = EDGE + rin
   for (const h of halves) { const a = hard.no.get(h)[2], g = h + 0.3; for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) if (h > 0.11 || ![[g, g], [-g, g], [g, -g], [-g, -g]].every(([u, v]) => inside(X(i) + u, Y(j) + v))) a[i * NY + j] = 999; }
 }
 const hardOf = new Map();
-for (const [n, layers, shape] of hardItems) { const room = n === '#' ? 0.25 : GAP; count(hard, layers, shape, 1, room); if (n && n !== '#') { if (!hardOf.has(n)) hardOf.set(n, []); hardOf.get(n).push([layers, shape]); } }
+for (const [n, layers, shape, lane] of hardItems) { const room = n === '#' ? 0.25 : GAP; count(hard, layers, shape, 1, room); if (lane) each(shape, room + ring, (k) => { hard.hole[k]--; }); // a lane is closed for tracks and open for holes
+  if (n && n !== '#') { if (!hardOf.has(n)) hardOf.set(n, []); hardOf.get(n).push([layers, shape]); } }
 const no = bytes(), hole = new Uint8Array(N), sno = bytes(), shole = new Uint8Array(N);
 // An item keeps its ways. A way is {cells, shapes}. Only the ways that are in the way of a new one are taken out, the rest of the net stays.
 function drop(id, ways) { const t = tracks.get(id); for (const w of ways) { t.delete(w); for (const { layers, shape } of w.shapes) count(loose, layers, shape, -1); } }
@@ -118,7 +119,7 @@ function way(starts, goal, box, w, drop, flat) {
       const g = G[c] + m * lean + old[q][e] + (soft && soft.no[q][e] ? dear : 0);
       if (seen[n] !== stamp || g < G[n]) { G[n] = g; seen[n] = stamp; from[n] = c; push(g + guess(a, b), n); }
     }
-    if (!drop && !flat && !hole[k]) for (const o of ALL) { const n = o * N + k; if (o !== q && done[n] !== stamp && !no[o][k]) { const g = G[c] + 8 + (soft && soft.hole[k] ? 25 : 0); if (seen[n] !== stamp || g < G[n]) { G[n] = g; seen[n] = stamp; from[n] = c; push(g + guess(i, j), n); } } }
+    if (!drop && !flat && !hole[k]) for (const o of ALL) { const n = o * N + k; if (o !== q && done[n] !== stamp && !no[o][k]) { const g = G[c] + 8 + (soft && soft.hole[k] ? (B.fair ? 4 * dear : 25) : 0) + (B.fair ? old[o][k] : 0); if (seen[n] !== stamp || g < G[n]) { G[n] = g; seen[n] = stamp; from[n] = c; push(g + guess(i, j), n); } } }
   }
   return null;
 }
@@ -169,7 +170,7 @@ function lay(it) {
   const accept = (p, w, want, more = []) => {
     const fresh = [...shapes(p, w / 2), ...more]; if (w < want) narrow[it.net] = Math.min(w, narrow[it.net] ?? 9);
     const before = away.size; clear(it.net, fresh, away);
-    if (away.size > before) for (const c of p) old[(c / N) | 0][c % N] += 1.0;
+    if (away.size > before) for (const c of p) if (!B.fair || sno[(c / N) | 0][c % N] || shole[c % N]) old[(c / N) | 0][c % N] += 1.0; // fair: only the cells that were fought over, for crowded boards
     give(it.id, p, fresh);
   };
   if (it.kind === 'drop') {

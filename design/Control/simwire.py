@@ -55,6 +55,7 @@ class Hard:
                 for d in a['drives']:
                     s.per[d], s.axis[d] = a, n
         s.dr, s.can, s.act = {}, {}, {}
+        s.homes = {}  # the home switches, each remembers whether it is on
         s.shift = {d: s.rng.uniform(-0.2, 0.2) * min(1.0, abs(a.get('edge', 1.5)) / 1.5) for d, a in s.per.items()}
         for d, f in s.fact.items():
             a = s.per.get(d)
@@ -73,7 +74,7 @@ class Hard:
             s.dr[d].push = lambda d=d: s.press[d]
         for d, a in s.per.items():
             if a['kind'] == 'small':
-                s.act[d] = 4000 + 16000 * cellbus.fitted(a)['zero'] / a['stroke']  # uA of its answer
+                s.act[d] = cells.PLACE * cellbus.fitted(a)['zero'] / a['stroke']  # mV of its answer
             if a.get('loose'):  # its motor and its home switch come with the tray
                 n = int(s.axis[d][-1])
                 s.dr[d].here = lambda n=n: s.w.own.trays[n] and 'plug' not in s.w.gone
@@ -119,12 +120,12 @@ class Hard:
 
     # --- what the wires show ---
     def switch(s, d):
-        """The home switch. A round axis has a flag of half a turn that comes by every time."""
+        """The home switch, see simhw.HomeSwitch: it goes off later than it comes on."""
         a = s.per[d]
-        z, e = s.dr[d].p / a['per_mm'], a['edge'] + s.shift[d]
-        if s.w.blind(s.axis[d]):
-            return False
-        return ((z - e) * (1 if e > 0 else -1)) % 360 >= 180 if a.get('round') else z * (1 if e > 0 else -1) < abs(e)
+        if d not in s.homes:
+            s.homes[d] = simhw.HomeSwitch(a, lambda: s.dr[d].p / a['per_mm'], lambda: s.shift[d] * (1 if a['edge'] > 0 else -1))
+        on = s.homes[d]()
+        return on and not s.w.blind(s.axis[d])
 
     def rings(s):
         """Torque rings: load cells at a module that only counts."""
@@ -166,7 +167,7 @@ class Hard:
         if q.get('range') == 'button':
             return simcell.ZERO.get(n, 500.0) + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
-            return v / full * 5000 if q['range'] == 'volt' else v * 1000
+            return v / full * {'volt': 5000, 'place': cells.PLACE}[q['range']] if q['range'] != 'mA' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
 
     def board(s):
@@ -224,7 +225,7 @@ class Hard:
                 if stop:
                     z = min(z, stop[0]) if stop[1] > 0 else max(z, stop[0])
             y['p'], y['plan'] = z * a['per_mm'], s.bus.state[d]['plan']
-            s.act[d] = 4000 + 16000 * (z * sg + home) / a['stroke']
+            s.act[d] = cells.PLACE * (z * sg + home) / a['stroke']
         for (k, c), (n, q) in s.sig.items():
             if q['kind'] == 'do':
                 m = s.M[k]

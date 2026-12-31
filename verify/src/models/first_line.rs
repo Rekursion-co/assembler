@@ -150,10 +150,9 @@ fn uses(d: &Design) -> Vec<Use> {
     for who in drives.values() {
         take("control", "CL57E-4A", &who.iter().map(String::as_str).collect::<Vec<_>>().join(" "), 1.0);
     }
-    for (f, part) in [("home_switches", "SS-01GL micro switch"), ("home_sensors", "PR08-2DP")] {
-        for r in d.rows(&format!("Electrical/{f}.csv")).iter() {
-            take("control", part, r["axis"].split('/').next().unwrap_or(""), 1.0);
-        }
+    // with a lever, with a pin, or a sensor for an axis that turns fast
+    for r in d.rows("Electrical/home_switches.csv").iter() {
+        take("control", &r["switch"], r["axis"].split('/').next().unwrap_or(""), 1.0);
     }
     for r in d.rows("Electrical/vacuum.csv").iter() {
         let pumps = found(r"^(\d+) x", &r["pump"]).map_or(1.0, |n| num(&n));

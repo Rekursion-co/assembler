@@ -36,7 +36,7 @@ LIFT = 20.0  # degrees by which a motor lifts a weight that hangs on a lever fro
 
 
 class CellBench(bench.Bench):
-    span = 4000.0, 20000.0  # uA
+    span = 0.0, cells.PLACE  # mV
     slack = 0.35  # our own actuators are as long as the way of their axis, and nobody finds the mark better than that
     think = 0.1  # the simulated person is quick
     warm = 120.0  # s that a heater may need for WARM. Then twice a quarter of it: its heat comes through, and nothing goes on
@@ -80,7 +80,7 @@ class CellBench(bench.Bench):
             return True
         was, s.hold = sorted(s.hold), set()
         w = [k.split('/')[1] for k, a in s.A.items() if {*a['drives']} & {*was} and all(d in s.has['edge'] for d in a['drives'])]  # fmt: skip
-        if not s.shut(f". {' and '.join(w)} then goes slowly over its home switch, up to 3 mm or degrees: its drive has forgotten where it stands, and it may have been pushed" if w else ''):  # fmt: skip
+        if not s.shut(f". {' and '.join(w)} then goes slowly over its home switch, up to 3 mm, or 14 degrees where it turns: its drive has forgotten where it stands, and it may have been pushed" if w else ''):  # fmt: skip
             return False
         if was and not s.on(was, True):
             s.fault('after the hatch was shut these drives do not switch on again:', ', '.join(was))
@@ -108,7 +108,7 @@ class CellBench(bench.Bench):
     def over(s, n, a, d):
         """A slow pass over the home switch, all drives of the axis together. Where it changes, in counts, or None."""
         e = a['edge']
-        far = min(abs(e) + 0.9 * min(1.0, abs(e) / 1.5), s.free(n)[1]) * (1 if e > 0 else -1)
+        far = min(abs(e) + ethercat.swing(a), s.free(n)[1]) * (1 if e > 0 else -1)  # by then the switch is off again
         s.slide(a['drives'], a, far)
         s.bus.met(d, True)
         s.slide(a['drives'], a, 0.0, 1.0)
@@ -1436,9 +1436,9 @@ def planted(cell):
             'small',
             lambda r, b, h: answer(r, lambda v: 0),
             short(n),
-            'impossible',
+            'moved',
         )
-        add(f'{n} answers for a longer stroke', 'small', lambda r, b, h: answer(r, lambda v: 4000 + 0.6 * (v - 4000)), short(n))  # fmt: skip
+        add(f'{n} answers for a longer stroke', 'small', lambda r, b, h: answer(r, lambda v: 0.6 * v), short(n))  # fmt: skip
 
     # a person inside: each part in which somebody reaches into the cell
     def lazy(r, b, h):
@@ -1553,7 +1553,7 @@ def planted(cell):
             see(f"{n} gives {low:.0%} of what it should", lambda r, b, h, n=n, low=low: h.shown.update({n: low}))
             back = n.removesuffix(' out')
             if back != n:
-                see(f'{back} does not follow', lambda r, b, h, n=back: r.w.wire.update({n: 4000}), back)
+                see(f'{back} does not follow', lambda r, b, h, n=back: r.w.wire.update({n: 0}), back)
             continue
         see(f'{n} turns backwards', lambda r, b, h, n=n: h.backward.add(n))
         if s['kind'] == 'dial':

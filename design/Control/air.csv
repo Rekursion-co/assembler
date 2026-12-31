@@ -1,0 +1,12 @@
+program,cabinet,reads,channel,part,limit_C,warn_C,stop_C,rise_K,least_K,day_C,stops,places
+line,power,10k,1,residual current breakers,40,38,39,9.5,1,35,line,"on the cover of the uppermost duct, under the last residual current breaker R6"
+line,D1,10k,2,braking clamp,40,38,39,6.5,0.8,,line,"on the cover of the uppermost duct, in the middle"
+line,D2,10k,3,braking clamp,40,38,39,5,0.6,,line,"on the cover of the uppermost duct, in the middle"
+line,room,10k,4,,,,,,,,,"outside, under the floor of the cabinet power beside its cables, out of the wind of the fans"
+line,5 V,volts,5,,,,,,,,,"a wire from pin 4 of J10 to pin 3 of J7: the voltage that the thermometers get"
+Gauge,cells cabinet,Cells cabinet thermometer,,residual current breakers,40,38,39,9.5,1,35,Motors Mill Lathe Gauge,"on the cover of the uppermost duct, under the last residual current breaker"
+Motors,Motors: Cell cabinet,Cabinet thermometer,,step drives D4,45,38,44,8,,,Motors,"at the top, away from the fan"
+Mill,Mill: Cabinet,Cabinet thermometer,,step drives D4,45,42,44,14,,,Mill,at the end away from the fan
+Lathe,Lathe: Cabinet,Cabinet thermometer,,step drives D4,45,38,44,8,,,Lathe,"at the top, away from the fan"
+LongMill,LongMill: Cabinet,Cabinet thermometer,,step drives D4,45,42,44,14,,,LongMill,at the end away from the fan
+Gauge,room,Part thermometer,,,,,,,,,,over the tray of the gauge cell. It is there for measuring

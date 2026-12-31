@@ -1,0 +1,9 @@
+variant,what,x_mm,y_mm,z_mm,note
+E1,pad V5,6.46,10.27,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+E1,pad SCK,9.0,10.27,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+E1,pad MOSI,11.54,10.27,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+E1,pad GND,6.46,7.73,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+E1,pad CSN,9.0,7.73,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+E1,pad MISO,11.54,7.73,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+E1,corner_low,0,0,0,corner of the board
+E1,corner_high,18.0,18.0,3.2,"the corner across, top of the highest part"

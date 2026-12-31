@@ -61,7 +61,7 @@ no,name,group,make,material,size,kg,usd,note
 60,Strip sensor,base,buy,inductive sensor M8,15x15x30,0.02,,"PR08-2DP, its price stands with the wiring. Its face 1.5 mm above the strip"
 61,Feed motor plate,base,mill,EN AW-6082,8x63x72,0.0872,,"its four holes for the motor are long, to pull the belt tight"
 62,Feed motor foot,base,mill,EN AW-6082,18x63x18,0.0551,,
-63,Feed motor,base,buy,M42,70.2x42.3x42.3,0.37,15,
+63,Feed motor,base,buy,M42,70.2x42.3x42.3,0.37,15,its shaft cut to 19 mm
 64,Motor strip,base,bar,S275,4x10x44.2,0.0139,,"covers two long holes, the screws press on it"
 65,Motor strip 2,base,bar,S275,4x10x44.2,0.0139,,"covers two long holes, the screws press on it"
 66,Feed belt,base,buy,belt drive set GT2,8x16x75,0.05,3.25,"belt 158 long, two pulleys with 20 teeth, bores 8 and 5"
@@ -79,7 +79,7 @@ no,name,group,make,material,size,kg,usd,note
 78,Drawer magnet bar,base,bar,EN AW-6082,40x8x16,0.0138,,inside the drawer
 79,Drawer handle,base,print,POM-C,40x19.3x12,0.0131,,black
 80,Cut Y base plate,base,mill,EN AW-6082,108x236x12,0.8258,,
-81,Cut Y motor,base,buy,M42P,42.3x44x42.3,0.16,10.2,
+81,Cut Y motor,base,buy,M42P,42.3x46.4x42.3,0.16,10.2,
 82,Cut Y motor plate,base,mill,EN AW-6082,44.3x8x37.7,0.0238,,
 83,Cut Y coupling,base,buy,coupling,26x23.5x26,0.03,2.286,
 84,Cut Y ball screw,base,buy,ball screw 1204,12x212x12,0.21,23,both ends turned to our drawing
@@ -99,7 +99,7 @@ no,name,group,make,material,size,kg,usd,note
 98,Cut head wall,base,mill,EN AW-6082,10x225x225,1.3669,,
 99,Cut head wall 2,base,mill,EN AW-6082,10x225x225,1.3669,,
 100,Cut X base plate,Cut bridge,mill,EN AW-6082,176x108x12,0.6159,,
-101,Cut X motor,Cut bridge,buy,M42P,44x42.3x42.3,0.16,10.2,
+101,Cut X motor,Cut bridge,buy,M42P,46.4x42.3x42.3,0.16,10.2,
 102,Cut X motor plate,Cut bridge,mill,EN AW-6082,8x44.3x37.7,0.0238,,
 103,Cut X coupling,Cut bridge,buy,coupling,23.5x26x26,0.03,2.286,
 104,Cut X ball screw,Cut bridge,buy,ball screw 1204,152x12x12,0.1566,23,both ends turned to our drawing
@@ -116,7 +116,7 @@ no,name,group,make,material,size,kg,usd,note
 115,Cut X block 2,Cut head,buy,block MGN12H,45.4x27x10,0.054,11.95,
 116,Cut X nut housing,Cut head,mill,EN AW-6082,30x42x28.5,0.0597,,
 117,Cut X nut,Cut head,buy,nut 1204,40x40x29.6,0.13,12,
-118,Head arm,Cut head,mill,EN AW-6082,68x273x16,0.6073,,
+118,Head arm,Cut head,mill,EN AW-6082,68x270x16,0.6011,,
 119,Laser head,Cut head,buy,laser cutting head,50x50x235,1.4,498,"lens, window, nozzle and height sensor, without its collimator"
 120,Head clamp,Cut head,mill,EN AW-6082,50x15x22,0.0445,,
 121,Head mirror,Cut head,buy,beam bender with mirror 25 mm,46x46x46,0.25,70,
@@ -132,7 +132,7 @@ no,name,group,make,material,size,kg,usd,note
 131,Stacker table,base,mill,EN AW-6082,62x56x8,0.0666,,
 132,Stacker wall,base,mill,EN AW-6082,60x10x137,0.2219,,
 133,Stacker wall 2,base,mill,EN AW-6082,60x10x137,0.2219,,
-134,Stacker motor,base,buy,M42,42.3x42.3x70.2,0.37,15,
+134,Stacker motor,base,buy,M42,42.3x42.3x70.2,0.37,15,its shaft cut to 19 mm
 135,Stacker hub,Stacker,mill,EN AW-6082,28x28x16,0.0257,,
 136,Stacker arm,Stacker,mill,EN AW-6082,24x181.3x8,0.094,,
 137,Stacker lift,Stacker,buy,A15,18x15x82,0.06,15.8,
@@ -185,9 +185,9 @@ no,name,group,make,material,size,kg,usd,note
 184,Door guide,base,mill,POM-C,10x8x352,0.0303,,black. Its lip reaches 4 mm over the leaf
 185,Door guide 2,base,mill,POM-C,10x8x352,0.0293,,"black. Its lip reaches 4 mm over the leaf, with a gap for the arm. Break the edges of the gap, so that the leaf cannot catch"
 186,Door sill,base,mill,EN AW-6082,256x7x15,0.0539,,"matt black paint. The leaf ends in its groove, so no light comes out below"
-187,Door motor,base,buy,M20,39x19.8x19.8,0.03,18.6,lifts the leaf with a cord on its drum
+187,Door motor,base,buy,M20,39x20x20,0.03,18.6,its shaft cut to 10 mm. Lifts the leaf with a cord on its drum
 188,Door drum,base,turn,EN AW-6082,9x12x12,0.0012,,"takes seven turns of a braided cord of 0.5 mm in one layer, so one turn lifts 25.1 mm. The cord is knotted through a hole of 0.8 mm in the rim"
-189,Door motor clamp,base,mill,EN AW-6082,21x39x24.5,0.0358,,
+189,Door motor clamp,base,mill,EN AW-6082,21x39x24.5,0.0289,,drill the four corners of the square hole first
 190,Camera,base,buy,camera,30x30x40,0.05,32,sees both nests
 191,Camera foot,base,mill,EN AW-6082,8x34x56,0.0411,,
 192,Door switch foot,base,mill,EN AW-6082,38x34x12,0.0419,,
@@ -200,7 +200,7 @@ no,name,group,make,material,size,kg,usd,note
 199,Cover magnet bar,base,mill,EN AW-6082,28x38x10,0.0287,,
 200,Press deck,base,mill,EN AW-6082,190x500x12,3.078,,
 201,Press Z base plate,base,mill,EN AW-6082,108x12x314,1.0987,,
-202,Press Z motor,base,buy,M57B,56.4x56.4x131,1.55,42.4,
+202,Press Z motor,base,buy,M57B,56.4x56.4x131,1.55,42.4,its shaft cut to 20 mm
 203,Press Z motor plate,base,mill,EN AW-6082,58.4x44.7x8,0.0326,,
 204,Press Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
 205,Press Z ball screw,base,buy,ball screw 1202,12x12x290,0.2795,46.47,both ends turned to our drawing
@@ -285,7 +285,7 @@ no,name,group,make,material,size,kg,usd,note
 284,Carrier 4,carrier 4,bar,PTFE,28x92x100,0.0705,,one for each bore
 285,Grind deck,base,mill,EN AW-6082,190x500x12,3.078,,
 286,Grind Z base plate,base,mill,EN AW-6082,108x12x346,1.2107,,
-287,Grind Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,
+287,Grind Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,its shaft cut to 20 mm
 288,Grind Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0238,,
 289,Grind Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
 290,Grind Z ball screw,base,buy,ball screw 1204,12x12x322,0.3079,23,both ends turned to our drawing
@@ -310,11 +310,11 @@ no,name,group,make,material,size,kg,usd,note
 309,Grind table,base,mill,EN AW-6082,100x100x8,0.2076,,
 310,Grind table wall,base,mill,EN AW-6082,14x100x53,0.2003,,
 311,Grind table wall 2,base,mill,EN AW-6082,14x100x53,0.2003,,
-312,Grind table motor,base,buy,M42,42.3x42.3x69.2,0.37,15,
+312,Grind table motor,base,buy,M42,42.3x42.3x69.2,0.37,15,its shaft cut to 18 mm
 313,Grind thrust ring,base,buy,needle thrust ring AXK5070,70x70x3,0.03,7.563,
 314,Grind disc,Grind table,mill,C45,90x90x9,0.448,,
 315,Grind X base plate,Grind head,mill,EN AW-6082,152x12x108,0.5319,,
-316,Grind X motor,Grind head,buy,M42P,44x42.3x42.3,0.16,10.2,
+316,Grind X motor,Grind head,buy,M42P,46.4x42.3x42.3,0.16,10.2,
 317,Grind X motor plate,Grind head,mill,EN AW-6082,8x37.6x44.3,0.0238,,
 318,Grind X coupling,Grind head,buy,coupling,23.5x26x26,0.03,2.286,
 319,Grind X ball screw,Grind head,buy,ball screw 1204,128x12x12,0.1353,23,both ends turned to our drawing
@@ -340,13 +340,13 @@ no,name,group,make,material,size,kg,usd,note
 339,Quill sleeve,Grind wheel,turn,C45,11.2x11.2x18,0.0066,,
 340,Quill nut,Grind wheel,buy,nut M8 x 1 thin,14x14x4,0.003,0.15,
 341,Grinding wheel,Grind wheel,buy,grinding wheels CBN,16x16x13,0.02,193,
-342,Spindle motor,Grind tool,buy,M36,36x36x51,0.1,19.4,
+342,Spindle motor,Grind tool,buy,M36,36x36x61.5,0.1,19.4,
 343,Spindle belt,Grind tool,buy,belt drive set GT2,34x76x7,0.05,3.25,
 344,Grind hood,base,print,PETG,8x80x60,0.0488,,sucks the dust away
 345,Grind hood leg,base,mill,EN AW-6082,14x40x98,0.0955,,
 346,Wind deck,base,mill,EN AW-6082,190x500x12,3.078,,
 347,Wind Z base plate,base,mill,EN AW-6082,108x12x346,1.2107,,
-348,Wind Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,
+348,Wind Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,its shaft cut to 20 mm
 349,Wind Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0238,,
 350,Wind Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
 351,Wind Z ball screw,base,buy,ball screw 1204,12x12x322,0.3079,23,both ends turned to our drawing
@@ -371,11 +371,11 @@ no,name,group,make,material,size,kg,usd,note
 370,Wind table,base,mill,EN AW-6082,100x100x8,0.2076,,
 371,Wind table wall,base,mill,EN AW-6082,14x100x53,0.2003,,
 372,Wind table wall 2,base,mill,EN AW-6082,14x100x53,0.2003,,
-373,Wind table motor,base,buy,M42,42.3x42.3x69.2,0.37,15,
+373,Wind table motor,base,buy,M42,42.3x42.3x69.2,0.37,15,its shaft cut to 18 mm
 374,Wind thrust ring,base,buy,needle thrust ring AXK5070,70x70x3,0.03,7.563,
 375,Wind disc,Wind table,mill,C45,90x90x9,0.448,,
 376,Wind X base plate,Wind head,mill,EN AW-6082,152x12x108,0.5319,,
-377,Wind X motor,Wind head,buy,M42P,44x42.3x42.3,0.16,10.2,
+377,Wind X motor,Wind head,buy,M42P,46.4x42.3x42.3,0.16,10.2,
 378,Wind X motor plate,Wind head,mill,EN AW-6082,8x37.6x44.3,0.0238,,
 379,Wind X coupling,Wind head,buy,coupling,23.5x26x26,0.03,2.286,
 380,Wind X ball screw,Wind head,buy,ball screw 1204,128x12x12,0.1353,23,both ends turned to our drawing
@@ -426,230 +426,342 @@ no,name,group,make,material,size,kg,usd,note
 425,Felt disc,base,turn,EN AW-6082,14x1x14,0.0003,,
 426,Felt spring,base,buy,compression spring 0.3x9x12,9x8x9,0.0002,0.15,
 427,Felt cap,base,turn,EN AW-6082,12x1.5x12,0.0005,,
-428,Load cell seat,base,mill,EN AW-6082,37.5x20x8,0.0153,,
-429,Wire load cell,base,buy,load cell FX293X-040B-0010-L,20x20x6,0.003,20.45,its zero is taken without wire. Then hang 1 kg on the wire behind the second pulley: it has to show 13.7 N
-430,Wire hinge block,base,mill,EN AW-6082,9.7x20x15,0.0079,,
-431,Wire arm,base,mill,EN AW-6082,85.5x31x27.7,0.0409,,
-432,Arm screw,base,buy,set screw M4x12,4x4x12,0.0008,0.05,
-433,Leaf stop,base,buy,set screw M4x12,4x4x12,0.0008,0.05,
-434,Wire hinge,base,sheet,spring steel,0.4x20x30,0.0019,,"3 mm of it bend, between block and arm"
-435,Hinge clamp,base,mill,EN AW-6082,3x20x14,0.0023,,
-436,Hinge clamp 2,base,mill,EN AW-6082,3x20x13,0.0021,,
-437,Wire leaf stiff,base,sheet,spring steel,51.5x20x0.8,0.0058,,"polish the edges, a scratch across them breaks a spring"
-438,Leaf spacer,base,mill,EN AW-6082,6.5x20x12.5,0.0044,,
-439,Wire leaf,base,sheet,spring steel,40.5x15x0.4,0.0019,,"polish the edges, a scratch across them breaks a spring"
-440,Leaf clamp,base,mill,EN AW-6082,6.5x20x3,0.0011,,
-441,Wire pulley holder,base,mill,EN AW-6082,32x20x12,0.0121,,
-442,Leaf plate,base,mill,EN AW-6082,9x15x2,0.0007,,
-443,Wire pulley,base,buy,wire pulley,28x8x28,0.008,2,
-444,Wire pulley pin,base,buy,dowel pin 3x20,3x19x3,0.0011,0.1,
-445,Wire pulley post,base,mill,EN AW-6082,33.5x44x25,0.0231,,
-446,Wire pulley 2,base,buy,wire pulley,8x28x28,0.008,2,
-447,Wire eye 4,base,buy,ceramic wire eye,7x3.6x7,0.001,1,
-448,Cutter post,base,mill,EN AW-6082,23x54x101,0.1099,,
-449,Cutter drive,base,buy,A15,15x82x18,0.06,15.8,
-450,Wire cutter,base,mill,C45,15x16x20,0.0377,,holds and cuts the wire
-451,Join deck,base,mill,EN AW-6082,200x500x12,3.24,,
-452,Join Z base plate,base,mill,EN AW-6082,108x12x346,1.2107,,
-453,Join Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,
-454,Join Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0238,,
-455,Join Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
-456,Join Z ball screw,base,buy,ball screw 1202,12x12x322,0.3079,46.47,both ends turned to our drawing
-457,Join Z bearing block,base,mill,EN AW-6082,44x31x16,0.0239,,
-458,Join Z bearing,base,buy,bearing 6000,26x26x8,0.019,1.12,
-459,Join Z bearing block 2,base,mill,EN AW-6082,44x30x14,0.0183,,
-460,Join Z bearing 2,base,buy,bearing 6000,26x26x8,0.019,1.12,
-461,Join Z carriage,Join head,mill,EN AW-6082,108x10x92,0.2683,,
-462,Join Z rail bar,base,bar,EN AW-6082,16x18x299,0.2325,,
-463,Join Z rail,base,buy,rail MGN12,12x8x299,0.1943,9,
-464,Join Z block,Join head,buy,block MGN12H,27x10x45.4,0.054,11.95,
-465,Join Z block 2,Join head,buy,block MGN12H,27x10x45.4,0.054,11.95,
-466,Join Z rail bar 2,base,bar,EN AW-6082,16x18x299,0.2325,,
-467,Join Z rail 2,base,buy,rail MGN12,12x8x299,0.1943,9,
-468,Join Z block 3,Join head,buy,block MGN12H,27x10x45.4,0.054,11.95,
-469,Join Z block 4,Join head,buy,block MGN12H,27x10x45.4,0.054,11.95,
-470,Join Z nut housing,Join head,mill,EN AW-6082,42x28.5x30,0.0597,,
-471,Join Z nut,Join head,buy,nut 1204,40x29.6x40,0.13,12,
-472,Join cheek,base,mill,EN AW-6082,12x130x346.8,1.4607,,
-473,Join cheek 2,base,mill,EN AW-6082,12x130x346.8,1.4607,,
-474,Join tie,base,mill,EN AW-6082,84x12x93.8,0.2553,,
-475,Join table,base,mill,EN AW-6082,100x100x8,0.2076,,
-476,Join table wall,base,mill,EN AW-6082,14x100x53,0.2003,,
-477,Join table wall 2,base,mill,EN AW-6082,14x100x53,0.2003,,
-478,Join table motor,base,buy,M42,42.3x42.3x69.2,0.37,15,
-479,Join thrust ring,base,buy,needle thrust ring AXK5070,70x70x3,0.03,7.563,
-480,Join disc,Join table,mill,C45,90x90x9,0.448,,
-481,Join X base plate,Join head,mill,EN AW-6082,170x12x108,0.5949,,
-482,Join X motor,Join head,buy,M42P,44x42.3x42.3,0.16,10.2,
-483,Join X motor plate,Join head,mill,EN AW-6082,8x37.6x44.3,0.0238,,
-484,Join X coupling,Join head,buy,coupling,23.5x26x26,0.03,2.286,
-485,Join X ball screw,Join head,buy,ball screw 1204,146x12x12,0.1513,23,both ends turned to our drawing
-486,Join X bearing block,Join head,mill,EN AW-6082,16x31x44,0.0239,,
-487,Join X bearing,Join head,buy,bearing 6000,8x26x26,0.019,1.12,
-488,Join X bearing block 2,Join head,mill,EN AW-6082,14x30x44,0.0183,,
-489,Join X bearing 2,Join head,buy,bearing 6000,8x26x26,0.019,1.12,
-490,Join X carriage,Join tool,mill,EN AW-6082,40x10x108,0.1166,,
-491,Join X rail bar,Join head,bar,EN AW-6082,123x18x16,0.0956,,
-492,Join X rail,Join head,buy,rail MGN12,123x8x12,0.0799,9,
-493,Join X block,Join tool,buy,block MGN12C,34.7x10x27,0.034,11,
-494,Join X rail bar 2,Join head,bar,EN AW-6082,123x18x16,0.0956,,
-495,Join X rail 2,Join head,buy,rail MGN12,123x8x12,0.0799,9,
-496,Join X block 2,Join tool,buy,block MGN12C,34.7x10x27,0.034,11,
-497,Join X nut housing,Join tool,mill,EN AW-6082,30x28.5x42,0.0597,,
-498,Join X nut,Join tool,buy,nut 1204,40x29.6x40,0.13,12,
-499,Joiner back,Join tool,mill,EN AW-6082,40x10x128,0.1382,,
-500,Joiner plate,Join tool,mill,EN AW-6082,128x97x12,0.387,,
-501,Press pin,Join tool,bar,C45,25x25x57,0.0817,,22.78 within 0.02 from the rim that carries the springs to the upper end: this sets their force. A film of grease on the stem
-502,Pin bush,Join tool,buy,plain bush 10x12x12,12x12x12,0.003,0.6,
-503,Pin spring washer,Join tool,buy,hard washer M10,20x20x2,0.0036,0.1,
-504,Pin spring,Join tool,buy,"disc springs 20x10.2x0.8, 6 pieces",20x20x6.8,0.0088,1.66,"turned about one by one, a wide rim at both ends"
-505,Pin spring washer 2,Join tool,buy,hard washer M10,20x20x2,0.0036,0.1,
-506,Pin stop ring,Join tool,bar,C45,25x25x9.7,0.011,,"1.1 mm of air to the plate, so the springs never go flat"
-507,Pin cap,Join tool,bar,C45,28x28x9,0.0435,,"flat within 0.05, the switch looks at its rim"
-508,Join spring switch bracket,Join tool,sheet,EN AW-5754,24x53x27,0.0142,,bent twice
-509,Join spring switch,Join tool,buy,inductive sensor M8,15x15x30,0.02,,"PR08-2DP, its price stands with the wiring. Lay strips of 0.9 mm between stop ring and plate and press the pin up against them: then its lamp must just light"
-510,Driver gearbox,Join tool,buy,planetary gearbox 10:1,41x41x38,0.25,22.17,
-511,Driver motor,Join tool,buy,M42,42.3x42.3x51.2,0.37,15,
-512,Driver bit,Driver bit,buy,bit,8x8x57,0.02,1.8,
-513,Glue syringe,Join tool,buy,syringe 10 ml,16x16x90,0.02,13.94,
-514,Force block post,base,mill,EN AW-6082,54x24x40,0.14,,
-515,Force block foot,carrier block,mill,EN AW-6082,56.4x56.4x8,0.0687,,
-516,Force block pin,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-517,Force block pin 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
-518,Force block head,carrier block,mill,EN AW-6082,56.4x56.4x24.5,0.1916,,3 mm of air to the foot. All five bores alike within 0.02
-519,Force block washer,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-520,Force block spring,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
-521,Force block washer 2,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-522,Force block sleeve,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
-523,Force block cap,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
-524,Force block washer 3,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-525,Force block spring 2,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
-526,Force block washer 4,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-527,Force block sleeve 2,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
-528,Force block cap 2,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
-529,Force block washer 5,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-530,Force block spring 3,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
-531,Force block washer 6,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-532,Force block sleeve 3,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
-533,Force block cap 3,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
-534,Force block washer 7,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-535,Force block spring 4,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
-536,Force block washer 8,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-537,Force block sleeve 4,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
-538,Force block cap 4,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
-539,Force block washer 9,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
-540,Force block spring 5,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.7,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
-541,Force block plunger,carrier block,bar,C45,20x20x24,0.0316,,ends 0.05 to 0.1 mm below the upper face of the head
-542,Test deck,base,mill,EN AW-6082,120x500x12,1.944,,
-543,Load motor,base,buy,M57,56.4x56.4x89.3,1.17,31.9,hangs on the torque disc with 0.3 mm of air under the plate. Its collar runs in the bore of the plate
-544,Load plate,base,mill,EN AW-6082,90x90x8,0.1499,,
-545,Test wall,base,mill,EN AW-6082,12x90x77,0.2245,,
-546,Test upper wall,base,mill,EN AW-6082,12x90x30,0.0875,,
-547,Test wall 2,base,mill,EN AW-6082,12x90x77,0.2245,,
-548,Test upper wall 2,base,mill,EN AW-6082,12x90x30,0.0875,,
-549,Torque ring,base,buy,needle thrust ring AXK3552,52x52x4,0.02,6,
-550,Torque disc,base,mill,EN AW-6082,60x104x21,0.0922,,"carries the load motor and turns by a degree at most. Its arm presses on the load button. It feels only a load motor that is pushed with the clock, seen from above"
-551,Torque sleeve,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
-552,Torque sleeve 2,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
-553,Torque sleeve 3,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
-554,Torque sleeve 4,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
-555,Load coupling,load,buy,load coupling set,20x20x25,0.05,5.349,
-556,Test nest,base,mill,EN AW-6082,90x90x8,0.1492,,exchange plates for 36 mm and less
-557,Contact post,base,mill,EN AW-6082,30x62x169,0.377,,
-558,Load seat,base,mill,C45,13.8x81.5x26.5,0.1234,,"floor of the round pocket flat within 0.01. Its lip stops the arm after 0.6 mm, before the button gets more than 75 N"
-559,Load cell,base,buy,load cell FX293X-040B-0010-L,5.4x19.7x19.7,0.003,20.45,"button for 44.5 N, measures the torque of the motor on the nest. Its flat wire of 40 mm lies in the slot towards the post, its plug is tied to the post"
-560,Load pad,base,bar,C45,2x8x8,0.0008,,hardened. Both faces flat and parallel within 0.01
-561,Load plunger,base,buy,spring plunger M10,20.9x10x10,0.007,4,"GN 615-M10-KS with the blue coating. Its ball gives way at 57 N, more than the button measures and less than half of what it stands"
-562,Leak test,base,buy,resistors of the leak test,15x26x40,0.02,,"a small box with two resistors, its price stands with the wiring. Its size is an assumption"
-563,Contact drive,base,buy,A15,15x82x18,0.06,15.8,
-564,Contact block,contacts,print,POM-C,16x10x18,0.0037,,holds the six spring pins. The pocket below is a hexagon 5.5 across for the nut
-565,Spring contacts,contacts,buy,spring contacts,11.8x9x12.8,0.01,5.304,six pins
-566,Contact tail,contacts,sheet,EN AW-5754,16x48x8.5,0.0035,,"bent twice. Carries the cable of the contacts back over the drive, away from the motor"
-567,Contact nut,contacts,buy,lock nut M3,6x6x4,0.0004,0.04,
-568,Runner beam,base,bar,EN AW-6082,1260x60x30,6.1236,,
-569,Runner rail,base,buy,rail MGN12,1232x12x8,0.8,9,
-570,Runner rail 2,base,buy,rail MGN12,1260x12x8,0.8,9,
-571,Runner plate,runner,mill,EN AW-6082,124x92x10,0.308,,
-572,Runner block,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
-573,Runner block 2,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
-574,Runner block 3,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
-575,Runner block 4,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
-576,Runner belt,base,buy,belt GT3 9 mm,1322.4x36.8x9,0.09,19,"2.6 m, open. Its way down to the motor is drawn in steps"
-577,Runner belt clamp,runner,mill,EN AW-6082,29x16x11.5,0.0123,,"its slot has the teeth of the belt on one side, HTD 3M: every 3 mm, 1.2 mm deep, printed or milled with a cutter of 1.5 mm. Both ends of the belt are pushed into it from below, 14 mm each, and the beam 1.5 mm under it keeps them there"
-578,Runner motor plate,base,mill,EN AW-6082,54x76.9x53,0.1634,,"one piece. Its four holes for the motor are 5.4 mm long and the one for its collar 24.2 mm, to pull the belt tight: 40 N, then a weight of 200 g in the middle of the strand of 1.2 m moves it by 15 mm"
-579,Runner motor,base,buy,M42,42.3x42.3x73.2,0.37,15,
-580,Runner pulley,base,buy,pulley,19x19x12,0.03,2.1,20 teeth
-581,Runner idler plate,base,mill,EN AW-6082,20x50x30,0.081,,
-582,Runner roller,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
-583,Runner roller 2,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
-584,Runner roller 3,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
-585,Runner Z base plate,runner,mill,EN AW-6082,108x12x306,1.0708,,
-586,Runner Z motor,runner,buy,M42B,42.3x42.3x101.2,0.55,19.7,
-587,Runner Z motor plate,runner,mill,EN AW-6082,44.3x37.6x8,0.0238,,
-588,Runner Z coupling,runner,buy,coupling,26x26x23.5,0.03,2.286,
-589,Runner Z ball screw,runner,buy,ball screw 1204,12x12x282,0.2723,23,both ends turned to our drawing
-590,Runner Z bearing block,runner,mill,EN AW-6082,44x31x16,0.0239,,
-591,Runner Z bearing,runner,buy,bearing 6000,26x26x8,0.019,1.12,
-592,Runner Z bearing block 2,runner,mill,EN AW-6082,44x30x14,0.0183,,
-593,Runner Z bearing 2,runner,buy,bearing 6000,26x26x8,0.019,1.12,
-594,Runner Z carriage,runner lift,mill,EN AW-6082,108x10x92,0.2683,,
-595,Runner Z rail bar,runner,bar,EN AW-6082,16x18x259,0.2014,,
-596,Runner Z rail,runner,buy,rail MGN12,12x8x259,0.1683,9,
-597,Runner Z block,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
-598,Runner Z block 2,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
-599,Runner Z rail bar 2,runner,bar,EN AW-6082,16x18x259,0.2014,,
-600,Runner Z rail 2,runner,buy,rail MGN12,12x8x259,0.1683,9,
-601,Runner Z block 3,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
-602,Runner Z block 4,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
-603,Runner Z nut housing,runner lift,mill,EN AW-6082,42x28.5x30,0.0597,,
-604,Runner Z nut,runner lift,buy,nut 1204,40x29.6x40,0.13,12,
-605,Runner gusset,runner,mill,EN AW-6082,8x84x92,0.1669,,
-606,Runner gusset 2,runner,mill,EN AW-6082,8x84x92,0.1669,,
-607,Shoulder back,runner lift,mill,EN AW-6082,92x10x127,0.3116,,
-608,Shoulder plate,runner lift,mill,EN AW-6082,74x68x10,0.1259,,
-609,Shoulder bearing,runner lift,buy,crossed roller ring RU42,70x70x12,0.29,22.63,
-610,Shoulder gearbox,runner lift,buy,planetary gearbox 10:1,42x42x63,0.25,22.17,its shaft of 8 x 25 is an assumption
-611,Shoulder motor,runner lift,buy,M42,42.3x42.3x51.2,0.37,15,
-612,Arm,arm,mill,EN AW-6082,374.4x36.8x40,0.4729,,"the wires of the hand come up through the long hole in its floor, a cable tie through the two small holes behind it holds them. Break the edges there"
-613,Arm end,arm,mill,EN AW-6082,71x44x8,0.0431,,"the round pocket below takes the coil of the seven wires of the hand, they leave it straight towards the arm. Break all edges there"
-614,Wrist motor,arm,buy,M42P,42.3x42.3x42,0.16,10.2,
-615,Palm,hand,mill,EN AW-6082,104x40x8,0.0885,,"the wires go down through the small hole and then above the drive to its side. Break the edges, a drop of silicone in the hole holds the wires"
-616,Wrist hub,hand,turn,EN AW-6082,12x12x7.2,0.0018,,"seven silicone wires in a thin sleeve, 3 mm together, lie round it as a loose coil: 120 mm from the small hole of the palm to the way out of the round pocket, seen from above with the clock from the hub outwards. Both ends stand 585 degrees of winding apart in the middle of the turn. Break both edges"
-617,Hand rail,hand,buy,rail MGN9,104x9x6.5,0.04,8,
-618,Hand drive,hand,buy,A15,82x15x18,0.06,15.8,
-619,Hand block,finger 1,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
-620,Finger foot,finger 1,mill,EN AW-6082,28.9x23x24,0.0131,,
-621,Finger,finger 1,mill,EN AW-6082,8x20x61,0.0264,,
-622,Hand block 2,finger 2,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
-623,Finger foot 2,finger 2,mill,EN AW-6082,28.9x23x24,0.0131,,
-624,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,
-625,Port tray,base,print,PETG,106x196x25,0.55,,"kits for eight motors: caps, shafts, magnets, bearings, boards, screws"
-626,Floor plate,base,mill,EN AW-6082,1088x710x8,16.6856,,
-627,Laser source,base,buy,fibre laser 800 W,288x257x129.5,12.0,2036,
-628,Cell cabinet,base,buy,cabinet 600x400x200,600x200x400,14.0,112,
-629,Cabinet frame,base,mill,EN AW-6082,20x230x612,7.601,,
-630,Cabinet frame 2,base,mill,EN AW-6082,20x230x612,7.601,,
-631,Filter box,base,buy,filter box,340x340x500,7.0,111.9,"room for the cartridge of 320 x 320. Up to 420 x 380 fit, with the hose cut shorter"
-632,Filter fan,base,buy,M36,120x120x40,0.1,19.4,"M36F, printed wheel"
-633,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
-634,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
-635,Air pump cradle,base,mill,EN AW-6082,252x128x30,2.6127,,
-636,Air tank,base,buy,air tank 11 l,400x200x200,6.0,185.7,
-637,Tank saddle,base,mill,EN AW-6082,25x200x32,0.251,,
-638,Tank strap,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
-639,Tank saddle 2,base,mill,EN AW-6082,25x200x32,0.251,,
-640,Tank strap 2,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
-641,Safety valve,base,buy,safety valve 8.5 bar,20x20x50,0.08,10,cannot be shut off
-642,Tank drain,base,buy,drain valve G1/4,13x14x28,0.05,4,a person lets the water out once a week
-643,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
-644,Powder air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-645,Glue air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
-646,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
-647,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
-648,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
-649,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge. Four rubber plugs close the holes of 10 mm for the key
-650,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
-651,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
-652,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x61x50,0.2,8,from the duct to the filter box
-653,Dryer foot,base,mill,EN AW-6082,120x16x32,0.1659,,
-654,Dryer foot 2,base,mill,EN AW-6082,120x16x32,0.1659,,
+428,Load cell seat,base,mill,EN AW-6082,37.5x55x8,0.0171,,floor of the round pocket flat within 0.02: the ring of the force button stands on it. A cable tie through the two small holes holds the three wires
+429,Wire load cell,base,buy,force button F1 44 N,19x43.5x5,0.005,14.09,calibrated on the bench N22 before it comes here. Its zero is taken without wire. Then hang 1 kg on the wire behind the second pulley: it has to show 13.7 N within 0.4
+430,Wire pad,base,turn,C45,8x8x3.5,0.0013,,"hardened. Below a recess Ø4.25, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button"
+431,Wire hinge block,base,mill,EN AW-6082,9.7x20x15,0.0079,,
+432,Wire arm,base,mill,EN AW-6082,85.5x31x27.7,0.0409,,
+433,Arm screw,base,buy,set screw M4x12 with a cone,4x4x12,0.0008,0.05,its point stands in the centre of the Wire pad. Close the arm while the silicone is wet: the point pulls the button into the middle
+434,Leaf stop,base,buy,set screw M4x12,4x4x12,0.0008,0.05,
+435,Wire hinge,base,sheet,spring steel,0.4x20x30,0.0019,,"strip of 0.4 mm and no other. 3 mm of it bend, between block and arm"
+436,Hinge clamp,base,mill,EN AW-6082,3x20x14,0.0023,,
+437,Hinge clamp 2,base,mill,EN AW-6082,3x20x13,0.0021,,
+438,Wire leaf stiff,base,sheet,spring steel,51.5x20x0.8,0.0058,,"strip of 0.8 mm and no other: its stiffness counts. Polish the edges, a scratch across them breaks a spring"
+439,Leaf spacer,base,mill,EN AW-6082,6.5x20x12.5,0.0044,,
+440,Wire leaf,base,sheet,spring steel,40.5x15x0.4,0.0019,,"strip of 0.4 mm and no other: 0.5 mm pull twice as hard. Polish the edges, a scratch across them breaks a spring"
+441,Leaf clamp,base,mill,EN AW-6082,6.5x20x3,0.0011,,
+442,Wire pulley holder,base,mill,EN AW-6082,32x20x12,0.0121,,
+443,Leaf plate,base,mill,EN AW-6082,9x15x2,0.0007,,
+444,Wire pulley,base,buy,wire pulley,28x8x28,0.008,2,
+445,Wire pulley pin,base,buy,dowel pin 3x20,3x19x3,0.0011,0.1,
+446,Wire pulley post,base,mill,EN AW-6082,33.5x44x25,0.0231,,
+447,Wire pulley 2,base,buy,wire pulley,8x28x28,0.008,2,
+448,Wire eye 4,base,buy,ceramic wire eye,7x3.6x7,0.001,1,
+449,Cutter post,base,mill,EN AW-6082,23x54x101,0.1099,,
+450,Cutter drive,base,buy,A15,15x82x18,0.06,15.8,
+451,Wire cutter,base,mill,C45,15x16x20,0.0377,,holds and cuts the wire
+452,Join deck,base,mill,EN AW-6082,200x500x12,3.24,,
+453,Join Z base plate,base,mill,EN AW-6082,108x12x346,1.2107,,
+454,Join Z motor,base,buy,M42B,42.3x42.3x101.2,0.55,19.7,its shaft cut to 20 mm
+455,Join Z motor plate,base,mill,EN AW-6082,44.3x37.6x8,0.0238,,
+456,Join Z coupling,base,buy,coupling,26x26x23.5,0.03,2.286,
+457,Join Z ball screw,base,buy,ball screw 1202,12x12x322,0.3079,46.47,both ends turned to our drawing
+458,Join Z bearing block,base,mill,EN AW-6082,44x31x16,0.0239,,
+459,Join Z bearing,base,buy,bearing 6000,26x26x8,0.019,1.12,
+460,Join Z bearing block 2,base,mill,EN AW-6082,44x30x14,0.0183,,
+461,Join Z bearing 2,base,buy,bearing 6000,26x26x8,0.019,1.12,
+462,Join Z carriage,Join head,mill,EN AW-6082,108x10x92,0.2683,,
+463,Join Z rail bar,base,bar,EN AW-6082,16x18x299,0.2325,,
+464,Join Z rail,base,buy,rail MGN12,12x8x299,0.1943,9,
+465,Join Z block,Join head,buy,block MGN12H,27x10x45.4,0.054,11.95,
+466,Join Z block 2,Join head,buy,block MGN12H,27x10x45.4,0.054,11.95,
+467,Join Z rail bar 2,base,bar,EN AW-6082,16x18x299,0.2325,,
+468,Join Z rail 2,base,buy,rail MGN12,12x8x299,0.1943,9,
+469,Join Z block 3,Join head,buy,block MGN12H,27x10x45.4,0.054,11.95,
+470,Join Z block 4,Join head,buy,block MGN12H,27x10x45.4,0.054,11.95,
+471,Join Z nut housing,Join head,mill,EN AW-6082,42x28.5x30,0.0597,,
+472,Join Z nut,Join head,buy,nut 1204,40x29.6x40,0.13,12,
+473,Join cheek,base,mill,EN AW-6082,12x130x346.8,1.4607,,
+474,Join cheek 2,base,mill,EN AW-6082,12x130x346.8,1.4607,,
+475,Join tie,base,mill,EN AW-6082,84x12x93.8,0.2553,,
+476,Join table,base,mill,EN AW-6082,100x100x8,0.2076,,
+477,Join table wall,base,mill,EN AW-6082,14x100x53,0.2003,,
+478,Join table wall 2,base,mill,EN AW-6082,14x100x53,0.2003,,
+479,Join table motor,base,buy,M42,42.3x42.3x69.2,0.37,15,its shaft cut to 18 mm
+480,Join thrust ring,base,buy,needle thrust ring AXK5070,70x70x3,0.03,7.563,
+481,Join disc,Join table,mill,C45,90x90x9,0.448,,
+482,Join X base plate,Join head,mill,EN AW-6082,170x12x108,0.5949,,
+483,Join X motor,Join head,buy,M42P,46.4x42.3x42.3,0.16,10.2,
+484,Join X motor plate,Join head,mill,EN AW-6082,8x37.6x44.3,0.0238,,
+485,Join X coupling,Join head,buy,coupling,23.5x26x26,0.03,2.286,
+486,Join X ball screw,Join head,buy,ball screw 1204,146x12x12,0.1513,23,both ends turned to our drawing
+487,Join X bearing block,Join head,mill,EN AW-6082,16x31x44,0.0239,,
+488,Join X bearing,Join head,buy,bearing 6000,8x26x26,0.019,1.12,
+489,Join X bearing block 2,Join head,mill,EN AW-6082,14x30x44,0.0183,,
+490,Join X bearing 2,Join head,buy,bearing 6000,8x26x26,0.019,1.12,
+491,Join X carriage,Join tool,mill,EN AW-6082,40x10x108,0.1166,,
+492,Join X rail bar,Join head,bar,EN AW-6082,123x18x16,0.0956,,
+493,Join X rail,Join head,buy,rail MGN12,123x8x12,0.0799,9,
+494,Join X block,Join tool,buy,block MGN12C,34.7x10x27,0.034,11,
+495,Join X rail bar 2,Join head,bar,EN AW-6082,123x18x16,0.0956,,
+496,Join X rail 2,Join head,buy,rail MGN12,123x8x12,0.0799,9,
+497,Join X block 2,Join tool,buy,block MGN12C,34.7x10x27,0.034,11,
+498,Join X nut housing,Join tool,mill,EN AW-6082,30x28.5x42,0.0597,,
+499,Join X nut,Join tool,buy,nut 1204,40x29.6x40,0.13,12,
+500,Joiner back,Join tool,mill,EN AW-6082,40x10x128,0.1382,,
+501,Joiner plate,Join tool,mill,EN AW-6082,128x97x12,0.387,,
+502,Press pin,Join tool,bar,C45,25x25x57,0.0817,,22.78 within 0.02 from the rim that carries the springs to the upper end: this sets their force. A film of grease on the stem
+503,Pin bush,Join tool,buy,plain bush 10x12x12,12x12x12,0.003,0.6,
+504,Pin spring washer,Join tool,buy,hard washer M10,20x20x2,0.0036,0.1,
+505,Pin spring,Join tool,buy,"disc springs 20x10.2x0.8, 6 pieces",20x20x6.8,0.0088,1.66,"turned about one by one, a wide rim at both ends"
+506,Pin spring washer 2,Join tool,buy,hard washer M10,20x20x2,0.0036,0.1,
+507,Pin stop ring,Join tool,bar,C45,25x25x9.7,0.011,,"1.1 mm of air to the plate, so the springs never go flat"
+508,Pin cap,Join tool,bar,C45,28x28x9,0.0435,,"flat within 0.05, the switch looks at its rim"
+509,Join spring switch bracket,Join tool,sheet,EN AW-5754,24x53x27,0.0142,,bent twice
+510,Join spring switch,Join tool,buy,inductive sensor M8,15x15x30,0.02,,"PR08-2DP, its price stands with the wiring. Lay strips of 0.9 mm between stop ring and plate and press the pin up against them: then its lamp must just light"
+511,Driver gearbox,Join tool,buy,planetary gearbox 10:1,41x41x38,0.25,22.17,
+512,Driver motor,Join tool,buy,M42,42.3x42.3x51.2,0.37,15,
+513,Driver bit,Driver bit,buy,bit,8x8x57,0.02,1.8,
+514,Glue syringe,Join tool,buy,syringe 10 ml,16x16x90,0.02,13.94,
+515,Force block post,base,mill,EN AW-6082,54x24x40,0.14,,
+516,Force block foot,carrier block,mill,EN AW-6082,56.4x56.4x8,0.0687,,
+517,Force block pin,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+518,Force block pin 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+519,Force block head,carrier block,mill,EN AW-6082,56.4x56.4x24.5,0.1916,,3 mm of air to the foot. All five bores alike within 0.02
+520,Force block washer,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+521,Force block spring,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
+522,Force block washer 2,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+523,Force block sleeve,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
+524,Force block cap,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
+525,Force block washer 3,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+526,Force block spring 2,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
+527,Force block washer 4,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+528,Force block sleeve 2,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
+529,Force block cap 2,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
+530,Force block washer 5,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+531,Force block spring 3,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
+532,Force block washer 6,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+533,Force block sleeve 3,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
+534,Force block cap 3,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
+535,Force block washer 7,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+536,Force block spring 4,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.6,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
+537,Force block washer 8,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+538,Force block sleeve 4,carrier block,bar,C45,10x10x16.9,0.0087,,all four alike within 0.02. The head slides on it
+539,Force block cap 4,carrier block,buy,hard washer M5,10x10x1,0.0004,0.02,
+540,Force block washer 9,carrier block,buy,hard washer M10,20x20x2,0.0036,0.1,
+541,Force block spring 5,carrier block,buy,"disc springs 20x10.2x0.8, 8 pieces",20x20x10.7,0.0117,2.23,"turned about one by one, a wide rim at both ends. A thin film of grease"
+542,Force block plunger,carrier block,bar,C45,20x20x24,0.0316,,ends 0.05 to 0.1 mm below the upper face of the head
+543,Test deck,base,mill,EN AW-6082,120x500x12,1.944,,
+544,Load motor,base,buy,M57,56.4x56.4x89.3,1.17,31.9,its shaft cut to 14.3 mm. Hangs on the torque disc with 0.3 mm of air under the plate. Its collar runs in the bore of the plate
+545,Load plate,base,mill,EN AW-6082,90x90x8,0.1499,,
+546,Test wall,base,mill,EN AW-6082,12x90x77,0.2245,,
+547,Test upper wall,base,mill,EN AW-6082,12x90x30,0.0875,,
+548,Test wall 2,base,mill,EN AW-6082,12x90x77,0.2245,,
+549,Test upper wall 2,base,mill,EN AW-6082,12x90x30,0.0875,,
+550,Torque ring,base,buy,needle thrust ring AXK3552,52x52x4,0.02,6,
+551,Torque disc,base,mill,EN AW-6082,60x104x21,0.0922,,"carries the load motor and turns by a degree at most. Its arm presses on the load button. It feels only a load motor that is pushed with the clock, seen from above"
+552,Torque sleeve,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
+553,Torque sleeve 2,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
+554,Torque sleeve 3,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
+555,Torque sleeve 4,base,bar,EN AW-6082,8x8x12.3,0.0017,,all four alike within 0.02
+556,Load hub,load,bar,EN AW-6082,30x30x28,0.0244,,"its small bore Ø8 H7, 11.5 mm long, goes on the shaft of the load motor. The wide one leaves room for the end of a long shaft"
+557,Test nest,base,mill,EN AW-6082,90x90x8,0.1492,,"carries the Test plate of the motor that is tested, two pins hold the plate"
+558,Contact post,base,mill,EN AW-6082,30x62x169,0.377,,
+559,Load seat,base,mill,C45,14.1x81.5x26.5,0.1108,,"floor of the round pocket flat within 0.02: the ring of the force button stands on it. Its lip stops the arm after 0.25 mm, before the button gets more than 63 N"
+560,Load cell,base,buy,force button F1 44 N,4.9x43.5x19,0.005,14.09,"our own button for 44 N, calibrated on the bench N22. It measures the torque of the motor on the nest. The tail of its board lies in the slot towards the post, its three wires are tied to the post"
+561,Load pad,base,turn,C45,3.5x8x8,0.0013,,"hardened. Below a recess Ø4.25, 0.5 deep, on top a centre of 120° with Ø3.4: so the force meets the button within 0.3 mm of its middle. A pad without the recess fits the bought button"
+562,Load plunger,base,buy,spring plunger M10,20.9x10x10,0.007,4,"GN 615-M10-KS with the blue coating. Its ball gives way at 57 N, more than the button measures and less than the 66 N that it stands"
+563,Leak test,base,buy,resistors of the leak test,15x26x40,0.02,,"a small box with two resistors and a capacitor of 10 uF over the 20 kohm, their price stands with the wiring. Its size is an assumption"
+564,Contact drive,base,buy,A15,15x82x18,0.06,15.8,
+565,Contact block,contacts,print,POM-C,16x10x18,0.0037,,holds the six spring pins. The pocket below is a hexagon 5.5 across for the nut
+566,Spring contacts,contacts,buy,spring contacts,11.8x9x12.8,0.01,5.304,six pins
+567,Contact tail,contacts,sheet,EN AW-5754,16x48x8.5,0.0035,,"bent twice. Carries the cable of the contacts back over the drive, away from the motor"
+568,Contact nut,contacts,buy,lock nut M3,6x6x4,0.0004,0.04,
+569,Runner beam,base,bar,EN AW-6082,1260x60x30,6.1236,,
+570,Runner rail,base,buy,rail MGN12,1232x12x8,0.8,9,
+571,Runner rail 2,base,buy,rail MGN12,1260x12x8,0.8,9,
+572,Runner plate,runner,mill,EN AW-6082,124x92x10,0.308,,
+573,Runner block,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
+574,Runner block 2,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
+575,Runner block 3,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
+576,Runner block 4,runner,buy,block MGN12H,45.4x27x10,0.054,11.95,
+577,Runner belt,base,buy,belt GT3 9 mm,1322.4x36.8x9,0.09,19,"2.6 m, open. Its way down to the motor is drawn in steps"
+578,Runner belt clamp,runner,mill,EN AW-6082,29x16x11.5,0.0123,,"its slot has the teeth of the belt on one side, HTD 3M: every 3 mm, 1.2 mm deep, printed or milled with a cutter of 1.5 mm. Both ends of the belt are pushed into it from below, 14 mm each, and the beam 1.5 mm under it keeps them there"
+579,Runner motor plate,base,mill,EN AW-6082,54x76.9x53,0.1634,,"one piece. Its four holes for the motor are 5.4 mm long and the one for its collar 24.2 mm, to pull the belt tight: 40 N, then a weight of 200 g in the middle of the strand of 1.2 m moves it by 15 mm"
+580,Runner motor,base,buy,M42,42.3x42.3x73.2,0.37,15,its shaft cut to 22 mm
+581,Runner pulley,base,buy,pulley,19x19x12,0.03,2.1,20 teeth
+582,Runner idler plate,base,mill,EN AW-6082,20x50x30,0.081,,
+583,Runner roller,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
+584,Runner roller 2,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
+585,Runner roller 3,base,buy,belt roller 3M,14.5x14.5x13,0.015,2.5,
+586,Runner Z base plate,runner,mill,EN AW-6082,108x12x306,1.0708,,
+587,Runner Z motor,runner,buy,M42B,42.3x42.3x101.2,0.55,19.7,its shaft cut to 20 mm
+588,Runner Z motor plate,runner,mill,EN AW-6082,44.3x37.6x8,0.0238,,
+589,Runner Z coupling,runner,buy,coupling,26x26x23.5,0.03,2.286,
+590,Runner Z ball screw,runner,buy,ball screw 1204,12x12x282,0.2723,23,both ends turned to our drawing
+591,Runner Z bearing block,runner,mill,EN AW-6082,44x31x16,0.0239,,
+592,Runner Z bearing,runner,buy,bearing 6000,26x26x8,0.019,1.12,
+593,Runner Z bearing block 2,runner,mill,EN AW-6082,44x30x14,0.0183,,
+594,Runner Z bearing 2,runner,buy,bearing 6000,26x26x8,0.019,1.12,
+595,Runner Z carriage,runner lift,mill,EN AW-6082,108x10x92,0.2683,,
+596,Runner Z rail bar,runner,bar,EN AW-6082,16x18x259,0.2014,,
+597,Runner Z rail,runner,buy,rail MGN12,12x8x259,0.1683,9,
+598,Runner Z block,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
+599,Runner Z block 2,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
+600,Runner Z rail bar 2,runner,bar,EN AW-6082,16x18x259,0.2014,,
+601,Runner Z rail 2,runner,buy,rail MGN12,12x8x259,0.1683,9,
+602,Runner Z block 3,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
+603,Runner Z block 4,runner lift,buy,block MGN12H,27x10x45.4,0.054,11.95,
+604,Runner Z nut housing,runner lift,mill,EN AW-6082,42x28.5x30,0.0597,,
+605,Runner Z nut,runner lift,buy,nut 1204,40x29.6x40,0.13,12,
+606,Runner gusset,runner,mill,EN AW-6082,8x84x92,0.1669,,
+607,Runner gusset 2,runner,mill,EN AW-6082,8x84x92,0.1669,,
+608,Shoulder back,runner lift,mill,EN AW-6082,92x10x127,0.3116,,
+609,Shoulder plate,runner lift,mill,EN AW-6082,74x68x10,0.1259,,
+610,Shoulder bearing,runner lift,buy,crossed roller ring RU42,70x70x12,0.29,22.63,
+611,Shoulder gearbox,runner lift,buy,planetary gearbox 10:1,42x42x63,0.25,22.17,its shaft of 8 x 25 is an assumption
+612,Shoulder motor,runner lift,buy,M42,42.3x42.3x51.2,0.37,15,
+613,Arm,arm,mill,EN AW-6082,374.4x36.8x40,0.4729,,"the wires of the hand come up through the long hole in its floor, a cable tie through the two small holes behind it holds them. Break the edges there"
+614,Arm end,arm,mill,EN AW-6082,71x44x8,0.0431,,"the round pocket below takes the coil of the seven wires of the hand, they leave it straight towards the arm. Break all edges there"
+615,Wrist motor,arm,buy,M42P,42.3x42.3x44.4,0.16,10.2,its shaft cut to 18 mm
+616,Palm,hand,mill,EN AW-6082,104x40x8,0.0885,,"the wires go down through the small hole and then above the drive to its side. Break the edges, a drop of silicone in the hole holds the wires"
+617,Wrist hub,hand,turn,EN AW-6082,12x12x7.2,0.0018,,"seven silicone wires in a thin sleeve, 3 mm together, lie round it as a loose coil: 120 mm from the small hole of the palm to the way out of the round pocket, seen from above with the clock from the hub outwards. Both ends stand 585 degrees of winding apart in the middle of the turn. Break both edges"
+618,Hand rail,hand,buy,rail MGN9,104x9x6.5,0.04,8,
+619,Hand drive,hand,buy,A15,82x15x18,0.06,15.8,
+620,Hand block,finger 1,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
+621,Finger foot,finger 1,mill,EN AW-6082,28.9x23x24,0.0131,,
+622,Finger,finger 1,mill,EN AW-6082,8x20x61,0.0264,,
+623,Hand block 2,finger 2,buy,block MGN9C,28.9x20x8.5,0.016,3.6,
+624,Finger foot 2,finger 2,mill,EN AW-6082,28.9x23x24,0.0131,,
+625,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,
+626,Port tray,base,print,PETG,106x196x25,0.55,,"kits for eight motors: caps, shafts, magnets, bearings, boards, screws"
+627,Floor plate,base,mill,EN AW-6082,1088x710x8,16.6856,,
+628,Laser source,base,buy,fibre laser 800 W,288x257x129.5,12.0,2036,
+629,Cell cabinet,base,buy,cabinet 600x400x200,600x200x400,14.0,112,
+630,Cabinet frame,base,mill,EN AW-6082,20x230x612,7.601,,
+631,Cabinet frame 2,base,mill,EN AW-6082,20x230x612,7.601,,
+632,Filter box,base,buy,filter box,340x340x500,7.0,111.9,"room for the cartridge of 320 x 320. Up to 420 x 380 fit, with the hose cut shorter"
+633,Filter fan,base,buy,M36,120x120x40,0.1,19.4,"M36F, printed wheel"
+634,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
+635,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
+636,Air pump cradle,base,mill,EN AW-6082,252x128x30,2.6127,,
+637,Air tank,base,buy,air tank 11 l,400x200x200,6.0,185.7,
+638,Tank saddle,base,mill,EN AW-6082,25x200x32,0.251,,
+639,Tank strap,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
+640,Tank saddle 2,base,mill,EN AW-6082,25x200x32,0.251,,
+641,Tank strap 2,base,sheet,S275,20x203.2x203.2,0.121,,bent from a strip of 20 x 1.5. Rubber of 0.5 mm under it if the tank is painted
+642,Safety valve,base,buy,safety valve 8.5 bar,20x20x50,0.08,10,cannot be shut off
+643,Tank drain,base,buy,drain valve G1/4,13x14x28,0.05,4,a person lets the water out once a week
+644,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
+645,Powder air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+646,Glue air switch,base,buy,pressure switch G1/4,27x27x65,0.1,,"in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption"
+647,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
+648,Riser,base,sheet,EN AW-5754,168x30x460,0.4815,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
+649,Riser 2,base,sheet,EN AW-5754,88x30x460,0.2849,,cables and air hoses of the stations. Rubber plugs close the three holes of 10 mm for the key
+650,Back channel,base,sheet,EN AW-5754,1220x16x195,1.1553,,cables run to the stations behind them and come out at the upper edge. Four rubber plugs close the holes of 10 mm for the key
+651,Smoke duct,base,sheet,EN AW-5754,100x99x806,0.6042,,"flat duct behind the shelf, 27 cm2, its upper end 17 cm2: the fibre of the laser bends down close beside it. Rubber plugs close the three holes of 10 mm for the key"
+652,Smoke hose,base,buy,"aluminium pipe 50 mm, flexible",163x50x50,0.2,8,from the laser box to the duct
+653,Smoke hose 2,base,buy,"aluminium pipe 50 mm, flexible",656x61x50,0.2,8,from the duct to the filter box
+654,Dryer foot,base,mill,EN AW-6082,120x16x32,0.1659,,
+655,Dryer foot 2,base,mill,EN AW-6082,120x16x32,0.1659,,
+656,Grind ring pin,Grind table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+657,Grind ring pin 2,Grind table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+658,Join ring pin,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+659,Join ring pin 2,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+660,Grind stub M42,Grind table,mill,C45,88x88x14,0.5397,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 37.9 H7, so it runs true. Two threads M4 through it for the claws. The thread M4 from the side is 13 long and takes the set screw that holds the arbor"
+661,Ring magnet,Grind table,buy,magnet 12x5,12x12x5,0.004,0.5,
+662,Ring magnet 2,Grind table,buy,magnet 12x5,12x12x5,0.004,0.5,
+663,Arbor screw,Grind table,buy,set screw M4x12,12x4x4,0.0008,0.05,
+664,Join riser M42,Join table,mill,EN AW-6082,88x88x40,0.6321,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+665,Ring magnet 3,Join table,buy,magnet 12x5,12x12x5,0.004,0.5,
+666,Ring magnet 4,Join table,buy,magnet 12x5,12x12x5,0.004,0.5,
+667,Riser stop M42,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+668,Riser stop M42 2,Join table,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+669,Port rest,base,mill,EN AW-6082,60x60x26,0.2527,,"caps wait on it, and rotor cups that come hot from the press. It takes their heat, the tray below is plastic"
+670,Pad block,base,print,POM-C,34x12x47,0.0121,,six holes 2.2 in the pattern of the spring pins
+671,Contact pads,base,buy,"brass screws M2x12, 6 pieces",13.8x12x14.8,0.002,1,the spring pins press on the six heads. Turn off the slots until they are flat
+672,Test lead,base,buy,test lead set,40.9x81x39,0.06,6,"socket for the plug of the motor, two clips for two screws of the motor, and an adapter for motors with three phases. Way 4 to pad A+, 3 to A-, 2 to B+, 1 to B-. The adapter joins U to A+, V to A- and W to both B"
+673,Change box,base,buy,box 400x300x120,300x400x120,1.2,12,"open above. Everything in it carries the name of its motor, scratched or written"
+674,Grind stub M57,base,mill,C45,88x88x14,0.4452,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 50.4 H7, so it runs true. Two threads M4 through it for the claws. The thread M4 from the side is 13 long and takes the set screw that holds the arbor"
+675,Ring magnet 5,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+676,Ring magnet 6,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+677,Arbor screw 2,base,buy,set screw M4x12,12x4x4,0.0008,0.05,
+678,Join riser M57,base,mill,EN AW-6082,88x88x40,0.5618,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+679,Ring magnet 7,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+680,Ring magnet 8,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+681,Riser stop M57,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+682,Riser stop M57 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+683,Grind stub M60,base,mill,C45,88x88x14,0.4149,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 54 H7, so it runs true. Two threads M4 through it for the claws"
+684,Ring magnet 9,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+685,Ring magnet 10,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+686,Join riser M60,base,mill,EN AW-6082,88x88x40,0.4722,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+687,Ring magnet 11,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+688,Ring magnet 12,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+689,Riser stop M60,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+690,Riser stop M60 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+691,Grind stub M60F,base,mill,C45,88x88x14,0.471,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 47.6 H7, so it runs true. Two threads M4 through it for the claws"
+692,Ring magnet 13,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+693,Ring magnet 14,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+694,Join riser M60F,base,mill,EN AW-6082,88x88x40,0.6311,,a person changes it with the size of the motor. The front cap of the motor sits in it with its rim
+695,Ring magnet 15,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+696,Ring magnet 16,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+697,Riser stop M60F,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+698,Riser stop M60F 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+699,Grind stub M15,base,mill,C45,88x88x14,0.6515,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 13.2 H7, so it runs true. Two threads M4 through it for the claws"
+700,Ring magnet 17,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+701,Ring magnet 18,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+702,Grind stub M36,base,mill,C45,88x88x14,0.5691,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 33.6 H7, so it runs true. Two threads M4 through it for the claws"
+703,Ring magnet 19,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+704,Ring magnet 20,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+705,Grind stub M20,base,mill,C45,88x88x14,0.636,,"its bore stays 0.05 smaller on the radius when it is turned. Then the wheel of the cell grinds it on its own table to 18.8 H7, so it runs true. Two threads M4 through it for the claws"
+706,Ring magnet 21,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+707,Ring magnet 22,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+708,Test nest pin,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+709,Test nest pin 2,base,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+710,Test plate M42,base,mill,EN AW-6082,64.6x64.6x13,0.0764,,"for the M42 and the M42P. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+711,Test plate M57,base,mill,EN AW-6082,64.6x64.6x13,0.0629,,"for the M57. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+712,Test plate M60,base,mill,EN AW-6082,64.6x64.6x17,0.0866,,"for the M60. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+713,Test plate M60F,base,mill,EN AW-6082,64.6x64.6x17,0.106,,"for the M60F. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+714,Test plate M36,base,mill,EN AW-6082,64.6x64.6x13,0.0828,,"for the M36. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+715,Test plate M20,base,mill,EN AW-6082,64.6x64.6x9,0.0538,,"for the M20. Drill the four corners of the square seat 4 mm wide, so that the edges of the motor go in. Seat and spigot in one clamping"
+716,Centring plug M42,base,bar,C45,37.9x37.9x53.2,0.2711,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+717,Centring plug M57,base,bar,C45,50.4x50.4x78.4,0.732,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+718,Centring plug M60,base,bar,C45,54x54x71,0.5926,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+719,Centring plug M60F,base,bar,C45,47.6x47.6x71,0.4636,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+720,Centring plug M15,base,bar,C45,13.2x13.2x51,0.0261,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+721,Centring plug M36,base,bar,C45,33.6x33.6x38,0.1433,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+722,Centring plug M20,base,bar,C45,18.8x18.8x42,0.0479,,"both steps turned in one go, they run true to each other within 0.01. The lower one fits the ring, the upper one the bore as the laser leaves it. A person pulls it out before the wheel comes"
+723,Rotor arbor M42,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+724,Rotor arbor M42 2,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+725,Rotor arbor M42 3,base,bar,C45,37.9x37.9x52.2,0.1224,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+726,Rotor arbor M42P,base,bar,C45,37.9x37.9x35,0.1197,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M4 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+727,Rotor arbor M57,base,bar,C45,50.4x50.4x77.4,0.2298,,"turned in one go, the long step runs true to the lowest one within 0.01. Thread M6 on the upper 9 mm, with a nut and a washer smaller than the rotor. A film of PTFE spray, so that the rotor comes off again"
+728,Cup pin M42,base,buy,parallel pin 5x20,5x5x20,0.003,0.1,
+729,Cup pin M42P,base,buy,parallel pin 5x8,5x5x8,0.0012,0.1,
+730,Cup pin M57,base,buy,parallel pin 8x45,8x8x45,0.018,0.3,
+731,Cup foil M42,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+732,Cup foil M42 2,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+733,Cup foil M42 3,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+734,Cup foil M42 4,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+735,Cup foil M42 5,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+736,Cup foil M42 6,base,buy,"PTFE foil 0.1 mm, disc",26.8x26.8x0.1,0.0002,0.05,"Ø26.8 with a hole of 5.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+737,Cup foil M57,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+738,Cup foil M57 2,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+739,Cup foil M57 3,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+740,Cup foil M57 4,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+741,Cup foil M57 5,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+742,Cup foil M57 6,base,buy,"PTFE foil 0.1 mm, disc",38x38x0.1,0.0002,0.05,"Ø38 with a hole of 8.4, no thicker than 0.1 mm. A person cuts it with scissors and punches its hole. It lies between two cups of a rotor under the press, 225 °C. Used again until it tears"
+743,Wind riser M57,base,mill,EN AW-6082,88x88x16,0.1766,,"holds the stator by its rim, so that the needle can pass below it"
+744,Ring magnet 23,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+745,Ring magnet 24,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+746,Wind riser M60,base,mill,EN AW-6082,88x88x16,0.1638,,"holds the stator by its rim, so that the needle can pass below it"
+747,Ring magnet 25,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+748,Ring magnet 26,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+749,Wind riser M60F,base,mill,EN AW-6082,88x88x16,0.1859,,"holds the stator by its rim, so that the needle can pass below it"
+750,Ring magnet 27,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+751,Ring magnet 28,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+752,Wind riser M15,base,mill,EN AW-6082,88x88x16,0.2568,,"holds the stator by its rim, so that the needle can pass below it"
+753,Ring magnet 29,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+754,Ring magnet 30,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+755,Wind riser M36,base,mill,EN AW-6082,88x88x16,0.2244,,"holds the stator by its rim, so that the needle can pass below it"
+756,Ring magnet 31,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+757,Ring magnet 32,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+758,Wind riser M20,base,mill,EN AW-6082,88x88x16,0.2508,,"holds the stator by its rim, so that the needle can pass below it"
+759,Ring magnet 33,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+760,Ring magnet 34,base,buy,magnet 12x5,12x12x5,0.004,0.5,
+761,Claw set,base,buy,claw set M4,60x50x15,0.05,1.5,"two screws hold the rim of a stator on its ring: M4 x 20 for the M42P, x 35 for M42 and M15, x 55 for M60, M60F and M15L, x 60 for the M57, x 20 for the M36, x 25 for the M20. A wide washer under each head"
+762,Load hub pin,load,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+763,Load hub pin 2,load,buy,dowel pin 4x12,4x4x12,0.0012,0.1,
+764,Test hub M42,load,bar,EN AW-6082,30x30x8.5,0.0121,,"bore Ø5 H7 for the shaft of the M42, M42P, M36 and M20. Bore first, then the screw, the slit last"
+765,Test hub M57,base,bar,EN AW-6082,30x30x8.5,0.0113,,"bore Ø8 H7 for the shaft of the M57. Bore first, then the screw, the slit last"
+766,Test hub M60,base,bar,EN AW-6082,30x30x8.5,0.0089,,"bore Ø14 H7 for the shaft of the M60 and M60F. Bore first, then the screw, the slit last"

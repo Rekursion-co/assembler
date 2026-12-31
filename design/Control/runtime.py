@@ -11,6 +11,7 @@ H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H.parent / 'src'))
 sys.path.insert(0, str(H))
 import aims
+from ethercat import swing
 from control import STEP, OUT, py, nxt  # the station table that control.py has checked in every reachable state
 
 TABLE = [(f, py(c), t) for f, c, t, *_ in STEP]
@@ -773,8 +774,10 @@ class Machine:
         a = s.cfg['axes'][n]
         D = [d for d in a['drives'] if s.bus.unsure(d)] or a['drives']
         e = a['edge']
-        q = (1 if e > 0 else -1) * min(1.0, abs(e) / 1.5)
-        # two axes have only 1 mm of room and swing less
+        way = 1 if e > 0 else -1
+        q = way * min(1.0, abs(e) / 1.5)
+        # out past the place where the switch goes off, then slowly back to where it comes on: that is the place
+        out, pace = swing(a), 8.0 if a['unit'] == 'degree' else 1.4
         go = lambda z, t: (
             [s.bus.move(d, z * a['per_mm'], t, 0.0) for d in a['drives']],
             s.moving.update({n: z}),
@@ -784,10 +787,10 @@ class Machine:
         if s.phase and not all(s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm'] - s.moving[n]) < a.get('inpos', INPOS) for d in a['drives']):  # fmt: skip
             return  # a drive that has just lost its power stands still as well, but not where it should
         if s.phase == 0:
-            go(e + 0.7 * q, 1.0)
+            go(e + way * out, max(1.0, out / pace))
         elif s.phase == 1:
             [s.bus.met(d, True) for d in D]
-            go(e - 0.7 * q, 1.0)
+            go(e - 0.7 * q, max(1.0, (out + 0.7 * abs(q)) / pace))
         elif s.phase == 2:
             for d in D:
                 m = s.bus.met(d)

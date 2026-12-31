@@ -228,6 +228,13 @@ python modbus.py --number /dev/ttyUSB0 safety 1     # the module of the safety i
 
 Write rail and slot on the module. The load cell and temperature modules (LC3, TC1) need `python registers.py` instead.
 
+Our own boards R1 have no address when they come. Connect one alone and tell it for which rail and place it stands. The board A4 in the power cabinet reads the thermometers of the three cabinets and of the room:
+
+```sh
+python ../../electronics/R1/setup.py /dev/ttyUSB0 N04 1
+python ../../electronics/R1/setup.py /dev/ttyUSB0 "power cabinet" 1
+```
+
 ## 4. Give every drive its place
 
 Each drive carries a number in its memory. `python run.py --drives` lists the drives in the order of the cable, with place, name, number, kind and machines. The tool of step 9 in section 2 writes the number:
@@ -322,8 +329,10 @@ python simcell.py Axis Lift      # both with simulated hardware and their pages
 python holes.py --test           # what finds the holes in the pictures of the axis cell
 python simaxis.py --minutes      # how long each kind of tray takes, after a change of the axis cell
 python care.py --test            # the questions that come every day, week or month
+python air.py --test             # dead fans, full mats and broken thermometers in the cabinets
 python disc.py                   # how often a person changes cutters at the mill cell, and which cutters the line needs
 python pull.py --check           # how hard each wire is pulled while a stator is wound
+python torque.py --check         # what voltage a good motor gives at its test, and how far the reading may be wrong
 python pace.py --test            # what measures whether the computer keeps time
 python bridge.py --check         # what the bridge of the long mill does when one of its two motors fails
 python cellbench.py --test       # the bench test below on simulated cells: sound ones pass, planted faults are found
@@ -419,6 +428,8 @@ If the power goes away while the hook holds a tray, the table does not look for 
 
 **The wire of the motor cell:** a powder brake holds the wire back while the needle pulls it, a leaf spring with a small pulley keeps it tight when the needle turns back, and a load cell under the arm measures the pull. No two such brakes are alike, and each gets weaker with the years. So the program looks at the load cell while the wire runs and tells the brake more or less, up to 30 % and 0.6 N. It stops when more is needed, when the wire is torn, or when the pull is wrong for 4 s. The stator on the table is then scrap. Thread the wire so: the eye over the spool, the eye in the cheek, between the felts, three turns in the grooves of the wheel, over the pulley at the leaf, under the second pulley, through the eye beside it, through the eye in front of the head, over its pulley, needle. Eyes and needle rub, so the tooth gets about half as much again as the load cell shows. `pull.py` counts with that. The bench test takes the zero of the load cell first, with nothing on it, and then a weight of 1 kg. The powder of a new brake lies on one side: while the bench test asks how hard it pulls, turn its wheel twenty times by hand, wait 10 s, and do that ten times. Keep oil and water away from it.
 
+**The test of the motor cell:** a person turns the shaft by hand first, puts the plate of this size on the two pins of the nest, the motor into it, the plug into the test lead and the two clips on two screws. The cell looks for a leak between winding and stack. Then the load turns the motor at two speeds, and the program compares the voltage of its windings with `cells/torque.csv`: 12 % more or less is allowed. The drive of the motor under test stays plugged and off, because its diodes tie the lowest wire to zero. After a stop the load goes back and makes the whole turn again. M36 and M20 come from the bench, each as a job of its own. **The voltages in the table are calculated.** Measure the first three motors of each kind with a lever and weights, take the mean of their voltages, type it into `../Motors/inputs/torque_seen.csv` and run `python torque.py` and `python build_cells.py`. The voltages stand in the file of the cell that ends in `.results`, in the lines `Leak test volts, fast less slow`. The force button behind the load only shows how hard a motor turns. Once a month the page asks for a push on its arm.
+
 **The sheet of the motor cell:** when a coil is threaded the page asks for its thickness, 0.32 to 0.38 mm for a sheet of 0.35. Measure with a micrometer at three places, type the middle value and write it on the coil. The program takes as many sheets as make the height of the stack, and the press looks for the stack there. 0.01 mm too much or too little is enough to stop the press at a high stack. If you change the coil and the page did not ask for it, press *A new coil is in*.
 
 **The first piece of the gauge cell:** ball and cutter never stand exactly where the drawing has them. Do this after the bench test, and again after every work on the probe or on the cutter:
@@ -436,6 +447,16 @@ From then on the cutter follows the edges that the ball has found. A part that l
 1. Lay the plate and an outside micrometer side by side for an hour. Measure how thick the plate is on both sides of its slot and in the slot. The difference is the master for depths, drawn 13 mm.
 2. `python cellbench.py Gauge masters` asks for these three numbers, for the sizes of the three bores in the certificate of the plate, and for the papers of the micrometer and of the bar. Without them every bore, depth and face is *measure by hand*.
 3. Give the job *ground bar*. The arm goes along it twice in two directions, and what the ball finds is how far the arm runs from straight. Do it again every month. After five weeks the program no longer counts on it.
+
+**The air in the cabinets:** a thermometer hangs in each cabinet, where the warm air goes out, and one in the room. `air.csv` holds the numbers, `air.py` compares them. No part of the safety circuit listens to it.
+
+- *Warning:* the cabinet is too much warmer than the room, or close to its limit. The work goes on. A person cleans the mats, looks whether each fan blows, and presses *The mats are clean*.
+- *Stop:* at 39 °C in the cabinets of the line and in the cells cabinet, at 44 °C in those of the motor cell, the mill, the lathe and the long mill. The step on the way comes to its end, no new one begins. *Go on* works when the air is one degree below the warning, not before.
+- *A broken wire or a stuck thermometer* is a warning. After a day nothing new begins, or a person looks at the fans each day and presses *I looked*.
+- The mats need cleaning every 30 days at the latest. The page asks for it, and for new mats every third time.
+- `python run.py Gauge` has to run whenever another cell works: it reads the cells cabinet and the temperature of the hall for all of them.
+
+Try it once with new mats, after two hours of work: cover the grille of one fan of each cabinet with a card. The page has to warn within an hour. A quiet week after each cleaning tells the program how warm the cabinet gets with clean mats, so a dead fan shows also when the line makes less heat than we calculated.
 
 **Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings and to the slot counts, and for a depth the slot must have been measured within a day. What the probe shows drifts, so the list also puts this job before every part with a bore of the inspection plan. How to lay, wipe and keep this plate, and when it goes back to the laboratory, says [its own page](../Gauge/masterplate/README.md).
 
@@ -488,7 +509,7 @@ The axis cell needs three things more, and nobody has made them yet: a lever for
 1. *The axis that you measured.* An axis with a brake stays where it is: a spring shuts the brake as soon as the current is gone. The program tries each brake with the cell shut before it lets you reach in for the first time. An axis without a brake can be pushed by hand. Do that only when the program asks for it. Nothing that hangs may be held by you alone: if one sinks, stop the test, its brake is not right.
 2. *What a gauge shows* while a motor presses you read through the window, never with the hatch open.
 3. *Shut every hatch* with hands and tools outside, let go of the stop button and press the blue button at the cell. The program does not go on before that: it orders no motor, no valve and no heater while the power is away.
-4. *You do not have to bring the axes home again.* The program switches the same motors on and takes the place that it remembers, because a drive forgets its count without power. In the parts after `axes` the axis then goes slowly over its home switch, up to 3 mm or degrees. If the switch does not come where it came before, somebody has pushed the axis or its brake slips: the program says which axis it is, and asks for its home mark again.
+4. *You do not have to bring the axes home again.* The program switches the same motors on and takes the place that it remembers, because a drive forgets its count without power. In the parts after `axes` the axis then goes slowly over its home switch, up to 3 mm, or 14 degrees where it turns. A switch goes off a little later than it comes on, that is right. If the switch does not come where it came before, somebody has pushed the axis or its brake slips: the program says which axis it is, and asks for its home mark again.
 
 | Part | What you do |
 |---|---|
@@ -527,6 +548,7 @@ Do that at each axis with a home switch, and write what the gauge showed into th
 | *The power was cut in the middle of this job* | Look at the part and the machine. *Go on*, or *Drop this job* |
 | *Does it stand at 120.5 mm?* | Measure. *Yes*, or put the axis on its home mark and press *It stands on its home mark* |
 | The machine is jammed | *Drop this job*, *Hand mode*, *Reset*, *Start*. Then *One step back* until everything is home, or move one axis by 0.1, 1 or 10 mm. *End hand mode* |
+| *cabinet power was too warm* | Do what it says: clean the mats, look at the fans, cool the room. When all fans stand, look at their fuse first: way 9 of F6 in the power cabinet. Then *Go on* |
 | The machine holds a piece | Put a hand or a support under it. *Hand mode*, *Let go of the piece* |
 
 ## Backup

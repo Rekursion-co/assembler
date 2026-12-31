@@ -33,8 +33,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 32,G1,-V,X0C,1.1,cabinet,white-blue,2.5,0.8,24,1.71,0.09,no,zero of G1
 33,F1,1,XdrivesC,1.1,cabinet,blue,0.75,0.8,24,0.45,0.08,no,24 V for drives
 34,XdrivesC,1.2,U1,SUPPLY 5,cabinet,blue,0.5,0.8,24,0.15,0.04,no,"electronics of the drive, stays on"
-35,G2,+V,F2,bar,cabinet,blue,2.5,0.8,24,1.0,0.05,no,24 V of G2
-36,G2,-V,X0C,1.2,cabinet,white-blue,2.5,0.8,24,1.0,0.05,no,zero of G2
+35,G2,+V,F2,bar,cabinet,blue,2.5,0.8,24,1.83,0.1,no,24 V of G2
+36,G2,-V,X0C,1.2,cabinet,white-blue,2.5,0.8,24,1.83,0.1,no,zero of G2
 37,F2,1,XbrakesC,1.1,cabinet,blue,0.75,0.8,24,0.7,0.12,no,24 V for brakes
 38,XbrakesC,1.2,U1,SUPPLY 2,cabinet,blue,0.5,0.8,24,0.3,0.08,no,"brakes and home switches, off in a stop"
 39,U1,SUPPLY 8,X0C,2.1,cabinet,white-blue,0.5,0.8,24,0.45,0.12,no,zero of 24 V
@@ -234,8 +234,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 233,X1C,1,M2,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
 234,M2,AGND,XAGNDC,1.1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,zero of the analog outputs
 235,Probe actuator,signal zero,XAGNDC,1.2,W Probe actuator,core 2,0.34,4.7,24,0.02,0.04,no,"place, 4 to 20 mA"
-236,Probe actuator,place out,X1C,2,W Probe actuator,core 3,0.34,4.7,24,0.02,0.04,no,"place, 4 to 20 mA"
-237,X1C,2,M3,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+236,Probe actuator,place out,X1C,2,W Probe actuator,core 3,0.34,4.7,24,0.02,0.04,no,"place, 0 to 3.3 V"
+237,X1C,2,M3,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 0 to 3.3 V"
 238,M4,1 X9.1 E+,Probe body,supply,W Probe body,core 1,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
 239,M4,1 X9.2 E-,Probe body,return,W Probe body,core 2,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
 240,M4,1 X9.3 S+,Probe body,arm 1,W Probe body,core 3,0.14,4.5,3.3,0.02,0.76,no,"three directions, um"
@@ -246,8 +246,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 245,Hook actuator,place in,X1C,3,W Hook actuator,core 1,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
 246,X1C,3,M2,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
 247,Hook actuator,signal zero,XAGNDC,2.1,W Hook actuator,core 2,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
-248,Hook actuator,place out,X1C,4,W Hook actuator,core 3,0.34,4.8,24,0.02,0.05,no,"place, 4 to 20 mA"
-249,X1C,4,M3,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+248,Hook actuator,place out,X1C,4,W Hook actuator,core 3,0.34,4.8,24,0.02,0.05,no,"place, 0 to 3.3 V"
+249,X1C,4,M3,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 0 to 3.3 V"
 250,F1,3,XoutputsC,1.1,cabinet,blue,0.75,0.8,24,0.3,0.05,no,24 V for outputs
 251,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.5,24,0.2,0.29,no,"red, stopped by a fault"
 252,Stack light,red,M6,9,W Stack light,core 2,0.5,4.5,24,0.2,0.29,no,"red, stopped by a fault"
@@ -271,15 +271,15 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 270,XsensorsC,4.1,Shutter open switch,1,W Shutter open switch,core 1,0.34,3.4,24,0.02,0.03,no,1 while the shutter is wide open
 271,Shutter open switch,2,X1C,8,W Shutter open switch,core 2,0.34,3.4,24,0.02,0.03,no,1 while the shutter is wide open
 272,X1C,8,M6,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the shutter is wide open
-273,F2,2,XvalvesC,1.1,cabinet,blue,0.75,0.8,24,0.65,0.11,no,24 V for valves
-274,XvalvesC,1.2,12 V converter,in +,cabinet,blue,0.75,0.8,24,0.6,0.1,no,converter for 12 V
-275,12 V converter,in -,X0C,6.1,cabinet,white-blue,0.75,0.8,24,0.6,0.1,no,converter for 12 V
-276,12 V converter,out +,X12C,1.1,cabinet,black,0.75,0.8,12,1.0,0.35,no,12 V of the small actuators
-277,X12C,1.2,Probe actuator,+,W Probe actuator,core 4,0.5,4.7,12,0.5,1.53,no,12 V of the small actuators
-278,12 V converter,out -,X12ZC,1.1,cabinet,black,0.75,0.8,12,1.0,0.35,no,12 V of the small actuators
-279,X12ZC,1.2,Probe actuator,-,W Probe actuator,core 5,0.5,4.7,12,0.5,1.53,no,12 V of the small actuators
-280,X12C,2.1,Hook actuator,+,W Hook actuator,core 4,0.5,4.8,12,0.5,1.56,no,12 V of the small actuators
-281,X12ZC,2.1,Hook actuator,-,W Hook actuator,core 5,0.5,4.8,12,0.5,1.56,no,12 V of the small actuators
+273,F2,2,XvalvesC,1.1,cabinet,blue,0.75,0.8,24,1.45,0.25,no,24 V for valves
+274,XvalvesC,1.2,12 V converter,in +,cabinet,blue,0.75,0.8,24,1.4,0.24,no,converter for 12 V
+275,12 V converter,in -,X0C,6.1,cabinet,white-blue,0.75,0.8,24,1.4,0.24,no,converter for 12 V
+276,12 V converter,out +,X12C,1.1,cabinet,black,0.75,0.8,12,2.6,0.9,no,12 V of the small actuators
+277,X12C,1.2,Probe actuator,+,W Probe actuator,core 4,0.5,4.7,12,1.3,3.97,no,12 V of the small actuators
+278,12 V converter,out -,X12ZC,1.1,cabinet,black,0.75,0.8,12,2.6,0.9,no,12 V of the small actuators
+279,X12ZC,1.2,Probe actuator,-,W Probe actuator,core 5,0.5,4.7,12,1.3,3.97,no,12 V of the small actuators
+280,X12C,2.1,Hook actuator,+,W Hook actuator,core 4,0.5,4.8,12,1.3,4.06,no,12 V of the small actuators
+281,X12ZC,2.1,Hook actuator,-,W Hook actuator,core 5,0.5,4.8,12,1.3,4.06,no,12 V of the small actuators
 282,A11,13,XA,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
 283,XA,23,Hatch lock,door 1,WB Hatch lock,core 1,0.5,4.5,24,0.12,0.18,yes,"Hatch lock, channel 1"
 284,Hatch lock,door 2,XA,24,WB Hatch lock,core 2,0.5,4.5,24,0.12,0.18,yes,"Hatch lock, channel 1"

@@ -1,0 +1,33 @@
+variant,what,x_mm,y_mm,z_mm,note
+A15,pad SWDIO,29.4,11.6,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15,pad SWCLK,31.94,11.6,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15,pad OUT,29.4,7.0,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15,pad IN,31.94,7.0,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15,pad GND,29.4,2.4,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15,pad P24,31.94,2.4,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15,corner_low,0,0,0,corner of the board
+A15,corner_high,75.5,14.0,3.85,"the corner across, top of the highest part"
+A15L,pad SWDIO,29.4,11.6,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15L,pad SWCLK,31.94,11.6,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15L,pad OUT,29.4,7.0,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15L,pad IN,31.94,7.0,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15L,pad GND,29.4,2.4,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15L,pad P24,31.94,2.4,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15L,corner_low,0,0,0,corner of the board
+A15L,corner_high,75.5,14.0,3.85,"the corner across, top of the highest part"
+A15G,pad SWDIO,29.4,11.6,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15G,pad SWCLK,31.94,11.6,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15G,pad OUT,29.4,7.0,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15G,pad IN,31.94,7.0,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15G,pad GND,29.4,2.4,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15G,pad P24,31.94,2.4,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+A15G,corner_low,27.0,0,0,corner of the board
+A15G,corner_high,75.5,14.0,3.85,"the corner across, top of the highest part"
+M20G,pad SWDIO,29.4,11.6,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+M20G,pad SWCLK,31.94,11.6,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+M20G,pad OUT,29.4,7.0,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+M20G,pad IN,31.94,7.0,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+M20G,pad GND,29.4,2.4,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+M20G,pad P24,31.94,2.4,0,"round pad of 1.6 mm on the lower side, frame of circuit.py"
+M20G,corner_low,27.0,0,0,corner of the board
+M20G,corner_high,75.5,14.0,3.85,"the corner across, top of the highest part"

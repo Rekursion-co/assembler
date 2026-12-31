@@ -18,11 +18,11 @@ rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')
 # bought parts that never have a wire
 DEAD = re.compile(
     r'(strip coil|feed rolls|straightener|belt|coupling|ball screw|own screw|screw \d|bearing|rail |block |nut |porous|powder|ceramic|grinding wheel|wire spool|wire guide'
-    r'|planetary|bit$|syringe|load coupling|pulley|crossed roller|air pump head|air tank|levelling|tie rod|magnet$|disc springs|suction nozzle|worm|tool clip|radiator|rubber foot'
+    r'|planetary|bit$|syringe|PTFE foil|pulley|crossed roller|air pump head|air tank|levelling|tie rod|magnet$|disc springs|suction nozzle|worm|tool clip|radiator|rubber foot'
     r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|silencer|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
-    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
+    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|seal air set|shuttle valve|ceramic wire eye|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$|parallel pin|brass screws|claw set|box 400x300x120$|test lead set$'
     r'|cable chain|rubber pad|hard washer|wide washer|shim ring|plain bush|spring plunger|die spring|compression spring|felt |foam strip |sealing strip '
     r'|bevel gears|bevel wheel|rubber buffer|O-ring|pad board|bit holder|idler |of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
     r'|micro switch$|pane \d|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
@@ -271,6 +271,7 @@ def build(name):
         D.append(base)
         return base
 
+    relays = []
     used_motors = C.Counter(t[3] for t in todo if t[1]['kind'] == 'motor' and t[3])
     for name_, r, part, axis in todo:
         price = prices.get(r.get('item', ''))
@@ -372,6 +373,10 @@ def build(name):
                 text.append(f'{t}, {"in" if k in IN else "out"} ({put[-1]})')
             d.update(driven_by=', '.join(put), signal='; '.join(text))
         small = next((v for k, v in SMALL.items() if d['item'].startswith(k)), None)
+        if d['item'].startswith('M36') and cell.name not in BOUGHT:  # its own board M36 sits on its back: a relay gives it 24 V, and nothing else is needed
+            small = None
+            relays.append(name_)
+            d['driven_by'] = f'KM relay {len(relays)}, ' + d['driven_by']
         if small:
             d['driven_by'] = f'{name_} drive, ' + d['driven_by']
         add(**d)
@@ -383,6 +388,12 @@ def build(name):
     )
     if missing:
         raise SystemExit(f'{name}: axes without a motor in parts.csv: {sorted(missing)}')
+    if relays:
+        it = 'relay board for brakes, 4 relays'
+        if len(relays) > 4:
+            raise SystemExit(f'{name}: {len(relays)} motors M36 for the 4 relays of KM')
+        p = prices[it]
+        add(name='KM', kind='other', volts=24, watts=0, amps=0.02 * len(relays), signal='none', driven_by='the outputs that let the motors run, each pulls one input to zero', safe_state='motors without current', safety='no', added='yes', item=it, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near='control', note='gives 24 V to ' + ', '.join(relays))  # fmt: skip
     boxes(cell, D, mods, drives, prices, add)
     cell.devices, cell.modules, cell.drives = D, mods, drives
     return cell
@@ -399,7 +410,8 @@ def boxed(cell, D, u, kind):
     return own[0] if fits else ''
 
 
-# what cannot hang on 24 V as it is: motors without brushes need a drive each, and a module gives 20 mA where the brake wants 350
+# what cannot hang on 24 V as it is: the bought motors without brushes with which the motor cell starts need a drive each, and a module gives 20 mA where the brake wants 350
+BOUGHT = ('Motors',)  # it cannot make its own first ones
 SMALL = {'M36': 'small drive for a motor without brushes', 'wire brake': 'current source 350 mA'}
 
 

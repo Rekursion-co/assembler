@@ -109,7 +109,7 @@ Rivets 7,East wall,closed in its holes
 East wall,Light hood,7 blind rivets 3.2 x 6
 Door leaf,Door guide 2,slides in the guide
 Door drum,Door motor,"glued on the shaft with retaining compound, 250 °C take it off"
-Door motor,Door motor clamp,clamped in its bore of 19.9
+Door motor,Door motor clamp,"clamped in its square hole of 20.1, 0.1 of play before the screw is tight"
 Camera,Camera foot,two M3
 Door magnet bar,Door leaf,"epoxy glue: behind the leaf 2 mm are free, no head of a screw has room"
 Press deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
@@ -244,7 +244,8 @@ Wire felt,Felt post,"slides on it, the spring presses the wire between the two f
 Wire felt 2,Felt post,"slides on it, the spring presses the wire between the two felts"
 Felt disc,Felt post,"slides on it, pressed by the spring"
 Felt spring,Felt disc,"stands on it, pressed from 12 to 8 mm under the cap, 0.12 N"
-Wire load cell,Load cell seat,"lies in its recess, a drop of silicone beside it"
+Wire load cell,Load cell seat,"stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail"
+Wire pad,Wire load cell,"its recess sits on the button, a thin drop of epoxy"
 Arm screw,Wire arm,"thread M4, which has thread lock, turned until the arm lies level on the load cell"
 Leaf stop,Wire arm,"thread M4, which has thread lock, 17 mm below the holder without a wire"
 Wire pulley pin,Wire pulley holder,"pressed into both cheeks, Ø3 N7/m6"
@@ -308,10 +309,10 @@ Force block foot,Force block post,stands on two pins Ø4
 Test deck,shelf,"4 M6 into the shelf panel, Frame/light.csv"
 Torque ring,Load plate,lies on it
 Torque disc,Torque ring,"lies on it, the weight of the motor holds it down"
-Load coupling,Load motor,clamped on the shaft
-Load cell,Load seat,"in its round pocket on thin double-sided tape, as the maker says"
-Load pad,Load cell,"on the middle of the button with a thin drop of epoxy, so that the ball does not dent the button"
-Load plunger,Torque disc,"thread M10, turned in until the button reads 1 N"
+Load hub,Load motor,glued on the shaft with retaining compound 638
+Load cell,Load seat,"stands with its ring on the floor of the pocket, a drop of silicone beside it and one under its tail"
+Load pad,Load cell,"its recess sits on the button, a thin drop of epoxy. The ball of the plunger stands in its centre and does not dent the button"
+Load plunger,Torque disc,"thread M10, turned in until the arm touches the button and a strip of 0.25 mm just goes between arm and lip"
 Contact block,Contact drive,on the rod of the drive
 Spring contacts,Contact block,"pressed in, they stand 2 mm out of it"
 Runner beam,shelf,seven M6 into the shelf panels
@@ -368,3 +369,112 @@ Smoke hose,Smoke duct,"pushed into its hole of 50 mm, aluminium tape round the j
 Smoke hose 2,Filter box,"pushed into its hole of 50 mm, aluminium tape round the joint, the same in the duct"
 Air dryer and valves,Dryer foot,two M4 into the bar
 Air dryer and valves,Dryer foot 2,two M4 into the bar
+Grind ring pin,Grind disc,"pressed in, 7 mm deep"
+Grind ring pin 2,Grind disc,"pressed in, 7 mm deep"
+Join ring pin,Join disc,"pressed in, 7 mm deep"
+Join ring pin 2,Join disc,"pressed in, 7 mm deep"
+Ring magnet,Grind stub M42,"epoxy, 0.1 mm below its face"
+Ring magnet 2,Grind stub M42,"epoxy, 0.1 mm below its face"
+Grind stub M42,Grind disc,"on two pins Ø4, held down by its two magnets"
+Arbor screw,Grind stub M42,"thread M4, turned in only when an arbor stands in the ring"
+Ring magnet 3,Join riser M42,"epoxy, 0.1 mm below its face"
+Ring magnet 4,Join riser M42,"epoxy, 0.1 mm below its face"
+Join riser M42,Join disc,"on two pins Ø4, held down by its two magnets"
+Riser stop M42,Join riser M42,"pressed in, 6 mm deep"
+Riser stop M42 2,Join riser M42,"pressed in, 6 mm deep"
+Contact pads,Pad block,"through its holes, a nut and a solder tag behind each"
+Test lead,Contact pads,soldered to the six solder tags
+Change box,Floor plate,double-sided tape
+Ring magnet 5,Grind stub M57,"epoxy, 0.1 mm below its face"
+Ring magnet 6,Grind stub M57,"epoxy, 0.1 mm below its face"
+Grind stub M57,Change box,lies on it
+Arbor screw 2,Grind stub M57,"thread M4, turned in only when an arbor stands in the ring"
+Ring magnet 7,Join riser M57,"epoxy, 0.1 mm below its face"
+Ring magnet 8,Join riser M57,"epoxy, 0.1 mm below its face"
+Join riser M57,Grind stub M57,lies on it
+Riser stop M57,Join riser M57,"pressed in, 6 mm deep"
+Riser stop M57 2,Join riser M57,"pressed in, 6 mm deep"
+Ring magnet 9,Grind stub M60,"epoxy, 0.1 mm below its face"
+Ring magnet 10,Grind stub M60,"epoxy, 0.1 mm below its face"
+Grind stub M60,Change box,lies on it
+Ring magnet 11,Join riser M60,"epoxy, 0.1 mm below its face"
+Ring magnet 12,Join riser M60,"epoxy, 0.1 mm below its face"
+Join riser M60,Grind stub M60,lies on it
+Riser stop M60,Join riser M60,"pressed in, 6 mm deep"
+Riser stop M60 2,Join riser M60,"pressed in, 6 mm deep"
+Ring magnet 13,Grind stub M60F,"epoxy, 0.1 mm below its face"
+Ring magnet 14,Grind stub M60F,"epoxy, 0.1 mm below its face"
+Grind stub M60F,Change box,lies on it
+Ring magnet 15,Join riser M60F,"epoxy, 0.1 mm below its face"
+Ring magnet 16,Join riser M60F,"epoxy, 0.1 mm below its face"
+Join riser M60F,Grind stub M60F,lies on it
+Riser stop M60F,Join riser M60F,"pressed in, 6 mm deep"
+Riser stop M60F 2,Join riser M60F,"pressed in, 6 mm deep"
+Ring magnet 17,Grind stub M15,"epoxy, 0.1 mm below its face"
+Ring magnet 18,Grind stub M15,"epoxy, 0.1 mm below its face"
+Grind stub M15,Change box,lies on it
+Ring magnet 19,Grind stub M36,"epoxy, 0.1 mm below its face"
+Ring magnet 20,Grind stub M36,"epoxy, 0.1 mm below its face"
+Grind stub M36,Grind stub M15,lies on it
+Ring magnet 21,Grind stub M20,"epoxy, 0.1 mm below its face"
+Ring magnet 22,Grind stub M20,"epoxy, 0.1 mm below its face"
+Grind stub M20,Grind stub M36,lies on it
+Test nest pin,Test nest,"pressed in, 8 mm deep"
+Test nest pin 2,Test nest,"pressed in, 8 mm deep"
+Test plate M42,Test nest,"its spigot sits in the hole, two pins Ø4 hold it"
+Test plate M57,Change box,lies on it
+Test plate M60,Test plate M57,lies on it
+Test plate M60F,Test plate M60,lies on it
+Test plate M36,Test plate M60F,lies on it
+Test plate M20,Test plate M36,lies on it
+Centring plug M42,Change box,lies in it
+Centring plug M57,Change box,lies in it
+Centring plug M60,Change box,lies in it
+Centring plug M60F,Change box,lies in it
+Centring plug M15,Change box,lies in it
+Centring plug M36,Change box,lies in it
+Centring plug M20,Change box,lies in it
+Rotor arbor M42,Change box,lies in it
+Rotor arbor M42 2,Change box,lies in it
+Rotor arbor M42 3,Change box,lies in it
+Rotor arbor M42P,Change box,lies in it
+Rotor arbor M57,Change box,lies in it
+Cup pin M42,Change box,lies in it
+Cup pin M42P,Change box,lies in it
+Cup pin M57,Change box,lies in it
+Cup foil M42,Change box,lies in it
+Cup foil M42 2,Cup foil M42,lies on it
+Cup foil M42 3,Cup foil M42 2,lies on it
+Cup foil M42 4,Cup foil M42 3,lies on it
+Cup foil M42 5,Cup foil M42 4,lies on it
+Cup foil M42 6,Cup foil M42 5,lies on it
+Cup foil M57,Change box,lies in it
+Cup foil M57 2,Cup foil M57,lies on it
+Cup foil M57 3,Cup foil M57 2,lies on it
+Cup foil M57 4,Cup foil M57 3,lies on it
+Cup foil M57 5,Cup foil M57 4,lies on it
+Cup foil M57 6,Cup foil M57 5,lies on it
+Ring magnet 23,Wind riser M57,"epoxy, 0.1 mm below its face"
+Ring magnet 24,Wind riser M57,"epoxy, 0.1 mm below its face"
+Wind riser M57,Change box,lies on it
+Ring magnet 25,Wind riser M60,"epoxy, 0.1 mm below its face"
+Ring magnet 26,Wind riser M60,"epoxy, 0.1 mm below its face"
+Wind riser M60,Wind riser M57,lies on it
+Ring magnet 27,Wind riser M60F,"epoxy, 0.1 mm below its face"
+Ring magnet 28,Wind riser M60F,"epoxy, 0.1 mm below its face"
+Wind riser M60F,Wind riser M60,lies on it
+Ring magnet 29,Wind riser M15,"epoxy, 0.1 mm below its face"
+Ring magnet 30,Wind riser M15,"epoxy, 0.1 mm below its face"
+Wind riser M15,Wind riser M60F,lies on it
+Ring magnet 31,Wind riser M36,"epoxy, 0.1 mm below its face"
+Ring magnet 32,Wind riser M36,"epoxy, 0.1 mm below its face"
+Wind riser M36,Wind riser M15,lies on it
+Ring magnet 33,Wind riser M20,"epoxy, 0.1 mm below its face"
+Ring magnet 34,Wind riser M20,"epoxy, 0.1 mm below its face"
+Wind riser M20,Wind riser M36,lies on it
+Claw set,Change box,lies in it
+Load hub pin,Load hub,"pressed in, 6 mm deep"
+Load hub pin 2,Load hub,"pressed in, 6 mm deep"
+Test hub M42,Load hub,"lies on it, two pins Ø4 turn it. Its screw is loose until it is clamped on the shaft of a motor"
+Test hub M57,Cup foil M42 6,"lies on it, its weight keeps the foils flat. Its screw is loose until it is clamped on the shaft of a motor"
+Test hub M60,Cup foil M57 6,"lies on it, its weight keeps the foils flat. Its screw is loose until it is clamped on the shaft of a motor"

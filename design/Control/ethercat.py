@@ -53,6 +53,8 @@ OURS = (
     0x44340001,
 )  # maker and product that our own step drive D4 gives, electronics/D4/esi.py. The numbers of the bought drives are not known yet
 SLIP = 0.5  # mm or degrees: a home switch met further from its place than this means lost steps
+DARK = 0.5  # s that an axis may stand at home while its home switch is off
+OUT_MM, OUT_DEG = 1.5, 12.0  # how far an axis goes past the place where its home switch comes on before it returns over it, see swing()
 
 
 def layout(names, places=None):
@@ -196,6 +198,16 @@ def state(w):
 LONG = struct.calcsize(TX)
 
 
+def swing(a):
+    """How far past the place where its home switch comes on this axis goes, before it comes back over it and takes its place from there. By then the switch has to be off again.
+    A lever switch goes off up to 0.8 mm later than it comes on (Omron SS-01GL and SS-5GL, movement differential), our coil I1 and an inductive sensor some degrees later at a flag that turns.
+    An axis with less than 1 mm to its switch has one with a pin (SS-5, 0.12 mm). room: all that an axis has, where it is not enough."""
+    e = abs(a['edge'])
+    if e < 1.0:
+        return 0.7 * e / 1.5
+    return min(OUT_DEG if a['unit'] == 'degree' else OUT_MM, a.get('room', 1e9) - e)
+
+
 class Drive:
     def __init__(s, name):
         s.name = name
@@ -226,7 +238,10 @@ class Drive:
             False  # the way of the last order. Two readings in a row are often equal in a slow move and show no way
         )
         s.slip = 0.0
+        s.dark = 0  # rounds that it has stood at home while its switch says it does not
+        s.off_home = False
         s.free = ''  # feed: belts and reels count from zero after each move. free: a roller, only the record knows its angle. whole: a spindle whose encoder knows the angle, but not the number of turns
+        s.round = False  # a turning axis: its flag may come by at every turn
         s.turn = 1  # -1: the motor sits the other way round, set in site.json
         s.task, s.goal, s.up = 'place', 0.0, TURNS * 25.0  # for a speed: counts/s, counts/s2
         s.speed, s.seen, s.since = 0.0, None, 0.0
@@ -326,14 +341,22 @@ class Drive:
         if s.di is not None and on != s.di and s.edge is not None:
             met = (s.raw + old) / 2 - s.home
             off = met - s.edge
-            if s.free == 'whole':  # the flag comes by at every turn, and its other end does not count
+            if s.round or s.free == 'whole':  # the flag comes by at every turn
                 off = math.remainder(off, 360 * s.per)
                 met = s.edge + off
-            if s.free != 'whole' or on == (s.back == (s.edge > 0)):
+            home, step = s.back == (s.edge > 0), SLIP * s.per + abs(s.raw - old)
+            # it comes on, on the way home: that is the place. On the way out it goes off later than that, but not later than swing() allows. The other end of a flag does not count
+            if on and home:
                 s.met = met
-                if s.sure and abs(off) > SLIP * s.per + abs(s.raw - old):
-                    s.slip = off / s.per
+            late = off if s.edge > 0 else -off
+            if s.sure and (abs(off) > step if on and home else not (on or home) and not -step < late < step + (OUT_DEG if s.round else OUT_MM) * s.per):
+                s.slip = off / s.per
         s.di = on
+        if s.edge is not None:
+            x = s.at if not s.round else math.remainder(s.at, 360 * s.per)
+            rests = s.sure and s.plan is None and state(s.status) == 'enabled' and abs(x) < 0.1 * abs(s.edge)
+            s.dark = s.dark + 1 if rests and not on else 0
+            s.off_home = s.off_home or s.dark * CYCLE > DARK
         if state(was) == 'enabled' != state(s.status):
             s.off_at = now
         if state(s.status) != 'fault':
@@ -448,6 +471,7 @@ class Chain:
     def place(s, k, at, edge=None, per=1.0):
         d = s.d[k]
         d.at = at
+        d.dark, d.off_home = 0, False
         d.edge = edge
         d.per = per
         d.home = d.raw - at if d.ok and (edge is not None or d.free == 'free') else d.home
@@ -460,7 +484,7 @@ class Chain:
         d.home += by
         d.at -= by
         d.sure = True
-        d.slip = 0.0
+        d.slip, d.off_home = 0.0, False
 
     def met(s, k, new=False):
         d = s.d[k]
@@ -551,6 +575,8 @@ class Chain:
                 else (
                     f'lost its place by {d.slip:.1f}'
                     if d.slip
+                    else 'stands at home, but its home switch is off: a belt has jumped, or the switch is dead'
+                    if d.off_home
                     else ('' if d.ok and state(d.status) != 'fault' else (f'fault {d.err:04X}h' if d.ok else d.why))
                 )
             )

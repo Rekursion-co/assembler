@@ -2,14 +2,14 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-73 devices, 369 wires, 14 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+70 devices, 344 wires, 14 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
 | circuit | what | phase | A at its limit | A at usual work | breaker | residual device | cable | contactors |
 |---|---|---|---|---|---|---|---|---|
-| FB31 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 1.16 | 0.76 | C10 | R3 | 1.5 mm², 0.8 m | none, stays on in a stop |
-| FB32 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L2 | 0.58 | 0.55 | C10 | R3 | 1.5 mm², 0.8 m | K31 and K32 in series |
+| FB31 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 1.16 | 0.67 | C10 | R3 | 1.5 mm², 0.8 m | none, stays on in a stop |
+| FB32 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L2 | 0.58 | 0.52 | C10 | R3 | 1.5 mm², 0.8 m | K31 and K32 in series |
 | FB33 | UHP-1000-48: all motors, goes off in a stop | L2 | 4.58 | 3.56 | C16 | R3 | 2.5 mm², 0.8 m | K31 and K32 in series |
 
 In front of them stands FB30, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
@@ -18,7 +18,7 @@ In front of them stands FB30, C16. Everything is 230 V, 50 Hz, in the [cells cab
 
 ## Cabinet
 
-Cabinet: 66 W of heat, 33.1 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+Cabinet: 65 W of heat, 33.1 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
 
 Openings in the lid, seen from outside, mm from its lower left corner:
 
@@ -29,7 +29,7 @@ Openings in the lid, seen from outside, mm from its lower left corner:
 
 They stand on the sheet of the lid in the [drawings of the cell](../build/drawings.pdf). The lid lies outside of the housing, where no chip and no coolant flies. The grilles keep every straight wire out, but not water from a hose.
 
-These found no room there and stand in the cells cabinet: Coolant pump 2 drive, G1, G2, G3, M2, M3, M4, M5, Radiator fan drive, Tool coolant pump drive.
+These found no room there and stand in the cells cabinet: G1, G2, G3, KM, M3, M4, M5.
 
 ## Safety circuit
 

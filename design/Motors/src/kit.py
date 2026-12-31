@@ -26,11 +26,11 @@ def table(path):
 # sizes of our own motors from their drawings: src/ownmotors.py writes this table
 FRONT = {r['motor']: r for r in table('made/front.csv')}
 PUMP = [(v, w) for v in (-15.5, 15.5) for w in (-25.5, -5.5)]  # the four threads M4 below our own pump, src/ownheads.py
+SHAFT = 20.0  # mm that a stage takes of the shaft of its motor, a longer one meets the ball screw in the coupling
 AIR = {r['cabinet']: r for r in table('inputs/cabinet_air.csv')}  # which cabinet has which fan of our own, and where
 # openings for our own fans and exhaust filters: half the opening, places of the four holes. src/ownheads.py has them, src/headfit.py compares
 OPENING = {'M36C': (62, 62, 66, 66), 'V120': (62.5, 62.5, 66, 66), 'M36D': (44, 73, 40, 92), 'M36D wall fan': (44, 55, 44, 78), 'M36D wall outlet': (44, 70, 44, 78)}
 BOARD = 17.0, 7.0  # half width of the drive board on the back of an M36, and how deep it is with the air below it
-
 
 
 def cabinet_air(cabinet):
@@ -556,7 +556,7 @@ class Cell:
         size, long = {
             'M42': (21.15, 51.2),
             'M42B': (21.15, 81.2),
-            'M42P': (21.15, 24.0),
+            'M42P': (21.15, 24.0),  # the plate stands 24 in front of the end of the base. The motor is longer and stands out there
             'M57': (28.2, 75.0),
             'M57B': (28.2, 111.0),
         }[motor]
@@ -569,12 +569,19 @@ class Cell:
         mid = 27.5
         T = lambda s: f'{name} {s}'
         base = self.add(T('base plate'), fixed, p.box(um, end, -half, half, 0, 12), 'mill', 'EN AW-6082')
+        r = FRONT[motor]
+        shaft = f'its shaft cut to {SHAFT:g} mm' if float(r['shaft_out']) > SHAFT else ''
         m = self.buy(
             T('motor'),
             fixed,
-            [p.box(0, um, -size, size, mid - size, mid + size), p.rod('u', 0, mid, 4 if big else 2.5, um, um + 20)],
+            [p.box(um - float(r['long']), um, -size, size, mid - size, mid + size), p.rod('u', 0, mid, 4 if big else 2.5, um, um + SHAFT)],
             motor,
+            note=shaft,
         )
+        k = next(i for i, c in enumerate(p.way('u')) if c)
+        self.fronts[m] = k, p.point(um, 0, 0)[k], float(r['screw_in'])
+        # length and how deep the head is sunk, so that as much thread carries as the motor has
+        long_, sunk = (12, 3) if big else (12, 0.0) if float(r['screw_in']) >= 4 else (10, 1)
         top = mid + size + 1
         hole = 19.2 if big else 11.1
         plate = self.add(
@@ -632,10 +639,11 @@ class Cell:
                 if w > 14:  # the lower two would lie in the base plate, the pilot of the motor takes the load
                     self.screw(
                         'M5' if big else 'M3',
-                        16 if big else 12,
+                        long_,
                         p.point(um + 8, v, w),
                         [-c for c in p.way('u')],
                         [plate, m],
+                        sink=sunk,
                     )
         car = self.add(T('carriage'), moving, p.box(c0, c0 + carriage, -half, half, 43, 53), 'mill', 'EN AW-6082')
         long_block = carriage >= 91 if long_block is None else long_block

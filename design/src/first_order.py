@@ -127,9 +127,8 @@ def uses():
             drives[r['drive'].rsplit('.', 1)[0]].add(owner(m))
     for w in drives.values():
         take('control', 'CL57E-4A', ' '.join(sorted(w)), 1)
-    for p, n in (('home_switches', 'SS-01GL micro switch'), ('home_sensors', 'PR08-2DP')):
-        for r in table(f'Electrical/{p}.csv'):
-            take('control', n, r['axis'].split('/')[0], 1)
+    for r in table('Electrical/home_switches.csv'):  # with a lever, with a pin, or a sensor for an axis that turns fast
+        take('control', r['switch'], r['axis'].split('/')[0], 1)
     for r in table('Electrical/vacuum.csv'):
         q = re.match(r'(\d+) x', r['pump'])
         take('control', '24 V vacuum pump 3-6 L/min', r['machine'], int(q[1]) if q else 1)
@@ -273,7 +272,7 @@ CORRECT = C.OrderedDict(
     cabinets='control parts counted again for the circuits of the first line',
     rounding='every line in cents: the price list has whole dollars',
     wired='wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire',
-    added='what no list of the study has: plugs and whole reels for the motor cables of 10 m',
+    added='what no list of the study has: plugs and whole reels for the motor cables',
 )
 
 
@@ -677,6 +676,19 @@ def rail_boards(B):
     B.add('R1', 1, val(S, 'r1.other_USD'), READY, who='all rail boards', group='own boards', item='relay for the oven fan, spacers and screws of the boards R1', unit='set', how='list', maker='see list', file='../electronics/R1/parts.csv', specification='numbers in the parts list', price_is='similar')  # fmt: skip
 
 
+def cabinet_air(B):
+    """How warm the cabinets power, D1 and D2 and the room are: one more board R1 with thermistors, Control/air.csv."""
+    S, who = savings('R1'), 'cabinets power, D1 and D2'
+    here = dict(group='own boards', maker='any board maker, files here', how='board', source='https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs', seen='page', price_is='similar', file='../electronics/R1/parts.csv ../electronics/R1/made')
+    B.add('added', 1, val(S, 'board.M.assembled_USD'), READY, who=who, why='nobody noticed a fan that stands or a mat that is full', item='rail board R1-M for the thermometers of the cabinets', what='A4 in the power cabinet. Its settings: Electrical/cabinet_board.csv', part_number='R1-M', specification='bare board, parts and assembly in one order, as the boards of the rails', **here)  # fmt: skip
+    B.add('added', 1, val(S, 'r1.cable_USD') / val(S, 'boards.all'), READY, who=who, group='own boards', item='crimped terminals and plugs for the board of the thermometers', what='plugs J1, J2, J7, J10 and J11 with their terminals', unit='set', how='list', maker='metal merchant', specification='numbers in the parts list', file='../electronics/R1/parts.csv', price_is='similar')  # fmt: skip
+    B.add('added', 10, 0.036, READY, who=who, group='own boards', item='thermistor 10 kohm 1 %, B 3950', what='four in the cabinets and the room, one goes to the bench for the trial, the rest is spare: ten are the smallest order', how='catalogue', maker='Nanjing Shiheng', part_number='MF52A103F3950', specification='bead of 2.5 mm with two bare wires, 10 kohm at 25 °C, 1 %, B 3950 1 %', source='https://www.lcsc.com/product-detail/C13879.html', seen='search', price_is='similar')  # fmt: skip
+    B.add('added', 10, 0.02, READY, who=who, group='own boards', item='resistor 10 kohm 1 %, with wires', what='one from 5 V to the signal of each thermometer, crimped together with its wire', how='by need', maker='any', specification='metal film 0.25 W, 1 %, 100 ppm/K', price_is='guess')  # fmt: skip
+    i = find('control', 'signal cable 2 x 0.25 mm2')
+    m = math.ceil(1.1 * sum(q for _, q in first_wire.WARM))
+    B.put('added', ('line', i), m, m * f(cost_lines()[i]['each_USD']), READY, 'thermometers of the cabinets')
+
+
 def step_drives(B):
     """Our own step drive D4, only where no axis of the drive can fall."""
     P, S = B.P, savings('D4')
@@ -931,7 +943,8 @@ def cents(B):
             B.put('rounding', key, 0, r['quantity'] * r['each_USD'] - r['line_USD'], factor_of(key, r), 'cents')
 
 
-PLUGS, WAYS, SPARE = 2, 8, 1.1  # a motor and an encoder plug on each cable of 10 m, and some to spoil
+PLUGS, WAYS, SPARE = 2, 8, 1.1  # a motor and an encoder plug on each cable, and some to spoil
+REST = 1.03  # of a reel is left over or spoilt
 
 
 def added(B, T):
@@ -944,29 +957,36 @@ def added(B, T):
     def line(r, n, who, why, group='control'):
         B.add('added', n, r['usd'], READY, who=who, why=why, group=group, item=r['item'], how='catalogue', maker=r['maker'], part_number=r['part_number'], source=r['link'], seen='page', note=r['basis'], price_is=r['price_is'], trial='')  # fmt: skip
 
-    long_ = [r for r in T['drives'] if not r['motor'].startswith('A6') and f(r['cable_m']) >= 10]
-    brake = sum(r['brake'] == 'yes' for r in long_)
-    n = len(long_)
+    # every cable of a step motor is made here: our motors have the plug of the D4, a bought cable has the one of its maker
+    made = [r for r in T['drives'] if not r['motor'].startswith('A6')]
+    brake = [r for r in made if r['brake'] == 'yes']
+    n, who = len(made), f'{len(made)} motor cables'
+    short = C.Counter()
     for key, r in B.rows.items():
-        if key[0] == 'line' and r['item'] in (
-            'CS-10M',
-            'CS-10MB',
-        ):  # their price is the bare cable, and that comes on reels
+        if key[0] == 'line' and r['item'] in ('CS-10M', 'CS-10MB'):  # their price is the bare cable, and that comes on reels
             B.put('added', key, 0, -r['line_USD'], READY, 'made here from the reels below')
             r['each_USD'] = 0.0
+        elif r['group'] == 'control' and (m := re.match('CS-([35]M)B?( and |$)', r['item'])):  # also those that planning/swaps.csv has put in their place
+            short[m[1]] += r['quantity']
+            B.put('added', key, -r['quantity'], -r['line_USD'], r['all_USD'] / r['line_USD'] if r['line_USD'] else READY, 'the plug of its maker does not fit our motors: made here from the reels below')
+    B.add('added', sum(short.values()), 0.0, READY, who='the machines, see the list', why='made here from the reels below', group='control', item='motor cables of 3 and 5 m', what='motor and encoder cable', how='made here', maker='made here', specification='as the cables of 10 m: shielded motor cable with 2 pairs, one more run of it if the motor has a brake, and shielded encoder cable with 4 pairs. ' + ', '.join(f'{say(v)} of {k[0]} m' for k, v in sorted(short.items())), file='./Electrical/cables.csv', note='nothing to buy in this line: cable and plugs stand in lines of their own')  # fmt: skip
+    for l in cost_lines():
+        if l['name'] in ('CS-3M', 'CS-5M') and l['group'] == 'control':  # the trials T1 and P32 run bought motors, and those have the plug of their maker
+            B.add('added', 1, f(l['each_USD']), READY, who='trials with bought motors', why='for the trials T1 and P32', group='control', item=l['name'], what='bought motor and encoder cable')
+    reel = lambda R: math.ceil(sum(map(f, (r['cable_m'] for r in R))) * REST)
     e = M['encoder reel'][0]
-    line(e, math.ceil(n / (f(e['holds']) // 10)), f'{n} motor cables of 10 m', 'whole reels')
+    line(e, math.ceil(reel(made) / f(e['holds'])), who, 'whole reels')
     big, small = sorted(M['motor reel'], key=lambda r: -f(r['holds']))
-    runs = n + brake
-    a, b = divmod(runs, int(f(big['holds']) // 10))
-    ways = [(a + 1, 0), (a, math.ceil(b / (f(small['holds']) // 10)))]
-    x, y = min(ways, key=lambda w: w[0] * big['usd'] + w[1] * small['usd'])
+    much = reel(made) + reel(brake)
+    a, b = divmod(much, int(f(big['holds'])))
+    x, y = min([(a + 1, 0), (a, math.ceil(b / f(small['holds'])))], key=lambda w: w[0] * big['usd'] + w[1] * small['usd'])
     for r, k in ((big, x), (small, y)):
         if k:
-            line(r, k, f'{n} motor cables of 10 m, {brake} of them with a second run for the brake', 'whole reels')
+            line(r, k, f'{who}, {len(brake)} of them with a second run for the brake', 'whole reels')
     h, c = M['plug housing'][0], M['crimp'][0]
-    line(h, math.ceil(round(n * PLUGS * SPARE, 6)), f'{n} motor cables of 10 m, {PLUGS} each', 'plugs that no list had')
-    line(c, math.ceil(round(n * PLUGS * WAYS * SPARE / 100, 6)) * 100, f'{n} motor cables of 10 m, {PLUGS * WAYS} each', 'plugs that no list had')  # fmt: skip
+    line(h, math.ceil(round(n * PLUGS * SPARE, 6)), f'{who}, {PLUGS} each', 'plugs that no list had')
+    line(c, math.ceil(round(n * PLUGS * WAYS * SPARE / 100, 6)) * 100, f'{who}, {PLUGS * WAYS} each', 'plugs that no list had')  # fmt: skip
+    B.add('added', 1, 3.0, READY, who=who, why='without it nobody sees two cores that are changed over', group='control', item='test plug for motor cables', what='two plugs like those of a motor, with a resistor from each core to one common core', how='by need', maker='any', specification='plugs 43020-0801 with pins 43031-0001, eleven resistors of 1 % between 150 ohm and 10 kohm. How it is used: electronics/E1/README.md', price_is='guess', trial='')  # fmt: skip
     cabinet_stock(B, T, M)
     whole_panels(B)
     i = find('material', 'ISO 10642 M2.5x10')  # two hold the tray of each of our own switches on its head
@@ -1166,6 +1186,7 @@ def order(P, T):
     sensors(B)
     swaps(B)
     correct(B, U, V, T)
+    cabinet_air(B)
     cents(B)
     added(B, T)
     B.U, B.V = U, V
@@ -1235,7 +1256,7 @@ def complete(r):
     elif r['how'] == 'list' and not r['maker']:
         r['maker'] = 'parts for our own motors' if r['group'] == 'own motors' and not r['source'] else site(r['source']) or 'metal merchant'  # fmt: skip
         r['seen'] = 'page' if r['source'] else ''
-    elif r['how'] == 'made here':
+    elif r['how'] == 'made here' and r['maker'] != 'made here':
         r['maker'] = 'parts for our own motors'
         r['how'] = 'list'
     if r['how'] == 'made here' and r['maker'] == 'ask':

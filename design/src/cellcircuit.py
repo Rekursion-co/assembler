@@ -527,6 +527,24 @@ def wire_signal(p, d, m, typ, k, kind, text):
             here = (q, y)
         p.w(here, end, DC, text, 0.5, 24, 0.02, cable='W state')
         return
+    if d['driven_by'].startswith('KM relay '):  # our own pump, fan or motor with its board M36. A relay gives it 24 V, because the outputs of the module only pull to zero
+        i = d['driven_by'].split(',')[0].split()[-1]
+        if n not in p.done:
+            p.done.add(n)
+            if 'KM' not in p.done:
+                p.done.add('KM')
+                p.w(p.plus('outputs', p.place('KM')), ('KM', '24V'), DC, 'coils of the relays for the motors', 0.5, 24, 0.1)
+                p.w(('KM', '0V'), p.tooth('X0', p.place('KM')), DZ, 'coils of the relays for the motors', 0.5, 24, 0.1)
+            f, q = p.feed(n, 'on' if d['kind'] in ('fan', 'pump') else 'off', a)
+            mm = max(area(a, p.length(f[0], 'KM') + p.length('KM', n), 24, 0.05, q), 0.75)
+            p.w(f, ('KM', f'COM{i}'), DC, f'24 V of {n}', mm, 24, a)
+            p.w(('KM', f'NO{i}'), (n, 'P24'), '', f'24 V of {n}', mm, 24, a, cable=f'WM {n}')
+            p.w((n, 'GND'), p.tooth('X0', p.place(f[0])), '', f'24 V of {n}, zero', mm, 24, a, cable=f'WM {n}')
+        if kind == 'do':
+            return p.w(('KM', f'IN{i}'), end, DC, text, 0.5, 24, 0.01)
+        if kind == 'ao':
+            return p.w(end, (n, 'RUN'), '', text + ', over 249 ohm: 20 mA give 5 V', 0.14, 24, 0.02, cable=f'WS {n}')
+        return p.w((n, 'TURNS'), end, '', text, 0.14, 24, 0.02, cable=f'WS {n}')
     if small:
         if small not in p.done:  # its own fuse, plus and zero, then the wires to the motor or the coil
             p.done.add(small)
@@ -746,7 +764,7 @@ def build(cell, no, home, setting, safety, set_=cellsets.CELLS):
         'sensors': ('on', 0.02 * sum(d['kind'] in ('limit', 'pressure switch', 'probe', 'thermometer', 'other') and not d['name'].endswith((' diode', ' arrester')) for d in D) + 0.2),  # fmt: skip
         'modules': ('on', 0.1 * sum(m['type'] not in celldevices.POWER for m in cell.modules) + 0.05),
         'drives': ('on', 0.15 * sum(d['item'] == 'D4' for d in D)),
-        'outputs': ('on', load(lambda d: d['kind'] in ('lamp', 'fan') and num(d['volts']) == 24 and d['item'] != 'M36F' and d['name'] + ' drive' not in p.dev) + 0.1),  # fmt: skip
+        'outputs': ('on', load(lambda d: d['kind'] in ('lamp', 'fan') and num(d['volts']) == 24 and d['item'] != 'M36F' and d['name'] + ' drive' not in p.dev or d['name'] == 'KM') + 0.1),  # fmt: skip
         'brakes': ('off', 0.25 * sum(d['kind'] == 'brake' for d in D) + 0.02 * sum(d['kind'] == 'home switch' for d in D)),  # fmt: skip
         'valves': ('off', load(lambda d: d['kind'] == 'valve' or d['name'] == 'Turret lock' or 'converter' in d['name']) + 0.05),  # fmt: skip
         'limits': ('off', 0.25),

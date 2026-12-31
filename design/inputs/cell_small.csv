@@ -2,7 +2,8 @@ cell,words,item,each,unit,holds,from,note
 Motors,retaining compound,"retaining compound 638, 10 ml",0.15,ml,10,,
 Motors,thread lock of low,"thread lock 222, low strength, 10 ml",0.05,ml,10,,
 Motors,which has thread lock,"thread lock 243, middle strength, 10 ml",0.05,ml,10,,
-Motors,^Door magnet bar.*(epoxy|glue on the knot)|^Wind riser magnet.*epoxy|^Load pad.*epoxy|^Wire eye.*glued,"epoxy with steel, 283 g",4,g,283,,
+Motors,^Door magnet bar.*(epoxy|glue on the knot)|^Wind riser magnet.*epoxy|^(Load|Wire) pad.*epoxy|^Wire eye.*glued,"epoxy with steel, 283 g",4,g,283,,
+Motors,^Ring magnet.*epoxy,"epoxy with steel, 283 g",0.2,g,283,,a drop round a magnet of 6 mm
 Motors,stands on a felt disc,felt disc 40x3,1,pieces,1,,
 Motors,^Coil disc.*felt,felt disc 20x2,1,pieces,1,,
 Motors,^Slit .*(Groove for the felt|felt 5 x 5|wool felt),felt 5x5x67,0,pieces,1,,drawn as parts
@@ -10,11 +11,14 @@ Motors,^Drawer .*felt,felt 5x2x75,0,pieces,1,,drawn as a part
 Motors,felt.*: glued|^Brake felt.*glued,"contact glue, 30 ml",1,ml,30,,
 Motors,Black silicone in each corner,"black silicone for 260 °C, 95 ml",8,ml,95,,"a bead of 2.5 mm, about 1.6 m for each wall"
 Motors,silicone for 250|silicone under it|drop of silicone,"black silicone for 260 °C, 95 ml",1,ml,95,,cures before anything is wound or coated
+Motors,while the silicone is wet,"black silicone for 260 °C, 95 ml",0,ml,95,,the same drop
 Motors,heat paste,"heat paste, 10 g",0.3,g,10,,
 Motors,^(Grinding wheel|Needle):.*soldered,"silver solder with flux, 10 g",0.5,g,10,,
+Motors,^Test lead.*soldered,"tin solder, 50 g",2,g,50,Gauge,
+Motors,^Contact pads.*solder tag,"tin solder, 50 g",0,g,50,Gauge,with the test lead
 Motors,grease,"grease, 400 g",2,g,400,,
 Motors,aluminium tape,"aluminium tape 50 mm, 10 m",0.35,m,10,,
-Motors,double-sided tape,"double-sided tape 10 mm, 5 m",0.02,m,5,,
+Motors,double-sided tape,"double-sided tape 10 mm, 5 m",0.8,m,5,,two strips under the box
 Motors,foam rubber,"foam rubber 3 mm, 200 x 300",0.5,sheets,1,,
 Motors,"matt black paint|: black\b|, black$","matt black paint, 400 ml",0.15,m2,2.5,,"both sides, two coats"
 Motors,cord,"braided cord 0.5 mm, 10 m",0.4,m,10,,

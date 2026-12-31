@@ -2039,8 +2039,8 @@ wire,cabinet,from_device,from_terminal,to_device,to_terminal,mm2,colour,use
 2038,power,G12,+Vo,X12,2.2,1,blue,12 V
 2039,power,X12Z,2.2,G12,-Vo,1,white-blue,zero of 12 V
 2040,power,Z1,N',X230N,4.1,6,light blue,neutral
-2041,power,A2,A,line 8,X:A,0.25,white,"RS485 line 8, first rail of Control/address.csv"
-2042,power,A2,B,line 8,X:B,0.25,brown,"RS485 line 8, first rail of Control/address.csv"
+2041,power,A4,J2: 4,line 8,X:A,0.25,white,"RS485 line 8, first rail of Control/address.csv"
+2042,power,A4,J2: 5,line 8,X:B,0.25,brown,"RS485 line 8, first rail of Control/address.csv"
 2043,power,Z1,L1',FC,1,6,black,"from the filter, before the contactors of the line. Cells wire 1"
 2044,power,FC,2,cells cabinet XP,L1,6,core 1,"cable W FC, feed of the cells cabinet, cable 5 x 6 mm2. Cells wire 2"
 2045,power,Z1,L2',FC,3,6,black,"from the filter, before the contactors of the line. Cells wire 3"
@@ -2056,3 +2056,16 @@ wire,cabinet,from_device,from_terminal,to_device,to_terminal,mm2,colour,use
 2055,power,K5,44,cells cabinet A10,19,0.5,core 2,"cable WK5, the line may run, contact 1. Cells wire 75"
 2056,power,K2,14,cells cabinet A10,20,0.5,core 1,"cable WK2, the line may run, contact 2. Cells wire 76"
 2057,power,X0V,14.1,cells cabinet X0C,0,1.5,core 2,"cable WK2, one zero for both controllers, on earth in the power cabinet only. Cells wire 77"
+2058,power,X24C,3.1,A4,J1: 1,0.5,blue,supply of the board that reads the thermometers
+2059,power,A4,J1: 3,X0V,14.2,0.5,white-blue,supply of the board that reads the thermometers
+2060,power,A2,A,A4,J2: 1,0.25,white,"RS485 line 8, on to the board that reads the thermometers"
+2061,power,A2,B,A4,J2: 2,0.25,brown,"RS485 line 8, on to the board that reads the thermometers"
+2062,power,A4,J10: 3,power thermometer,1,0.25,white,"thermometer in power. In the same crimp: 10 kohm from J10: 4, 5 V"
+2063,power,A4,J10: 2,power thermometer,2,0.25,brown,thermometer in power
+2064,power,A4,J10: 8,D1 thermometer,1,0.25,white,"cable 2 x 0.25 mm2, thermometer in D1. In the same crimp: 10 kohm from J10: 9, 5 V"
+2065,power,A4,J10: 7,D1 thermometer,2,0.25,brown,"cable 2 x 0.25 mm2, thermometer in D1"
+2066,power,A4,J11: 3,D2 thermometer,1,0.25,white,"cable 2 x 0.25 mm2, thermometer in D2. In the same crimp: 10 kohm from J11: 4, 5 V"
+2067,power,A4,J11: 2,D2 thermometer,2,0.25,brown,"cable 2 x 0.25 mm2, thermometer in D2"
+2068,power,A4,J11: 8,room thermometer,1,0.25,white,"cable 2 x 0.25 mm2, thermometer of the room. In the same crimp: 10 kohm from J11: 9, 5 V"
+2069,power,A4,J11: 7,room thermometer,2,0.25,brown,"cable 2 x 0.25 mm2, thermometer of the room"
+2070,power,A4,J10: 4,A4,J7: 3,0.25,white,the board measures the 5 V of its thermometers

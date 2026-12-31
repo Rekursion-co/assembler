@@ -73,11 +73,11 @@ X0,16,cabinet,zero of 24 V,650 653,converter for 5 V
 X0C,0,cells cabinet,zero of 24 V in the cells cabinet,681 683 688 690 695,coil K11
 X0C,1,cells cabinet,zero of 24 V in the cells cabinet,404 406,zero for modules
 X0C,2,cells cabinet,zero of 24 V in the cells cabinet,410 414,supply of M2
-X0C,3,cells cabinet,zero of 24 V in the cells cabinet,422 426,supply of M7
+X0C,3,cells cabinet,zero of 24 V in the cells cabinet,418 426,supply of M4
 X0C,4,cells cabinet,zero of 24 V in the cells cabinet,432 436,supply of M10
 X0C,5,cells cabinet,zero of 24 V in the cells cabinet,438 448,"distance to the sheet, 0 to 10 V"
 X0C,6,cells cabinet,zero of 24 V in the cells cabinet,452 453,takes the spark of the coil
-X0C,7,cells cabinet,zero of 24 V in the cells cabinet,488 495,"N, 0.5 to 4.5 V for 0 to 44.5 N"
+X0C,7,cells cabinet,zero of 24 V in the cells cabinet,488 495,"N, 0.5 to 4.5 V for 0 to 44 N"
 X0C,8,cells cabinet,zero of 24 V in the cells cabinet,547 561,zero for outputs
 X0C,9,cells cabinet,zero of 24 V in the cells cabinet,565 574,pulses while the wire runs over its pulley
 X0C,10,cells cabinet,zero of 24 V in the cells cabinet,588 592,1 while the springs under the press give 2.6 kN or more
@@ -90,16 +90,16 @@ X12Z,2,cabinet,zero of 12 V,642 644,12 V of the small actuators
 X12Z,3,cabinet,zero of 12 V,646,12 V of the small actuators
 X1C,1,cells cabinet,signals from the field,439 440,"distance to the sheet, 0 to 10 V, half of 0 to 10 V over two resistors of 10 kohm"
 X1C,2,cells cabinet,signals from the field,441 442,"place, 4 to 20 mA"
-X1C,3,cells cabinet,signals from the field,443 444,"place, 4 to 20 mA"
-X1C,4,cells cabinet,signals from the field,480 481,"pull of the wire, 0.5 to 4.5 V for 0 to 31.8 N"
+X1C,3,cells cabinet,signals from the field,445 446,"place, 0 to 3.3 V"
+X1C,4,cells cabinet,signals from the field,480 481,"pull of the wire, 0.5 to 4.5 V for 0 to 31.4 N"
 X1C,5,cells cabinet,signals from the field,482 483,"place, 4 to 20 mA"
-X1C,6,cells cabinet,signals from the field,484 485,"place, 4 to 20 mA"
-X1C,7,cells cabinet,signals from the field,489 490,"N, 0.5 to 4.5 V for 0 to 44.5 N"
+X1C,6,cells cabinet,signals from the field,485 486,"place, 0 to 3.3 V"
+X1C,7,cells cabinet,signals from the field,489 490,"N, 0.5 to 4.5 V for 0 to 44 N"
 X1C,8,cells cabinet,signals from the field,496 497,"volts behind both windings, 0 to 50 V"
 X1C,9,cells cabinet,signals from the field,500 501,"place, 4 to 20 mA"
-X1C,10,cells cabinet,signals from the field,502 503,"place, 4 to 20 mA"
+X1C,10,cells cabinet,signals from the field,503 504,"place, 0 to 3.3 V"
 X1C,11,cells cabinet,signals from the field,505 506,"place, 4 to 20 mA"
-X1C,12,cells cabinet,signals from the field,507 508,"place, 4 to 20 mA"
+X1C,12,cells cabinet,signals from the field,508 509,"place, 0 to 3.3 V"
 X1C,13,cells cabinet,signals from the field,510 511,"power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
 X1C,14,cells cabinet,signals from the field,513 514,ready
 X1C,15,cells cabinet,signals from the field,515 516,fault
@@ -144,9 +144,9 @@ XA,21,cells cabinet,strip of the safety circuit,676 677,"Laser cover switch, cha
 XA,22,cells cabinet,strip of the safety circuit,678 679,"Laser cover switch, channel 2"
 XA,23,cells cabinet,strip of the safety circuit,696 697,reset
 XA,24,cells cabinet,strip of the safety circuit,698 699,reset
-XAGNDC,1,cells cabinet,zero of the analog outputs,445 446,zero of the analog outputs
-XAGNDC,2,cells cabinet,zero of the analog outputs,486 504,"place, 4 to 20 mA"
-XAGNDC,3,cells cabinet,zero of the analog outputs,509 512,"place, 4 to 20 mA"
+XAGNDC,1,cells cabinet,zero of the analog outputs,443 444,zero of the analog outputs
+XAGNDC,2,cells cabinet,zero of the analog outputs,484 502,"place, 4 to 20 mA"
+XAGNDC,3,cells cabinet,zero of the analog outputs,507 512,"place, 4 to 20 mA"
 Xbrakes,1,cabinet,"24 V, group brakes",80 81,24 V for brakes
 Xbrakes,2,cabinet,"24 V, group brakes",88 105,Press Z home
 Xbrakes,3,cabinet,"24 V, group brakes",122 139,Wind Z home
@@ -162,7 +162,7 @@ Xlimits,2,cabinet,"24 V, group limits",629,thermostats that a person resets
 Xmodules,1,cabinet,"24 V, group modules",647 648,24 V for modules
 XmodulesC,1,cells cabinet,"24 V, group modules",403 405,24 V for modules
 XmodulesC,2,cells cabinet,"24 V, group modules",409 413,supply of M2
-XmodulesC,3,cells cabinet,"24 V, group modules",421 425,supply of M7
+XmodulesC,3,cells cabinet,"24 V, group modules",417 425,supply of M4
 XmodulesC,4,cells cabinet,"24 V, group modules",431,supply of M10
 Xoutputs,1,cabinet,"24 V, group outputs",651 652,24 V for outputs
 XoutputsC,1,cells cabinet,"24 V, group outputs",546 548,24 V for outputs

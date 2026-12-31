@@ -27,8 +27,8 @@ MOSAIC M1S, MI8, US$610. It uses 11 inputs. Free: 5 inputs, 0 double outputs, 0 
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| long mill cabinet | 60 | 1 | 32.1 | 45 |
-| LongMill: Cabinet | 228 | 1 | 40.0 | 45 |
+| long mill cabinet | 58 | 1 | 32.1 | 45 |
+| LongMill: Cabinet | 224 | 1 | 39.8 | 45 |
 
 The long mill cabinet has 1 fan(s) of 55 m³/h.
 
@@ -39,8 +39,8 @@ Nobody has drawn a way out for the air yet: the door needs one above each fan, 1
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| LongMill | 2,451 | 2,033 | 419 |
-| all | 1,612 | 0 | 1,612 |
-| **sum** | **4,064** | 2,033 | **2,031** |
+| LongMill | 2,422 | 2,033 | 389 |
+| all | 1,614 | 0 | 1,614 |
+| **sum** | **4,036** | 2,033 | **2,003** |
 
 [buying.csv](buying.csv) has every line. 18 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

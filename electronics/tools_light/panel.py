@@ -23,9 +23,10 @@ def field(n):
 class Panel:
     """places: (x, y, turn, variant) of the rear left corner of each sensor. rails: boxes that stay when the sensors are out."""
 
-    def __init__(s, unit, places, rails, wired, tail, stuff, kind, spot, title, shared=('P24', 'GND', 'SWCLK')):
+    def __init__(s, unit, places, rails, wired, tail, stuff, kind, spot, title, shared=('P24', 'GND', 'SWCLK'), own='SWDIO'):
         s.u, s.places, s.rails, s.tail, s.stuff, s.shared = unit, places, rails, tail, stuff, shared
         s.wired, s.title = wired, title  # the first rails carry copper
+        s.own = own  # the wire that each small board has for itself, with a pad of the test field
         shape = next(p['shape'] for p in unit.parts if p['kind'] == kind)
         s.type = dict(ref='R0', kind=kind, shape=shape, x=spot[0], y=spot[1], turn=0)
 
@@ -46,12 +47,14 @@ class Panel:
     def net(s, k, n):
         if n in s.shared and not s.places[k][3]:
             return f'{s.u.name}{k + 1:02d}.{n}'
-        return n if n in s.shared or not n else f'{n}{k + 1}' if n == 'SWDIO' else f'{s.u.name}{k + 1:02d}.{n}'
+        return n if n in s.shared or not n else f'{n}{k + 1}' if n == s.own else f'{s.u.name}{k + 1:02d}.{n}'
 
     def solid(s):
         u = s.u
         tabs = [G.box(-2.1, u.tab - TAB / 2, 0.1, u.tab + TAB / 2), G.box(u.w - 0.1, s.tail - TAIL / 2, u.w + 2.1, s.tail + TAIL / 2)]
-        return join([*s.rails, *[s.move(k, join([u.outline(), *tabs])) for k in range(len(s.places))]])
+        whole = join([u.outline(), *tabs])
+        short = whole.difference(join(u.slots())) if u.cut else whole
+        return join([*s.rails, *[s.move(k, short if q[3] in u.short else whole) for k, q in enumerate(s.places)]])
 
     def wire_rails(s):
         """The rails that carry copper: the first ones of the list, one area without a hole."""
@@ -65,9 +68,9 @@ class Panel:
     def problem(s):
         pads = [dict(id=n, net=net, layers=[0], shape=list(sh), heavy=False) for n, net, sh in s.pads()]
         for k, place in enumerate(s.places):
-            for name, net, _, sh in s.u.pads():
+            for name, net, q, sh in s.u.pads():
                 if name[0] == 'X':  # an empty place gets no wires
-                    pads.append(dict(id=f'{k + 1}.{name}', net=s.net(k, net) if place[3] else '', layers=[0], shape=list(s.shape(k, sh)), heavy=False))
+                    pads.append(dict(id=f'{k + 1}.{name}', net=s.net(k, net) if place[3] else '', layers=[q // 3], shape=list(s.shape(k, sh)), heavy=False))
         # what is not a rail is forbidden, as boxes
         fixed = [dict(net='#', layers=[0], shape=['s', *m, *m, 1.5]) for m in MARKS]
         rest = G.box(-W / 2, -D / 2, W / 2, D / 2).difference(join(s.rails)).buffer(EDGE - 0.25, join_style=2)
@@ -81,12 +84,12 @@ class Panel:
             if p['net']:
                 nets.setdefault(p['net'], []).append(p)
         for net, ps in nets.items():
-            if net in ('GND', 'P24'):
+            if net in s.shared[:2]:
                 items += [dict(id=f'{net}#{p["id"]}', net=net, kind='drop', pad=p['id'], widths=[0.4, 0.2]) for p in ps]
             else:
                 items.append(dict(id=net, net=net, kind='tree', pads=[p['id'] for p in ps], widths=[0.2], thin=[0.2], flat=False))
         far = [(70, -59), (71, -59), (71, -58)]  # no tracks inside
-        return dict(W=W, D=D, STEP=0.25, GAP=0.21, EDGE=EDGE + 0.02, VIA=RING, pads=pads, fixed=fixed, zones={'GND': area, 'P24': area}, inner=far, items=items)  # fmt: skip
+        return dict(W=W, D=D, STEP=0.25, GAP=0.21, EDGE=EDGE + 0.02, VIA=RING, pads=pads, fixed=fixed, zones={n: area for n in s.shared[1::-1]}, inner=far, items=items)  # fmt: skip
 
     def key(s):
         return s.u.key() + str(abs(hash_of((s.places, [r.bounds for r in s.rails], sorted(s.field.items()), s.type['x'], s.type['y'], s.type['shape']))))
@@ -102,7 +105,7 @@ class Panel:
         s.lines = [(n, name[t[0]], ('s', *t[1:])) for n, ts in kept['tracks'].items() for t in ts if t[0] != 'via']
         s.vias = [(n, t[1], t[2]) for n, ts in kept['tracks'].items() for t in ts if t[0] == 'via']
         s.fill = []
-        for q, net in ((1, 'GND'), (2, 'P24')):
+        for q, net in ((1, 'GND'), (2, s.shared[0])):
             away = [G.Point(x, y).buffer(RING / 2 + 0.2, 4) for n, x, y in s.vias if n != net]
             a = s.wire_rails().difference(join(away)).buffer(-0.1, 2).buffer(0.1, 2)
             s.fill += [(net, q, g) for g in r1.pieces(a) if g.area > 2]
@@ -123,6 +126,7 @@ class Panel:
         out = []
         for k in range(len(s.places)):
             out += [s.spot(k, *p) for p in s.u.bites()]
+            out += [s.spot(k, *p) for p in s.u.bites(s.u.cut)] if s.places[k][3] in s.u.short else []
             out += [s.spot(k, s.u.w, s.tail + PITCH * i) for i in (-1, 0, 1)]
         return out
 
@@ -186,10 +190,10 @@ class Panel:
         for k, (x, y, turn, variant) in enumerate(s.places):
             for name, net, q, sh in s.u.pads():
                 sh = s.shape(k, sh)
-                if name[0] == 'X':
-                    cu[0].flash(('R', 2 * sh[3], 2 * sh[4]), *sh[1:3])
+                if name[0] in 'XZ':  # only copper
+                    cu[q].flash(('R', 2 * sh[3], 2 * sh[4]), *sh[1:3])
                 else:
-                    pad(sh, q, q == 0)
+                    pad(sh, q, q == 0 and name[0] != 'W')
             for net, q, sh in s.u.lines:
                 sh = s.shape(k, sh)
                 cu[q].line(*sh[1:5], 2 * sh[5])
@@ -236,7 +240,7 @@ class Panel:
         nets = [(net, n, '1' if n[0] == 'P' else n[-1], *sh[1:3], 'top') for n, net, sh in s.pads() if net]
         for k in range(len(s.places)):
             for name, net, q, sh in s.u.pads():
-                if net and name[0] != 'X':
+                if net and name[0] not in 'XZ':
                     ref, pin = name.split('.')
                     nets.append((s.net(k, net), f'{ref}-{k + 1}', pin, *s.shape(k, sh)[1:3], 'top' if q == 0 else 'bottom'))
         table(out / 'netlist.csv', ['net', 'part', 'pin', 'x_mm', 'y_mm', 'side'], sorted([a, b.split('.')[0], c, f'{x:g}', f'{y:g}', z] for a, b, c, x, y, z in nets))  # fmt: skip
@@ -278,7 +282,7 @@ class Panel:
         for r, at in s.holes().items():
             for x, y in at:
                 d.ellipse([*P(x - r / 2, y + r / 2), *P(x + r / 2, y - r / 2)], fill=(246, 246, 244))
-        tone = {'R': (28, 28, 30), 'C': (176, 142, 100), 'H': (220, 90, 80), 'U': (36, 36, 40), 'T': (40, 40, 44), 'D': (44, 44, 48), 'L': (70, 70, 74), 'J': (214, 216, 220)}  # fmt: skip
+        tone = {'R': (28, 28, 30), 'C': (176, 142, 100), 'H': (220, 90, 80), 'U': (36, 36, 40), 'T': (40, 40, 44), 'Q': (40, 40, 44), 'F': (214, 216, 220), 'D': (44, 44, 48), 'L': (70, 70, 74), 'J': (214, 216, 220)}  # fmt: skip
         kit = __import__('kit')
         for _, p, x, y, turn, _ in s.parts():
             bx, by = kit.LAND[p['shape']][1]

@@ -265,11 +265,9 @@ def cell_wires(c, axes):
 def cable_work(T):
     h = hours()
     step = [r for r in T['drives'] if '.' in r['drive']]
-    long_, short = [r for r in step if f(r['cable_m']) >= 10], [r for r in step if f(r['cable_m']) < 10]
     pull = [r for r in T['cables']]
     return [
-        dict(work='make motor cables of 10 m', pieces=len(long_), minutes_each=h['long_cable_min'], hours=round(len(long_) * h['long_cable_min'] / 60, 1), who='assembler', finding='F166'),  # fmt: skip
-        dict(work='plugs of the drive on bought motor cables', pieces=len(short), minutes_each=h['drive_end_min'], hours=round(len(short) * h['drive_end_min'] / 60, 1), who='assembler', finding='F166'),  # fmt: skip
+        dict(work='make motor cables', pieces=len(step), minutes_each=h['motor_cable_min'], hours=round(len(step) * h['motor_cable_min'] / 60, 1), who='assembler', finding='F166'),  # fmt: skip
         dict(work='pull all cables from the cabinets to the machines', pieces=len(pull), minutes_each=h['pull_cable_min'], hours=round(2 * len(pull) * h['pull_cable_min'] / 60, 1), who='two assemblers', finding='F167'),  # fmt: skip
     ]
 
@@ -430,7 +428,7 @@ def before(P, B, T, G, R, info, held=()):
         put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, cell_wires(c, ax), [c + ' build'] + ['Cabinet cells'] * there('Electrical/Cells/layout.csv'), lambda r, c=c: r['group'] == 'wiring of the cells' and r['who'] in (c + ' cell', 'all four cells'), book='./Electrical/cells.csv')  # fmt: skip
         put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'] + ['Guard', 'Cabinet power'] * (c == 'Motors') + ['Pallets', 'Spindle'] * (c == 'Mill'), proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
         if c == 'Motors':
-            put('First fans', f'Motor cell makes the {say(sum(fans.values()))} fans of the cells cabinet and of its own cabinet before all other motors. Until they run, the cell works two hours at a time at most and then cools down with its power off: in a room of 22 °C the cells cabinet would pass 45 °C after about two hours and a half, by calculation', 'assembler', 1, max(2, motor_hours(fans)[0]), [c + ' proof', 'Printed motor parts'], days=sum(fans.values()) * per * 7 / h['days_a_week'] * h['cells_rest'], proof='a thermometer in each of the two cabinets stays below 45 °C for a day', book='Motors/inputs/cabinet_air.csv')  # fmt: skip
+            put('First fans', f'Motor cell makes the {say(sum(fans.values()))} fans of the cells cabinet and of its own cabinet before all other motors. Until they run, the cell works one hour at a time at most and then cools down with its power off: in a room of 22 °C the cells cabinet would reach 39 °C, where the program stops, after about 70 minutes, by calculation. The program sees this cabinet only when the gauge cell is wired. Until then hang a thermometer in it and press "I looked" each day', 'assembler', 1, max(2, motor_hours(fans)[0]), [c + ' proof', 'Printed motor parts'], days=sum(fans.values()) * per * 7 / h['days_a_week'] * h['cells_rest'], proof='a thermometer in each of the two cabinets stays below 38 °C for a day', book='Motors/inputs/cabinet_air.csv')  # fmt: skip
         prev['cell'] = c + ' build'
     out_ = sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')
     put('Turned parts', f'Turn the {out_} parts of the line that the lathe cell cannot make, on the bench lathe', 'machinist', 1, out_ * h['turn_min'] / 60, [last_part], lambda r: r['group'] == 'material', proof='every fit measured as drawn', book='Lathe/data/turned.csv')  # fmt: skip
@@ -445,8 +443,8 @@ def before(P, B, T, G, R, info, held=()):
     boards = [r for r in R if r['group'] == 'own boards' and r['how'] == 'board']
     n = sum(r['quantity'] for r in boards)
     put('Boards', f'Test {say(n)} own boards and sensors, build the bench N22', 'electrician', 1, n * h['board_min'] / 60 + h['bench_n22_h'], [], lambda r: r['group'] in ('own boards', 'bench N22'), proof='findings F123 to F135. D4 has run 100 hours beside a bought drive', book='../electronics/README.md')  # fmt: skip
-    for r in cable_work(T)[:2]:
-        put('Cables 10 m' if 'make' in r['work'] else 'Drive plugs', f"{r['work'][0].upper()}{r['work'][1:]}: {r['pieces']} pieces", 'assembler', 1, r['hours'], [], lambda q: q['item'].startswith('CS-') or 'plug' in q['item'], proof='every core rings through, 500 V against the shield', book='./Electrical/cables.csv')  # fmt: skip
+    for r in cable_work(T)[:1]:
+        put('Motor cables', f"{r['work'][0].upper()}{r['work'][1:]}: {r['pieces']} pieces", 'assembler', 1, r['hours'], [], lambda q: q['item'].startswith('CS-') or 'plug' in q['item'], proof='every core rings through, 500 V against the shield', book='./Electrical/cables.csv')  # fmt: skip
     for r in sorted(cabinet_work(T), key=lambda r: r['cabinet'] != 'cells'):  # the cells need theirs first
         own = r['cabinet'] == 'cells'
         # the cabinet of the cells starts with the motor cell. The devices of the others go in when their trials have passed

@@ -19,7 +19,7 @@ FRESH, KEEP, MARK = 247, 0x5253, 0x5231  # address without a setup, order to kee
 
 
 def words(rail, nr):
-    for f in (HERE / 'setup.csv', HERE.parents[1] / 'design/Modules/N21/setup.csv'):
+    for f in (HERE / 'setup.csv', HERE.parents[1] / 'design/Modules/N21/setup.csv', HERE.parents[1] / 'design/Electrical/cabinet_board.csv'):
         for r in csv.DictReader(open(f, encoding='utf-8')):
             if (r['rail'], r['board']) == (rail, str(nr)):
                 return [int(w, 16) for w in r['words'].split()]

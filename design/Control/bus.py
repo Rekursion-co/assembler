@@ -137,6 +137,10 @@ class Bus:
             s.mod[r['machine'], u, r['slot']] = q
             s.by[r['machine']].append(q)
             s.row[int(r['line'])].append(q)
+        for a in (a for c in cfg['machines'].values() for a in c['axes'].values() if chain):
+            for d in a['drives']:
+                if d in chain.d:
+                    chain.d[d].round = a['unit'] == 'degree'
         for a in (
             a
             for c in cfg['machines'].values()

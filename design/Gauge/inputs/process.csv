@@ -45,7 +45,7 @@ teeth,4,pieces,"edges of the bought cone cutter. A chip of 0.033 mm for each edg
 feed_alu,20,mm/s,along the edge
 feed_steel,8,mm/s,along the edge
 feed_hole,3.5,mm/s,"straight into a hole over the cone, about 2 s for the usual 7 mm. Assumption"
-rpm_alu,9000,1/min,"own motor M36, 160 m/min at the edge"
+rpm_alu,6500,1/min,"own motor M36 on 24 V, 115 m/min at the edge. It can do 7,300, or 6,900 with 22.8 V"
 rpm_steel,4500,1/min,"80 m/min for carbide in plain steel"
 press_alu,1500,N/mm2,"cutting pressure of 6082 for very thin chips, twice the usual value"
 press_steel,4200,N/mm2,"the same for plain steel"

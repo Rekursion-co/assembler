@@ -34,7 +34,10 @@ def turns():
     return out
 
 
-with_switch = {r['axis'] for r in csv.DictReader(open(H / 'Electrical/home_switches.csv', encoding='utf-8-sig'))}
+_rows = [*csv.DictReader(open(H / 'Electrical/home_switches.csv', encoding='utf-8-sig'))]
+with_switch = {r['axis'] for r in _rows}
+LEVER, PLUNGER, INDUCTIVE = 'SS-01GL micro switch', 'SS-01 micro switch', 'PR08-2DP'  # as they are named in the lists to buy
+PIN = {r['axis'] for r in _rows if r.get('switch') == PLUNGER}  # less than 1 mm to the switch: a lever goes off too late there
 FAST = {n: v for n, v in turns().items() if v > SWITCH_PER_MIN and n in with_switch}
 HALF = {}  # axis -> its flags, half a disc each
 for _r in csv.DictReader(open(H.parent / 'electronics/I1/holders/flags.csv', encoding='utf-8-sig')):
@@ -59,7 +62,7 @@ def near(n):
     q = HALF[n][0]
     return (
         f"our own inductive switch I1 on bracket {q['head']} of electronics/I1/holders/holders.pdf, without contact: this axis turns too fast for a lever switch. Its flag is half a disc of aluminium {PLACE[n]}, "
-        f"piece home_flag in Units/units.pdf, {q['gap_mm']} mm in front of the board. Turn the axis 1.5 degrees from its home mark, turn the flag until the lamp of the switch changes, tighten"
+        f"piece home_flag in Units/units.pdf, {q['gap_mm']} mm in front of the board. Turn the axis 1.5 degrees from its home mark, turn the flag the way that the axis goes home until the lamp of the switch comes on, tighten"
     )
 
 
@@ -203,8 +206,8 @@ def half_disc(plt, Circle, Rectangle, Wedge):
     a.annotate('the wires leave away from the shaft', (x, y - 14.75 * k), (x - 40, y - 96), fontsize=9, arrowprops=dict(arrowstyle='->', lw=0.8))
     for i, t in enumerate((
         'The switch looks along the shaft at the flat face of the flag. It is on for one half of a turn and off for the other, as the program of the control expects it.',
-        'Setting: bring the axis to its home mark, turn it by 1.5 degrees to the side of home_switches.csv, turn the flag on its shaft until the lamp of the switch changes, tighten.',
-        'Turn the axis by hand over the place ten times. The lamp has to change within half a degree each time: beyond that the program says that the axis has lost steps.',
+        'Setting: bring the axis to its home mark, turn it by 1.5 degrees to the side of home_switches.csv, turn the flag on its shaft the way that the axis goes home until the lamp of the switch comes on, tighten.',
+        'Turn the axis by hand over the place ten times, always towards home. The lamp has to come on within half a degree each time: beyond that the program says that the axis has lost steps. It goes off some degrees later, that does not count.',
         'Aluminium is right for this switch. A bought switch for iron would see it only from much nearer.',
     )):
         a.text(20, 66 - 8 * i, t, fontsize=9)

@@ -73,7 +73,7 @@ def volts(w):
         return 'earth'
     if '410 V' in w['use']:
         return '410 V DC'
-    if w['mm2'] in ('Cat 6', 'USB') or 'RS485' in w['use'] or 'encoder' in w['use']:
+    if w['mm2'] in ('Cat 6', 'USB') or re.search('RS485|encoder|thermometer (in|of)', w['use']):
         return 'signal'
     if w['use'].startswith('motor cable'):
         return 'motor'
@@ -148,6 +148,8 @@ def tip(w, s, at, pair):
         return 'crimp contact of the plug' + (', two wires' if q == cabinets_two() else '')
     if q == 'cable':
         return 'as the cable comes' if 'plug' in t or t in ('CN2', 'U V W PE', 'A+ A- B+ B-') else 'ferrule 0.5 mm2' if w['colour'] == 'brake wire' and at else 'see its machine'  # fmt: skip
+    if w[s + '_device'].endswith(' thermometer'):
+        return 'soldered to the thermistor, in a sleeve'
     if w[s + '_device'].startswith(('motor ', 'home ', 'rail ', 'line ', 'cells cabinet')):
         return 'see its machine' if not w[s + '_device'].startswith('home') else 'soldered or crimped at the switch'
     if q == cabinets_two():
@@ -191,6 +193,8 @@ def cable_names(T, W):
             c = next((x for x in goes[b] if '230 V' in x['carries']), None)
         elif m := re.search(r', fans of (D\d)$', use):
             c = next(iter(goes[f'{m[1]} fan 1']), None)
+        elif m := re.search(r', thermometer (?:in|of) (?:the )?(\w+)', use):
+            c = next(iter(goes[f'{m[1]} thermometer']), None)
         elif m := re.match(r'cable (W[^,]*), ', use):
             by[w['wire']] = m[1]
             continue
@@ -234,7 +238,7 @@ def bus(P, T):
             line[a['line']].append(a['rail'])
     out = []
     for n, R in line.items():
-        start = ('A2 in the power cabinet', 'A, B') if n == first_free(T) else (f'A3 port {n} in the power cabinet', f'{n}A, {n}B')  # fmt: skip
+        start = ('A4 in the power cabinet', 'J2: 4, 5') if n == first_free(T) else (f'A3 port {n} in the power cabinet', f'{n}A, {n}B')  # fmt: skip
         for i, r in enumerate(R):
             q = place[r]
             if i:
@@ -562,7 +566,7 @@ GROUPS = {
         ('230 V: supplies, D1 and D2, oven, sockets', r'^supply 230 V|cable 3 x 1\.5|^earth$'),
         ('Supply of 48 V for the heaters', r'48 V for the heaters|[Hh]eat'),
         ('Zero of 24 V', r'^zero |bar to the comb'),
-        ('RS485 lines and network', r'RS485|network'),
+        ('RS485 lines, network, thermometers', r'RS485|network|thermometer'),
         ('24 V: fuse blocks and feeds of the rails', r' logic| switched'),
         ('24 V: brakes and own drives of D1 and D2', r'brakes|own drives'),
         ('24 V and 12 V inside the cabinet, fans', r''),
@@ -784,6 +788,9 @@ def plate_sheet(book, T, c):
         if r['kind'] in STRIPS:
             strips.setdefault((r['device'].rpartition(':')[0], y, h, r['kind']), []).append(r)
             continue
+        if r['kind'] == 'thermometer':
+            q.ring(X + (x + w / 2) * k, Y + (y + h / 2) * k, w / 2 * k)
+            q.text(X + (x + w + 4) * k, Y + (y + h / 2) * k - 0.7, 'thermometer', 4)
         if r['on'] == 'plate':
             tall = w * k < 13
             q.text(X + (x + w / 2) * k + (0.7 if tall else 0), Y + (y + h / 2) * k - (0 if tall else 0.7), r['device'], 4.6 if min(w, h) > 30 else 4, mid=True, turn=tall, room=(h if tall else w) * k - 0.6)  # fmt: skip

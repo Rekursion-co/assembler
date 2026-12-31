@@ -407,8 +407,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 177,Coolant tank,cut,box,4722,639,1440.5,5398,643,1451,0,0
 178,Coolant pump,add,box,5435.5,715,1399,5466,755,1466.5,0,0
 178,Coolant pump,add,box,5466,715,1437.6,5475.5,755,1466.5,0,0
-178,Coolant pump,add,box,5466,717,1401,5496,753,1437,0,0
-178,Coolant pump,add,box,5496,718,1402,5503,752,1436,0,0
+178,Coolant pump,add,box,5466,717,1401,5496.45,753,1437,0,0
+178,Coolant pump,add,box,5496.45,718,1402,5503.45,752,1436,0,0
 178,Coolant pump,add,rod,5439,751.5,1466.5,5439,751.5,1470,2.75,0
 178,Coolant pump,add,rod,5472,751.5,1466.5,5472,751.5,1470,2.75,0
 178,Coolant pump,add,rod,5439,718.5,1466.5,5439,718.5,1470,2.75,0
@@ -439,8 +439,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 185,Filter stud 2,add,rod,5866.5,725,1384,5866.5,725,1402,3,0
 186,Filter nut 2,add,rod,5866.5,725,1394,5866.5,725,1400,6,3
 187,Radiator,add,box,5600,690,1390,5720,718,1510,0,0
-188,Radiator fan,add,box,5642,744,1432,5678,774,1468,0,0
-188,Radiator fan,add,box,5643,774,1433,5677,781,1467,0,0
+188,Radiator fan,add,box,5642,744,1432,5678,774.45,1468,0,0
+188,Radiator fan,add,box,5643,774.45,1433,5677,781.45,1467,0,0
 188,Radiator fan,add,rod,5660,720,1450,5660,744,1450,2.5,0
 189,Cabinet,add,box,4440.5,60,1400,4442,760,1800,0,0
 189,Cabinet,add,box,4332.5,60,1400,4440.5,61.5,1800,0,0
@@ -866,8 +866,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 293,Cabinet strip 2,add,box,4434.5,640,1440,4440.5,655,1760,0,0
 294,Coolant pump 2,add,box,5435.5,671,1399,5466,711,1466.5,0,0
 294,Coolant pump 2,add,box,5466,671,1437.6,5475.5,711,1466.5,0,0
-294,Coolant pump 2,add,box,5466,673,1401,5496,709,1437,0,0
-294,Coolant pump 2,add,box,5496,674,1402,5503,708,1436,0,0
+294,Coolant pump 2,add,box,5466,673,1401,5496.45,709,1437,0,0
+294,Coolant pump 2,add,box,5496.45,674,1402,5503.45,708,1436,0,0
 294,Coolant pump 2,add,rod,5439,707.5,1466.5,5439,707.5,1470,2.75,0
 294,Coolant pump 2,add,rod,5472,707.5,1466.5,5472,707.5,1470,2.75,0
 294,Coolant pump 2,add,rod,5439,674.5,1466.5,5439,674.5,1470,2.75,0
@@ -882,8 +882,8 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 295,Suction hose 2,add,rod,5380.5,693,1400,5380.5,693,1459.9,4.5,0
 296,Tool coolant pump,add,box,4654,715,1399,4684.5,755,1466.5,0,0
 296,Tool coolant pump,add,box,4644.5,715,1437.6,4654,755,1466.5,0,0
-296,Tool coolant pump,add,box,4624,717,1401,4654,753,1437,0,0
-296,Tool coolant pump,add,box,4617,718,1402,4624,752,1436,0,0
+296,Tool coolant pump,add,box,4623.55,717,1401,4654,753,1437,0,0
+296,Tool coolant pump,add,box,4616.55,718,1402,4623.55,752,1436,0,0
 296,Tool coolant pump,add,rod,4681,718.5,1466.5,4681,718.5,1470,2.75,0
 296,Tool coolant pump,add,rod,4648,718.5,1466.5,4648,718.5,1470,2.75,0
 296,Tool coolant pump,add,rod,4681,751.5,1466.5,4681,751.5,1470,2.75,0
