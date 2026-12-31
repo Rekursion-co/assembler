@@ -23,6 +23,17 @@ def table(path):
         return list(csv.DictReader(f))
 
 
+# sizes of our own motors from their drawings: src/ownmotors.py writes this table
+FRONT = {r['motor']: r for r in table('made/front.csv')}
+BOARD = 17.0, 7.0  # half width of the drive board on the back of an M36, and how deep it is with the air below it
+
+
+def corners(kind):
+    """The four threads in the front of one of our own motors, from its shaft."""
+    a = float(FRONT[kind]['half_pitch'])
+    return [(a, 0), (-a, 0), (0, a), (0, -a)] if 'axes' in FRONT[kind]['holes'] else [(u, w) for u in (-a, a) for w in (-a, a)]
+
+
 def write(path, rows, head=None):
     f = io.StringIO()
     w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
@@ -253,6 +264,28 @@ class Cell:
         r = self.prices[item]
         return self.add(name, group, shapes, 'buy', r['item'], cut, item, float(r['kg']) if kg is None else kg, note)
 
+    def motor(self, name, group, kind, axis, mid, face, out, shaft=None, item='', note=''):
+        """One of our own motors as it is drawn in Motors/made. mid: its shaft in the two other directions. face: where its front lies.
+        out: +1 or -1, the way its shaft points. shaft: mm that are left of it where the place is too short, 0 if it ends in a gearbox."""
+        r, k = FRONT[kind], 'xyz'.index(axis)
+        half, back, full = float(r['wide']) / 2, face - out * float(r['long']), float(r['shaft_out'])
+        shaft = full if shaft is None else shaft
+        assert shaft <= full, f'{name}: the shaft of an {kind} is {full:g} mm long'
+
+        def body(h, a, b):
+            lo, hi = [m - h for m in mid], [m + h for m in mid]
+            lo.insert(k, min(a, b))
+            hi.insert(k, max(a, b))
+            return box(*(v for q in zip(lo, hi) for v in q))
+
+        S = [body(half, back, face)]
+        if kind == 'M36':
+            S.append(body(BOARD[0], back - out * BOARD[1], back))
+        if shaft:
+            S.append(rod(axis, *mid, float(r['shaft']) / 2, *sorted((face, face + out * shaft))))
+        cut = f'its shaft cut to {shaft:g} mm' if 0 < shaft < full else ''
+        return self.buy(name, group, S, item or kind, note='. '.join(t for t in (cut, note) if t))
+
     def screw(self, size, long, at, way, parts, sink=0.0):
         """at: where the head sits before it is sunk. way: direction of the screw. parts: in the order that it meets them."""
         self.screws.append(
@@ -301,12 +334,37 @@ class Cell:
         self.hold(first, second, f'{len(pts)} blind rivets 3.2 x {long}')
         return n
 
-    def shroud(self, group, behind, fan, x, y, z, screws, high=60, how=None):
-        """Printed ring round the wheel of a fan M36F that blows along +y, with a bar across it that carries the motor. y: the face it lies on, x and z:
-        the middle of the wheel. screws: from there to each of its four screws M3. high: from there to its upper edge. how: None if they turn into
-        threads of the part behind it."""
+    def wheel(self, name, group, x, z, y, radial=False):
+        """Printed wheel of an M36F round the axis y, y: its lowest place, the side where the air comes in. Each blade is a row of bars that grow
+        into each other: what is drawn is what the printer gets.
+        Axial: seven twisted blades of 108 mm, for much air and little pressure. radial: six blades that lean back, between a disc and a ring,
+        for a hose and a filter. The sums stand in verify/src/models/fast.rs."""
+        S, bar = [rod('y', x, z, 17, y, y + 12, 2.5)], 1.2
+        if radial:
+            S = [rod('y', x, z, 54, y, y + 2, 26), rod('y', x, z, 54, y + 12, y + 14.5, 2.5), rod('y', x, z, 9, y + 4, y + 12, 2.5)]
+        for k in range(6 if radial else 7):
+            a = 2 * math.pi * k / (6 if radial else 7)
+            if radial:  # from a radius of 27 to 52.5, at every place 45 degrees behind the radius
+                for i in range(16):
+                    r = 27 + 1.7 * i
+                    t = a - math.log(r / 27)
+                    S.append(rod('y', x + r * math.cos(t), z + r * math.sin(t), bar, y + 1, y + 13))
+                continue
+            u, w = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+            for i in range(16):  # chord of 15 mm at 40 degrees on the hub, 26 mm at 22 degrees at the tip
+                f = i / 15 - 0.5
+                p = [(r, f * c * math.cos(math.radians(b)), f * c * math.sin(math.radians(b))) for r, c, b in ((15, 15, 40), (52.6, 26, 22))]
+                S.append(('rod', *(v for r, t, h in p for v in (x + u[0] * r + w[0] * t, y + 6 + h, z + u[1] * r + w[1] * t)), bar, 0))
+        how = 'the ring towards the filter, the blades lean back against the turn' if radial else 'the board of the motor says which way it turns'
+        return self.add(name, group, S, 'print', 'PETG', kg=0.058 if radial else 0.029, note=f'100 % filled, disc side down. Balance it on two edges. It goes on after the screws of the motor, {how}')  # fmt: skip
+
+    def shroud(self, group, behind, fan, x, y, z, screws, high=60, how=None, radial=False):
+        """Printed holder of a fan M36F in front of a radiator or a filter, with a bar across it that carries the motor, 26 mm from y. y: the face it
+        lies on, x and z: the middle of the wheel. screws: from there to each of its four screws M3. high: from there to its upper edge. how: None if
+        they turn into threads of the part behind it. radial: the air leaves the wheel at its rim, so two posts take the place of the ring."""
         ring = lambda r, a, b, inner=0: rod('y', x, z, r, y + a, y + b, inner)  # noqa: E731
-        q = self.add('Fan shroud', group, [box(x - 60, x + 60, y, y + 4, z - high, z + high), ring(58, 4, 24, 56), box(x - 58, x + 58, y + 20, y + 24, z - 5, z + 5), ring(18, 20, 24)], 'print', 'PETG', cut=[ring(56, -1, 19), ring(3.6, 18, 25)])  # fmt: skip
+        side = [box(x - 60, x - 55.5, y + 4, y + 26, z - 8, z + 8), box(x + 55.5, x + 60, y + 4, y + 26, z - 8, z + 8)] if radial else [ring(58, 4, 26, 56)]  # fmt: skip
+        q = self.add('Fan shroud', group, [box(x - 60, x + 60, y, y + 4, z - high, z + high), *side, box(x - 58, x + 58, y + 22, y + 26, z - 5, z + 5), ring(18, 22, 26)], 'print', 'PETG', cut=[ring(24 if radial else 56, -1, 21 if not radial else 5), ring(3.6, 20, 27)])  # fmt: skip
         for u, w in screws:
             if how:
                 self.names[q]['cut'].append(rod('y', x + u, z + w, 1.7, y - 1, y + 5))
@@ -314,10 +372,9 @@ class Cell:
                 self.screw('M3', 10, (x + u, y + 4, z + w), (0, -1, 0), [q, behind])
         if how:
             self.hold(q, behind, how)
-        wheel = self.add(f'{fan} wheel', group, ring(54, 5, 17, 3), 'buy', 'PETG', kg=0.04, note='printed, part of the M36F. It goes on after the screws of the motor')  # fmt: skip
-        self.hold(wheel, fan, 'pushed on the shaft with retaining compound')
-        for u, w in ((14, 0), (-14, 0), (0, 14), (0, -14)):
-            self.screw('M3', 8, (x + u, y + 20, z + w), (0, 1, 0), [q, fan])
+        self.hold(self.wheel(f'{fan} wheel', group, x, z, y + (6 if radial else 7), radial), fan, 'pushed on the shaft with retaining compound')
+        for u, w in corners('M36'):
+            self.screw('M3', 8, (x + u, y + 22, z + w), (0, 1, 0), [q, fan])
         return q
 
     def sleeve(

@@ -37,7 +37,7 @@ hatch with lock,171.9,1.6,similar,"The hatch swings, so it needs the radius actu
 M60S,46.8,0.96,made,"own motor for the spindle, material only"
 M60F,50.5,0.97,made,"own motor for fans, material only"
 M36P,25.7,0.16,made,"own motor with a bought pump head, material only"
-M36F,20.3,0.12,made,"own motor with a printed wheel, material only"
+M36F,19.4,0.13,made,"own motor M36, material only. Its printed wheel is a part of its own"
 spindle shaft,380,0.75,guess,"hardened and ground to a drawing with its cone, with the gripper for the pull stud. Quote needed"
 bearing 7007 hybrid,130.7,0.14,similar,"SKDIN, designation 7007 ACDGA/HCP4A, hybrid P4, 25 degree, US$130.72 for one. 15 degree type 7007 CD/HCP4A US$179.01. Trader page: ask for proof of the maker. https://www.skdin.com/products/productid-7007%20ACDGA/HCP4A seen 28 December 2026"
 bearing 7003 hybrid,84.68,0.03,similar,"SKDIN, designation 7003 ACE/HCP4A, hybrid P4, 25 degree, US$84.68 for one. ABEC-5 hybrid (one grade lower) US$49.99 at vxb.com. https://www.skdin.com/products/productid-7003%20ACE/HCP4A seen 28 December 2026"

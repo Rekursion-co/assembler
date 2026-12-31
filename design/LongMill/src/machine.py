@@ -172,13 +172,13 @@ def bed(c):
         # a lip lies on the beam: beside the coupling there is no room for screws in the upper half
         d = c.add(f'Y drive block {name}', g, [at(0, 72, 980, 1062, 126, 210), at(-29, 14, 980, 1062, 206, 218)], 'mill', AL,
                   cut=[box(s - 26, s + 26, 988, 1031, 144, 196), at(40, 73, 988, 1031, 144, 196), rod('y', s, 170, 19.2, 979, 989), rod('y', s, 170, 17, 1030, 1038), rod('y', s, 170, 20, 1037, 1063),
-                       *(rod('y', x, z, 4.75, 988, 1031) for x, z in corners), *(rod('y', x, z, 3.25, 1030, 1063) for x, z in corners)])  # fmt: skip
+                       *(rod('y', x, z, 4.75, 987, 1031) for x, z in corners), *(rod('y', x, z, 3.25, 1030, 1063) for x, z in corners)])  # fmt: skip
         for y in (990, 1054):
             c.screw('M6', 45, (face + out * 72, y, 134), (-out, 0, 0), [d, b], sink=36)
             c.screw('M6', 16, (face - out * 16, y, 218), (0, 0, -1), [d, b], sink=5)
-        m = c.buy(f'Y motor {name}', g, [box(s - 28.2, s + 28.2, 905, 980, 141.8, 198.2), rod('y', s, 170, 4, 980, 998)], 'M57')  # fmt: skip
+        m = c.motor(f'Y motor {name}', g, 'M57', 'y', (s, 170), 980, 1)
         for x, z in corners:
-            c.screw('M5', 16, (x, 988, z), (0, -1, 0), [d, m])
+            c.screw('M5', 12, (x, 987, z), (0, -1, 0), [d, m])
         q = c.buy(f'Y coupling {name}', g, rod('y', s, 170, 15, 990, 1026, 7.55), 'coupling 8 to 15')
         c.hold(q, m, 'clamped on the shaft')
         w = c.buy(f'Y screw {name}', g, [rod('y', s, 170, 7.5, 1006, 1030.5), rod('y', s, 170, 8.5, 1030.5, 1061), rod('y', s, 170, 12.5, 1061, 3966), rod('y', s, 170, 7.5, 3966, 3980)], 'ball screw 2525 3 m', note=kit.ENDS)  # fmt: skip

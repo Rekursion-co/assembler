@@ -103,12 +103,12 @@ Stop nut,Stop foot,"thread M3, locks the stop screw on it. Flat spanner 5.5, at 
 Spring shim,Stop nut,"lies on it, the lift spring keeps it down"
 Spring shim 2,Spring shim,"lies on it, the lift spring keeps it down"
 Spring seat,Spring shim 2,"lies on it, the lift spring keeps it down"
-Lift spring,Spring seat,"stands on it, in the bore of the holder, 22.5 long instead of 38.1: 4.7 N"
+Lift spring,Spring seat,"stands on it, in the bore of the holder, 21.9 long instead of 38.1: 4.8 N"
 Stop screw,Stop foot,"thread M3, locked by the stop nut"
 Stop cover,Cutter holder,pressed in by hand until it is flush
 Cutter collet,Cutter motor,clamped on the shaft from one side
 Cutter,Cutter collet,clamped from one side
-Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out, then a drop of thread lock of low strength"
+Ring holder,Cutter holder,"thread M32 x 1, sets how far the cone stands out, then a drop of thread lock of low strength"
 Ring,Ring holder,pressed in
 Brush collet,Brush motor,clamped on the shaft from one side
 Brush,Brush collet,its shank clamped from one side

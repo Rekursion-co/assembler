@@ -163,12 +163,7 @@ def x_axis(c, beam):
     for u in (2572, 2592):
         for d in (-20, 20):
             c.screw('M5', 25, (end - 18, u, z + d), (1, 0, 0), [b, beam], sink=0)
-    mo = c.buy(
-        'X motor',
-        g,
-        [box(e - 107, e - 32, y - 28.2, y + 28.2, z - 28.2, z + 28.2), rod('x', y, z, 4, e - 32, e - 14)],
-        'M57',
-    )
+    mo = c.motor('X motor', g, 'M57', 'x', (y, z), e - 32, 1)
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
             c.screw('M5', 10, (e - 24, y + a, z + d), (-1, 0, 0), [k, mo], sink=5)
@@ -179,7 +174,7 @@ def x_axis(c, beam):
         'X screw',
         g,
         [
-            rod('x', y, z, 5, e - 12, e + 0.5),
+            rod('x', y, z, 5, e - 10.5, e + 0.5),
             rod('x', y, z, 6, e + 0.5, e + 20.5),
             rod('x', y, z, 8, e + 20.5, f + 3),
             rod('x', y, z, 6, f + 3, f + 13),
@@ -223,7 +218,8 @@ def x_axis(c, beam):
         box(XS - 50, XS + 50, f1, 2600, 770, 785),
         'mill',
         AL,
-        cut=[rod('z', XS, 2550, 11.1, 769, 786)],
+        cut=[rod('z', XS, 2550, 11.1, 769, 786), box(XS - 21.4, XS + 21.4, 2528.6, 2571.4, 782, 786)],
+        note='the motor stands 3 mm deep in it, so that its shaft reaches through the pulley',
     )
     for a in (-36, 36):
         c.screw('M5', 50, (XS + a, f0, 777.5), (0, 1, 0), [car, top], sink=5)
@@ -348,12 +344,10 @@ def z_axis(c, car, top):
     for a in (-16, 16):
         c.screw('M4', 16, (XS + a, y, nz + 28), (0, 0, -1), [n, h], sink=0)
     c.hold(n, sc, 'runs on it')
-    mo = c.buy(
-        'Z motor', m, [box(XS - 21.2, XS + 21.2, 2528.8, 2571.2, 785, 866), rod('z', XS, 2550, 2.5, 758, 785)], 'M42B'
-    )
+    mo = c.motor('Z motor', m, 'M42B', 'z', (XS, 2550), 782, -1)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
-            c.screw('M3', 20, (XS + a, 2550 + d, 770), (0, 0, 1), [top, mo], sink=0)
+            c.screw('M3', 16, (XS + a, 2550 + d, 770), (0, 0, 1), [top, mo], sink=0)
     for yy, h_ in ((y, sc), (2550, mo)):
         q = c.buy('Z pulley', m, rod('z', XS, yy, 12, 757, 768, 5 if yy == y else 2.5), 'pulley GT3 24')
         c.hold(q, h_, 'clamped')
@@ -518,9 +512,7 @@ def y_axis(c, bed):
             c.screw('M5', 20, (XP + a, 2236, z + d), (0, 1, 0), [k, b], sink=0)
     for a in (-40, 40):
         c.screw('M5', 16, (XP + a, 2281, 129), (0, 0, -1), [b, 'Y drive seat'], sink=3)
-    mo = c.buy(
-        'Y motor', g, [box(XP - 28.2, XP + 28.2, 2161, 2236, z - 28.2, z + 28.2), rod('y', XP, z, 4, 2236, 2254)], 'M57'
-    )
+    mo = c.motor('Y motor', g, 'M57', 'y', (XP, z), 2236, 1)
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
             c.screw('M5', 10, (XP + a, 2244, z + d), (0, -1, 0), [k, mo], sink=5)
@@ -530,7 +522,7 @@ def y_axis(c, bed):
         'Y screw',
         g,
         [
-            rod('y', XP, z, 5, 2256, 2268.5),
+            rod('y', XP, z, 5, 2257.5, 2268.5),
             rod('y', XP, z, 6, 2268.5, 2288.5),
             rod('y', XP, z, 8, 2288.5, 2676),
             rod('y', XP, z, 6, 2676, 2686),
@@ -626,12 +618,7 @@ def y_axis(c, bed):
         g1 = c.buy('Clamp worm wheel', m, rod('y', XP + s_ * 218, CZ, 16, YT - 60, YT - 50, 10), 'worm set 30:1')
         c.names[bar]['cut'].append(f(200, 240, -62, -48, 259, 270))
         c.hold(g1, sh, 'key 5 x 5 x 10 DIN 6885 and retaining compound')
-        mo = c.buy(
-            'Clamp motor',
-            m,
-            [f(140, 191.2, -76.2, -33.8, 209, 251.4), rod('x', YT - 55, 230.2, 2.5, XP + s_ * 191.2, XP + s_ * 214)],
-            'M42',
-        )
+        mo = c.motor('Clamp motor', m, 'M42', 'x', (YT - 55, 230.2), XP + s_ * 191.2, s_)
         k = c.add(
             'Clamp motor plate',
             m,
@@ -680,12 +667,7 @@ def y_axis(c, bed):
             'pushed on it, 0.1 mm of play between table and bridge',
             'POM-C',
         )
-    mo = c.buy(
-        'Arm motor',
-        m,
-        [box(px - 92, px - 40.8, py - 50.4, py - 8, 205.5, 247.9), rod('x', py - 29.2, 226.7, 2.5, px - 40.8, px - 8)],
-        'M42',
-    )
+    mo = c.motor('Arm motor', m, 'M42', 'x', (py - 29.2, 226.7), px - 40.8, 1)
     k = c.add(
         'Arm motor plate',
         m,
@@ -700,10 +682,11 @@ def y_axis(c, bed):
     )
     for d in (-15.5, 15.5):
         for u in (-15.5, 15.5):
-            c.screw('M3', 12, (px - 34, py - 29.2 + d, 226.7 + u), (-1, 0, 0), [k, mo], sink=0)
+            c.screw('M3', 10, (px - 34, py - 29.2 + d, 226.7 + u), (-1, 0, 0), [k, mo], sink=0)
     for d in (-56.5, -1):  # beside the motor
         c.screw('M4', 30, (px - 41, py + d, 180), (0, 0, 1), [t, k], sink=5)
-    wo = c.buy('Arm worm', m, rod('x', py - 29.2, 226.7, 6.5, px - 24, px + 20, 2.5), 'worm of the set')
+    # it stands 8 mm out of the middle, so that 15 mm of the shaft are in it
+    wo = c.buy('Arm worm', m, rod('x', py - 29.2, 226.7, 6.5, px - 32, px + 12, 2.5), 'worm of the set')
     c.hold(wo, mo, 'pinned on the shaft')
     arm = c.add('Arm', 'Arm', [box(px - 13, px + 13, py - 133, py + 19, 264, 274), rod('z', px, py - SWING, 5, 274, TOP + 5)], 'mill', ST,
                 cut=[rod('z', px, py, 8, 263, 275), box(px - 0.75, px + 0.75, py + 6, py + 20, 263, 275)], note='the pin is pressed in and hard')  # fmt: skip
@@ -796,7 +779,7 @@ def magazine(c):
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M4', 20, (x + a * 0.99, y + d * 0.99, 600), (0, 0, 1), [arm, gear], sink=0)
-    mo = c.buy('Disc motor', 'base', box(x - 21.2, x + 21.2, y - 21.2, y + 21.2, 660, 711.2), 'M42')
+    mo = c.motor('Disc motor', 'base', 'M42', 'z', (x, y), 660, -1, shaft=0)
     c.hold(mo, gear, 'four M3 of the set')
     hub = c.add('Disc hub', 'Disc', rod('z', x, y, 17, 486, 598, 4), 'turn', AL)
     c.hold(hub, gear, 'on its shaft of 8 mm, bore H7/h6, two set screws press on it')
@@ -925,7 +908,7 @@ def store(c, bed, beam):
         c.hold(po_, po, 'welded')
         c.screw('M5', 30, (XP + s * 317, 2770, 670), (0, 0, -1), [mb, po_], sink=0)
         c.screw('M5', 30, (XP + s * 332, 2782, 670), (0, 0, -1), [mb, po_], sink=0)
-        sw = c.buy('Lift screw', g, [rod('z', XP + s * 286, yy, 6, 24, 654), rod('z', XP + s * 286, yy, 5, 654, 674), rod('z', XP + s * 286, yy, 4, 674, 686)], 'ball screw 1204', kg=0.55, note=kit.ENDS)  # fmt: skip
+        sw = c.buy('Lift screw', g, [rod('z', XP + s * 286, yy, 6, 24, 654), rod('z', XP + s * 286, yy, 5, 654, 674), rod('z', XP + s * 286, yy, 4, 674, 683.5)], 'ball screw 1204', kg=0.55, note=kit.ENDS)  # fmt: skip
         p = c.buy('Lift bearing', g, rod('z', XP + s * 286, yy, 13, 654, 670, 5), 'bearing 7000 pair')
         c.hold(p, mb, 'pressed in')
         c.hold(sw, p, 'between its shoulder and the nut')
@@ -934,22 +917,14 @@ def store(c, bed, beam):
         c.hold(n, sw, 'runs on it')
         # feet outside of the walls, and holes through the floor in line with the screws of the motor: for the key
         holes = [rod('z', XP + s * 286 + a, yy + d, 2.25, 669, 675) for a in (-15.5, 15.5) for d in (-15.5, 15.5)]
-        lan = c.add('Lift motor stand', g, [f(266, 306, yy - 29, yy + 38, 670, 674), f(306, 320, yy, yy + 38, 670, 674), f(266, 306, yy - 29, yy - 24, 674, 696), f(266, 306, yy + 24, yy + 29, 674, 696), f(266, 306, yy - 29, yy + 29, 696, 702)],
-                    'mill', AL, cut=[rod('z', XP + s * 286, yy, 11.2, 669, 703), *holes])  # fmt: skip
+        lan = c.add('Lift motor stand', g, [f(266, 306, yy - 29, yy + 38, 670, 674), f(306, 320, yy, yy + 38, 670, 674), f(266, 306, yy - 29, yy - 24, 674, 702.5), f(266, 306, yy + 24, yy + 29, 674, 702.5), f(266, 306, yy - 29, yy + 29, 702.5, 708.5)],
+                    'mill', AL, cut=[rod('z', XP + s * 286, yy, 11.2, 669, 711), *holes])  # fmt: skip
         for a, d in ((274, 33.5), (298, 33.5), (313, 12)):
             c.screw('M4', 12, (XP + s * a, yy + d, 674), (0, 0, -1), [lan, mb], sink=0)
-        mo = c.buy(
-            'Lift motor',
-            g,
-            [
-                box(XP + s * 286 - 21.2, XP + s * 286 + 21.2, yy - 21.2, yy + 21.2, 702, 783),
-                rod('z', XP + s * 286, yy, 2.5, 688, 702),
-            ],
-            'M42B',
-        )
+        mo = c.motor('Lift motor', g, 'M42B', 'z', (XP + s * 286, yy), 708.5, -1)
         for a in (-15.5, 15.5):
             for d in (-15.5, 15.5):
-                c.screw('M3', 10, (XP + s * 286 + a, yy + d, 696), (0, 0, 1), [lan, mo], sink=0)
+                c.screw('M3', 10, (XP + s * 286 + a, yy + d, 702.5), (0, 0, 1), [lan, mo], sink=0)
         q = c.buy('Lift coupling', g, rod('z', XP + s * 286, yy, 8, 676, 694, 4.05), 'coupling small')
         c.hold(q, mo, 'clamped')
         sides.append(side)
@@ -1027,23 +1002,8 @@ def cooler(c, g, tray):
         q = c.add('Radiator bracket', g, box(x - 7.5, x + 7.5, 2402, 2404, 14.5, 80), 'sheet', ST)
         c.screw('M4', 8, (x, 2402, 20), (0, 1, 0), [q, insert((x, 2404, 20), (0, 1, 0))])
         c.screw('M3', 8, (x, 2402, 73.5), (0, 1, 0), [q, rad])
-    ring = c.add('Radiator shroud', g, [box(4922, 5042, 2432, 2436, 66, 186), rod('y', 4982, 126, 58, 2436, 2462, 56), box(4924, 5040, 2458, 2462, 121, 131), rod('y', 4982, 126, 18, 2458, 2462)], 'print', 'PETG', cut=[rod('y', 4982, 126, 56, 2431, 2457), rod('y', 4982, 126, 3.6, 2456, 2463)])  # fmt: skip
-    for x in (4929.5, 5034.5):
-        for z in (73.5, 178.5):
-            c.screw('M3', 10, (x, 2436, z), (0, -1, 0), [ring, rad])
-    m = c.buy('Radiator fan', g, [rod('y', 4982, 126, 18, 2462, 2489), rod('y', 4982, 126, 3, 2440, 2462)], 'M36F', note='four holes M3 on a circle of 28 mm in its face')  # fmt: skip
-    q = c.add(
-        'Radiator fan wheel',
-        g,
-        rod('y', 4982, 126, 54, 2440, 2452, 3),
-        'buy',
-        'PETG',
-        kg=0.04,
-        note='printed, part of the M36F. It goes on after the screws of the motor',
-    )
-    c.hold(q, m, 'pushed on the shaft with retaining compound')
-    for a, b in ((0, 14), (0, -14), (14, 0), (-14, 0)):
-        c.screw('M3', 8, (4982 + a, 2458, 126 + b), (0, 1, 0), [ring, m])
+    c.motor('Radiator fan', g, 'M36', 'y', (4982, 126), 2458, -1, item='M36F')
+    c.shroud(g, rad, 'Radiator fan', 4982, 2432, 126, [(a, b) for a in (-52.5, 52.5) for b in (-52.5, 52.5)])
     p = c.buy('Water pump', g, [rod('y', 4982, 82, 18, 2525, 2552), box(4962, 5002, 2495, 2525, 62, 102)], 'M36P', note='head with diaphragm, 1 litre a minute')  # fmt: skip
     c.hold(p, tank, 'two M4 with rubber washers')
 
@@ -1083,15 +1043,10 @@ def suction(c, g, rack):
     for x, s in ((x0, 1), (x1, -1)):
         for z in (z0 + 30, z1 - 30):
             c.screw('M4', 10, (x, 2809, z), (s, 0, 0), [case, plate])
-    m = c.buy(
-        'Suction motor',
-        g,
-        [rod('y', xm, zm, 29.8, 2728, 2805), rod('y', xm, zm, 11, 2805, 2808), rod('y', xm, zm, 7, 2808, 2832)],
-        'M60F',
-    )
+    m = c.motor('Suction motor', g, 'M60F', 'y', (xm, zm), 2805, 1, shaft=27, note='A thread M5, 16 deep, in its end for the washer of the wheel')
     for a in (-15.6, 15.6):
         for b in (-15.6, 15.6):
-            c.screw('M4', 12, (xm + a, 2813, zm + b), (0, -1, 0), [plate, m], sink=2.5)
+            c.screw('M4', 10, (xm + a, 2813, zm + b), (0, -1, 0), [plate, m], sink=2.5)
     w = c.add('Suction wheel', g, [rod('y', xm, zm, 59, 2816, 2820), rod('y', xm, zm, 12, 2820, 2832), rod('y', xm, zm, 59, 2845, 2848, 41), rod('y', xm, zm, 44, 2848, 2855, 41),
               *(rod('y', xm + 50 * math.cos(k * math.pi / 3.5), zm + 50 * math.sin(k * math.pi / 3.5), 4, 2820, 2845) for k in range(7))], 'mill', AL,
               cut=rod('y', xm, zm, 7.02, 2815, 2835), kg=0.24, note='turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3')  # fmt: skip
@@ -1120,11 +1075,11 @@ def bin_lid(c, g, b):
     """
     x0, x1, y1, z = 4920, 5154, 2940, 560
     lid = c.add('Chip bin lid', g, [box(x0, x1, 2707, y1, z, z + 1.5), box(x0 + 2, x1 - 2, 2710, y1 - 2, z - 15, z)], 'sheet', ST,
-                cut=[box(x0 + 3.5, x1 - 3.5, 2711.5, y1 - 3.5, z - 16, z), box(x0 + 5, x1 - 5, 2912, y1 - 3.5, z - 1, z + 2)])  # fmt: skip
+                cut=[box(x0 + 3.5, x1 - 3.5, 2711.5, y1 - 3.5, z - 16, z), box(x0 + 5, x1 - 5, 2912, y1 - 3.5, z - 1, z + 2)], note='make two, one for each bin')  # fmt: skip
     c.hold(lid, b, 'lies in it with its edge')
-    q = c.add('Chip bin guide', g, box(x0, x1, 2870, y1 + 3, z + 1.5, z + 3), 'sheet', ST, cut=[box(x0 + 3, x1 - 3, 2876, y1 - 0.8, z + 1, z + 4), box(x0 + 8, x1 - 8, y1 - 1, y1 + 4, z + 1, z + 4)], note='its two teeth at the back stop the slide')  # fmt: skip
+    q = c.add('Chip bin guide', g, box(x0, x1, 2870, y1 + 3, z + 1.5, z + 3), 'sheet', ST, cut=[box(x0 + 3, x1 - 3, 2876, y1 - 0.8, z + 1, z + 4), box(x0 + 8, x1 - 8, y1 - 1, y1 + 4, z + 1, z + 4)], note='its two teeth at the back stop the slide. Make two')  # fmt: skip
     c.hold(q, lid, 'spot welded')
-    s = c.add('Chip bin slide', g, [box(x0 + 3.5, x1 - 3.5, 2877, 2910, z + 1.5, z + 3), box(x0 + 9, x0 + 21, 2910, y1 + 5.5, z + 1.5, z + 3), box(x1 - 21, x1 - 9, 2910, y1 + 5.5, z + 1.5, z + 3), box(x0 + 9, x1 - 9, y1 + 5.5, y1 + 7, z - 35, z + 3)], 'sheet', ST, note='drawn open. A pull of 29 mm shuts the lid')  # fmt: skip
+    s = c.add('Chip bin slide', g, [box(x0 + 3.5, x1 - 3.5, 2877, 2910, z + 1.5, z + 3), box(x0 + 9, x0 + 21, 2910, y1 + 5.5, z + 1.5, z + 3), box(x1 - 21, x1 - 9, 2910, y1 + 5.5, z + 1.5, z + 3), box(x0 + 9, x1 - 9, y1 + 5.5, y1 + 7, z - 35, z + 3)], 'sheet', ST, note='drawn open. A pull of 29 mm shuts the lid. Make two')  # fmt: skip
     c.hold(s, q, 'slides in it, under the felt')
     v = c.buy('Chip bin strap', g, box(5022, 5052, y1 + 7, y1 + 9, z - 90, z - 5), 'strap loop')
     c.rivets('Rivets strap', g, s, v, 'y', [(5030, z - 20), (5044, z - 20)], y1 + 5.5, 1, 3.5)
@@ -1159,7 +1114,7 @@ def supply(c, bed):
     o = c.buy('Oil mist unit', g, box(5050, 5160, 2410, 2550, 14, 174), 'oil mist unit')
     c.hold(o, tray, 'two M4 into the tray')
     xi, zi = 5037, 490  # the hose of the nozzle ends here
-    b = c.add('Chip bin', g, box(4920, 5154, 2707, 2940, 40, 560), 'sheet', ST, cut=[box(4921, 5153, 2708, 2939, 41, 561), rod('y', xi, zi, 17.5, 2706, 2709)], note='28 litres, on two rails, comes out through its own hatch')  # fmt: skip
+    b = c.add('Chip bin', g, box(4920, 5154, 2707, 2940, 40, 560), 'sheet', ST, cut=[box(4921, 5153, 2708, 2939, 41, 561), rod('y', xi, zi, 17.5, 2706, 2709)], note='28 litres, comes out through its own hatch. Make two, one for aluminium and one for steel, each with its own lid')  # fmt: skip
     # flat pieces and a weld: a fold in 6 mm is too much for the hand folder of the workshop
     rk = c.add('Chip rack', g, box(4916, 5158, 2700, 2706, 0, 750), 'sheet', ST, cut=rod('y', xi, zi, 19, 2699, 2707))
     ft = c.add('Chip rack foot', g, box(4916, 5158, 2650, 2700, 0, 6), 'sheet', ST)
@@ -1171,7 +1126,7 @@ def supply(c, bed):
     c.hold(b, sh, 'slides on it')
     i = c.add('Chip inlet', g, rod('y', xi, zi, 19, 2650, 2706.5, 17.5), 'turn', ST, note='tube 38 x 1.5 for the hose. The bin only touches it')  # fmt: skip
     c.hold(i, rk, 'welded')
-    f = c.add('Chip bin flap', g, box(xi - 24, xi + 24, 2708, 2709, zi - 22, zi + 26), 'sheet', ST, note='falls shut when the air stops')  # fmt: skip
+    f = c.add('Chip bin flap', g, box(xi - 24, xi + 24, 2708, 2709, zi - 22, zi + 26), 'sheet', ST, note='falls shut when the air stops. Make two, one for each bin')  # fmt: skip
     c.hold(f, b, 'hangs on two wire rings at its upper edge, the air pushes it open')
     bin_lid(c, g, b)
     suction(c, g, rk)

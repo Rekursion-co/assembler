@@ -31,7 +31,7 @@ XP, YP, TIP = 5355.0, 2400.0, 1499.0  # probe: its ball, lower than the cutter s
 XM, YM, ZM = 5445.0, 2460.0, 1440.0  # plate with the master rings, its lower side
 XE, RING, CONE = 5530.0, 1502.0, 1505.0  # cutter for edges: x, the ring that touches the part, the point of the cone
 # lift spring of the cutter: its middle, the end of its bore, and the way up to the stop
-YL, LID, STOP = 2422.0, 1449.0, 0.3
+YL, LID, STOP = 2422.0, 1448.4, 0.3
 BALL = 1.0  # radius of the ball
 with open(HOME.parents[1] / 'electronics/C1/gauge/inputs.csv', encoding='utf-8') as f:
     STAR = {r['name']: float(r['value']) for r in csv.DictReader(f)}  # sizes with which the probe is calculated
@@ -64,7 +64,10 @@ def bed(c):
     for n, x in (('left', x0), ('right', x1 - 12)):
         e = c.add(f'Bed web {n}', g, box(x, x + 12, y0 + 6, y1 - 6, z0 + 6, z1 - 6), 'mill', AL)
         c.hold(e, b, 'welded, then the seats of the rails are milled')
-    t = c.add('Tool plate', g, box(5210, x1, 2165, y0, z0, PLATE), 'mill', AL)
+    # a pocket of 8 mm below each M36 for its drive board, with a groove for its wires
+    pit = [box(x - 18.6, x + 18.6, y - 18.6, y + 18.4, PLATE - 8, PLATE + 1) for x, y in ((XE, YP), (XB, YB))]
+    pit += [box(x - 40, x - 18, y - 4, y + 4, PLATE - 6, PLATE + 1) for x, y in ((XE, YP), (XB, YB))]
+    t = c.add('Tool plate', g, box(5210, x1, 2165, y0, z0, PLATE), 'mill', AL, cut=pit)
     k = c.add('Tool plate bar', g, box(5215, 5890, y0 - 20, y0, PLATE, PLATE + 25), 'bar', AL)
     c.hold(k, b, 'welded, then milled')
     for x in range(5240, 5890, 90):
@@ -100,14 +103,14 @@ def travel(c, b):
     for a in (y - 33, y + 33):
         for d in (1455, 1485):
             c.screw('M6', 16, (4704, a, d), (1, 0, 0), [p, 'Bed web left'], sink=8)
-    mo = c.buy('X motor', g, [box(4629, 4704, y - 28.2, y + 28.2, z - 28.2, z + 28.2), rod('x', y, z, 4, 4704, 4722)], 'M57')  # fmt: skip
+    mo = c.motor('X motor', g, 'M57', 'x', (y, z), 4704, 1)
     for a in (-23.57, 23.57):
         for d in (-23.57, 23.57):
-            c.screw('M5', 16, (4716, y + a, z + d), (-1, 0, 0), [p, mo], sink=5)
+            c.screw('M5', 16, (4716, y + a, z + d), (-1, 0, 0), [p, mo], sink=3)
     q = c.buy('X coupling', g, rod('x', y, z, 13, 4712.5, 4736, 4.05), 'coupling')
     c.hold(q, mo, 'clamped on the shaft')
     # between thread and seat it is turned to 13 mm, below the ground of its grooves: a closed shoulder that touches the inner ring only
-    s = c.buy('X screw', g, [rod('x', y, z, 4, 4725, 4741), rod('x', y, z, 5, 4741, 4761.5), rod('x', y, z, 6.5, 4761.5, 4764), rod('x', y, z, 8, 4764, 5912), rod('x', y, z, 6.5, 5912, 5915), rod('x', y, z, 5, 5915, 5930)], 'ball screw 1610', kg=1.6,
+    s = c.buy('X screw', g, [rod('x', y, z, 4, 4726, 4741), rod('x', y, z, 5, 4741, 4761.5), rod('x', y, z, 6.5, 4761.5, 4764), rod('x', y, z, 8, 4764, 5912), rod('x', y, z, 6.5, 5912, 5915), rod('x', y, z, 5, 5915, 5930)], 'ball screw 1610', kg=1.6,
               note=kit.ENDS)  # fmt: skip
     # The pair on the left takes the push both ways, between a step and a cover, and a nut holds it on the shoulder of the screw. The
     # one on the right sits between shoulder and ring and slides in its bore, because the screw gets longer when it is warm
@@ -200,7 +203,7 @@ def column(c, k):
     mp = c.add('Z motor plate', m, box(XC - 27, XC + 27, yb + 20, yb + 66, 1573, 1579), 'mill', AL, cut=[rod('z', XC, ym, 11.2, 1572, 1580)])  # fmt: skip
     for a in (-22.5, 22.5):
         c.screw('M4', 30, (XC + a, yb, 1576), (0, 1, 0), [p, mp], sink=5)
-    mo = c.buy('Z motor', m, [box(XC - 21.15, XC + 21.15, ym - 21.15, ym + 21.15, 1579, 1660), rod('z', XC, ym, 2.5, 1557, 1579)], 'M42B')  # fmt: skip
+    mo = c.motor('Z motor', m, 'M42B', 'z', (XC, ym), 1579, -1)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 10, (XC + a, ym + d, 1573), (0, 0, 1), [mp, mo], sink=0)
@@ -220,6 +223,7 @@ def arm(c, slide):
     g = 'Z'
     p = Place((XC, YC + 149.2, TOP), '-y', '+x', '-z')
     base, car = c.stage('Y', g, 'Y', p, 'M42', LONG + 8, start=4, lead=4, speed=100, accel=300, note='towards the aisle, glass scale beside it')  # fmt: skip
+    c.names['Y motor']['note'] = 'its shaft cut to 20 mm'
     for s in (-1, 1):
         x0, x1 = sorted((XC + s * 44, XC + s * 54))
         r = c.add('Arm rib', g, [box(x0, x1, 2178, 2745, TOP, 1816), box(x0, x1, 2706, 2745, 1690, TOP)], 'mill', AL)
@@ -237,7 +241,7 @@ def arm(c, slide):
         for y in (2600, 2650, 2690):
             c.screw('M3', 16, (XC + s * 54, y, TOP + 3.8), (-s, 0, 0), [rib, f], sink=2)
     # SINO KA200: 16 x 16 mm, its head runs below it
-    y, zt = YC + 4 - (LONG + 8) / 2, TOP - 20
+    y, zt = YC + 4 - (LONG + 8) / 2, TOP - 18.8  # the head stays 0.5 mm above the wrist motor
     s = c.buy('Y scale', g, box(XC + 62, XC + 78, y - 231.5, y + 231.5, zt - 16, zt), 'glass scale 370', note='KA200-360, measures 360 mm in steps of 1 um')  # fmt: skip
     for d, a in ((-1, -231.5), (1, 200)):
         q = c.add('Y scale foot', g, box(XC + 54, XC + 62, y + a, y + a + 31.5, zt - 16, TOP), 'mill', AL)
@@ -256,7 +260,7 @@ def wrist(c, car):
     g, m = 'Y', 'C'
     lo, hi, zw = 1681.0, TOP - 53, 1703.0
     h = c.add('Wrist', g, box(XC - 54, XC + 54, YC - 46, YC + 46, lo, hi), 'mill', AL,
-              cut=[rod('z', XC, YC, 23.5, lo + 2.5, hi + 1), rod('z', XC, YC, 16, lo - 1, lo + 3), rod('x', YC + 29, zw, 11, XC - 46, XC + 55), *(rod('x', YC + 29 + a, zw + d, 3.6, XC + 50, XC + 55) for a in (-15.5, 15.5) for d in (-15.5, 15.5))],
+              cut=[rod('z', XC, YC, 23.5, lo + 2.5, hi + 1), rod('z', XC, YC, 16, lo - 1, lo + 3), rod('x', YC + 29, zw, 11, XC - 46, XC + 55), *(box(XC + 48.5, XC + 55, YC + 9, YC + 47, zw + d - 3.6, zw + d + 3.6) for d in (-15.5, 15.5))],
               note='the worm lies in a bore from the side. The four round pockets beside it are for the heads of the screws of the motor')  # fmt: skip
     for a, d in (
         (-47, 0),
@@ -313,10 +317,11 @@ def wrist(c, car):
     )  # the motor hangs on a plate of spring steel that lets the worm swing towards the wheel: no play
     q = c.add('Wrist motor plate', g, box(XC + 54, xm, YC - 38, yw + 21.15, lo + 0.5, zw + 19.9), 'sheet', HARD, cut=rod('x', yw, zw, 11.2, XC + 53, xm + 1),
               note='spring steel C75S, 1.5 mm. Between its four screws and the motor 12 mm are free to bend')  # fmt: skip
-    mo = c.buy('Wrist motor', g, [box(xm, xm + 24, yw - 21.15, yw + 21.15, zw - 21.15, zw + 19.9), rod('x', yw, zw, 2.5, XC + 35.5, xm)], 'M42P')  # fmt: skip
-    for a in (-15.5, 15.5):
-        for d in (-15.5, 15.5):
-            c.screw('M3', 6, (XC + 54, yw + a, zw + d), (1, 0, 0), [q, mo])
+    mo = c.motor('Wrist motor', g, 'M42P', 'x', (yw, zw), xm, -1)
+    for d in (-15.5, 15.5):  # it spreads the force on the thin spring, and the screws end 3 mm deep in the motor
+        s = c.add('Wrist motor strip', g, box(XC + 52.5, XC + 54, yw - 19, yw + 19, zw + d - 3, zw + d + 3), 'bar', HARD)
+        for a in (-15.5, 15.5):
+            c.screw('M3', 6, (XC + 52.5, yw + a, zw + d), (1, 0, 0), [s, q, mo])
     for a in (-32, -14):
         for d in (-13, 11):
             c.screw('M3', 10, (xm, YC + a, zw + d), (-1, 0, 0), [q, h])
@@ -342,25 +347,25 @@ def gripper(c):
         if abs(u - 118) > 20:  # the shaft ends between the two in the middle
             c.screw('M3', 12, (XC - 118 + u, YC, z0 - 8), (0, 0, 1), [r, p], sink=4.5)
     y, z = YC + 26, 1658.0
-    s = c.buy('Jaw screw', m, rod('x', y, z, 4, XC - 122, XC + 134), 'screw 8 x 2 left and right')
+    s = c.buy('Jaw screw', m, rod('x', y, z, 4, XC - 122, XC + 135.5), 'screw 8 x 2 left and right')
     for a in (-120, 120):
         x0, x1 = (XC + a - 1, XC + a + 5) if a < 0 else (XC + a - 5, XC + a + 1)
         h = c.add('Jaw screw bearing', m, box(x0, x1, y - 9, y + 9, z - 9, z0), 'mill', POM, cut=[rod('x', y, z, 4.05, x0 - 1, x1 + 1)], note='plain bearing')  # fmt: skip
         for d in (-6.5, 6.5):
             c.screw('M3', 25, ((x0 + x1) / 2, y + d, z - 9), (0, 0, 1), [h, p])
         c.hold(s, h, 'runs in it')
-    b = c.add('Grip motor plate', m, box(XC + 121, XC + 125, YC - 18, YC + 48, z0, 1721), 'mill', AL, cut=[rod('x', y, 1700, 11.2, XC + 120, XC + 126), rod('x', y, z, 6, XC + 120, XC + 126)])  # fmt: skip
+    b = c.add('Grip motor plate', m, box(XC + 121, XC + 126.5, YC - 18, YC + 48, z0, 1721), 'mill', AL, cut=[rod('x', y, 1700, 11.2, XC + 120, XC + 128), rod('x', y, z, 6, XC + 120, XC + 128), box(XC + 120, XC + 123.5, y - 21.4, y + 23, 1678.6, 1722)], note='the motor stands 2.5 mm deep in it, so that its back passes the wrist motor')  # fmt: skip
     for a in (-13, 7):
-        c.screw('M3', 16, (XC + 125, YC + a, 1674), (-1, 0, 0), [b, p], sink=2)
-    mo = c.buy('Grip motor', m, [box(XC + 97, XC + 121, y - 21.15, y + 21.15, 1679.3, 1721.2), rod('x', y, 1700, 2.5, XC + 121, XC + 134)], 'M42P')  # fmt: skip
+        c.screw('M3', 16, (XC + 126.5, YC + a, 1674), (-1, 0, 0), [b, p], sink=3.5)
+    mo = c.motor('Grip motor', m, 'M42P', 'x', (y, 1700), XC + 123.5, 1, shaft=12)
     for a in (-15.5, 15.5):
-        c.screw('M3', 8, (XC + 125, y + a, 1715.5), (-1, 0, 0), [b, mo], sink=0)
-    a = c.buy('Grip motor pulley', m, rod('x', y, 1700, 6.5, XC + 126, XC + 134, 2.5), 'pulley GT3 20')
+        c.screw('M3', 6, (XC + 126.5, y + a, 1715.5), (-1, 0, 0), [b, mo])
+    a = c.buy('Grip motor pulley', m, rod('x', y, 1700, 6.5, XC + 127.5, XC + 135.5, 2.5), 'pulley GT3 20')
     c.hold(a, mo, 'clamped')
-    e = c.buy('Jaw pulley', m, rod('x', y, z, 15.9, XC + 126, XC + 134, 4), 'pulley GT3 50')
+    e = c.buy('Jaw pulley', m, rod('x', y, z, 15.9, XC + 127.5, XC + 135.5, 4), 'pulley GT3 50')
     c.hold(e, s, 'clamped')
     for d in (-1, 1):
-        t = c.buy('Grip belt', m, box(XC + 127, XC + 133, y + d * 11 - 0.6, y + d * 11 + 0.6, z, 1700), 'belt GT3 6 mm')
+        t = c.buy('Grip belt', m, box(XC + 128.5, XC + 134.5, y + d * 11 - 0.6, y + d * 11 + 0.6, z, 1700), 'belt GT3 6 mm')
         c.hold(t, e, 'runs on it')
     for k, (n, side) in enumerate((('Jaw A', 1), ('Jaw B', -1))):
         X = lambda a, b: sorted((XC + side * a, XC + side * b))  # noqa: B023, E731
@@ -476,36 +481,35 @@ def tools(c, t):
     rl = c.buy('Cutter rail', g, box(XE - 6, XE + 6, y - 8, y, 1416, 1476), 'rail MGN12')
     for u in raster(60, 25, 50):
         c.screw('M3', 12, (XE, y - 8, 1416 + u), (0, 1, 0), [rl, st], sink=4.5)
-    zb = 1441.0  # middle of the block: all four screws lie under the shelf of the holder, behind the motor
-    bl = c.buy('Cutter block', g, box(XE - 13.5, XE + 13.5, y - 13, y - 3, zb - 17.35, zb + 17.35), 'block MGN12C', cut=[box(XE - 6.3, XE + 6.3, y - 8.4, y - 2, 1420, 1460)])  # fmt: skip
+    zb = 1437.5  # middle of the block: all four screws lie under the shelf of the holder, behind the motor
+    bl = c.buy('Cutter block', g, box(XE - 13.5, XE + 13.5, y - 13, y - 3, zb - 17.35, zb + 17.35), 'block MGN12C', cut=[box(XE - 6.3, XE + 6.3, y - 8.4, y - 2, 1415, 1470)])  # fmt: skip
     c.hold(bl, rl, 'runs on it. The lift spring pushes it up to the head of the stop screw')
-    h = c.add('Cutter holder', g, [box(XE - 22, XE + 22, y - 21, y - 13, 1424, 1452), box(XE - 22, XE + 22, YP - 22, y - 13, 1452, 1460)], 'mill', AL, cut=[rod('z', XE, YP, 8, 1451, 1461), rod('z', XE, YP, 13, 1455, 1461), rod('z', XE, YL, 2.5, 1423, LID), rod('z', XE, YL, 1.7, LID - 1, LID + 3), rod('z', XE, YL, 3, LID + 2.5, 1461)], note='Ø5 from below for the lift spring, 25 deep, its end flat. Ø6 from above for the head of the stop screw. No burr where Ø3.4 meets the two')  # fmt: skip
+    h = c.add('Cutter holder', g, [box(XE - 22, XE + 22, y - 21, y - 13, 1424, 1448), box(XE - 19.5, XE + 19.5, YP - 19.5, y - 13, 1448, 1460)], 'mill', AL, cut=[box(XE - 18.6, XE + 18.6, y - 22, y - 20.4, 1423, 1448), rod('z', XE, YP, 8, 1447, 1461), rod('z', XE, YP, 16, 1451, 1461), rod('z', XE, YL, 2.5, 1423, LID), rod('z', XE, YL, 1.7, LID - 1, LID + 3), rod('z', XE, YL, 3, LID + 2.5, 1461)], note='Ø5 from below for the lift spring, 24.4 deep, its end flat. Ø6 from above for the head of the stop screw. No burr where Ø3.4 meets the two')  # fmt: skip
     for a in (-10, 10):
         for z in (zb - 7.5, zb + 7.5):
-            c.screw('M3', 8, (XE + a, y - 21, z), (0, 1, 0), [h, bl], sink=3.4)
+            c.screw('M3', 8, (XE + a, y - 20.4, z), (0, 1, 0), [h, bl], sink=2.8)  # the head lies 0.4 mm behind the motor
     lift(c, t, h)
-    m = c.buy('Cutter motor', g, [box(XE - 18, XE + 18, YP - 18, YP + 17.5, 1425, 1452), rod('z', XE, YP, 2.5, 1452, 1470)], 'M36')  # fmt: skip
-    for a in (-12.5, 12.5):
-        c.screw('M3', 10, (XE + a, YP - 12.5, 1460), (0, 0, -1), [h, m], sink=3)
-    q = c.add('Cutter collet', g, rod('z', XE, YP, 6.5, 1461, 1484), 'turn', HARD, cut=[rod('z', XE, YP, 2.5, 1460, 1470.5), rod('z', XE, YP, 4, 1470.5, 1485)], note='Ø5 H7 for the motor and Ø8 H7 for the cutter, bored in one clamping, in line within 0.01')  # fmt: skip
+    m = c.motor('Cutter motor', g, 'M36', 'z', (XE, YP), 1448, 1)
+    for a, d in kit.corners('M36'):  # their heads lie below the thread of the ring holder
+        c.screw('M3', 6, (XE + a, YP + d, 1451), (0, 0, -1), [h, m])
+    q = c.add('Cutter collet', g, rod('z', XE, YP, 6.5, 1461, 1484), 'turn', HARD, cut=[rod('z', XE, YP, 2.5, 1460, 1472.5), rod('z', XE, YP, 4, 1472.5, 1485)], note='Ø5 H7 for the motor and Ø8 H7 for the cutter, bored in one clamping, in line within 0.01')  # fmt: skip
     c.hold(q, m, 'clamped on the shaft from one side')
-    k = c.buy('Cutter', g, [rod('z', XE, YP, 4, 1470.5, 1501), rod('z', XE, YP, 3.6, 1501, 1501.4), rod('z', XE, YP, 2.8, 1501.4, 1502.2), rod('z', XE, YP, 2, 1502.2, 1503), rod('z', XE, YP, 1, 1503, CONE - 1), rod('z', XE, YP, 0.4, CONE - 1, CONE)], 'cone cutter', note='its shank of 8 mm cut to 34.5 mm in all with a diamond disc, and a flat of 6 mm for the set screw')  # fmt: skip
+    k = c.buy('Cutter', g, [rod('z', XE, YP, 4, 1472.5, 1501), rod('z', XE, YP, 3.6, 1501, 1501.4), rod('z', XE, YP, 2.8, 1501.4, 1502.2), rod('z', XE, YP, 2, 1502.2, 1503), rod('z', XE, YP, 1, 1503, CONE - 1), rod('z', XE, YP, 0.4, CONE - 1, CONE)], 'cone cutter', note='its shank of 8 mm cut to 32.5 mm in all with a diamond disc, and a flat of 6 mm for the set screw')  # fmt: skip
     c.hold(k, q, 'clamped from one side')
     v = c.add(
-        'Ring holder', g, [rod('z', XE, YP, 13, 1455.5, 1462, 9), rod('z', XE, YP, 12.8, 1462, 1494, 9)], 'turn', AL
+        'Ring holder', g, [rod('z', XE, YP, 16, 1454.5, 1460.5, 9), rod('z', XE, YP, 12.8, 1460.5, 1494, 9)], 'turn', AL
     )
-    c.hold(v, h, 'thread M26 x 1, sets how far the cone stands out, then a drop of thread lock of low strength')
+    c.hold(v, h, 'thread M32 x 1, sets how far the cone stands out, then a drop of thread lock of low strength')
     w = c.add('Ring', g, rod('z', XE, YP, 9, 1494, RING, 5.5), 'turn', POM, note='touches the part, so the cone always cuts to the same depth')  # fmt: skip
     c.hold(w, v, 'pressed in')
     c.parts[-1]['shapes'].append(rod('z', XE, YP, 13, 1494, 1496, 5.5))
     # brush
-    s = c.add('Brush stand', g, box(XB - 25, XB + 25, YB - 25, YB + 25, PLATE, 1452), 'mill', AL, cut=[box(XB - 18.2, XB + 18.2, YB - 18.2, YB + 18.2, PLATE - 1, 1445), rod('z', XB, YB, 11, 1444, 1453), *(rod('z', XB + 17.5 * a, YB + 17.5 * d, 1.5, PLATE - 1, 1445) for a in (-1, 1) for d in (-1, 1))])  # fmt: skip
+    s = c.add('Brush stand', g, box(XB - 25, XB + 25, YB - 25, YB + 25, PLATE, 1452), 'mill', AL, cut=[box(XB - 18.2, XB + 18.2, YB - 18.2, YB + 18.2, PLATE - 1, 1445), rod('z', XB, YB, 8, 1444, 1453), *(rod('z', XB + 17.5 * a, YB + 17.5 * d, 1.5, PLATE - 1, 1445) for a in (-1, 1) for d in (-1, 1))])  # fmt: skip
     for a, d in ((-21.4, -21.4), (21.4, 21.4)):
         c.screw('M4', 20, (XB + a, YB + d, 1403), (0, 0, 1), [t, s], sink=4)
-    m = c.buy('Brush motor', g, [box(XB - 18, XB + 18, YB - 18, YB + 18, 1418, 1445), rod('z', XB, YB, 2.5, 1445, 1461)], 'M36', note='its shaft cut to 16 mm')  # fmt: skip
-    for a in (-12.5, 12.5):
-        for d in (-12.5, 12.5):
-            c.screw('M3', 10, (XB + a, YB + d, 1452), (0, 0, -1), [s, m], sink=3)
+    m = c.motor('Brush motor', g, 'M36', 'z', (XB, YB), 1445, 1, shaft=16)
+    for a, d in kit.corners('M36'):
+        c.screw('M3', 8, (XB + a, YB + d, 1452), (0, 0, -1), [s, m], sink=3)
     q = c.add('Brush collet', g, rod('z', XB, YB, 7, 1454, ZB[0]), 'turn', HARD, cut=[rod('z', XB, YB, 2.5, 1453, 1461), rod('z', XB, YB, 3, 1461, ZB[0] + 1)], note='Ø5 H7 for the motor and Ø6 H7 for the shank of the brush, bored in one clamping')  # fmt: skip
     c.hold(q, m, 'clamped on the shaft from one side')
     b = c.buy('Brush', g, [rod('z', XB, YB, RB, ZB[0], ZB[1], 0), rod('z', XB, YB, 3, 1461.5, ZB[0])], 'nylon brush', note='the one in the shop is 75 mm wide: cut its hairs to 60 mm while it turns, and its shank of 6 mm to 9 mm')  # fmt: skip
@@ -515,7 +519,7 @@ def tools(c, t):
 def lift(c, t, h):
     """Spring that lifts the slide of the cutter, and the screw that stops it.
 
-    The slide weighs 2.7 N and the ring shall press with 2 N, so the spring needs 4.7 N. It stands in a bore of the holder, closed all round.
+    The slide weighs 2.9 N and the ring shall press with 2 N, so the spring needs 4.9 N. It stands in a bore of the holder, closed all round.
     The screw passes through the spring into a foot on the tool plate. Its head stands over a rim in the holder: there the slide stops.
     So spring and stop pull at the same foot, and the weight of the slide alone keeps the foot down. The tool plate needs no hole.
     As drawn the ring touches a part, and the head stands STOP above the rim: by so much the slide rises when the part leaves.
@@ -523,7 +527,7 @@ def lift(c, t, h):
     """
     g = 'base'
     # the back edge stands 0.4 mm before the rail, so the foot cannot turn with the screw
-    f = c.add('Stop foot', g, box(XE - 12, XE + 12, 2414, 2430.6, PLATE, 1420), 'mill', ST, cut=rod('z', XE, YL, 1.5, PLATE - 1, 1421), note='thread M3 right through, square to the lower face')  # fmt: skip
+    f = c.add('Stop foot', g, [box(XE - 12, XE + 12, 2418.6, 2425.6, PLATE, 1420), box(XE - 12, XE + 12, 2425.6, 2430.6, PLATE, 1418.8)], 'mill', ST, cut=rod('z', XE, YL, 1.5, PLATE - 1, 1421), note='thread M3 right through, square to the lower face')  # fmt: skip
     c.hold(f, t, 'stands on it, the weight of the slide keeps it down. The rail behind it keeps it from turning')
     n = c.buy('Stop nut', g, rod('z', XE, YL, 2.75, 1420, 1421.8, 1.5), 'nut M3 thin')
     c.hold(n, f, 'thread M3, locks the stop screw on it. Flat spanner 5.5, at most 3.5 mm thick, from the front')
@@ -535,7 +539,7 @@ def lift(c, t, h):
     s = c.add('Spring seat', g, rod('z', XE, YL, 2.4, 1422.8, 1426.5, 1.6), 'turn', POM, note='closes the bore of the spring from below, so no chip comes in')  # fmt: skip
     c.hold(s, under, 'lies on it, the lift spring keeps it down')
     q = c.buy('Lift spring', g, rod('z', XE, YL, 2.285, 1426.5, LID, 1.83), 'compression spring 0.457x4.57x38.1')
-    c.hold(q, s, 'stands on it, in the bore of the holder, 22.5 long instead of 38.1: 4.7 N')
+    c.hold(q, s, 'stands on it, in the bore of the holder, 21.9 long instead of 38.1: 4.8 N')
     up = LID + 2.5 + STOP
     v = c.buy('Stop screw', g, [rod('z', XE, YL, 1.5, up - 35, up), rod('z', XE, YL, 2.75, up, up + 3)], 'screw M3x35', note='sets the ring 87.3 mm above the tool plate when no part is there, 87.1 to 87.5 allowed. Hex key 2.5 from above')  # fmt: skip
     c.hold(v, f, 'thread M3, locked by the stop nut')
@@ -573,7 +577,7 @@ def turner(c, t):
         )
     q = c.add('Front pad', m, rod('y', XT, ZT, 7, PAD - 2, PAD), 'mill', 'polyurethane')
     c.hold(q, s, 'glued')
-    mo = c.buy('Turner motor', g, [box(xm - 21.15, xm + 21.15, 2175, 2226.2, ZT - 21.15, ZT + 21.15), rod('y', xm, ZT, 2.5, 2156, 2175)], 'M42')  # fmt: skip
+    mo = c.motor('Turner motor', g, 'M42', 'y', (xm, ZT), 2175, -1, shaft=20)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
             c.screw('M3', 10, (xm + a, 2169, ZT + d), (0, 1, 0), [p, mo], sink=0)
@@ -623,10 +627,10 @@ def turner(c, t):
         c.hold(s2, i, kit.PLAY if n else kit.SEAT)
     n = c.add('Pad motor plate', g, box(xs - 22, x, 2184, 2190, zs - 22, zs + 22), 'mill', AL, cut=[rod('y', xs, zs, 11.2, 2183, 2191)])  # fmt: skip
     c.hold(n, a, 'welded')
-    mo = c.buy('Pad motor', g, [box(xs - 21.15, xs + 21.15, 2160, 2184, zs - 21.15, zs + 21.15), rod('y', xs, zs, 2.5, 2184, 2200)], 'M42P')  # fmt: skip
+    mo = c.motor('Pad motor', g, 'M42P', 'y', (xs, zs), 2184, 1)
     for a in (-15.5, 15.5):
         for d in (-15.5, 15.5):
-            c.screw('M3', 8, (xs + a, 2190, zs + d), (0, -1, 0), [n, mo], sink=3)
+            c.screw('M3', 6, (xs + a, 2190, zs + d), (0, -1, 0), [n, mo], sink=3)
     u = c.buy('Pad coupling', g, rod('y', xs, zs, 9.5, 2192.5, 2211.75, 2.5), 'coupling small')
     c.hold(u, mo, 'clamped')
     c.axis('Pad', k, g, 'slide', (0, -1, 0), (0, 0, 0), 0, OPEN - 15, 0, 'M42P', 2, 'presses with 60 N, seen in the current of its motor', speed=50, accel=300, eff=0.35)  # fmt: skip
@@ -637,9 +641,9 @@ def supply(c, t):
     g = 'base'
     x0, x1 = 4626, 4764
     f = c.buy('Filter box', g, box(x0, x1, 2172, 2330, 1390, 1500), 'filter box', note='one cassette for aluminium, one for steel. A pin tells the control which one is in')  # fmt: skip
-    a = c.buy('Fan', g, [rod('y', x0 + 69, 1445, 3, 2335, 2354), rod('y', x0 + 69, 1445, 18, 2354, 2381)], 'M36F', note='four holes M3 on a circle of 28 mm in its face')
+    a = c.motor('Fan', g, 'M36', 'y', (x0 + 69, 1445), 2356, -1, item='M36F')
     c.hold(f, 'shelf', 'stands on it, slides out')
-    b = c.add('Control box', g, box(x0, x1, 2385, 2715, 1390, 1500), 'sheet', SHEET, cut=box(x0 + 1.5, x1 - 1.5, 2386.5, 2713.5, 1391.5, 1501), note='input board and terminals. The drives stand in the cells cabinet')  # fmt: skip
+    b = c.add('Control box', g, box(x0, x1, 2396, 2715, 1390, 1500), 'sheet', SHEET, cut=box(x0 + 1.5, x1 - 1.5, 2397.5, 2713.5, 1391.5, 1501), note='input board and terminals. The drives stand in the cells cabinet')  # fmt: skip
     c.hold(b, 'shelf', 'four rubber-coated magnets 22 x 6 under it, 40 N each, on the steel sheet')
     # the card lies flat. Its lower edge with the terminals of the probe looks along +x, its right edge with the others along +y
     x, y, z = x0 + 64, 2560, 1403.5
@@ -901,7 +905,7 @@ def last(c):
         s = c.buy('Collet screw', g, rod('x', y, z, 1.5, x + r, x + r + long), f'set screw {item}')
         c.names[on]['cut'].append(rod('x', y, z, 1.5, x + r - 0.5, x + r + long))
         c.hold(s, on, 'thread M3 in its side, 0.6 Nm, with thread lock of low strength')
-    x0, x1, y0, y1, z = 4626, 4764, 2385, 2715, 1500
+    x0, x1, y0, y1, z = 4626, 4764, 2396, 2715, 1500
     v = c.add('Control box lid', g, [box(x0 - 1.5, x1 + 1.5, y0, y1, z, z + 1.5), box(x0 - 1.5, x0, y0, y1, z - 14, z), box(x1, x1 + 1.5, y0, y1, z - 14, z)], 'sheet', SHEET)  # fmt: skip
     for x, w in ((x0, 1), (x1, -1)):
         for y in (y0 + 20, y1 - 20):
@@ -923,7 +927,7 @@ def build():
     # between two webs of the frame, over the motor of X. Nobody gets there from the aisle
     cable_entry(c, 'Housing back', Place((4664, 2951.5, 1606), '+x', '+z', '+y'), 60, 4, 1.5)
     hose_clip(c)  # these two last, so that no other part gets a new number
-    c.shroud('base', 'Filter box', 'Fan', 4695, 2330, 1445, [(u, w) for u in (-54, 54) for w in (-48, 48)], 54.5, 'four M3 into brass inserts of the printed box')
+    c.shroud('base', 'Filter box', 'Fan', 4695, 2330, 1445, [(u, w) for u in (-54, 54) for w in (-48, 48)], 54.5, 'four M3 into brass inserts of the printed box', radial=True)
     last(c)
     return c
 

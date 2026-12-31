@@ -141,10 +141,10 @@ M5,30,-14.0,1762.0,1100.0,0 1 0,5,Z slide + Z nut bracket
 M5,30,14.0,1762.0,1100.0,0 1 0,5,Z slide + Z nut bracket
 M4,16,-16.0,1796.0,1123.0,0 0 -1,0,Z nut + Z nut bracket
 M4,16,16.0,1796.0,1123.0,0 0 -1,0,Z nut + Z nut bracket
-M3,20,-15.5,1854.5,1250.0,0 0 1,0,X carriage top + Z motor
-M3,20,-15.5,1885.5,1250.0,0 0 1,0,X carriage top + Z motor
-M3,20,15.5,1854.5,1250.0,0 0 1,0,X carriage top + Z motor
-M3,20,15.5,1885.5,1250.0,0 0 1,0,X carriage top + Z motor
+M3,16,-15.5,1854.5,1250.0,0 0 1,0,X carriage top + Z motor
+M3,16,-15.5,1885.5,1250.0,0 0 1,0,X carriage top + Z motor
+M3,16,15.5,1854.5,1250.0,0 0 1,0,X carriage top + Z motor
+M3,16,15.5,1885.5,1250.0,0 0 1,0,X carriage top + Z motor
 M6,80,-45.0,1692.0,997.5,0 1 0,0,Spindle clamp + Z slide
 M6,80,45.0,1692.0,997.5,0 1 0,0,Spindle clamp + Z slide
 M5,16,12.0,1656.0,989.0,-1 0 0,5,Spindle clamp
@@ -223,10 +223,10 @@ M6,45,-570.0,310.0,614.0,1 0 0,36,Y drive block left + Side beam left
 M6,16,-482.0,310.0,698.0,0 0 -1,5,Y drive block left + Side beam left
 M6,45,-570.0,374.0,614.0,1 0 0,36,Y drive block left + Side beam left
 M6,16,-482.0,374.0,698.0,0 0 -1,5,Y drive block left + Side beam left
-M5,16,-556.57,308.0,626.43,0 -1 0,0.0,Y drive block left + Y motor left
-M5,16,-556.57,308.0,673.57,0 -1 0,0.0,Y drive block left + Y motor left
-M5,16,-509.43,308.0,626.43,0 -1 0,0.0,Y drive block left + Y motor left
-M5,16,-509.43,308.0,673.57,0 -1 0,0.0,Y drive block left + Y motor left
+M5,12,-556.57,307.0,626.43,0 -1 0,0.0,Y drive block left + Y motor left
+M5,12,-556.57,307.0,673.57,0 -1 0,0.0,Y drive block left + Y motor left
+M5,12,-509.43,307.0,626.43,0 -1 0,0.0,Y drive block left + Y motor left
+M5,12,-509.43,307.0,673.57,0 -1 0,0.0,Y drive block left + Y motor left
 M3,10,-557.0,387.0,642.0,0 -1 0,3,Y bearing cover + Y drive block left
 M3,10,-557.0,387.0,658.0,0 -1 0,3,Y bearing cover + Y drive block left
 M3,10,-509.0,387.0,642.0,0 -1 0,3,Y bearing cover + Y drive block left
@@ -288,10 +288,10 @@ M6,45,532.0,310.0,614.0,-1 0 0,36,Y drive block right + Side beam right
 M6,16,444.0,310.0,698.0,0 0 -1,5,Y drive block right + Side beam right
 M6,45,532.0,374.0,614.0,-1 0 0,36,Y drive block right + Side beam right
 M6,16,444.0,374.0,698.0,0 0 -1,5,Y drive block right + Side beam right
-M5,16,471.43,308.0,626.43,0 -1 0,0.0,Y drive block right + Y motor right
-M5,16,471.43,308.0,673.57,0 -1 0,0.0,Y drive block right + Y motor right
-M5,16,518.57,308.0,626.43,0 -1 0,0.0,Y drive block right + Y motor right
-M5,16,518.57,308.0,673.57,0 -1 0,0.0,Y drive block right + Y motor right
+M5,12,471.43,307.0,626.43,0 -1 0,0.0,Y drive block right + Y motor right
+M5,12,471.43,307.0,673.57,0 -1 0,0.0,Y drive block right + Y motor right
+M5,12,518.57,307.0,626.43,0 -1 0,0.0,Y drive block right + Y motor right
+M5,12,518.57,307.0,673.57,0 -1 0,0.0,Y drive block right + Y motor right
 M3,10,471.0,387.0,642.0,0 -1 0,3,Y bearing cover 2 + Y drive block right
 M3,10,471.0,387.0,658.0,0 -1 0,3,Y bearing cover 2 + Y drive block right
 M3,10,519.0,387.0,642.0,0 -1 0,3,Y bearing cover 2 + Y drive block right
@@ -599,14 +599,14 @@ M4,8,-977.5,1722.0,20.0,0 1 0,0.0,Radiator bracket + Tank insert 5
 M3,8,-977.5,1722.0,73.5,0 1 0,0.0,Radiator bracket + Radiator
 M4,8,-872.5,1722.0,20.0,0 1 0,0.0,Radiator bracket 2 + Tank insert 6
 M3,8,-872.5,1722.0,73.5,0 1 0,0.0,Radiator bracket 2 + Radiator
-M3,10,-977.5,1756.0,73.5,0 -1 0,0.0,Radiator shroud + Radiator
-M3,10,-977.5,1756.0,178.5,0 -1 0,0.0,Radiator shroud + Radiator
-M3,10,-872.5,1756.0,73.5,0 -1 0,0.0,Radiator shroud + Radiator
-M3,10,-872.5,1756.0,178.5,0 -1 0,0.0,Radiator shroud + Radiator
-M3,8,-925.0,1778.0,140.0,0 1 0,0.0,Radiator shroud + Radiator fan
-M3,8,-925.0,1778.0,112.0,0 1 0,0.0,Radiator shroud + Radiator fan
-M3,8,-911.0,1778.0,126.0,0 1 0,0.0,Radiator shroud + Radiator fan
-M3,8,-939.0,1778.0,126.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M3,10,-977.5,1756.0,73.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,-977.5,1756.0,178.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,-872.5,1756.0,73.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,10,-872.5,1756.0,178.5,0 -1 0,0.0,Fan shroud + Radiator
+M3,8,-913.0,1774.0,126.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,-937.0,1774.0,126.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,-925.0,1774.0,138.0,0 1 0,0.0,Fan shroud + Radiator fan
+M3,8,-925.0,1774.0,114.0,0 1 0,0.0,Fan shroud + Radiator fan
 M5,16,-971.0,2020.0,582.0,0 1 0,0.0,Chip rack + Suction nut
 M5,16,-971.0,2020.0,730.0,0 1 0,0.0,Chip rack + Suction nut 2
 M5,16,-769.0,2020.0,582.0,0 1 0,0.0,Chip rack + Suction nut 3
@@ -615,10 +615,10 @@ M4,10,-987.0,2129.0,596.0,1 0 0,0.0,Suction case + Suction motor plate
 M4,10,-987.0,2129.0,716.0,1 0 0,0.0,Suction case + Suction motor plate
 M4,10,-753.0,2129.0,596.0,-1 0 0,0.0,Suction case + Suction motor plate
 M4,10,-753.0,2129.0,716.0,-1 0 0,0.0,Suction case + Suction motor plate
-M4,12,-885.6,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,-885.6,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,-854.4,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,-854.4,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,10,-885.6,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,10,-885.6,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,10,-854.4,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,10,-854.4,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
 M5,16,-870.0,2154.0,656.0,0 -1 0,0.0,Suction washer + Suction motor
 M4,12,-537.0,318.0,694.0,0 0 -1,0.0,Y home bracket + Y drive block left
 M4,12,-552.0,318.0,694.0,0 0 -1,0.0,Y home bracket + Y drive block left
