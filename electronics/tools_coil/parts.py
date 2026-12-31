@@ -121,8 +121,8 @@ def main():
     clash = board()
     with PdfPages(HERE.parent / 'I1/holder.pdf', metadata={'CreationDate': None, 'Title': 'Holders of the metal switch I1'}) as pdf:
         for name, s, lines in (
-            ('tray', tray(), ['Printed from PETG or PA12, 0.3 mm floor first: one layer. No support.', 'For the places of the E2S-W15. Two countersunk screws M2.5 x 10 from below into the bridge, holders/holders.pdf. One cable tie.', 'The floor is the side that looks at the metal.']),
-            ('carrier', carrier(), ['Printed from PETG or PA12, floor first, support in the six sided pocket.', 'Nylon screw M8 x 16 (ISO 4017, PA66) goes in from below, then the board.', 'For the hole of 8.2 mm in the bracket of the PR08-2DP. No metal within 12 mm behind the coil.']),
+            ('tray', tray(), ['Printed from PETG, 0.3 mm floor first: one layer. No support.', 'For the places of the E2S-W15. Two countersunk screws M2.5 x 10 from below into the bridge, holders/holders.pdf. One cable tie.', 'The floor is the side that looks at the metal.']),
+            ('carrier', carrier(), ['Printed from PETG, floor first, support in the six sided pocket.', 'Nylon screw M8 x 16 (ISO 4017, PA66) goes in from below, then the board.', 'For the hole of 8.2 mm in the bracket of the PR08-2DP. No metal within 12 mm behind the coil.']),
         ):  # fmt: skip
             assert s.isValid() and len(s.Solids) == 1, name
             bad = s.common(clash).Volume

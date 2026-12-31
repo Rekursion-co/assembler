@@ -11,6 +11,7 @@ Not covered: whether a finish is the best one for a part, and the made parts of 
 import collections as C, copy, csv, glob, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
+import bodies
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
@@ -75,6 +76,8 @@ def load():
         T = texts(H / s)
         X['last'][s] = T[-1] if T else ''
         X['words'][s] = '\n'.join(T[:-1])
+    s = '../electronics/I1/holder.pdf'  # one tray for all places, without a page of general notes
+    X['words'][s] = '\n'.join(texts(H / s))
     for p in sorted(H.glob('**/build/drawings.pdf')):  # the cells: only their notes, cellsheetcheck.py reads the rest
         X['last'][p.relative_to(H).as_posix()] = (texts(p) or [''])[-1]
     for name in ('anodise', 'paint', 'lathe'):
@@ -98,7 +101,8 @@ def KEYS():
     """The parts of each set, from the tables and not from the list of sheets: {set: {name: material}}"""
     if not _K:
         g = lambda f: {r['name']: r['material'] for r in rd(f)}
-        _K['Stages/brackets.pdf'] = {p.stem: '' for r in rd('Stages/adapters.csv') if r['no'] for p in [pathlib.Path(name(r['no'], r['machine'], r['item']))]}  # fmt: skip
+        with_ = {n for L in bodies.blocks().values() for n in L[1:]}  # milled in one piece with another bracket, whose sheet shows them
+        _K['Stages/brackets.pdf'] = {p.stem: '' for r in rd('Stages/adapters.csv') if r['no'] and r['no'] not in with_ for p in [pathlib.Path(name(r['no'], r['machine'], r['item']))]}  # fmt: skip
         _K['Stages/drives.pdf'] = {r['name']: r['note'].split(',')[0] for r in rd('Stages/stageparts.csv')}
         _K['Holders/holders.pdf'] = {name(r['no'], r['machine'], r['item']): r['material'] for r in rd('Holders/holders.csv') if not r['solid'].startswith('no file')}  # fmt: skip
         _K['Units/units.pdf'], _K['Units/feeds.pdf'] = g('Units/units.csv'), g('Units/feeds.csv')
@@ -221,7 +225,7 @@ def check(X):
         elif d == 'Parts/weldments.pdf':
             ok = k.replace('_', ' ') + ' ' in X['words'][d]
         else:
-            ok = d in X['words'] and re.search(rf"^{re.escape(k.split('-')[-1])},", X['words'][d], re.M)
+            ok = d in X['words'] and re.search('^I1, tray' if '-tray-' in k else rf"^{re.escape(k.split('-')[-1])},", X['words'][d], re.M)
         if not ok:
             say('FirstLine/Making/parts.csv', k, f'is on no sheet of {d or "any drawing"}')
     have = {(r['long_mm'], r['lead_mm']): r for r in X['lengths']}
