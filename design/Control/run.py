@@ -570,7 +570,8 @@ def test():
 
     ok(up(), 'does not get ready')
     [do(m, 'job', 'nominal') for m in names]
-    ok(until(lambda q: all(v['state'] == 'RUN' and v['step'] > 0 for v in q.values()), 12.0), 'jobs do not run')
+    # before the first step each axis looks for its home switch: N04 needs 10.5 s for its three and 2.2 s for the step
+    ok(until(lambda q: all(v['state'] == 'RUN' and v['step'] > 0 for v in q.values()), 20.0), 'jobs do not run')
     hang[0] = 0.6
     ok(until(lambda q: any('stood still' in v['fault'] for v in q.values()), 3.0), 'hanging program not noticed')
     [setattr(x, 'job', None) for x in f.plant.m.values()]
