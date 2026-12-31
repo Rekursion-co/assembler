@@ -102,6 +102,30 @@ class Body:
         return ok & (d2 > (s.inner + e) ** 2) if s.inner else ok
 
 
+def inside(L, P, e=0.0):
+    """Which points lie in one of these bodies. A body only meets the points beside it: a plate can have hundreds of holes."""
+    out = np.zeros(len(P), bool)
+    if not len(P) or not L:
+        return out
+    room = 2 * abs(e) + 1e-9
+    X = [P[:, k] for k in range(3)]
+    lo, hi = np.array([x.min() for x in X]), np.array([x.max() for x in X])
+    A, B = np.array([q.lo for q in L]) - room, np.array([q.hi for q in L]) + room
+    near = np.flatnonzero(((A <= hi) & (B >= lo)).all(1))
+    if len(near) < 4:
+        for n in near:
+            out |= L[n].within(P, e)
+        return out
+    k = int(np.argmax(hi - lo))
+    o = np.argsort(X[k], kind='stable')
+    Q, row, on = P[o], X[k][o], np.zeros(len(P), bool)
+    for n, a, b in zip(near, np.searchsorted(row, A[near, k]), np.searchsorted(row, B[near, k], 'right')):
+        if a < b:
+            on[a:b] |= L[n].within(Q[a:b], e)
+    out[o] = on
+    return out
+
+
 class Item:
     def __init__(s, r):
         s.__dict__.update(no=int(r['no']), name=r['name'], make=r['make'], material=r['material'], note=r['note'])
@@ -117,12 +141,7 @@ class Item:
         near = ((P > s.lo - 1e-9) & (P < s.hi + 1e-9)).all(1)
         Q = P[near]
         if len(Q):
-            m = np.zeros(len(Q), bool)
-            for q in s.plus:
-                m |= q.within(Q, e)
-            for q in s.minus if minus is None else minus:
-                m &= ~q.within(Q, -e)
-            out[near] = m
+            out[near] = inside(s.plus, Q, e) & ~inside(s.minus if minus is None else minus, Q, -e)
         return out
 
     def edge(s):
@@ -135,9 +154,12 @@ class Item:
         for k in range(3):
             if not any(c.lo[k] <= s.lo[k] + 0.01 or c.hi[k] >= s.hi[k] - 0.01 for c in s.minus):
                 continue
-            P = []
-            for n, q in enumerate(s.plus + s.minus):
-                i, j = [v for v in range(3) if v != k]
+            low = high = None
+            i, j = [v for v in range(3) if v != k]
+            for q in s.plus + s.minus:
+                P = []
+                if low is not None and q.lo[k] >= low and q.hi[k] <= high:
+                    continue  # no point of it can lie further out than what has been found
                 if q.round and q.axis is not None and q.axis != k:
                     g = np.linspace(0, 2 * math.pi, 14401)
                     o = 3 - k - q.axis
@@ -153,12 +175,16 @@ class Item:
                         T = np.zeros((U.size, 3))
                         T[:, i], T[:, j], T[:, k] = U.ravel(), V.ravel(), t
                         P.append(T)
-            P = np.concatenate(P)
-            up, down = P.copy(), P.copy()
-            up[:, k] += 0.02
-            down[:, k] -= 0.02
-            on = s.metal(up) | s.metal(down)
-            lo[k], hi[k] = P[on, k].min(), P[on, k].max()
+                P = np.concatenate(P)
+                up, down = P.copy(), P.copy()
+                up[:, k] += 0.02
+                down[:, k] -= 0.02
+                z = P[s.metal(up) | s.metal(down), k]
+                if len(z):
+                    low, high = (z.min(), z.max()) if low is None else (min(low, z.min()), max(high, z.max()))
+            if low is None:
+                raise ValueError(f'{s.name}: the cuts leave nothing of it')
+            lo[k], hi[k] = low, high
         return lo, hi
 
     def volume(s, holes=(), n=150000, minus=None):
@@ -191,9 +217,7 @@ class Item:
                 P = g.uniform(q.a, q.b, (n, 3))
                 v = float(np.prod(q.b - q.a))
             times = sum(o.within(P).astype(int) for o in s.plus)
-            out = np.zeros(n, bool)
-            for c in minus:
-                out |= c.within(P)
+            out = inside(minus, P)
             for k, c, a, b, d in holes:
                 o = [i for i in range(3) if i != k]
                 out |= (P[:, k] > a) & (P[:, k] < b) & (np.hypot(P[:, o[0]] - c[o[0]], P[:, o[1]] - c[o[1]]) < d / 2)

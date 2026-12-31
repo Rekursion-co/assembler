@@ -20,24 +20,24 @@ F3,zero bar,cabinet,fuses of 48 V,35,zero of G3
 PE,1,cabinet,earth bar in the cabinet of the cell,38,earth
 PE,2,cabinet,earth bar in the cabinet of the cell,114,earth
 PE,3,cabinet,earth bar in the cabinet of the cell,174,earth
-PE,4,cabinet,earth bar in the cabinet of the cell,369,earth
-PE,5,cabinet,earth bar in the cabinet of the cell,370,earth
-PE,6,cabinet,earth bar in the cabinet of the cell,371,earth
-PE,7,cabinet,earth bar in the cabinet of the cell,372,earth
-PE,8,cabinet,earth bar in the cabinet of the cell,373,earth
-PE,9,cabinet,earth bar in the cabinet of the cell,374,earth
-PE,10,cabinet,earth bar in the cabinet of the cell,375,earth
-PE,11,cabinet,earth bar in the cabinet of the cell,376,earth
-PE,12,cabinet,earth bar in the cabinet of the cell,377,earth
-PE,13,cabinet,earth bar in the cabinet of the cell,378,earth
-PE,14,cabinet,earth bar in the cabinet of the cell,379,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,380,earth of the cell
+PE,4,cabinet,earth bar in the cabinet of the cell,371,earth
+PE,5,cabinet,earth bar in the cabinet of the cell,372,earth
+PE,6,cabinet,earth bar in the cabinet of the cell,373,earth
+PE,7,cabinet,earth bar in the cabinet of the cell,374,earth
+PE,8,cabinet,earth bar in the cabinet of the cell,375,earth
+PE,9,cabinet,earth bar in the cabinet of the cell,376,earth
+PE,10,cabinet,earth bar in the cabinet of the cell,377,earth
+PE,11,cabinet,earth bar in the cabinet of the cell,378,earth
+PE,12,cabinet,earth bar in the cabinet of the cell,379,earth
+PE,13,cabinet,earth bar in the cabinet of the cell,380,earth
+PE,14,cabinet,earth bar in the cabinet of the cell,381,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,382,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,G3,cells cabinet,earth bar in the cells cabinet,23,mains of G3
 PEC,G4,cells cabinet,earth bar in the cells cabinet,28,mains of G4
 PEC,G5,cells cabinet,earth bar in the cells cabinet,33,mains of G5
-PEC,main 2,cells cabinet,earth bar in the cells cabinet,380,earth of the cell
+PEC,main 2,cells cabinet,earth bar in the cells cabinet,382,earth of the cell
 X0,1,cabinet,zero of 24 V,39 40,inputs see 24 V as on
 X0,2,cabinet,zero of 24 V,52 55,zero of G2
 X0,3,cabinet,zero of 24 V,58 60,brake of Z motor
@@ -48,43 +48,44 @@ X0,7,cabinet,zero of 24 V,120 177,zero of 24 V
 X0,8,cabinet,zero of 24 V,211 215,supply of M2
 X0,9,cabinet,zero of 24 V,219 231,supply of M4
 X0,10,cabinet,zero of 24 V,234 239,"24 V of Radiator fan, zero"
-X0,11,cabinet,zero of 24 V,286 290,1 while the drawbar is pushed down
-X0,12,cabinet,zero of 24 V,294 301,1 while a pallet lies on the level in front of the arm
-X0,13,cabinet,zero of 24 V,310 312,"open while both contactors are in, vents in a stop"
-X0C,0,cells cabinet,zero of 24 V in the cells cabinet,336 338 343 345 356 362 364,coil K21
+X0,11,cabinet,zero of 24 V,280 284,1 when the bin for aluminium stands in
+X0,12,cabinet,zero of 24 V,288 292,1 while the drawbar is pushed down
+X0,13,cabinet,zero of 24 V,296 303,1 while a pallet lies on the level in front of the arm
+X0,14,cabinet,zero of 24 V,312 314,"open while both contactors are in, vents in a stop"
+X0C,0,cells cabinet,zero of 24 V in the cells cabinet,338 340 345 347 358 364 366,coil K21
 X1,1,cabinet,signals from the field,227 228,touched
 X1,2,cabinet,signals from the field,249 250,1 while cone air or seal air is there
 X1,3,cabinet,signals from the field,254 255,C
 X1,4,cabinet,signals from the field,271 272,1 above 6 bar on the side of the mill
 X1,5,cabinet,signals from the field,274 275,1 while air flows through the filter
 X1,6,cabinet,signals from the field,277 278,1 while the filter is cooler than 70 C
-X1,7,cabinet,signals from the field,280 281,1 when the bin for aluminium stands in
-X1,8,cabinet,signals from the field,283 284,1 when the bin for steel stands in
-X1,9,cabinet,signals from the field,287 288,1 while the drawbar is pushed down
-X1,10,cabinet,signals from the field,291 292,1 while the drawbar stands high and holds a tool
-X1,11,cabinet,signals from the field,295 296,1 while a pallet lies on the level in front of the arm
-X1,12,cabinet,signals from the field,298 299,1 when the pallet touches the end of the lips
-X1,13,cabinet,signals from the field,302 303,1 while the probe is touched
-X1,14,cabinet,signals from the field,305 306,1 while water flows
-XA,25,cells cabinet,strip of the safety circuit,313 314,"Pallet hatch lock, channel 1"
-XA,26,cells cabinet,strip of the safety circuit,315 316,"Pallet hatch lock, channel 1"
-XA,27,cells cabinet,strip of the safety circuit,317 318,"Pallet hatch lock, channel 2"
-XA,28,cells cabinet,strip of the safety circuit,319 320,"Pallet hatch lock, channel 2"
-XA,29,cells cabinet,strip of the safety circuit,321 322,"Chip hatch lock, channel 1"
-XA,30,cells cabinet,strip of the safety circuit,323 324,"Chip hatch lock, channel 1"
-XA,31,cells cabinet,strip of the safety circuit,325 326,"Chip hatch lock, channel 2"
-XA,32,cells cabinet,strip of the safety circuit,327 328,"Chip hatch lock, channel 2"
-XA,33,cells cabinet,strip of the safety circuit,329 330,open button not pressed
-XA,34,cells cabinet,strip of the safety circuit,331 332,open button not pressed
-XA,35,cells cabinet,strip of the safety circuit,333 334,open button not pressed
-XA,36,cells cabinet,strip of the safety circuit,351 352 357,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,37,cells cabinet,strip of the safety circuit,353 354,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,38,cells cabinet,strip of the safety circuit,355 356,"solenoid of Pallet hatch lock, zero"
-XA,39,cells cabinet,strip of the safety circuit,357 358,jumper between two terminals
-XA,40,cells cabinet,strip of the safety circuit,359 360,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,41,cells cabinet,strip of the safety circuit,361 362,"solenoid of Chip hatch lock, zero"
-XA,42,cells cabinet,strip of the safety circuit,365 366,reset
-XA,43,cells cabinet,strip of the safety circuit,367 368,reset
+X1,7,cabinet,signals from the field,281 282,1 when the bin for aluminium stands in
+X1,8,cabinet,signals from the field,285 286,1 when the bin for steel stands in
+X1,9,cabinet,signals from the field,289 290,1 while the drawbar is pushed down
+X1,10,cabinet,signals from the field,293 294,1 while the drawbar stands high and holds a tool
+X1,11,cabinet,signals from the field,297 298,1 while a pallet lies on the level in front of the arm
+X1,12,cabinet,signals from the field,300 301,1 when the pallet touches the end of the lips
+X1,13,cabinet,signals from the field,304 305,1 while the probe is touched
+X1,14,cabinet,signals from the field,307 308,1 while water flows
+XA,25,cells cabinet,strip of the safety circuit,315 316,"Pallet hatch lock, channel 1"
+XA,26,cells cabinet,strip of the safety circuit,317 318,"Pallet hatch lock, channel 1"
+XA,27,cells cabinet,strip of the safety circuit,319 320,"Pallet hatch lock, channel 2"
+XA,28,cells cabinet,strip of the safety circuit,321 322,"Pallet hatch lock, channel 2"
+XA,29,cells cabinet,strip of the safety circuit,323 324,"Chip hatch lock, channel 1"
+XA,30,cells cabinet,strip of the safety circuit,325 326,"Chip hatch lock, channel 1"
+XA,31,cells cabinet,strip of the safety circuit,327 328,"Chip hatch lock, channel 2"
+XA,32,cells cabinet,strip of the safety circuit,329 330,"Chip hatch lock, channel 2"
+XA,33,cells cabinet,strip of the safety circuit,331 332,open button not pressed
+XA,34,cells cabinet,strip of the safety circuit,333 334,open button not pressed
+XA,35,cells cabinet,strip of the safety circuit,335 336,open button not pressed
+XA,36,cells cabinet,strip of the safety circuit,353 354 359,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,37,cells cabinet,strip of the safety circuit,355 356,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,38,cells cabinet,strip of the safety circuit,357 358,"solenoid of Pallet hatch lock, zero"
+XA,39,cells cabinet,strip of the safety circuit,359 360,jumper between two terminals
+XA,40,cells cabinet,strip of the safety circuit,361 362,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,41,cells cabinet,strip of the safety circuit,363 364,"solenoid of Chip hatch lock, zero"
+XA,42,cells cabinet,strip of the safety circuit,367 368,reset
+XA,43,cells cabinet,strip of the safety circuit,369 370,reset
 Xbrakes,1,cabinet,"24 V, group brakes",53 54,24 V for brakes
 Xbrakes,2,cabinet,"24 V, group brakes",61 73,Z home
 Xbrakes,3,cabinet,"24 V, group brakes",91 108,Lift home 1
@@ -94,17 +95,17 @@ Xdrives,2,cabinet,"24 V, group drives",175,"electronics of the drive, stays on"
 Xmodules,1,cabinet,"24 V, group modules",209 210,24 V for modules
 Xmodules,2,cabinet,"24 V, group modules",214 218,supply of M3
 Xoutputs,1,cabinet,"24 V, group outputs",229 230,24 V for outputs
-Xoutputs,2,cabinet,"24 V, group outputs",259 307,"red, stopped by a fault"
-Xoutputs,3,cabinet,"24 V, group outputs",311,"fan of the cabinet, always on"
+Xoutputs,2,cabinet,"24 V, group outputs",259 309,"red, stopped by a fault"
+Xoutputs,3,cabinet,"24 V, group outputs",313,"fan of the cabinet, always on"
 Xsensors,1,cabinet,"24 V, group sensors",225 226,24 V for sensors
 Xsensors,2,cabinet,"24 V, group sensors",248 253,1 while cone air or seal air is there
 Xsensors,3,cabinet,"24 V, group sensors",263 265,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes when the time to stop is over"
 Xsensors,4,cabinet,"24 V, group sensors",268 270,C
 Xsensors,5,cabinet,"24 V, group sensors",273 276,1 while air flows through the filter
-Xsensors,6,cabinet,"24 V, group sensors",279 282,1 when the bin for aluminium stands in
-Xsensors,7,cabinet,"24 V, group sensors",285 289,1 while the drawbar is pushed down
-Xsensors,8,cabinet,"24 V, group sensors",293 297,1 while a pallet lies on the level in front of the arm
-Xsensors,9,cabinet,"24 V, group sensors",300 304,1 while the probe is touched
+Xsensors,6,cabinet,"24 V, group sensors",279 283,1 when the bin for aluminium stands in
+Xsensors,7,cabinet,"24 V, group sensors",287 291,1 while the drawbar is pushed down
+Xsensors,8,cabinet,"24 V, group sensors",295 299,1 while a pallet lies on the level in front of the arm
+Xsensors,9,cabinet,"24 V, group sensors",302 306,1 while the probe is touched
 Xvalves,1,cabinet,"24 V, group valves",241 242,24 V for valves
 Xvalves,2,cabinet,"24 V, group valves",244 246,open
-Xvalves,3,cabinet,"24 V, group valves",251 309,open
+Xvalves,3,cabinet,"24 V, group valves",251 311,open

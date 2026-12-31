@@ -99,4 +99,4 @@ LA097,99,Cabinet lid,1,S275JR,sheet,1.5,400,700,cut to size,2.929,3.297,"dealer 
 LA098,100,Cabinet plate,1,S275JR,sheet,2,336,644,cut to size,3.324,3.397,"dealer cuts it to size, openings on a used mill of the workshop","dealer cuts it to size, openings on a used mill of the workshop",
 LA099,101,Cabinet strip + Cabinet strip 2,2,S275JR,flat,6,15,320,"sawn to size, 0/+0.5",0.2249,0.4522,"used mill of the workshop, welder of the workshop","mill cell, welding outside",Cabinet: welded
 LA100,102,Tool pump bracket,1,EN AW-6082-T6,sheet,2,42,110,"flat size, to be corrected for the bend radius. 1 piece of 42 x 110 mm, 4 folds of 42 mm",0.02382,0.02495,"dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop","dealer cuts it to size, openings on a used mill of the workshop, hand folder of the workshop",
-LA101,103,Tool nozzle,1,PETG,filament,,,,15 % for supports and waste (assumption),0.06906,0.07942,printer of the workshop,printer of the workshop,
+LA101,103,Tool nozzle,1,PETG,filament,,,,15 % for supports and waste (assumption),0.0691,0.07946,printer of the workshop,printer of the workshop,

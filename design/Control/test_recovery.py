@@ -2,7 +2,7 @@
 Crash in the middle of a move, a record cut short, an axis pushed by hand while the power was off. Nothing may move until a person has looked, and at the end every axis stands where the program says.
 
 python test_recovery.py             all machines
-python test_recovery.py --planted   puts nine old faults back, one at a time. Each one must be noticed
+python test_recovery.py --planted   puts ten faults in, one at a time. Each one must be noticed
 """
 
 import json, pathlib, random, struct, sys, tempfile, time, concurrent.futures as F
@@ -115,6 +115,14 @@ def late():
             go(0.0, max(2.0, abs(far) / 400))
             if not d.slip and not d.off_home:
                 say(f'a belt that jumped by {by:g} is not noticed')
+        if abs(far) > 400:  # an axis that never turns back: it meets its flag on the way out only
+            for by in (0.0, 20.0, -20.0):
+                d.slip, d.off_home, slip[0] = 0.0, False, 0.0
+                go(0.0, 9.0)
+                d.slip, slip[0] = 0.0, by
+                go(far, abs(far) / 400)
+                if bool(d.slip) != bool(by):
+                    say(f'on the way out only, a belt that jumped by {by:g}: {d.slip:.1f}')
     return bad
 
 
@@ -355,6 +363,16 @@ def plant(fault):
         E.Drive.into = both
     if fault == 'the swing ends before the switch is off':
         E.swing = R.swing = lambda a: 0.7 * min(1.0, abs(a['edge']) / 1.5)
+    if fault == 'nobody looks at the switch on the way out':
+        way = E.Drive.into
+
+        def home_only(s, b, now):
+            old = s.slip
+            way(s, b, now)
+            if s.edge is not None and s.back != (s.edge > 0):
+                s.slip = old
+
+        E.Drive.into = home_only
     if fault == 'nobody looks at the switch at home':
         E.DARK = 1e9
     if fault == 'the flag of a turning axis comes only once':
@@ -375,6 +393,7 @@ FAULTS = (
     'the swing ends before the switch is off',
     'the flag of a turning axis comes only once',
     'nobody looks at the switch at home',
+    'nobody looks at the switch on the way out',
 )
 
 

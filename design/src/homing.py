@@ -7,7 +7,7 @@ import csv, itertools, json, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 import numpy as np
 import bodies, sweep
-from homeswitch import FAST, LEVER, PLUNGER, SENSOR, near
+from homeswitch import FAST, INDUCTIVE, LEVER, PLUNGER, near
 from control import trace
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'Control'))
@@ -178,7 +178,7 @@ def main(seed=False):
                         axis=n,
                         drive=d,
                         item=x['items'],
-                        switch=SENSOR if n in FAST else PLUNGER if abs(a['edge']) < 1 else LEVER,
+                        switch=INDUCTIVE if n in FAST else PLUNGER if abs(a['edge']) < 1 else LEVER,
                         home_side='+' if s > 0 else '-',
                         changes_at=a['edge'],
                         unit=a['unit'],
@@ -191,6 +191,8 @@ def main(seed=False):
                         + (
                             ' - here 0.2 mm, this axis has only 1 mm of room: mount it in a slot'
                             if abs(a['edge']) < 1
+                            else ' - here 0.2 mm, the slide has only 3 mm behind its home: look that the carriage can go 2.8 mm past home before you turn the motor on'
+                            if 'room' in a
                             else ''
                         ),
                     )
