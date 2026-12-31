@@ -59,7 +59,7 @@ Every motor that the cell makes has its own set of papers in [made/](made): a cu
 
 What a builder should know first:
 
-- **The first line makes its small motors, pumps and grippers itself.** These stay bought: servos (M60, M60B), the motor with a hollow shaft at N08/R5 (it needs 0.2 degrees), the inlet fan of the oven N09 (ours gives 15 m³/h and 20 are wanted) and the hot air fan of the oven (its circuit gives 230 V, ours needs 24 V). The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
+- **The first line makes its small motors, pumps and grippers itself.** These stay bought: servos (M60, M60B), the motor with a hollow shaft at N08/R5 (it needs 0.2 degrees), the inlet fan of the oven N09 (ours gives 12 m³/h and 20 are wanted) and the hot air fan of the oven (its circuit gives 230 V, ours needs 24 V). The rows with `first_line` = `buy` in [replaces.csv](inputs/replaces.csv) say why.
 - **The vacuum pump has 3 % to spare against the data sheet of the bought one,** 2.05 against 1.99 L/min at 58 kPa. A machine with the leak that we assume needs half of it. Nobody has measured that leak. If the first pump gives less, turn it faster: at 5,500 rpm it gives 2.6 by calculation.
 - **Life of the diaphragm is a guess:** change it every 1,000 hours until ten of them are known.
 - **The actuators A15 cannot be finished yet.** Nobody has drawn their drive board, and ours do not know their place after a power cut. So the 36 of the first line are bought (F288).
@@ -100,7 +100,7 @@ All numbers of our own motors are calculated.
 | Servo A6-EC400, 400 W | H-Stock-saw/R6 | 1 | M60 | US$562 against US$113 | the same |
 | Servo A6-EC400 with brake | N01/Z6 | 1 | M60B | US$570 against US$134 | the same |
 | Motor with a hollow shaft, 8HY0001-7SK | N08/R5 | 1 | M20A | The placing head needs its angle within 0.2°. Hall sensors beside a hollow shaft do not reach that | A ring with many poles or an optical disc, and a trial that measures the angle |
-| Inlet fan 614NHH, 24 V | oven N09 | 1 | M36B | Ours gives 15 to 17 m³/h through its mat, the oven wants 20 to 40. The motor shuts a third of the hole of 60 mm | A hole of 120 mm and the wheel of 108 |
+| Inlet fan 614NHH, 24 V | oven N09 | 1 | M36B | Ours gives 12 to 13 m³/h through its mat, the oven wants 20 to 40. The motor shuts a third of the hole of 60 mm | A hole of 120 mm and the wheel of 108 |
 | Hot air fan YJ61-16 | oven N09 | 1 | M36H | The circuit P-O1 gives it 230 V. Ours needs 24 V and 2 A, and 230 V would destroy it | A new circuit for this fan |
 | Step motor 17HS19 | press of the bench N22 | 1 | M42 | US$18.75. The bench is built before the cell has made its first motor | nothing, it can stay |
 | Fan inside the supply RSP-1000-48 | heaters | 1 | none | It sits in a sealed supply | The UHP-1000-48 has no fan and costs US$3 more. It has another shape |
@@ -138,12 +138,14 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 | `../src/ownparts.py` | **The one place that says of which parts each motor consists** |
 | `../src/ownheads.py`, `../src/ownduty.py` | What sits on a finished motor: pump head, worm gear, fans, roller, and the gripper. What each place needs and what they give |
 | `../src/ownmotors.py`, `../src/ownmotorcheck.py`, `../src/headfit.py` | Write the papers in made/, and read them back as a workshop would |
+| `../src/cabinetwarm.py` | How warm each cabinet gets with new and full filter mats and with a dead fan, and how long the mats last: [cabinet_warm.csv](made/cabinet_warm.csv), [cabinet_mats.csv](made/cabinet_mats.csv). The limits of the parts are in `inputs/cabinet_limits.csv` |
 | `inputs/own_*.csv` | Change these: numbers and prices of bought parts, glue, bars, steps, open points |
 | [data/](data) | Generated, do not change |
 
 ```sh
 python design/Motors/src/program.py --check            # writes parts and moves again
 python design/src/ownduty.py                           # what pumps, gears, fans and grippers give
+python design/src/cabinetwarm.py                       # how warm the cabinets get
 python design/src/ownmotors.py                         # draws the motors, needs FreeCAD, about 8 minutes
 python design/src/ownmotorcheck.py                     # reads the papers and the order back
 cd verify

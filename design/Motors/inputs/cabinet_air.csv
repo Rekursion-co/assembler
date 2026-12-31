@@ -1,5 +1,5 @@
 cabinet,area,fan,fans,filter,filters,place,fan_x,fan_y,filter_x,filter_y,why
-power,Cabinets,M36C,2,V120,2,"door, fans below, filters above them",225 575,135,225 575,1065,"497 W, 44.0 °C with both fans"
+power,Cabinets,M36C,2,V120,2,"door, fans below, filters above them",225 575,135,225 575,1065,"499 W, 44.1 °C with both fans"
 D1,Cabinets,M36C,2,V120,2,"door, fans below, filters above them",225 575,135,225 575,1065,"361 W, 40.2 °C with both fans"
 D2,Cabinets,M36C,2,V120,2,"door, fans below, filters above them",225 575,135,225 575,1065,"410 W, 41.6 °C with both fans"
 cells cabinet,Cells,M36C,2,V120,2,"door, fans below, filters above them",225 575,135,225 575,1065,"435 W. 45.3 °C with one fan, 39.2 °C with two"

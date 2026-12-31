@@ -329,6 +329,7 @@ python simcell.py Axis Lift      # both with simulated hardware and their pages
 python holes.py --test           # what finds the holes in the pictures of the axis cell
 python simaxis.py --minutes      # how long each kind of tray takes, after a change of the axis cell
 python care.py --test            # the questions that come every day, week or month
+python air.py --test             # dead fans, full mats and broken thermometers in the cabinets
 python disc.py                   # how often a person changes cutters at the mill cell, and which cutters the line needs
 python pull.py --check           # how hard each wire is pulled while a stator is wound
 python pace.py --test            # what measures whether the computer keeps time

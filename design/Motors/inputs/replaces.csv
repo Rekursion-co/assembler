@@ -17,8 +17,8 @@ label roll motor,gear motor 12 mm,M20F,1,label roll motor,"The M20 stands outsid
 vacuum pump 24 V,pump,M36P,16,24 V vacuum pump 3-6 L/min,"One diaphragm of 40 x 40 mm on a pin 1.8 mm beside the shaft. 2.1 L/min at 58 kPa, calculated, the bought one 2.0",
 filter fan 120 mm,fan,M36C,6,"filter fan 120 mm, 24 V","Wheel of 108 mm with frame, grille and mat for the same opening of 124 x 124 in the door. Which cabinet has which fan and filter: cabinet_air.csv",
 cells cabinet M36C,cells cabinet,M36C,2,,fans in the door of the cabinet of the four cells,
-motor cell cabinet M36C,cells cabinet,M36C,1,,fan in the door of the small cabinet of the motor cell. The cell makes it and the two of the cells cabinet before all other motors. Until then it works two hours at a time at most,
-614NHH,fan,M36B,1,614NHH,"Drawn, but it gives 15 to 17 m3/h through its mat by calculation and the oven wants 20 to 40: a motor of 36 mm shuts a third of a hole of 60 mm. The first line buys the fan",buy
+motor cell cabinet M36C,cells cabinet,M36C,1,,fan in the door of the small cabinet of the motor cell. The cell makes it and the two of the cells cabinet before all other motors. Until then it works one hour at a time at most,
+614NHH,fan,M36B,1,614NHH,"Drawn, but it gives 12 to 13 m3/h through its mat by calculation and the oven wants 20 to 40: a motor of 36 mm shuts a third of a hole of 60 mm. The first line buys the fan",buy
 YJ61-16,oven fan,M36H,1,YJ61-16,"Drawn: the motor stands 40 mm over the roof, only a shaft and a wheel of stainless steel are in the hot air. But the oven gives its fan 230 V (circuit P-O1), and this motor stands 24 V. The first line buys the fan until that circuit is drawn again",buy
 EPG02 gripper,gripper,A15G,4,EPG02,"The motor of the A15, its nut is a wedge that draws two jaws together. 24 x 32 x 82 mm, both jaws in the front end. It holds without current",
 closed loop 42 mm step motor,station turner,M42P,1,,"Winding station. 24 mm long, so the drive board fits behind it",
