@@ -613,6 +613,9 @@ def rows(F, text):
 # ---------------------------------------------------------------- the steps at the lathe
 
 
+HALF = 'half of the disc milled off'
+
+
 def turned(F, mat):
     """The axis of a part that is turned from round bar, or nothing."""
     L = F['size']
@@ -633,6 +636,10 @@ def turned(F, mat):
 def lathe(F, R, p):
     """What to do at the lathe and after it, in order."""
     k = turned(F, p['mat'])
+    # a disc that is turned whole and loses one half at the mill: its middle is not the middle of what is left
+    half = next((r for r in R if r['kind'] == 'round' and r['what'].endswith('180 degrees')), None) if HALF in p['mat'] else None
+    if half:
+        k = 'xyz'.index(half['axis'])
     if (
         k is None
         or any(w in p['mat'] for w in ('printed', 'sheet', 'rolled', 'folded', 'bent'))
@@ -643,13 +650,17 @@ def lathe(F, R, p):
     L = F['size'][k]
     ax = 'xyz'[k]
     i, j = [v for v in range(3) if v != k]
+    c = half['at'] if half else [v / 2 for v in F['size']]
     mid = (
         lambda r: r.get('axis') == ax
         and r['at'][i] is not None
-        and abs(r['at'][i] - F['size'][i] / 2) < 0.06
-        and abs(r['at'][j] - F['size'][j] / 2) < 0.06
+        and abs(r['at'][i] - c[i]) < 0.06
+        and abs(r['at'][j] - c[j]) < 0.06
     )
-    out = sorted((r for r in R if r['kind'] == 'outside' and mid(r)), key=lambda r: r['a'])
+    out = [r for r in R if r['kind'] == 'outside' and mid(r)]
+    if half:
+        out.append(half | dict(kind='outside', what=f"Ø{N(half['d'])}"))
+    out.sort(key=lambda r: r['a'])
     ins = sorted(
         (
             r
@@ -790,6 +801,12 @@ def lathe(F, R, p):
         rest = [r for r in rest if r not in pins]
     if rest:
         S.append('Then at the mill: line ' + ', '.join(str(r['n']) for r in rest))
+    if half:
+        e = max((i, j), key=lambda v: abs(F['size'][v] / 2 - c[v]))  # the way in which half of it is gone
+        low = c[e] < F['size'][e] / 2
+        S.append(
+            f"Last, mill half of the disc off: line {half['n']}, from {run(half)}, stays only from {'xyz'[e]} = {N(c[e] if low else 0)} to {N(F['size'][e] if low else c[e])}. The hub stays round"
+        )
     return S
 
 
