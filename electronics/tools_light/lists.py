@@ -74,7 +74,10 @@ def write(name, here, circuit, p, least, drill, pad):
         if where[k][0] == 'N21':
             a, b = kit.LAND[q['shape']][1]
             big.append([ref, shop[k]['maker_number'], round(x, 3), round(y, 3), round(turn, 3), max(a, b), min(a, b), shop[k]['height_mm'], shop[k]['mass_g'], 505, where[k][1], where[k][2], circuit.FEED[k][0], circuit.FEED[k][1]])  # fmt: skip
-    kit.table(here / 'big.csv', 'ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies'.split(','), sorted(big, key=lambda r: (r[10], r[11], r[0])))  # fmt: skip
+    if big:
+        kit.table(here / 'big.csv', 'ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies'.split(','), sorted(big, key=lambda r: (r[10], r[11], r[0])))  # fmt: skip
+    else:  # N21 has nothing to place on such a board
+        (here / 'big.csv').unlink(missing_ok=True)
     what = {'GND': '0 V', 'P24': '24 V of all sensors on the panel, switched on last', 'SWCLK': 'clock of all sensors', 'TYPE': f'resistor of {circuit.TYPE} kOhm to 0 V'} | getattr(circuit, 'FIELD', {})  # fmt: skip
     out = []
     for n, net in sorted(p.field.items()):

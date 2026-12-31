@@ -44,9 +44,9 @@ SUS = '1.4305, turned'
 CHIP, GAP, BOARD, MAGNET = (
     1.1,
     0.8,
-    1.6,
+    2.0,
     2.5,
-)  # chip on its board, air over the magnet, the board, the magnet of the encoder
+)  # chip on its board, air over the magnet, the board (electronics/E1), the magnet of the encoder
 
 # What stands at the front has to be the same as at the bought motor. pilot: diameter and height, holes: half pitch and thread, shaft: length outside.
 # front, rear: the caps, where the table of the magnetic sizes cannot be made. body: half pitch or place of the screws that hold the motor together
@@ -208,7 +208,7 @@ def tail(M, brake=False):
 
 
 def encoder(M, top, end, long, places, wide, corner):
-    """Magnet, bought board, holder and cover behind a cap or a brake. top: the face they stand on, end: end of the shaft, long: room up to the end of the motor."""
+    """Magnet, our board E1, holder and cover behind a cap or a brake. top: the face they stand on, end: end of the shaft, long: room up to the end of the motor."""
     up = end + (MAGNET if M.kind != 'M42P' else 1.5)
     chip = up + GAP
     under = chip + CHIP
@@ -216,11 +216,11 @@ def encoder(M, top, end, long, places, wide, corner):
     hole = 10.3
     M.add(
         'encoder', 'Encoder board with the chip MT6835', 1, 'buy', 'MT6835 board',
-        ops=[(1, ('box', -11, 11, -11, 11, under, under + BOARD)), (1, ('box', -2.2, 2.2, -2.5, 2.5, chip, under))],
+        ops=[(1, ('box', -9, 9, -9, 9, under, under + (BOARD if M.kind != 'M42P' else 1.6))), (1, ('box', -2.2, 2.2, -2.5, 2.5, chip, under))],
     )  # fmt: skip
     M.add(
         'holder', 'Holder of the encoder board', 1, 'make', 'PETG, printed',
-        f'The board is glued on its upper face, {under - top:g} above the cap. The chip stands over the middle of the shaft within 0.3 and {GAP:g} over the magnet. The size of a bought board is not known: measure the first one, then set the window.',
+        f'The board is glued on its upper face, {under - top:g} above the cap. The chip stands over the middle of the shaft within 0.3 and {GAP:g} over the magnet. The board is 18 x 18, electronics/E1, and its wires leave on the side away from the magnet.',
         [(1, cyl(14, top, under)), (-1, ('box', -7.5, 7.5, -7.5, 7.5, top, under)), *[(-1, cyl(CLEAR[2] / 2, top, under, x, 0)) for x in (-hole, hole)], *[(-1, cyl(2.0, under - 1.2, under, x, 0)) for x in (-hole, hole)]],
         minutes=(10, 0.5), who='printer',
     )  # fmt: skip
@@ -597,7 +597,7 @@ def servo(kind):
         )
         tail(M, brake)
     else:
-        M.add('board', {'M36': 'Drive board with three phases, 24 V', 'M20': 'Drive board, step and direction'}[k], 1, 'open', f'board {k}')  # fmt: skip
+        M.add('board', {'M36': 'Drive board with three phases, 24 V', 'M20': 'Drive board, step and direction'}[k], 1, 'buy', f'board {k}')  # fmt: skip
         M.add('leads', 'Loose wires, 300 mm', 1, 'buy', 'lead set')
     M.said = dict(front=F, stack=S, rear=B, brake=extra, encoder=m['encoder'], long=top + extra + m['encoder'], table=m['front'] + S + B + extra + m['encoder'], sheets=n)  # fmt: skip
     return M
@@ -681,7 +681,7 @@ def actuator(kind):
     bearing(M, 'rear_bearing', 'Ball bearing, rear', 'MR52ZZ', y0)
     M.add('body_screws', 'Tie rod M1.6 with nut', 4, 'buy', 'rod M1.6', ops=[(1, cyl(0.78, F - 4, top + 1.3, *p)) for p in P])  # fmt: skip
     M.add('sensor_magnet', 'Magnet of the angle sensor', 1, 'buy', 'magnet 4x2', ops=[(1, cyl(2.0, end, end + 2.0))])
-    M.add('board', 'Drive board with angle sensor', 1, 'open', 'board A15')
+    M.add('board', 'Drive board with angle sensor', 1, 'buy', 'board A15')
     M.add('cover', 'Cover over board and sensor', 1, 'make', 'PETG, printed', 'Glued on with silicone, so that it can come off again.', [(1, ('box', -7.5, 7.5, -7.5, 10.5, top, top + E)), (-1, ('box', -6.5, 6.5, -6.5, 9.5, top, top + E - 1)), *[(-1, cyl(1.7, top, top + 1.6, *p)) for p in P]], minutes=(8, 0.5), who='printer')  # fmt: skip
     M.add('leads', 'Cable with 5 wires, 300 mm', 1, 'buy', 'lead set')
     M.said = dict(front=F, stack=S, rear=B, brake=0, encoder=E, long=top + E, table={'A15': 82.0, 'A15L': 102.0}[kind], sheets=n, stroke=stroke)  # fmt: skip

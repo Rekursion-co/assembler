@@ -34,7 +34,7 @@ A15 A15L,70,hand,Glue the core on the screw,retaining compound 638 with activato
 A15 A15L,80,hand,"Bush into the body, bearing 693ZZ on the screw and into its seat","arbor press, sleeves","200 N at most, compound 638 under the inner ring",screw turns freely,2
 A15 A15L,90,hand,"Nut and rod together, grease, onto the screw from the front",grease NLGI 2,"rod out by {stroke}, then in",slides without jamming when the screw is turned by hand,3
 A15 A15L,100,hand,"Stator, rear bearing, rear cap, four tie rods",tie rods M1.6,0.06 Nm crosswise,"{gap15} of air at the magnets: shaft free all round",5
-A15 A15L,110,hand,"Magnet of the sensor, drive board, cable, cover",,nobody has drawn the board: this step waits for it,"place in 4 to 20 mA, place back 0 to 3.3 V",6
+A15 A15L,110,hand,"Magnet of the sensor, two block magnets on the nut, drive board, cable, cover","epoxy DP420, STLINK-V3MINIE for the program and for learning","electronics/A15/README.md, Fitting","place in 4 to 20 mA, place back 0 to 3.3 V",6
 A15 A15L,120,hand,"Run it in and test it: push with {push} N, full way, 50 times",scale or weight,0.25 for the place,"current below 1.7 A, stands still against {push} N without current",4
 M60 M60B M60F M36 M20,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,{sheets} sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60 M60B M60F M36 M20,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height {stack} +0.1/-0.2,0
@@ -49,7 +49,7 @@ M60B,100,hand,"Brake: counter plate, hub, disc, sleeves, armature, springs, magn
 M60 M60B M60F,110,hand,"Glue the magnet of the encoder on the end of the shaft, screw the holder on, set the board to 1,000 lines and glue it","epoxy DP420, SPI adapter for the setting","chip {air} over the magnet, middle within 0.3","1,000 lines on A and B in one turn, error below 0.1 degrees after the calibration run of the chip",5
 M60 M60B M60F,112,hand,"Join the three phases to the loose wires, crimp the plugs","solder, sleeves, crimp tool for Micro-Fit","U, V, W in this order. ENC: 1 5 V, 2 A, 3 B, 5 0 V",pull every wire with 20 N,6
 M60 M60B M60F,114,hand,Cover on,screws M2 or silicone,,shaft turns freely,1
-M36 M20,110,hand,"Join the three phases to the drive board, loose wires on the board",,nobody has drawn the board: this step waits for it,shaft turns freely,6
+M36 M20,110,hand,"Join the three phases to the drive board, loose wires on the board, let it learn before the load is on",,electronics/M36/README.md and electronics/A15/README.md,shaft turns freely,6
 M60 M60B M60F M36 M20,120,cell: test,"Resistance, insulation, back voltage, no-load current, torque at two speeds",a loose test lead,{test} s,at least 80 % of the calculated torque,1
 M60S,10,cell: cut,Cut the sheets of stator and rotor,laser 300 W,{sheets} sheets each,"P12: teeth within 0.02, burr below 0.03",0
 M60S,20,cell: press,"Bond stator, later the rotor core",plates at 225 °C,"until the middle has 200 °C, then 300 s",height {stack} +0.1/-0.2,0

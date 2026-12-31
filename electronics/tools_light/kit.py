@@ -122,6 +122,8 @@ class Unit:
         s.tall = {}  # part: boxes where it finds no room below the board
         s.air = {}  # part: mm of free room around it, for the tracks that leave it
         s.gap = GAP  # mm: copper to copper. A crowded board takes the 0.15 of rules.csv, then three steps of the grid lie between two tracks and not four
+        s.lanes = []  # boxes on the layer of the supply where no track may cut its plane, holes may
+        s.fair = False  # True: the router makes only the cells dear that nets fought over, not their whole ways. It finds ways on a crowded board where it did not before
         s.cut, s.short = None, ()  # x where a shorter board breaks off, and the variants that are shorter
 
     def add(s, ref, kind, shape, x=None, y=None, turn=0, **nets):
@@ -146,6 +148,8 @@ class Unit:
             text += repr((s.bare, s.pours, s.stitch))
         if s.cut:
             text += repr(s.cut)
+        if s.lanes:
+            text += repr([b.bounds for b in s.lanes])
         return hashlib.sha256(text.encode()).hexdigest()[:16]
 
     def pads(s):
@@ -230,6 +234,8 @@ class Unit:
                 fixed.append(dict(net='#', layers=[0, 1, 2], shape=move(['r', (a + c) / 2, (b + d) / 2, (c - a) / 2, (d - b) / 2])))
         for net, x, y in s.stitch:
             fixed += [dict(net=net, layers=[0, 1, 2], shape=move(['s', x, y, x, y, RING / 2])), dict(net='#', layers=[], shape=move(['s', x, y, x, y, 0.3]))]
+        for x0, y0, x1, y1 in (b.bounds for b in s.lanes):
+            fixed.append(dict(net='#', layers=[2], shape=move(['r', (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2]), lane=True))
         a = EDGE - ROOM
         for lo, hi in ((-1, s.tab - TAB / 2 + a), (s.tab + TAB / 2 - a, s.d + 1)):
             fixed.append(
@@ -280,7 +286,7 @@ class Unit:
                 )
         items.sort(key=lambda i: (i['kind'] != 'drop', -max(i['widths']), len(i.get('pads', []))))
         return dict(
-            W=W, D=s.d, STEP=STEP, GAP=s.gap, EDGE=e, VIA=RING, pads=pads, fixed=fixed, zones={n: zone for n in s.planes}, inner=zone, items=items
+            W=W, D=s.d, STEP=STEP, GAP=s.gap, EDGE=e, VIA=RING, pads=pads, fixed=fixed, zones={n: zone for n in s.planes}, inner=zone, items=items, **({'fair': True} if s.fair else {})
         ), (mx, my)  # fmt: skip
 
     def route(s, file, seconds=240):
@@ -309,8 +315,9 @@ class Unit:
             whole = [h for h in holes if found[0][1].intersects(h)]
             for _, g in found[1:]:
                 a, b = min(((a, b) for a in holes if g.intersects(a) for b in whole), key=lambda z: z[0].distance(z[1]))
+                w = [s.wide.get(net, 0.2)]
                 if near(a) != near(b):
-                    out.append(dict(id=f'{net}+{near(a)}', net=net, kind='tree', pads=[near(b), near(a)], widths=[0.2], thin=[0.2], flat=False))
+                    out.append(dict(id=f'{net}+{near(a)}', net=net, kind='tree', pads=[near(b), near(a)], widths=w, thin=w, flat=False))
         return out
 
     def load(s, file):

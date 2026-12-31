@@ -19,6 +19,16 @@ Five more belong to the module [N22](../design/Modules/N22/README.md), which cal
 | [F1 force button](F1/README.md) | load buttons of 44 to 890 N | 35 |
 | [C1 calibrator card](C1/README.md) | nothing, it measures and calibrates in N22. A second one reads the [probe of the gauge cell](C1/gauge/README.md) | 2 |
 
+Three more belong to the motors that the first line [winds itself](../design/Motors/README.md). They are panels of small boards too.
+
+| Board | Takes the place of | The first line needs |
+|---|---|---|
+| [A15 strip](A15/README.md) | the drive inside the bought small actuators, grippers and gear motors | 44, of four kinds |
+| [M36 square](M36/README.md) | the drive of bought pumps and fans | 23 |
+| [E1 encoder](E1/README.md) | a ready encoder board of a shop | 169 |
+
+A15 and M36 have [one circuit, one program and one simulation](drive/README.md).
+
 R1 and D4 make the parts of one full line about US$12,600 cheaper, freight and reserve included. [price_with_boards.csv](../planning/price_with_boards.csv) has the sum with and without N21. The first line buys its boards assembled, because N21 comes after it. Later lines get them from the line before, which saves another US$900. Our own sensors save US$4,700 more, with the whole N22 paid from it.
 
 Both answer on the bus like the parts they replace. The control program does not have to change, each machine can change over alone, and the bought part stays the way back.

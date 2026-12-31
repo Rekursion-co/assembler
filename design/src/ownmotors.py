@@ -280,7 +280,7 @@ def order(count, good):
         more = {}
         if r['how'] == 'ask':
             more['open'] = (
-                'nobody has drawn this board yet. Draw it, or buy the finished actuators: design/Motors/made/open.csv'
+                'nobody has drawn this part yet: design/Motors/made/open.csv'
             )
         seen = 'search' if 'search result' in r['note'] else 'page' if r['source'] else ''
         out.append((r['pieces'], f(r['usd']), dict(item=r['item'], unit='pieces', what='for the motors that we make', who=', '.join(r['who']), how=r['how'], maker=r['maker'], part_number=r['part_number'], specification=r['specification'], source=r['source'], seen=seen, file='Motors/made/parts.csv', price_is=r['price_is'], note=r['note'], **more)))  # fmt: skip

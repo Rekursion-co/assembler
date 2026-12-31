@@ -467,7 +467,7 @@ def test(X):
     plant('four sleeves in the list, three on the sheet', put('M42B', 'sleeve', pieces='3'), 'pieces')
     plant('steel in the list, aluminium on the sheet', put('M57', 'rear_cap', material='S235'), 'material')
     plant('a blank shorter than the shaft', put('M57', 'shaft', stock_mm='80'), 'blank')
-    plant('a board that nobody has drawn, and nobody says so', lambda Y: Y.update(open=[r for r in Y['open'] if r['motor'] != 'A15']), 'not drawn')  # fmt: skip
+    plant('a board that nobody has drawn, and nobody says so', lambda Y: Y.update(parts=[dict(r, comes='not drawn yet') if (r['motor'], r['part']) == ('A15', 'board') else r for r in Y['parts']], open=[r for r in Y['open'] if r['motor'] != 'A15']), 'not drawn')  # fmt: skip
     plant('a larger bearing in the same seat', put('M42', 'rear_bearing', specification='deep groove ball bearing 6 x 17 x 6, two steel shields'), 'no seat')  # fmt: skip
     plant('a seat without its fit', word('M57', 'front_cap', r'Ø22 N7.*', 'Ø22'), 'no seat')
     plant('both rings pressed in', word('M42', 'rear_cap', r'Ø16 H7', 'Ø16 N7'), 'slide')
