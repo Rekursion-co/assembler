@@ -522,6 +522,10 @@ def two_fits(s, rows, wrong=None):
             named = {c for e, h, c in said if (e, h) == (d, hollow)}
             if named and (wrong or code) not in named:
                 out.append(f"Ø{d:g} is {code} in the table and {' or '.join(sorted(named))} in the words")
+    line = {r['n']: re.findall(FIT, r['what']) for r in rows if re.search(FIT, r['what'])}
+    for n, d, code in [] if wrong else re.findall(rf'[Ll]ine (\d+)[^:;.]*: {FIT}', s.said):  # a step at the lathe repeats the fit of its line
+        if int(n) in line and (d, code) not in line[int(n)]:
+            out.append(f"line {n} is {' '.join(line[int(n)][0])} in the table and {d} {code} in a step")
     return out
 
 

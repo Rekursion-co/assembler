@@ -1,6 +1,6 @@
 """Write the Build32 detail pack for every machine: Machines/<name>/*.csv, drawings.pdf, plus machines.csv and parts_all.csv."""
 
-import os, sys, textwrap
+import os, sys, textwrap, types
 
 sys.dont_write_bytecode = True
 from finalise import *
@@ -57,6 +57,7 @@ CARRIED = {(x_['machine'], x_['part']): float(x_['kg']) for x_ in csv.DictReader
 WELDED = {(x_['machine'], x_['part']) for x_ in csv.DictReader(open(HERE / 'data/welds.csv', encoding='utf-8'))}
 MARKS = corners.marks()
 SHAPES = json.loads((HERE / 'Stages/shapes.json').read_text(encoding='utf-8'))
+BRACKET = {x_['no']: x_['machine'] for x_ in csv.DictReader(open(HERE / 'Stages/adapters.csv', encoding='utf-8'))}
 AX = collections.defaultdict(list)
 for x_ in csv.DictReader(open(HERE / 'data/axes.csv', encoding='utf-8')):
     AX[x_['machine']].append(x_)
@@ -149,7 +150,7 @@ def wcsv(p, rows, head=None):
 def spacers(m, r):
     """The spacers that are really needed: a joint that turned out to slide has none, and where a bracket of Stages/ stands in the gap, the bracket carries."""
     P, J, out = r['parts'], {j['key']: j for j in r['joints']}, []
-    B = [q for s in SHAPES.values() for q in s['add']]
+    B = [q for no, s in SHAPES.items() if BRACKET[no] == m for q in s['add']]  # all machines are drawn in one place: only those of this machine count
     for s in r['spacers']:
         j = J.get(s['key'])
         if not j or j['joint']['type'] not in ('screw', 'bond'):
@@ -163,6 +164,24 @@ def spacers(m, r):
         if max(map(part, B)) < 0.01 * math.prod(size):  # both cannot be in one place
             out.append(s)
     return out
+
+
+def spacer(P, r, s, name):
+    """A spacer as a part of its own: the gap between both parts, with the hole for the screw where it really goes through."""
+    j = next(q for q in r['joints'] if q['key'] == s['key'])
+    a, b = P[j['a']], P[j['b']]
+    k = 'xyz'.index(s['axis']) if isinstance(s['axis'], str) else s['axis']
+    lo, hi = [max(u, v) for u, v in zip(a.lo, b.lo)], [min(u, v) for u, v in zip(a.hi, b.hi)]
+    lo[k], hi[k] = sorted((lo[k], hi[k]))
+    size = [h - l for l, h in zip(lo, hi)]
+    holes = []
+    for h in {tuple(round(v, 3) for i, v in enumerate(q['p']) if i != k): q for p in (a, b) for q in p.holes if q['key'] == s['key']}.values():
+        p = list(h['p'])
+        p[k] = lo[k]
+        holes.append(dict(key=s['key'], kind='clearance', M=h['M'], d=SCREW[h['M']][1], p=p, k=k, s=1, depth=size[k], through=True, style=''))
+    return types.SimpleNamespace(
+        name=name, shape='box', ax=-1, lo=lo, hi=hi, size=size, c=[(u + v) / 2 for u, v in zip(lo, hi)], bore=0, holes=holes, spigots=[], note=[]
+    )
 
 
 def sheet(pdf, m, no, item, qty):
@@ -565,12 +584,12 @@ def make(args, r=None, d=None):
                 ids='',
                 make='MAKE',
                 grade=GRADE.get(s['material'], s['material']),
-                size='x'.join(f'{v:.4g}' for v in s['size']),
+                size='x'.join(f'{v:.4g}' for v in spacer(P, r, s, '').size),
                 kg=round(math.prod(s['size']) * 2.7e-6, 4),
                 finish=finish.of(GRADE.get(s['material'], s['material'])),
                 role='spacer',
                 load='',
-                holes='match drill',
+                holes=1,
             )
         )
     fields = ['no', 'name', 'ids', 'make', 'grade', 'size', 'kg', 'finish', 'role', 'load', 'holes']
@@ -887,6 +906,8 @@ def make(args, r=None, d=None):
             same.setdefault(sig, []).append(x)
         for v in same.values():
             sheet(pdf, m, v[0]['no'], dict(v[0], same=[x['no'] for x in v[1:]]), len(v))
+        for s, x in zip(gaps, extra):
+            sheet(pdf, m, x['no'], x | dict(parts=[spacer(P, r, s, x['name'])]), 1)
         finish.figure(pdf)
     return summary(r, m, P, d, I, extra, io, T, gone, len(gaps))
 
