@@ -288,3 +288,4 @@ MO286,295,Wind riser M20,1,EN AW-6082-T6,round,90,,18,"sawn, 2 mm longer to turn
 MO287,296,Test hub M42,1,EN AW-6082-T6,round,30,,10.5,"sawn, 2 mm longer to turn",0.01307,0.02004,bench lathe of the workshop,bench lathe of the workshop,
 MO288,297,Test hub M57,1,EN AW-6082-T6,round,30,,10.5,"sawn, 2 mm longer to turn",0.01242,0.02004,bench lathe of the workshop,bench lathe of the workshop,
 MO289,298,Test hub M60,1,EN AW-6082-T6,round,30,,10.5,"sawn, 2 mm longer to turn",0.01021,0.02004,bench lathe of the workshop,bench lathe of the workshop,
+MO290,299,Cooling block,1,EN AW-6082-T6,plate,60,90,100,"sawn to size, 0/+0.5, finished size 51 x 90 x 100",1.215,1.458,used mill of the workshop,mill cell,

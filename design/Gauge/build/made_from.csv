@@ -1,6 +1,6 @@
 what,file,sha256
-table,Gauge/data/parts.csv,66467dd66b381c251deb72ac373bec97
-table,Gauge/data/shapes.csv,bcea33718f74681ea3513ae0582d5fd9
+table,Gauge/data/parts.csv,05fe8d69ae29216fb2f0f4e503451338
+table,Gauge/data/shapes.csv,bc88d904417abce2b6eb9b3c5cf6f86c
 table,Gauge/data/screws.csv,5b7b068f4dd02dbaa03ec9c838dc2173
 table,Gauge/data/held.csv,d7488d18145e226e1f7f540ecadb230f
 table,Gauge/data/around.csv,7a5876930979c4153af8c240d9a8e116
@@ -25,8 +25,8 @@ script,src/fixings.py,7a3d0517ee128b553df5f6d3a401f7d8
 script,src/release.py,54be3daa77e8b701fa0c5bc27f7c18b8
 made,Gauge/build/open_points.csv,0fb0e5fe8f25ef27124807ccd2a824e5
 made,Gauge/build/cut_list.csv,628fa710e5931d5a4ed2a6abba46b0a4
-made,Gauge/build/drawings.pdf,97b40b722adb88d362024c4acd676df4
-made,Gauge/build/holes.csv,edc7d11e4052352b2a68f6ec57e47016
+made,Gauge/build/drawings.pdf,c4918d8c73c4efa5a31c4314f45d2957
+made,Gauge/build/holes.csv,3deec19bbf019edfb6696294e639117f
 made,Gauge/build/marked.csv,ff12e41c964ec9df983a2ab0a4618b4d
 made,Gauge/build/welds.csv,33a2367a4dd9a9715165a873ae172274
 made,Gauge/build/patterns.csv,missing

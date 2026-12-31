@@ -1040,10 +1040,10 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1039,160,Stop foot,72,make,12,3.4,0,+z,3,5,yes,bore,M3,5,,,Stop screw
 1040,164,Spring seat,73,make,2.4,2.4,0,+z,3.2,3.7,yes,bore,,,,,"free for Stop screw, 0.2 play"
 1041,167,Stop cover,74,make,3,3,1.2,+z,1.6,1.8,no,bore,,,,,
-1042,168,Cutter motor,,"bought, must have it",6,18,37.45,-z,2.5,3,no,thread,M3,3,,309,Cutter holder
-1043,168,Cutter motor,,"bought, must have it",18,6,37.45,-z,2.5,3,no,thread,M3,3,,311,Cutter holder
-1044,168,Cutter motor,,"bought, must have it",18,30,37.45,-z,2.5,3,no,thread,M3,3,,310,Cutter holder
-1045,168,Cutter motor,,"bought, must have it",30,18,37.45,-z,2.5,3,no,thread,M3,3,,308,Cutter holder
+1042,168,Cutter motor,,"bought, must have it",6,18,30.45,-z,2.5,3,no,thread,M3,3,,309,Cutter holder
+1043,168,Cutter motor,,"bought, must have it",18,6,30.45,-z,2.5,3,no,thread,M3,3,,311,Cutter holder
+1044,168,Cutter motor,,"bought, must have it",18,30,30.45,-z,2.5,3,no,thread,M3,3,,310,Cutter holder
+1045,168,Cutter motor,,"bought, must have it",30,18,30.45,-z,2.5,3,no,thread,M3,3,,308,Cutter holder
 1046,169,Cutter collet,75,make,8.5,6.5,4.75,+x,3,0.5,no,bore,,,,,
 1047,169,Cutter collet,75,make,9,6.5,4.75,+x,3,4,no,bore,M3,4,,,Collet screw
 1048,169,Cutter collet,75,make,10,6.5,13,+x,3,0.5,no,bore,,,,,
@@ -1076,10 +1076,10 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1075,173,Brush stand,78,make,42.5,7.5,0,+z,3,30,no,bore,,,,,
 1076,173,Brush stand,78,make,42.5,42.5,0,+z,3,30,no,bore,,,,,
 1077,173,Brush stand,78,make,46.4,46.4,0,+z,3.3,14.4,no,thread,M4,13,,313,Tool plate
-1078,174,Brush motor,,"bought, must have it",6,18,37.45,-z,2.5,4,no,thread,M3,4,,315,Brush stand
-1079,174,Brush motor,,"bought, must have it",18,6,37.45,-z,2.5,4,no,thread,M3,4,,317,Brush stand
-1080,174,Brush motor,,"bought, must have it",18,30,37.45,-z,2.5,4,no,thread,M3,4,,316,Brush stand
-1081,174,Brush motor,,"bought, must have it",30,18,37.45,-z,2.5,4,no,thread,M3,4,,314,Brush stand
+1078,174,Brush motor,,"bought, must have it",6,18,30.45,-z,2.5,4,no,thread,M3,4,,315,Brush stand
+1079,174,Brush motor,,"bought, must have it",18,6,30.45,-z,2.5,4,no,thread,M3,4,,317,Brush stand
+1080,174,Brush motor,,"bought, must have it",18,30,30.45,-z,2.5,4,no,thread,M3,4,,316,Brush stand
+1081,174,Brush motor,,"bought, must have it",30,18,30.45,-z,2.5,4,no,thread,M3,4,,314,Brush stand
 1082,175,Brush collet,79,make,9,7,3.5,+x,3,0.5,no,bore,,,,,
 1083,175,Brush collet,79,make,9.5,7,3.5,+x,3,4,no,bore,M3,4,,,Collet screw 4
 1084,175,Brush collet,79,make,9.5,7,12,+x,3,0.5,no,bore,,,,,

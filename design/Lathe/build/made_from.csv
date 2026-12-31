@@ -1,6 +1,6 @@
 what,file,sha256
-table,Lathe/data/parts.csv,ca3acbd98a8a7db1a353b78ac5815e34
-table,Lathe/data/shapes.csv,700e4cbf532f54351003efbdb73eaef2
+table,Lathe/data/parts.csv,c9b2525bcaea420ad5ac15e312a8ceae
+table,Lathe/data/shapes.csv,ae7bb3018ccea00f6d2c384e6a3f0181
 table,Lathe/data/screws.csv,033c0514a46f7cdc802e9d7c5b00291a
 table,Lathe/data/held.csv,8e0a8cda75f5cd1800631cd2fce47a43
 table,Lathe/data/around.csv,09f095100ed7262cc5a5613be65f83a1
@@ -26,7 +26,7 @@ script,src/release.py,54be3daa77e8b701fa0c5bc27f7c18b8
 made,Lathe/build/open_points.csv,e5754284bca9700d389de3724807ebd5
 made,Lathe/build/cut_list.csv,284423c77d64c81a1093f5d2ea14fc17
 made,Lathe/build/drawings.pdf,83cb2caf3e6a90a79960fd6b494ce66a
-made,Lathe/build/holes.csv,101c01668428295cbf36c017f67ea32a
+made,Lathe/build/holes.csv,edf2a7ee35e3d795d18d1739c9fda866
 made,Lathe/build/marked.csv,517d391b92217cb327bfa73a764916db
 made,Lathe/build/welds.csv,718a1a85377ff24d37ad012db753df25
 made,Lathe/build/patterns.csv,missing
