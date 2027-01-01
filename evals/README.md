@@ -57,7 +57,7 @@ There is no single score for the whole factory. An average would hide the one ma
 | What reviews then found | Crane could not turn, no motors on the order list, no software | Parts held by nothing, drives that did not exist | [68 findings](../planning/findings.csv), 8 of them dangerous |
 | Scorecard | [build30.md](scorecards/build30.md) | [build31.md](scorecards/build31.md) | [build32.md](scorecards/build32.md) |
 
-What has changed since Build32 stands in the [working scorecard](scorecards/working.md).
+What has changed since Build32 stands in the [working scorecard](scorecards/working.md). What a build partner gets with v1, the first line, and what is still open stands in the [scorecard of v1](scorecards/v1.md).
 
 Every version passed all of its own checks, and every version would have failed. More checks alone did not help, because the same author wrote the design, the check and the simulated machine. All three shared the same wrong assumption.
 

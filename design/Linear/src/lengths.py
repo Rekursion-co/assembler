@@ -1,7 +1,7 @@
 """The sizes of our linear unit that change with its length. The sheets of build/ show the unit of 300 mm, this table gives all others that the first line makes.
 
 python design/Linear/src/lengths.py [--check]. Writes build/lengths.csv and build/lengths.pdf. Everything comes from cell.py, built once for each length: what this table does not
-name is the same as on the sheets. Places are along the unit, from the face of the motor.
+name is the same as on the sheets. Places are along the unit, from the face of the motor block.
 """
 
 import csv
@@ -43,7 +43,7 @@ def sizes(nominal):
         end_seat_from_to=f'{N(seats[2][1])} to {N(seats[2][4])}',
         end_block_from=N(P['End block']['lo'][0]),
         end_block_screws_at=at('Base', 'End block'),
-        kg=f"{sum(float(p['kg'] or 0) for p in P.values()):.2f}",
+        kg=f"{sum(float(p['kg'] or 0) for n, p in P.items() if n != cell.FLANGE):.2f}",
     )
 
 
@@ -89,7 +89,7 @@ def draw(R, file):
     sh = page.new_shape()
     say = lambda x, y, t, fs=8, bold=False: sh.insert_text((x, y), t, fontsize=fs, fontname='hebo' if bold else 'helv')  # noqa: E731
     say(40, 44, 'Linear unit: sizes for every length and lead', 14, True)
-    say(40, 62, f'mm, along the unit from the face of the motor. The sheets in drawings.pdf show the unit of {N(DRAWN)} mm with a lead of 5 mm. What this table does not name is the same for all.', 8.5)  # fmt: skip
+    say(40, 62, f'mm, along the unit from the face of the motor block. The sheets in drawings.pdf show the unit of {N(DRAWN)} mm with a lead of 5 mm. What this table does not name is the same for all.', 8.5)  # fmt: skip
     wide = (1190.6 - 40 - 250 - 20) / len(R)
     y = 92
     for k, name in NAMES.items():

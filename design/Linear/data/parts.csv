@@ -2,41 +2,42 @@ no,name,group,make,material,size,kg,usd,note
 1,Base,base,bar,S275,370x60x8,1.3734,,drawn flat bar 60 x 8
 2,Way left,base,bar,S275,284x7.5x10,0.1329,,"key steel 10 x 8, roof ground on the lathe cell after it is fixed to the base"
 3,Way right,base,bar,S275,284x7.5x10,0.1329,,"key steel 10 x 8, roof ground on the lathe cell after it is fixed to the base"
-4,Motor block,base,mill,EN AW-6082,45x60x36.5,0.2042,,"face like the bought unit without a flange: hole 28, four M4 on a circle of 40"
-5,Screw,base,grind,Cf53,322x10x10,0.1921,,"hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell"
-6,Screw bearing,base,buy,bearing 688,5x16x16,0.0036,0.45,
-7,Screw bearing 2,base,buy,bearing 688,5x16x16,0.0036,0.45,
-8,Ring,base,buy,retaining ring 8,0.8x12x12,0.0002,0.05,
-9,Bearing lid,base,sheet,EN AW-6082,2x27.6x28,0.0036,,
-10,Shim,base,turn,EN AW-6082,1x16x16,0.0002,,ground until the bearings run without play
-11,End block,base,mill,EN AW-6082,18x60x36.5,0.0978,,
-12,End bearing,base,buy,bearing 688,5x16x16,0.0036,0.45,
-13,End ring,base,buy,retaining ring 8,0.8x12x12,0.0002,0.05,
-14,Carriage,carriage,mill,EN AW-6082,70x44x33.5,0.1704,,"upper side with four M5, 10 deep, 30 x 30 apart"
-15,Nut,carriage,cast,plastic with PTFE,29x16x16,0.0057,,"cast into the carriage round the screw, which is waxed"
-16,Stud,carriage,turn,C45,7.6x7.6x22.6,0.0043,,"thread M5, socket in the head"
-17,Wheel,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm
-18,Wheel bearing,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
-19,Wheel bearing 2,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
-20,Spacer,carriage,turn,C45,8x8x2.2,0.0004,,between the inner rings
-21,Eccentric stud,carriage,turn,C45,7.6x7.6x32.6,0.0073,,"neck of 5 mm, free in the carriage up to 31 mm: the spring of the preload. Offset 0.4 mm, socket in the upper end, held by a nut M6 x 0.75"
-22,Wheel 2,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm
-23,Wheel bearing 3,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
-24,Wheel bearing 4,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
-25,Spacer 2,carriage,turn,C45,8x8x2.2,0.0004,,between the inner rings
-26,Stud nut,carriage,turn,C45,11x11x3,0.0013,,
-27,Stud 2,carriage,turn,C45,7.6x7.6x22.6,0.0043,,"thread M5, socket in the head"
-28,Wheel 3,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm
-29,Wheel bearing 5,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
-30,Wheel bearing 6,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
-31,Spacer 3,carriage,turn,C45,8x8x2.2,0.0004,,between the inner rings
-32,Eccentric stud 2,carriage,turn,C45,7.6x7.6x32.6,0.0073,,"neck of 5 mm, free in the carriage up to 31 mm: the spring of the preload. Offset 0.4 mm, socket in the upper end, held by a nut M6 x 0.75"
-33,Wheel 4,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm
-34,Wheel bearing 7,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
-35,Wheel bearing 8,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
-36,Spacer 4,carriage,turn,C45,8x8x2.2,0.0004,,between the inner rings
-37,Stud nut 2,carriage,turn,C45,11x11x3,0.0013,,
-38,Wiper,carriage,buy,felt,3x7.9x5.4,0.0,,oiled felt
-39,Wiper 2,carriage,buy,felt,3x7.9x5.4,0.0,,oiled felt
-40,Wiper 3,carriage,buy,felt,3x7.9x5.4,0.0,,oiled felt
-41,Wiper 4,carriage,buy,felt,3x7.9x5.4,0.0,,oiled felt
+4,Motor block,base,mill,EN AW-6082,45x60x36.5,0.1949,,"the two holes of 3.3 get M4, 10 deep, for the motor plate of a unit with a belt: circle of 40 like the bought unit, whose two lower ones would lie on the joint with the base. Slot from above: the key reaches both screws of the coupling"
+5,Motor flange,base,mill,EN AW-6082,10x60x43.5,0.0449,,"only for units with the motor on their end. Hole 22 H7 for the collar of the motor. Four M3x8 from this side into the motor, 31 x 31 apart, heads under the face. On C-Board-production/X1 and N10/Z6 a bracket stands beside the motor: there cut the plate off 20.5 mm from the middle on that side, two M4 are enough"
+6,Screw,base,grind,Cf53,322x10x10,0.1921,,"hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell"
+7,Screw bearing,base,buy,bearing 688,5x16x16,0.0036,0.45,
+8,Screw bearing 2,base,buy,bearing 688,5x16x16,0.0036,0.45,
+9,Ring,base,buy,retaining ring 8,0.8x12x12,0.0002,0.05,
+10,Bearing lid,base,sheet,EN AW-6082,2x27.6x28,0.0036,,
+11,Shim,base,turn,EN AW-6082,1x16x16,0.0002,,ground until the bearings run without play
+12,End block,base,mill,EN AW-6082,18x60x36.5,0.0978,,
+13,End bearing,base,buy,bearing 688,5x16x16,0.0036,0.45,
+14,End ring,base,buy,retaining ring 8,0.8x12x12,0.0002,0.05,
+15,Carriage,carriage,mill,EN AW-6082,70x44x33.5,0.1704,,"upper side with four M5, 10 deep, 30 x 30 apart"
+16,Nut,carriage,cast,plastic with PTFE,29x16x16,0.0057,,"cast into the carriage round the screw, which is waxed"
+17,Stud,carriage,turn,C45,7.6x7.6x22.6,0.0043,,"thread M5, socket in the head"
+18,Wheel,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm
+19,Wheel bearing,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
+20,Wheel bearing 2,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
+21,Spacer,carriage,turn,C45,8x8x2.2,0.0004,,between the inner rings
+22,Eccentric stud,carriage,turn,C45,7.6x7.6x32.6,0.0073,,"neck of 5 mm, free in the carriage up to 31 mm: the spring of the preload. Offset 0.4 mm, socket in the upper end, held by a nut M6 x 0.75"
+23,Wheel 2,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm
+24,Wheel bearing 3,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
+25,Wheel bearing 4,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
+26,Spacer 2,carriage,turn,C45,8x8x2.2,0.0004,,between the inner rings
+27,Stud nut,carriage,turn,C45,11x11x3,0.0013,,
+28,Stud 2,carriage,turn,C45,7.6x7.6x22.6,0.0043,,"thread M5, socket in the head"
+29,Wheel 3,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm
+30,Wheel bearing 5,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
+31,Wheel bearing 6,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
+32,Spacer 3,carriage,turn,C45,8x8x2.2,0.0004,,between the inner rings
+33,Eccentric stud 2,carriage,turn,C45,7.6x7.6x32.6,0.0073,,"neck of 5 mm, free in the carriage up to 31 mm: the spring of the preload. Offset 0.4 mm, socket in the upper end, held by a nut M6 x 0.75"
+34,Wheel 4,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm
+35,Wheel bearing 7,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
+36,Wheel bearing 8,carriage,buy,bearing MR106,10x10x3,0.001,0.6,
+37,Spacer 4,carriage,turn,C45,8x8x2.2,0.0004,,between the inner rings
+38,Stud nut 2,carriage,turn,C45,11x11x3,0.0013,,
+39,Wiper,carriage,buy,felt,3x7.9x5.4,0.0,,oiled felt
+40,Wiper 2,carriage,buy,felt,3x7.9x5.4,0.0,,oiled felt
+41,Wiper 3,carriage,buy,felt,3x7.9x5.4,0.0,,oiled felt
+42,Wiper 4,carriage,buy,felt,3x7.9x5.4,0.0,,oiled felt

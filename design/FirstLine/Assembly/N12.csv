@@ -1,6 +1,6 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H162 of LPinSwitch,H162,1,LPinSwitch,,,,,,,,,,,,0.00,,Holders/holders.pdf,152,3.0,sunk 1
-2,bench: sensors,sensor into its holder,holder H164 of RPinSwitch,H164,1,RPinSwitch,,,,,,,,,,,,0.00,,Holders/holders.pdf,153,3.0,sunk 1
+1,bench: sensors,sensor into its holder,holder H162 of LPinSwitch,H162,1,LPinSwitch,,,,,,,,,,,,0.00,,Holders/holders.pdf,151,3.0,sunk 1
+2,bench: sensors,sensor into its holder,holder H164 of RPinSwitch,H164,1,RPinSwitch,,,,,,,,,,,,0.00,,Holders/holders.pdf,152,3.0,sunk 1
 3,bench: unit N12_jacks,lay down,rod,feeds_N12_jacks_rod,1,,,,,,,,,,,,,0.52,,Units/feeds.pdf,17,3.0,
 4,bench: unit N12_jacks,fit,tube L,feeds_N12_jacks_tube_L,1,rod,,,,,,,,,,,,0.42,,Units/feeds.pdf,15,3.0,
 5,bench: unit N12_jacks,fit,tube R,feeds_N12_jacks_tube_R,1,rod,,,,,,,,,,,,0.42,,Units/feeds.pdf,16,3.0,

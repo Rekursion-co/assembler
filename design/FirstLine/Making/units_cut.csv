@@ -1,43 +1,48 @@
 no,material,form,thickness_or_diameter_mm,width_mm,length_mm,pieces,kg,cut,for
-UC001,C45 bright,round,8,,4.2,128,0.212,"sawn, 2 mm longer to turn",128 x LI013 Spacer
-UC002,C45 bright,round,8,,24.6,64,0.621,"sawn, 2 mm longer to turn",64 x LI011 Stud
-UC003,C45 bright,round,8,,34.6,64,0.874,"sawn, 2 mm longer to turn",64 x LI014 Eccentric stud
-UC004,C45 bright,round,12,,5,64,0.284,"sawn, 2 mm longer to turn",64 x LI015 Stud nut
-UC005,C45 bright,round,20,,11.8,128,3.725,"sawn, 2 mm longer to turn",128 x LI012 Wheel
+UC001,C45 bright,round,8,,4.2,128,0.212,"sawn, 2 mm longer to turn",128 x LI014 Spacer
+UC002,C45 bright,round,8,,24.6,64,0.621,"sawn, 2 mm longer to turn",64 x LI012 Stud
+UC003,C45 bright,round,8,,34.6,64,0.874,"sawn, 2 mm longer to turn",64 x LI015 Eccentric stud
+UC004,C45 bright,round,12,,5,64,0.284,"sawn, 2 mm longer to turn",64 x LI016 Stud nut
+UC005,C45 bright,round,20,,11.8,128,3.725,"sawn, 2 mm longer to turn",128 x LI013 Wheel
 UC006,"Cf53 induction hardened, ground h6",round,8,,80,2,0.063,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",2 x S26 H-Stock-saw/Y2
 UC007,"Cf53 induction hardened, ground h6",round,8,,91,1,0.036,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S15 N04/Z7
-UC008,"Cf53 induction hardened, ground h6",round,8,,100,5,0.197,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S09 C-Board-production/Z3; 2 x S19 C-Passive-scanner/Z2; 2 x S27 N18/Z4
-UC009,"Cf53 induction hardened, ground h6",round,8,,111,2,0.088,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",2 x S28 N18/Z5
-UC010,"Cf53 induction hardened, ground h6",round,8,,136,1,0.054,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S29 S-Reference-witness/X1
-UC011,"Cf53 induction hardened, ground h6",round,8,,144,1,0.057,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S30 N11/Z3
-UC012,"Cf53 induction hardened, ground h6",round,8,,147,1,0.058,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S32 L-Issue-rack/Z3
-UC013,"Cf53 induction hardened, ground h6",round,8,,158.8,1,0.063,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S34 H-Polymer/Z5
-UC014,"Cf53 induction hardened, ground h6",round,8,,160,1,0.063,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S36 N19/Z4
-UC015,"Cf53 induction hardened, ground h6",round,8,,181,1,0.071,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S37 N19/Z3
-UC016,"Cf53 induction hardened, ground h6",round,8,,198,1,0.078,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S40 N01/X3
-UC017,"Cf53 induction hardened, ground h6",round,8,,209,1,0.082,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S42 N01/X2
-UC018,"Cf53 induction hardened, ground h6",round,8,,221,1,0.087,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S44 N16/Y4
-UC019,"Cf53 induction hardened, ground h6",round,8,,236,1,0.093,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S45 E-Drive/Y1
-UC020,"Cf53 induction hardened, ground h6",round,10,,95,1,0.059,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S01 C-Board-production/Z3
-UC021,"Cf53 induction hardened, ground h6",round,10,,144,1,0.089,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S03 A-Service-holder/Z5
-UC022,"Cf53 induction hardened, ground h6",round,10,,224,5,0.691,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",5 x LI005 Screw
-UC023,"Cf53 induction hardened, ground h6",round,10,,324,9,1.798,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",9 x LI005 Screw
-UC024,"Cf53 induction hardened, ground h6",round,10,,424,7,1.83,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",7 x LI005 Screw
-UC025,"Cf53 induction hardened, ground h6",round,10,,524,1,0.323,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x LI005 Screw
-UC026,"Cf53 induction hardened, ground h6",round,10,,624,10,3.847,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",10 x LI005 Screw
-UC027,EN AW-6082-T6,flat,20,36.5,60,32,3.784,"sawn to size, 0/+0.5, finished size 18 x 36.5 x 60",32 x LI008 End block
-UC028,EN AW-6082-T6,flat,30,40,40,22,2.851,"sawn to size, 0/+0.5: block round the nut",1 x nut of A-Service-holder/Z5; 2 x nut of C-Board-production/Z3; 2 x nut of C-Passive-scanner/Z2; 1 x nut of E-Drive/Y1; 1 x nut of H-Polymer/Z5; 2 x nut of H-Stock-saw/Y2; 1 x nut of L-Issue-rack/Z3; 1 x nut of N01/X2; 1 x nut of N01/X3; 1 x nut of N04/Z7; 1 x nut of N11/Z3; 1 x nut of N16/Y4; 2 x nut of N18/Z4; 2 x nut of N18/Z5; 1 x nut of N19/Z3; 1 x nut of N19/Z4; 1 x nut of S-Reference-witness/X1
-UC029,EN AW-6082-T6,flat,35,44,70,32,9.314,"sawn to size, 0/+0.5, finished size 33.5 x 44 x 70",32 x LI009 Carriage
-UC030,EN AW-6082-T6,plate,40,45,60,32,9.331,"sawn to size, 0/+0.5, finished size 36.5 x 45 x 60",32 x LI004 Motor block
-UC031,EN AW-6082-T6,round,18,,3,32,0.066,"sawn, 2 mm longer to turn",32 x LI007 Shim
-UC032,EN AW-6082-T6,sheet,2,27.6,28,32,0.134,cut to size,32 x LI006 Bearing lid
-UC033,S275JR,flat,8,10,184,10,1.156,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 184",5 x LI002 Way left; 5 x LI003 Way right
-UC034,S275JR,flat,8,10,284,18,3.21,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 284",9 x LI002 Way left; 9 x LI003 Way right
-UC035,S275JR,flat,8,10,384,14,3.376,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 384",7 x LI002 Way left; 7 x LI003 Way right
-UC036,S275JR,flat,8,10,484,2,0.608,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 484",1 x LI002 Way left; 1 x LI003 Way right
-UC037,S275JR,flat,8,10,584,20,7.335,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 584",10 x LI002 Way left; 10 x LI003 Way right
-UC038,S275JR,flat,8,60,270,5,5.087,"sawn to size, 0/+0.5",5 x LI001 Base
-UC039,S275JR,flat,8,60,370,9,12.547,"sawn to size, 0/+0.5",9 x LI001 Base
-UC040,S275JR,flat,8,60,470,7,12.397,"sawn to size, 0/+0.5",7 x LI001 Base
-UC041,S275JR,flat,8,60,570,1,2.148,"sawn to size, 0/+0.5",1 x LI001 Base
-UC042,S275JR,flat,8,60,670,10,25.246,"sawn to size, 0/+0.5",10 x LI001 Base
+UC008,"Cf53 induction hardened, ground h6",round,8,,100,3,0.118,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S09 C-Board-production/Z3; 2 x S19 C-Passive-scanner/Z2
+UC009,"Cf53 induction hardened, ground h6",round,8,,136,1,0.054,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S29 S-Reference-witness/X1
+UC010,"Cf53 induction hardened, ground h6",round,8,,144,1,0.057,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S30 N11/Z3
+UC011,"Cf53 induction hardened, ground h6",round,8,,147,1,0.058,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S32 L-Issue-rack/Z3
+UC012,"Cf53 induction hardened, ground h6",round,8,,158.8,1,0.063,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S34 H-Polymer/Z5
+UC013,"Cf53 induction hardened, ground h6",round,8,,160,1,0.063,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S36 N19/Z4
+UC014,"Cf53 induction hardened, ground h6",round,8,,181,1,0.071,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S37 N19/Z3
+UC015,"Cf53 induction hardened, ground h6",round,8,,198,1,0.078,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S40 N01/X3
+UC016,"Cf53 induction hardened, ground h6",round,8,,209,1,0.082,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S42 N01/X2
+UC017,"Cf53 induction hardened, ground h6",round,8,,221,1,0.087,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S44 N16/Y4
+UC018,"Cf53 induction hardened, ground h6",round,8,,236,1,0.093,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S45 E-Drive/Y1
+UC019,"Cf53 induction hardened, ground h6",round,8,,370,2,0.292,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",2 x S10 A-Lead-comb/Y1
+UC020,"Cf53 induction hardened, ground h6",round,8,,375,2,0.296,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",2 x S11 E-Harness/Y1
+UC021,"Cf53 induction hardened, ground h6",round,8,,377,2,0.298,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",2 x S12 N01/Y5
+UC022,"Cf53 induction hardened, ground h6",round,10,,95,1,0.059,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S01 C-Board-production/Z3
+UC023,"Cf53 induction hardened, ground h6",round,10,,144,1,0.089,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S03 A-Service-holder/Z5
+UC024,"Cf53 induction hardened, ground h6",round,10,,224,5,0.691,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",5 x LI006 Screw
+UC025,"Cf53 induction hardened, ground h6",round,10,,324,9,1.798,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",9 x LI006 Screw
+UC026,"Cf53 induction hardened, ground h6",round,10,,424,7,1.83,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",7 x LI006 Screw
+UC027,"Cf53 induction hardened, ground h6",round,10,,428,1,0.264,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S05 N16/X1
+UC028,"Cf53 induction hardened, ground h6",round,10,,439,1,0.271,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S06 N16/X1
+UC029,"Cf53 induction hardened, ground h6",round,10,,524,2,0.646,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",1 x S08 A-Datum-press/Y2; 1 x LI006 Screw
+UC030,"Cf53 induction hardened, ground h6",round,10,,624,10,3.847,"cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned",10 x LI006 Screw
+UC031,EN AW-6082-T6,flat,20,36.5,60,32,3.784,"sawn to size, 0/+0.5, finished size 18 x 36.5 x 60",32 x LI009 End block
+UC032,EN AW-6082-T6,flat,30,40,40,27,3.499,"sawn to size, 0/+0.5: housing of the nut, Stages/own_nuts.pdf",1 x nut of A-Datum-press/Y2; 2 x nut of A-Lead-comb/Y1; 1 x nut of A-Service-holder/Z5; 2 x nut of C-Board-production/Z3; 2 x nut of C-Passive-scanner/Z2; 1 x nut of E-Drive/Y1; 2 x nut of E-Harness/Y1; 1 x nut of H-Polymer/Z5; 2 x nut of H-Stock-saw/Y2; 1 x nut of L-Issue-rack/Z3; 1 x nut of N01/X2; 1 x nut of N01/X3; 2 x nut of N01/Y5; 1 x nut of N04/Z7; 1 x nut of N11/Z3; 2 x nut of N16/X1; 1 x nut of N16/Y4; 1 x nut of N19/Z3; 1 x nut of N19/Z4; 1 x nut of S-Reference-witness/X1
+UC033,EN AW-6082-T6,flat,35,44,70,32,9.314,"sawn to size, 0/+0.5, finished size 33.5 x 44 x 70",32 x LI010 Carriage
+UC034,EN AW-6082-T6,plate,10,43.5,60,23,1.621,"sawn to size, 0/+0.5",23 x LI005 Motor flange
+UC035,EN AW-6082-T6,plate,40,45,60,32,9.331,"sawn to size, 0/+0.5, finished size 36.5 x 45 x 60",32 x LI004 Motor block
+UC036,EN AW-6082-T6,round,18,,3,32,0.066,"sawn, 2 mm longer to turn",32 x LI008 Shim
+UC037,EN AW-6082-T6,sheet,2,27.6,28,32,0.134,cut to size,32 x LI007 Bearing lid
+UC038,S275JR,flat,8,10,184,10,1.156,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 184",5 x LI002 Way left; 5 x LI003 Way right
+UC039,S275JR,flat,8,10,284,18,3.21,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 284",9 x LI002 Way left; 9 x LI003 Way right
+UC040,S275JR,flat,8,10,384,14,3.376,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 384",7 x LI002 Way left; 7 x LI003 Way right
+UC041,S275JR,flat,8,10,484,2,0.608,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 484",1 x LI002 Way left; 1 x LI003 Way right
+UC042,S275JR,flat,8,10,584,20,7.335,"sawn to size, 0/+0.5, finished size 7.5 x 10 x 584",10 x LI002 Way left; 10 x LI003 Way right
+UC043,S275JR,flat,8,60,270,5,5.087,"sawn to size, 0/+0.5",5 x LI001 Base
+UC044,S275JR,flat,8,60,370,9,12.547,"sawn to size, 0/+0.5",9 x LI001 Base
+UC045,S275JR,flat,8,60,470,7,12.397,"sawn to size, 0/+0.5",7 x LI001 Base
+UC046,S275JR,flat,8,60,570,1,2.148,"sawn to size, 0/+0.5",1 x LI001 Base
+UC047,S275JR,flat,8,60,670,10,25.246,"sawn to size, 0/+0.5",10 x LI001 Base

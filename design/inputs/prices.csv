@@ -728,3 +728,5 @@ control,"flat cable FFC 10 x 1 mm, 254 mm",AUD,4.37,exact,https://www.digikey.co
 control,adapter FFC 1 mm to pins,AUD,9.65,similar,https://core-electronics.com.au/adafruit-multi-pitch-fpc-adapter-40-pin-0-5-0-6-0-7-0-8-1-0mm.html,"8.77 without tax, and a connector for about 0.90",,,
 control,braking resistor 100 W for the servo A6-400EC,AUD,46,similar,https://www.digikey.com.au/en/products/detail/riedon-products-by-bourns/BRS100-50RJ8/10064355,"price of the 50 ohm type of the same series, one piece, without tax",,,
 slides,"steel tape 10x0.05 mm.*",USD,6.95,similar,https://www.ebay.com/str/evek,"spring band 0.05 x 10 mm, 1.4310, lowest price of the listing for short lengths, in a search result of 31 December 2026",,,
+order,set screw M4x8,USD,0.0067,similar,https://jlcmc.com/product/s/E02/EDLR/din-913-914-915-916-hex-socket-set-screw-flat-cone-cup-point-end,"JLCMC EDLR-J2-X1-M4-L5: 0.0067 USD each at 1, 5 long instead of 8. Seen 2026-12-28",,,
+order,"steel strip 10 x 1 mm, 20 mm",AUD,0.5,guess,,a piece cut from a strip of stainless steel,,,

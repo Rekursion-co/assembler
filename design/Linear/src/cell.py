@@ -1,8 +1,10 @@
 """Draws our own linear unit: parts, screws and the moving carriage. Writes the tables in data/.
 
-python design/Linear/src/cell.py [--check]. In mm: x along the travel from the face of the motor, y across, z up from the
+python design/Linear/src/cell.py [--check]. In mm: x along the travel from the face of the motor block, y across, z up from the
 lower side. It has the outside, holes, shaft and carriage face of the bought unit KK60, so that no bracket changes:
 60 wide, 44.5 high, 70 longer than its nominal length, shaft at z 23, base holes 30 x 100, carriage holes 30 x 30.
+The motor stands on the end, on the motor flange, or beside the unit, on the motor plate of Stages/drives.pdf. The bought unit
+comes with its flange, ours needs one: src/first_make.py counts it for the units with the motor on the end.
 """
 
 import pathlib
@@ -24,6 +26,11 @@ ROOT = 6.5  # radius at the bottom of its V, which is 3 mm deep and has 90 degre
 CAR = 70.0  # length of the carriage
 FIRST = 48.0  # its lower end at the start
 STEPS = [1.0, 1.5, 2.0, 2.5, 3.0]
+FLANGE = 'Motor flange'  # the only part that not every unit has
+PLATE = 8.0  # its thickness: the shaft of the motor, 24 long, then ends 9 mm before the screw, in the middle of the coupling
+SPIGOT = 2.0  # its ring enters the block. More would touch the coupling
+EAR, TAP = 25.5, (31.0, 40.0)  # its screws: beside the motor, which is 42.3 wide, and above the screws of the base
+CIRCLE = 20 * 0.5**0.5  # holes of the motor plate: circle of 40 mm, 45 degrees from the base
 
 
 def way(c, base, name, s, x0, x1):
@@ -75,6 +82,21 @@ def wheel(c, car, x, s, turned):
         c.hold(m, car, 'thread M5, 12 mm deep, 3 Nm and thread lock of medium strength')
 
 
+def flange(c, block):
+    """Carries a motor of 42 mm on the end of the unit. Four screws hold the plate to the motor from behind, four beside the motor hold it to the block."""
+    ring = rod('x', 0, ZS, 14, 0, SPIGOT, 11)
+    cut = [rod('x', 0, ZS, 11, -PLATE - 1, SPIGOT + 1)]
+    for y in (-15.5, 15.5):
+        for z in (ZS - 15.5, ZS + 15.5):
+            cut += [rod('x', y, z, 1.7, -PLATE - 1, 1), rod('x', y, z, 3.25, -3.4, 1)]
+    p = c.add(FLANGE, 'base', [box(-PLATE, 0, -30, 30, 1, 44.5), ring], 'mill', AL, cut=cut,
+              note='only for units with the motor on their end. Hole 22 H7 for the collar of the motor. Four M3x8 from this side into the motor, 31 x 31 apart, heads under the face. On C-Board-production/X1 and N10/Z6 a bracket stands beside the motor: there cut the plate off 20.5 mm from the middle on that side, two M4 are enough')  # fmt: skip
+    for y in (-EAR, EAR):
+        for z in TAP:
+            c.screw('M4', 16, (-PLATE, y, z), (1, 0, 0), [p, block])
+    return p
+
+
 def build(nominal=LONG):
     c = Cell()
     end = nominal + 70
@@ -91,11 +113,14 @@ def build(nominal=LONG):
     for s, n in ((-1, 'left'), (1, 'right')):
         way(c, base, f'Way {n}', s, 47, x1)
     b = c.add('Motor block', g, box(0, 45, -30, 30, 8, 44.5), 'mill', AL,
-              cut=[rod('x', 0, ZS, 14, -1, 33), rod('x', 0, ZS, 6.5, 32, 35), rod('x', 0, ZS, 8, 34, 46)],
-              note='face like the bought unit without a flange: hole 28, four M4 on a circle of 40')  # fmt: skip
+              cut=[rod('x', 0, ZS, 14, -1, 33), rod('x', 0, ZS, 6.5, 32, 35), rod('x', 0, ZS, 8, 34, 46),
+                   *(rod('x', y, ZS + CIRCLE, 1.65, -1, 11) for y in (-CIRCLE, CIRCLE)),
+                   box(3, 31, 4, 11, 28, 46)],
+              note='the two holes of 3.3 get M4, 10 deep, for the motor plate of a unit with a belt: circle of 40 like the bought unit, whose two lower ones would lie on the joint with the base. Slot from above: the key reaches both screws of the coupling')  # fmt: skip
     for x in (8, 37):
         for y in (-23, 23):
             c.screw('M5', 20, (x, y, 0), (0, 0, 1), [base, b], sink=5)
+    flange(c, b)
     sc = c.add('Screw', g, [rod('x', 0, ZS, 4, 25, 44), rod('x', 0, ZS, 5, 44, x1 + 6), rod('x', 0, ZS, 4, x1 + 6, x1 + 16)],
                'grind', 'Cf53', note='hardened bar 10 h6. Thread, seats and end 8 h7 ground on the lathe cell')  # fmt: skip
     for x in (34, 39):

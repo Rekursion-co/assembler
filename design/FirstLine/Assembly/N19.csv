@@ -1,12 +1,12 @@
 step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,screw_rows,side,tool,torque_Nm,thread_lock,glue,belt,kg,lift,drawing,page,minutes,note
-1,bench: sensors,sensor into its holder,holder H186 of Corner imager,H186,1,Corner imager,,,,,,,,,,,,0.06,,Holders/holders.pdf,172,3.0,bond 1 thread 1
+1,bench: sensors,sensor into its holder,holder H186 of Corner imager,H186,1,Corner imager,,,,,,,,,,,,0.06,,Holders/holders.pdf,171,3.0,bond 1 thread 1
 2,bench: drive Cascade 0 0,lay down,rail bar of Cascade 0 0,N19_Z4_Cascade_0_0_rail,1,,,,,,,,,,,,,0.05,,Stages/drives.pdf,467,3.0,"aluminium 6082, 6 threads M3 every 20 mm for the rail, first at 5.0 mm"
 3,bench: drive Cascade 0 0,fit,rail of Cascade 0 0,MGN9 rail 121 mm,1,rail bar of Cascade 0 0,,,,,,,,,,,,,,,,2.0,121 mm
 4,bench: drive Cascade 0 0,fit,carriage of Cascade 0 0,MGN9C carriage,1,rail bar of Cascade 0 0,,,,,,,,,,,,,,,,2.0,
 5,bench: drive Cascade 0 0,fit,fixed block of Cascade 0 0,N19_Z4_Cascade_0_0_fixed_block,1,rail bar of Cascade 0 0,,,,,,,,,,,,0.04,,Stages/drives.pdf,464,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"
 6,bench: drive Cascade 0 0,press in,screw bearing of Cascade 0 0,BCUC-706-DF,2,rail bar of Cascade 0 0,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
-7,bench: drive Cascade 0 0,fit,ball screw and nut of Cascade 0 0,"own screw S36, 8 x 5, 158 mm",1,rail bar of Cascade 0 0,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
-8,bench: drive Cascade 0 0,fit,nut of Cascade 0 0,N19_Z4_Cascade_0_0_nut,1,rail bar of Cascade 0 0,,,,,,,,,,,,0.03,,Stages/drives.pdf,466,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 35 degrees from the corners"
+7,bench: drive Cascade 0 0,fit,ball screw and nut of Cascade 0 0,"own screw S36, 8 x 5, 158 mm",1,rail bar of Cascade 0 0,,,,,,,,,,,,,,Stages/ball_screws.pdf Stages/own_nuts.pdf,,2.0,made in the cells
+8,bench: drive Cascade 0 0,fit,nut of Cascade 0 0,N19_Z4_Cascade_0_0_nut,1,rail bar of Cascade 0 0,,,,,,,,,,,,0.03,,Stages/drives.pdf,466,3.0,"aluminium 7075, bore 18.2 mm for the nut, for our own nut, Stages/own_nuts.pdf. 4 threads M3 x 6 on a 24.4 mm circle, turned 35 degrees from the corners"
 9,bench: drive Cascade 0 0,fit,free block of Cascade 0 0,N19_Z4_Cascade_0_0_free_block,1,rail bar of Cascade 0 0,,,,,,,,,,,,0.02,,Stages/drives.pdf,465,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
 10,bench: drive Cascade 0 0,press in,free screw bearing of Cascade 0 0,606ZZ,1,rail bar of Cascade 0 0,,,,,,,,,,,,,,,,4.0,6 mm journal
 11,bench: drive Cascade 0 0,fit,centring ring of Cascade 0 0,N19_Z4_Cascade_0_0_centring_ring,1,rail bar of Cascade 0 0,,,,,,,,,,,,0.00,,Stages/drives.pdf,462,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
@@ -17,14 +17,14 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 16,bench: drive Cascade 0 0,fit,small part of Cascade 0 0: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,rail bar of Cascade 0 0,,,,,,,,,,,,,,,,2.0,standard part of the motor end
 17,bench: drive Cascade 0 0,screw together,small part of Cascade 0 0: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive Cascade 0 0,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
 18,bench: drive Cascade 0 0,screw together,small part of Cascade 0 0: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive Cascade 0 0,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-19,bench: drive Cascade 0 0,screw together,nut of Cascade 0 0,,,bench: drive Cascade 0 0,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,"flange of the ball nut onto its block. Take M3x10. Where it touches the bottom of the thread, take M3x8: both are on the order"
+19,bench: drive Cascade 0 0,screw together,nut of Cascade 0 0,,,bench: drive Cascade 0 0,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of our own nut onto its block. Take M3x10: the flange is 5.5 mm thick
 20,MGN9,screw together,rail bar of Cascade 0 0,,,MGN9,,,6 x M3x8,6,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,2.1,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar, with screws of class 12.9"
 21,bench: drive Cascade 0 0,drive complete,drive Cascade 0 0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 22,bench: drive Cascade 1 0,lay down,rail bar of Cascade 1 0,N19_Z3_Cascade_1_0_rail,1,,,,,,,,,,,,,0.06,,Stages/drives.pdf,461,3.0,"aluminium 6082, 7 threads M3 every 20 mm for the rail, first at 5.0 mm"
 23,bench: drive Cascade 1 0,fit,rail of Cascade 1 0,MGN9 rail 142 mm,1,rail bar of Cascade 1 0,,,,,,,,,,,,,,,,2.0,142 mm
 24,bench: drive Cascade 1 0,fit,fixed block of Cascade 1 0,N19_Z3_Cascade_1_0_fixed_block,1,rail bar of Cascade 1 0,,,,,,,,,,,,0.04,,Stages/drives.pdf,458,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 25 degrees from the corners. Four long edges broken 2.5 mm for the key to the motor screws"
 25,bench: drive Cascade 1 0,press in,screw bearing of Cascade 1 0,BCUC-706-DF,2,rail bar of Cascade 1 0,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
-26,bench: drive Cascade 1 0,fit,nut of Cascade 1 0,N19_Z3_Cascade_1_0_nut,1,rail bar of Cascade 1 0,,,,,,,,,,,,0.03,,Stages/drives.pdf,460,3.0,"aluminium 7075, bore 18.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 0 degrees from the corners"
+26,bench: drive Cascade 1 0,fit,nut of Cascade 1 0,N19_Z3_Cascade_1_0_nut,1,rail bar of Cascade 1 0,,,,,,,,,,,,0.03,,Stages/drives.pdf,460,3.0,"aluminium 7075, bore 18.2 mm for the nut, for our own nut, Stages/own_nuts.pdf. 4 threads M3 x 6 on a 24.4 mm circle, turned 0 degrees from the corners"
 27,bench: drive Cascade 1 0,fit,free block of Cascade 1 0,N19_Z3_Cascade_1_0_free_block,1,rail bar of Cascade 1 0,,,,,,,,,,,,0.02,,Stages/drives.pdf,459,3.0,"aluminium 6082, bore 17 H6 x 7 mm on the outside for one 606 bearing. The bearing is held on the shaft by a circlip and slides in the bore"
 28,bench: drive Cascade 1 0,press in,free screw bearing of Cascade 1 0,606ZZ,1,rail bar of Cascade 1 0,,,,,,,,,,,,,,,,4.0,6 mm journal
 29,bench: drive Cascade 1 0,fit,centring ring of Cascade 1 0,N19_Z3_Cascade_1_0_centring_ring,1,rail bar of Cascade 1 0,,,,,,,,,,,,0.00,,Stages/drives.pdf,456,3.0,"aluminium ring 30 x 22 H7 x 3 mm, centres the motor in its housing"
@@ -33,7 +33,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 32,bench: drive Cascade 1 0,fit,small part of Cascade 1 0: retaining ring 6 DIN 471,retaining ring 6 DIN 471,1,rail bar of Cascade 1 0,,,,,,,,,,,,,,,,2.0,standard part of the motor end
 33,bench: drive Cascade 1 0,screw together,small part of Cascade 1 0: screw M3x10 ISO 10642,screw M3x10 ISO 10642,4,bench: drive Cascade 1 0,,,4 x M3x10 ISO 10642,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,standard part of the motor end
 34,bench: drive Cascade 1 0,screw together,small part of Cascade 1 0: screw M3x8 ISO 4762,screw M3x8 ISO 4762,4,bench: drive Cascade 1 0,,,4 x M3x8 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
-35,bench: drive Cascade 1 0,screw together,nut of Cascade 1 0,,,bench: drive Cascade 1 0,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,"flange of the ball nut onto its block. Take M3x10. Where it touches the bottom of the thread, take M3x8: both are on the order"
+35,bench: drive Cascade 1 0,screw together,nut of Cascade 1 0,,,bench: drive Cascade 1 0,,,4 x M3,4,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,flange of our own nut onto its block. Take M3x10: the flange is 5.5 mm thick
 36,MGN9,screw together,rail bar of Cascade 1 0,,,MGN9,,,7 x M3x8,7,rails and nuts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.98,,,,,,,,2.4,"rail onto its bar, from the middle to both ends. Torque of the rail maker for this bar, with screws of class 12.9"
 37,bench: drive Servo rail-355,lay down,linear unit of Servo rail-355,JKK60-5-C-400-A1-F5,1,,,,,,,,,,,,,,,,,2.0,"400.0 mm rail, 310.0 mm stroke, 5.0 mm lead"
 38,bench: drive Servo rail-355,fit,motor plate of Servo rail-355,"flange for a 42 mm step motor, comes with the unit",1,linear unit of Servo rail-355,,,,,,,,,,,,,,,,2.0,name this flange in the order
@@ -54,13 +54,13 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 53,bench: drive outer brake servo,lay down,gearbox of outer brake servo,EG17-G20,1,,,,,,,,,,,,,,,,,2.0,20:1
 54,bench: drive outer brake servo,fit,motor of outer brake servo,own M42,1,gearbox of outer brake servo,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
 55,bench: drive outer brake servo,drive complete,drive outer brake servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-56,bench: unit N19_F8,lay down,cheek left,feeds_N19_F8_cheek_left,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,300,3.0,
-57,bench: unit N19_F8,fit,block,feeds_N19_F8_block,1,cheek left,,,,,,,,,,,,0.03,,Units/feeds.pdf,299,3.0,
-58,bench: unit N19_F8,fit,roll pin,feeds_N19_F8_roll_pin,1,cheek left,,,,,,,,,,,,0.01,,Units/feeds.pdf,302,3.0,
-59,bench: unit N19_F8,fit,peel edge,feeds_N19_F8_peel_edge,1,cheek left,,,,,,,,,,,,0.00,,Units/feeds.pdf,301,3.0,
-60,bench: unit N19_F8,fit,press roller,feeds_N19_F8_press_roller,1,cheek left,,,,,,,,,,,,0.00,,Units/feeds.pdf,303,3.0,
+56,bench: unit N19_F8,lay down,cheek left,feeds_N19_F8_cheek_left,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,308,3.0,
+57,bench: unit N19_F8,fit,block,feeds_N19_F8_block,1,cheek left,,,,,,,,,,,,0.03,,Units/feeds.pdf,307,3.0,
+58,bench: unit N19_F8,fit,roll pin,feeds_N19_F8_roll_pin,1,cheek left,,,,,,,,,,,,0.01,,Units/feeds.pdf,310,3.0,
+59,bench: unit N19_F8,fit,peel edge,feeds_N19_F8_peel_edge,1,cheek left,,,,,,,,,,,,0.00,,Units/feeds.pdf,309,3.0,
+60,bench: unit N19_F8,fit,press roller,feeds_N19_F8_press_roller,1,cheek left,,,,,,,,,,,,0.00,,Units/feeds.pdf,311,3.0,
 61,bench: unit N19_F8,fit,"roll of 50 numbered labels, 25 mm, 8 mm core","roll of 50 numbered labels, 25 mm, 8 mm core",1,cheek left,,,,,,,,,,,,,,,,2.0,
-62,bench: unit N19_F8,fit,label roll motor,label roll motor,1,cheek left,,,,,,,,,,,,,,,,2.0,
+62,bench: unit N19_F8,fit,label roll motor,own M20F,1,cheek left,,,,,,,,,,,,,,Motors/made/M20F.pdf,,2.0,
 63,bench: unit N19_F8,screw together,M3x12,M3x12,2,bench: unit N19_F8,,,2 x M3x12,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 64,bench: unit N19_F8,screw together,M3x6,M3x6,2,bench: unit N19_F8,,,2 x M3x6,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 65,bench: unit N19_F8,screw together,M2x5 countersunk,M2x5 countersunk,2,bench: unit N19_F8,,,2 x M2x5 countersunk,2,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,1.0,
@@ -82,7 +82,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 81,bench: unit N19_outerkey,screw together,grub screw M3x4,grub screw M3x4,1,bench: unit N19_outerkey,,,1 x grub screw M3x4,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
 82,bench: unit N19_outerkey,screw together,M4x20 countersunk,M4x20 countersunk,4,bench: unit N19_outerkey,,,4 x M4x20 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
 83,bench: unit N19_outerkey,unit complete,unit N19_outerkey,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-84,bench: unit reducing_bush,lay down,bush,feeds_reducing_bush_bush,2,,,,,,,,,,,,,0.00,,Units/feeds.pdf,353,3.0,
+84,bench: unit reducing_bush,lay down,bush,feeds_reducing_bush_bush,2,,,,,,,,,,,,,0.00,,Units/feeds.pdf,361,3.0,
 85,bench: unit reducing_bush,unit complete,unit reducing_bush,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 86,machine,lay down,Rim113,N19_004,1,,,,,,,,,,,,,0.02,,Machines/N19/drawings.pdf,4,3.0,
 87,machine,glue,Seat return113,,,Rim113,,above,,,joint N19-E041,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,,,5.0,
@@ -95,92 +95,94 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 94,machine,take from the bench,outer panel,,,,,,,,,,,,,,,0.18,,,,3.0,
 95,machine,glue,outer seal,,,outer panel,,above,,,joint N19-E046,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,
 96,machine,take from the bench,unit N19_outerkey,,,,,,,,,,,,,,,0.84,,,,3.0,
-97,machine,put in place,N19_outerkey key,,,unit N19_outerkey,,above,,,,,,,,,,0.02,,,,3.0,
-98,machine,take from the bench,unit N19_innerkey,,,,,,,,,,,,,,,0.84,,,,3.0,
-99,machine,put in place,N19_innerkey key,,,unit N19_innerkey,,above,,,,,,,,,,0.02,,,,3.0,
-100,machine,take from the bench,unit N19_camkey,,,,,,,,,,,,,,,0.92,,,,3.0,
-101,machine,put in place,N19_camkey key,,,unit N19_camkey,,above,,,,,,,,,,0.01,,,,3.0,
-102,machine,lay down,bracket J464 (carriage of Cascade 1 0),J464,1,,,,,,,,,,,,,0.02,,Stages/brackets.pdf,447,3.0,
-103,machine,screw on,carriage of Cascade 1 0,,,bracket J464 (carriage of Cascade 1 0),,above,4 x M3x10,4,brackets 2,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.01,,,,2.4,threads of the bought part
-104,machine,glue,nut of Cascade 1 0,,,bracket J464 (carriage of Cascade 1 0),,above,,,brackets 4,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.03,,,,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x26 mm. Leave it overnight"
-105,machine,"drill, ream and press in the dowels",nut of Cascade 1 0,dowel pin 3 mm,2,J464,,,,,brackets 4,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. The order has the dowel pin 3x16: grind it flush where it stands out"
-106,machine,take from the bench,rail of drive Cascade 1 0,,,,,,,,,,,,,,,0.06,,,,3.0,
-107,machine,take from the bench,screw line of drive Cascade 1 0,,,,,,,,,,,,,,,0.61,,,,3.0,
-108,machine,put the drive together,Cascade 1 0,,,,"carriage of Cascade 1 0, ball screw and nut of Cascade 1 0, small part of Cascade 1 0: nut M6x0.75 DIN 934, coupling of Cascade 1 0",the left,,,brackets 3,,,,,,,,,Stages/drives.pdf,456,10,"the carriage goes onto the rail and the screw or the belt goes in; until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
-109,machine: drive Cascade 1 0,lay down,carriage of Cascade 1 0,MGN9C carriage,1,,,,,,,,,,,,,,,,,2.0,
-110,machine: drive Cascade 1 0,fit,ball screw and nut of Cascade 1 0,"own screw S37, 8 x 5, 179 mm",1,carriage of Cascade 1 0,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,made in the cells
-111,machine: drive Cascade 1 0,fit,coupling of Cascade 1 0,CXJH-C-D19-d5-e5,1,carriage of Cascade 1 0,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
-112,machine: drive Cascade 1 0,fit,small part of Cascade 1 0: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,carriage of Cascade 1 0,,,,,,,,,,,,,,,,2.0,standard part of the motor end
-113,machine: drive Cascade 1 0,drive complete,drive Cascade 1 0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly
-114,machine,screw on,Label head plate,N19_046,1,bracket J464 (carriage of Cascade 1 0),,above,2 x M3x12,2,brackets 5,from the left (towards +x),"hex key 2.5 mm by hand, no room for a torque tool",1,243 (medium),,,0.09,,Machines/N19/drawings.pdf,17,1.7,
-115,machine,lay down,bracket J472 (fixed block of Cascade 0 0),J472,1,,,,,,,,,,,,,0.27,,Stages/brackets.pdf,454,3.0,
-116,machine,screw on,bracket J471 (free block of Cascade 0 0),J471,1,bracket J472 (fixed block of Cascade 0 0),,above,2 x M3x12,2,brackets 6,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.09,,Stages/brackets.pdf,453,1.7,
-117,machine,lay down,Upright-355-295,N19_001,1,,,,,,,,,,,,,3.19,,Parts/weldments.pdf,35,3.0,
-118,machine,screw on,bracket J505 (unit of Servo rail-355),J505,1,Upright-355-295,,above,2 x M3x12,2,brackets 7,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.06,,Stages/brackets.pdf,444,1.7,
-119,machine,lay down,Upright315-295,N19_002,1,,,,,,,,,,,,,3.19,,Parts/weldments.pdf,36,3.0,
-120,machine,screw on,bracket J506 (unit of Servo rail315),J506,1,Upright315-295,,above,2 x M3x12,2,brackets 8,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.06,,Stages/brackets.pdf,446,1.7,
-121,machine,screw on,bracket J465 (rail of Cascade 1 0),J465,1,rail of Cascade 1 0,,above,2 x M4x16,2,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.04,,Stages/brackets.pdf,448,1.7,
-122,machine,screw on,bracket J466 (rail of Cascade 1 0),J466,1,bracket J465 (rail of Cascade 1 0),,the left,2 x M3x12,2,brackets 10,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.07,,Stages/brackets.pdf,449,1.7,
-123,machine,screw on,bracket J467 (fixed block of Cascade 1 0),J467,1,free block of Cascade 1 0,,above,2 x M5x20,2,brackets 11,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.66,,Stages/brackets.pdf,450,1.7,one part with the places J468; J468 is one part with J467
-124,machine,take from the bench,drive Cascade 0 0,,,,,,,,,,,,,,,0.81,,,,3.0,
-125,machine,screw on,bracket J469 (carriage of Cascade 0 0),J469,1,carriage of Cascade 0 0,,above,4 x M3x12,4,brackets 12,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.06,,Stages/brackets.pdf,451,2.4,threads of the bought part
-126,machine,screw on,bracket J470 (rail of Cascade 0 0),J470,1,rail of Cascade 0 0,,above,2 x M3x12,2,brackets 13,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.14,,Stages/brackets.pdf,452,1.7,
-127,machine,screw on,bracket J471 (free block of Cascade 0 0),,,bracket J470 (rail of Cascade 0 0),bracket J472 (fixed block of Cascade 0 0),above,2 x M5x20,2,brackets 14,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.36,,,,1.7,
-128,machine,take from the bench,drive Servo rail-355,,,,,,,,,,,,,,,6.02,,,,5.0,
-129,machine,screw on,bracket J462 (carriage of Servo rail-355),J462,1,carriage of Servo rail-355,,above,2 x M5x20,2,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.03,,Stages/brackets.pdf,443,1.7,threads of the bought part
-130,machine,screw on,unit of Servo rail-355,,,bracket J505 (unit of Servo rail-355),bracket J462 (carriage of Servo rail-355),above,2 x M5x10,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,6.04,,,,3.7,threads of the bought part
-131,machine,take from the bench,drive Servo rail315,,,,,,,,,,,,,,,6.02,,,,5.0,
-132,machine,screw on,bracket J463 (carriage of Servo rail315),J463,1,carriage of Servo rail315,,above,2 x M5x20,2,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.03,,Stages/brackets.pdf,445,1.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N19/Y2"
-133,machine,screw on,unit of Servo rail315,,,bracket J506 (unit of Servo rail315),bracket J463 (carriage of Servo rail315),above,2 x M5x10,2,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,6.04,,,,3.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N19/Y2"
-134,machine,fix the first rail,Servo rail315,,,Servo rail-355,,,,,brackets 19,,,,,,,,,,,15,pair N19/Y2: only Servo rail-355: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
-135,machine,run the travel,Servo rail315,,,Servo rail-355,,,,,brackets 20,,,,,,,,,,,15,"pair N19/Y2: drives without power, a lift held from below. Servo rail315 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo rail315 finds its own place"
-136,machine,tighten the second rail,Servo rail315,,,Servo rail-355,,,,,brackets 21,,,,,,,,,,,15,"pair N19/Y2: stop the driven part at each screw place of Servo rail315 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
-137,machine,shim,Servo rail315,,,Servo rail-355,,,,,brackets 22,,,,,,,,,,,15,"pair N19/Y2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo rail315 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo rail-355"
-138,machine,glue,Servo rail315,,,Servo rail-355,,,,,brackets 23,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N19/Y2: last of all: a bead of toughened epoxy along the edges of Servo rail315 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
-139,machine,more screws,J466,,,rail of Cascade 1 0,,,1 x M5x16,1,brackets 24,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
-140,machine,more screws,J466,,,rail of Cascade 1 0,,,1 x M5x12,1,brackets 24,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
-141,machine,more screws,J467,,,fixed block of Cascade 1 0,,,1 x M5x16 with washers 1 mm,1,brackets 25,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
-142,machine,more screws,J467,,,fixed block of Cascade 1 0,,,1 x M5x20,1,brackets 25,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
-143,machine,more screws,J467,,,J465+J466,,,2 x M4x16,2,brackets 26,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
-144,machine,lay down,Key beam body 2,N19_045,1,,,,,,,,,,,,,1.15,,Machines/N19/drawings.pdf,16,3.0,
-145,machine,screw on,bracket J469 (carriage of Cascade 0 0),,,Key beam body 2,"bracket J470 (rail of Cascade 0 0), bracket J471 (free block of Cascade 0 0), bracket J472 (fixed block of Cascade 0 0), drive Cascade 0 0",the front,2 x M3x12,2,brackets 27,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,1.36,,,,1.7,
-146,machine,more screws,Key beam body 1,,,nut of Cascade 0 0,,,2 x M5x20,2,brackets 28,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
-147,machine,more screws,J471,,,free block of Cascade 0 0,,,2 x M4x16,2,brackets 29,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
-148,machine,more screws,J472,,,fixed block of Cascade 0 0,,,2 x M5x20,2,brackets 30,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
-149,machine,screw on,Sole plate,N19_036,1,Upright-355-295,,the front,10 x M5x12,10,brackets 31,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,11.64,,Machines/N19/drawings.pdf,13,6.5,"parts of the machine: joints.csv, screws.csv"
-150,machine,screw on,Upright315-295,,,Sole plate,"bracket J463 (carriage of Servo rail315), bracket J506 (unit of Servo rail315), drive Servo rail315",above,10 x M5x12,10,brackets 32,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,13.49,,,,6.5,"parts of the machine: joints.csv, screws.csv"
-151,machine,hold in place,Land 28 outer panel,N19_042,1,Sole plate,,above,,,,,,,,,,0.80,,Machines/N19/drawings.pdf,15,3.0,
-152,machine,hold in place,Land 28 outer panel,N19_044,1,Sole plate,,above,,,,,,,,,,0.80,,Machines/N19/drawings.pdf,15,3.0,
-153,machine,hold in place,Land 28 outer panel,N19_041,1,Sole plate,,above,,,,,,,,,,0.80,,Machines/N19/drawings.pdf,15,3.0,
-154,machine,screw on,Land 28 outer panel,N19_043,1,Sole plate,,above,8 x M4x12,8,brackets 33,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.80,,Machines/N19/drawings.pdf,15,3.8,"parts of the machine: joints.csv, screws.csv"
-155,machine,hold in place,Land 52 Rim113,N19_040,1,Sole plate,,above,,,,,,,,,,0.34,,Machines/N19/drawings.pdf,14,3.0,
-156,machine,screw on,Land 52 Rim113,N19_039,1,Sole plate,,above,4 x M4x12,4,brackets 34,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.34,,Machines/N19/drawings.pdf,14,2.4,"parts of the machine: joints.csv, screws.csv"
-157,machine,hold in place,Land 45 Rim-120,N19_037,1,Sole plate,,above,,,,,,,,,,0.34,,Machines/N19/drawings.pdf,14,3.0,
-158,machine,screw on,Land 45 Rim-120,N19_038,1,Sole plate,,above,4 x M4x12,4,brackets 35,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.34,,Machines/N19/drawings.pdf,14,2.4,"parts of the machine: joints.csv, screws.csv"
-159,machine,lay down,Bridge,N19_035,1,,,,,,,,,,,,,7.11,,Machines/N19/drawings.pdf,12,5.0,
-160,machine,screw on,bracket J470 (rail of Cascade 0 0),,,Bridge,"Key beam body 2, bracket J469 (carriage of Cascade 0 0), bracket J471 (free block of Cascade 0 0), bracket J472 (fixed block of Cascade 0 0), drive Cascade 0 0",the front,2 x M4x16,2,brackets 36,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,2.86,,,,1.7,"parts of the machine: joints.csv, screws.csv"
-161,machine,screw on,bracket J465 (rail of Cascade 1 0),,,Bridge,"Label head plate, bracket J464 (carriage of Cascade 1 0), bracket J466 (rail of Cascade 1 0), bracket J467 (fixed block of Cascade 1 0), carriage of drive Cascade 1 0, fixed block of drive Cascade 1 0, free block of drive Cascade 1 0, motor of drive Cascade 1 0, nut of drive Cascade 1 0, rail of drive Cascade 1 0, screw line of drive Cascade 1 0",the front,2 x M4x16,2,brackets 37,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,1.78,,,,1.7,"parts of the machine: joints.csv, screws.csv"
-162,machine,screw on,"Pivot plinth(113, -339)",N19_012,1,Rim113,,above,1 x M2.5x16,1,brackets 38,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N19/drawings.pdf,6,0.5,"a carrier or a piece of the work, on a bench of its own"
-163,machine,screw on,"Pivot plinth(-120, -531)",N19_009,1,Rim-120,,above,1 x M2.5x16,1,brackets 39,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N19/drawings.pdf,6,0.5,"a carrier or a piece of the work, on a bench of its own"
-164,machine,screw on,Corner imager,IMX335-USB,1,Bridge,,the front,2 x M4x16,2,brackets 40,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,0.12,,,,1.7,"parts of the machine: joints.csv, screws.csv"
-165,machine,screw on,"Pivot plinth(-120, -339)",N19_010,1,Rim-120,,above,1 x M2.5x16,1,brackets 41,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N19/drawings.pdf,6,0.5,"a carrier or a piece of the work, on a bench of its own"
-166,machine,screw on,"Pivot plinth(113, -531)",N19_011,1,Rim113,,above,1 x M2.5x16,1,brackets 42,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N19/drawings.pdf,6,0.5,"a carrier or a piece of the work, on a bench of its own"
-167,machine,screw on,Eccentric socket,N19_015,1,Rim113,,above,1 x M2x12,1,brackets 43,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.088,222 (low),,,,,Machines/N19/drawings.pdf,8,0.5,"a carrier or a piece of the work, on a bench of its own"
-168,bench: small joints,glue,Vacuum shoe,,,N19_F8,,,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,with the unit drawn in Units/
-169,machine,fit after its drawing,Vacuum shoe,N19_028,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,11,3.0,
-170,machine,fit after its drawing,Runner-355,"Leadshine 42CME06, or 42CME08 with brake",1,,,,,,,,,,,,,2.66,,,,3.0,
-171,machine,fit after its drawing,Runner315,"Leadshine 42CME06, or 42CME08 with brake",1,,,,,,,,,,,,,2.66,,,,3.0,
-172,machine,fit after its drawing,Cascade 0 1,"Leadshine 42CME06, or 42CME08 with brake",1,,,,,,,,,,,,,0.17,,,,3.0,
-173,tools and test pieces,lay in,Seat gasket-120,N19_005,1,,,,,,,,,,,,,0.01,,Machines/N19/drawings.pdf,5,3.0,not fastened to the machine
-174,tools and test pieces,lay in,Seat return-120,N19_006,1,,,,,,,,,,,,,0.01,,Machines/N19/drawings.pdf,5,3.0,not fastened to the machine
-175,tools and test pieces,lay in,Seat gasket113,N19_007,1,,,,,,,,,,,,,0.01,,Machines/N19/drawings.pdf,5,3.0,not fastened to the machine
-176,tools and test pieces,lay in,Seat return113,N19_008,1,,,,,,,,,,,,,0.01,,Machines/N19/drawings.pdf,5,3.0,not fastened to the machine
-177,tools and test pieces,lay in,outer seal,N19_013,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,7,3.0,not fastened to the machine
-178,tools and test pieces,lay in,inner seal,N19_014,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,7,3.0,not fastened to the machine
-179,tools and test pieces,lay in,outer panel,N19_016,1,,,,,,,,,,,,,0.18,,Machines/N19/drawings.pdf,9,3.0,not fastened to the machine
-180,tools and test pieces,lay in,outer journal,N19_017,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,10,3.0,not fastened to the machine
-181,tools and test pieces,lay in,inner panel,N19_018,1,,,,,,,,,,,,,0.18,,Machines/N19/drawings.pdf,9,3.0,not fastened to the machine
-182,tools and test pieces,lay in,inner journal,N19_019,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,10,3.0,not fastened to the machine
-183,tools and test pieces,lay in,Blind bearing-531,N19_020,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,10,3.0,not fastened to the machine
-184,tools and test pieces,lay in,Blind bearing-339,N19_021,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,10,3.0,not fastened to the machine
-185,wiring,run and connect the wires,N19,,,,,,,,,,,,,,,,,Machines/N19/schematic.pdf,1,0,wire by wire after Machines/N19/wires.csv. Pull and prove each one
+97,machine,put it in as one piece,drive outer brake servo,,,unit N19_outerkey,,,,,,,,,,,,,,Motors/made/M42.pdf,,10,"after its drawing, with the screws of its list. Nobody has played this step"
+98,machine,put in place,N19_outerkey key,,,unit N19_outerkey,,above,,,,,,,,,,0.02,,,,3.0,
+99,machine,take from the bench,unit N19_innerkey,,,,,,,,,,,,,,,0.84,,,,3.0,
+100,machine,put it in as one piece,drive inner brake servo,,,unit N19_innerkey,,,,,,,,,,,,,,Motors/made/M42.pdf,,10,"after its drawing, with the screws of its list. Nobody has played this step"
+101,machine,put in place,N19_innerkey key,,,unit N19_innerkey,,above,,,,,,,,,,0.02,,,,3.0,
+102,machine,take from the bench,unit N19_camkey,,,,,,,,,,,,,,,0.92,,,,3.0,
+103,machine,put it in as one piece,drive cam brake servo,,,unit N19_camkey,,,,,,,,,,,,,,Motors/made/M42.pdf,,10,"after its drawing, with the screws of its list. Nobody has played this step"
+104,machine,put in place,N19_camkey key,,,unit N19_camkey,,above,,,,,,,,,,0.01,,,,3.0,
+105,machine,lay down,bracket J464 (carriage of Cascade 1 0),J464,1,,,,,,,,,,,,,0.02,,Stages/brackets.pdf,448,3.0,
+106,machine,screw on,carriage of Cascade 1 0,,,bracket J464 (carriage of Cascade 1 0),,above,4 x M3x10,4,brackets 2,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.01,,,,2.4,threads of the bought part
+107,machine,glue,nut of Cascade 1 0,,,bracket J464 (carriage of Cascade 1 0),,above,,,brackets 4,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.03,,,,5.0,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x26 mm. Leave it overnight"
+108,machine,"drill, ream and press in the dowels",nut of Cascade 1 0,dowel pin 3 mm,2,J464,,,,,brackets 4,,"drill, reamer 3 H7",,,,,,,,,6,"through both parts, after the glue has cured overnight. The order has the dowel pin 3x16: grind it flush where it stands out"
+109,machine,take from the bench,rail of drive Cascade 1 0,,,,,,,,,,,,,,,0.06,,,,3.0,
+110,machine,take from the bench,screw line of drive Cascade 1 0,,,,,,,,,,,,,,,0.61,,,,3.0,
+111,machine,put the drive together,Cascade 1 0,,,,"carriage of Cascade 1 0, ball screw and nut of Cascade 1 0, small part of Cascade 1 0: nut M6x0.75 DIN 934, coupling of Cascade 1 0",the left,,,brackets 3,,,,,,,,,Stages/drives.pdf,456,10,"the carriage goes onto the rail and the screw or the belt goes in; until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
+112,machine: drive Cascade 1 0,lay down,carriage of Cascade 1 0,MGN9C carriage,1,,,,,,,,,,,,,,,,,2.0,
+113,machine: drive Cascade 1 0,fit,ball screw and nut of Cascade 1 0,"own screw S37, 8 x 5, 179 mm",1,carriage of Cascade 1 0,,,,,,,,,,,,,,Stages/ball_screws.pdf Stages/own_nuts.pdf,,2.0,made in the cells
+114,machine: drive Cascade 1 0,fit,coupling of Cascade 1 0,CXJH-C-D19-d5-e5,1,carriage of Cascade 1 0,,,,,,,,,,,,,,,,2.0,motor shaft 5 mm to screw 5 mm
+115,machine: drive Cascade 1 0,fit,small part of Cascade 1 0: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,carriage of Cascade 1 0,,,,,,,,,,,,,,,,2.0,standard part of the motor end
+116,machine: drive Cascade 1 0,drive complete,drive Cascade 1 0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly
+117,machine,screw on,Label head plate,N19_046,1,bracket J464 (carriage of Cascade 1 0),,above,2 x M3x12,2,brackets 5,from the left (towards +x),"hex key 2.5 mm by hand, no room for a torque tool",1,243 (medium),,,0.09,,Machines/N19/drawings.pdf,17,1.7,
+118,machine,put it in as one piece,unit N19_F8,,,Label head plate,,,,,,,,,,,,0.07,,Units/feeds.pdf,307,10,"after its drawing, with the screws of its list. Nobody has played this step"
+119,machine,lay down,bracket J472 (fixed block of Cascade 0 0),J472,1,,,,,,,,,,,,,0.27,,Stages/brackets.pdf,455,3.0,
+120,machine,screw on,bracket J471 (free block of Cascade 0 0),J471,1,bracket J472 (fixed block of Cascade 0 0),,above,2 x M3x12,2,brackets 6,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.09,,Stages/brackets.pdf,454,1.7,
+121,machine,lay down,Upright-355-295,N19_001,1,,,,,,,,,,,,,3.19,,Parts/weldments.pdf,35,3.0,
+122,machine,screw on,bracket J505 (unit of Servo rail-355),J505,1,Upright-355-295,,above,2 x M3x12,2,brackets 7,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.06,,Stages/brackets.pdf,445,1.7,
+123,machine,lay down,Upright315-295,N19_002,1,,,,,,,,,,,,,3.19,,Parts/weldments.pdf,36,3.0,
+124,machine,screw on,bracket J506 (unit of Servo rail315),J506,1,Upright315-295,,above,2 x M3x12,2,brackets 8,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.06,,Stages/brackets.pdf,447,1.7,
+125,machine,screw on,bracket J465 (rail of Cascade 1 0),J465,1,rail of Cascade 1 0,,above,2 x M4x16,2,brackets 9,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.04,,Stages/brackets.pdf,449,1.7,
+126,machine,screw on,bracket J466 (rail of Cascade 1 0),J466,1,bracket J465 (rail of Cascade 1 0),,the left,2 x M3x12,2,brackets 10,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.07,,Stages/brackets.pdf,450,1.7,
+127,machine,screw on,bracket J467 (fixed block of Cascade 1 0),J467,1,free block of Cascade 1 0,,above,2 x M5x20,2,brackets 11,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.66,,Stages/brackets.pdf,451,1.7,one part with the places J468; J468 is one part with J467
+128,machine,take from the bench,drive Cascade 0 0,,,,,,,,,,,,,,,0.81,,,,3.0,
+129,machine,screw on,bracket J469 (carriage of Cascade 0 0),J469,1,carriage of Cascade 0 0,,above,4 x M3x12,4,brackets 12,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.06,,Stages/brackets.pdf,452,2.4,threads of the bought part
+130,machine,screw on,bracket J470 (rail of Cascade 0 0),J470,1,rail of Cascade 0 0,,above,2 x M3x12,2,brackets 13,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.14,,Stages/brackets.pdf,453,1.7,
+131,machine,screw on,bracket J471 (free block of Cascade 0 0),,,bracket J470 (rail of Cascade 0 0),bracket J472 (fixed block of Cascade 0 0),above,2 x M5x20,2,brackets 14,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.36,,,,1.7,
+132,machine,take from the bench,drive Servo rail-355,,,,,,,,,,,,,,,6.02,,,,5.0,
+133,machine,screw on,bracket J462 (carriage of Servo rail-355),J462,1,carriage of Servo rail-355,,above,2 x M5x20,2,brackets 15,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.03,,Stages/brackets.pdf,444,1.7,threads of the bought part
+134,machine,screw on,unit of Servo rail-355,,,bracket J505 (unit of Servo rail-355),bracket J462 (carriage of Servo rail-355),above,2 x M5x10,2,brackets 16,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,6.04,,,,3.7,threads of the bought part
+135,machine,take from the bench,drive Servo rail315,,,,,,,,,,,,,,,6.02,,,,5.0,
+136,machine,screw on,bracket J463 (carriage of Servo rail315),J463,1,carriage of Servo rail315,,above,2 x M5x20,2,brackets 17,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.03,,Stages/brackets.pdf,446,1.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N19/Y2"
+137,machine,screw on,unit of Servo rail315,,,bracket J506 (unit of Servo rail315),bracket J463 (carriage of Servo rail315),above,2 x M5x10,2,brackets 18,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,6.04,,,,3.7,"threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N19/Y2"
+138,machine,fix the first rail,Servo rail315,,,Servo rail-355,,,,,brackets 19,,,,,,,,,,,15,pair N19/Y2: only Servo rail-355: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+139,machine,run the travel,Servo rail315,,,Servo rail-355,,,,,brackets 20,,,,,,,,,,,15,"pair N19/Y2: drives without power, a lift held from below. Servo rail315 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo rail315 finds its own place"
+140,machine,tighten the second rail,Servo rail315,,,Servo rail-355,,,,,brackets 21,,,,,,,,,,,15,"pair N19/Y2: stop the driven part at each screw place of Servo rail315 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+141,machine,shim,Servo rail315,,,Servo rail-355,,,,,brackets 22,,,,,,,,,,,15,"pair N19/Y2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo rail315 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo rail-355"
+142,machine,glue,Servo rail315,,,Servo rail-355,,,,,brackets 23,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,5,"pair N19/Y2: last of all: a bead of toughened epoxy along the edges of Servo rail315 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+143,machine,more screws,J466,,,rail of Cascade 1 0,,,1 x M5x16,1,brackets 24,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+144,machine,more screws,J466,,,rail of Cascade 1 0,,,1 x M5x12,1,brackets 24,from the back (towards -y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+145,machine,more screws,J467,,,fixed block of Cascade 1 0,,,1 x M5x16 with washers 1 mm,1,brackets 25,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+146,machine,more screws,J467,,,fixed block of Cascade 1 0,,,1 x M5x20,1,brackets 25,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.3,
+147,machine,more screws,J467,,,J465+J466,,,2 x M4x16,2,brackets 26,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+148,machine,lay down,Key beam body 2,N19_045,1,,,,,,,,,,,,,1.15,,Machines/N19/drawings.pdf,16,3.0,
+149,machine,screw on,bracket J469 (carriage of Cascade 0 0),,,Key beam body 2,"bracket J470 (rail of Cascade 0 0), bracket J471 (free block of Cascade 0 0), bracket J472 (fixed block of Cascade 0 0), drive Cascade 0 0",the front,2 x M3x12,2,brackets 27,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,1.36,,,,1.7,
+150,machine,more screws,Key beam body 1,,,nut of Cascade 0 0,,,2 x M5x20,2,brackets 28,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
+151,machine,more screws,J471,,,free block of Cascade 0 0,,,2 x M4x16,2,brackets 29,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,,,,,0.7,
+152,machine,more screws,J472,,,fixed block of Cascade 0 0,,,2 x M5x20,2,brackets 30,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,
+153,machine,screw on,Sole plate,N19_036,1,Upright-355-295,,the front,10 x M5x12,10,brackets 31,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,11.64,,Machines/N19/drawings.pdf,13,6.5,"parts of the machine: joints.csv, screws.csv"
+154,machine,screw on,Upright315-295,,,Sole plate,"bracket J463 (carriage of Servo rail315), bracket J506 (unit of Servo rail315), drive Servo rail315",above,10 x M5x12,10,brackets 32,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,13.49,,,,6.5,"parts of the machine: joints.csv, screws.csv"
+155,machine,hold in place,Land 28 outer panel,N19_042,1,Sole plate,,above,,,,,,,,,,0.80,,Machines/N19/drawings.pdf,15,3.0,
+156,machine,hold in place,Land 28 outer panel,N19_044,1,Sole plate,,above,,,,,,,,,,0.80,,Machines/N19/drawings.pdf,15,3.0,
+157,machine,hold in place,Land 28 outer panel,N19_041,1,Sole plate,,above,,,,,,,,,,0.80,,Machines/N19/drawings.pdf,15,3.0,
+158,machine,screw on,Land 28 outer panel,N19_043,1,Sole plate,,above,8 x M4x12,8,brackets 33,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.80,,Machines/N19/drawings.pdf,15,3.8,"parts of the machine: joints.csv, screws.csv"
+159,machine,hold in place,Land 52 Rim113,N19_040,1,Sole plate,,above,,,,,,,,,,0.34,,Machines/N19/drawings.pdf,14,3.0,
+160,machine,screw on,Land 52 Rim113,N19_039,1,Sole plate,,above,4 x M4x12,4,brackets 34,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.34,,Machines/N19/drawings.pdf,14,2.4,"parts of the machine: joints.csv, screws.csv"
+161,machine,hold in place,Land 45 Rim-120,N19_037,1,Sole plate,,above,,,,,,,,,,0.34,,Machines/N19/drawings.pdf,14,3.0,
+162,machine,screw on,Land 45 Rim-120,N19_038,1,Sole plate,,above,4 x M4x12,4,brackets 35,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.34,,Machines/N19/drawings.pdf,14,2.4,"parts of the machine: joints.csv, screws.csv"
+163,machine,lay down,Bridge,N19_035,1,,,,,,,,,,,,,7.11,,Machines/N19/drawings.pdf,12,5.0,
+164,machine,screw on,bracket J470 (rail of Cascade 0 0),,,Bridge,"Key beam body 2, bracket J469 (carriage of Cascade 0 0), bracket J471 (free block of Cascade 0 0), bracket J472 (fixed block of Cascade 0 0), drive Cascade 0 0",the front,2 x M4x16,2,brackets 36,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,2.86,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+165,machine,screw on,bracket J465 (rail of Cascade 1 0),,,Bridge,"Label head plate, bracket J464 (carriage of Cascade 1 0), bracket J466 (rail of Cascade 1 0), bracket J467 (fixed block of Cascade 1 0), carriage of drive Cascade 1 0, fixed block of drive Cascade 1 0, free block of drive Cascade 1 0, motor of drive Cascade 1 0, nut of drive Cascade 1 0, rail of drive Cascade 1 0, screw line of drive Cascade 1 0",the front,2 x M4x16,2,brackets 37,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,1.78,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+166,machine,screw on,"Pivot plinth(113, -339)",N19_012,1,Rim113,,above,1 x M2.5x16,1,brackets 38,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N19/drawings.pdf,6,0.5,"a carrier or a piece of the work, on a bench of its own"
+167,machine,screw on,"Pivot plinth(-120, -531)",N19_009,1,Rim-120,,above,1 x M2.5x16,1,brackets 39,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N19/drawings.pdf,6,0.5,"a carrier or a piece of the work, on a bench of its own"
+168,machine,screw on,Corner imager,IMX335-USB,1,Bridge,,the front,2 x M4x16,2,brackets 40,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,0.12,,,,1.7,"parts of the machine: joints.csv, screws.csv"
+169,machine,screw on,"Pivot plinth(-120, -339)",N19_010,1,Rim-120,,above,1 x M2.5x16,1,brackets 41,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N19/drawings.pdf,6,0.5,"a carrier or a piece of the work, on a bench of its own"
+170,machine,screw on,"Pivot plinth(113, -531)",N19_011,1,Rim113,,above,1 x M2.5x16,1,brackets 42,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,,,Machines/N19/drawings.pdf,6,0.5,"a carrier or a piece of the work, on a bench of its own"
+171,machine,screw on,Eccentric socket,N19_015,1,Rim113,,above,1 x M2x12,1,brackets 43,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.088,222 (low),,,,,Machines/N19/drawings.pdf,8,0.5,"a carrier or a piece of the work, on a bench of its own"
+172,bench: small joints,glue,Vacuum shoe,,,N19_F8,,,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,,,4.0,with the unit drawn in Units/
+173,machine,fit after its drawing,Vacuum shoe,N19_028,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,11,3.0,
+174,tools and test pieces,lay in,Seat gasket-120,N19_005,1,,,,,,,,,,,,,0.01,,Machines/N19/drawings.pdf,5,3.0,not fastened to the machine
+175,tools and test pieces,lay in,Seat return-120,N19_006,1,,,,,,,,,,,,,0.01,,Machines/N19/drawings.pdf,5,3.0,not fastened to the machine
+176,tools and test pieces,lay in,Seat gasket113,N19_007,1,,,,,,,,,,,,,0.01,,Machines/N19/drawings.pdf,5,3.0,not fastened to the machine
+177,tools and test pieces,lay in,Seat return113,N19_008,1,,,,,,,,,,,,,0.01,,Machines/N19/drawings.pdf,5,3.0,not fastened to the machine
+178,tools and test pieces,lay in,outer seal,N19_013,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,7,3.0,not fastened to the machine
+179,tools and test pieces,lay in,inner seal,N19_014,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,7,3.0,not fastened to the machine
+180,tools and test pieces,lay in,outer panel,N19_016,1,,,,,,,,,,,,,0.18,,Machines/N19/drawings.pdf,9,3.0,not fastened to the machine
+181,tools and test pieces,lay in,outer journal,N19_017,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,10,3.0,not fastened to the machine
+182,tools and test pieces,lay in,inner panel,N19_018,1,,,,,,,,,,,,,0.18,,Machines/N19/drawings.pdf,9,3.0,not fastened to the machine
+183,tools and test pieces,lay in,inner journal,N19_019,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,10,3.0,not fastened to the machine
+184,tools and test pieces,lay in,Blind bearing-531,N19_020,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,10,3.0,not fastened to the machine
+185,tools and test pieces,lay in,Blind bearing-339,N19_021,1,,,,,,,,,,,,,0.00,,Machines/N19/drawings.pdf,10,3.0,not fastened to the machine
+186,tools and test pieces,lay in,unit reducing_bush,,,,,,,,,,,,,,,,,,,2.0,only for a bought motor with a shaft of 4 mm. Our own motor has 5 mm and needs none: lay them aside
+187,wiring,run and connect the wires,N19,,,,,,,,,,,,,,,,,Machines/N19/schematic.pdf,1,0,wire by wire after Machines/N19/wires.csv. Pull and prove each one

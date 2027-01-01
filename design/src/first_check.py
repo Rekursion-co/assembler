@@ -609,7 +609,7 @@ def making(P, X, B):
     axes = {r['axis'] for r in X['Making/own_units.csv']}
     for r in table('Linear/data/bill.csv'):
         w = owner(r['axis'].split('/')[0])
-        if w not in P.wait and r['axis'] not in axes and r['axis'] not in first_order.led():
+        if w not in P.wait and r['axis'] not in axes:
             bad.append(f"own_units.csv: {r['axis']} is missing")
     return bad
 

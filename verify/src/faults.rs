@@ -423,12 +423,6 @@ pub fn list() -> Vec<Fault> {
         "first_line.supplies",
     );
     plant(
-        "a long screw swapped that must stay",
-        swaps,
-        first(is("name", "10 x 10 ball screw to drawing"), set("pieces", "4")),
-        "linear.bought_count",
-    );
-    plant(
         "sea freight at twice the weight, booked as before",
         "../planning/freight.csv",
         first(is("route", "China"), |r| {

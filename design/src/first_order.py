@@ -601,20 +601,10 @@ def cell(B, name, cut):
         drive(B, step, name, math.ceil(steps / 4), f'{steps} step motors')
 
 
-def led():
-    """Axes with a bought lead screw in place of a long ball screw: planning/swaps.csv. N04/Y3 keeps its ball screw."""
-    out = set()
-    for r in table('Stages/ball_screws.csv'):
-        if r['screw'].endswith('x 10') and f(r['A_whole']) > 300:
-            out |= {u.split(' ')[0] for u in r['used_for'].split('; ')}
-    return out - {'N04/Y3'}
-
-
 def linear(B):
     """Our own linear units and ground screws, made by the lathe cell."""
     P, L = B.P, cost_lines()
-    skip = led()
-    R = [r for r in table('Linear/data/bill.csv') if not P.waits(owner(r['axis'].split('/')[0])) and r['axis'] not in skip]  # fmt: skip
+    R = [r for r in table('Linear/data/bill.csv') if not P.waits(owner(r['axis'].split('/')[0]))]
     screw = {r['no']: line_of_screw(r) for r in table('Stages/ball_screws.csv')}
     small = {r['item']: r for r in table('Linear/inputs/prices.csv')}
     choice = C.defaultdict(list)
@@ -659,14 +649,17 @@ def unit_metal(B, R, units, who):
     grams = (
         len(units) * 5000 + (len(R) - len(units)) * 4000
     ) * 1.6e-3  # cm3 of a nut as Linear/src/choose.py counts them
-    B.add('lathe', round(grams / 1000, 2), usd['plastic'], CELL, who=who(R), group='own units', item='epoxy with PTFE and graphite for the nuts', unit='kg', how='ask', specification='two-part casting epoxy, filled with PTFE and graphite powder. Trials P23 and P32 decide the mix', price_is='guess', note='no price seen, assumption')  # fmt: skip
+    B.add('lathe', round(grams / 1000, 2), usd['plastic'], CELL, who=who(R), group='own units', item='epoxy with PTFE and graphite for the nuts', unit='kg', how='ask', specification='two-part casting epoxy, filled with PTFE and graphite powder. Trial P23 decides the mix', price_is='guess', note='no price seen, assumption')  # fmt: skip
     size = {(r['long_mm'], r['lead_mm']): int(r['way_screws']) for r in table('Linear/build/lengths.csv')}
     way = sum(size[r['long_mm'], r['size'].split(' x ')[1]] for r in units)
-    count = C.Counter((r['size'], r['long']) for r in table('Linear/data/screws.csv'))
+    count = C.Counter((r['size'], r['long']) for r in table('Linear/data/screws.csv') if first_make.FLANGE not in r['parts'])
+    flange = C.Counter((r['size'], r['long']) for r in table('Linear/data/screws.csv') if first_make.FLANGE in r['parts'])
+    flange['M3', '8'] += 4  # from the flange into the motor
+    at_end = sum(r['motor'] == 'on the end' for r in own)
     drawn = next(int(r['way_screws']) for r in table('Linear/build/lengths.csv') if r['long_mm'] == '300')
     count['M3', '12'] -= drawn
-    for (M, long), k in count.items():
-        q = k * len(units) + (way if (M, long) == ('M3', '12') else 0)
+    for M, long in dict.fromkeys([*count, *flange]):
+        q = count[M, long] * len(units) + flange[M, long] * at_end + (way if (M, long) == ('M3', '12') else 0)
         if q:
             B.add('lathe', math.ceil(q * 1.05), 0.03, CELL, who=who(units), group='own units', item=f'screw ISO 4762 {M}x{long}, for our own units', how='standard', maker='any to this standard', part_number=f'ISO 4762 {M}x{long}, 8.8', specification='zinc plated or black', price_is='guess', note='5 % more. Linear/data/screws.csv')  # fmt: skip
     # the plan has the estimate of Linear/data/bill.csv. The bars as they are cut stand beside it, their difference in a step of its own
@@ -866,8 +859,6 @@ def swaps(B):
             k, who, grp = CELL, f"{r['list']} cell", f"cell {r['list']}"
         if new:
             name = r['new_part'].split(', ')[0]
-            name = B.swapped if name == 'the same screw' else name  # the row before says which one
-            B.swapped = name
             B.add(step, n, new, k, who=who or f"in place of {r['name']}", group=grp, item=name, what=f"in place of {r['name']}", how='shop', specification=r['new_part'], source=r['source'] if r['source'].startswith('http') else '', seen=r['seen'], price_is='similar', note=r['needs'], swap=r['name'])  # fmt: skip
 
 
@@ -1062,14 +1053,14 @@ def added(B, T):
     for l in cost_lines():
         if (
             l['name'] in ('CS-3M', 'CS-5M') and l['group'] == 'control'
-        ):  # the trials T1 and P32 run bought motors, and those have the plug of their maker
+        ):  # the trial T1 runs bought motors, and those have the plug of their maker
             B.add(
                 'added',
                 1,
                 f(l['each_USD']),
                 READY,
                 who='trials with bought motors',
-                why='for the trials T1 and P32',
+                why='for the trial T1',
                 group='control',
                 item=l['name'],
                 what='bought motor and encoder cable',

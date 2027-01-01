@@ -15,6 +15,10 @@ M5,20,8.0,-23.0,0.0,0 0 1,5,Base + Motor block
 M5,20,8.0,23.0,0.0,0 0 1,5,Base + Motor block
 M5,20,37.0,-23.0,0.0,0 0 1,5,Base + Motor block
 M5,20,37.0,23.0,0.0,0 0 1,5,Base + Motor block
+M4,16,-8.0,-25.5,31.0,1 0 0,0.0,Motor flange + Motor block
+M4,16,-8.0,-25.5,40.0,1 0 0,0.0,Motor flange + Motor block
+M4,16,-8.0,25.5,31.0,1 0 0,0.0,Motor flange + Motor block
+M4,16,-8.0,25.5,40.0,1 0 0,0.0,Motor flange + Motor block
 M3,8,47.0,0.0,12.0,-1 0 0,0,Bearing lid + Motor block
 M3,8,47.0,-11.0,33.0,-1 0 0,0,Bearing lid + Motor block
 M3,8,47.0,11.0,33.0,-1 0 0,0,Bearing lid + Motor block

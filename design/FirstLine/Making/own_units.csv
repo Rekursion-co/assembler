@@ -1,51 +1,60 @@
-axis,place,kind,size,long_mm,screw,drawing
-A-Service-holder/Z5,A-Service-holder,ground screw,10 x 10,142,S03,Stages/ball_screws.pdf
-C-Board-production/X1,C-Board-production,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-C-Board-production/Y2,C-Board-production,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-C-Board-production/Y2,C-Board-production,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-C-Board-production/Z3,C-Board-production,ground screw,10 x 10,93,S01,Stages/ball_screws.pdf
-C-Board-production/Z3,C-Board-production,ground screw,8 x 10,98,S09,Stages/ball_screws.pdf
-C-Passive-scanner/Y1,C-Passive-scanner,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-C-Passive-scanner/Y1,C-Passive-scanner,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-C-Passive-scanner/Z2,C-Passive-scanner,ground screw,8 x 2,98,S19,Stages/ball_screws.pdf
-C-Passive-scanner/Z2,C-Passive-scanner,ground screw,8 x 2,98,S19,Stages/ball_screws.pdf
-E-Drive/Y1,E-Drive,ground screw,8 x 5,234,S45,Stages/ball_screws.pdf
-H-Form-press/Y1,H-Form-press,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-H-Polymer/Y2,H-Polymer,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-H-Polymer/Y2,H-Polymer,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-H-Polymer/Y3,H-Polymer,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-H-Polymer/Y3,H-Polymer,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-H-Polymer/Z5,H-Polymer,ground screw,8 x 5,156.8,S34,Stages/ball_screws.pdf
-H-Stock-saw/Y2,H-Stock-saw,ground screw,8 x 5,78,S26,Stages/ball_screws.pdf
-H-Stock-saw/Y2,H-Stock-saw,ground screw,8 x 5,78,S26,Stages/ball_screws.pdf
-L-Dispatch-station/Y1,L-Dispatch-station,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-L-Issue-rack/X1,L-Issue-rack,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-L-Issue-rack/X1,L-Issue-rack,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-L-Issue-rack/Y2,L-Issue-rack,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-L-Issue-rack/Y2,L-Issue-rack,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-L-Issue-rack/Z3,L-Issue-rack,ground screw,8 x 5,145,S32,Stages/ball_screws.pdf
-L-Lot-gate/Y1,L-Lot-gate,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N01/X2,N01,ground screw,8 x 5,207,S42,Stages/ball_screws.pdf
-N01/X3,N01,ground screw,8 x 5,196,S40,Stages/ball_screws.pdf
-N03/Y1,N03,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N03/Y1,N03,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N04/X1,N04,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N04/Z7,N04,ground screw,8 x 2,89,S15,Stages/ball_screws.pdf
-N07/Y2,N07,linear unit,10 x 5,500,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N08/X1,N08,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N08/Y2,N08,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N08/Y3,N08,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N08/Y3,N08,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N10/Y3,N10,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N10/Y3,N10,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N10/Y4,N10,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N10/Z6,N10,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N10/Z6,N10,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N11/X1,N11,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N11/Z3,N11,ground screw,8 x 5,142,S30,Stages/ball_screws.pdf
-N16/X2,N16,linear unit,10 x 5,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf
-N16/Y4,N16,ground screw,8 x 5,219,S44,Stages/ball_screws.pdf
-N19/Z3,N19,ground screw,8 x 5,179,S37,Stages/ball_screws.pdf
-N19/Z4,N19,ground screw,8 x 5,158,S36,Stages/ball_screws.pdf
-S-Reference-witness/X1,S-Reference-witness,ground screw,8 x 5,134,S29,Stages/ball_screws.pdf
-S-Utility-witness/Y1,S-Utility-witness,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf
+axis,place,kind,size,long_mm,screw,drawing,motor
+A-Datum-press/Y2,A-Datum-press,ground screw,10 x 10,522,S08,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+A-Lead-comb/Y1,A-Lead-comb,ground screw,8 x 5,368,S10,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+A-Lead-comb/Y1,A-Lead-comb,ground screw,8 x 5,368,S10,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+A-Service-holder/Z5,A-Service-holder,ground screw,10 x 10,142,S03,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+C-Board-production/X1,C-Board-production,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+C-Board-production/Y2,C-Board-production,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+C-Board-production/Y2,C-Board-production,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+C-Board-production/Z3,C-Board-production,ground screw,10 x 10,93,S01,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+C-Board-production/Z3,C-Board-production,ground screw,8 x 10,98,S09,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+C-Passive-scanner/Y1,C-Passive-scanner,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+C-Passive-scanner/Y1,C-Passive-scanner,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+C-Passive-scanner/Z2,C-Passive-scanner,ground screw,8 x 2,98,S19,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+C-Passive-scanner/Z2,C-Passive-scanner,ground screw,8 x 2,98,S19,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+E-Drive/Y1,E-Drive,ground screw,8 x 5,234,S45,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+E-Harness/Y1,E-Harness,ground screw,8 x 5,373,S11,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+E-Harness/Y1,E-Harness,ground screw,8 x 5,373,S11,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+H-Form-press/Y1,H-Form-press,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+H-Polymer/Y2,H-Polymer,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+H-Polymer/Y2,H-Polymer,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+H-Polymer/Y3,H-Polymer,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+H-Polymer/Y3,H-Polymer,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+H-Polymer/Z5,H-Polymer,ground screw,8 x 5,156.8,S34,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+H-Stock-saw/Y2,H-Stock-saw,ground screw,8 x 5,78,S26,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+H-Stock-saw/Y2,H-Stock-saw,ground screw,8 x 5,78,S26,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+L-Dispatch-station/Y1,L-Dispatch-station,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+L-Issue-rack/X1,L-Issue-rack,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+L-Issue-rack/X1,L-Issue-rack,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+L-Issue-rack/Y2,L-Issue-rack,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+L-Issue-rack/Y2,L-Issue-rack,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+L-Issue-rack/Z3,L-Issue-rack,ground screw,8 x 5,145,S32,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+L-Lot-gate/Y1,L-Lot-gate,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N01/X2,N01,ground screw,8 x 5,207,S42,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N01/X3,N01,ground screw,8 x 5,196,S40,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N01/Y5,N01,ground screw,8 x 10,375,S12,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N01/Y5,N01,ground screw,8 x 10,375,S12,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N03/Y1,N03,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N03/Y1,N03,linear unit,10 x 10,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N04/X1,N04,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N04/Z7,N04,ground screw,8 x 2,89,S15,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N07/Y2,N07,linear unit,10 x 5,500,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N08/X1,N08,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N08/Y2,N08,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+N08/Y3,N08,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N08/Y3,N08,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N10/Y3,N10,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N10/Y3,N10,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+N10/Y4,N10,linear unit,10 x 10,600,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N10/Z6,N10,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N10/Z6,N10,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+N11/X1,N11,linear unit,10 x 5,300,,Linear/build/drawings.pdf Linear/build/lengths.pdf,beside it
+N11/Z3,N11,ground screw,8 x 5,142,S30,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N16/X1,N16,ground screw,10 x 10,426,S05,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N16/X1,N16,ground screw,10 x 10,437,S06,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N16/X2,N16,linear unit,10 x 5,400,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end
+N16/Y4,N16,ground screw,8 x 5,219,S44,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N19/Z3,N19,ground screw,8 x 5,179,S37,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+N19/Z4,N19,ground screw,8 x 5,158,S36,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+S-Reference-witness/X1,S-Reference-witness,ground screw,8 x 5,134,S29,Stages/ball_screws.pdf Stages/own_nuts.pdf,
+S-Utility-witness/Y1,S-Utility-witness,linear unit,10 x 5,200,,Linear/build/drawings.pdf Linear/build/lengths.pdf,on the end

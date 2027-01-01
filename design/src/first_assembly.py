@@ -48,6 +48,7 @@ SCREW = ('screw on', 'screws of the machine parts')
 NOW = 'put together now'  # two parts without a screw between them, at this place of the order and not earlier
 KNOWN = {*PAIR, *BENCH, *SCREW, TOGETHER, NOW}
 DOWEL = 'drill, ream and press in the dowels'
+PUT = 'put it in as one piece'
 WORD = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6}
 WAY = {('x', 1): 'from the left (towards +x)', ('x', -1): 'from the right (towards -x)', ('y', 1): 'from the front (towards +y)', ('y', -1): 'from the back (towards -y)', ('z', 1): 'from below', ('z', -1): 'from above'}  # fmt: skip
 KEY = {'cap': {1.6: 1.5, 2: 1.5, 2.5: 2, 3: 2.5, 4: 3, 5: 4, 6: 5, 8: 6, 10: 8, 12: 10}, 'flat': {2: 1.3, 2.5: 1.5, 3: 2, 4: 2.5, 5: 3, 6: 4, 8: 5, 10: 6}, 'grub': {3: 1.5, 4: 2, 5: 2.5, 6: 3, 8: 4}}  # fmt: skip
@@ -322,9 +323,72 @@ def own_drive(no, axis=''):
         strong = {w.strip(',.()') for r in R if r['made'] == 'A15L' for w in r['note'].split() if '/' in w}
         return 'A15L' if axis in strong else 'A15'
     return next(
-        (r['made'] for r in R if r['price_line'] == no and r['kind'].startswith(('CS-', 'gripper', 'gear motor 24 V'))),
+        (r['made'] for r in R if r['price_line'] == no and r['kind'].startswith(('CS-', 'gripper', 'gear motor'))),
         None,
     )
+
+
+def gone():
+    """{part number: what stays in its place} of the bought parts that the first line leaves out: planning/swaps.csv."""
+    return {r['name']: r['new_part'] for r in table('../planning/swaps.csv', 'state', 'list', 'name', 'new_part') if r['state'] == 'planned' and r['list'] == 'line' and r['new_part'].startswith('left out')}  # fmt: skip
+
+
+def elsewhere(r):
+    """A row of Parts/mechanics.csv whose pieces stand in the list of a unit: counting them here too would fit them twice."""
+    return not num(r['quantity']) and 'counted in the list there' in r['note']
+
+
+@functools.lru_cache(maxsize=None)
+def flanged(m):
+    """Axes whose own linear unit has the motor on its end, so that our own flange holds it."""
+    return {r['axis'] for r in of('FirstLine/Making/own_units.csv', m, 'axis', 'motor', key='place') if r['motor'] == 'on the end'}  # fmt: skip
+
+
+@functools.lru_cache(maxsize=None)
+def screw_numbers():
+    """{(axis, drive): number of its ball screw in Stages/ball_screws.pdf}."""
+    out = {}
+    for r in table('Stages/ball_screws.csv', 'no', 'used_for'):
+        for t in r['used_for'].split('; '):
+            out[tuple(t.split(' ', 1))] = r['no']
+    return out
+
+
+def homes(m):
+    """{group: row of inputs/unit_places.csv} for the units and drives whose place no list tells."""
+    return {r['unit']: r for r in table('inputs/unit_places.csv', 'machine', 'unit', 'onto', 'body', 'note') if r['machine'] == m}  # fmt: skip
+
+
+OWN_NUT = 'for our own nut, Stages/own_nuts.pdf'
+ORDERED = {'HTD5M 25 mm PU steel': 'HTD5M-25'}  # name in the calculation: name on the order
+CUT_OFF = {('C-Board-production/X1', 'X guide motor'), ('N10/Z6', 'guided lift-1')}  # a bracket stands beside the motor: Linear/src/cell.py
+
+
+@functools.lru_cache(maxsize=None)
+def flange_page():
+    return next(r['page'] for r in table('Linear/build/holes.csv', 'part', 'page') if r['part'] == 'Motor flange')
+
+
+BOARD = {  # part of a machine: folder of Boards/ with the data of its circuit board
+    'receiver card': 'A-Lead-comb-receiver',
+    'Passive reference bank': 'C-Passive-reference-bank',
+    'Reader': 'S-Utility-reader',
+    'golden bridge': 'C-Forge-golden-bridge',
+    'Spring connector': 'C-Offline-spring-connector',
+    'interposer': 'C-Receiver-interposer',
+    'Contact board 0': 'C-Receiver-contact-0',
+    'Contact board 1': 'C-Receiver-contact-1',
+}
+SPACE = 'Leadshine 42CME06, or'  # what purchased.csv says of a body of the space plan that stands for a whole drive
+
+
+def planned(m):
+    """{body: its axis} of the space plan whose work a drive or a unit of the same axis does. Nobody buys or fits them."""
+    drive = drives(m)
+    inside = {i for f in ('units', 'feeds') for u in json_table(f'Units/{f}.json') if u['machine'] == m for i in u['replaces']}  # fmt: skip
+    names = {i for _, i in drive} | {re.sub(r'(?<=\D)-?\d+$', '', i) for _, i in drive} | inside
+    names |= {r['item'] for r in of('Parts/choice.csv', m, 'item', 'part_number') if r['part_number']}
+    return {r['name']: r['role'].removeprefix('axis ') for r in table(f'Machines/{m}/purchased.csv', 'name', 'role', 'vendor_part', optional=True) if r['vendor_part'].startswith(SPACE) and r['name'] not in names}  # fmt: skip
 
 
 def bare(axis):
@@ -415,6 +479,9 @@ def things(m, X=None):
         for r in of('../planning/first_sensors.csv', m, 'item', 'kind', 'first_line', key='place')
         if r['first_line'] == 'ours'
     }
+    holder = {r['item']: r['no'] for r in of('Holders/holders.csv', m, 'no', 'item')}
+    out_, home = gone(), homes(m)
+    drawn = {b for r in home.values() for b in r['body'].split('; ')}  # bodies that a unit is, see inputs/unit_places.csv
     units = [dict(e, source=f) for f in ('units', 'feeds') for e in json_table(f'Units/{f}.json') if e['machine'] == m]
     inside = {i: u['name'] for u in units for i in u['replaces']}
     first = {}
@@ -456,6 +523,17 @@ def things(m, X=None):
             else:
                 work = p.get('vendor_part') == 'WORK PIECE' and node not in bodies
                 no = c.get('part_number') or p.get('vendor_part', '')
+                if no.startswith(SPACE) or r['name'] in drawn:
+                    continue  # planned() and inputs/unit_places.csv say what does its work
+                if no in out_:
+                    hold = holder.get(r['name'], '')
+                    hold = hold if hold in M else ''
+                    add(r['name'], '', 0, num(r['kg']) if hold else 0.0, '', node, '', r['role'] if hold else 'left out', f'only its holder {hold}, which stays empty: {no} is {out_[no]}' if hold else f'nothing is fitted here: {no} is {out_[no]}')  # fmt: skip
+                    continue
+                if no == 'Boards/' or no.startswith('Boards/'):
+                    no, board = f"circuit board {BOARD[r['name']]}", True
+                else:
+                    board = False
                 mk = own_drive(no)
                 add(
                     r['name'],
@@ -466,7 +544,7 @@ def things(m, X=None):
                     node,
                     'loose' if work else '',
                     r['role'],
-                    file=f'Motors/made/{mk}.pdf' if mk else '',
+                    file=f'Motors/made/{mk}.pdf' if mk else 'Boards/boards.pdf' if board else '',
                 )
     with_ = one_part(m)
     for r in of('Stages/adapters.csv', m, 'no', 'item', 'to', 'volume_cm3', 'material', 'role'):
@@ -484,9 +562,18 @@ def things(m, X=None):
                 'bracket',
                 f"one part with the places {' and '.join(q['no'] for q in all_[1:])}" if all_[1:] else '',
             )
+    own = {}
+    for r in of(
+        'FirstLine/Making/own_units.csv', m, 'axis', 'kind', 'size', 'long_mm', 'screw', 'drawing', 'motor', key='place'
+    ):
+        own.setdefault((r['axis'], r['kind']), r)
+        own[r['axis'], r['kind'], r['screw']] = r
     for r in table('Stages/stageparts.csv', 'name', 'axis', 'item', 'role', 'kg', 'note'):
         if r['name'] in M:
             role = 'rail bar' if r['role'] == 'rail' else r['role']
+            note = r['note']
+            if role == 'nut' and (r['axis'], 'ground screw') in own:
+                note = note.replace('thread pattern of the flange to be taken from the first nut', OWN_NUT)
             add(
                 f"{role} of {r['item']}",
                 '',
@@ -496,24 +583,21 @@ def things(m, X=None):
                 f"{NODE.get(role, role)} of {r['item']}",
                 f"drive {r['item']}",
                 role,
-                r['note'],
+                note,
             )
-    own = {}
-    for r in of(
-        'FirstLine/Making/own_units.csv', m, 'axis', 'kind', 'size', 'long_mm', 'screw', 'drawing', key='place'
-    ):
-        own.setdefault((r['axis'], r['kind']), r)
     for (axis, item), R in sorted(drive.items()):
         for r in R:
-            if r['made_here'] or r['part_number'].startswith(('inside the purchased', 'see order')):
+            if r['made_here'] or r['part_number'].startswith(('inside the purchased', 'see order')) or elsewhere(r):
                 continue
-            role, no, note, file = r['role'], r['part_number'], r['detail'], ''
+            role, no, note, file, page = r['role'], ORDERED.get(r['part_number'], r['part_number']), r['detail'], '', ''
             mk = own_drive(no, axis)
             if mk == '':
                 continue
             if mk:
                 no, file, note = f'own {mk}', f'Motors/made/{mk}.pdf', 'from the motor cell, with its board inside'
             u = own.get((axis, {'linear unit': 'linear unit', 'ball screw and nut': 'ground screw'}.get(role, '')))
+            if u and role == 'ball screw and nut':
+                u = own.get((axis, 'ground screw', screw_numbers().get((axis, item))))
             if u:
                 no = (
                     f"own unit {u['size']}, {u['long_mm']} mm"
@@ -522,6 +606,14 @@ def things(m, X=None):
                 )
                 file = u['drawing']
                 note = 'made in the cells'
+            if role == 'ball screw and nut' and u is None and (axis, item) in screw_numbers():
+                no, file = f'ball screw {screw_numbers()[axis, item]} with its nut', 'Stages/ball_screws.pdf'
+            if role == 'motor plate' and axis in flanged(m):
+                no, file, page = 'own motor flange', 'Linear/build/drawings.pdf', flange_page()
+                less = (axis, item) in CUT_OFF
+                note = f"8 mm aluminium{', cut off 20.5 mm from the middle beside the bracket' if less else ''}. First onto the motor, heads under the face, then with its ring into the block of the unit. The key reaches the screws of the coupling through the slot in the block"  # fmt: skip
+                for size_, n, onto in (('M3x8', 4, 'motor'), ('M4x16', 2 if less else 4, 'block of the unit')):
+                    add(f'screw of the motor flange of {item}', f'screw ISO 4762 {size_}, for our own units', n, role='small part', group=f'drive {item}', note=f'flange onto the {onto}')  # fmt: skip
             add(
                 f'{role} of {item}' + (f': {no}' if role == 'small part' else ''),
                 no,
@@ -533,6 +625,7 @@ def things(m, X=None):
                 role,
                 note,
                 file,
+                page,
             )
     weigh = {
         r['name']: r
@@ -577,7 +670,8 @@ def things(m, X=None):
                 'piece',
             )
         for k, n in u['small'].items():
-            add(k, k, int(n), 0.0, '', '', f"unit {u['name']}", 'small')
+            mk = own_drive(k)
+            add(k, f'own {mk}' if mk else k, int(n), 0.0, '', '', f"unit {u['name']}", 'small', file=f'Motors/made/{mk}.pdf' if mk else '')  # fmt: skip
     for f in ('Slides/slides.csv', 'Slides/own.csv'):
         for r in of(f, m, 'name', 'item', 'material', 'volume_cm3', 'note'):
             if r['name'] in M:
@@ -959,6 +1053,8 @@ def bench(name, T, row):
         else:
             short, long = joinparts.NUT[M.removeprefix('M')]
             what = f'flange of the ball nut onto its block. Take {long}. Where it touches the bottom of the thread, take {short}: both are on the order'
+            if OWN_NUT in t.note:
+                what = f'flange of our own nut onto its block. Take {long}: the flange is 5.5 mm thick'
         row(
             group=name,
             do='screw together',
@@ -1473,8 +1569,22 @@ def make(m, X=None):
             )
             rows.insert(i + 1, rows.pop())
             when.update({g: k + 1 for g, k in when.items() if k > i + 1})
+    real = {b: g for g, r in homes(m).items() if g.startswith('drive') for b in r['body'].split('; ')}
+    for r in rows if real else ():  # the body of the plan is this drive
+        for c in ('part', 'onto', 'with_parts'):
+            r[c] = ', '.join(real.get(x, x) for x in r[c].split(', '))
+    for i in put_in(m, rows, T, row):
+        when.update({g: k + 1 for g, k in when.items() if k > i})
     for i, r in enumerate(rows):
         r['step'] = i + 1
+    nothing = {t.name for t in T if t.role == 'left out'}
+    for r in rows:
+        if r['part'] in nothing and r['group'] == 'machine':
+            r.update(do='leave out', glue='', kg='', lift='', minutes=0, note=next(t.note for t in T if t.name == r['part']))
+    empty = {t.name for t in T if t.n == 0 and t.role != 'left out'}
+    for r in rows:
+        if r['do'] == 'sensor into its holder' and r['onto'] in empty:
+            r.update(do='holder without its sensor', note='; '.join(x for x in (r['note'], 'the first line leaves the sensor out') if x))  # fmt: skip
     if _read(f'Machines/{m}/wires.csv') and m not in OVERRIDE:
         row(
             group='wiring',
@@ -1504,6 +1614,122 @@ def make(m, X=None):
         unsure=unsure,
     )
     return rows, fact
+
+
+def names(r):
+    """Every part that a row names, without the words round it."""
+    out = set()
+    for t in [r['part'], r['onto'], *r['with_parts'].split(', '), *r['onto'].split(' and ')]:
+        out |= {t, t.removeprefix('unit '), t.removeprefix('drive ')}
+        v = re.search(r'\bof (?:drive )?([^)]*)\)?$', t)
+        out |= {v[1]} if v else set()
+        v = re.match(r'(.*) body \d+$', t)
+        out |= {v[1]} if v else set()
+    return out - {''}
+
+
+def first_row(rows, n, units=()):
+    """Number of the first row of the machine that names the part n, or None. units: names whose single pieces count as well."""
+    n = n.removeprefix('unit ').removeprefix('drive ')
+    short = re.sub(r' body \d+$', '', n)
+    for want in dict.fromkeys((n, short)):
+        for i, r in enumerate(rows):
+            if r['group'] == 'machine' and r['do'] != PUT:
+                N = names(r)
+                if want in N or want in units and any(t.startswith(want + ' ') for t in N):
+                    return i
+    return None
+
+
+def bench_groups(rows):
+    """The units and drives that are called complete on the bench."""
+    return [r['part'] for r in rows if r['do'] in ('unit complete', 'drive complete') and r['group'].startswith('bench')]
+
+
+def put_in(m, rows, T, row):
+    """A unit that no step of the machine names gets one: behind the last of the parts that it is fastened to. Returns the rows that are new, as their numbers in the list."""
+    U = {u['name']: u for f in ('units', 'feeds') for u in json_table(f'Units/{f}.json') if u['machine'] == m}
+    home, new = homes(m), []
+    slide = C.defaultdict(list)
+    for j in of_machine(m):
+        for a, b in ((j['name_a'], j['name_b']), (j['name_b'], j['name_a'])):
+            slide[a].append(b)
+    stand = {i: n for n, u in U.items() for i in [*u['replaces'], u['item']]}  # a unit that takes the place of this body
+    todo = [g for g in bench_groups(rows) if first_row(rows, g, U) is None]
+    todo += [g for g, r in home.items() if r['onto'] and g not in todo and first_row(rows, g, U) is None]
+    here = {}  # unit: its new row
+    while todo:
+        rest = []
+        for g in todo:
+            kind, n = g.split(' ', 1)
+            h = home.get(g, {})
+            if h.get('onto') == '-':
+                row(group='tools and test pieces', do='lay in', part=g, note=h['note'])
+                continue
+            onto = [x for x in h.get('onto', '').split('; ') if x]
+            if not onto and kind == 'drive' and stand.get(n):
+                onto = [f'unit {stand[n]}']
+            onto = onto or (U[n]['holes'] if n in U else slide[n])
+            if not onto:
+                raise Fault(f'{m}: nobody knows where the {g} goes. Name it in inputs/unit_places.csv')
+            at = []
+            for x in onto:
+                i = first_row(rows, x, U)
+                k = x.removeprefix('unit ') if x.startswith('unit ') else stand.get(x)
+                if i is None and k and k != n:
+                    i = next((i for i, r in enumerate(rows) if r is here.get(k)), None)
+                at.append(i)
+            if None in at:
+                rest.append(g)
+                continue
+            mine = [t for t in T if t.group == g]
+            sheet = next((t for t in mine if t.file), None)
+            label = [re.sub(r' body \d+$', '', x) for x in onto]
+            row(
+                group='machine',
+                do=PUT,
+                part=g,
+                onto=' and '.join(dict.fromkeys(label)),
+                kg=round(sum(t.kg * max(t.n, 1) for t in mine if not is_screw(t.item)), 2),
+                drawing=sheet.file if sheet else 'Units/feeds.pdf' if h else '',
+                page=sheet.page if sheet else '',
+                minutes=10,
+                note='; '.join(x for x in (h.get('note', ''), 'after its drawing, with the screws of its list. Nobody has played this step') if x),  # fmt: skip
+            )
+            i = max(at) + 1
+            while i < len(rows) - 1 and rows[i]['do'] == PUT:  # the first ones stay in front
+                i += 1
+            rows.insert(i, rows.pop())
+            here[n] = rows[i]
+            new.append(i)
+        if len(rest) == len(todo):
+            raise Fault(f"{m}: no step brings in what these units are fastened to: {', '.join(rest)}")
+        todo = rest
+    return new
+
+
+def of_machine(m):
+    return [j for j in table(f'Machines/{m}/joints.csv', 'name_a', 'name_b', 'type') if j['type'] == 'plain slide']
+
+
+def orders():
+    """Every name that FirstLine/order.csv gives to something that is bought."""
+    R = table('FirstLine/order.csv', 'item', 'what', 'part_number')
+    screws = {f'ball screw {n} with its nut' for r in R if 'Stages/ball_screws.pdf' in r['what'] for n in re.findall(r'\bS\d\d\b', r['what'])}  # fmt: skip
+    return {r[k] for r in R for k in ('item', 'part_number')} - {''} | screws
+
+
+def on_order(item, O):
+    """Does the order have this part? Names with a second name in brackets count for both, a rail has two ways to write its length."""
+    v = re.match(r'(.*?) \((.*)\)$', item)
+    w = re.match(r'(MGN\d+) rail (\d+) mm$', item)
+    b = re.match(r'circuit board (.*)$', item)
+    if b and (H / 'Boards' / b[1]).is_dir():
+        item = 'Circuit boards'
+    return bool(O & {item, *(v.groups() if v else ()), f'rail {w[1]}, {w[2]} mm' if w else item})
+
+
+NOT_BOUGHT = ('own ', 'dowel pin', 'WORK PIECE', 'PART OF ANOTHER ITEM')
 
 
 def write(name, rows):
@@ -1677,7 +1903,7 @@ def own_count(lists):
             if own_drive(r['item']) is not None:
                 bad.append(f"{m}: step {r['step']} fits a bought {r['item']}, and the motor cell makes that part")
     want = {r['motor']: int(float(r['pieces'])) - int(float(r['for_the_cells'] or 0)) for r in table('FirstLine/Making/own_motors.csv', 'motor', 'pieces', 'for_the_cells')}  # fmt: skip
-    for k in ('A15', 'A15L', 'A15G', 'M20G', 'M42', 'M42B', 'M42P', 'M57', 'M57B'):
+    for k in ('A15', 'A15L', 'A15G', 'M20F', 'M20G', 'M42', 'M42B', 'M42P', 'M57', 'M57B'):
         if have[k] != want.get(k, 0):
             bad.append(f'{k}: the assembly lists fit {have[k]}, the motor cell makes {want.get(k, 0)} for them')
     return bad
@@ -1689,15 +1915,20 @@ def bought_pieces(m):
     D = drives(m)
     for (axis, item), R in D.items():
         for r in R:
-            if not r['made_here'] and not r['part_number'].startswith(('inside the purchased', 'see order')):
+            if not r['made_here'] and not r['part_number'].startswith(('inside the purchased', 'see order')) and not elsewhere(r):  # fmt: skip
                 own, mk = r['role'] in ('linear unit', 'ball screw and nut'), own_drive(r['part_number'], axis)
-                if mk != '':
-                    out[r['role'] if own else f'own {mk}' if mk else r['part_number']] += int(num(r['quantity']) or 1)
+                if r['role'] == 'motor plate' and axis in flanged(m):
+                    out['own motor flange'] += 1
+                    out['screw ISO 4762 M3x8, for our own units'] += 4
+                    out['screw ISO 4762 M4x16, for our own units'] += 2 if (axis, item) in CUT_OFF else 4
+                elif mk != '':
+                    no = ORDERED.get(r['part_number'], r['part_number'])
+                    out[r['role'] if own else f'own {mk}' if mk else no] += int(num(r['quantity']) or 1)
     out['motors'] = len(of('FirstLine/Electrical/drives.csv', m, 'motor_label'))
     for f in ('units', 'feeds'):
         for u in json_table(f'Units/{f}.json'):
             if u['machine'] == m:
-                out.update({k: int(n) for k, n in u['small'].items()})
+                out.update({f'own {own_drive(k)}' if own_drive(k) else k: int(n) for k, n in u['small'].items()})
     for r in of('Slides/small_by_machine.csv', m, 'part', 'quantity'):
         out[r['part']] += int(num(r['quantity']))
     return out
@@ -1791,6 +2022,29 @@ def errors(m, rows, play=None):
             'bought part', want, C.Counter({k: v for k, v in have.items() if k in want or not re.search('_', k)})
         )
     ]
+    O, made = orders(), {r['part'] for r in table('FirstLine/Making/parts.csv', 'part')}
+    flange = {f'drive {i}' for (_, i), R in drives(m).items() if any('JKK' in q['part_number'] and q['role'] == 'linear unit' for q in R)}  # fmt: skip
+    for r in rows:
+        x = r['item']
+        if not x or not n_(r) or x in made or x.startswith(NOT_BOUGHT) or on_order(x, O):
+            continue
+        if 'comes with the unit' in x and r['group'].split(': ')[-1] in flange:
+            continue
+        say(f"step {r['step']}: {r['part']} is \"{x}\", and the order has no such part")
+
+    # what was finished on the bench goes into the machine, and not before the parts that carry it
+    U = {u['name']: u for f in ('units', 'feeds') for u in json_table(f'Units/{f}.json') if u['machine'] == m}
+    for g in bench_groups(rows):
+        if not any(r['part'] == g and r['do'] in (PUT, 'lay in') for r in rows) and first_row(rows, g, U) is None:
+            say(f'{g} is finished on the bench, and no step puts it into the machine')
+    for i, r in enumerate(rows):
+        if r['do'] == PUT:
+            for x in r['onto'].split(' and '):
+                k = next((n for n, u in U.items() if x in u['replaces'] or x == u['item']), '')
+                if first_row(rows[:i], x, U) is None and not any(q['do'] == PUT and q['part'] in (x, f'unit {k}') for q in rows[:i]):  # fmt: skip
+                    say(f"step {r['step']}: {r['part']} goes onto {x} before that is there")
+    axes = {a for a, _ in drives(m)} | {u['axis'] for u in U.values()}
+    [say(f'{b} of the space plan belongs to {a}, and no drive does its work') for b, a in planned(m).items() if a not in axes]
     P = {r['name']: r for r in table(f'Machines/{m}/parts.csv', 'name', 'make')}
     B = C.Counter(
         r['part'] for r in rows if n_(r) and r['group'] == 'machine' and P.get(r['part'], {}).get('make') == 'BUY'

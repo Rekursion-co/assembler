@@ -575,6 +575,58 @@ def forks():
     return L
 
 
+def lift_belts():
+    """Both ends of each lift belt of N01: 12 teeth of each end lie in a toothed plate, an arm behind it carries the pull into the crosshead. One belt alone can hold the lift, 629 N."""
+    m = unit(
+        'N01_Z6_belt_a',
+        'N01',
+        'N01/Z6',
+        'braked servo',
+        'lift',
+        'The belt is open and closes to a loop in here. Its two ends meet in the middle of the toothed plate, 12 teeth for each. The teeth carry the pull, the channel in the arm is 0.2 mm shallower than the back of the belt and keeps them in.',
+        [],
+    )
+    m.replaces = []
+    foot = 2442 + 15.915 - 0.571  # foot of the teeth on the run behind the pulleys of 20 teeth
+    foot = round(foot, 2)
+    rows = [609, 643, 677, 711]
+    S_ = [(x, z) for x in (638.5, 681.5) for z in rows]
+    B_ = [(x, z) for x in (716, 782) for z in (611, 633)]
+    D_ = [(x, 622) for x in (733, 765)]
+    m.add(
+        'arm',
+        cut(
+            fuse(box(630, 708, foot, foot + 13, 602, 722), box(700, 790, 2452.5, foot + 13, 602, 642)),
+            box(647, 673, foot - 1, foot + 1.55, 601, 723),
+            *(hy(5.5, x, z, foot - 1, foot + 14) for x, z in S_),
+            *(hy(6.6, x, z, 2451, foot + 14) for x, z in B_),
+            *(hy(6, x, z, 2451, foot + 14) for x, z in D_),
+        ),
+        AL + ', plate 20 mm',
+        'The channel for the back of the belt is 26 wide and 1.55 deep, +0.05/0. Ream the two holes 6H7 together with the crosshead.',
+    )
+    m.add(
+        'toothed_plate',
+        cut(
+            box(630, 690, foot - 10, foot, 602, 722),
+            *(hx(3.2, foot - 0.5, 604.5 + 5 * i, 629, 691) for i in range(24)),
+            *(hy(4.2, x, z, foot - 11, foot + 1) for x, z in S_),
+        ),
+        AL + ', plate 10 mm',
+        '24 grooves for the belt HTD5M, 5.00 mm apart, 2.1 deep, 3.0 wide at the face, edges broken 0.3: ball nose cutter 3 mm, two paths 0.2 mm apart. Threads M5 through.',
+    )
+    m.screws['M5x25'] += 8
+    m.screws['M6x30'] += 4
+    m.screws['dowel pin 6x30'] += 2
+    for x, z in B_:
+        m.hole('crosshead', 'y', (x, 2452.5, z), 5, 16, 'M6 thread, 13 deep, arm of the lift belt')
+    for x, z in D_:
+        m.hole('crosshead', 'y', (x, 2452.5, z), 6, 13, 'H7, dowel of the arm of the lift belt, reamed together')
+    m.may |= {(p, '# Belt back strand-1') for p in ('arm', 'toothed_plate')}
+    m.notes.append('Cut the belt so that both ends have 12 whole teeth in the plate. First the eight screws M5 by hand, then crosswise with 5 Nm.')  # fmt: skip
+    return twin(m, 1000, {})
+
+
 def scale():
     m = unit(
         'N17_scale',
@@ -4388,32 +4440,6 @@ def small_items():
     )
     L.append(m)
     m = one(
-        'belt_clamp',
-        'N17',
-        'Roof servo guide',
-        'fixed',
-        'Clamps for the open belts of the second stages: N17, N03, N07, H-Polymer (two sets), N01.',
-        [],
-    )
-    m.free = True
-    m.replaces = []
-    m.add(
-        'toothed_plate',
-        cut(
-            box(0, 25, 0, 22, 0, 6),
-            *(box(-1, 15.5, 1.5 + 3 * i, 2.95 + 3 * i, 5.1, 7) for i in range(7)),
-            *(hz(4.5, 20, y, -1, 8) for y in (5, 17)),
-        ),
-        AL,
-        'Seven grooves 1.45 wide at 3.00 mm, 0.9 deep: mill them with a 1 mm cutter, or cut the plate from a bar of pulley stock.',
-        n=14,
-    )
-    m.add(
-        'flat_plate', cut(box(30, 55, 0, 22, 0, 4), *(hz(3.3, 50, y, -1, 8) for y in (5, 17))), 'steel 4 mm', '', n=14
-    )
-    m.screws.update({'M4x12': 28})
-    L.append(m)
-    m = one(
         'reducing_bush',
         'N19',
         'Cascade 0 0',
@@ -4445,6 +4471,7 @@ FEEDS = [
     tray_belts,
     scrap_belts,
     forks,
+    lift_belts,
     scale,
     cell_seat,
     oven_fan,
