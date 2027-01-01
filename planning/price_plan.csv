@@ -7,23 +7,23 @@ planned,Mill cell,13033,141774,trials P16 to P18
 planned,Gauge cell,4833,146608,trials P24 and P25
 planned,Lathe cell with our own linear units and screws,3821,150429,trials P21 to P23
 planned,"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",11487,161916,design/Electrical/Cells: an electrician reads the circuits
-planned,Rail boards R1,-4763,157153,"findings F124, F126 and F139"
-planned,"Step drives D4 where no axis can fall, 16 of 38",-1508,155645,"findings F123, F124, F125 and F126"
-planned,"Our own sensors, and N22 that calibrates them",-1115,154529,findings F127 to F135
-planned,Wires of the motor brakes from the reel,-284,154245,planning/swaps.csv
-planned,"Not needed in the first line: two motor supplies, one test bench and a computer that was a spare twice",-893,153353,a new list of circuits for the first line
-planned,The same safety controller and a smaller mains filter,-584,152768,planning/swaps.csv
-planned,Twelve load cells that no program reads,-634,152134,"finding F183: seats like the one of A-Datum-press, before anything is weighed"
-planned,Six sensors that no program reads,-335,151799,"a program that uses the value, with a line in inputs/watches.csv"
-planned,Load cell electronics that no program reads,-273,151526,"finding F183: a seat, a cell and a line in inputs/watches.csv, before anything is weighed"
-planned,Plates and sills on the floor on which nobody stands,-1751,149775,design/FirstLine/Frame/loose.csv: an option that stands on the floor brings its plates
-planned,Five vacuum switches that no program reads,-137,149638,"a program that uses the switch, with a line in inputs/watches.csv"
-proof first,"Step drives D4 for the other 22, and no more brake relays and choppers",-2788,146851,findings F140 and F173: an axis can fall. Also F141
-proof first,Step drives D4 for the last 4 drives of the cells,-379,146471,findings F140 and F173
-option,Dry pattern bench (C-Dry-pattern-bench),973,147444,docs/options.md
-option,Receiver test adapter (C-Receiver-adapter),937,147409,docs/options.md
-option,Power module check (E-Conversion),932,147404,docs/options.md
-option,Distribution panel check (E-Distribution),1034,147505,docs/options.md
-option,Battery module check (E-Storage),855,147326,docs/options.md
-option,Recovery bench (L-Recovery-bench),954,147425,docs/options.md
-open,"Axis cell with its tray lift, their cabinet and wires",10296,156768,decided for the second line. Trials P29 and P30
+planned,Rail boards R1,-4602,157315,"findings F124, F126 and F139"
+planned,"Step drives D4 where no axis can fall, 16 of 38",-1508,155806,"findings F123, F124, F125 and F126"
+planned,"Our own sensors, and N22 that calibrates them",-1115,154691,findings F127 to F135
+planned,Wires of the motor brakes from the reel,-284,154407,planning/swaps.csv
+planned,"Not needed in the first line: two motor supplies, one test bench and a computer that was a spare twice",-893,153514,a new list of circuits for the first line
+planned,The same safety controller and a smaller mains filter,-584,152930,planning/swaps.csv
+planned,Twelve load cells that no program reads,-634,152296,"finding F183: seats like the one of A-Datum-press, before anything is weighed"
+planned,Six sensors that no program reads,-335,151961,"a program that uses the value, with a line in inputs/watches.csv"
+planned,Load cell electronics that no program reads,-273,151688,"finding F183: a seat, a cell and a line in inputs/watches.csv, before anything is weighed"
+planned,Plates and sills on the floor on which nobody stands,-1751,149937,design/FirstLine/Frame/loose.csv: an option that stands on the floor brings its plates
+planned,Five vacuum switches that no program reads,-137,149800,"a program that uses the switch, with a line in inputs/watches.csv"
+proof first,"Step drives D4 for the other 22, and no more brake relays and choppers",-2788,147012,findings F140 and F173: an axis can fall. Also F141
+proof first,Step drives D4 for the last 4 drives of the cells,-379,146633,findings F140 and F173
+option,Dry pattern bench (C-Dry-pattern-bench),973,147606,docs/options.md
+option,Receiver test adapter (C-Receiver-adapter),937,147570,docs/options.md
+option,Power module check (E-Conversion),932,147565,docs/options.md
+option,Distribution panel check (E-Distribution),1034,147667,docs/options.md
+option,Battery module check (E-Storage),855,147488,docs/options.md
+option,Recovery bench (L-Recovery-bench),954,147587,docs/options.md
+open,"Axis cell with its tray lift, their cabinet and wires",10296,156930,decided for the second line. Trials P29 and P30

@@ -132,18 +132,12 @@ def check(to):
             bad.append(f'{r["part"]}: its drawing {r["drawing"]} is missing')
         if r['drawing'].endswith('.pdf') and not re.fullmatch(r'\d+', r['page']):
             bad.append(f'{r["part"]}: no page in {r["drawing"]}')
-    made = {r['part'] for r in csv.DictReader(open(to / 'design/FirstLine/Making/parts.csv', encoding='utf-8-sig'))}
+    sys.path.insert(0, str(ROOT / 'design/src'))
+    import partmodels  # it knows every list that asks for a made part: machines, cells, hoses and our own motors
+
+    made = partmodels.wanted().keys()
     bad += [f'{k} has no model' for k in sorted(made - {r['part'] for r in index})]
-    cells = {
-        r['no']
-        for f in (to / 'design').glob('*/**/build/cut_list.csv')
-        for r in csv.DictReader(open(f, encoding='utf-8-sig'))
-    }
-    bad += [
-        f"{r['part']} has a model, but no list of the first line asks for it"
-        for r in index
-        if r['part'] not in made | cells
-    ]
+    bad += [f"{r['part']} has a model, but no list of the first line asks for it" for r in index if r['part'] not in made]  # fmt: skip
     twice = [k for k, n in collections.Counter(r['part'] for r in index).items() if n > 1]
     bad += [f'{k} is the number of two different parts' for k in twice]
     size = sum(p.stat().st_size for p in here.values()) / 1e6

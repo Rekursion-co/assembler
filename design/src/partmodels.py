@@ -181,6 +181,7 @@ def pages():
     # sheets of the holders. The printed ones have none: their solid is the drawing, FirstLine/Papers/Printing.md
     for f, find in (
         (H / 'Holders/holders.pdf', r'\b(H\d{3})\b'),
+        (H / 'Programs/jigs.pdf', r'^(J\d+) drill jig'),
         (H.parent / 'electronics/T1/holders/holders.pdf', r'^(T\d), '),
         (H.parent / 'electronics/G1/holders/holders.pdf', r'^(G\d), '),
         (H.parent / 'electronics/I1/holders/holders.pdf', r'^(I\d+), '),
@@ -188,7 +189,7 @@ def pages():
         with fitz.open(f) as d:
             for i, q in enumerate(d, 1):
                 for k in re.findall(find, q.get_text(), re.M):
-                    out.setdefault(k if k[0] == 'H' else f'{k[0]}1-{k}', i)
+                    out.setdefault(k if k[0] == 'H' else f'Jigs_{k}' if k[0] == 'J' else f'{k[0]}1-{k}', i)
     return out
 
 
@@ -458,6 +459,8 @@ def faults(rows, want, there, cut=None):
             bad.append(f"{p}: {r['solids']} bodies in place of one")
         if r['valid'] != 'yes':
             bad.append(f'{p}: the solid is not closed')
+        if r['drawing'].endswith('.pdf') and not r['page'].isdigit():
+            bad.append(f"{p}: no page in {r['drawing']}")
         if not r['kg']:
             bad.append(f"{p}: nobody knows the density of {r['material']}")
             continue
@@ -511,6 +514,7 @@ def main():
             no_holes=([dict(r, kg=kg['N08_060']) if r['part'] == 'N08_060' else r for r in rows], there),
             pieces=([dict(r, solids='2') if i == k else r for i, r in enumerate(rows)], there),
             file=(rows, there - {rows[k]['model']}),
+            no_page=([dict(r, page='') if r['part'] == 'Frame_001' else r for r in rows], there),
             stranger=(rows, there | {'old/part.step'}),
             short=(rows, there, stock() | {'Frame_001': dict(stock()['Frame_001'], length_mm='20')}),
         )

@@ -42,8 +42,8 @@ const MODULES: [(&str, &str); 12] = [
 /// Cable that is bought over cable that is planned, and area that is anodised over the area of the list.
 const SPARE: f64 = 1.1;
 const ANODISE: f64 = 1.07;
-/// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and a twelfth of 45 m of hose at 17.27, of 1,704.
-const HOOD: f64 = (16.50 + 45.0 / 12.0 * 17.27) / 1704.0;
+/// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and an eleventh of 45 m of hose at 17.27, of 1,684. They stand in the row Extraction of design/inputs/prices.csv.
+const HOOD: f64 = (16.50 + 45.0 / 11.0 * 17.27) / 1684.0;
 /// Brackets and made parts of the stages: how their lines begin in the price list, and what the saw takes on top of their blanks.
 pub const STAGES: &str = "brackets and made parts of the stages";
 pub const SAWN: f64 = 1.08;
