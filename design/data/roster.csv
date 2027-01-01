@@ -1,6 +1,6 @@
 role,hours,pay_USD,note
-machinist,521,23894,"mills and lathe, round the clock while parts are made"
-helper,1366,53216,"saws, carrying, edges, inspection"
-assembler,1488,58692,"frame, machines, half of the work in the line, whole shifts"
-technician,983,53831,"tests, half of the work in the line, dry run and final run, whole shifts"
-manager,284,15583,10 h a day
+machinist,521,23878,"mills and lathe, round the clock while parts are made"
+helper,1351,52635,"saws, carrying, edges, inspection"
+assembler,1481,58418,"frame, machines, half of the work in the line, whole shifts"
+technician,985,53940,"tests, half of the work in the line, dry run and final run, whole shifts"
+manager,285,15597,10 h a day

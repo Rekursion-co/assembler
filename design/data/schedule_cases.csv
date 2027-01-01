@@ -1,21 +1,21 @@
 case,runs,median_days,p95_days,worst_days,under_30
 "Plan, no faults",10,23.4,23.4,23.4,100%
-"Plan with breakdowns, scrap, bad deliveries and retests",200,27.9,28.9,29.6,100%
-Every part carried alone,40,32.7,33.6,33.7,0%
-Edges all by hand,40,36.3,37.4,37.7,0%
-One saw for everything,40,30.4,31.4,32.3,42%
-Plates sawn here,40,28.5,29.4,29.7,100%
-Every part of the 32 alike cassettes inspected,40,28.6,29.7,29.8,100%
-Bench tests watched by a person all the time,40,28.4,28.8,29.4,100%
-Inspection takes twice as long,40,30.3,31.4,31.5,50%
-Two mills instead of three,40,35.8,37.3,37.7,0%
-One mill,40,60.8,62.8,63.4,0%
-Tests take half as long again,40,28.6,29.5,30.4,98%
-Tests take twice as long,40,29.4,30.3,30.4,95%
-Every second machine fails its first test,40,28.4,28.8,29.8,100%
-One technician fewer,40,28.4,29.4,29.7,100%
-One test bench fewer,40,28.3,28.8,28.9,100%
-Workshop runs 16 h a day,40,38.4,39.8,40.3,0%
-Breakdowns twice as often,40,29.8,30.9,31.3,57%
-"Scrap 8%, bad deliveries 5%",40,28.9,30.3,30.3,95%
-Replacement parts take 10 days,40,28.5,31.5,31.6,92%
+"Plan with breakdowns, scrap, bad deliveries and retests",200,27.9,28.9,29.5,100%
+Every part carried alone,40,32.8,33.9,34.3,0%
+Edges all by hand,40,36.3,37.4,37.6,0%
+One saw for everything,40,30.4,31.5,31.5,48%
+Plates sawn here,40,28.4,29.6,29.6,100%
+Every part of the 32 alike cassettes inspected,40,28.7,29.7,29.7,100%
+Bench tests watched by a person all the time,40,28.4,29.5,29.5,100%
+Inspection takes twice as long,40,29.9,31.5,31.6,52%
+Two mills instead of three,40,35.8,36.8,37.3,0%
+One mill,40,60.6,62.6,62.7,0%
+Tests take half as long again,40,28.4,29.6,30.4,98%
+Tests take twice as long,40,29.3,30.3,30.4,95%
+Every second machine fails its first test,40,27.9,29.3,29.5,100%
+One technician fewer,40,27.9,29.3,29.4,100%
+One test bench fewer,40,27.8,29.4,29.5,100%
+Workshop runs 16 h a day,40,38.4,39.7,40.4,0%
+Breakdowns twice as often,40,29.6,30.6,30.9,68%
+"Scrap 8%, bad deliveries 5%",40,28.9,29.8,29.9,100%
+Replacement parts take 10 days,40,28.5,32.4,37.7,88%

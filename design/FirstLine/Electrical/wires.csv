@@ -206,89 +206,89 @@ wire,cabinet,sheet,kind,from_cabinet,from_device,from_terminal,to_cabinet,to_dev
 234,power,power 12.11,single wire,power,X0B,22,power,PE2,1,earth,6,green-yellow,2.20,"left duct, the only link",ferrule 6 mm2,ferrule 6 mm2,234,,"zero of 24 V on earth, here and nowhere else"
 235,power,power 14.1,core of a cable,power,F1,1,,rail A-Datum-press,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,235,C228,A-Datum-press logic
 236,power,power 14.1,core of a cable,,rail A-Datum-press,X1:2,power,F1,zero 1,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,236,C228,A-Datum-press logic
-239,power,power 14.2,core of a cable,power,F1,3,,rail C-Board-production,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,239,C231,C-Board-production logic
-240,power,power 14.2,core of a cable,,rail C-Board-production,X1:2,power,F1,zero 3,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,240,C231,C-Board-production logic
-241,power,power 14.3,core of a cable,power,F1,4,,rail C-Passive-scanner,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,241,C232,C-Passive-scanner logic
-242,power,power 14.3,core of a cable,,rail C-Passive-scanner,X1:2,power,F1,zero 4,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,242,C232,C-Passive-scanner logic
-245,power,power 14.4,core of a cable,power,F1,6,,rail E-Drive,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,245,C233,E-Drive logic
-246,power,power 14.4,core of a cable,,rail E-Drive,X1:2,power,F1,zero 6,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,246,C233,E-Drive logic
-253,power,power 14.5,core of a cable,power,F1,10,,rail H-Assembly-jig,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,253,C235,H-Assembly-jig logic
-254,power,power 14.5,core of a cable,,rail H-Assembly-jig,X1:2,power,F1,zero 10,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,254,C235,H-Assembly-jig logic
-255,power,power 14.6,core of a cable,power,F1,11,,rail H-Finger-jig,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,255,C236,H-Finger-jig logic
-256,power,power 14.6,core of a cable,,rail H-Finger-jig,X1:2,power,F1,zero 11,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,256,C236,H-Finger-jig logic
-261,power,power 14.7,core of a cable,power,F2,2,,rail N02-C,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,261,C249,N02-C logic
-262,power,power 14.7,core of a cable,,rail N02-C,X1:2,power,F2,zero 2,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,262,C249,N02-C logic
-263,power,power 14.8,core of a cable,power,F2,3,,rail N03,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,263,C251,N03 logic
-264,power,power 14.8,core of a cable,,rail N03,X1:2,power,F2,zero 3,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,264,C251,N03 logic
-267,power,power 14.9,core of a cable,power,F2,5,,rail N08,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,267,C254,N08 logic
-268,power,power 14.9,core of a cable,,rail N08,X1:2,power,F2,zero 5,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,268,C254,N08 logic
-269,power,power 14.10,core of a cable,power,F2,6,,rail N09,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,269,C255,N09 logic
-270,power,power 14.10,core of a cable,,rail N09,X1:2,power,F2,zero 6,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,270,C255,N09 logic
-271,power,power 14.11,core of a cable,power,F2,7,,rail S-Utility-witness,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,271,C266,S-Utility-witness logic
-272,power,power 14.11,core of a cable,,rail S-Utility-witness,X1:2,power,F2,zero 7,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,272,C266,S-Utility-witness logic
-273,power,power 18.5,single wire,power,F2,8,power,G9,in +,24 V DC,2.5,blue,1.50,right duct,ferrule 2.5 mm2,ferrule 2.5 mm2,273,,the three feeds below and 1 A to charge
-274,power,power 18.6,single wire,power,G9,in -,power,F2,zero 8,24 V DC,2.5,white-blue,1.50,right duct,ferrule 2.5 mm2,ferrule 2.5 mm2,274,,the three feeds below and 1 A to charge
-275,power,power 14.12,core of a cable,power,F3,1,,rail A-Lead-comb,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,275,C229,A-Lead-comb logic
-276,power,power 14.12,core of a cable,,rail A-Lead-comb,X1:2,power,F3,zero 1,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,276,C229,A-Lead-comb logic
-281,power,power 14.13,core of a cable,power,F3,4,,rail H-Polymer,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,281,C238,H-Polymer logic
-282,power,power 14.13,core of a cable,,rail H-Polymer,X1:2,power,F3,zero 4,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,282,C238,H-Polymer logic
-283,power,power 14.14,core of a cable,power,F3,5,,rail L-Dispatch-station,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,283,C241,L-Dispatch-station logic
-284,power,power 14.14,core of a cable,,rail L-Dispatch-station,X1:2,power,F3,zero 5,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,284,C241,L-Dispatch-station logic
-285,power,power 14.15,core of a cable,power,F3,6,,rail L-Issue-rack,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,285,C242,L-Issue-rack logic
-286,power,power 14.15,core of a cable,,rail L-Issue-rack,X1:2,power,F3,zero 6,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,286,C242,L-Issue-rack logic
-289,power,power 14.16,core of a cable,power,F3,8,,rail N01,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,289,C244,N01 logic
-290,power,power 14.16,core of a cable,,rail N01,X1:2,power,F3,zero 8,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,290,C244,N01 logic
-291,power,power 14.17,core of a cable,power,F6,12,,rail N02-A,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,291,C245,N02-A logic
-292,power,power 14.17,core of a cable,,rail N02-A,X1:2,power,F6,zero 12,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,292,C245,N02-A logic
-293,power,power 14.18,core of a cable,power,F3,10,,rail N02-B,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,293,C247,N02-B logic
-294,power,power 14.18,core of a cable,,rail N02-B,X1:2,power,F3,zero 10,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,294,C247,N02-B logic
-297,power,power 14.19,core of a cable,power,F3,12,,rail N10,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,297,C257,N10 logic
-298,power,power 14.19,core of a cable,,rail N10,X1:2,power,F3,zero 12,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,298,C257,N10 logic
-299,power,power 14.20,core of a cable,power,F4,1,,rail N11,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,299,C258,N11 logic
-300,power,power 14.20,core of a cable,,rail N11,X1:2,power,F4,zero 1,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,300,C258,N11 logic
-301,power,power 14.21,core of a cable,power,F4,2,,rail N12,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,301,C259,N12 logic
-302,power,power 14.21,core of a cable,,rail N12,X1:2,power,F4,zero 2,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,302,C259,N12 logic
-303,power,power 14.22,core of a cable,power,F4,3,,rail N13,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,303,C260,N13 logic
-304,power,power 14.22,core of a cable,,rail N13,X1:2,power,F4,zero 3,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,304,C260,N13 logic
-305,power,power 14.23,core of a cable,power,F4,4,,rail N14,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,305,C261,N14 logic
-306,power,power 14.23,core of a cable,,rail N14,X1:2,power,F4,zero 4,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,306,C261,N14 logic
-307,power,power 14.24,core of a cable,power,F4,5,,rail N17,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,307,C263,N17 logic
-308,power,power 14.24,core of a cable,,rail N17,X1:2,power,F4,zero 5,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,308,C263,N17 logic
-313,power,power 14.25,core of a cable,power,F4,8,,rail S-Reference-witness,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,313,C265,S-Reference-witness logic
-314,power,power 14.25,core of a cable,,rail S-Reference-witness,X1:2,power,F4,zero 8,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,314,C265,S-Reference-witness logic
-315,power,power 15.1,core of a cable,power,F5,1,,rail A-Service-holder,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,315,C230,A-Service-holder logic
-316,power,power 15.1,core of a cable,,rail A-Service-holder,X1:2,power,F5,zero 1,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,316,C230,A-Service-holder logic
-325,power,power 15.2,core of a cable,power,F5,6,,rail E-Harness,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,325,C234,E-Harness logic
-326,power,power 15.2,core of a cable,,rail E-Harness,X1:2,power,F5,zero 6,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,326,C234,E-Harness logic
-331,power,power 15.3,core of a cable,power,F5,9,,rail H-Form-press,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,331,C237,H-Form-press logic
-332,power,power 15.3,core of a cable,,rail H-Form-press,X1:2,power,F5,zero 9,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,332,C237,H-Form-press logic
-333,power,power 15.4,core of a cable,power,F5,10,,rail H-Stock-saw,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,333,C240,H-Stock-saw logic
-334,power,power 15.4,core of a cable,,rail H-Stock-saw,X1:2,power,F5,zero 10,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,334,C240,H-Stock-saw logic
-337,power,power 15.5,core of a cable,power,F5,12,,rail L-Lot-gate,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,337,C243,L-Lot-gate logic
-338,power,power 15.5,core of a cable,,rail L-Lot-gate,X1:2,power,F5,zero 12,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,338,C243,L-Lot-gate logic
-341,power,power 15.6,core of a cable,power,F6,2,,rail N04,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,341,C252,N04 logic
-342,power,power 15.6,core of a cable,,rail N04,X1:2,power,F6,zero 2,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,342,C252,N04 logic
-343,power,power 15.7,core of a cable,power,F6,3,,rail N07,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,343,C253,N07 logic
-344,power,power 15.7,core of a cable,,rail N07,X1:2,power,F6,zero 3,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,344,C253,N07 logic
-347,power,power 15.8,core of a cable,power,F6,5,,rail N16,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,347,C262,N16 logic
-348,power,power 15.8,core of a cable,,rail N16,X1:2,power,F6,zero 5,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,348,C262,N16 logic
-349,power,power 15.9,core of a cable,power,F6,6,,rail N19,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,349,C264,N19 logic
-350,power,power 15.9,core of a cable,,rail N19,X1:2,power,F6,zero 6,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,350,C264,N19 logic
-355,power,power 18.6,single wire,power,F6,9,power,X24F,1.1,24 V DC,1,blue,1.00,right duct,ferrule 1 mm2,ferrule 1 mm2,355,,7 own fans M36C of 0.42 A
-356,power,power 18.7,single wire,power,X24F,1.2,power,power fan 1,+,24 V DC,1,blue,1.95,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,356,,fan in the door
-357,power,power 18.7,single wire,power,power fan 1,-,power,X0V,1.1,24 V DC,1,white-blue,1.85,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,357,,fan in the door
-358,power,power 18.8,single wire,power,X24F,2.1,power,power fan 2,+,24 V DC,1,blue,2.35,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,358,,fan in the door
-359,power,power 18.8,single wire,power,power fan 2,-,power,X0V,1.2,24 V DC,1,white-blue,2.25,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,359,,fan in the door
-360,power,power 18.9,single wire,power,X24F,2.2,power,power fan 3,+,24 V DC,1,blue,2.15,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,360,,fan in the door
-361,power,power 18.9,single wire,power,power fan 3,-,power,X0V,2.1,24 V DC,1,white-blue,2.05,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,361,,fan in the door
-362,power,power 18.10,core of a cable,power,X24F,3.1,D1,D1 fan 1,+,24 V DC,0.75,blue,,,ferrule 0.75 mm2,ferrule 0.75 mm2,362,C290,"cable 2 x 0.75 mm2, fans of D1"
-363,D1,D1 7.1,core of a cable,D1,D1 fan 1,-,power,X0V,2.2,24 V DC,0.75,white-blue,,,ferrule 0.75 mm2,ferrule 0.75 mm2,363,C290,"cable 2 x 0.75 mm2, fans of D1"
-364,D1,power 18.10,single wire,D1,D1 fan 1,+,D1,D1 fan 2,+,24 V DC,1,blue,2.45,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,364,,fan in the door
-365,D1,D1 7.1,single wire,D1,D1 fan 1,-,D1,D1 fan 2,-,24 V DC,1,white-blue,2.45,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,365,,fan in the door
-366,power,power 18.10,core of a cable,power,X24F,3.2,D2,D2 fan 1,+,24 V DC,0.75,blue,,,ferrule 0.75 mm2,ferrule 0.75 mm2,366,C291,"cable 2 x 0.75 mm2, fans of D2"
-367,D2,D2 7.1,core of a cable,D2,D2 fan 1,-,power,X0V,3.1,24 V DC,0.75,white-blue,,,ferrule 0.75 mm2,ferrule 0.75 mm2,367,C291,"cable 2 x 0.75 mm2, fans of D2"
-368,D2,power 18.10,single wire,D2,D2 fan 1,+,D2,D2 fan 2,+,24 V DC,1,blue,2.45,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,368,,fan in the door
-369,D2,D2 7.1,single wire,D2,D2 fan 1,-,D2,D2 fan 2,-,24 V DC,1,white-blue,2.45,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,369,,fan in the door
+243,power,power 14.2,core of a cable,power,F1,5,,rail H-Finger-jig,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,243,C236,H-Finger-jig logic
+244,power,power 14.2,core of a cable,,rail H-Finger-jig,X1:2,power,F1,zero 5,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,244,C236,H-Finger-jig logic
+247,power,power 14.3,core of a cable,power,F1,7,,rail L-Dispatch-station,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,247,C241,L-Dispatch-station logic
+248,power,power 14.3,core of a cable,,rail L-Dispatch-station,X1:2,power,F1,zero 7,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,248,C241,L-Dispatch-station logic
+249,power,power 14.4,core of a cable,power,F1,8,,rail N01,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,249,C244,N01 logic
+250,power,power 14.4,core of a cable,,rail N01,X1:2,power,F1,zero 8,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,250,C244,N01 logic
+251,power,power 14.5,core of a cable,power,F1,9,,rail N02-C,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,251,C249,N02-C logic
+252,power,power 14.5,core of a cable,,rail N02-C,X1:2,power,F1,zero 9,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,252,C249,N02-C logic
+253,power,power 14.6,core of a cable,power,F6,12,,rail N03,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,253,C251,N03 logic
+254,power,power 14.6,core of a cable,,rail N03,X1:2,power,F6,zero 12,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,254,C251,N03 logic
+257,power,power 14.7,core of a cable,power,F1,12,,rail N07,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,257,C253,N07 logic
+258,power,power 14.7,core of a cable,,rail N07,X1:2,power,F1,zero 12,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,258,C253,N07 logic
+259,power,power 14.8,core of a cable,power,F2,1,,rail N08,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,259,C254,N08 logic
+260,power,power 14.8,core of a cable,,rail N08,X1:2,power,F2,zero 1,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,260,C254,N08 logic
+261,power,power 14.9,core of a cable,power,F2,2,,rail N10,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,261,C257,N10 logic
+262,power,power 14.9,core of a cable,,rail N10,X1:2,power,F2,zero 2,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,262,C257,N10 logic
+269,power,power 14.10,core of a cable,power,F2,6,,rail S-Utility-witness,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,269,C266,S-Utility-witness logic
+270,power,power 14.10,core of a cable,,rail S-Utility-witness,X1:2,power,F2,zero 6,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,270,C266,S-Utility-witness logic
+271,power,power 18.5,single wire,power,F2,7,power,G9,in +,24 V DC,2.5,blue,1.50,right duct,ferrule 2.5 mm2,ferrule 2.5 mm2,271,,the three feeds below and 1 A to charge
+272,power,power 18.6,single wire,power,G9,in -,power,F2,zero 7,24 V DC,2.5,white-blue,1.50,right duct,ferrule 2.5 mm2,ferrule 2.5 mm2,272,,the three feeds below and 1 A to charge
+273,power,power 18.6,single wire,power,F2,8,power,X24F,1.1,24 V DC,1,blue,1.40,right duct,ferrule 1 mm2,ferrule 1 mm2,273,,7 own fans M36C of 0.42 A
+274,power,power 18.7,single wire,power,X24F,1.2,power,power fan 1,+,24 V DC,1,blue,1.95,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,274,,fan in the door
+275,power,power 18.7,single wire,power,power fan 1,-,power,X0V,1.1,24 V DC,1,white-blue,1.85,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,275,,fan in the door
+276,power,power 18.8,single wire,power,X24F,2.1,power,power fan 2,+,24 V DC,1,blue,2.35,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,276,,fan in the door
+277,power,power 18.8,single wire,power,power fan 2,-,power,X0V,1.2,24 V DC,1,white-blue,2.25,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,277,,fan in the door
+278,power,power 18.9,single wire,power,X24F,2.2,power,power fan 3,+,24 V DC,1,blue,2.15,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,278,,fan in the door
+279,power,power 18.9,single wire,power,power fan 3,-,power,X0V,2.1,24 V DC,1,white-blue,2.05,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,279,,fan in the door
+280,power,power 18.10,core of a cable,power,X24F,3.1,D1,D1 fan 1,+,24 V DC,0.75,blue,,,ferrule 0.75 mm2,ferrule 0.75 mm2,280,C290,"cable 2 x 0.75 mm2, fans of D1"
+281,D1,D1 7.1,core of a cable,D1,D1 fan 1,-,power,X0V,2.2,24 V DC,0.75,white-blue,,,ferrule 0.75 mm2,ferrule 0.75 mm2,281,C290,"cable 2 x 0.75 mm2, fans of D1"
+282,D1,power 18.10,single wire,D1,D1 fan 1,+,D1,D1 fan 2,+,24 V DC,1,blue,2.45,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,282,,fan in the door
+283,D1,D1 7.1,single wire,D1,D1 fan 1,-,D1,D1 fan 2,-,24 V DC,1,white-blue,2.45,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,283,,fan in the door
+284,power,power 18.10,core of a cable,power,X24F,3.2,D2,D2 fan 1,+,24 V DC,0.75,blue,,,ferrule 0.75 mm2,ferrule 0.75 mm2,284,C291,"cable 2 x 0.75 mm2, fans of D2"
+285,D2,D2 7.1,core of a cable,D2,D2 fan 1,-,power,X0V,3.1,24 V DC,0.75,white-blue,,,ferrule 0.75 mm2,ferrule 0.75 mm2,285,C291,"cable 2 x 0.75 mm2, fans of D2"
+286,D2,power 18.10,single wire,D2,D2 fan 1,+,D2,D2 fan 2,+,24 V DC,1,blue,2.45,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,286,,fan in the door
+287,D2,D2 7.1,single wire,D2,D2 fan 1,-,D2,D2 fan 2,-,24 V DC,1,white-blue,2.45,"along the row, loop to the door",ferrule 1 mm2,ferrule 1 mm2,287,,fan in the door
+288,power,power 14.11,core of a cable,power,F3,1,,rail A-Lead-comb,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,288,C229,A-Lead-comb logic
+289,power,power 14.11,core of a cable,,rail A-Lead-comb,X1:2,power,F3,zero 1,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,289,C229,A-Lead-comb logic
+290,power,power 14.12,core of a cable,power,F3,2,,rail A-Service-holder,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,290,C230,A-Service-holder logic
+291,power,power 14.12,core of a cable,,rail A-Service-holder,X1:2,power,F3,zero 2,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,291,C230,A-Service-holder logic
+296,power,power 14.13,core of a cable,power,F3,5,,rail H-Assembly-jig,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,296,C235,H-Assembly-jig logic
+297,power,power 14.13,core of a cable,,rail H-Assembly-jig,X1:2,power,F3,zero 5,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,297,C235,H-Assembly-jig logic
+300,power,power 14.14,core of a cable,power,F3,7,,rail H-Polymer,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,300,C238,H-Polymer logic
+301,power,power 14.14,core of a cable,,rail H-Polymer,X1:2,power,F3,zero 7,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,301,C238,H-Polymer logic
+302,power,power 14.15,core of a cable,power,F3,8,,rail H-Stock-saw,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,302,C240,H-Stock-saw logic
+303,power,power 14.15,core of a cable,,rail H-Stock-saw,X1:2,power,F3,zero 8,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,303,C240,H-Stock-saw logic
+304,power,power 14.16,core of a cable,power,F3,9,,rail L-Issue-rack,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,304,C242,L-Issue-rack logic
+305,power,power 14.16,core of a cable,,rail L-Issue-rack,X1:2,power,F3,zero 9,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,305,C242,L-Issue-rack logic
+306,power,power 14.17,core of a cable,power,F3,10,,rail N02-A,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,306,C245,N02-A logic
+307,power,power 14.17,core of a cable,,rail N02-A,X1:2,power,F3,zero 10,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,307,C245,N02-A logic
+308,power,power 14.18,core of a cable,power,F3,11,,rail N02-B,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,308,C247,N02-B logic
+309,power,power 14.18,core of a cable,,rail N02-B,X1:2,power,F3,zero 11,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,309,C247,N02-B logic
+310,power,power 14.19,core of a cable,power,F3,12,,rail N04,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,310,C252,N04 logic
+311,power,power 14.19,core of a cable,,rail N04,X1:2,power,F3,zero 12,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,311,C252,N04 logic
+312,power,power 14.20,core of a cable,power,F4,1,,rail N12,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,312,C259,N12 logic
+313,power,power 14.20,core of a cable,,rail N12,X1:2,power,F4,zero 1,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,313,C259,N12 logic
+314,power,power 14.21,core of a cable,power,F4,2,,rail N13,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,314,C260,N13 logic
+315,power,power 14.21,core of a cable,,rail N13,X1:2,power,F4,zero 2,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,315,C260,N13 logic
+316,power,power 14.22,core of a cable,power,F4,3,,rail N14,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,316,C261,N14 logic
+317,power,power 14.22,core of a cable,,rail N14,X1:2,power,F4,zero 3,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,317,C261,N14 logic
+318,power,power 14.23,core of a cable,power,F4,4,,rail N16,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,318,C262,N16 logic
+319,power,power 14.23,core of a cable,,rail N16,X1:2,power,F4,zero 4,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,319,C262,N16 logic
+320,power,power 14.24,core of a cable,power,F4,5,,rail N17,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,320,C263,N17 logic
+321,power,power 14.24,core of a cable,,rail N17,X1:2,power,F4,zero 5,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,321,C263,N17 logic
+324,power,power 14.25,core of a cable,power,F4,7,,rail N19,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,324,C264,N19 logic
+325,power,power 14.25,core of a cable,,rail N19,X1:2,power,F4,zero 7,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,325,C264,N19 logic
+330,power,power 15.1,core of a cable,power,F5,2,,rail C-Board-production,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,330,C231,C-Board-production logic
+331,power,power 15.1,core of a cable,,rail C-Board-production,X1:2,power,F5,zero 2,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,331,C231,C-Board-production logic
+336,power,power 15.2,core of a cable,power,F5,5,,rail C-Passive-scanner,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,336,C232,C-Passive-scanner logic
+337,power,power 15.2,core of a cable,,rail C-Passive-scanner,X1:2,power,F5,zero 5,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,337,C232,C-Passive-scanner logic
+342,power,power 15.3,core of a cable,power,F5,8,,rail E-Drive,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,342,C233,E-Drive logic
+343,power,power 15.3,core of a cable,,rail E-Drive,X1:2,power,F5,zero 8,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,343,C233,E-Drive logic
+344,power,power 15.4,core of a cable,power,F5,9,,rail E-Harness,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,344,C234,E-Harness logic
+345,power,power 15.4,core of a cable,,rail E-Harness,X1:2,power,F5,zero 9,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,345,C234,E-Harness logic
+352,power,power 15.5,core of a cable,power,F6,1,,rail H-Form-press,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,352,C237,H-Form-press logic
+353,power,power 15.5,core of a cable,,rail H-Form-press,X1:2,power,F6,zero 1,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,353,C237,H-Form-press logic
+356,power,power 15.6,core of a cable,power,F6,3,,rail L-Lot-gate,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,356,C243,L-Lot-gate logic
+357,power,power 15.6,core of a cable,,rail L-Lot-gate,X1:2,power,F6,zero 3,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,357,C243,L-Lot-gate logic
+364,power,power 15.7,core of a cable,power,F6,7,,rail N09,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,364,C255,N09 logic
+365,power,power 15.7,core of a cable,,rail N09,X1:2,power,F6,zero 7,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,365,C255,N09 logic
+366,power,power 15.8,core of a cable,power,F6,8,,rail N11,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,366,C258,N11 logic
+367,power,power 15.8,core of a cable,,rail N11,X1:2,power,F6,zero 8,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,367,C258,N11 logic
+368,power,power 15.9,core of a cable,power,F6,9,,rail S-Reference-witness,X1:1,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,368,C265,S-Reference-witness logic
+369,power,power 15.9,core of a cable,,rail S-Reference-witness,X1:2,power,F6,zero 9,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,369,C265,S-Reference-witness logic
 374,power,power 15.10,core of a cable,power,F7,3,,rail H-Form-press,X1:3,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,374,C237,H-Form-press switched
 375,power,power 15.10,core of a cable,,rail H-Form-press,X1:4,power,F7,zero 3,24 V DC,0.75,white-blue,,,see its machine,ferrule 0.75 mm2,375,C237,H-Form-press switched
 376,power,power 15.11,core of a cable,power,F7,4,,rail L-Lot-gate,X1:3,24 V DC,0.75,blue,,,ferrule 0.75 mm2,see its machine,376,C243,L-Lot-gate switched

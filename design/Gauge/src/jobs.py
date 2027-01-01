@@ -176,8 +176,10 @@ def claims(q, r):
     if 'edges' not in r:
         return []
     bad, slack = [], 1.5 + 0.01 * q['edges']
-    left = q['edges'] - q['cone'] - q['brush'], r['edges'] - r['cone'] - r['brush']
-    if left[1] > left[0] + slack:
+    done = q['cone'] + q['brush'], r['cone'] + r['brush']
+    left = q['edges'] - done[0], r['edges'] - done[1]
+    # edges that the plan does not know, for example where two bores meet, have their own limit below
+    if left[1] > left[0] + slack and done[1] < done[0] - 1.5:
         bad.append(f'4 the plan leaves {left[0]:.0f} mm of the edges, but {left[1]:.0f} are not broken')
     if r['edges'] > q['edges'] + 4 + slack:
         bad.append(f'4 the plan knows {q["edges"]:.0f} mm of edges, there are {r["edges"]:.0f}')

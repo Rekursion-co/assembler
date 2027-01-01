@@ -757,7 +757,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 756,cell,mount,Wind tie,"drawings.pdf, page 149",,Wind cheek + Wind cheek 2,4 x M4x25,589 590 591 592,2.4,hex key 3,yes,long arm in the screw,,,the front,0.255,
 757,cell,mount,Grind tie,"drawings.pdf, page 149",,Grind cheek + Grind cheek 2,4 x M4x25,462 463 464 465,2.4,hex key 3,yes,long arm in the screw,,,the front,0.255,
 758,cell,mount,Press tie,"drawings.pdf, page 120",,Press cheek + Press cheek 2,4 x M4x25,360 361 362 363,2.4,hex key 3,yes,long arm in the screw,,,above,0.174,
-759,cell,mount,Coil pin,"drawings.pdf, page 4",,Coil hub + Coil cheek + Coil cheek 2,,,,,,,,"Coil pin: turns on the pin, its bore of 18 leaves 1 mm of play all round; Coil cheek: lies in the bore, Ø16 H7/h9; Coil cheek 2: lies in the bore, Ø16 H7/h9",the right,0.145,
+759,cell,mount,Coil pin,"drawings.pdf, page 4",,Coil hub + Coil cheek + Coil cheek 2,,,,,,,,"Coil pin: turns on the pin, its bore of 18 leaves 1 mm of play all round; Coil cheek: lies in the bore, Ø16 H7/h6; Coil cheek 2: lies in the bore, Ø16 H7/h6",the right,0.145,
 760,cell,mount,Gland nut bar 2,"drawings.pdf, page 95",,East wall + Cable gland + Cable gland 2,2 x M3x16,259 261,1.2,hex key 2.5,yes,long arm in the screw,,,above,0.0237,
 761,cell,mount,Fibre ring,"drawings.pdf, page 91",,East wall,,,,,,,,,the right,0.0184,"only put in place, M3x16 hold it as soon as Ring nut bar is there"
 762,cell,mount,Ring nut bar 2,"drawings.pdf, page 94",,East wall + Fibre ring,1 x M3x16,256,1.2,hex key 2.5,yes,long arm in the screw,,,the left,0.0205,

@@ -2010,27 +2010,27 @@ correction: control parts counted again for the circuits of the first line,contr
 correction: control parts counted again for the circuits of the first line,control,"brake chopper 48 V, 100 W resistor",-2,-282.66,-386.68,"supply.py gives 1 for the places that work: one for each motor supply with a load that gives energy back, see stopping.csv"
 correction: control parts counted again for the circuits of the first line,control,DC breaker 16 A,-2,-17.78,-24.32,supply.py gives 7 for the places that work: one for each motor group
 correction: control parts counted again for the circuits of the first line,control,MCB C10 1P+N,-2,-11.51,-15.75,"supply.py gives 17 for the places that work: one before each supply, one for the oven fan and one for the sockets of the USB hubs. 18 mm wide"
-correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 1 A,-60,-15.70,-21.48,supply.py gives 60 for the places that work: one spare for two
+correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 1 A,-58,-15.18,-20.76,supply.py gives 62 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 2 A,-6,-2.05,-2.81,supply.py gives 18 for the places that work: one spare for two
-correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 3 A,-5,-1.71,-2.34,supply.py gives 18 for the places that work: one spare for two
+correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 3 A,-6,-2.05,-2.81,supply.py gives 17 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 5 A,-1,-0.34,-0.47,supply.py gives 11 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 7.5 A,-2,-0.74,-1.01,supply.py gives 6 for the places that work: one spare for two
-correction: control parts counted again for the circuits of the first line,control,power cable 2 x 0.75 mm2,-14,-10.22,-13.99,"supply.py gives 79 for the places that work: metres, 10 % spare, 32 runs"
+correction: control parts counted again for the circuits of the first line,control,power cable 2 x 0.75 mm2,-13,-9.49,-12.99,"supply.py gives 80 for the places that work: metres, 10 % spare, 32 runs"
 correction: control parts counted again for the circuits of the first line,control,power cable 2 x 2.5 mm2,-9,-15.26,-20.87,"supply.py gives 41 for the places that work: metres, 10 % spare, 6 runs"
-correction: control parts counted again for the circuits of the first line,control,power cable 4 x 0.75 mm2,-0.65,-0.61,-0.84,"supply.py gives 209 for the places that work: metres, 10 % spare, 45 runs"
-correction: control parts counted again for the circuits of the first line,control,power cable 4 x 1 mm2,-8,-29.72,-40.65,"supply.py gives 7 for the places that work: metres, 10 % spare, 1 runs"
-correction: control parts counted again for the circuits of the first line,control,power cable 5 x 0.75 mm2,-6,-20.36,-27.86,"supply.py gives 15 for the places that work: metres, 10 % spare, 12 runs"
-correction: control parts counted again for the circuits of the first line,control,shielded signal cable 4 x 0.25 mm2,-28,-35.40,-48.42,"supply.py gives 29 for the places that work: metres, 10 % spare, 28 runs"
+correction: control parts counted again for the circuits of the first line,control,power cable 4 x 0.75 mm2,-2.65,-2.49,-3.41,"supply.py gives 207 for the places that work: metres, 10 % spare, 44 runs"
+correction: control parts counted again for the circuits of the first line,control,power cable 4 x 1 mm2,-7,-26.00,-35.57,"supply.py gives 8 for the places that work: metres, 10 % spare, 1 runs"
+correction: control parts counted again for the circuits of the first line,control,power cable 5 x 0.75 mm2,-5,-16.97,-23.21,"supply.py gives 16 for the places that work: metres, 10 % spare, 12 runs"
+correction: control parts counted again for the circuits of the first line,control,shielded signal cable 4 x 0.25 mm2,-29,-36.66,-50.15,"supply.py gives 28 for the places that work: metres, 10 % spare, 27 runs"
 correction: control parts counted again for the circuits of the first line,control,shielded signal cable 5 x 0.25 mm2,-18,-22.76,-31.13,"supply.py gives 41 for the places that work: metres, 10 % spare, 35 runs"
 correction: control parts counted again for the circuits of the first line,control,shielded signal cable 6 x 0.25 mm2,-1,-1.26,-1.73,"supply.py gives 8 for the places that work: metres, 10 % spare, 7 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 12 x 0.25 mm2,-4,-18.10,-24.76,"supply.py gives 2 for the places that work: metres, 10 % spare, 1 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 18 x 0.25 mm2,-2,-11.95,-16.35,"supply.py gives 1 for the places that work: metres, 10 % spare, 1 runs"
-correction: control parts counted again for the circuits of the first line,control,signal cable 2 x 0.25 mm2,-18,-5.69,-7.79,"supply.py gives 9 for the places that work: metres, 10 % spare, 10 runs"
-correction: control parts counted again for the circuits of the first line,control,signal cable 3 x 0.25 mm2,-114,-67.99,-93.01,"supply.py gives 280 for the places that work: metres, 10 % spare, 200 runs"
-correction: control parts counted again for the circuits of the first line,control,signal cable 4 x 0.25 mm2,-4,-1.26,-1.73,"supply.py gives 10 for the places that work: metres, 10 % spare, 9 runs"
-correction: control parts counted again for the circuits of the first line,control,signal cable 5 x 0.25 mm2,-13,-11.66,-15.96,"supply.py gives 46 for the places that work: metres, 10 % spare, 35 runs"
+correction: control parts counted again for the circuits of the first line,control,signal cable 2 x 0.25 mm2,-18,-5.69,-7.79,"supply.py gives 9 for the places that work: metres, 10 % spare, 9 runs"
+correction: control parts counted again for the circuits of the first line,control,signal cable 3 x 0.25 mm2,-107,-63.81,-87.30,"supply.py gives 287 for the places that work: metres, 10 % spare, 200 runs"
+correction: control parts counted again for the circuits of the first line,control,signal cable 4 x 0.25 mm2,-3,-0.95,-1.30,"supply.py gives 11 for the places that work: metres, 10 % spare, 9 runs"
+correction: control parts counted again for the circuits of the first line,control,signal cable 5 x 0.25 mm2,-15,-13.46,-18.41,"supply.py gives 44 for the places that work: metres, 10 % spare, 32 runs"
 correction: control parts counted again for the circuits of the first line,control,signal cable 6 x 0.25 mm2,-4,-10.22,-13.98,"supply.py gives 1 for the places that work: metres, 10 % spare, 1 runs"
-correction: control parts counted again for the circuits of the first line,control,mains cable 3 x 1.5 mm2,-24,-44.68,-61.13,"supply.py gives 83 for the places that work: metres, 10 % spare"
+correction: control parts counted again for the circuits of the first line,control,mains cable 3 x 1.5 mm2,-25,-46.54,-63.67,"supply.py gives 82 for the places that work: metres, 10 % spare"
 correction: control parts counted again for the circuits of the first line,control,control cable 4 x 0.22 mm2,-500,-98.85,-135.23,"supply.py gives 800 for the places that work: metres in rolls of 100 m, 106 runs beside the motor cables and 22 runs of the safety circuit"
 correction: control parts counted again for the circuits of the first line,control,earth wire 6 mm2,0.43,0.51,0.70,"supply.py gives 314 for the places that work: metres, every machine frame, rail and cabinet to the main earth bar"
 correction: control parts counted again for the circuits of the first line,control,earth bar 24 screws,-1,-11.63,-15.91,"supply.py gives 9 for the places that work: two in each cabinet, 3 on the frame, see Electrical/Cabinets/earth.csv"
@@ -2377,7 +2377,9 @@ correction: every line in cents: the price list has whole dollars,order,screw M3
 correction: every line in cents: the price list has whole dollars,order,screw M3x8 ISO 4762,0,-0.22,-0.30,cents
 correction: every line in cents: the price list has whole dollars,order,screw M4x10 ISO 4762,0,-0.29,-0.39,cents
 correction: every line in cents: the price list has whole dollars,order,screw M5x16 ISO 4762,0,0.24,0.33,cents
+correction: every line in cents: the price list has whole dollars,order,set screw M4x8,0,0.05,0.07,cents
 correction: every line in cents: the price list has whole dollars,order,shim 5x8x0.5,0,-0.13,-0.18,cents
+correction: every line in cents: the price list has whole dollars,order,"steel strip 10 x 1 mm, 20 mm",0,-0.41,-0.56,cents
 correction: every line in cents: the price list has whole dollars,order,HGH15CA,0,-0.14,-0.19,cents
 correction: every line in cents: the price list has whole dollars,order,HGR15 rail 2100 mm,0,-0.41,-0.56,cents
 correction: every line in cents: the price list has whole dollars,order,MGN12 rail 374 mm,0,0.22,0.30,cents
@@ -2617,7 +2619,7 @@ correction: every line in cents: the price list has whole dollars,material,frame
 correction: every line in cents: the price list has whole dollars,material,frame: plate 6,0,-0.34,-0.41,cents
 correction: every line in cents: the price list has whole dollars,material,frame: angle 50x50x5,0,0.10,0.12,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium cut to size,0,-0.19,-0.23,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.44,0.53,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.05,0.05,cents
 correction: every line in cents: the price list has whole dollars,material,S275JR,0,-0.01,-0.01,cents
 correction: every line in cents: the price list has whole dollars,material,POM-C natural,0,-0.32,-0.38,cents
 correction: every line in cents: the price list has whole dollars,material,"C45 ground, h6",0,-0.15,-0.18,cents
@@ -2643,6 +2645,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 1
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M2x5,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M2x8,0,-0.22,-0.27,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x10,0,-0.30,-0.36,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x25,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x30,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x6,0,0.47,0.56,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x8,0,0.16,0.19,cents
@@ -2681,13 +2684,12 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M3x8,0,0.41,0.49,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x10,0,-0.49,-0.59,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x12,0,0.01,0.01,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,-0.49,-0.59,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,0.20,0.24,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x20,0,0.33,0.40,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x25,0,-0.02,-0.02,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x30,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x35,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x50,0,0.39,0.47,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x55,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x65,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x8,0,0.18,0.22,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x80,0,0.16,0.19,cents
@@ -2719,10 +2721,10 @@ correction: every line in cents: the price list has whole dollars,material,alumi
 correction: every line in cents: the price list has whole dollars,material,S275JR,0,0.23,0.28,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.49,-0.59,cents
 correction: every line in cents: the price list has whole dollars,material,steel,0,0.08,0.10,cents
-correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.14,0.17,cents
-correction: every line in cents: the price list has whole dollars,material,steel,0,0.38,0.45,cents
-correction: every line in cents: the price list has whole dollars,material,printed holders,0,0.49,0.59,cents
-correction: every line in cents: the price list has whole dollars,material,plastic,0,-0.31,-0.37,cents
+correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.43,-0.51,cents
+correction: every line in cents: the price list has whole dollars,material,steel,0,0.11,0.13,cents
+correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.46,-0.56,cents
+correction: every line in cents: the price list has whole dollars,material,plastic,0,-0.03,-0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,bush,0,0.13,0.18,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x6,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x8,0,-0.38,-0.52,cents
@@ -2751,7 +2753,7 @@ correction: every line in cents: the price list has whole dollars,slides,shoulde
 correction: every line in cents: the price list has whole dollars,slides,spring 5x0.6x30,0,0.28,0.38,cents
 correction: every line in cents: the price list has whole dollars,slides,washer M3,0,0.01,0.01,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x10 countersunk,0,-0.34,-0.47,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x10,0,-0.26,-0.36,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x10,0,0.05,0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x25,0,-0.13,-0.18,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x16 countersunk,0,-0.11,-0.15,cents
 correction: every line in cents: the price list has whole dollars,slides,bearing 3x8x3 (MR83),0,-0.47,-0.64,cents
@@ -2776,7 +2778,7 @@ correction: every line in cents: the price list has whole dollars,slides,M2.5x16
 correction: every line in cents: the price list has whole dollars,slides,M2x10 countersunk,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M2x5 countersunk,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x12 countersunk,0,-0.44,-0.61,cents
-correction: every line in cents: the price list has whole dollars,slides,M3x16,0,0.47,0.64,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x16,0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x18,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x20,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x20 countersunk,0,0.31,0.43,cents
@@ -2801,6 +2803,7 @@ correction: every line in cents: the price list has whole dollars,slides,M6x65,0
 correction: every line in cents: the price list has whole dollars,slides,M8x20 countersunk,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,M8x25,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,M8x25 countersunk,0,0.08,0.11,cents
+correction: every line in cents: the price list has whole dollars,slides,O-ring 3.5x1,0,0.32,0.44,cents
 correction: every line in cents: the price list has whole dollars,slides,O-ring 5x1,0,0.02,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,bearing 6003,0,0.43,0.59,cents
 correction: every line in cents: the price list has whole dollars,slides,bearing 6006,0,-0.18,-0.25,cents
@@ -2824,6 +2827,7 @@ correction: every line in cents: the price list has whole dollars,slides,belt S3
 correction: every line in cents: the price list has whole dollars,slides,belt S3M 237x10,0,-0.26,-0.35,cents
 correction: every line in cents: the price list has whole dollars,slides,belt S3M 258x10,0,-0.21,-0.28,cents
 correction: every line in cents: the price list has whole dollars,slides,belt S3M 264x10,0,-0.39,-0.53,cents
+correction: every line in cents: the price list has whole dollars,slides,"brass tube 3x0.5 mm, 15 mm",0,0.03,0.04,cents
 correction: every line in cents: the price list has whole dollars,slides,collet chuck C10-ER11 100 mm with 5 mm collet,0,0.23,0.31,cents
 correction: every line in cents: the price list has whole dollars,slides,"coupling 19x25, 5 to 8 mm",0,-0.08,-0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 3x10,0,-0.37,-0.51,cents
@@ -2844,6 +2848,7 @@ correction: every line in cents: the price list has whole dollars,slides,"pulley
 correction: every line in cents: the price list has whole dollars,slides,"pulley S3M 40T, belt 10 mm, bore 15",0,0.18,0.25,cents
 correction: every line in cents: the price list has whole dollars,slides,"pulley S3M 40T, belt 10 mm, bore 8",0,0.16,0.22,cents
 correction: every line in cents: the price list has whole dollars,slides,"pulley S3M 60T, belt 10 mm, bore 12",0,0.16,0.22,cents
+correction: every line in cents: the price list has whole dollars,slides,"push-in fitting M5, 4 mm hose",0,-0.34,-0.47,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M3x4,0,-0.35,-0.48,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M4x5,0,0.02,0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,shaft ring 6x0.7,0,0.03,0.04,cents
@@ -2874,12 +2879,14 @@ correction: every line in cents: the price list has whole dollars,slides,M3x25 c
 correction: every line in cents: the price list has whole dollars,slides,M3x35,0,0.23,0.32,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x5 countersunk,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x6 low head,0,0.47,0.64,cents
+correction: every line in cents: the price list has whole dollars,slides,M3x6 with nut,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x8,0,-0.43,-0.59,cents
 correction: every line in cents: the price list has whole dollars,slides,M3x8 low head,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4 rivet nut, steel",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x10 low head,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x100 countersunk,0,0.31,0.43,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x12,0,-0.31,-0.42,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x12,0,-0.49,-0.67,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x12 with nut,0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x14 countersunk,0,0.49,0.67,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x16 countersunk, cut to 15",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x20,0,0.24,0.33,cents
@@ -2887,12 +2894,13 @@ correction: every line in cents: the price list has whole dollars,slides,M4x30,0
 correction: every line in cents: the price list has whole dollars,slides,"M4x35 with nut, stainless",0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x40,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x6,0,0.23,0.32,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x8,0,-0.14,-0.20,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x8,0,0.48,0.65,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x8, stainless",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,"M5 rivet nut, steel",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x12,0,0.47,0.64,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x12 countersunk,0,-0.07,-0.09,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x20 countersunk,0,0.49,0.67,cents
+correction: every line in cents: the price list has whole dollars,slides,M5x25,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x30,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x30 countersunk,0,-0.30,-0.41,cents
 correction: every line in cents: the price list has whole dollars,slides,M5x35 countersunk,0,0.47,0.64,cents
@@ -2900,7 +2908,7 @@ correction: every line in cents: the price list has whole dollars,slides,M5x70 c
 correction: every line in cents: the price list has whole dollars,slides,M6x16,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x20 with nut and rubber cap,0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x25,0,0.01,0.02,cents
-correction: every line in cents: the price list has whole dollars,slides,M6x30,0,0.11,0.15,cents
+correction: every line in cents: the price list has whole dollars,slides,M6x30,0,-0.27,-0.36,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x55,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M6x70,0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,slides,O-ring 10x2,0,0.02,0.02,cents
@@ -2951,8 +2959,9 @@ correction: every line in cents: the price list has whole dollars,slides,dowel p
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x40,0,-0.08,-0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 4x50,0,0.05,0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 5x20,0,-0.32,-0.43,cents
-correction: every line in cents: the price list has whole dollars,slides,dowel pin 6x30,0,0.37,0.50,cents
+correction: every line in cents: the price list has whole dollars,slides,dowel pin 6x30,0,0.11,0.16,cents
 correction: every line in cents: the price list has whole dollars,slides,drying agent bag 50 g,0,0.17,0.24,cents
+correction: every line in cents: the price list has whole dollars,slides,"elbow fitting G1/8, 6 mm hose",0,-0.02,-0.03,cents
 correction: every line in cents: the price list has whole dollars,slides,"extruder BMG type, 1.75 mm, right hand",0,-0.18,-0.24,cents
 correction: every line in cents: the price list has whole dollars,slides,"flat belt PU 1.2 mm, 22 mm wide, endless 1405 mm, for rollers from 12 mm",0,0.13,0.17,cents
 correction: every line in cents: the price list has whole dollars,slides,"flat belt PU 1.2 mm, 22 mm wide, endless 1500 mm, for rollers from 12 mm",0,0.13,0.17,cents
@@ -2987,11 +2996,12 @@ correction: every line in cents: the price list has whole dollars,slides,"rail M
 correction: every line in cents: the price list has whole dollars,slides,"rail MGN9, 370 mm",0,-0.44,-0.60,cents
 correction: every line in cents: the price list has whole dollars,slides,rigid clamp coupling 12 mm to the shaft of the jack,0,0.33,0.46,cents
 correction: every line in cents: the price list has whole dollars,slides,"roll of 50 numbered labels, 25 mm, 8 mm core",0,0.27,0.37,cents
-correction: every line in cents: the price list has whole dollars,slides,sealing washer G1/8,0,0.28,0.38,cents
+correction: every line in cents: the price list has whole dollars,slides,sealing washer G1/8,0,0.33,0.45,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M3x3,0,0.03,0.05,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M3x6,0,0.01,0.01,cents
+correction: every line in cents: the price list has whole dollars,slides,set screw M4x8,0,0.32,0.44,cents
 correction: every line in cents: the price list has whole dollars,slides,set screw M5x16,0,0.02,0.03,cents
-correction: every line in cents: the price list has whole dollars,slides,set screw M5x8,0,0.04,0.05,cents
+correction: every line in cents: the price list has whole dollars,slides,set screw M5x8,0,0.05,0.06,cents
 correction: every line in cents: the price list has whole dollars,slides,"set screw M6x12, flat end",0,0.06,0.09,cents
 correction: every line in cents: the price list has whole dollars,slides,shim 6x8 between bearing and side plate,0,0.09,0.12,cents
 correction: every line in cents: the price list has whole dollars,slides,shoulder screw 6x8 M5,0,0.02,0.03,cents
@@ -3007,7 +3017,6 @@ correction: every line in cents: the price list has whole dollars,slides,"steel 
 correction: every line in cents: the price list has whole dollars,slides,"stripe film 20 lines per mm, on order",0,-0.10,-0.14,cents
 correction: every line in cents: the price list has whole dollars,slides,"threaded rod M8, 8.8, 339 mm",0,-0.50,-0.68,cents
 correction: every line in cents: the price list has whole dollars,slides,thumb screw M3x8,0,-0.22,-0.30,cents
-correction: every line in cents: the price list has whole dollars,slides,"valve 24 V, 5 mm hose",0,-0.43,-0.59,cents
 correction: every line in cents: the price list has whole dollars,slides,washer M4,0,0.05,0.07,cents
 correction: every line in cents: the price list has whole dollars,slides,washer M5,0,0.01,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,"washer M8, hardened",0,0.29,0.40,cents
@@ -3063,7 +3072,7 @@ correction: what no list of the study has: plugs and whole reels for the motor c
 "correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 6 mm2 light blue,31,62.89,86.03,by the metre. 31 m are needed with 10 % spare
 "correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 6 mm2 white-blue,46,92.73,126.86,by the metre. 46 m are needed with 10 % spare
 "correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,single wire 10 mm2 green-yellow,42,135.58,185.47,by the metre. 42 m are needed with 10 % spare
-"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 0.25 mm2,700,7.56,10.34,"2957 wire ends in cabinets and machines, 15 % spare, bags of 100"
+"correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 0.25 mm2,600,6.48,8.86,"2915 wire ends in cabinets and machines, 15 % spare, bags of 100"
 "correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 0.5 mm2,4,4.13,5.65,"bags of 100. 279 wire ends in cabinets and machines, 15 % spare"
 "correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 1 mm2,400,4.48,6.13,"354 wire ends in cabinets and machines, 15 % spare, bags of 100"
 "correction: wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",control,ferrule 1.5 mm2,1,1.21,1.66,"bags of 100. 85 wire ends in cabinets and machines, 15 % spare"

@@ -113,7 +113,6 @@ H-Polymer,006,flux clamp-1,1,12x72x1.6,S275JR,0.002
 H-Polymer,007,flux clamp1,1,12x72x1.6,S275JR,0.002
 H-Polymer,010,stem-1,1,10x60x55,S275JR,0.0089
 H-Polymer,011,stem1,1,10x60x55,S275JR,0.0089
-H-Polymer,019,sliding barrel,1,18x18x120,S275JR,0.0093
 H-Polymer,030,Shutter tape clamp,1,40x2x15,S275JR,0.0014
 H-Stock-saw,006,Tow beam,1,30x320x22,S275JR,0.0346
 H-Stock-saw,008,Strike,1,50x8x10,S275JR,0.002
@@ -140,8 +139,8 @@ N01,042,blade1 body 3,1,40x668.5x14,S275JR,0.0733
 N01,045,Rail bar 1,1,1210x40x10,S275JR,0.1218
 N01,046,Rail bar 2,1,1210x40x10,S275JR,0.1218
 N01,048,Stop lug,1,30x60x32,S275JR,0.0094
-N01,076,Travel stop 1,1,40x60x36,S275JR,0.012
-N01,077,Travel stop 2,1,40x60x36,S275JR,0.012
+N01,072,Travel stop 1,1,40x60x36,S275JR,0.012
+N01,073,Travel stop 2,1,40x60x36,S275JR,0.012
 N02,027,Latch arm,32,16x6x73,S275JR,0.1089
 N02,028,Keeper tongue,32,16x7x6,S275JR,0.016
 N03,021,shoe1,1,40x32x12,S275JR,0.0043
@@ -937,7 +936,7 @@ N01,feeds_N01_brake_plate_flange,"N01, Second lift brake, axis ",1,8.0x123.0x105
 N08,feeds_N08_F6_motor_bracket,"N08, index peel and waste cassette 7, axis N08/F6",1,36.0x54.0x52.0,"steel 3 mm, bent",0.0132
 N17,feeds_N17_Z2_tape_strip,"N17, Outer leaf winch, axis N17/Z2",1,1.5x10.0x16.0,steel strip 1.5 mm,0.0004
 N17,feeds_N17_Z3_tape_strip,"N17, Inner leaf winch, axis N17/Z3",1,1.5x10.0x16.0,steel strip 1.5 mm,0.0004
-H-Polymer,feeds_H-Polymer_F7_bracket,"H-Polymer, dry feed encoder, axis H-Polymer/F7",1,50.0x50.0x75.0,"steel 4 mm, bent",0.02
+H-Polymer,feeds_H-Polymer_F7_bracket,"H-Polymer, dry feed encoder, axis H-Polymer/F7",1,61.0x43.5x57.0,"steel sheet 4 mm, bent",0.0172
 N07,feeds_N07_press_a_head,"N07, -1servo, axis N07/Z5",1,102.0x60.0x24.0,"steel S235, flat bar 60x25",0.02
 N07,feeds_N07_press_a_die_holder,"N07, -1servo, axis N07/Z5",1,38.0x40.0x70.0,"steel S235, flat bar 40x40",0.014
 N07,feeds_N07_press_b_head,"N07, 1servo, axis N07/Z5",1,102.0x60.0x24.0,"steel S235, flat bar 60x25",0.02
@@ -946,4 +945,8 @@ N07,feeds_N07_F13_lever,"N07, drive base, axis N07/F13",1,58.0x18.0x6.0,"steel S
 N19,feeds_N19_F8_cheek_left,"N19, Peel and print cassette, axis N19/F8",1,2.0x45.5x39.0,"steel 2 mm, laser cut",0.0039
 C-Receiver-adapter,feeds_C-Receiver_matrix_angle_1,"C-Receiver-adapter, matrix, axis ",1,16.0x16.0x14.0,steel angle 2 mm,0.0014
 C-Receiver-adapter,feeds_C-Receiver_matrix_angle_2,"C-Receiver-adapter, matrix, axis ",1,16.0x16.0x14.0,steel angle 2 mm,0.0014
-N17,feeds_belt_clamp_flat_plate,"N17, Roof servo guide, axis ",14,25.0x22.0x4.0,steel 4 mm,0.0207
+H-Stock-saw,feeds_H-Stock-saw_hood_stand,"H-Stock-saw, Bed, axis ",1,70.0x108.0x125.0,"steel sheet 2 mm, folded",0.0596
+N09,feeds_N09_canopy_canopy,"N09, Header, axis ",1,336.0x133.0x89.0,"steel sheet 1 mm, zinc plated, folded",0.1729
+N09,feeds_N09_canopy_duct,"N09, Header, axis ",1,140.0x121.9x108.0,"steel sheet 1 mm, zinc plated, folded",0.0907
+N09,feeds_N09_canopy_duct_floor,"N09, Header, axis ",1,138.0x120.8x45.0,"steel sheet 1 mm, zinc plated, folded",0.0566
+N09,feeds_N09_canopy_duct_end,"N09, Header, axis ",1,138.0x12.0x105.8,"steel sheet 1 mm, zinc plated, folded",0.0351

@@ -1161,15 +1161,14 @@ H-Polymer_008,Sa54f32a,1,1,H-Polymer,"polycarbonate, clear",342x4x130,,boxes and
 H-Polymer_009,S772d1ad,1,1,H-Polymer,POM-C natural,100x80x60,,boxes and holes of its tables
 H-Polymer_010,S758ae83,1,1,H-Polymer,S275JR,10x60x55,,boxes and holes of its tables
 H-Polymer_011,S758ae83,1,1,H-Polymer,S275JR,10x60x55,,boxes and holes of its tables
-H-Polymer_012,,1,1,H-Polymer,CW004A half hard,"sawn, 3 mm longer to turn",no drawing with a shape,
 H-Polymer_018,,1,1,H-Polymer,"polycarbonate, clear",342x2x130,thinner than 3 mm,boxes and holes of its tables
-H-Polymer_019,S13f406a,1,1,H-Polymer,S275JR,18x18x123.6,,boxes and holes of its tables
+H-Polymer_019,S13f406a,1,1,H-Polymer,EN AW-6082-T6,18x18x123.6,,boxes and holes of its tables
 H-Polymer_022,Sbe94ca6,1,1,H-Polymer,EN AW-6082-T6,28x44x12,,boxes and holes of its tables
 H-Polymer_023,Sbe94ca6,1,1,H-Polymer,EN AW-6082-T6,28x44x12,,boxes and holes of its tables
 H-Polymer_025,,1,1,H-Polymer,"polycarbonate, clear",354x6x390,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
 H-Polymer_026,S991bc73,1,1,H-Polymer,"polycarbonate, clear",342x4x130,,boxes and holes of its tables
-H-Polymer_027,,1,1,H-Polymer,"polycarbonate, clear","sawn to size, 0/+0.5",no drawing with a shape,
-H-Polymer_028,,1,1,H-Polymer,EN AW-6082-T6,360x580x6,longer than 492 mm,boxes and holes of its tables
+H-Polymer_027,,1,1,H-Polymer,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+H-Polymer_028,,1,1,H-Polymer,"polycarbonate, clear",360x580x6,longer than 492 mm,boxes and holes of its tables
 H-Polymer_030,,1,1,H-Polymer,S275JR,40x2x15,thinner than 3 mm,boxes and holes of its tables
 H-Polymer_031,S799d8d2,1,1,H-Polymer,EN AW-6082-T6,40x20x20,,boxes and holes of its tables
 H-Polymer_032,S799d8d2,1,1,H-Polymer,EN AW-6082-T6,40x20x20,,boxes and holes of its tables
@@ -1190,15 +1189,15 @@ H-Polymer_Y2_transfer_drive-1_bearing_sleeve,S289fb37,1,1,H-Polymer,EN AW-6082-T
 H-Polymer_Y2_transfer_drive-1_belt_cover,S8be678f,1,1,H-Polymer,PETG,44x24x104,,"its solid, 0.021 kg in the list"
 H-Polymer_Y2_transfer_drive-1_motor_plate,Sbe9f9fb,1,1,H-Polymer,EN AW-6082-T6,44x8x104,,"its solid, 0.07 kg in the list"
 H-Polymer_Y2_transfer_drive-1_pulley_shaft,Se9802b3,1,1,H-Polymer,"C45 ground, h6",8x51x8,,"its solid, 0.02 kg in the list"
-H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp,S6ff7e21,1,1,H-Polymer,EN AW-6082-T6,8x20x14,,"its solid, 0.005 kg in the list"
-H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp_2,,1,1,H-Polymer,EN AW-6082-T6,8x20x14,a sloped face,"its solid, 0.006 kg in the list"
+H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp,Saf7bf5f,1,1,H-Polymer,EN AW-6082-T6,14x20x14,,"its solid, 0.008 kg in the list"
+H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp_2,S592a303,1,1,H-Polymer,EN AW-6082-T6,14x20x14,,"its solid, 0.009 kg in the list"
 H-Polymer_Y2_transfer_drive-1_second_stage_rail,S0e5b202,1,1,H-Polymer,S235 bright flat,8x332x20,,"its solid, 0.411 kg in the list"
 H-Polymer_Y2_transfer_drive1_bearing_sleeve,S289fb37,1,1,H-Polymer,EN AW-6082-T6,28x16x28,,"its solid, 0.018 kg in the list"
 H-Polymer_Y2_transfer_drive1_belt_cover,S6d9f4ad,1,1,H-Polymer,PETG,44x24x104,,"its solid, 0.021 kg in the list"
 H-Polymer_Y2_transfer_drive1_motor_plate,S11db6c9,1,1,H-Polymer,EN AW-6082-T6,44x8x104,,"its solid, 0.07 kg in the list"
 H-Polymer_Y2_transfer_drive1_pulley_shaft,Se9802b3,1,1,H-Polymer,"C45 ground, h6",8x51x8,,"its solid, 0.02 kg in the list"
-H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp,S6ff7e21,1,1,H-Polymer,EN AW-6082-T6,8x20x14,,"its solid, 0.005 kg in the list"
-H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp_2,S206843c,1,1,H-Polymer,EN AW-6082-T6,8x20x14,,"its solid, 0.006 kg in the list"
+H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp,S6596e67,1,1,H-Polymer,EN AW-6082-T6,14x20x14,,"its solid, 0.008 kg in the list"
+H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp_2,Saab3573,1,1,H-Polymer,EN AW-6082-T6,14x20x14,,"its solid, 0.009 kg in the list"
 H-Polymer_Y2_transfer_drive1_second_stage_rail,S96803c2,1,1,H-Polymer,S235 bright flat,8x332x20,,"its solid, 0.411 kg in the list"
 H-Polymer_Z5_Z_screw_module_belt_cover,Se0c9f30,1,1,H-Polymer,PETG,40x76x24,,"its solid, 0.015 kg in the list"
 H-Polymer_Z5_Z_screw_module_fixed_block,Se791fbb,1,1,H-Polymer,EN AW-6082-T6,31x31x20,,"its solid, 0.041 kg in the list"
@@ -1206,10 +1205,10 @@ H-Polymer_Z5_Z_screw_module_motor_plate,S57406ee,1,1,H-Polymer,EN AW-6082-T6,40x
 H-Polymer_Z5_Z_screw_module_nut,S30c5c52,1,1,H-Polymer,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
 H-Polymer_Z5_Z_screw_module_rail,S1596d90,1,1,H-Polymer,EN AW-6082-T6,20x8x109,,"its solid, 0.046 kg in the list"
 H100,,1,1,H-Polymer,"ASA, printed",,no drawing with a shape,
-H102,,1,1,H-Polymer,"ASA, printed",,no drawing with a shape,
 J183,S9a41711,1,1,H-Polymer,EN AW-6082-T6,146x64x50,,"its solid, 84.1 cm3 in the list"
 J184,Sb089941,1,1,H-Polymer,EN AW-6082-T6,68x76x48,,"its solid, 97.26 cm3 in the list"
 J185,Sca27c8f,1,1,H-Polymer,EN AW-6082-T6,58x32x24,,"its solid, 26.31 cm3 in the list"
+J186,S118e735,1,1,H-Polymer,EN AW-6082-T6,51x82x29,,"its solid, 47.44 cm3 in the list"
 J187,S44b1e2d,1,1,H-Polymer,EN AW-6082-T6,28x94x74,,"its solid, 30.68 cm3 in the list"
 J188,S9e6ebac,1,1,H-Polymer,EN AW-6082-T6,8x20x9,,"its solid, 1.29 cm3 in the list"
 J189,S03cc054,1,1,H-Polymer,EN AW-6082-T6,30x28x46,,"its solid, 24.28 cm3 in the list"
@@ -1237,10 +1236,19 @@ Jigs_J09,,1,1,H-Polymer,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a s
 feeds_H-Polymer_F7_axle_-1,Sf67985d,1,1,H-Polymer,C45 bright,8.0x94.0x8.0,,"its solid, 4.72 cm3 in the list"
 feeds_H-Polymer_F7_axle_1,Sf67985d,1,1,H-Polymer,C45 bright,8.0x94.0x8.0,,"its solid, 4.72 cm3 in the list"
 feeds_H-Polymer_F7_bracket,S9eedd71,1,1,H-Polymer,S275JR,61.0x43.5x57.0,,"its solid, 21.71 cm3 in the list"
-feeds_H-Polymer_F7_dry_box,,1,1,H-Polymer,"acrylic, clear, cast",,no drawing with a shape,
-feeds_H-Polymer_F7_lid,,1,1,H-Polymer,"acrylic, clear, cast",220.0x4.5x220.0,a curved face,"its solid, 188.19 cm3 in the list"
+feeds_H-Polymer_F7_cartridge,,1,1,H-Polymer,"PETG, printed",220.0x94.0x220.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 529.86 cm3 in the list"
+feeds_H-Polymer_F7_dock,,1,1,H-Polymer,EN AW-6082-T6,342.0x135.0x65.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 193.72 cm3 in the list"
+feeds_H-Polymer_F7_funnel,,1,1,H-Polymer,"PETG, printed",22.9x30.0x24.0,"its layers and holes lost something: 15.48 cm3, its solid 15.10","its solid, 15.1 cm3 in the list"
+feeds_H-Polymer_F7_handle,Sa983068,1,1,H-Polymer,"PETG, printed",27.9x16.0x116.0,,"its solid, 22.27 cm3 in the list"
+feeds_H-Polymer_F7_hood,,1,1,H-Polymer,"PETG, printed",221.0x202.0x28.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 79.69 cm3 in the list"
+feeds_H-Polymer_F7_lid,,1,1,H-Polymer,"PETG, printed",220.0x4.5x220.0,a curved face,"its solid, 188.19 cm3 in the list"
+feeds_H-Polymer_F7_nipple,Sbbbde89,1,1,H-Polymer,POM-C natural,13.4x16.0x16.0,,"its solid, 1.24 cm3 in the list"
+feeds_H-Polymer_F7_tube_guide,,1,1,H-Polymer,"PETG, printed",52.0x68.2x49.4,a round face lies at an angle,"its solid, 18.08 cm3 in the list"
 feeds_H-Polymer_Z4_bracket,,1,1,H-Polymer,EN AW-6082-T6 angle 40x40x4,24.0x31.8x32.5,a cone on its outside,"its solid, 6.12 cm3 in the list"
 feeds_H-Polymer_Z4_drum,,1,1,H-Polymer,EN AW-6082-T6,12.5x16.0x16.0,a sloped face,"its solid, 1.22 cm3 in the list"
+feeds_H-Polymer_head_block,S20ab030,1,1,H-Polymer,EN AW-6082-T6,26.0x24.0x19.5,,"its solid, 10.97 cm3 in the list"
+feeds_H-Polymer_head_cooling_plate,Sf420e86,1,1,H-Polymer,EN AW-6082-T6,3.0x118.0x69.0,,"its solid, 24.34 cm3 in the list"
+feeds_H-Polymer_outlet_collar,,1,1,H-Polymer,"ASA, printed",60.0x120.0x106.0,a sloped face,"its solid, 66.36 cm3 in the list"
 own_H-Polymer_Z6_-1_arm,S5133ec2,1,1,H-Polymer,S235 bright flat,23.6x8.0x11.8,,"its solid, 1.49 cm3 in the list"
 own_H-Polymer_Z6_-1_housing,S1929886,1,1,H-Polymer,EN AW-6060-T66,30.0x90.0x45.0,,"its solid, 63.28 cm3 in the list"
 own_H-Polymer_Z6_-1_keeper_1,,1,1,H-Polymer,S275JR,2.4x17.1x25.0,thinner than 3 mm,"its solid, 0.98 cm3 in the list"
@@ -1308,6 +1316,8 @@ J220,,1,1,H-Stock-saw,EN AW-6082-T6,86x72x170,"too wide or too thick for the jaw
 J221,Sccdae03,1,1,H-Stock-saw,EN AW-6082-T6,24x60x121,,"its solid, 101.32 cm3 in the list"
 J500,S5368bf5,1,1,H-Stock-saw,EN AW-6082-T6,14x53x44,,"its solid, 20 cm3 in the list"
 Jigs_J10,,1,1,H-Stock-saw,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+feeds_H-Stock-saw_hood_hood,,1,1,H-Stock-saw,"ASA, printed",178.4x242.4x120.0,a round face lies at an angle,"its solid, 253.67 cm3 in the list"
+feeds_H-Stock-saw_hood_stand,,1,1,H-Stock-saw,S275JR,70.0x108.0x125.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 49.31 cm3 in the list"
 units_H-Stock-saw_R6_arbor,S082ae35,1,1,H-Stock-saw,C45 bright,120.5x44.0x44.0,,"its solid, 37.76 cm3 in the list"
 units_H-Stock-saw_R6_end_washer,,1,1,H-Stock-saw,S275JR,2.8x22.0x22.0,thinner than 3 mm,"its solid, 0.98 cm3 in the list"
 units_H-Stock-saw_R6_flange,S25c5d1b,1,1,H-Stock-saw,C45 bright,6.0x44.0x44.0,,"its solid, 8.24 cm3 in the list"
@@ -1362,8 +1372,7 @@ L-Issue-rack_005,S97d7ca7,1,1,L-Issue-rack,EN AW-6082-T6,360x120x23,,boxes and h
 L-Issue-rack_006,S67858da,1,1,L-Issue-rack,POM-C natural,100x100x40,,boxes and holes of its tables
 L-Issue-rack_007,S67858da,1,1,L-Issue-rack,POM-C natural,100x100x40,,boxes and holes of its tables
 L-Issue-rack_008,S67858da,1,1,L-Issue-rack,POM-C natural,100x100x40,,boxes and holes of its tables
-L-Issue-rack_009,S2c12e7a,1,1,L-Issue-rack,NBR 70 Shore A,34x34x19,,boxes and holes of its tables
-L-Issue-rack_010,Sdc4f781,1,1,L-Issue-rack,EN AW-6082-T6,60x40x18,,boxes and holes of its tables
+L-Issue-rack_010,Sc1b78a6,1,1,L-Issue-rack,EN AW-6082-T6,60x40x18,,boxes and holes of its tables
 L-Issue-rack_014,Sf56699f,1,1,L-Issue-rack,EN AW-6082-T6,40x40x338,,boxes and holes of its tables
 L-Issue-rack_015,S805ea92,1,1,L-Issue-rack,EN AW-6082-T6,40x40x338,,boxes and holes of its tables
 L-Issue-rack_016,S561b7cd,1,1,L-Issue-rack,EN AW-6082-T6,40x40x338,,boxes and holes of its tables
@@ -1453,32 +1462,28 @@ N01_055,Sd40d262,1,1,N01,EN AW-6082-T6,12x96x81,,boxes and holes of its tables
 N01_056,S66cc230,1,1,N01,"C45 ground, h6",274x15x15,,boxes and holes of its tables
 N01_057,S1185341,1,1,N01,EN AW-6082-T6,10x34x34,,boxes and holes of its tables
 N01_058,S1185341,1,1,N01,EN AW-6082-T6,10x34x34,,boxes and holes of its tables
-N01_060,S75f18ba,1,1,N01,EN AW-6082-T6,116x12x40,,boxes and holes of its tables
-N01_061,S75fdc3f,1,1,N01,EN AW-6082-T6,52x8.5x40,,boxes and holes of its tables
-N01_062,S4ce8c3b,1,1,N01,EN AW-6082-T6,12x96x81,,boxes and holes of its tables
-N01_063,S4ce8c3b,1,1,N01,EN AW-6082-T6,12x96x81,,boxes and holes of its tables
-N01_064,S794b610,1,1,N01,"C45 ground, h6",274x15x15,,boxes and holes of its tables
-N01_065,S1185341,1,1,N01,EN AW-6082-T6,10x34x34,,boxes and holes of its tables
-N01_066,S1185341,1,1,N01,EN AW-6082-T6,10x34x34,,boxes and holes of its tables
-N01_068,Sf8f2616,1,1,N01,EN AW-6082-T6,116x12x40,,boxes and holes of its tables
-N01_069,S75fdc3f,1,1,N01,EN AW-6082-T6,52x8.5x40,,boxes and holes of its tables
-N01_071,S91b26a4,1,1,N01,EN AW-6082-T6,45x46x8,,boxes and holes of its tables
-N01_072,S8ad6b95,1,1,N01,EN AW-6082-T6,12x60x79,,boxes and holes of its tables
-N01_074,S56fd886,1,1,N01,EN AW-6082-T6,45x46x8,,boxes and holes of its tables
-N01_075,S08352f0,1,1,N01,EN AW-6082-T6,12x60x79,,boxes and holes of its tables
-N01_076,Sdbc97bc,1,1,N01,S275JR,40x60x36,,boxes and holes of its tables
-N01_077,Sdbc97bc,1,1,N01,S275JR,40x60x36,,boxes and holes of its tables
+N01_060,S4ce8c3b,1,1,N01,EN AW-6082-T6,12x96x81,,boxes and holes of its tables
+N01_061,S4ce8c3b,1,1,N01,EN AW-6082-T6,12x96x81,,boxes and holes of its tables
+N01_062,S794b610,1,1,N01,"C45 ground, h6",274x15x15,,boxes and holes of its tables
+N01_063,S1185341,1,1,N01,EN AW-6082-T6,10x34x34,,boxes and holes of its tables
+N01_064,S1185341,1,1,N01,EN AW-6082-T6,10x34x34,,boxes and holes of its tables
+N01_067,S91b26a4,1,1,N01,EN AW-6082-T6,45x46x8,,boxes and holes of its tables
+N01_068,S8ad6b95,1,1,N01,EN AW-6082-T6,12x60x79,,boxes and holes of its tables
+N01_070,S56fd886,1,1,N01,EN AW-6082-T6,45x46x8,,boxes and holes of its tables
+N01_071,S08352f0,1,1,N01,EN AW-6082-T6,12x60x79,,boxes and holes of its tables
+N01_072,Sdbc97bc,1,1,N01,S275JR,40x60x36,,boxes and holes of its tables
+N01_073,Sdbc97bc,1,1,N01,S275JR,40x60x36,,boxes and holes of its tables
+N01_074,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
+N01_075,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
+N01_076,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
+N01_077,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
 N01_078,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
 N01_079,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
 N01_080,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
 N01_081,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
 N01_082,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
 N01_083,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
-N01_084,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
-N01_085,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
-N01_086,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
-N01_087,S26f742d,1,1,N01,EN AW-6082-T6,80x60x50,,boxes and holes of its tables
-N01_089,,1,1,N01,EN AW-6082-T6,756x174x12,longer than 492 mm,boxes and holes of its tables
+N01_085,,1,1,N01,EN AW-6082-T6,756x174x12,longer than 492 mm,boxes and holes of its tables
 N01_X2_jaw_drive-1_belt_cover,Sb2282b0,1,1,N01,PETG,24x40x76,,"its solid, 0.015 kg in the list"
 N01_X2_jaw_drive-1_fixed_block,S904ef79,1,1,N01,EN AW-6082-T6,20x31x31,,"its solid, 0.041 kg in the list"
 N01_X2_jaw_drive-1_free_block,S81e07d2,1,1,N01,EN AW-6082-T6,10x31x31,,"its solid, 0.02 kg in the list"
@@ -1514,6 +1519,10 @@ feeds_N01_F4_b_plate_inner,S8b4d74e,1,1,N01,EN AW-6082-T6,6.0x93.2x42.0,,"its so
 feeds_N01_F4_b_plate_outer,S47100ab,1,1,N01,EN AW-6082-T6,6.0x93.2x42.0,,"its solid, 15.02 cm3 in the list"
 feeds_N01_F4_b_snub_roller,S63aac2a,1,1,N01,POM-C natural,24.0x10.0x10.0,,"its solid, 1.57 cm3 in the list"
 feeds_N01_F4_b_tip_roller,S406a42a,1,1,N01,C45 bright,23.2x13.2x13.2,,"its solid, 2 cm3 in the list"
+feeds_N01_Z6_belt_a_arm,Sad1bd2a,1,1,N01,EN AW-6082-T6,160.0x17.8x120.0,,"its solid, 170.99 cm3 in the list"
+feeds_N01_Z6_belt_a_toothed_plate,,1,1,N01,EN AW-6082-T6,60.0x10.0x120.0,a sloped face,"its solid, 62.95 cm3 in the list"
+feeds_N01_Z6_belt_b_arm,Sd612311,1,1,N01,EN AW-6082-T6,160.0x17.8x120.0,,"its solid, 170.99 cm3 in the list"
+feeds_N01_Z6_belt_b_toothed_plate,,1,1,N01,EN AW-6082-T6,60.0x10.0x120.0,a sloped face,"its solid, 62.95 cm3 in the list"
 feeds_N01_brake_plate_flange,S7fbea45,1,1,N01,S275JR,8.0x123.0x105.0,,"its solid, 92.23 cm3 in the list"
 feeds_N01_stub_shaft_bearing_plate,S058f76c,1,1,N01,EN AW-6082-T6,92.0x53.4x14.0,,"its solid, 31.22 cm3 in the list"
 feeds_N01_stub_shaft_distance_ring,Safd2dae,1,1,N01,C45 bright,26.0x26.0x5.0,,"its solid, 1.07 cm3 in the list"
@@ -1582,8 +1591,8 @@ N03_027,S7ac8b07,1,1,N03,S275JR,36x28x118,,boxes and holes of its tables
 N03_028,,1,1,N03,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N03_029,Sbf1a99b,1,1,N03,EN AW-6082-T6,334x38x45,,boxes and holes of its tables
 N03_Z2_brakedZ_rack,S78df8f1,1,1,N03,"module 1 rack, C45",12x10x90,,"its solid, 0.081 kg in the list"
-N03_Z2_brakedZ_second_stage_belt_clamp,S3a1eb62,1,1,N03,EN AW-6082-T6,8x14x20,,"its solid, 0.005 kg in the list"
-N03_Z2_brakedZ_second_stage_belt_clamp_2,Sb5ed2b7,1,1,N03,EN AW-6082-T6,8x14x20,,"its solid, 0.005 kg in the list"
+N03_Z2_brakedZ_second_stage_belt_clamp,Se318f1e,1,1,N03,EN AW-6082-T6,14x14x20,,"its solid, 0.008 kg in the list"
+N03_Z2_brakedZ_second_stage_belt_clamp_2,S66c2fbe,1,1,N03,EN AW-6082-T6,14x14x20,,"its solid, 0.008 kg in the list"
 N03_Z2_brakedZ_second_stage_rail,S1c96808,1,1,N03,EN AW-6082-T6,20x8x103,,"its solid, 0.042 kg in the list"
 H136,,1,1,N04,"PETG, printed",,no drawing with a shape,
 H137,,1,1,N04,"PETG, printed",,no drawing with a shape,
@@ -1679,8 +1688,8 @@ N07_X1_1strip_slide_housing,S521f192,1,1,N07,EN AW-6060-T66,85.0x50.0x68.0,,"its
 N07_X1_1strip_slide_keeper_strip1_1,S358a208,1,1,N07,S275JR,40.0x9.3x3.0,,"its solid, 1.04 cm3 in the list"
 N07_X1_1strip_slide_keeper_strip1_2,S384b9e9,1,1,N07,S275JR,40.0x9.3x3.0,,"its solid, 1.04 cm3 in the list"
 N07_X1_1strip_slide_slider_strip1,Sef357f2,1,1,N07,S235 bright flat,33.0x29.4x21.0,,"its solid, 8.14 cm3 in the list"
-N07_Y2_Y_servo_rail_second_stage_belt_clamp,Se90f718,1,1,N07,EN AW-6082-T6,14x20x8,,"its solid, 0.005 kg in the list"
-N07_Y2_Y_servo_rail_second_stage_belt_clamp_2,S01f859e,1,1,N07,EN AW-6082-T6,14x20x8,,"its solid, 0.006 kg in the list"
+N07_Y2_Y_servo_rail_second_stage_belt_clamp,S8585768,1,1,N07,EN AW-6082-T6,14x20x14,,"its solid, 0.008 kg in the list"
+N07_Y2_Y_servo_rail_second_stage_belt_clamp_2,S944062d,1,1,N07,EN AW-6082-T6,14x20x14,,"its solid, 0.009 kg in the list"
 N07_Y2_Y_servo_rail_second_stage_rail,Saf27315,1,1,N07,S235 bright flat,20x354x8,,"its solid, 0.44 kg in the list"
 N07_Z7_lift_servo-1_housing,S95820f8,1,1,N07,EN AW-6060-T66,8.0x38.0x92.0,,"its solid, 13.77 cm3 in the list"
 N07_Z7_lift_servo-1_keeper_lift_1,,1,1,N07,S275JR,2.0x9.3x57.9,thinner than 3 mm,"its solid, 1.02 cm3 in the list"
@@ -1723,18 +1732,18 @@ feeds_N07_press_b_ram,,1,1,N07,C45 bright,48.0x48.0x109.0,a sloped face,"its sol
 feeds_N07_press_b_ram_plate,Sd89ded8,1,1,N07,S275JR,59.8x48.0x6.0,,"its solid, 9.36 cm3 in the list"
 feeds_N07_scorer_a_blade_left,,1,1,N07,tool steel strip 1.2842,1.0x10.4x15.0,thinner than 3 mm,"its solid, 0.14 cm3 in the list"
 feeds_N07_scorer_a_blade_right,,1,1,N07,tool steel strip 1.2842,1.0x10.4x15.0,thinner than 3 mm,"its solid, 0.14 cm3 in the list"
-feeds_N07_scorer_a_body,S1316d73,1,1,N07,EN AW-6082-T6,24.0x27.0x30.0,,"its solid, 9.31 cm3 in the list"
+feeds_N07_scorer_a_body,S5be4cef,1,1,N07,EN AW-6082-T6,24.0x27.0x30.0,,"its solid, 9.29 cm3 in the list"
 feeds_N07_scorer_a_bridge,Sb6cc715,1,1,N07,S235 bright flat,5.6x50.0x9.0,,"its solid, 1.82 cm3 in the list"
 feeds_N07_scorer_a_cam_bar,Sc8ac49c,1,1,N07,S235 bright flat,32.0x9.0x4.0,,"its solid, 1.04 cm3 in the list"
-feeds_N07_scorer_a_funnel,S8d575f8,1,1,N07,"PETG, printed",9.4x20.0x9.8,,"its solid, 0.78 cm3 in the list"
+feeds_N07_scorer_a_cup,S006b49b,1,1,N07,"PETG, printed",25.0x17.0x22.5,,"its solid, 1.83 cm3 in the list"
 feeds_N07_scorer_a_lever_left,S865132c,1,1,N07,C45 bright,16.5x8.3x45.9,,"its solid, 2.72 cm3 in the list"
 feeds_N07_scorer_a_lever_right,Sf872dc1,1,1,N07,C45 bright,17.6x8.3x45.9,,"its solid, 2.84 cm3 in the list"
 feeds_N07_scorer_b_blade_left,,1,1,N07,tool steel strip 1.2842,1.0x10.4x15.0,thinner than 3 mm,"its solid, 0.14 cm3 in the list"
 feeds_N07_scorer_b_blade_right,,1,1,N07,tool steel strip 1.2842,1.0x10.4x15.0,thinner than 3 mm,"its solid, 0.14 cm3 in the list"
-feeds_N07_scorer_b_body,S8522f2e,1,1,N07,EN AW-6082-T6,24.0x27.0x30.0,,"its solid, 9.31 cm3 in the list"
+feeds_N07_scorer_b_body,S49de39a,1,1,N07,EN AW-6082-T6,24.0x27.0x30.0,,"its solid, 9.29 cm3 in the list"
 feeds_N07_scorer_b_bridge,Sb6cc715,1,1,N07,S235 bright flat,5.6x50.0x9.0,,"its solid, 1.82 cm3 in the list"
 feeds_N07_scorer_b_cam_bar,S0880deb,1,1,N07,S235 bright flat,32.0x9.0x4.0,,"its solid, 1.04 cm3 in the list"
-feeds_N07_scorer_b_funnel,Sb5e0414,1,1,N07,"PETG, printed",9.4x20.0x9.8,,"its solid, 0.78 cm3 in the list"
+feeds_N07_scorer_b_cup,Sa347677,1,1,N07,"PETG, printed",25.0x17.0x22.5,,"its solid, 1.83 cm3 in the list"
 feeds_N07_scorer_b_lever_left,Sf6a8318,1,1,N07,C45 bright,16.5x8.3x45.9,,"its solid, 2.72 cm3 in the list"
 feeds_N07_scorer_b_lever_right,Sb7be28f,1,1,N07,C45 bright,17.6x8.3x45.9,,"its solid, 2.84 cm3 in the list"
 own_N07_Y3_bar_back,S21d8fb9,1,1,N07,EN AW-6060-T66,178.0x14.6x32.9,,"its solid, 12.89 cm3 in the list"
@@ -1865,7 +1874,7 @@ N09_019,,1,1,N09,CW004A half hard,4x4x1,thinner than 3 mm,boxes and holes of its
 N09_023,S2a81e0f,1,1,N09,"borosilicate, ground edge",30x30x24,,boxes and holes of its tables
 N09_024,S2a81e0f,1,1,N09,"borosilicate, ground edge",30x30x24,,boxes and holes of its tables
 N09_035,Sa4a6e14,1,1,N09,EN AW-6082-T6,18x25x245,,boxes and holes of its tables
-N09_036,S64fcc18,1,1,N09,S275JR,344x25x15,,boxes and holes of its tables
+N09_036,S0fddf67,1,1,N09,S275JR,344x25x15,,boxes and holes of its tables
 N09_038,,1,1,N09,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N09_039,Sa634607,1,1,N09,EN AW-6082-T6,12x48x116,,boxes and holes of its tables
 N09_040,Sa634607,1,1,N09,EN AW-6082-T6,12x48x116,,boxes and holes of its tables
@@ -1895,6 +1904,11 @@ feeds_N09_F4_coil_frame,S35df2e4,1,1,N09,EN 1.4301 stainless,132.0x83.0x24.4,,"i
 feeds_N09_F4_plate,,1,1,N09,EN 1.4301 stainless,108.0x88.0x1.6,thinner than 3 mm,"its solid, 14.87 cm3 in the list"
 feeds_N09_F4_washer_frame,,1,1,N09,S275JR,108.0x88.0x1.5,thinner than 3 mm,"its solid, 6.58 cm3 in the list"
 feeds_N09_F4_well,S41d94f4,1,1,N09,EN 1.4301 stainless,80.0x80.0x26.0,,"its solid, 6.45 cm3 in the list"
+feeds_N09_canopy_canopy,,1,1,N09,S275JR,336.0x133.0x89.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 112.88 cm3 in the list"
+feeds_N09_canopy_duct,,1,1,N09,S275JR,140.0x121.9x108.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 40.73 cm3 in the list"
+feeds_N09_canopy_duct_end,S78e1d72,1,1,N09,S275JR,138.0x12.0x105.8,,"its solid, 9.54 cm3 in the list"
+feeds_N09_canopy_duct_floor,Sfa716d5,1,1,N09,S275JR,138.0x120.8x45.0,,"its solid, 23.44 cm3 in the list"
+feeds_N09_canopy_pipe,,1,1,N09,"ASA, printed",128.0x110.0x106.0,a sloped face,"its solid, 105.78 cm3 in the list"
 feeds_N09_gate_back_L,,1,1,N09,S275JR,28.0x2.0x120.0,thinner than 3 mm,"its solid, 6.65 cm3 in the list"
 feeds_N09_gate_back_R,,1,1,N09,S275JR,28.0x2.0x120.0,thinner than 3 mm,"its solid, 6.65 cm3 in the list"
 feeds_N09_gate_front_L,,1,1,N09,S275JR,28.0x2.0x245.0,thinner than 3 mm,"its solid, 13.59 cm3 in the list"
@@ -2021,10 +2035,11 @@ units_N11_R4_angle,,1,1,N11,S275JR,60.7x50.4x33.5,a sloped face,"its solid, 18.5
 units_N11_R4_end_washer,,1,1,N11,S275JR,12.0x12.0x1.6,thinner than 3 mm,"its solid, 0.16 cm3 in the list"
 units_N11_R4_hexagon,,1,1,N11,hexagon key 2.5 mm,2.9x2.5x26.9,thinner than 3 mm,"its solid, 0.15 cm3 in the list"
 units_N11_R4_home_flag,S40ed806,1,1,N11,EN AW-6082-T6,16.0x24.0x5.8,,"its solid, 1.16 cm3 in the list"
-units_N11_R4_nose,Se24806a,1,1,N11,S275JR,20.0x20.0x44.8,,"its solid, 11.8 cm3 in the list"
+units_N11_R4_nose,S3c7c6ba,1,1,N11,S275JR,20.0x20.0x44.8,,"its solid, 11.73 cm3 in the list"
 units_N11_R4_sleeve_1,Sda5903c,1,1,N11,steel tube,9.4x9.4x24.0,,"its solid, 0.45 cm3 in the list"
 units_N11_R4_sleeve_2,Seee62cc,1,1,N11,C45 bright,11.0x11.0x25.0,,"its solid, 1.11 cm3 in the list"
 units_N11_R4_spindle,Sb575e23,1,1,N11,C45 bright,9.6x9.6x81.8,,"its solid, 3.91 cm3 in the list"
+units_N11_R4_vacuum_sleeve,S77506d4,1,1,N11,POM-C natural,22.0x22.0x15.0,,"its solid, 6.07 cm3 in the list"
 H162,,1,1,N12,"PETG, printed",,no drawing with a shape,
 H164,,1,1,N12,"PETG, printed",,no drawing with a shape,
 N12_001,S34b2545,1,1,N12,"C45 ground, h6",56x14x14,,boxes and holes of its tables
@@ -2286,7 +2301,7 @@ H177,,1,1,N17,"PETG, printed",,no drawing with a shape,
 H180,,1,1,N17,"PETG, printed",,no drawing with a shape,
 N17_001,,1,1,N17,EN AW-6082-T6,850x250x5,longer than 492 mm,boxes and holes of its tables
 N17_009,,1,1,N17,POM-C natural,240x200x160,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
-N17_014,Se9e40e8,1,1,N17,EN AW-6082-T6,200x156x8,,boxes and holes of its tables
+N17_014,S501f1a8,1,1,N17,EN AW-6082-T6,200x156x8,,boxes and holes of its tables
 N17_015,S424e4f3,1,1,N17,S275JR,28x40x13,,boxes and holes of its tables
 N17_016,S57655cf,1,1,N17,S275JR,12x40x13,,boxes and holes of its tables
 N17_021,,1,1,N17,"polycarbonate, clear",850x5x370,longer than 492 mm,boxes and holes of its tables
@@ -2347,6 +2362,8 @@ feeds_N17_Z3_drum,,1,1,N17,EN AW-6082-T6,16.0x12.5x16.0,a sloped face,"its solid
 feeds_N17_Z3_lug,,1,1,N17,EN AW-6082-T6,2.5x9.6x16.0,thinner than 3 mm,"its solid, 0.35 cm3 in the list"
 feeds_N17_Z3_roller,,1,1,N17,POM-C natural,8.0x12.0x8.0,shorter than 16 mm,"its solid, 0.44 cm3 in the list"
 feeds_N17_Z3_tape_strip,,1,1,N17,S275JR,1.5x10.0x16.0,thinner than 3 mm,"its solid, 0.22 cm3 in the list"
+feeds_N17_air_air_bar_1,S59c3877,1,1,N17,EN AW-6082-T6,16.0x120.0x10.0,,"its solid, 16.48 cm3 in the list"
+feeds_N17_air_air_bar_2,S59c3877,1,1,N17,EN AW-6082-T6,16.0x120.0x10.0,,"its solid, 16.48 cm3 in the list"
 feeds_N17_cup_pad,S19964cf,4,4,N17,"EPDM sponge, closed cells",60.0x60.0x10.0,,"its solid, 8.64 cm3 in the list"
 feeds_N17_inner_guide_0_channel,S4c0d6fd,1,1,N17,EN AW-5754-H22,30.0x9.0x370.0,,"its solid, 24.77 cm3 in the list"
 feeds_N17_inner_guide_1_channel,S1fadf91,1,1,N17,EN AW-5754-H22,30.0x9.0x370.0,,"its solid, 24.9 cm3 in the list"
@@ -2360,8 +2377,6 @@ feeds_N17_scale_puck_1,S93daccd,1,1,N17,EN AW-6082-T6,34.0x34.0x12.0,,"its solid
 feeds_N17_scale_puck_2,S93daccd,1,1,N17,EN AW-6082-T6,34.0x34.0x12.0,,"its solid, 9.57 cm3 in the list"
 feeds_N17_scale_puck_3,S93daccd,1,1,N17,EN AW-6082-T6,34.0x34.0x12.0,,"its solid, 9.57 cm3 in the list"
 feeds_N17_scale_puck_4,S93daccd,1,1,N17,EN AW-6082-T6,34.0x34.0x12.0,,"its solid, 9.57 cm3 in the list"
-feeds_belt_clamp_flat_plate,See2a507,14,14,N17,S275JR,25.0x22.0x4.0,,"its solid, 2.13 cm3 in the list"
-feeds_belt_clamp_toothed_plate,Se85a6fd,14,14,N17,EN AW-6082-T6,25.0x22.0x6.0,,"its solid, 2.97 cm3 in the list"
 own_N17_Z4_anchor_L,S0a8574e,1,1,N17,EN AW-6060-T66,18.0x14.0x18.0,,"its solid, 3.11 cm3 in the list"
 own_N17_Z4_anchor_R,S0a8574e,1,1,N17,EN AW-6060-T66,18.0x14.0x18.0,,"its solid, 3.11 cm3 in the list"
 own_N17_Z4_belt_end_L,Sc900039,1,1,N17,S235 bright flat,20.0x11.4x12.0,,"its solid, 2.13 cm3 in the list"
@@ -2375,177 +2390,6 @@ own_N17_Z4_pin_R,Sbc99576,1,1,N17,"C45 ground, h6",8.0x8.0x44.0,,"its solid, 2.1
 own_N17_Z4_saddle_L,S0170a37,1,1,N17,"PETG, printed",28.0x18.2x29.5,,"its solid, 6.21 cm3 in the list"
 own_N17_Z4_saddle_R,Safeec00,1,1,N17,"PETG, printed",28.0x18.2x29.5,,"its solid, 6.21 cm3 in the list"
 own_N17_Z4_spacer,Sff78650,1,1,N17,EN AW-6060-T66,36.0x90.0x13.0,,"its solid, 40.13 cm3 in the list"
-H181,,1,1,N18,"PETG, printed",,no drawing with a shape,
-H182,,1,1,N18,"PETG, printed",,no drawing with a shape,
-H183,,1,1,N18,"PETG, printed",,no drawing with a shape,
-H184,,1,1,N18,"PETG, printed",,no drawing with a shape,
-H185,,1,1,N18,"PETG, printed",,no drawing with a shape,
-J442,S9ebcf0a,1,1,N18,EN AW-6082-T6,129x23x133,,"its solid, 79.14 cm3 in the list"
-J443,Sd2a1b14,1,1,N18,EN AW-6082-T6,60x38x68,,"its solid, 53.62 cm3 in the list"
-J444,Se62f4ef,1,1,N18,EN AW-6082-T6,84x38x108,,"its solid, 137.37 cm3 in the list"
-J445,S9ebcf0a,1,1,N18,EN AW-6082-T6,129x23x133,,"its solid, 79.14 cm3 in the list"
-J446,Sd2a1b14,1,1,N18,EN AW-6082-T6,60x38x68,,"its solid, 53.62 cm3 in the list"
-J447,Se62f4ef,1,1,N18,EN AW-6082-T6,84x38x108,,"its solid, 137.37 cm3 in the list"
-J448,S539086e,1,1,N18,EN AW-6082-T6,34x48x40,,"its solid, 37.5 cm3 in the list"
-J449,,1,1,N18,EN AW-6082-T6,1x31x13,thinner than 3 mm,"its solid, 0.36 cm3 in the list"
-J450,Saf1e8af,1,1,N18,EN AW-6082-T6,48x42x48,,"its solid, 30.81 cm3 in the list"
-J451,Sf502b80,1,1,N18,EN AW-6082-T6,30x38x87,,"its solid, 71.76 cm3 in the list"
-J452,Sc1dfef0,1,1,N18,EN AW-6082-T6,34x48x40,,"its solid, 37.5 cm3 in the list"
-J453,,1,1,N18,EN AW-6082-T6,1x31x13,thinner than 3 mm,"its solid, 0.36 cm3 in the list"
-J454,Saf1e8af,1,1,N18,EN AW-6082-T6,48x42x48,,"its solid, 30.81 cm3 in the list"
-J455,S666b173,1,1,N18,EN AW-6082-T6,30x38x87,,"its solid, 71.76 cm3 in the list"
-J456,Sc786427,1,1,N18,EN AW-6082-T6,28x56x38,,"its solid, 22.84 cm3 in the list"
-J457,S8652a1f,1,1,N18,EN AW-6082-T6,49x38x32,,"its solid, 45.67 cm3 in the list"
-J458,S9f5b3ff,1,1,N18,EN AW-6082-T6,38x42x52,,"its solid, 47.24 cm3 in the list"
-J459,S8a15cdf,1,1,N18,EN AW-6082-T6,14x20x16,,"its solid, 4.1 cm3 in the list"
-J460,Sca74090,1,1,N18,EN AW-6082-T6,26x42x38,,"its solid, 25.35 cm3 in the list"
-J461,Sa485cfa,1,1,N18,EN AW-6082-T6,38x32x30,,"its solid, 31.58 cm3 in the list"
-Jigs_J21,,1,1,N18,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-N18_001,,1,1,N18,EN AW-6082-T6,540x620x8,longer than 492 mm,boxes and holes of its tables
-N18_002,,1,1,N18,EN AW-6082-T6,620x1055x8,longer than 492 mm,boxes and holes of its tables
-N18_005,,1,1,N18,EN AW-6082-T6,540x220x16,longer than 492 mm,boxes and holes of its tables
-N18_008,Sa1a5c37,1,1,N18,EN AW-6082-T6,12x120x58,,boxes and holes of its tables
-N18_009,Sa1a5c37,1,1,N18,EN AW-6082-T6,12x120x58,,boxes and holes of its tables
-N18_010,S08ffa82,1,1,N18,EN AW-6082-T6,16x220x40,,boxes and holes of its tables
-N18_011,S9e2642d,1,1,N18,EN AW-6082-T6,16x220x40,,boxes and holes of its tables
-N18_012,S4d16047,1,1,N18,EN AW-6082-T6,82x210x8,,boxes and holes of its tables
-N18_013,Sc3e07c3,1,1,N18,EN AW-6082-T6,82x210x8,,boxes and holes of its tables
-N18_016,Sdc565fb,1,1,N18,S275JR,6x200x85,,boxes and holes of its tables
-N18_017,Sfa26f84,1,1,N18,S275JR,6x200x85,,boxes and holes of its tables
-N18_018,S3498318,1,1,N18,S275JR,3x200x35,,boxes and holes of its tables
-N18_019,S40afbde,1,1,N18,S275JR,3x200x35,,boxes and holes of its tables
-N18_020,S8c3ea68,1,1,N18,EN AW-6082-T6,86x184x28,,boxes and holes of its tables
-N18_021,Sb43ffb9,1,1,N18,EN AW-6082-T6,23x93x28,,boxes and holes of its tables
-N18_022,Sb43ffb9,1,1,N18,EN AW-6082-T6,23x93x28,,boxes and holes of its tables
-N18_023,Sb43ffb9,1,1,N18,EN AW-6082-T6,23x93x28,,boxes and holes of its tables
-N18_024,Sb43ffb9,1,1,N18,EN AW-6082-T6,23x93x28,,boxes and holes of its tables
-N18_025,,1,1,N18,EN AW-6082-T6,480x200x8,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
-N18_032,,1,1,N18,S275JR,20x1055x320,longer than 492 mm,boxes and holes of its tables
-N18_033,,1,1,N18,S275JR,20x1055x320,longer than 492 mm,boxes and holes of its tables
-N18_034,,1,1,N18,EN AW-6082-T6,580x20x76,longer than 492 mm,boxes and holes of its tables
-N18_035,,1,1,N18,S275JR,620x245x8,longer than 492 mm,boxes and holes of its tables
-N18_036,,1,1,N18,EN AW-6082-T6,580x20x76,longer than 492 mm,boxes and holes of its tables
-N18_041,S8db90d0,1,1,N18,EN AW-6082-T6,132x12x18,,boxes and holes of its tables
-N18_042,S8db90d0,1,1,N18,EN AW-6082-T6,132x12x18,,boxes and holes of its tables
-N18_043,S435284e,1,1,N18,S275JR,17x116x9,,boxes and holes of its tables
-N18_044,S9caaa11,1,1,N18,S275JR,17x116x9,,boxes and holes of its tables
-N18_045,Scc1ddcf,1,1,N18,EN AW-6082-T6,12x145x27,,boxes and holes of its tables
-N18_046,Sea9b1a3,1,1,N18,EN AW-6082-T6,12x145x27,,boxes and holes of its tables
-N18_049,,1,1,N18,EN AW-6082-T6,580x12x244,longer than 492 mm,boxes and holes of its tables
-N18_050,,1,1,N18,EN AW-6082-T6,580x12x244,longer than 492 mm,boxes and holes of its tables
-N18_051,,1,1,N18,S275JR,620x190x8,longer than 492 mm,boxes and holes of its tables
-N18_052,,1,1,N18,S275JR,620x580x8,longer than 492 mm,boxes and holes of its tables
-N18_056,,1,1,N18,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-N18_057,Sf367e43,1,1,N18,EN AW-6082-T6,21.92x35.2x8,,boxes and holes of its tables
-N18_058,Sf367e43,1,1,N18,EN AW-6082-T6,21.92x35.2x8,,boxes and holes of its tables
-N18_059,S79a2e34,1,1,N18,EN AW-6082-T6,29.24x48x80,,boxes and holes of its tables
-N18_060,S79a2e34,1,1,N18,EN AW-6082-T6,29.24x48x80,,boxes and holes of its tables
-N18_061,S79a2e34,1,1,N18,EN AW-6082-T6,29.24x48x80,,boxes and holes of its tables
-N18_062,S79a2e34,1,1,N18,EN AW-6082-T6,29.24x48x80,,boxes and holes of its tables
-N18_063,Sfaaa6d0,1,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
-N18_064,Sfaaa6d0,1,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
-N18_065,Sfaaa6d0,1,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
-N18_066,Sfaaa6d0,1,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
-N18_067,Sfaaa6d0,1,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
-N18_068,Sfaaa6d0,1,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
-N18_069,Sfaaa6d0,1,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
-N18_070,Sfaaa6d0,1,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
-N18_071,S5aad916,1,1,N18,EN AW-6082-T6,80x12x40,,boxes and holes of its tables
-N18_072,S5aad916,1,1,N18,EN AW-6082-T6,80x12x40,,boxes and holes of its tables
-N18_Z4_Cross_wedge-1_centring_ring,Saa6bb43,1,1,N18,EN AW-6082-T6,30x30x3,,"its solid, 0.003 kg in the list"
-N18_Z4_Cross_wedge-1_coupling_housing,,1,1,N18,EN AW-6082-T6,42x42x40,a cone that is no countersink,"its solid, 0.113 kg in the list"
-N18_Z4_Cross_wedge-1_fixed_block,Sef6362e,1,1,N18,EN AW-6082-T6,31x31x20,,"its solid, 0.04 kg in the list"
-N18_Z4_Cross_wedge-1_nut,S781f202,1,1,N18,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
-N18_Z4_Cross_wedge-1_rail,Sffe01f2,1,1,N18,EN AW-6082-T6,12x8x48,,"its solid, 0.012 kg in the list"
-N18_Z4_Cross_wedge1_centring_ring,Saa6bb43,1,1,N18,EN AW-6082-T6,30x30x3,,"its solid, 0.003 kg in the list"
-N18_Z4_Cross_wedge1_coupling_housing,,1,1,N18,EN AW-6082-T6,42x42x40,a cone that is no countersink,"its solid, 0.113 kg in the list"
-N18_Z4_Cross_wedge1_fixed_block,S9d26da9,1,1,N18,EN AW-6082-T6,31x31x20,,"its solid, 0.04 kg in the list"
-N18_Z4_Cross_wedge1_nut,S781f202,1,1,N18,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
-N18_Z4_Cross_wedge1_rail,Sffe01f2,1,1,N18,EN AW-6082-T6,12x8x48,,"its solid, 0.012 kg in the list"
-N18_Z5_Origin_wedge-1_belt_cover,S9baec53,1,1,N18,PETG,79x42x24,,"its solid, 0.016 kg in the list"
-N18_Z5_Origin_wedge-1_fixed_block,S86605f4,1,1,N18,EN AW-6082-T6,31x31x20,,"its solid, 0.041 kg in the list"
-N18_Z5_Origin_wedge-1_motor_plate,Sedcccf8,1,1,N18,EN AW-6082-T6,79x42x8,,"its solid, 0.053 kg in the list"
-N18_Z5_Origin_wedge-1_nut,S1bae113,1,1,N18,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
-N18_Z5_Origin_wedge-1_rail,S63403ed,1,1,N18,EN AW-6082-T6,20x8x72,,"its solid, 0.03 kg in the list"
-N18_Z5_Origin_wedge1_belt_cover,S3ff118f,1,1,N18,PETG,79x42x24,,"its solid, 0.016 kg in the list"
-N18_Z5_Origin_wedge1_fixed_block,S33a629f,1,1,N18,EN AW-6082-T6,31x31x20,,"its solid, 0.041 kg in the list"
-N18_Z5_Origin_wedge1_motor_plate,Sb77a4f2,1,1,N18,EN AW-6082-T6,79x42x8,,"its solid, 0.053 kg in the list"
-N18_Z5_Origin_wedge1_nut,S781f202,1,1,N18,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
-N18_Z5_Origin_wedge1_rail,Sce64854,1,1,N18,EN AW-6082-T6,8x20x61,,"its solid, 0.011 kg in the list"
-feeds_N18_F6_0a_bed,,1,1,N18,EN AW-6082-T6,26.0x736.0x10.0,longer than 492 mm,"its solid, 190.33 cm3 in the list"
-feeds_N18_F6_0a_leg_1,S90b61e5,1,1,N18,EN AW-6082-T6,28.0x30.0x100.3,,"its solid, 83.21 cm3 in the list"
-feeds_N18_F6_0a_leg_2,Sb35ae91,1,1,N18,EN AW-6082-T6,28.0x30.0x95.6,,"its solid, 79.25 cm3 in the list"
-feeds_N18_F6_0a_leg_3,S98c196f,1,1,N18,EN AW-6082-T6,28.0x30.0x90.9,,"its solid, 75.3 cm3 in the list"
-feeds_N18_F6_0a_side_free,,1,1,N18,EN AW-6082-T6,5.0x810.0x49.3,longer than 492 mm,"its solid, 188.18 cm3 in the list"
-feeds_N18_F6_0a_side_motor,,1,1,N18,EN AW-6082-T6,5.0x810.0x49.3,longer than 492 mm,"its solid, 187.05 cm3 in the list"
-feeds_N18_F6_0a_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F6_0a_tail_roller,S24b387a,1,1,N18,POM-C natural,26.0x15.8x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F6_0b_bed,,1,1,N18,EN AW-6082-T6,26.0x736.0x10.0,longer than 492 mm,"its solid, 190.33 cm3 in the list"
-feeds_N18_F6_0b_leg_1,S90b61e5,1,1,N18,EN AW-6082-T6,28.0x30.0x100.3,,"its solid, 83.21 cm3 in the list"
-feeds_N18_F6_0b_leg_2,Sb35ae91,1,1,N18,EN AW-6082-T6,28.0x30.0x95.6,,"its solid, 79.25 cm3 in the list"
-feeds_N18_F6_0b_leg_3,S98c196f,1,1,N18,EN AW-6082-T6,28.0x30.0x90.9,,"its solid, 75.3 cm3 in the list"
-feeds_N18_F6_0b_side_free,,1,1,N18,EN AW-6082-T6,5.0x810.0x49.3,longer than 492 mm,"its solid, 188.18 cm3 in the list"
-feeds_N18_F6_0b_side_motor,,1,1,N18,EN AW-6082-T6,5.0x810.0x49.3,longer than 492 mm,"its solid, 187.05 cm3 in the list"
-feeds_N18_F6_0b_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F6_0b_tail_roller,S24b387a,1,1,N18,POM-C natural,26.0x15.8x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F6_1a_bed,,1,1,N18,EN AW-6082-T6,26.0x505.9x10.0,longer than 492 mm,"its solid, 130.71 cm3 in the list"
-feeds_N18_F6_1a_leg_1,S8a264e2,1,1,N18,EN AW-6082-T6,28.0x30.0x99.7,,"its solid, 82.7 cm3 in the list"
-feeds_N18_F6_1a_leg_2,Sa1a3e5c,1,1,N18,EN AW-6082-T6,28.0x30.0x91.9,,"its solid, 76.15 cm3 in the list"
-feeds_N18_F6_1a_side_free,,1,1,N18,EN AW-6082-T6,5.0x580.0x49.3,longer than 492 mm,"its solid, 134.44 cm3 in the list"
-feeds_N18_F6_1a_side_motor,,1,1,N18,EN AW-6082-T6,5.0x580.0x49.3,longer than 492 mm,"its solid, 133.32 cm3 in the list"
-feeds_N18_F6_1a_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F6_1a_tail_roller,S52159b5,1,1,N18,POM-C natural,26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F6_1b_bed,,1,1,N18,EN AW-6082-T6,26.0x505.9x10.0,longer than 492 mm,"its solid, 130.71 cm3 in the list"
-feeds_N18_F6_1b_leg_1,S8a264e2,1,1,N18,EN AW-6082-T6,28.0x30.0x99.7,,"its solid, 82.7 cm3 in the list"
-feeds_N18_F6_1b_leg_2,Sa1a3e5c,1,1,N18,EN AW-6082-T6,28.0x30.0x91.9,,"its solid, 76.15 cm3 in the list"
-feeds_N18_F6_1b_side_free,,1,1,N18,EN AW-6082-T6,5.0x580.0x49.3,longer than 492 mm,"its solid, 134.44 cm3 in the list"
-feeds_N18_F6_1b_side_motor,,1,1,N18,EN AW-6082-T6,5.0x580.0x49.3,longer than 492 mm,"its solid, 133.32 cm3 in the list"
-feeds_N18_F6_1b_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F6_1b_tail_roller,S52159b5,1,1,N18,POM-C natural,26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F6_2a_bed,S8872dd4,1,1,N18,EN AW-6082-T6,26.0x170.9x10.0,,"its solid, 43.99 cm3 in the list"
-feeds_N18_F6_2a_leg_1,S6ee639a,1,1,N18,EN AW-6082-T6,28.0x30.0x98.8,,"its solid, 81.93 cm3 in the list"
-feeds_N18_F6_2a_leg_2,S30abb2d,1,1,N18,EN AW-6082-T6,28.0x30.0x92.5,,"its solid, 76.61 cm3 in the list"
-feeds_N18_F6_2a_side_free,S339dc5b,1,1,N18,EN AW-6082-T6,5.0x245.0x49.3,,"its solid, 55.88 cm3 in the list"
-feeds_N18_F6_2a_side_motor,S9ba4f06,1,1,N18,EN AW-6082-T6,5.0x245.0x49.3,,"its solid, 54.75 cm3 in the list"
-feeds_N18_F6_2a_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F6_2a_tail_roller,S52159b5,1,1,N18,POM-C natural,26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F6_2b_bed,S8872dd4,1,1,N18,EN AW-6082-T6,26.0x170.9x10.0,,"its solid, 43.99 cm3 in the list"
-feeds_N18_F6_2b_leg_1,S6ee639a,1,1,N18,EN AW-6082-T6,28.0x30.0x98.8,,"its solid, 81.93 cm3 in the list"
-feeds_N18_F6_2b_leg_2,S30abb2d,1,1,N18,EN AW-6082-T6,28.0x30.0x92.5,,"its solid, 76.61 cm3 in the list"
-feeds_N18_F6_2b_side_free,S6c552d3,1,1,N18,EN AW-6082-T6,5.0x245.0x49.3,,"its solid, 55.88 cm3 in the list"
-feeds_N18_F6_2b_side_motor,Sf750351,1,1,N18,EN AW-6082-T6,5.0x245.0x49.3,,"its solid, 54.75 cm3 in the list"
-feeds_N18_F6_2b_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F6_2b_tail_roller,S52159b5,1,1,N18,POM-C natural,26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F7_a_bed,S80451c7,1,1,N18,EN AW-6082-T6,26.0x145.9x10.0,,"its solid, 37.49 cm3 in the list"
-feeds_N18_F7_a_side_free,S44e932a,1,1,N18,EN AW-6082-T6,5.0x220.0x44.3,,"its solid, 44.85 cm3 in the list"
-feeds_N18_F7_a_side_motor,S074fbe7,1,1,N18,EN AW-6082-T6,5.0x220.0x44.3,,"its solid, 43.75 cm3 in the list"
-feeds_N18_F7_a_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F7_a_tail_roller,S52159b5,1,1,N18,POM-C natural,26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F7_b_bed,S80451c7,1,1,N18,EN AW-6082-T6,26.0x145.9x10.0,,"its solid, 37.49 cm3 in the list"
-feeds_N18_F7_b_side_free,Sc48bc0b,1,1,N18,EN AW-6082-T6,5.0x220.0x44.3,,"its solid, 44.85 cm3 in the list"
-feeds_N18_F7_b_side_motor,Sa68b2cb,1,1,N18,EN AW-6082-T6,5.0x220.0x44.3,,"its solid, 43.75 cm3 in the list"
-feeds_N18_F7_b_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F7_b_tail_roller,S52159b5,1,1,N18,POM-C natural,26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F7_c_bed,S7d0ab74,1,1,N18,EN AW-6082-T6,26.0x82.5x10.0,,"its solid, 20.98 cm3 in the list"
-feeds_N18_F7_c_side_free,S22da633,1,1,N18,EN AW-6082-T6,5.0x156.5x44.3,,"its solid, 31.51 cm3 in the list"
-feeds_N18_F7_c_side_motor,S9a78544,1,1,N18,EN AW-6082-T6,5.0x156.5x44.3,,"its solid, 30.52 cm3 in the list"
-feeds_N18_F7_c_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F7_c_tail_roller,S24b387a,1,1,N18,POM-C natural,26.0x15.8x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_F7_d_bed,S7d0ab74,1,1,N18,EN AW-6082-T6,26.0x82.5x10.0,,"its solid, 20.98 cm3 in the list"
-feeds_N18_F7_d_lift_arm,S1c01071,1,1,N18,EN AW-6082-T6,26.0x103.5x29.0,,"its solid, 26.82 cm3 in the list"
-feeds_N18_F7_d_side_free,S0b11578,1,1,N18,EN AW-6082-T6,5.0x156.5x44.3,,"its solid, 31.51 cm3 in the list"
-feeds_N18_F7_d_side_motor,S127dc36,1,1,N18,EN AW-6082-T6,5.0x156.5x44.3,,"its solid, 30.43 cm3 in the list"
-feeds_N18_F7_d_tail_axle,,1,1,N18,"C45 ground, h6",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
-feeds_N18_F7_d_tail_roller,S24b387a,1,1,N18,POM-C natural,26.0x15.8x15.8,,"its solid, 1.67 cm3 in the list"
-feeds_N18_X1_arm,S93d232b,1,1,N18,EN AW-6082-T6,40.0x14.1x25.5,,"its solid, 14.03 cm3 in the list"
-feeds_N18_X1_bar_front_1,,1,1,N18,EN AW-6082-T6,770.0x25.0x19.0,longer than 492 mm,"its solid, 364.37 cm3 in the list"
-feeds_N18_X1_bar_front_2,,1,1,N18,EN AW-6082-T6,770.0x25.0x19.0,longer than 492 mm,"its solid, 364.37 cm3 in the list"
-feeds_N18_X1_bar_rear_1,,1,1,N18,EN AW-6082-T6,770.0x25.0x19.0,longer than 492 mm,"its solid, 364.37 cm3 in the list"
-feeds_N18_X1_bar_rear_2,,1,1,N18,EN AW-6082-T6,770.0x25.0x19.0,longer than 492 mm,"its solid, 364.37 cm3 in the list"
-feeds_N18_X1_belt_clamp,S0c0bc4a,1,1,N18,EN AW-6082-T6,40.0x6.0x24.5,,"its solid, 4.89 cm3 in the list"
-feeds_N18_X1_idler,Sba21a57,1,1,N18,POM-C natural,23.0x23.0x11.0,,"its solid, 2.24 cm3 in the list"
-feeds_N18_X1_idler_spacer,,1,1,N18,C45 bright,8.0x8.0x6.5,shorter than 16 mm,"its solid, 0.19 cm3 in the list"
-feeds_N18_X1_motor_plate,Sff976ca,1,1,N18,EN AW-6082-T6,60.0x80.0x8.0,,"its solid, 32.09 cm3 in the list"
 H186,,1,1,N19,"PETG, printed",,no drawing with a shape,
 J462,Sc3f3e79,1,1,N19,EN AW-6082-T6,60x48x4,,"its solid, 9.81 cm3 in the list"
 J463,Sc3f3e79,1,1,N19,EN AW-6082-T6,60x48x4,,"its solid, 9.81 cm3 in the list"
@@ -2665,7 +2509,6 @@ H208,S6c9b051,1,1,S-Utility-witness,EN AW-6082-T6,60x64x82,,"its solid, 246.06 c
 H209,,1,1,S-Utility-witness,"PETG, printed",,no drawing with a shape,
 H210,,1,1,S-Utility-witness,EN AW-6082-T6,61x64x82,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 244.92 cm3 in the list"
 H211,,1,1,S-Utility-witness,EN AW-6082-T6,61x64x82,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 244.92 cm3 in the list"
-H212,,1,1,S-Utility-witness,"PETG, printed",,no drawing with a shape,
 J495,Sd89f675,1,1,S-Utility-witness,EN AW-6082-T6,28x68x76,,"its solid, 53.45 cm3 in the list"
 J496,Scd370b0,1,1,S-Utility-witness,EN AW-6082-T6,36x94x60,,"its solid, 60.83 cm3 in the list"
 J497,Sca4b52d,1,1,S-Utility-witness,EN AW-6082-T6,21x74x60,,"its solid, 54.95 cm3 in the list"
@@ -2693,6 +2536,7 @@ S-Utility-witness_034,S24e3934,1,1,S-Utility-witness,EN AW-6082-T6,48x46.92x116,
 S-Utility-witness_035,S24e3934,1,1,S-Utility-witness,EN AW-6082-T6,48x46.92x116,,boxes and holes of its tables
 S-Utility-witness_036,S24e3934,1,1,S-Utility-witness,EN AW-6082-T6,48x46.92x116,,boxes and holes of its tables
 S-Utility-witness_037,S24e3934,1,1,S-Utility-witness,EN AW-6082-T6,48x46.92x116,,boxes and holes of its tables
+feeds_S-Utility-witness_flow_block,S87cb59c,1,1,S-Utility-witness,EN AW-6082-T6,61.0x64.0x20.0,,"its solid, 72.56 cm3 in the list"
 J013,Sae1e809,0,1,A-Regrip-cradle,aluminium,30x92x59,,"its solid, 49.93 cm3 in the list"
 J014,,0,1,A-Regrip-cradle,aluminium,66x86x94,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 90.23 cm3 in the list"
 J015,Sae3a9be,0,1,A-Regrip-cradle,aluminium,103x140x60,,"its solid, 129.9 cm3 in the list"
@@ -2808,7 +2652,6 @@ J179,S50ac8db,0,1,H-Mill-drill,aluminium,20x107x6,,"its solid, 12.62 cm3 in the 
 J180,Sf222d35,0,1,H-Mill-drill,aluminium,55x8x101,,"its solid, 36.5 cm3 in the list"
 J181,,0,1,H-Mill-drill,aluminium,20x2x122,thinner than 3 mm,"its solid, 4.69 cm3 in the list"
 J182,,0,1,H-Mill-drill,aluminium,42x42x38,a sloped face,"its solid, 34.36 cm3 in the list"
-J186,S118e735,0,1,H-Polymer,aluminium,51x82x29,,"its solid, 47.44 cm3 in the list"
 J222,Sfea7231,0,1,H-Turning,aluminium,36x30x42,,"its solid, 24.65 cm3 in the list"
 J223,S9c45bc3,0,1,H-Turning,aluminium,29x36x68,,"its solid, 37.66 cm3 in the list"
 J224,Se3d031a,0,1,H-Turning,aluminium,38x28x32,,"its solid, 22.77 cm3 in the list"
@@ -2856,6 +2699,26 @@ J410,Sb906feb,0,1,N15,aluminium,60x64x36,,"its solid, 58.54 cm3 in the list"
 J411,S06d3ba0,0,1,N15,aluminium,36x20x44,,"its solid, 14.86 cm3 in the list"
 J412,S88bb97f,0,1,N15,aluminium,32x46x41,,"its solid, 18.17 cm3 in the list"
 J413,Se83ebe8,0,1,N15,aluminium,49x46x38,,"its solid, 51.95 cm3 in the list"
+J442,S9ebcf0a,0,1,N18,aluminium,129x23x133,,"its solid, 79.14 cm3 in the list"
+J443,Sd2a1b14,0,1,N18,aluminium,60x38x68,,"its solid, 53.62 cm3 in the list"
+J444,Se62f4ef,0,1,N18,aluminium,84x38x108,,"its solid, 137.37 cm3 in the list"
+J445,S9ebcf0a,0,1,N18,aluminium,129x23x133,,"its solid, 79.14 cm3 in the list"
+J446,Sd2a1b14,0,1,N18,aluminium,60x38x68,,"its solid, 53.62 cm3 in the list"
+J447,Se62f4ef,0,1,N18,aluminium,84x38x108,,"its solid, 137.37 cm3 in the list"
+J448,S539086e,0,1,N18,aluminium,34x48x40,,"its solid, 37.5 cm3 in the list"
+J449,,0,1,N18,aluminium,1x31x13,thinner than 3 mm,"its solid, 0.36 cm3 in the list"
+J450,Saf1e8af,0,1,N18,aluminium,48x42x48,,"its solid, 30.81 cm3 in the list"
+J451,Sf502b80,0,1,N18,aluminium,30x38x87,,"its solid, 71.76 cm3 in the list"
+J452,Sc1dfef0,0,1,N18,aluminium,34x48x40,,"its solid, 37.5 cm3 in the list"
+J453,,0,1,N18,aluminium,1x31x13,thinner than 3 mm,"its solid, 0.36 cm3 in the list"
+J454,Saf1e8af,0,1,N18,aluminium,48x42x48,,"its solid, 30.81 cm3 in the list"
+J455,S666b173,0,1,N18,aluminium,30x38x87,,"its solid, 71.76 cm3 in the list"
+J456,Sc786427,0,1,N18,aluminium,28x56x38,,"its solid, 22.84 cm3 in the list"
+J457,S8652a1f,0,1,N18,aluminium,49x38x32,,"its solid, 45.67 cm3 in the list"
+J458,S9f5b3ff,0,1,N18,aluminium,38x42x52,,"its solid, 47.24 cm3 in the list"
+J459,S8a15cdf,0,1,N18,aluminium,14x20x16,,"its solid, 4.1 cm3 in the list"
+J460,Sca74090,0,1,N18,aluminium,26x42x38,,"its solid, 25.35 cm3 in the list"
+J461,Sa485cfa,0,1,N18,aluminium,38x32x30,,"its solid, 31.58 cm3 in the list"
 J473,S8f849b3,0,1,S-Dry-exchange,aluminium,82x32x6,,"its solid, 9.69 cm3 in the list"
 J474,Secd126c,0,1,S-Dry-exchange,aluminium,124x66x52,,"its solid, 95.86 cm3 in the list"
 J475,,0,1,S-Dry-exchange,aluminium,142x63x97,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 111.58 cm3 in the list"
@@ -3007,6 +2870,15 @@ feeds_E-Conversion_Y1_motor_plate,S3bf4e4f,0,1,E-Conversion,"EN AW-6082, plate 6
 feeds_E-Conversion_Y1_idler_plate,S25bda9a,0,1,E-Conversion,"EN AW-6082, plate 6 mm",74.0x56.0x6.0,,"its solid, 24.28 cm3 in the list"
 feeds_E-Conversion_Y1_idler,Sba21a57,0,1,E-Conversion,"POM, turned",23.0x23.0x11.0,,"its solid, 2.24 cm3 in the list"
 feeds_E-Conversion_Y1_idler_spacer,,0,1,E-Conversion,"steel or brass, turned",8.0x8.0x3.0,shorter than 16 mm,"its solid, 0.09 cm3 in the list"
+feeds_N18_X1_bar_front_1,,0,1,N18,"EN AW-6082, flat bar 25x20, milled to 19",770.0x25.0x19.0,longer than 492 mm,"its solid, 364.37 cm3 in the list"
+feeds_N18_X1_bar_front_2,,0,1,N18,"EN AW-6082, flat bar 25x20, milled to 19",770.0x25.0x19.0,longer than 492 mm,"its solid, 364.37 cm3 in the list"
+feeds_N18_X1_bar_rear_1,,0,1,N18,"EN AW-6082, flat bar 25x20, milled to 19",770.0x25.0x19.0,longer than 492 mm,"its solid, 364.37 cm3 in the list"
+feeds_N18_X1_bar_rear_2,,0,1,N18,"EN AW-6082, flat bar 25x20, milled to 19",770.0x25.0x19.0,longer than 492 mm,"its solid, 364.37 cm3 in the list"
+feeds_N18_X1_motor_plate,Sff976ca,0,1,N18,"EN AW-6082, plate 8 mm",60.0x80.0x8.0,,"its solid, 32.09 cm3 in the list"
+feeds_N18_X1_idler,Sba21a57,0,1,N18,"POM, turned",23.0x23.0x11.0,,"its solid, 2.24 cm3 in the list"
+feeds_N18_X1_idler_spacer,,0,1,N18,"steel or brass, turned",8.0x8.0x6.5,shorter than 16 mm,"its solid, 0.19 cm3 in the list"
+feeds_N18_X1_arm,S93d232b,0,1,N18,EN AW-6082,40.0x14.1x25.5,,"its solid, 14.03 cm3 in the list"
+feeds_N18_X1_belt_clamp,S0c0bc4a,0,1,N18,"EN AW-6082, flat bar 6 mm",40.0x6.0x24.5,,"its solid, 4.89 cm3 in the list"
 feeds_N20_Y2_a_wall,S3b7b8f5,0,1,N20,"EN AW-6082, plate 12 mm",12.0x365.0x82.0,,"its solid, 299.69 cm3 in the list"
 feeds_N20_Y2_a_plate,S516a2ad,0,1,N20,"EN AW-6082, plate 6 mm",78.0x42.0x6.0,,"its solid, 17 cm3 in the list"
 feeds_N20_Y2_a_arm,Sceaf12c,0,1,N20,EN AW-6082,18.0x20.0x37.9,,"its solid, 13.41 cm3 in the list"
@@ -3029,6 +2901,71 @@ feeds_N20_Y2_b_lift_block,Sa76f811,0,1,N20,EN AW-6082,34.0x31.0x10.0,,"its solid
 feeds_N20_Y2_b_motor_plate,S4de021a,0,1,N20,"EN AW-6082, plate 8 mm",8.0x54.0x56.0,,"its solid, 19.38 cm3 in the list"
 feeds_N20_Y2_b_idler,S1b6d1b5,0,1,N20,"POM, turned",11.0x23.0x23.0,,"its solid, 2.24 cm3 in the list"
 feeds_N20_Y2_b_idler_spacer,,0,1,N20,"steel or brass, turned",3.5x8.0x8.0,shorter than 16 mm,"its solid, 0.1 cm3 in the list"
+feeds_N18_F6_0a_bed,,0,1,N18,"EN AW-6082, flat bar",26.0x736.0x10.0,longer than 492 mm,"its solid, 190.33 cm3 in the list"
+feeds_N18_F6_0a_side_free,,0,1,N18,"EN AW-6082, plate 5 mm",5.0x810.0x49.3,longer than 492 mm,"its solid, 188.18 cm3 in the list"
+feeds_N18_F6_0a_side_motor,,0,1,N18,"EN AW-6082, plate 5 mm",5.0x810.0x49.3,longer than 492 mm,"its solid, 187.05 cm3 in the list"
+feeds_N18_F6_0a_leg_1,S90b61e5,0,1,N18,"EN AW-6082, bar",28.0x30.0x100.3,,"its solid, 83.21 cm3 in the list"
+feeds_N18_F6_0a_leg_2,Sb35ae91,0,1,N18,"EN AW-6082, bar",28.0x30.0x95.6,,"its solid, 79.25 cm3 in the list"
+feeds_N18_F6_0a_leg_3,S98c196f,0,1,N18,"EN AW-6082, bar",28.0x30.0x90.9,,"its solid, 75.3 cm3 in the list"
+feeds_N18_F6_0a_tail_roller,S24b387a,0,1,N18,"POM, turned",26.0x15.8x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F6_0a_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F6_0b_bed,,0,1,N18,"EN AW-6082, flat bar",26.0x736.0x10.0,longer than 492 mm,"its solid, 190.33 cm3 in the list"
+feeds_N18_F6_0b_side_motor,,0,1,N18,"EN AW-6082, plate 5 mm",5.0x810.0x49.3,longer than 492 mm,"its solid, 187.05 cm3 in the list"
+feeds_N18_F6_0b_side_free,,0,1,N18,"EN AW-6082, plate 5 mm",5.0x810.0x49.3,longer than 492 mm,"its solid, 188.18 cm3 in the list"
+feeds_N18_F6_0b_leg_1,S90b61e5,0,1,N18,"EN AW-6082, bar",28.0x30.0x100.3,,"its solid, 83.21 cm3 in the list"
+feeds_N18_F6_0b_leg_2,Sb35ae91,0,1,N18,"EN AW-6082, bar",28.0x30.0x95.6,,"its solid, 79.25 cm3 in the list"
+feeds_N18_F6_0b_leg_3,S98c196f,0,1,N18,"EN AW-6082, bar",28.0x30.0x90.9,,"its solid, 75.3 cm3 in the list"
+feeds_N18_F6_0b_tail_roller,S24b387a,0,1,N18,"POM, turned",26.0x15.8x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F6_0b_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F6_1a_bed,,0,1,N18,"EN AW-6082, flat bar",26.0x505.9x10.0,longer than 492 mm,"its solid, 130.71 cm3 in the list"
+feeds_N18_F6_1a_side_free,,0,1,N18,"EN AW-6082, plate 5 mm",5.0x580.0x49.3,longer than 492 mm,"its solid, 134.44 cm3 in the list"
+feeds_N18_F6_1a_side_motor,,0,1,N18,"EN AW-6082, plate 5 mm",5.0x580.0x49.3,longer than 492 mm,"its solid, 133.32 cm3 in the list"
+feeds_N18_F6_1a_leg_1,S8a264e2,0,1,N18,"EN AW-6082, bar",28.0x30.0x99.7,,"its solid, 82.7 cm3 in the list"
+feeds_N18_F6_1a_leg_2,Sa1a3e5c,0,1,N18,"EN AW-6082, bar",28.0x30.0x91.9,,"its solid, 76.15 cm3 in the list"
+feeds_N18_F6_1a_tail_roller,S52159b5,0,1,N18,"POM, turned",26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F6_1a_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F6_1b_bed,,0,1,N18,"EN AW-6082, flat bar",26.0x505.9x10.0,longer than 492 mm,"its solid, 130.71 cm3 in the list"
+feeds_N18_F6_1b_side_motor,,0,1,N18,"EN AW-6082, plate 5 mm",5.0x580.0x49.3,longer than 492 mm,"its solid, 133.32 cm3 in the list"
+feeds_N18_F6_1b_side_free,,0,1,N18,"EN AW-6082, plate 5 mm",5.0x580.0x49.3,longer than 492 mm,"its solid, 134.44 cm3 in the list"
+feeds_N18_F6_1b_leg_1,S8a264e2,0,1,N18,"EN AW-6082, bar",28.0x30.0x99.7,,"its solid, 82.7 cm3 in the list"
+feeds_N18_F6_1b_leg_2,Sa1a3e5c,0,1,N18,"EN AW-6082, bar",28.0x30.0x91.9,,"its solid, 76.15 cm3 in the list"
+feeds_N18_F6_1b_tail_roller,S52159b5,0,1,N18,"POM, turned",26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F6_1b_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F6_2a_bed,S8872dd4,0,1,N18,"EN AW-6082, flat bar",26.0x170.9x10.0,,"its solid, 43.99 cm3 in the list"
+feeds_N18_F6_2a_side_free,S339dc5b,0,1,N18,"EN AW-6082, plate 5 mm",5.0x245.0x49.3,,"its solid, 55.88 cm3 in the list"
+feeds_N18_F6_2a_side_motor,S9ba4f06,0,1,N18,"EN AW-6082, plate 5 mm",5.0x245.0x49.3,,"its solid, 54.75 cm3 in the list"
+feeds_N18_F6_2a_leg_1,S6ee639a,0,1,N18,"EN AW-6082, bar",28.0x30.0x98.8,,"its solid, 81.93 cm3 in the list"
+feeds_N18_F6_2a_leg_2,S30abb2d,0,1,N18,"EN AW-6082, bar",28.0x30.0x92.5,,"its solid, 76.61 cm3 in the list"
+feeds_N18_F6_2a_tail_roller,S52159b5,0,1,N18,"POM, turned",26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F6_2a_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F6_2b_bed,S8872dd4,0,1,N18,"EN AW-6082, flat bar",26.0x170.9x10.0,,"its solid, 43.99 cm3 in the list"
+feeds_N18_F6_2b_side_motor,Sf750351,0,1,N18,"EN AW-6082, plate 5 mm",5.0x245.0x49.3,,"its solid, 54.75 cm3 in the list"
+feeds_N18_F6_2b_side_free,S6c552d3,0,1,N18,"EN AW-6082, plate 5 mm",5.0x245.0x49.3,,"its solid, 55.88 cm3 in the list"
+feeds_N18_F6_2b_leg_1,S6ee639a,0,1,N18,"EN AW-6082, bar",28.0x30.0x98.8,,"its solid, 81.93 cm3 in the list"
+feeds_N18_F6_2b_leg_2,S30abb2d,0,1,N18,"EN AW-6082, bar",28.0x30.0x92.5,,"its solid, 76.61 cm3 in the list"
+feeds_N18_F6_2b_tail_roller,S52159b5,0,1,N18,"POM, turned",26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F6_2b_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F7_a_bed,S80451c7,0,1,N18,"EN AW-6082, flat bar",26.0x145.9x10.0,,"its solid, 37.49 cm3 in the list"
+feeds_N18_F7_a_side_motor,S074fbe7,0,1,N18,"EN AW-6082, plate 5 mm",5.0x220.0x44.3,,"its solid, 43.75 cm3 in the list"
+feeds_N18_F7_a_side_free,S44e932a,0,1,N18,"EN AW-6082, plate 5 mm",5.0x220.0x44.3,,"its solid, 44.85 cm3 in the list"
+feeds_N18_F7_a_tail_roller,S52159b5,0,1,N18,"POM, turned",26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F7_a_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F7_c_bed,S7d0ab74,0,1,N18,"EN AW-6082, flat bar",26.0x82.5x10.0,,"its solid, 20.98 cm3 in the list"
+feeds_N18_F7_c_side_free,S22da633,0,1,N18,"EN AW-6082, plate 5 mm",5.0x156.5x44.3,,"its solid, 31.51 cm3 in the list"
+feeds_N18_F7_c_side_motor,S9a78544,0,1,N18,"EN AW-6082, plate 5 mm",5.0x156.5x44.3,,"its solid, 30.52 cm3 in the list"
+feeds_N18_F7_c_tail_roller,S24b387a,0,1,N18,"POM, turned",26.0x15.8x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F7_c_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F7_b_bed,S80451c7,0,1,N18,"EN AW-6082, flat bar",26.0x145.9x10.0,,"its solid, 37.49 cm3 in the list"
+feeds_N18_F7_b_side_free,Sc48bc0b,0,1,N18,"EN AW-6082, plate 5 mm",5.0x220.0x44.3,,"its solid, 44.85 cm3 in the list"
+feeds_N18_F7_b_side_motor,Sa68b2cb,0,1,N18,"EN AW-6082, plate 5 mm",5.0x220.0x44.3,,"its solid, 43.75 cm3 in the list"
+feeds_N18_F7_b_tail_roller,S52159b5,0,1,N18,"POM, turned",26.0x15.9x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F7_b_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F7_d_bed,S7d0ab74,0,1,N18,"EN AW-6082, flat bar",26.0x82.5x10.0,,"its solid, 20.98 cm3 in the list"
+feeds_N18_F7_d_side_motor,S127dc36,0,1,N18,"EN AW-6082, plate 5 mm",5.0x156.5x44.3,,"its solid, 30.43 cm3 in the list"
+feeds_N18_F7_d_side_free,S0b11578,0,1,N18,"EN AW-6082, plate 5 mm",5.0x156.5x44.3,,"its solid, 31.51 cm3 in the list"
+feeds_N18_F7_d_tail_roller,S24b387a,0,1,N18,"POM, turned",26.0x15.8x15.8,,"its solid, 1.67 cm3 in the list"
+feeds_N18_F7_d_tail_axle,,0,1,N18,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
+feeds_N18_F7_d_lift_arm,S1c01071,0,1,N18,"EN AW-6082, one piece",26.0x103.5x29.0,,"its solid, 26.82 cm3 in the list"
 feeds_N20_X1_a_bed,S3410131,0,1,N20,"EN AW-6082, flat bar",114.0x26.0x10.0,,"its solid, 29.17 cm3 in the list"
 feeds_N20_X1_a_side_free,Sce75adb,0,1,N20,"EN AW-6082, plate 5 mm",188.0x5.0x53.1,,"its solid, 30.57 cm3 in the list"
 feeds_N20_X1_a_side_motor,S0581c10,0,1,N20,"EN AW-6082, plate 5 mm",188.0x5.0x53.1,,"its solid, 30.33 cm3 in the list"
@@ -3044,15 +2981,6 @@ feeds_N20_X1_b_leg_2,Se9feeec,0,1,N20,"EN AW-6082, bar",20.0x28.0x20.0,,"its sol
 feeds_N20_X1_b_tail_roller,Sd5f24d4,0,1,N20,"POM, turned",15.8x26.0x15.9,,"its solid, 1.67 cm3 in the list"
 feeds_N20_X1_b_tail_axle,,0,1,N20,"steel, 6h6 pin, M4 thread at both ends",6.0x28.0x6.0,slimmer than 8 mm,"its solid, 0.6 cm3 in the list"
 feeds_H-Datum-fixture_strap_strap,S67357eb,0,1,H-Datum-fixture,"steel 2 mm, bent",14.0x80.0x77.4,,"its solid, 7.16 cm3 in the list"
-feeds_H-Polymer_F7_cartridge,,0,1,H-Polymer,"PETG, printed",220.0x94.0x220.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 529.86 cm3 in the list"
-feeds_H-Polymer_F7_nipple,Sbbbde89,0,1,H-Polymer,"POM, turned",13.4x16.0x16.0,,"its solid, 1.24 cm3 in the list"
-feeds_H-Polymer_F7_handle,Sa983068,0,1,H-Polymer,"PETG, printed",27.9x16.0x116.0,,"its solid, 22.27 cm3 in the list"
-feeds_H-Polymer_F7_dock,,0,1,H-Polymer,EN AW-6082,342.0x135.0x65.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 193.72 cm3 in the list"
-feeds_H-Polymer_F7_funnel,,0,1,H-Polymer,"PETG, printed",22.9x30.0x24.0,"its layers and holes lost something: 15.48 cm3, its solid 15.10","its solid, 15.1 cm3 in the list"
-feeds_H-Polymer_F7_tube_guide,,0,1,H-Polymer,"PETG, printed",52.0x68.2x49.4,a round face lies at an angle,"its solid, 18.08 cm3 in the list"
-feeds_H-Polymer_F7_hood,,0,1,H-Polymer,"PETG, printed",221.0x202.0x28.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 79.69 cm3 in the list"
-feeds_H-Polymer_head_block,S20ab030,0,1,H-Polymer,EN AW-6082,26.0x24.0x19.5,,"its solid, 10.97 cm3 in the list"
-feeds_H-Polymer_head_cooling_plate,Sf420e86,0,1,H-Polymer,"EN AW-6082, plate 3 mm",3.0x118.0x69.0,,"its solid, 24.34 cm3 in the list"
 feeds_C-Receiver_matrix_plate,S6e5d958,0,1,C-Receiver-adapter,"glass-epoxy G10, 5 mm",96.0x5.0x50.0,,"its solid, 23.08 cm3 in the list"
 feeds_C-Receiver_matrix_angle_1,Sb177637,0,1,C-Receiver-adapter,steel angle 2 mm,16.0x16.0x14.0,,"its solid, 0.85 cm3 in the list"
 feeds_C-Receiver_matrix_angle_2,Sb177637,0,1,C-Receiver-adapter,steel angle 2 mm,16.0x16.0x14.0,,"its solid, 0.85 cm3 in the list"
@@ -3268,6 +3196,26 @@ N15_Y3_guided_cam_drive_motor_plate,Sbfa41bb,0,1,N15,EN AW-6082-T6,108x8x44,,"it
 N15_Y3_guided_cam_drive_pulley_shaft,Se9802b3,0,1,N15,"C45 ground, h6",8x51x8,,"its solid, 0.02 kg in the list"
 N15_Z4_lift_drive_rack,S9d2fa35,0,1,N15,"module 1 rack, C45",12x10x34,,"its solid, 0.03 kg in the list"
 N15_Z4_lift_drive_rail,S54ceb41,0,1,N15,EN AW-6082-T6,8x20x47,,"its solid, 0.019 kg in the list"
+N18_Z4_Cross_wedge-1_centring_ring,Saa6bb43,0,1,N18,EN AW-6082-T6,30x30x3,,"its solid, 0.003 kg in the list"
+N18_Z4_Cross_wedge-1_coupling_housing,,0,1,N18,EN AW-6082-T6,42x42x40,a cone that is no countersink,"its solid, 0.113 kg in the list"
+N18_Z4_Cross_wedge-1_fixed_block,Sef6362e,0,1,N18,EN AW-6082-T6,31x31x20,,"its solid, 0.04 kg in the list"
+N18_Z4_Cross_wedge-1_nut,S781f202,0,1,N18,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
+N18_Z4_Cross_wedge-1_rail,Sffe01f2,0,1,N18,EN AW-6082-T6,12x8x48,,"its solid, 0.012 kg in the list"
+N18_Z4_Cross_wedge1_centring_ring,Saa6bb43,0,1,N18,EN AW-6082-T6,30x30x3,,"its solid, 0.003 kg in the list"
+N18_Z4_Cross_wedge1_coupling_housing,,0,1,N18,EN AW-6082-T6,42x42x40,a cone that is no countersink,"its solid, 0.113 kg in the list"
+N18_Z4_Cross_wedge1_fixed_block,S9d26da9,0,1,N18,EN AW-6082-T6,31x31x20,,"its solid, 0.04 kg in the list"
+N18_Z4_Cross_wedge1_nut,S781f202,0,1,N18,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
+N18_Z4_Cross_wedge1_rail,Sffe01f2,0,1,N18,EN AW-6082-T6,12x8x48,,"its solid, 0.012 kg in the list"
+N18_Z5_Origin_wedge-1_belt_cover,S9baec53,0,1,N18,,79x42x24,,"its solid, 0.016 kg in the list"
+N18_Z5_Origin_wedge-1_fixed_block,S86605f4,0,1,N18,EN AW-6082-T6,31x31x20,,"its solid, 0.041 kg in the list"
+N18_Z5_Origin_wedge-1_motor_plate,Sedcccf8,0,1,N18,EN AW-6082-T6,79x42x8,,"its solid, 0.053 kg in the list"
+N18_Z5_Origin_wedge-1_nut,S1bae113,0,1,N18,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
+N18_Z5_Origin_wedge-1_rail,S63403ed,0,1,N18,EN AW-6082-T6,20x8x72,,"its solid, 0.03 kg in the list"
+N18_Z5_Origin_wedge1_belt_cover,S3ff118f,0,1,N18,,79x42x24,,"its solid, 0.016 kg in the list"
+N18_Z5_Origin_wedge1_fixed_block,S33a629f,0,1,N18,EN AW-6082-T6,31x31x20,,"its solid, 0.041 kg in the list"
+N18_Z5_Origin_wedge1_motor_plate,Sb77a4f2,0,1,N18,EN AW-6082-T6,79x42x8,,"its solid, 0.053 kg in the list"
+N18_Z5_Origin_wedge1_nut,S781f202,0,1,N18,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
+N18_Z5_Origin_wedge1_rail,Sce64854,0,1,N18,EN AW-6082-T6,8x20x61,,"its solid, 0.011 kg in the list"
 S-Dry-exchange_X1_entry_slide_bearing_sleeve,Sb341696,0,1,S-Dry-exchange,EN AW-6082-T6,16x28x28,,"its solid, 0.018 kg in the list"
 S-Dry-exchange_X1_entry_slide_belt_cover,S13a0461,0,1,S-Dry-exchange,,24x104x44,,"its solid, 0.021 kg in the list"
 S-Dry-exchange_X1_entry_slide_motor_plate,S9becf0e,0,1,S-Dry-exchange,EN AW-6082-T6,8x104x44,,"its solid, 0.07 kg in the list"
@@ -3699,6 +3647,56 @@ N15_035,S6ebedcc,0,1,N15,EN AW-6082-T6,175x28x18,,boxes and holes of its tables
 N15_036,S426c4b3,0,1,N15,EN AW-6082-T6,175x28x18,,boxes and holes of its tables
 N15_037,S23adf38,0,1,N15,EN AW-6082-T6,175x28x18,,boxes and holes of its tables
 N15_038,S68e6cf7,0,1,N15,EN AW-6082-T6,175x28x18,,boxes and holes of its tables
+N18_001,,0,1,N18,EN AW-6082-T6,540x620x8,longer than 492 mm,boxes and holes of its tables
+N18_002,,0,1,N18,EN AW-6082-T6,620x1055x8,longer than 492 mm,boxes and holes of its tables
+N18_005,,0,1,N18,EN AW-6082-T6,540x220x16,longer than 492 mm,boxes and holes of its tables
+N18_008,Sa1a5c37,0,1,N18,EN AW-6082-T6,12x120x58,,boxes and holes of its tables
+N18_009,Sa1a5c37,0,1,N18,EN AW-6082-T6,12x120x58,,boxes and holes of its tables
+N18_010,S08ffa82,0,1,N18,EN AW-6082-T6,16x220x40,,boxes and holes of its tables
+N18_011,S9e2642d,0,1,N18,EN AW-6082-T6,16x220x40,,boxes and holes of its tables
+N18_012,S4d16047,0,1,N18,EN AW-6082-T6,82x210x8,,boxes and holes of its tables
+N18_013,Sc3e07c3,0,1,N18,EN AW-6082-T6,82x210x8,,boxes and holes of its tables
+N18_016,Sdc565fb,0,1,N18,S275JR,6x200x85,,boxes and holes of its tables
+N18_017,Sfa26f84,0,1,N18,S275JR,6x200x85,,boxes and holes of its tables
+N18_018,S3498318,0,1,N18,S275JR,3x200x35,,boxes and holes of its tables
+N18_019,S40afbde,0,1,N18,S275JR,3x200x35,,boxes and holes of its tables
+N18_020,S8c3ea68,0,1,N18,EN AW-6082-T6,86x184x28,,boxes and holes of its tables
+N18_021,Sb43ffb9,0,1,N18,EN AW-6082-T6,23x93x28,,boxes and holes of its tables
+N18_022,Sb43ffb9,0,1,N18,EN AW-6082-T6,23x93x28,,boxes and holes of its tables
+N18_023,Sb43ffb9,0,1,N18,EN AW-6082-T6,23x93x28,,boxes and holes of its tables
+N18_024,Sb43ffb9,0,1,N18,EN AW-6082-T6,23x93x28,,boxes and holes of its tables
+N18_025,,0,1,N18,EN AW-6082-T6,480x200x8,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
+N18_032,,0,1,N18,S275JR,20x1055x320,longer than 492 mm,boxes and holes of its tables
+N18_033,,0,1,N18,S275JR,20x1055x320,longer than 492 mm,boxes and holes of its tables
+N18_034,,0,1,N18,EN AW-6082-T6,580x20x76,longer than 492 mm,boxes and holes of its tables
+N18_035,,0,1,N18,S275JR,620x245x8,longer than 492 mm,boxes and holes of its tables
+N18_036,,0,1,N18,EN AW-6082-T6,580x20x76,longer than 492 mm,boxes and holes of its tables
+N18_041,S8db90d0,0,1,N18,EN AW-6082-T6,132x12x18,,boxes and holes of its tables
+N18_042,S8db90d0,0,1,N18,EN AW-6082-T6,132x12x18,,boxes and holes of its tables
+N18_043,S435284e,0,1,N18,S275JR,17x116x9,,boxes and holes of its tables
+N18_044,S9caaa11,0,1,N18,S275JR,17x116x9,,boxes and holes of its tables
+N18_045,Scc1ddcf,0,1,N18,EN AW-6082-T6,12x145x27,,boxes and holes of its tables
+N18_046,Sea9b1a3,0,1,N18,EN AW-6082-T6,12x145x27,,boxes and holes of its tables
+N18_049,,0,1,N18,EN AW-6082-T6,580x12x244,longer than 492 mm,boxes and holes of its tables
+N18_050,,0,1,N18,EN AW-6082-T6,580x12x244,longer than 492 mm,boxes and holes of its tables
+N18_051,,0,1,N18,S275JR,620x190x8,longer than 492 mm,boxes and holes of its tables
+N18_052,,0,1,N18,S275JR,620x580x8,longer than 492 mm,boxes and holes of its tables
+N18_057,Sf367e43,0,1,N18,EN AW-6082-T6,21.92x35.2x8,,boxes and holes of its tables
+N18_058,Sf367e43,0,1,N18,EN AW-6082-T6,21.92x35.2x8,,boxes and holes of its tables
+N18_059,S79a2e34,0,1,N18,EN AW-6082-T6,29.24x48x80,,boxes and holes of its tables
+N18_060,S79a2e34,0,1,N18,EN AW-6082-T6,29.24x48x80,,boxes and holes of its tables
+N18_061,S79a2e34,0,1,N18,EN AW-6082-T6,29.24x48x80,,boxes and holes of its tables
+N18_062,S79a2e34,0,1,N18,EN AW-6082-T6,29.24x48x80,,boxes and holes of its tables
+N18_063,Sfaaa6d0,0,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
+N18_064,Sfaaa6d0,0,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
+N18_065,Sfaaa6d0,0,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
+N18_066,Sfaaa6d0,0,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
+N18_067,Sfaaa6d0,0,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
+N18_068,Sfaaa6d0,0,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
+N18_069,Sfaaa6d0,0,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
+N18_070,Sfaaa6d0,0,1,N18,EN AW-6082-T6,23x31.62x80,,boxes and holes of its tables
+N18_071,S5aad916,0,1,N18,EN AW-6082-T6,80x12x40,,boxes and holes of its tables
+N18_072,S5aad916,0,1,N18,EN AW-6082-T6,80x12x40,,boxes and holes of its tables
 N20_001,,0,1,N20,EN AW-6082-T6,10x15x12,shorter than 16 mm,boxes and holes of its tables
 N20_002,,0,1,N20,EN AW-6082-T6,10x15x12,shorter than 16 mm,boxes and holes of its tables
 N20_003,,0,1,N20,EN AW-6082-T6,420x52x55,"welded, its pieces are pulled by the seams",boxes and holes of its tables
@@ -4593,7 +4591,8 @@ Gauge: Control box lid,Se51170d,1,1,cell Gauge,EN AW-5754-H22,141x319x15.5,,"box
 Linear: Base,S4e6e97a,1,1,cell Linear,S275JR,370x60x8,,"boxes, rods and holes of its cell"
 Linear: Way left,See55539,1,1,cell Linear,S275JR,284x7.5x10,,"boxes, rods and holes of its cell"
 Linear: Way right,S39d08ec,1,1,cell Linear,S275JR,284x7.5x10,,"boxes, rods and holes of its cell"
-Linear: Motor block,S1de6dab,1,1,cell Linear,EN AW-6082-T6,45x60x36.5,,"boxes, rods and holes of its cell"
+Linear: Motor block,S73fb677,1,1,cell Linear,EN AW-6082-T6,45x60x36.5,,"boxes, rods and holes of its cell"
+Linear: Motor flange,Saa504a6,1,1,cell Linear,EN AW-6082-T6,10x60x43.5,,"boxes, rods and holes of its cell"
 Linear: Screw,S4ba5aab,1,1,cell Linear,"Cf53 induction hardened, ground h6",322x10x10,,"boxes, rods and holes of its cell"
 Linear: Bearing lid,,1,1,cell Linear,EN AW-6082-T6,2x27.6x28,thinner than 3 mm,"boxes, rods and holes of its cell"
 Linear: Shim,,1,1,cell Linear,EN AW-6082-T6,1x16x16,thinner than 3 mm,"boxes, rods and holes of its cell"

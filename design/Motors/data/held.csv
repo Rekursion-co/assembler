@@ -2,9 +2,9 @@ part,by,how
 Cut deck,shelf,"5 M6 into the shelf panel, Frame/light.csv"
 Strip coil,Coil hub,"pushed on the hub, between two discs"
 Coil hub,Coil pin,"turns on the pin, its bore of 18 leaves 1 mm of play all round"
-Coil pin,Coil cheek,"lies in the bore, Ø16 H7/h9"
+Coil pin,Coil cheek,"lies in the bore, Ø16 H7/h6"
 Coil pin screw,Coil cheek,"thread M4, presses on a flat of the pin"
-Coil pin,Coil cheek 2,"lies in the bore, Ø16 H7/h9"
+Coil pin,Coil cheek 2,"lies in the bore, Ø16 H7/h6"
 Disc pin,Coil hub,pressed in
 Disc pin 2,Coil hub,pressed in
 Disc pin 3,Coil hub,pressed in

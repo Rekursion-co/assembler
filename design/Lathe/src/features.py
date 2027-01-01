@@ -369,7 +369,7 @@ def everything():
     for p in out:
         p['now'] = first.pop(p['name'], 0)
     if first:
-        raise ValueError(f'parts of the first line that no source knows: {list(first)[:5]}')
+        raise ValueError(f'parts of the first line that no source knows: {list(first)[:5]}. Old lists? Run src/firstline.py first')
     return out
 
 

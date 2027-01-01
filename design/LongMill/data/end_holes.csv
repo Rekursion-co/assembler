@@ -38,6 +38,8 @@ Outlines/N16_Y3_Y_linear_motor_R_rail_h_yn.nc,32.0,8.0,0,"HC:1.75:0:4/4,17/4 H3.
 Outlines/N19_Z3_Cascade_1_0_rail_h_zn.nc,20.0,8.0,0,"HC:1.75:0:4/4,15/4 H3.3:8.89:0:4/4,15/4 HT4:7.4:0.45:4/4,15/4"
 Outlines/feeds_N08_F6_grooved_plate_h_xn.nc,160.0,14.5,0,"HC:1.75:0:148/6,156/6 H3.3:12.99:0:148/6,156/6 HT4:11.5:0.45:148/6,156/6"
 Outlines/feeds_N08_F6_grooved_plate_h_xp.nc,160.0,14.5,0,"HC:1.75:0:148/8.5,156/8.5 H3.3:12.99:0:148/8.5,156/8.5 HT4:11.5:0.45:148/8.5,156/8.5"
+Outlines/feeds_N09_canopy_duct_end_h_xn.nc,105.8,12.0,1,"HC:1.7:0:17.9/7,87.9/7"
+Outlines/feeds_N09_canopy_duct_floor_h_xn.nc,120.8,45.0,0,"HC:1.7:0:19.9/39,59.9/7,104.9/7"
 Outlines/feeds_N17_X1_post_front_1_h_zn.nc,30.0,10.0,0,"HC:2.2:0:8/5,22/5 H4.2:18.26:0:8/5,22/5 HT6:16.5:0.5:8/5,22/5"
 Outlines/feeds_N17_X1_post_front_1_h_zp.nc,30.0,10.0,0,"HC:2.2:0:8/5,22/5 H4.2:18.26:0:8/5,22/5 HT6:16.5:0.5:8/5,22/5"
 Outlines/feeds_N17_X1_post_front_2_h_zn.nc,30.0,10.0,0,"HC:2.2:0:8/5,22/5 H4.2:18.26:0:8/5,22/5 HT6:16.5:0.5:8/5,22/5"
