@@ -12,7 +12,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import csv, glob, itertools, json, math, os, pickle, re, shutil, tempfile, time, collections as C
 import numpy as np, shapely, shapely.geometry as G, shapely.ops as SO
-import bodies, drawsolid as D, fastmoves, programs as P
+import bodies, drawsolid as D, fastmoves, programs as P, turnedends
 
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'Outlines'
@@ -931,6 +931,7 @@ def jobs():
             len(b) > 1
             and (m, r['no']) not in W
             and 'piece of' not in r['name']
+            and turnedends.stepped(b) is None  # turned from round bar
             and r['grade'][:2] in ('EN', 'al', 'S2', 'C4', 'PO')
         ):
             J.append(

@@ -51,6 +51,7 @@ def grade(p):
 
 from devices import classify, CLASS
 import bodies, corners, finish, slidein
+import turnedends
 
 SRC = json.loads((pathlib.Path(__file__).resolve().parents[1] / 'data/source.json').read_text())
 CARRIED = {(x_['machine'], x_['part']): float(x_['kg']) for x_ in csv.DictReader(open(HERE / 'inputs/carried.csv', encoding='utf-8'))}  # fmt: skip
@@ -246,7 +247,11 @@ def sheet(pdf, m, no, item, qty):
         elif h['kind'] == 'bearing bore':
             t = f"bore {h['d']} N7 x {h['depth']:.3g} for bearing"
         elif h['kind'] == 'spigot':
-            t = f"SPIGOT dia {h['d']:.4g} p6 x {h['depth']:.3g} long, turned on this end"
+            code, glue, rod = h['end']
+            t = f"SPIGOT dia {h['d']:.4g} {code} x {h['depth']:.3g} long, " + (
+                'the rod as it comes' if rod else 'turned on this end'
+            )
+            t += ', held by retaining compound' if glue else ', pressed in dry' if code == 'p6' else ', for a ball bearing'
         elif h['kind'] == 'stud':
             t = f"M{h['M']} stud x {h['depth']:.3g}"
         else:
@@ -508,6 +513,11 @@ def make(args, r=None, d=None):
     for p in P.values():
         p.holes = [h for h in p.holes if h['key'] not in gone]
         p.spigots = [h for h in p.spigots if h['key'] not in gone]
+    for j in r['joints']:  # which fit an end gets, and what holds it
+        q = j['joint']
+        for h in (h for i in (j['a'], j['b']) for h in P[i].spigots if h['key'] == j['key']):
+            pin, host = P[q['pin']], P[q['host']]
+            h['end'] = turnedends.rule(q['type'], grade(host) if host.mat != 'bought' else '', h['d'], pin.size, grade(pin))
     load = collections.Counter()
     for j in r['joints']:
         load[j['a']] = max(load[j['a']], j['load'])

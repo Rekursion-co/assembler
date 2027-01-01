@@ -14,6 +14,9 @@ from collections import Counter, defaultdict
 
 DESIGN = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(DESIGN / 'src'))
+import fits  # noqa: E402
+import turnedends  # noqa: E402
+
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 SPAN = r'from (-?[\d.]+) to (-?[\d.]+)'
 STEP = re.compile(r'[Ll]ine (\d+)(?: to 0\.5 mm over)?: (.+?) ' + SPAN)
@@ -94,6 +97,8 @@ def drawn():
                 pass
             elif t.startswith(('Then at the mill', 'Drill for the pins', 'Degrease the core', 'Between centres')):
                 p['other'].append(re.split(r': line|, in one go|\.|,', t)[0].lower())
+            elif t.startswith('Last, mill half of the disc off'):
+                p['other'].append('then at the mill')
             elif m := re.match(r'Turn the core to Ø([\d.]+), rough, ' + SPAN, t):
                 p['outer'].append(line(f'Ø{m[1]}', float(m[2]), float(m[3])))
             elif m := STEP.search(t):
@@ -128,12 +133,15 @@ def of_machines():
     out, done = [], {p['name'] for p in drawn()}
     with open(DESIGN / 'data/source.json', encoding='utf-8') as f:
         where = {m: {q['id']: q for q in v['parts']} for m, v in json.load(f).items()}
-    H = {}
+    H, turned = {}, {(m, no) for (m, no, _), e in turnedends.table().items() if not e[2]}
     for r in rows('Parts/cut_list.csv'):
         names = [
             n for n in r['for'].split('; ') if n not in done and ' ' in n
         ]  # a roller of a feed without steps at the lathe is no part of a machine list
-        if 'round' not in r['form'] and 'tube' not in r['form'] or not names:
+        block = 'round' not in r['form'] and 'tube' not in r['form']
+        if block:  # milled from a block, and only its end is turned
+            names = [n for n in names if tuple(n.rsplit(' ', 1)) in turned]
+        if not names:
             continue
         n = int(r['pieces']) - sum(1 for w in r['for'].split('; ') if w not in names)
         share = Counter()
@@ -151,12 +159,25 @@ def of_machines():
             if k is None:
                 raise ValueError(f'{name} is no round part: {q["size"]}')
             p = dict(name=name, source='machine', material=q['grade'], metal=metal(q['grade']), pieces=share[name], other=[], first='', inner=[], form=r['form'], page=f'Machines/{m}/drawings.pdf')  # fmt: skip
-            d = v[(k + 1) % 3]
-            stock = abs(float(r['thickness_or_diameter_mm']) - d) < NEAR
-            p |= dict(long=v[k], bar=float(r['thickness_or_diameter_mm']), outer=[dict(a=0.0, b=v[k], d=d, fit=dict(fit='h6', low=None, high=None) if stock and 'h6' in q['grade'] else None, thread='', what=f'Ø{d:g}', note='', stock=stock)])  # fmt: skip
-            # the holes are written in places of the factory: they belong to one of the equal bodies
-            body = next((w for w in (where[m].get(i) for i in re.split(r'[ ;,]+', q['ids'])) if w and all(abs(a - b) < NEAR for a, b in zip(w['size'], v)) and w['id'] in {h['part'] for h in holes}), None)  # fmt: skip
-            drill(p, k, [h for h in holes if body and h['part'] == body['id']], body, max(len(holes), int(q['holes'])))
+            d, bar = v[(k + 1) % 3], float(r['thickness_or_diameter_mm'])
+            ids = re.split(r'[ ;,]+', q['ids'])
+            # the holes are written in places of the factory: they belong to one of the equal bodies, or to all bodies of a part that is turned in steps
+            row = turnedends.rows_of_steps().get((m, no), (k, []))[1]
+            stands = [h for h in holes if h['kind'] in ('spigot', 'stud')]  # the size of the part has its turned ends in it, the size of its body has not
+            body = next((w for w in (where[m].get(i) for i in ids) if w and w['id'] in {h['part'] for h in holes} and all(abs(a - b) < NEAR or stands and i == k for i, (a, b) in enumerate(zip(w['size'], v)))), None)  # fmt: skip
+            if row:
+                a, b = min(w['centre'][k] - w['size'][k] / 2 for w in row), max(w['centre'][k] + w['size'][k] / 2 for w in row)
+                body = dict(centre=[(a + b) / 2 if i == k else c for i, c in enumerate(row[0]['centre'])], size=[b - a] * 3)
+            long = body['size'][k] if body else v[k]
+            step = lambda a, b, d: dict(a=round(a, 3), b=round(b, 3), d=d, fit=dict(fit='h6', low=None, high=None) if abs(bar - d) < NEAR and 'h6' in q['grade'] else None, thread='', what=f'Ø{d:g}', note='', stock=abs(bar - d) < NEAR)  # fmt: skip
+            low = body['centre'][k] - long / 2 if row else 0.0
+            outer = [step(w['centre'][k] - w['size'][k] / 2 - low, w['centre'][k] + w['size'][k] / 2 - low, w['size'][(k + 1) % 3]) for w in row] or [step(0.0, long, d)]
+            p |= dict(long=long, bar=bar, outer=sorted(outer, key=lambda w: w['a']))
+            mine = [dict(h, end=turnedends.table().get((m, no, h['joint']))) for h in holes if body and (row or h['part'] == body['id'])]
+            drill(p, k, mine, body, max(len(holes), int(q['holes'])))
+            if block:
+                p |= dict(form='block', long=v[k], outer=[step(0.0, v[k], d)])
+                p['other'].append('milled from a block, with flats beside the middle: only its end is turned')
             out.append(p)
     return out
 
@@ -180,7 +201,10 @@ def drill(p, k, holes, body, many):
         M = f"M{h['M']}" if h['M'] not in ('', '0') else ''
         step = lambda a, b, d, **q: dict(a=round(min(a, b), 3), b=round(max(a, b), 3), d=d, fit=None, thread='', what=f'Ø{d:g}', note='') | q  # fmt: skip
         if h['kind'] in ('spigot', 'stud'):
-            q = step(z, z + way * deep, d, thread=M, long=deep, what=f'{M} outside' if M else f'Ø{d:g}')
+            code, _, rod, _ = h.get('end') or ('', 0, False, 0)
+            up, down = (x / 1000 for x in fits.limits(d, code)) if code else (None, None)
+            fit = code and dict(fit=code, low=None if rod else down, high=None if rod else up) or None
+            q = step(z, z + way * deep, d, thread=M, long=deep, what=f'{M} outside' if M else f'Ø{d:g}', fit=fit, stock=rod)
             p['outer'].append(q)
             more.append(q)
             continue
@@ -323,10 +347,10 @@ def tidy(p):
 
 def first_line():
     """Which parts the first line needs, and how many."""
-    n = Counter()
+    n, steps = Counter(), {r['part'] for r in rows('Parts/lathe.csv')}
     for r in rows('FirstLine/Making/parts.csv'):
-        if r['turned']:
-            n[r['part']] += int(r['pieces'])
+        if r['turned']:  # the sheets of the machines have steps for a lathe under this name, the cut list writes the others with a space
+            n[r['part'] if r['part'] in steps else re.sub(r'_(\d+\w?)$', r' \1', r['part'])] += int(r['pieces'])
     done = set(n)
     for r in rows('FirstLine/Making/cut_list.csv'):
         if 'round' not in r['form'] and 'tube' not in r['form']:

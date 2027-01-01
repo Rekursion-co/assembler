@@ -461,7 +461,7 @@ def before(P, B, T, G, R, info, held=()):
             put('First fans', f'Motor cell makes the {say(sum(fans.values()))} fans of the cells cabinet and of its own cabinet before all other motors. Until they run, the cell works one hour at a time at most and then cools down with its power off: in a room of 22 °C the cells cabinet would reach 39 °C, where the program stops, after about 70 minutes, by calculation. The program sees this cabinet only when the gauge cell is wired. Until then hang a thermometer in it and press "I looked" each day', 'assembler', 1, max(2, motor_hours(fans)[0]), [c + ' proof', 'Printed motor parts'], days=motor_play((tuple(sorted(fans.items())),), h['motor_h'])[0][0] + 1, proof='a thermometer in each of the two cabinets stays below 38 °C for a day', book='Motors/inputs/cabinet_air.csv')  # fmt: skip
         prev['cell'] = c + ' build'
     out_ = sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')
-    out_ += sum(k.rsplit('_', 1)[0] in P.work for k in cutlist.thin_ends())  # one piece each
+    out_ += sum(int(r['pieces']) for r in table('FirstLine/Making/parts.csv') if r['part'] in cutlist.thin_ends())
     put('Turned parts', f'Turn the {out_} parts of the line that the lathe cell cannot make, on the bench lathe', 'machinist', 1, out_ * h['turn_min'] / 60, [last_part], lambda r: r['group'] == 'material', proof='every fit measured as drawn', book='Lathe/data/turned.csv')  # fmt: skip
     count = C.Counter(B.motors) + sum(of_cell.values(), C.Counter()) - fans
     # the mill cell and the lathe cell run only after the first motors are needed, so the workshop makes these parts

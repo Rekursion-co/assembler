@@ -164,7 +164,7 @@ def proud(item):
     hi = [0.0, 0.0, 0.0]
     lo = [0.0, 0.0, 0.0]
     for n, face, x, y, z, t in item['rows']:
-        q = re.match(r'(?:SPIGOT dia [\d.]+ p6|M[\d.]+ stud) x ([\d.]+)', t)
+        q = re.match(r'(?:SPIGOT dia [\d.]+ \w\d|M[\d.]+ stud) x ([\d.]+)', t)
         if (
             q
             and abs((x, y, z)['XYZ'.index(face[0])] - (item['size']['XYZ'.index(face[0])] if face[1] == '+' else 0))

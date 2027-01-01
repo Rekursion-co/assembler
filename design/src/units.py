@@ -796,7 +796,7 @@ def nutrunners():  # A-Service-holder/R7: thin spindles in the jaws, both motors
             it,
             jaw,
             'Geared motor on the head, belt to the spindle in the jaw. The jaw moves by 1 mm across the belt, which the belt does not feel.',
-            [],
+            ['floating bit' + jaw[3:], 'M4 captive head' + jaw[3:]],
             [sp],
         )
         d = span(T, 20, 20)
@@ -818,11 +818,20 @@ def nutrunners():  # A-Service-holder/R7: thin spindles in the jaws, both motors
         sh = fuse(f.cy(6, 0, 0, 714, 786), f.cy(8, 0, 0, 706, 714.2))
         m.add(
             'spindle',
-            cut(sh, f.cy(4.1, 0, 0, 705, 712)),
+            cut(sh, f.cy(3.5, 0, 0, 705, 726)),
             'steel, 6h6',
-            'Socket below for the 4 mm bit, held by one drop of adhesive and a flat.',
+            'Bore 3.5 below, 20 deep, for a 3 mm hexagon key cut to 29 mm, glued in with retaining compound: it stands out 9 mm.',
             group=sp,
         )
+        m.add(
+            'hexagon',
+            f.poly([pol(3 / math.sqrt(3), 60 * i) for i in range(6)], 697, 726),
+            'hexagon key 3 mm',
+            'Straight end of a key, ground flat to 29 mm, glued in with retaining compound. It reaches 2 mm into the screw that waits in the jaw.',
+            group=sp,
+        )
+        m.screws['hexagon key 3 mm'] += 1
+        m.screws['M4x16'] += 1  # waits in the jaw and holds the finger
         bearing(m, f, 'MR106', 714.2, tag='_1')
         bearing(m, f, 'MR106', 740.8, tag='_2')
         m.add('ring', cut(f.cy(8.6, 0, 0, 743.9, 744.6), f.cy(6, 0, 0, 740, 750)), BU, '', buy=True, group='turns')
@@ -954,10 +963,10 @@ def assembly():  # H-Assembly-jig/R7: two screwdriver spindles through the beam,
             cut(
                 fuse(f.cy(8, 0, 0, 527, 609.3), f.cy(9.6, 0, 0, 537.4, 538.4), f.cy(6, 0, 0, 520, 527.1)),
                 f.cy(3.3, 0, 0, 597, 610),
-                f.cy(2.6, 0, 0, 519, 540),
+                f.cy(2.9, 0, 0, 519, 540),  # a key of 2.5 mm measures 2.89 across its corners
             ),
             'steel, 8h6',
-            'M4 thread above. Bore 2.6 below, 20 deep, for a 2.5 mm hexagon key cut to 23 mm, glued in with retaining compound: it stands out 3 mm.',
+            'M4 thread above. Bore 2.9 below, 20 deep, for a 2.5 mm hexagon key cut to 23 mm, glued in with retaining compound: it stands out 3 mm.',
             group='feed' + n,
         )
         m.add(
@@ -1597,10 +1606,10 @@ def driver():  # N11/R4: screwdriver spindle, geared motor above in front of the
         cut(
             fuse(f.cy(8, 0, 0, 665, 746.8), f.cy(9.6, 0, 0, 675.8, 677)),
             f.cy(3.3, 0, 0, 735, 747),
-            f.cy(2.6, 0, 0, 660, 685),
+            f.cy(2.9, 0, 0, 660, 685),
         ),
         'steel, 8h6',
-        'M4 thread above. Bore 2.6 below, 20 deep, for the hexagon key.',
+        'M4 thread above. Bore 2.9 below, 20 deep, for a 2.5 mm hexagon key cut to 27 mm.',
         group='bit',
     )
     m.add(

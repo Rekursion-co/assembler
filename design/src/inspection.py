@@ -11,7 +11,7 @@ until the tools are bought. A tool may use up a third of the limits at most. Not
 import collections as C, csv, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
-import fits
+import fits, turnedends
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
@@ -136,9 +136,9 @@ def lines():
         by = C.Counter()
         for h in rd(f'{d.relative_to(H)}/holes.csv'):
             if h['kind'] in ('reamed', 'bearing bore', 'spigot'):
-                by[h['item'], h['kind'], float(h['dia']), h['depth']] += 1
-        for (no, kind, s, deep), n in sorted(by.items()):
-            code = {'reamed': 'H7', 'bearing bore': 'N7', 'spigot': 'p6'}[kind]
+                code = {'reamed': 'H7', 'bearing bore': 'N7'}.get(h['kind']) or turnedends.table()[d.name, h['item'], h['joint']][0]
+                by[h['item'], h['kind'], float(h['dia']), h['depth'], code] += 1
+        for (no, kind, s, deep, code), n in sorted(by.items()):
             up, low = (v / 1000 for v in fits.limits(s, code))
             inside = kind != 'spigot'
             add(

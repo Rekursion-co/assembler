@@ -17,6 +17,7 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
+import turnedends
 import joinparts
 
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -640,6 +641,8 @@ def build_rows(m, X=None):
     J = table(
         f'Machines/{m}/joints.csv',
         'key',
+        'a',
+        'b',
         'part_a',
         'part_b',
         'name_a',
@@ -1015,16 +1018,18 @@ def make(m, X=None):
                 )
             )
     have = {frozenset((w['part'], w['onto'])) for w in work}
+    grades = {r['no']: r['grade'] for r in table(f'Machines/{m}/parts.csv', 'no', 'grade')}
     for j in J:
         if j['type'] in WORK and frozenset((j['name_a'], j['name_b'])) not in have:
+            held = turnedends.glued(m, j['key'], j['type'], [grades[j[k]] for k in 'ab' if j[k] in grades])
             work.append(
                 dict(
                     a='p' + j['part_a'],
                     b='p' + j['part_b'],
                     part=j['name_a'],
                     onto=j['name_b'],
-                    do=WORK[j['type']],
-                    glue=EPOXY if j['type'] == 'bond' else '',
+                    do='glue in' if held else WORK[j['type']],
+                    glue=EPOXY if j['type'] == 'bond' else turnedends.GLUE if held else '',
                     note=j['fit'],
                     src=f"joint {j['key']}",
                 )

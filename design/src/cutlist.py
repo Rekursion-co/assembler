@@ -10,6 +10,8 @@ A material that no rule knows stops the script: nothing is steel only because no
 
 import csv, io, re, copy, json, math, sys, functools, pathlib, collections as C
 
+import turnedends
+
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8')))
 num = lambda s: [float(v) for v in re.findall(r'\d+(?:\.\d+)?', s)]
@@ -207,11 +209,11 @@ def line(grade, form, size, n, rho, work, who, share=1.0):
 
 @functools.lru_cache(maxsize=None)
 def thin_ends():
-    """Made parts of the machines with a stud or a thinner seat that is turned on one end. Their hole tables name it. A mill makes those with an outline."""
-    mill = {r['key'] for r in rd('Outlines/index.csv') if r['programs']}
-    ends = {(f.parent, r['item']) for f in (H / 'Machines').glob('*/holes.csv') for r in rd(f) if r['kind'] in ('spigot', 'stud')}
-    made = {(m, r['no']) for m in {m for m, _ in ends} for r in rd(m / 'parts.csv') if r['make'] == 'MAKE'}
-    return {f'{m.name}_{no}' for m, no in ends & made} - mill
+    """Made parts of the machines with turned steps, or with a stud or a thinner seat on one end. Their hole tables name the end."""
+    studs = {(f.parent, r['item']) for f in (H / 'Machines').glob('*/holes.csv') for r in rd(f) if r['kind'] == 'stud'}
+    made = {(m, r['no']) for m in {m for m, _ in studs} for r in rd(m / 'parts.csv') if r['make'] == 'MAKE'}
+    turned = {f'{m}_{no}' for (m, no, _), (_, _, rod, _) in turnedends.table().items() if not rod}
+    return turned | {f'{m.name}_{no}' for m, no in studs & made} | {f'{m}_{no}' for m, no in turnedends.rows_of_steps()}
 
 
 def round_part(mat, size, n, who, key, step, axis):
@@ -240,12 +242,16 @@ def round_part(mat, size, n, who, key, step, axis):
         line('NBR 70 Shore A', 'sheet', (t, size[k], math.pi * (D - t)), n, RHO['rubber'], 'cut to size, glue it round the core', who + '/rubber')  # fmt: skip
         D -= 2 * t
     seat = re.search(r'(?<![\w.])(\d+(?:\.\d+)?)h[69]\b', mat)
-    if 'h6' in grade and (D not in GROUND or seat and float(seat[1]) != D):
+    thick = any(f'{m}_{no}' == key and e[0] == 'p6' and e[3] > D - 0.02 for (m, no, _), e in turnedends.table().items())
+    if thick:
+        grade, room = 'C45 bright', 0.5
+        work = 'sawn, 3 mm longer, turn it: the outside h6, the end that is pressed in p6'
+    elif 'h6' in grade and (D not in GROUND or seat and float(seat[1]) != D):
         grade = 'C45 bright'  # the ground seat is smaller than the part, or nobody stocks the rod
         work = f'sawn, 3 mm longer, turn it and grind {"the outside to h6" if not seat else "the seat " + seat[0]}'
         room = 0 if seat else 0.5  # the whole outside is ground, so the bar has to be thicker
     elif 'h6' in grade:
-        work = f'cut {step[2] - size[k] if step else 1:.2g} mm longer, face both ends' + ', turn the thinner end as drawn' * (key in thin_ends())
+        work = f'cut {step[2] - size[k] if step else 1:.2g} mm longer, face both ends' + ', turn the thinner end or the steps as drawn' * (key in thin_ends())
     else:
         work = 'sawn, 3 mm longer to turn'
     s = max(up(D + room, ROUND) or 0, step[1] if step and step[0].startswith('Saw') else 0)
@@ -422,7 +428,7 @@ def collect():
                     k = 'xyz'.find(P[i]['shape'][0])
                     add(r['grade'], blank[m, r['no'], i], n, f"{m} {r['no']}/{i}", k >= 0, axis=k if k >= 0 else None)
             else:
-                k = 'xyz'.find(P[ids[0]]['shape'][0]) if len(ids) == 1 and ids[0] in P else -1
+                k = 'xyz'.find(P[ids[0]]['shape'][0]) if len(ids) == 1 and ids[0] in P else turnedends.rows_of_steps().get((m, r['no']), (-1,))[0]
                 add(
                     r['grade'], num(r['size'])[:3], n, f"{m} {r['no']}", k >= 0, f"{m}_{r['no']}", k if k >= 0 else None
                 )

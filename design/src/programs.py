@@ -11,6 +11,7 @@ Holes in the end of a bar that would stand higher than STAND are not milled: by_
 """
 
 import csv, math, re, sys, json, collections as C, pathlib, shutil
+import turnedends
 
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'Programs'
@@ -340,7 +341,7 @@ def side(hs, lo, hi, key, T, title, bod, grade, zero=None, nth=''):
             u, v = (u - zero[0]) * zero[2], (v - zero[1]) * zero[2]
         d, dep, kind = float(h['dia']), float(h['depth']), h['kind']
         if kind in ('spigot', 'stud'):
-            note.append(f'{kind} dia {f(d)} by hand or on the lathe')
+            note.append(f'{kind} dia {f(d)} on the lathe')
             continue
         thr = top + dep > Z - 0.05
         pil = d if kind in ('tapped', 'clearance') else d - 0.3
@@ -882,7 +883,11 @@ def main():
                         )
                     if len(b) > 1:
                         note.append(
-                            'drill after welding' if 'after welding' in r['name'] else 'stepped block: outline first'
+                            'drill after welding'
+                            if 'after welding' in r['name']
+                            else 'stepped block: outline first'
+                            if turnedends.stepped(b) is None
+                            else 'stepped round part: turn it first'
                         )
                 else:
                     text = (OUT / nc).read_text() if nc in idx else None

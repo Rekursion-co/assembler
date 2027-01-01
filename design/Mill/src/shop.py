@@ -8,6 +8,8 @@ The hours at a used mill are the minutes of the programs of the line and FACE se
 import csv, io, math, pathlib, re, sys
 
 D = pathlib.Path(__file__).resolve().parents[2]
+sys.path.append(str(D / 'src'))
+import turnedends  # noqa: E402
 
 F, G = 'Mill/data/shop.csv', 'Mill/data/elsewhere.csv'
 LONG = 'LongMill/data/elsewhere.csv'
@@ -91,7 +93,9 @@ def without_old(X):
     gone = {r['part'] for r in X['Mill/data/work.csv'] if r['program'].startswith('Programs/')} - {
         f"{r['machine']}_{r['part']}" for r in X['Programs/index.csv'] if r['program']
     }
-    drop = {'Outlines': old, 'Programs': gone}
+    # a part that is now turned from round bar leaves both mills until they are planned again. The lathe drills its middle too
+    turned = {f'{m}_{no}' for m, no in turnedends.rows_of_steps()} & old
+    drop = {'Outlines': old, 'Programs': gone | turned}
     stays = lambda n, r: 'Mill/' not in n or r['part'] not in drop.get(of(r), ())  # noqa: E731
     return {n: [r for r in L if stays(n, r)] for n, L in X.items()}
 

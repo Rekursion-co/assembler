@@ -5,13 +5,13 @@
 
 A part is anodised on its sheet exactly if the list for the anodiser has it, and painted exactly if the paint list has it. Aluminium that slides or touches the product has to be
 anodised. No sheet asks for a finish that nobody ordered. Every set ends with the general notes. A folded part has a flat size that fits its volume, a hardened one a hardness,
-a welded one a size that carries its load, a rolled one no lathe steps. Every part that the first line makes stands on a sheet of the drawing that its list names.
+a welded one a size that carries its load, a rolled one no lathe steps. A turned end can be made from the bar that is ordered, and a hexagon key goes into its bore. Every part that the first line makes stands on a sheet of the drawing that its list names.
 Not covered: whether a finish is the best one for a part, and the made parts of the cells, which cellsheetcheck.py reads."""
 
 import collections as C, copy, csv, glob, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
-import bodies
+import bodies, fits
 
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
@@ -37,7 +37,7 @@ def texts(pdf):
 
 def load():
     """Everything as it lies on the disk."""
-    X = dict(parts={}, sheet={}, last={}, words={}, joint={}, light=set(), lathe=C.Counter(), page={})
+    X = dict(parts={}, sheet={}, last={}, words={}, joint={}, light=set(), lathe=C.Counter(), page={}, ends=[])
     for d in [*sorted(p.parent for p in (H / 'Machines').glob('*/parts.csv')), H / 'Frame']:
         m = d.name
         for r in rd(d / 'parts.csv'):
@@ -52,6 +52,7 @@ def load():
                 same = re.search(r'^Also for items ((?:\w+ ?|\n(?=[\d ]+$))+)', t, re.M)
                 for no in [h[1], *re.findall(r'\b\d{3}\b', same[1] if same else '')]:
                     X['sheet'][m, no] = f[1].strip()
+                    X['ends'] += [(m, no, float(d), code, 'as it comes' in w) for d, code, w in re.findall(r'SPIGOT dia ([\d.]+) (\w\d) (.*)', t)]
     T = texts(H / 'Frame/light_drawings.pdf')
     X['last']['Frame/light_drawings.pdf'] = T[-1] if T else ''
     X['words']['Frame/light_drawings.pdf'] = '\n'.join(T[:-1])
@@ -87,6 +88,8 @@ def load():
     X['index'] = {r['part']: r for r in rd('data/sheets.csv')}
     X['volume'] = {r['name']: float(r['volume_cm3']) for f in ('Units/units', 'Units/feeds', 'Slides/own') for r in rd(f + '.csv')}  # fmt: skip
     X['holders'] = rd('Holders/holders.csv')
+    X['blank'] = {w: r for r in rd('Parts/cut_list.csv') for w in r['for'].split('; ')}
+    X['spindles'] = {r['name']: r['note'] for r in rd('Units/units.csv') if 'hexagon key' in r['note']}
     X['made'] = rd('FirstLine/Making/parts.csv')
     X['units'], X['motors'] = rd('FirstLine/Making/own_units.csv'), rd('FirstLine/Making/own_motors.csv')
     X['lengths'] = rd('Linear/build/lengths.csv')
@@ -229,6 +232,21 @@ def check(X):
         if not ok:
             say('FirstLine/Making/parts.csv', k, f'is on no sheet of {d or "any drawing"}')
     have = {(r['long_mm'], r['lead_mm']): r for r in X['lengths']}
+    for m, no, d, code, rod in X['ends']:
+        b = X['blank'].get(f'{m} {no}')
+        up = fits.limits(d, code)[0] / 1000
+        if not b:
+            say(f'{m}/drawings.pdf', no, 'a part with a turned end has no blank in the cut list')
+            continue
+        stock = float(b['thickness_or_diameter_mm'])
+        if rod and (code != 'h6' or 'h6' not in b['material'] or abs(stock - d) > 0.01):
+            say(f'{m}/drawings.pdf', no, f'the end is to be the rod itself, Ø{d:g} {code}, and the blank is {b["material"]} {stock:g}')
+        if not rod and stock < d + max(up, 0) + 0.01:
+            say(f'{m}/drawings.pdf', no, f'nobody can turn Ø{d:g} {code} from a bar of {stock:g} mm')
+    for k, t in X['spindles'].items():
+        b, s = re.search(r'Bore ([\d.]+)', t), re.search(r'([\d.]+) mm hexagon key', t) or re.search(r'hexagon key ([\d.]+)', t)
+        if b and s and not 0 <= float(b[1]) - 2 * float(s[1]) / math.sqrt(3) <= 0.3:
+            say('Units/units.csv', k, f'a hexagon key of {s[1]} mm is {2 * float(s[1]) / math.sqrt(3):.2f} wide across its corners and does not fit a bore of {b[1]}')
     for r in X['units']:
         if r['kind'] == 'linear unit' and (r['long_mm'], r['size'].split('x')[1].strip()) not in have:
             say('own_units.csv', r['axis'], f"nobody says how to make {r['size']} with {r['long_mm']} mm")
@@ -299,6 +317,9 @@ def test(X):
     plant('a printed holder without a sheet', lambda Y: Y['sheet'].pop(next(k for k in Y['sheet'] if k[0] == 'Holders/holders.pdf' and X['index'][next(p for p in X['index'] if p.replace('_', ' ') == k[1])]['material'] == 'PETG, printed')))  # fmt: skip
     plant('a drill jig without a sheet', words('Programs/jigs.pdf', r'J\d+ drill jig', 'jig'))
     plant('a linear unit of a length that nobody describes', lambda Y: next(r for r in Y['units'] if r['kind'] == 'linear unit').update(long_mm='350'))  # fmt: skip
+    at = next(i for i, e in enumerate(X['ends']) if e[4])
+    plant('an end thicker than its rod, as before', lambda Y: Y['ends'].__setitem__(at, (*X['ends'][at][:3], 'p6', False)))
+    plant('a key that does not go into its bore, as before', lambda Y: Y['spindles'].update({k: t.replace('Bore 2.9', 'Bore 2.6') for k, t in X['spindles'].items()}))  # fmt: skip
     plant('a motor without a kind', lambda Y: Y['motors'][0].update(kind=''))
     print(f'finishcheck: faults planted {tried}, not noticed {len(missed)}', missed or '')
     return bool(missed)

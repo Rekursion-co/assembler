@@ -104,6 +104,24 @@ def by_hand(i, still, B, pairs):
     return False
 
 
+def turned_clear(src, P, B, j, tool, others):
+    """Is the driver free as soon as the head with both parts of the joint stands a quarter turned? It has to be free whichever way it turns."""
+    spin = src.get('spin', {})
+    at = spin.get(P[j['part_a']]['group'])
+    if not at or spin.get(P[j['part_b']]['group']) != at or abs(src['angle'][P[j['part_a']]['group']] - 90) > 0.1:
+        return False
+    ax, c = at
+    u, v = [i for i in range(3) if i != ax]
+    ways = []
+    for s in (1, -1):
+        q = [list(tool[0]), list(tool[1])]
+        corner = [(c[u] - s * (y - c[v]), c[v] + s * (x - c[u])) for x in (tool[0][u], tool[1][u]) for y in (tool[0][v], tool[1][v])]
+        for i, w in ((u, 0), (v, 1)):
+            q[0][i], q[1][i] = min(k[w] for k in corner), max(k[w] for k in corner)
+        ways.append(q)
+    return not any(meet(t, x) for i in others for t in ([tool] if spin.get(P[i]['group']) == at else ways) for x in B[i])
+
+
 def machine(m, src, bores, seq, joints, screws, errs):
     P = {p['id']: p for p in src['parts']}
     B = {i: boxes(p, bores.get(m + '_' + i, {}).get('dia', p['size'][0] * 0.6)) for i, p in P.items()}
@@ -191,6 +209,9 @@ def machine(m, src, bores, seq, joints, screws, errs):
                     if any(meet((a, b), x) for x in B[q]):
                         if q in h['slides'].split():
                             slid += 1
+                        elif turned_clear(src, P, B, j, (a, b), still + mv):
+                            slid += 1
+                            break
                         else:
                             errs.append((m, n, f'driver blocked by {P[q]["name"]} at joint {k}'))
                             break

@@ -146,7 +146,8 @@ fn drawn(d: &Design) -> Finding {
         .flat_map(|t| d.rows(&format!("{t}.csv")).to_vec())
         .collect();
     need.extend(units.iter().map(|r| r["name"].to_string()));
-    for r in d.rows("Holders/holders.csv").iter().filter(|r| !r["material"].contains("printed")) {
+    let no_sheet = |r: &Row| r["material"].contains("printed") || r["material"].contains("nothing to make");
+    for r in d.rows("Holders/holders.csv").iter().filter(|r| !no_sheet(r)) {
         // the flange plate of the lift brake is a unit
         let same = |u: &&Row| u["machine"] == r["machine"] && u["item"] == r["item"];
         let plate: Vec<String> = units.iter().filter(same).map(|u| u["name"].into()).collect();
