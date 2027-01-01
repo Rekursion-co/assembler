@@ -41,7 +41,7 @@ WHOLE = {  # lists of 56 machines -> the list of the first line that takes their
 }
 NO = 'Nothing here is signed, sent, measured or tested, and nothing has been built.'
 MADE = 'Made by `python design/src/first_papers.py`. Do not edit.'
-ORDER = [*CELLS, 'Cells cabinet', 'N22', 'Workshop', 'Handling', 'Line']
+ORDER = ['Frame', *CELLS, 'Cells cabinet', 'N22', 'Workshop', 'Handling', 'Line']
 NAMES = dict(
     Motors='Motor cell', Mill='Mill cell', Lathe='Lathe cell', Gauge='Gauge cell', N22='Calibrator N22, on a bench'
 )
@@ -189,14 +189,14 @@ def sheets(S, P, V):
             'Before power',
             'Every plug against the list of wires, core by core',
             'no wrong core, no loose one',
-            'continuity tester',
+            'multimeter that beeps',
         )
         add(
             m,
             'Before power',
             'Protective conductor from each metal part to the earth bar',
-            'below 0.1 ohm',
-            'low ohm tester',
+            'below 0.1 ohm: at most 0.5 V while 5 A flow',
+            'bench supply at 5 A, multimeter',
         )
 
     for m in P.work:
@@ -207,7 +207,7 @@ def sheets(S, P, V):
             n, u = a['axis'].split('/')[1], a['unit']
             add(m, 'Axes', f"{n}: small move{', then both ends' if f(a['stroke']) else ''}", f"{f'''way {f(a['stroke']):g} {u}. ''' if f(a['stroke']) else ''}Lag below 0.75 {u} and the part for its speed", 'bench.py, ruler')  # fmt: skip
             if a['axis'] in stop:
-                add(m, 'Axes', f'{n}: way until it stands after a stop', f"at most {1.1 * f(stop[a['axis']]['stop_mm']):.1f} mm", 'film with 240 pictures a second, ruler')  # fmt: skip
+                add(m, 'Axes', f'{n}: way until it stands after a stop', f"at most {1.1 * f(stop[a['axis']]['stop_mm']):.1f} mm", 'phone that films 240 pictures a second, ruler')  # fmt: skip
             if a['brake'] == 'yes':
                 add(m, 'Axes', f'{n}: brake', f"sinks at most 0.1 mm when it shuts. With {1.25 * f(a['moved_kg']):.1f} kg less than 0.5 mm in 10 minutes", 'dial gauge, weights')  # fmt: skip
         for h in S.rd('FirstLine/Electrical/heaters.csv'):
@@ -665,7 +665,7 @@ The other {len(W) - len(pair)} machines weigh 30 kg or less.
 ## Gear, proposed
 
 1. Chain hoist and frame crane or shop crane for at least 500 kg: twice the weight of the heaviest single part, and more than each load below. The mill cell goes in two loads.
-2. Two endless slings of 1 t and two of 2 m, four eye bolts M12 of a known maker, edge guards. Each with its mark.
+2. Four round slings of 1 t, two of 1 m and two of 2 m round, four shackles, eye bolts M8, M10, M12 and M16 of a known maker, edge guards. Each with its mark. The M16 are for the bed of the mill cell.
 3. Pallet truck, roller boards, two levers, hard wood blocks.
 
 ## Way of each load
@@ -955,6 +955,26 @@ Our own judgement stands in design/inputs: `cell_hazards.csv`, `cell_tests.csv`,
     return {k: v if v.endswith('\n') else v + '\n' for k, v in F.items()}
 
 
+def tools(S, T):
+    """Every tool that a test sheet or the inspection list asks for has a source: a line of the order, somebody who brings it, or it is made here."""
+    K, bad = {r['tool']: r for r in S.rd('inputs/test_tools.csv')}, []
+    O = {r['item'] for r in S.rd('FirstLine/order.csv')}
+    asked = C.defaultdict(list)
+    for r in T:
+        asked[r['tool']].append(f"{r['sheet']} {r['no']}")
+    for r in S.rd('Parts/inspection.csv'):
+        asked[r['tool']].append(f"inspection of {r['machine']}")
+    for t, who in asked.items():
+        if t in ('', 'none') or t.startswith(('as ', 'see ')) or t.endswith('.csv'):
+            continue
+        for x in [t] if t in K else t.split(', '):
+            if x not in K:
+                bad.append(f'nobody knows where the tool "{x}" comes from, asked for by {who[0]}')
+            elif K[x]['from'] == 'order' and K[x]['on_the_order'] not in O:
+                bad.append(f'the tool "{x}" should be in the line "{K[x]["on_the_order"]}", and the order has no such line')  # fmt: skip
+    return sorted(set(bad))
+
+
 def errors(S, P, F):
     """What is missing or wrong in the finished files F."""
     bad = []
@@ -963,6 +983,9 @@ def errors(S, P, F):
     HZ, T = back['hazards.csv'], back['Tests/tests.csv']
     tests = {r['no'] for k in ('validation.csv', 'validation_cells.csv', 'Electrician/tests.csv') for r in back[k]} | {r['id'] for r in S.rd('../planning/trials.csv')}  # fmt: skip
     known = {r['id'] for r in S.rd('../planning/findings.csv')}
+    bad += tools(S, T)
+    if 'Tests/Frame.md' not in F or not any(r['sheet'] == 'Frame' for r in T):
+        bad.append('Frame has no test sheet')
     for m in must:
         if not any(r['where'] == m for r in HZ):
             bad.append(f'{m} has no hazard')
@@ -1084,6 +1107,15 @@ def plant(P):
         'a machine has no test sheet': (
             file('Tests/tests.csv', lambda R: cut(R, sheet=n01)),
             f'{n01} has no test sheet',
+        ),
+        'the frame has no test sheet': (source(T_, lambda R: cut(R, where='Frame')), 'Frame has no test sheet'),
+        'a test needs a tool that nobody has': (
+            source(T_, lambda R: put(R, 0, tool='laser tracker')),
+            'where the tool "laser tracker" comes from',
+        ),
+        'a test tool is not on the order': (
+            source('FirstLine/order.csv', lambda R: cut(R, item='Machine level 200 mm')),
+            'the tool "precision level" should be in the line',
         ),
         'the workshop has no test sheet': (
             source(T_, lambda R: cut(R, where='Workshop')),

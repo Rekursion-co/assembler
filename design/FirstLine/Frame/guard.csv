@@ -2,3 +2,5 @@ opening,side,piece,kind,made_for,in_the_first_line,why,file
 G1,front,1,hood,N16,make it,the rail of its fork ends 122 mm past the inner face of the guard when a board comes out,Frame/guard_extra.csv
 G2,left end,1,hood,N16,make it,the motor of its lift stage ends 43 mm past the inner face when the table goes to the left,Frame/guard_extra.csv
 G3,back,6,mouth,Mill,make it,a person loads pallets and empties the chip bin from the back. The hatches of the mill cell have locks of their own,Frame/guard_extra.csv
+G4,front,6,cover,Motors,make it,"a person threads the wire of the winder and changes its spools from here. From the bay of the lift the wheel of the brake is 680 mm deep, behind a gap for two fingers",Frame/guard_extra.csv
+G5,back,2,cover,H-Polymer,make it,"the suction hoses of H-Stock-saw and H-Polymer leave here. The plate has a hole of 94.6 mm with a collar on both sides for each of them, Frame/extraction.pdf. It stays shut, its screws are a part of the guard",Frame/guard_extra.csv

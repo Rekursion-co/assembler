@@ -1779,6 +1779,19 @@ def write(name, rows):
     (OUT / f'{name}.csv').write_text(f.getvalue(), encoding='utf-8', newline='\n')
 
 
+FIXINGS = 'Frame/fixings.pdf'  # written by framekit.py
+
+
+def number(x):
+    """Number in Frame/parts.csv of a part that the joints count from 0."""
+    return f'{int(x) + 1:03d}' if x.isdigit() else x
+
+
+def spare_parts():
+    """Parts of the frame that the first line does not make."""
+    return {r['no'] for r in table('FirstLine/Frame/loose.csv', 'no', 'first_line') if r['first_line'] != 'stays'}
+
+
 def frame():
     """The rows of the frame: Frame/sequence.csv is its one order already. This adds tool, torque, weight, page and what goes along."""
     P = {r['no']: r for r in table('Frame/parts.csv', 'no', 'name', 'kg')}
@@ -1796,8 +1809,11 @@ def frame():
     for r in table('Frame/screws.csv', 'joint', 'M', 'L', 'style', 'axis', 'driver_side'):
         S[r['joint']][f"M{r['M']}x{r['L']}", float(r['M']), HEAD[r['style']]] += 1
         side[r['joint']].append(WAY[r['axis'], int(r['driver_side'])])
-    free = {r['no'] for r in table('FirstLine/Frame/loose.csv', 'no', 'first_line') if r['first_line'] != 'stays'}
-    rows, seen, tied = [], set(), set()
+    free = spare_parts()
+    SP = {
+        k: r for r in table('Frame/splices.csv', 'no', 'kind', 'joints', 'screws', 'side') for k in r['joints'].split()
+    }
+    rows, seen, tied, plate = [], set(), set(), set()
 
     def row(**k):
         r = dict.fromkeys(COLS, '')
@@ -1811,34 +1827,28 @@ def frame():
 
     for q in table('Frame/sequence.csv', 'step', 'fit', 'members', 'path', 'joints'):
         no = q['fit'][:3]
+        here = [number(x) for x in q['members'].split()]
         sub = re.search(r'\((.*)\)$', q['fit'])
         part = f'Frame_{no}'
         k = dict(
             group='frame',
             part=P[no]['name'],
             comes_from=q['path'] if q['path'].startswith('place') else f"moves {q['path']}",
-            note='; '.join(
-                v
-                for v in (
-                    sub[1] if sub else '',
-                    'the first line can do without it: FirstLine/Frame/loose.csv' if no in free else '',
-                )
-                if v
-            ),
+            note=sub[1] if sub else '',
         )
         kg = float(light[no]['kg'] if no in light else P[no]['kg'])
-        if no in seen:  # a group of parts that is ready
+        if P[no]['name'] == 'Floor slab':
+            seen.add(no)
+            row(group='frame', do='measure', part='Floor slab', minutes=60, drawing=FIXINGS, page='3', note='height of the concrete at every foot, the highest one is zero. Packers, limits and the order of work are on this page')  # fmt: skip
+        elif no in free or sub and no in seen and not set(here) - free:
+            pass  # the first line does without it: FirstLine/Frame/loose.csv
+        elif no in seen:  # a group of parts that is ready
             row(
                 **dict(
                     k,
                     do='mount the group',
                     kg=round(
-                        sum(
-                            float((light.get(i) or P[i])['kg'])
-                            for i in {f'{int(x) + 1:03d}' if x.isdigit() else '' for x in q['members'].split()}
-                            if i in P
-                        )
-                        or kg,
+                        sum(float((light.get(i) or P[i])['kg']) for i in set(here) - free if i in P) or kg,
                         2,
                     ),
                 )
@@ -1853,17 +1863,42 @@ def frame():
                 **dict(
                     k,
                     do='put in place',
-                    item='bought or part of the building, see order.csv',
+                    item=(
+                        'grating, cut from a sheet' if P[no]['name'].startswith('Walkway') else 'bought, see order.csv'
+                    ),
                     kg=0,
-                    drawing='FirstLine/order.csv',
+                    drawing=FIXINGS if P[no]['name'].startswith('Walkway') else 'FirstLine/order.csv',
+                    page='2' if P[no]['name'].startswith('Walkway') else '',
                 )
             )
         for t in q['joints'].split('; ') if q['joints'] else ():
             key = t.split(':')[0]
             j = J[key]
-            if key in tied:
+            if key in tied or {number(x) for x in key.split('-')[1:]} & free:
                 continue
             tied.add(key)
+            if key in SP:
+                s = SP[key]
+                note = f"{s['no']} of Frame/splices.csv: {s['where']}"
+                k_ = dict(group='frame', part=j['name_a'], onto=j['name_b'], screw_rows=f'joint {key}', note=note, drawing=FIXINGS, page='1')  # fmt: skip
+                if not s['screws']:
+                    row(**k_, do='look', minutes=0.5)
+                elif s['size'] and s['no'] not in plate:
+                    row(**k_, do='fit the plate, drill and tap', pieces=1, item=f"splice plate {s['size']}", minutes=5)
+                elif not s['size']:
+                    row(**k_, do='drill and tap through both', minutes=3)
+                for v in s['screws'].split(', ') if s['screws'] else ():
+                    n, x = v.split(' x ')
+                    n = int(n)
+                    if x == 'M5x8':
+                        n //= len(s['joints'].split())  # two screws in each strap
+                    elif s['no'] in plate:
+                        continue  # the screws in the panel went in with the other strap
+                    d, h = size(x), 'cap' if s['kind'] == 'web' else 'flat'
+                    v = num(j['torque_Nm'])
+                    row(**k_ | dict(minutes=''), do='screw on', screws=f'{n} x {x}', screw_pieces=n, side=WAY[s['side'][1], int(s['side'][0] + '1')], tool=tool(d, v, h), torque_Nm=f'{v:g}', kg=0)  # fmt: skip
+                plate.add(s['no'])
+                continue
             if not S[key]:
                 row(
                     group='frame',
@@ -1873,6 +1908,8 @@ def frame():
                     screw_rows=f'joint {key}',
                     note=j['fit'],
                     minutes=5,
+                    drawing=FIXINGS,
+                    page='2' if j['type'] == 'grating clip' else '3',
                 )
             for (x, d, h), n in S[key].items():
                 v = (
@@ -2036,7 +2073,13 @@ def errors(m, rows, play=None):
             if r['screw_rows'] not in ('small parts', 'rails and nuts') and not r['side']:
                 say(f'{at}: nobody knows from which side the screws go in')
     if m == 'frame':
-        S = C.Counter(f"M{r['M']}x{r['L']}" for r in table('Frame/screws.csv', 'M', 'L'))
+        free = spare_parts()
+        here = lambda key: not {number(x) for x in key.split('-')[1:]} & free  # noqa: E731
+        S = C.Counter(f"M{r['M']}x{r['L']}" for r in table('Frame/screws.csv', 'joint', 'M', 'L') if here(r['joint']))
+        for r in table('Frame/splices.csv', 'screws'):
+            for v in r['screws'].split(', ') if r['screws'] else ():
+                S[v.split(' x ')[1]] += int(v.split(' x ')[0])
+        [say(f"{r['part']} is not made for the first line") for r in rows if r['item'][6:] in free]
         H_ = C.Counter()
         for r in rows:
             if r['screw_pieces']:
@@ -2044,7 +2087,9 @@ def errors(m, rows, play=None):
         [say(t) for t in differ('screw', S, H_)]
         order = {q['joints']: i for i, q in enumerate(table('Frame/sequence.csv', 'joints'))}
         keys = [r['screw_rows'][6:] for r in rows if r['screw_rows']]
-        want_ = list(dict.fromkeys(t.split(':')[0] for q in order for t in q.split('; ') if t))
+        want_ = list(
+            dict.fromkeys(t.split(':')[0] for q in order for t in q.split('; ') if t and here(t.split(':')[0]))
+        )
         if list(dict.fromkeys(keys)) != want_:
             say('the joints do not stand in the order of Frame/sequence.csv')
         return bad

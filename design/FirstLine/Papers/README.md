@@ -1,10 +1,10 @@
 # Papers of the first line
 
-Made by `python design/src/first_papers.py`. Do not edit. For the 33 places that work, the four cells, their cabinet, the calibrator N22 and the workshop. **Nothing here is signed, sent, measured or tested, and nothing has been built.**
+Made by `python design/src/first_papers.py`. Do not edit. For the 32 places that work, the four cells, their cabinet, the calibrator N22 and the workshop. **Nothing here is signed, sent, measured or tested, and nothing has been built.**
 
 | For | File |
 |---|---|
-| Safety consultant | [Risk_assessment.md](Risk_assessment.md), [Hazards_to_sign.md](Hazards_to_sign.md) with 139 hazards, [Validation_plan.md](Validation_plan.md), [fumes.csv](fumes.csv) |
+| Safety consultant | [Risk_assessment.md](Risk_assessment.md), [Hazards_to_sign.md](Hazards_to_sign.md) with 137 hazards, [Validation_plan.md](Validation_plan.md), [fumes.csv](fumes.csv) |
 | Licensed electrician | [Electrician](Electrician/README.md): mains, 12 tests, colours |
 | Owner and partner | [Finished.md](Finished.md): proposal when the line is finished. [Documents](Handover/Documents.md) that have to exist |
 | Buying | [Letters and lists for the quotes](Quotes/Letter.md), 16 lists |

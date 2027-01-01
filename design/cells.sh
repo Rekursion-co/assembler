@@ -23,6 +23,6 @@ run cost python -B src/cost.py; run buying python -B src/buying.py; run sourced 
 run plan cargo run --release --locked --manifest-path ../Cargo.toml -- price              # writes planning/price_plan.csv
 run firstline python -B src/firstline.py; run warm python -B src/cabinetwarm.py                # the heat of the cabinets needs the order, and the papers of the order name how warm the hall may be
 run firstline2 python -B src/firstline.py; run ownmotors python -B src/ownmotors.py            # drawings, lists and steps of our own motors for the number that the order asks for
-run firstpapers python -B src/first_papers.py; run floor python -B src/floor.py; run assembly python -B src/first_assembly.py; run papers python -B src/papers.py
+run firstpapers python -B src/first_papers.py; run floor python -B src/floor.py; run framekit python -B src/framekit.py; run assembly python -B src/first_assembly.py; run papers python -B src/papers.py
 run options python -B ../tools/options.py; run partner python -B ../tools/partner.py; run docs python -B ../tools/docs.py
 [ ! -e "$L/failed" ] && echo "now: python tools/preflight.py --full" || { echo "failed:"; cat "$L/failed"; exit 1; }

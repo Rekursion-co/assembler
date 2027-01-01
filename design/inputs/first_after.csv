@@ -1,0 +1,6 @@
+task,what,who,people,hours,days,after,proof,file,basis
+Safety,"Lines V1, V2, V5, V7, V9 to V11 of the validation with all machines, then E10: nobody runs the line before they are signed","safety consultant, technician, electrician",3,48,2,,every line of validation.csv and validation_cells.csv has a name and a date,FirstLine/Papers/validation.csv FirstLine/Papers/validation_cells.csv,"assumption: V3, V4 and V6 were signed when the first cell ran"
+Cameras,Teach the cameras with the boards of the first product,technician,1,8,1,Safety,python teach.py takes every place,Control/START.md,assumption
+First product,"Ten boards SB8 one after the other, with the hand steps","technician, assembler",2,32,2,Cameras,A3 in Papers/Finished.md,Papers/Hand_steps_SB8.md,assumption
+Instruction,"Show two people every line of the training list, then they run the line for a day without the builder",technician and two people of the owner,3,48,2,First product,A6 and A7 in Papers/Finished.md,FirstLine/Papers/Handover/training.csv,assumption
+Papers,"Hand over certificates, signed lists, spare parts and the copy of the settings","manager, owner",2,16,1,Instruction,A1 to A8 have a name and a date,FirstLine/Papers/Finished.md,assumption

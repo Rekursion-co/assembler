@@ -31,4 +31,4 @@ N16,Paste printer,1,Machines/N16/drawings.pdf,,Machines/N16/schematic.pdf,Machin
 N17,Tray port,1,Machines/N17/drawings.pdf,,Machines/N17/schematic.pdf,Machines/N17/parts.csv,Machines/N17/screws.csv,Machines/N17/sequence.csv,25,4.26,132,13
 N19,Tray sealer,1,Machines/N19/drawings.pdf,,Machines/N19/schematic.pdf,Machines/N19/parts.csv,Machines/N19/screws.csv,Machines/N19/sequence.csv,40,3.75,71,24
 S-Reference-witness,Reference gauge,1,Machines/S-Reference-witness/drawings.pdf,,Machines/S-Reference-witness/schematic.pdf,Machines/S-Reference-witness/parts.csv,Machines/S-Reference-witness/screws.csv,Machines/S-Reference-witness/sequence.csv,36,3.54,43,34
-S-Utility-witness,Supply gauge,1,Machines/S-Utility-witness/drawings.pdf,,Machines/S-Utility-witness/schematic.pdf,Machines/S-Utility-witness/parts.csv,Machines/S-Utility-witness/screws.csv,Machines/S-Utility-witness/sequence.csv,37,3.55,34,24
+S-Utility-witness,Supply gauge,1,Machines/S-Utility-witness/drawings.pdf,,Machines/S-Utility-witness/schematic.pdf,Machines/S-Utility-witness/parts.csv,Machines/S-Utility-witness/screws.csv,Machines/S-Utility-witness/sequence.csv,37,3.55,33,24

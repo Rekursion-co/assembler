@@ -178,4 +178,6 @@ F347,B,technician,tie the cable down where design/Cables names its place
 F348,not in v1,nobody,"the longer beam works, it only costs weight"
 F353,not in v1,nobody,both machines stay out of the first line
 F391,not in v1,nobody,a person weighs and sorts returned parts
+F394,C,technician and engineer for structures,"more plates, or the joint is welded"
+F399,F,technician,a person measures the pads with a multimeter and a drawing
 F358,E,technician,"the lift stays empty and N03, N07 and H-Polymer run at half speed until their belts have passed"

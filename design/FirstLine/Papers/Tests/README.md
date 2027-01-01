@@ -1,6 +1,6 @@
 # Test sheets
 
-Made by `python design/src/first_papers.py`. Do not edit. One sheet for each place that works, each cell and the line: 42 sheets with 741 lines. Nothing here is signed, sent, measured or tested, and nothing has been built. When is the line finished? [Finished.md](../Finished.md)
+Made by `python design/src/first_papers.py`. Do not edit. One sheet for each place that works, each cell and the line: 42 sheets with 726 lines. Nothing here is signed, sent, measured or tested, and nothing has been built. When is the line finished? [Finished.md](../Finished.md)
 
 | Sheet | Name | Lines |
 |---|---|---|
@@ -33,10 +33,10 @@ Made by `python design/src/first_papers.py`. Do not edit. One sheet for each pla
 | [N14](N14.md) | Panel handler | 16 |
 | [N16](N16.md) | Paste printer | 24 |
 | [N17](N17.md) | Tray port | 16 |
-| [N18](N18.md) | Board loader | 23 |
 | [N19](N19.md) | Tray sealer | 20 |
 | [S-Reference-witness](S-Reference-witness.md) | Reference gauge | 11 |
 | [S-Utility-witness](S-Utility-witness.md) | Supply gauge | 13 |
+| [Frame](Frame.md) |  | 8 |
 | [Motor cell](Motors.md) |  | 53 |
 | [Mill cell](Mill.md) |  | 31 |
 | [Lathe cell](Lathe.md) |  | 27 |

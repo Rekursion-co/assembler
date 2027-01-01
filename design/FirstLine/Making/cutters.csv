@@ -1,0 +1,122 @@
+tool,what,size,quantity,specification,note
+1,spot drill,6 mm,2,"HSS-Co or carbide, 90 degrees",
+2,drill,3.3 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+3,drill,5 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+4,drill,5.5 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+5,end mill,6 mm,14,"solid carbide for aluminium, 3 flutes, 45 degrees, polished, without coating, corner sharp, shank h6. Cuts 3 times its diameter deep with a neck",
+6,machine tap,M4,2,"HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel",
+7,machine tap,M6,2,"HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel",
+8,spot drill,12 mm,2,"HSS-Co or carbide, 90 degrees",
+9,drill,4.2 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+10,drill,8 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+11,drill,8 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+12,"drill, long",4.5 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+13,machine tap,M5,2,"HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel",
+14,"drill, extra long 210",3.3 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium, 210 mm long in all at least",
+15,"drill, long",8 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+16,"drill, long",8 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+17,"drill, extra long",4.5 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+18,"drill, extra long",8 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+19,"drill, extra long",8 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+20,drill,4.5 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+21,drill,2.5 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+22,drill,6.5 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+23,drill,6.5 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+24,drill,3.4 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+25,machine tap,M3,2,"HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel",
+26,drill,2.05 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+27,drill,6.8 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+28,machine tap,M2.5,2,"HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel",
+29,machine tap,M8,2,"HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel",
+30,"drill, long",11 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+31,"drill, long",11 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+32,"drill, extra long 275",6.6 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium, 275 mm long in all at least",
+33,drill,2.9 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+34,drill,3.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+35,countersink,"90 degrees, 6 to 25 mm",1,"set of six, HSS, DIN 335 C, three edges",
+36,machine reamer,4 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+37,"drill, long",10 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+38,"drill, long",10 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+39,"drill, extra long",5.5 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+40,end mill,4 mm,4,"solid carbide for aluminium, 3 flutes, 45 degrees, polished, without coating, corner sharp, shank h6. Cuts 3 times its diameter deep with a neck",
+41,drill,6.2 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+42,drill,6.2 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+43,"drill, long",3.4 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+44,drill,4.2 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+45,drill,5 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+46,drill,4.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+47,machine reamer,5 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+48,drill,2.4 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+49,end mill,3 mm,4,"solid carbide for aluminium, 3 flutes, 45 degrees, polished, without coating, corner sharp, shank h6. Cuts 3 times its diameter deep with a neck",
+50,drill,2.1 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+51,machine reamer,2.4 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+52,end mill,10 mm,8,"solid carbide for aluminium, 3 flutes, 45 degrees, polished, without coating, corner sharp, shank h6. Cuts 3 times its diameter deep with a neck",
+53,"boring head, set to size",21 mm,0,see the boring head below,
+54,drill,10 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+55,drill,10 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+56,"drill, long",6.5 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+57,"drill, long",6.5 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+58,"drill, extra long",3.4 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+59,"drill, extra long 235",4.5 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium, 235 mm long in all at least",
+60,"drill, long",3.3 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+61,drill,5.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+62,machine reamer,6 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+63,drill,1.6 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+64,machine tap,M2,2,"HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel",
+65,drill,1.05 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+66,drill,2.5 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+67,"drill, extra long",6.5 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+68,"drill, extra long",6.5 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+69,"drill, long",2.5 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+70,drill,2.05 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+71,"drill, extra long 260",5.5 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium, 260 mm long in all at least",
+72,drill,3.3 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+73,drill,7.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+74,machine reamer,8 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+75,"drill, long",5.5 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+76,drill,9 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+77,drill,4.4 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+78,drill,4.4 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+79,"drill, long",2.4 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+80,"boring head, set to size",22 mm,0,see the boring head below,
+81,"drill, extra long 265",3.3 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium, 265 mm long in all at least",
+82,"drill, long",4.2 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+83,drill,6 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+84,machine tap,M7,2,"HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel",
+85,drill,6.6 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+86,"drill, long",2.9 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+87,drill,11 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+88,drill,11 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+89,"boring head, set to size",50 mm,0,see the boring head below,
+90,"boring head, set to size",32 mm,0,see the boring head below,
+91,drill,9.3 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+92,machine reamer,9.6 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+93,"drill, extra long",2.9 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+94,"drill, extra long",5 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+95,"drill, extra long",5 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+96,"drill, extra long 190",2.9 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium, 190 mm long in all at least",
+97,"drill, extra long",9 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+98,"boring head, set to size",28 mm,0,see the boring head below,
+99,"drill, extra long",3.3 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+100,"drill, long",4.4 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+101,"drill, long",4.4 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+102,"drill, extra long",2.4 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+103,drill,12.5 mm,2,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+104,drill,2.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+105,machine reamer,3 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+106,"drill, extra long",10 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium",
+107,"drill, extra long",10 mm,1,"HSS-Co 5 or better, DIN 1869, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+108,drill,12.2 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+109,drill,9.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+110,drill,3.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+111,drill,4.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+112,machine reamer,10 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+113,drill,10.7 mm,1,"HSS-Co 5 or better, DIN 338, 118 to 135 degrees, TiAlN or bright for aluminium",
+114,machine reamer,11 H7,1,"HSS-E, DIN 212, spiral flutes, straight shank",
+115,"drill, long",5 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+116,"drill, long",5 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium","its point ground flat here, for holes that end flat"
+117,"boring head, set to size",25 mm,0,see the boring head below,
+118,"drill, long",6.6 mm,1,"HSS-Co 5 or better, DIN 340, 118 to 135 degrees, TiAlN or bright for aluminium",
+,fine boring head,18 to 55 mm,1,"reads 0.01 mm on the diameter, BT40, with bars for 18 to 55 mm and ten inserts for aluminium",
+,cutter with inserts,25 mm,3,"two inserts APKT 1003, straight shank 25 mm, for facing and for rough work",
+,inserts APKT 1003,,30,"carbide, polished, for aluminium. Ten more in grade P30 for welded steel",

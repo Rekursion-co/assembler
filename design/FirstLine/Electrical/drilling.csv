@@ -127,62 +127,54 @@ D1,39,478.3,706.8,"M5, drill 4.2",wiring duct 670 x 60,
 D1,40,685,706.8,"M5, drill 4.2",wiring duct 670 x 60,
 D1,41,108.5,664.8,"M4, drill 3.3",D1-14,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
 D1,42,196.5,664.8,"M4, drill 3.3",D1-16,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,43,284.5,664.8,"M4, drill 3.3",D1-18,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,44,328.5,664.8,"M4, drill 3.3",D1-19,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,45,460.5,664.8,"M4, drill 3.3",D1-22,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,46,64.5,658.8,"M4, drill 3.3",D1-13,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,47,152.5,658.8,"M4, drill 3.3",D1-15,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,48,240.5,658.8,"M4, drill 3.3",D1-17,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,49,372.5,658.8,"M4, drill 3.3",D1-20,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,50,416.5,658.8,"M4, drill 3.3",D1-21,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,51,504.5,658.8,"M4, drill 3.3",D1-23,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,52,20,575,"M5, drill 4.2",wiring duct 40 x 1150,
-D1,53,730,575,"M5, drill 4.2",wiring duct 40 x 1150,
-D1,54,64.5,526.8,"M4, drill 3.3",D1-13,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,55,152.5,526.8,"M4, drill 3.3",D1-15,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,56,240.5,526.8,"M4, drill 3.3",D1-17,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,57,372.5,526.8,"M4, drill 3.3",D1-20,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,58,416.5,526.8,"M4, drill 3.3",D1-21,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,59,504.5,526.8,"M4, drill 3.3",D1-23,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,60,108.5,520.8,"M4, drill 3.3",D1-14,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,61,196.5,520.8,"M4, drill 3.3",D1-16,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,62,284.5,520.8,"M4, drill 3.3",D1-18,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,63,328.5,520.8,"M4, drill 3.3",D1-19,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,64,460.5,520.8,"M4, drill 3.3",D1-22,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,65,65,478.8,"M5, drill 4.2",wiring duct 670 x 60,
-D1,66,271.7,478.8,"M5, drill 4.2",wiring duct 670 x 60,
-D1,67,478.3,478.8,"M5, drill 4.2",wiring duct 670 x 60,
-D1,68,685,478.8,"M5, drill 4.2",wiring duct 670 x 60,
-D1,69,132.5,425.8,"M4, drill 3.3",D1-26,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,70,192.5,425.8,"M4, drill 3.3",D1-27,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,71,255,390.8,"M4, drill 3.3",V:D1-F4,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,72,297,349,"M5, drill 4.2",mounting rail 308 mm at x 282,
-D1,73,436,349,"M5, drill 4.2",mounting rail 308 mm at x 282,
-D1,74,575,349,"M5, drill 4.2",mounting rail 308 mm at x 282,
-D1,75,255,306.8,"M4, drill 3.3",V:D1-F4,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,76,20,300,"M5, drill 4.2",wiring duct 40 x 1150,
-D1,77,730,300,"M5, drill 4.2",wiring duct 40 x 1150,
-D1,78,132.5,271.8,"M4, drill 3.3",D1-26,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,79,192.5,271.8,"M4, drill 3.3",D1-27,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,80,65,228.8,"M5, drill 4.2",wiring duct 670 x 40,
-D1,81,271.7,228.8,"M5, drill 4.2",wiring duct 670 x 40,
-D1,82,478.3,228.8,"M5, drill 4.2",wiring duct 670 x 40,
-D1,83,685,228.8,"M5, drill 4.2",wiring duct 670 x 40,
-D1,84,56,181,"M5, drill 4.2",mounting rail 570 mm at x 41,
-D1,85,236,181,"M5, drill 4.2",mounting rail 570 mm at x 41,
-D1,86,416,181,"M5, drill 4.2",mounting rail 570 mm at x 41,
-D1,87,596,181,"M5, drill 4.2",mounting rail 570 mm at x 41,
-D1,88,65,133.8,"M5, drill 4.2",wiring duct 670 x 40,
-D1,89,271.7,133.8,"M5, drill 4.2",wiring duct 670 x 40,
-D1,90,478.3,133.8,"M5, drill 4.2",wiring duct 670 x 40,
-D1,91,685,133.8,"M5, drill 4.2",wiring duct 670 x 40,
-D1,92,53,96.3,"M4, drill 3.3",PE1,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,93,270,96.3,"M4, drill 3.3",PE1,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,94,291,96.3,"M4, drill 3.3",PE2,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,95,508,96.3,"M4, drill 3.3",PE2,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
-D1,96,556,96.3,"M6, drill 5.0",earth of the plate,bare metal under the toothed washer
-D1,97,20,25,"M5, drill 4.2",wiring duct 40 x 1150,
-D1,98,730,25,"M5, drill 4.2",wiring duct 40 x 1150,
+D1,43,416.5,664.8,"M4, drill 3.3",D1-21,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,44,460.5,664.8,"M4, drill 3.3",D1-22,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,45,64.5,658.8,"M4, drill 3.3",D1-13,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,46,152.5,658.8,"M4, drill 3.3",D1-15,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,47,240.5,658.8,"M4, drill 3.3",D1-17,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,48,504.5,658.8,"M4, drill 3.3",D1-23,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,49,20,575,"M5, drill 4.2",wiring duct 40 x 1150,
+D1,50,730,575,"M5, drill 4.2",wiring duct 40 x 1150,
+D1,51,64.5,526.8,"M4, drill 3.3",D1-13,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,52,152.5,526.8,"M4, drill 3.3",D1-15,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,53,240.5,526.8,"M4, drill 3.3",D1-17,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,54,504.5,526.8,"M4, drill 3.3",D1-23,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,55,108.5,520.8,"M4, drill 3.3",D1-14,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,56,196.5,520.8,"M4, drill 3.3",D1-16,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,57,416.5,520.8,"M4, drill 3.3",D1-21,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,58,460.5,520.8,"M4, drill 3.3",D1-22,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,59,65,478.8,"M5, drill 4.2",wiring duct 670 x 60,
+D1,60,271.7,478.8,"M5, drill 4.2",wiring duct 670 x 60,
+D1,61,478.3,478.8,"M5, drill 4.2",wiring duct 670 x 60,
+D1,62,685,478.8,"M5, drill 4.2",wiring duct 670 x 60,
+D1,63,132.5,425.8,"M4, drill 3.3",D1-26,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,64,192.5,425.8,"M4, drill 3.3",D1-27,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,65,297,349,"M5, drill 4.2",mounting rail 308 mm at x 282,
+D1,66,436,349,"M5, drill 4.2",mounting rail 308 mm at x 282,
+D1,67,575,349,"M5, drill 4.2",mounting rail 308 mm at x 282,
+D1,68,20,300,"M5, drill 4.2",wiring duct 40 x 1150,
+D1,69,730,300,"M5, drill 4.2",wiring duct 40 x 1150,
+D1,70,132.5,271.8,"M4, drill 3.3",D1-26,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,71,192.5,271.8,"M4, drill 3.3",D1-27,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,72,65,228.8,"M5, drill 4.2",wiring duct 670 x 40,
+D1,73,271.7,228.8,"M5, drill 4.2",wiring duct 670 x 40,
+D1,74,478.3,228.8,"M5, drill 4.2",wiring duct 670 x 40,
+D1,75,685,228.8,"M5, drill 4.2",wiring duct 670 x 40,
+D1,76,56,181,"M5, drill 4.2",mounting rail 559 mm at x 41,
+D1,77,232.3,181,"M5, drill 4.2",mounting rail 559 mm at x 41,
+D1,78,408.7,181,"M5, drill 4.2",mounting rail 559 mm at x 41,
+D1,79,585,181,"M5, drill 4.2",mounting rail 559 mm at x 41,
+D1,80,65,133.8,"M5, drill 4.2",wiring duct 670 x 40,
+D1,81,271.7,133.8,"M5, drill 4.2",wiring duct 670 x 40,
+D1,82,478.3,133.8,"M5, drill 4.2",wiring duct 670 x 40,
+D1,83,685,133.8,"M5, drill 4.2",wiring duct 670 x 40,
+D1,84,53,96.3,"M4, drill 3.3",PE1,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,85,270,96.3,"M4, drill 3.3",PE1,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,86,291,96.3,"M4, drill 3.3",PE2,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,87,508,96.3,"M4, drill 3.3",PE2,"mark it with the part in the hand: its leaflet does not give the pattern, these two points stand on its middle line"
+D1,88,556,96.3,"M6, drill 5.0",earth of the plate,bare metal under the toothed washer
+D1,89,20,25,"M5, drill 4.2",wiring duct 40 x 1150,
+D1,90,730,25,"M5, drill 4.2",wiring duct 40 x 1150,
 D2,1,20,1125,"M5, drill 4.2",wiring duct 40 x 1150,
 D2,2,730,1125,"M5, drill 4.2",wiring duct 40 x 1150,
 D2,3,56,1047,"M5, drill 4.2",mounting rail 644 mm at x 41,

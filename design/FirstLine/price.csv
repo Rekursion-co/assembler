@@ -1,31 +1,32 @@
 kind,step,plan_USD,here_USD,difference_USD,lines_changed,why
-step of the plan,"Everything bought, every place of the study, no cell",159732,159740.30,8.30,853,
-step of the plan,"19 places wait whose job a cell does, or that nothing uses",-28554,-28553.86,0.14,225,
-step of the plan,6 options that only other products need are left out,-7399,-7398.99,0.01,115,
-step of the plan,"Motor cell, and the motors that it makes",5835,5834.79,-0.21,455,
-step of the plan,Mill cell,13001,13000.79,-0.21,174,
+step of the plan,"Everything bought, every place of the study, no cell",162317,162316.54,-0.46,859,
+step of the plan,"19 places wait whose job a cell does, or that nothing uses",-32650,-32649.56,0.44,235,
+step of the plan,6 options that only other products need are left out,-7749,-7749.07,-0.07,116,
+step of the plan,"Motor cell, and the motors that it makes",6186,6186.26,0.26,455,
+step of the plan,Mill cell,13033,13032.62,-0.38,174,
 step of the plan,Gauge cell,4833,4833.40,0.40,119,
-step of the plan,Lathe cell with our own linear units and screws,5386,5386.12,0.12,208,
+step of the plan,Lathe cell with our own linear units and screws,3821,3821.19,0.19,215,
 step of the plan,"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",11487,11487.35,0.35,306,
-step of the plan,Rail boards R1,-4773,-4772.99,0.01,15,
-step of the plan,"Step drives D4 where no axis can fall, 17 of 41",-1606,-1606.13,-0.13,2,
+step of the plan,Rail boards R1,-4592,-4592.42,-0.42,15,
+step of the plan,"Step drives D4 where no axis can fall, 17 of 41",-1508,-1508.27,-0.27,2,
 step of the plan,"Our own sensors, and N22 that calibrates them",-1115,-1115.38,-0.38,73,
-step of the plan,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,-1662.12,-0.12,4,
-step of the plan,Wires of the motor brakes from the reel,-299,-299.25,-0.25,4,
+step of the plan,Bought lead screws with our own cast nuts take the place of nine long ball screws,0,0,0.00,0,
+step of the plan,Wires of the motor brakes from the reel,-284,-283.99,0.01,4,
 step of the plan,"Not needed in the first line: two motor supplies, one test bench and a computer that was a spare twice",-893,-892.80,0.20,3,
 step of the plan,The same safety controller and a smaller mains filter,-584,-584.25,-0.25,4,
 step of the plan,Twelve load cells that no program reads,-634,-634.30,-0.30,3,
 step of the plan,Six sensors that no program reads,-335,-334.83,0.17,4,
 step of the plan,Load cell electronics that no program reads,-273,-273.31,-0.31,2,
 step of the plan,Plates and sills on the floor on which nobody stands,-1751,-1750.67,0.33,2,
-sum,The plan: planning/price_plan.csv,150396,150403.87,7.87,,
-correction,"Bought motors, units and screws taken away with the freight share of a cell",,-530.40,-530.40,73,line by line in changes.csv
-correction,Terminals of the rails that wait taken away twice,,204.34,204.34,1,line by line in changes.csv
-correction,"Small parts, belts, holders and bands that only a waiting place needs",,-2650.08,-2650.08,142,line by line in changes.csv
-correction,"Whole bars, whole pieces",,160.56,160.56,9,line by line in changes.csv
-correction,Control parts counted again for the circuits of the first line,,-1238.14,-1238.14,43,line by line in changes.csv
-correction,Every line in cents: the price list has whole dollars,,14.16,14.16,810,line by line in changes.csv
-correction,"Wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",,1146.75,1146.75,37,line by line in changes.csv
-correction,What no list of the study has: plugs and whole reels for the motor cables,,-291.83,-291.83,23,line by line in changes.csv
-correction,"The parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",,271.91,271.91,177,line by line in changes.csv
-sum,To order: order.csv,150396,147491.13,-2904.87,,"with freight, spares and reserve, in US$"
+step of the plan,Five vacuum switches that no program reads,-137,-136.80,0.20,1,
+sum,The plan: planning/price_plan.csv,149172,149171.70,-0.30,,
+correction,"Bought motors, units and screws taken away with the freight share of a cell",,-555.47,-555.47,78,line by line in changes.csv
+correction,Terminals of the rails that wait taken away twice,,212.85,212.85,1,line by line in changes.csv
+correction,"Small parts, belts, holders and bands that only a waiting place needs",,-3475.63,-3475.63,155,line by line in changes.csv
+correction,"Whole bars, whole pieces",,187.54,187.54,9,line by line in changes.csv
+correction,Control parts counted again for the circuits of the first line,,-1502.23,-1502.23,43,line by line in changes.csv
+correction,Every line in cents: the price list has whole dollars,,11.08,11.08,816,line by line in changes.csv
+correction,"Wire, ferrules, terminals and RS485 cable of the cabinets, counted wire by wire",,1130.99,1130.99,37,line by line in changes.csv
+correction,What no list of the study has: plugs and whole reels for the motor cables,,373.37,373.37,34,line by line in changes.csv
+correction,"The parts of our own motors as they are ordered, in whole packs. Those for the motors and fans of the cells come with them",,278.99,278.99,177,line by line in changes.csv
+sum,To order: order.csv,149172,145833.20,-3338.80,,"with freight, spares and reserve, in US$"

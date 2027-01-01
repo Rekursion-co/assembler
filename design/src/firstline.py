@@ -13,6 +13,7 @@ import collections as C
 import csv
 import datetime as dt
 import io
+import math
 import os
 import pathlib
 import re
@@ -164,6 +165,7 @@ def build(P, out=HOME, days=True):
     F = first_frame.design(P)
     M = first_make.design(P, B, F)
     info['printed'] = {r['part']: f(r['pieces']) for r in M['parts'] if 'printed' in r['material']}
+    info['shops'] = first_days.shop_parts(M)
     pre = first_days.before(P, B, T, G, R, info, held)
     G.sort(key=lambda g: g['order_on'])
     first, goods, ready, last = first_days.start_day(G, when, pre)
@@ -210,12 +212,14 @@ def build(P, out=HOME, days=True):
     for k in ('places', 'cells', 'openings', 'guard', 'frame_parts', 'loose'):
         X[f'Frame/{k}.csv'] = F[k]
     X['Plan/before.csv'] = pre
+    p95 = next((f(r['p95_days']) for r in crews if r['crew'] == crew), r_['days'])
+    X['Plan/after.csv'] = first_days.after(first + dt.timedelta(math.ceil(p95)))
     X['Plan/trials.csv'] = first_days.trials(R, G, pre, held)
     X['Plan/line.csv'] = L
     X['Plan/crews.csv'] = crews
     X['Plan/cabinets.csv'] = first_days.cabinet_work(T)
     X['Plan/cable_hours.csv'] = first_days.cable_work(T)
-    for k, n in (('cut', 'cut_list'), ('bars', 'frame_cuts'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('units_cut', 'units_cut'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop'), ('used_mill', 'used_mill')):  # fmt: skip
+    for k, n in (('cut', 'cut_list'), ('bars', 'frame_cuts'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('units_cut', 'units_cut'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop'), ('cutters', 'cutters'), ('cell_screws', 'cell_screws'), ('used_mill', 'used_mill')):  # fmt: skip
         X[f'Making/{n}.csv'] = M[k]
     X = C.OrderedDict((k, v) for k, v in X.items() if v)
     facts = dict(first=first, goods=goods, ready=ready, last=last, days=r_['days'], crew=int(crew), lost=lost, no_part=no_part, gone=len(M['gone']), other=other_way(P, B, T, R, info))  # fmt: skip
@@ -297,7 +301,7 @@ def readme(P, X, fact, out):
         (f"Send the quotes, order the trial pieces and the long lines on {day('Order the trial')}", here('trial_order.csv', 'trial_order.csv') + ', ' + here('order.csv', 'order.csv') + ', ' + here('order_plan.csv', 'order_plan.csv') + ', ' + here('letters and lists', 'Papers/Quotes/Letter.md'), 'manager', f'Every shop has answered. {ask} lines say "ask": what to ask stands in Papers/Quotes/questions.csv. Owner and partner have agreed on Papers/Finished.md'),  # fmt: skip
         (f"Make the trials ({mills} need the used mills of step 4), then order the rest by {day('Main order')}" if any(r['what'].startswith('Main order') for r in X['order_dates.csv']) else 'Make the trials, then order the rest', up('trials.csv', 'design/Papers/trials.csv') + ', ' + here('trials of the cells', 'Plan/trials.csv') + ', ' + here('order_dates.csv', 'order_dates.csv'), 'technician', f'Each trial has passed. {late_cells}If a trial fails, buy the part of the study instead: `changes.csv` names it'),  # fmt: skip
         (f"Set up the used mills, saw and welder ({pre['W1']['start']})", here('order.csv', 'order.csv') + ', group workshop-buy', 'machinist', 'One test part from each machine measures as drawn. A machinist has reviewed the milling programs (F04), which are held back until then'),  # fmt: skip
-        (f"Put up frame and guard ({pre['Frame saw']['start']} to {pre['Guard']['end']}): saw, weld, mill, level, anchor, then the panels, the three doors with their locks and the steps to the aisle. The cells stand in the frame, and nobody may be near a cell that runs", up('assembly list of the frame', 'design/FirstLine/Assembly/frame.csv') + ', ' + here('frame_parts.csv', 'Frame/frame_parts.csv') + ', ' + here('frame_cuts.csv', 'Making/frame_cuts.csv') + ', ' + up('guard.csv', 'design/Frame/guard.csv') + ', ' + up('guard_extra.csv', 'design/Frame/guard_extra.csv') + ', ' + here('openings.csv', 'Frame/openings.csv'), 'machinist, welder, assembler', 'Frame level and anchored, every seam looked at. Lines V3 and V6 of the validation plan. **From here on: a door or a panel is open, or somebody is inside, then no cell runs**'),  # fmt: skip
+        (f"Put up frame and guard ({pre['Frame saw']['start']} to {pre['Guard']['end']}): saw, weld, paint, mill, level, anchor, then the panels, the three doors with their locks and the steps to the aisle. The cells stand in the frame, and nobody may be near a cell that runs", up('assembly list of the frame', 'design/FirstLine/Assembly/frame.csv') + ', ' + here('frame_parts.csv', 'Frame/frame_parts.csv') + ', ' + here('frame_cuts.csv', 'Making/frame_cuts.csv') + ', ' + up('guard.csv', 'design/Frame/guard.csv') + ', ' + up('guard_extra.csv', 'design/Frame/guard_extra.csv') + ', ' + here('openings.csv', 'Frame/openings.csv'), 'machinist, welder, assembler', 'Frame level and anchored, every seam looked at. Lines V3 and V6 of the validation plan. **From here on: a door or a panel is open, or somebody is inside, then no cell runs**'),  # fmt: skip
         ('Build the motor cell first. It cannot make its own motors, so its first ones are bought. It needs the power cabinet with the safety controller of the line, because the doors of the guard stop it', here('Plan/before.csv', 'Plan/before.csv') + ', ' + cell_('Motors'), 'machinist, assembler, electrician', pre['Motors proof']['must_be_proven']),  # fmt: skip
         ('Build mill cell, lathe cell and gauge cell in this order, with motors from the motor cell', ', '.join(map(cell_, ('Mill', 'Lathe', 'Gauge'))) + ', ' + up('cabinet of the cells', 'design/Electrical/Cells/README.md'), 'the same', '; '.join(pre[k + ' proof']['must_be_proven'] for k in ('Mill', 'Lathe', 'Gauge'))),  # fmt: skip
         ('Make motors, screws and linear units. Test the boards', here('own_motors.csv', 'Making/own_motors.csv') + ', ' + here('own_units.csv', 'Making/own_units.csv') + ' with the metal in ' + here('units_cut.csv', 'Making/units_cut.csv') + ', ' + up('electronics', 'electronics/README.md'), 'assembler, technician', 'P15 for each kind of motor, P21 for the first unit, P23 for the nuts, the bench tests of each board. A board that fails is bought: `changes.csv` names the part'),  # fmt: skip
@@ -305,7 +309,7 @@ def readme(P, X, fact, out):
         (f"Start the clock on {fact['first']}. Saw, mill and measure the parts of the machines, look at the level of the frame again", here('cut_list.csv', 'Making/cut_list.csv') + ', ' + here('parts.csv', 'Making/parts.csv') + ', ' + here('line.csv', 'Plan/line.csv'), f"crew of {fact['crew']}, machinist, helper", 'Each part passes its line of the inspection list'),  # fmt: skip
         (f"Build {len(X['Making/machines.csv']) - 1} kinds of machines and put them in their places. The cells stand still while somebody is inside the guard, and a panel that comes off for a machine goes back on. The other places stay empty", up('one assembly list for each machine', 'design/FirstLine/Assembly/README.md') + ', ' + here('machines.csv', 'Making/machines.csv') + ', ' + here('places.csv', 'Frame/places.csv'), 'assembler', 'Each machine has passed its test on the bench. Trial P10 hits the loaded frame with all machines in it'),  # fmt: skip
         ('Hoods and pipes for the fumes, then look at every panel of the guard again', up('Fumes', 'design/Papers/Fumes.md') + ', ' + up('guard.csv', 'design/Frame/guard.csv'), 'assembler', 'Line V6 of the validation plan once more'),  # fmt: skip
-        ('Pull the cables, connect the machines and the mains', here('cables.csv', 'Electrical/cables.csv') + ', ' + here('bus.csv', 'Electrical/bus.csv') + ', ' + here('feeds.csv', 'Electrical/feeds.csv') + ', ' + here('earth.csv', 'Electrical/earth.csv'), 'assembler, licensed electrician', 'The electrician has signed Papers/Electrician/tests.csv of the first line'),  # fmt: skip
+        ('Plug the machines in. Their cables lie in the frame since the weeks before the clock', here('cables.csv', 'Electrical/cables.csv') + ', ' + here('bus.csv', 'Electrical/bus.csv') + ', ' + here('feeds.csv', 'Electrical/feeds.csv') + ', ' + here('earth.csv', 'Electrical/earth.csv'), 'assembler, licensed electrician', 'The electrician has signed Papers/Electrician/tests.csv of the first line, except E10'),  # fmt: skip
         ('Prove the safety functions, then move each machine slowly and alone', here('Validation plan', 'Papers/Validation_plan.md') + ', ' + here('Hazards to sign', 'Papers/Hazards_to_sign.md') + ', ' + here('test sheets', 'Papers/Tests/README.md'), 'safety consultant, technician', 'Every line of validation.csv is signed. Nobody runs the line before that'),  # fmt: skip
         ('Dry run without parts, then the first product SB8', up('Hand steps', 'design/Papers/Hand_steps_SB8.md'), 'technician', 'The board SB8 passes its test. When the line counts as finished: Papers/Finished.md'),  # fmt: skip
     ]
@@ -323,6 +327,7 @@ def readme(P, X, fact, out):
         f"| Motors on drives | {len(drives)}, on {len(sup)} supplies of 48 V. The numbers of the whole line stay, so {len(X['Electrical/empty.csv'])} places in the cabinets are empty |",  # fmt: skip
         f"| Before the clock | {min(r['start'] for r in pre.values())} to {fact['ready']}: trials, workshop, frame, guard, cells, motors, cabinets. The goods alone would allow {fact['goods']} |",  # fmt: skip
         f"| Days on the clock | {c.get('p95_days', '?')} in 19 of 20 simulated runs with {fact['crew']} people, {fact['days']:.1f} without any fault. The days in which cells and people inside the guard would meet are counted twice |",  # fmt: skip
+        f"| After the clock | Safety tests with all machines, cameras, first product, instruction, papers: finished on {X['Plan/after.csv'][-1]['end']} if nothing fails. The clock counts the dry run and the 48 hours in one piece, and the safety tests come before both. [after.csv](Plan/after.csv) |",  # fmt: skip
         f"| Cables and cabinets | {cable:.0f} and {cab:.0f} hours of work, assumed minutes in design/inputs/first_hours.csv |",
         '',
         '## From an empty hall to a running line',
@@ -336,7 +341,7 @@ def readme(P, X, fact, out):
         f"- **Empty places.** {len(waits)} places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.",  # fmt: skip
         *late,
         way,
-        f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire.{plastic} Nobody has quoted yet.",  # fmt: skip
+        f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire.{plastic} {sum(bool(r['anodised']) for r in X['Making/parts.csv'])} parts go to an anodiser. All of them are made and sent before the clock starts, tasks Shop parts and Shops of [before.csv](Plan/before.csv). Nobody has quoted yet.",  # fmt: skip
         f"- **Parts for the used mills.** The mill cell leaves {len(vice)} parts that a person clamps on a used mill: {sum(f(r['mill_h']) for r in vice):.0f} h at the machine by calculation, and they are in the days above.{far} The reasons met most often: {most}. [used_mill.csv](Making/used_mill.csv) says why each part leaves the cell, which mill makes it and how it is held.",  # fmt: skip
         f"- **No used lathe.** The lathe cell takes its place, and a bench lathe turns what the cell cannot: {sum(int(f(r['first_line'])) for r in table('Lathe/data/work.csv') if r['work'] == 'outside')} parts of the line, and the turned parts of the four cells. It is on the list of the workshop, with a hand folder for the housings. If trial P21 or P22 fails, " + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip
         f"- **Our own boards have other plugs than the bought ones.** {sum(r['kind'] == 'D4' for r in X['Electrical/layout.csv'])} drives are our D4: [connections.csv]({'Electrical/connections.csv'}) names plug and pins, and says so in the last column. The rails carry our R1 ([rails.csv](Electrical/rails.csv)), and [own_sensors.csv](Electrical/own_sensors.csv) says where each core of our gap sensors and light gates goes. `--check` compares every end with the board that is bought.",  # fmt: skip
@@ -374,7 +379,7 @@ def drawings(T, out):
 
 
 # These answered 403, 429 or nothing when they were asked by hand
-SHUT = {'uk.rs-online.com', 'ie.rs-online.com', 'au.rs-online.com', 'homedepot.com', 'zyltech.com', 'motion.com', 'uswatersystems.com', 'diy.com', 'riegler.de'}  # fmt: skip
+SHUT = {'uk.rs-online.com', 'ie.rs-online.com', 'au.rs-online.com', 'homedepot.com', 'zyltech.com', 'motion.com', 'uswatersystems.com', 'diy.com', 'riegler.de', 'fhbrundle.co.uk'}  # fmt: skip
 
 
 def links():

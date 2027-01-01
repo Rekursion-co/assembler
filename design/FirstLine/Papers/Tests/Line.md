@@ -17,7 +17,7 @@ Made by `python design/src/first_papers.py`. Do not edit. Limits come from the d
 | 11 | Safety | V11 Cells and line together, see Validation_plan.md | signed | validation.csv |  |  |  |
 | 12 | Finished | A1 Safety is signed | Every line of hazards.csv, validation.csv, validation_cells.csv and Electrician/tests.csv has a name and a date, and no finding of severity danger is open without a signature | see Finished.md |  |  |  |
 | 13 | Finished | A2 Each machine and each cell has passed its own sheet | Every line of Tests/tests.csv says passed | see Finished.md |  |  |  |
-| 14 | Finished | A3 The product is right | Ten boards SB8 one after the other. Each passes its test. At least nine of ten without repair by hand | see Finished.md |  |  |  |
+| 14 | Finished | A3 The product is right | Ten boards SB8 one after the other. Each passes the electrical test at C-Passive-scanner and the camera check of Control/teach.py. At least nine of ten without repair by hand | see Finished.md |  |  |  |
 | 15 | Finished | A4 It runs without help | 48 hours in one piece without a safety stop. Stops that ask for material are counted and do not end the run | see Finished.md |  |  |  |
 | 16 | Finished | A5 The cells make what the line needs | One motor, one linear unit, one pallet of plates and one tray from the cells pass the tests P15, P21, P17 and P24 | see Finished.md |  |  |  |
 | 17 | Finished | A6 It can be kept alive | Spares.csv is on the shelf, settings are copied, the copy was put back once | see Finished.md |  |  |  |

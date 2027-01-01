@@ -50,8 +50,13 @@ H093,H-Finger-jig,1,"PETG, printed",profile camera1,24x75x52,16.9,,
 H095,H-Form-press,1,"PETG, printed",Angle camera,82x180x136,85.4,2 x M4,
 H096,H-Form-press,1,"PETG, printed",Datum probe,14x30x3,1.4,,
 T1-T3,H-Form-press,1,"PETG black, printed",Thickness laser,52x26x37,,,../electronics/T1/holders/holders.pdf
-H100,H-Polymer,1,"ASA, printed",IR and profile,24x24x19,11.1,,
-H102,H-Polymer,1,"ASA, printed",heater,26x24x22,9.7,,
+H100,H-Polymer,1,"ASA, printed",IR and profile,24x24x19,10.1,,
+feeds_H-Polymer_F7_cartridge,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_H-Polymer_F7_funnel,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_H-Polymer_F7_handle,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_H-Polymer_F7_hood,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_H-Polymer_F7_lid,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_H-Polymer_F7_tube_guide,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
 own_H-Polymer_Z6_-1_saddle,H-Polymer,1,"PETG, printed",,,,,Slides/drawings.pdf
 own_H-Polymer_Z6_1_saddle,H-Polymer,1,"PETG, printed",,,,,Slides/drawings.pdf
 H-Stock-saw_X1_Index_motor_saddle,H-Stock-saw,1,"PETG, printed",,,,,Slides/drawings.pdf
@@ -128,14 +133,8 @@ H177,N17,1,"PETG, printed",Beam 106,14x14x20,4.2,1 x M4,
 H180,N17,1,"PETG, printed",Seal reader,30x44x76,43.2,2 x M4,
 own_N17_Z4_saddle_L,N17,1,"PETG, printed",,,,,Slides/drawings.pdf
 own_N17_Z4_saddle_R,N17,1,"PETG, printed",,,,,Slides/drawings.pdf
-H181,N18,1,"PETG, printed",Clear beam inner,24x14x145,44.7,,
-H182,N18,1,"PETG, printed",Clear beam outer,24x14x145,44.7,3 x M4,
-H183,N18,1,"PETG, printed",End sensor-1,18x24x96,41.1,,
-H184,N18,1,"PETG, printed",End sensor1,18x24x96,41.1,,
-H185,N18,1,"PETG, printed",Pressure switch,42x42x40,37.4,,
 H186,N19,1,"PETG, printed",Corner imager,40x40x40,63.9,1 x M4,
 H197,S-Reference-witness,1,"PETG, printed",Climate recorder,36x26x112,63.0,1 x M4,
 H199,S-Reference-witness,1,"PETG, printed",Readhead,25x35x4,4.3,,
 T1-T4,S-Reference-witness,1,"PETG black, printed",Optical comparator,46x30x83,,2 x M4,../electronics/T1/holders/holders.pdf
 H209,S-Utility-witness,1,"PETG, printed",Luminance eye,2x27x18,1.4,,
-H212,S-Utility-witness,1,"PETG, printed",Vacuum gauge and flow meter,61x64x82,387.3,,

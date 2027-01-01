@@ -6,7 +6,7 @@ Made by `python design/src/first_papers.py`. Do not edit. **This is a proposal. 
 |---|---|---|---|
 | A1 | Safety is signed | Every line of hazards.csv, validation.csv, validation_cells.csv and Electrician/tests.csv has a name and a date, and no finding of severity danger is open without a signature | FirstLine/README.md, step 13 |
 | A2 | Each machine and each cell has passed its own sheet | Every line of Tests/tests.csv says passed | planning/machines.csv, column first_proof |
-| A3 | The product is right | Ten boards SB8 one after the other. Each passes its test. At least nine of ten without repair by hand | The first fill holds the parts of ten boards. Nine of ten is an assumption |
+| A3 | The product is right | Ten boards SB8 one after the other. Each passes the electrical test at C-Passive-scanner and the camera check of Control/teach.py. At least nine of ten without repair by hand | The first fill holds the parts of ten boards. Nine of ten is an assumption |
 | A4 | It runs without help | 48 hours in one piece without a safety stop. Stops that ask for material are counted and do not end the run | ROADMAP.md, stage 4 |
 | A5 | The cells make what the line needs | One motor, one linear unit, one pallet of plates and one tray from the cells pass the tests P15, P21, P17 and P24 | planning/trials.csv |
 | A6 | It can be kept alive | Spares.csv is on the shelf, settings are copied, the copy was put back once | assumption |
