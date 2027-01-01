@@ -21,8 +21,6 @@ H-Finger-jig,lock sensor1,I1,E2S-W15 1M,bought,"the hook is 8 x 5 mm, too small 
 H-Stock-saw,Encoded stop,I1,E2S-W15 1M,ours,"its head is drawn, electronics/I1/holders"
 L-Dispatch-station,Home switch,I1,E2S-W15 1M,ours,"its head is drawn, electronics/I1/holders"
 N11,tray sensor,I1,E2S-W15 1M,ours,"its head is drawn, electronics/I1/holders"
-N18,End sensor-1,I1,E2S-W15 1M,bought,"two light switches at the end of the lock: nobody looked for a head, because N18 leaves the first line"
-N18,End sensor1,I1,E2S-W15 1M,bought,"two light switches at the end of the lock: nobody looked for a head, because N18 leaves the first line"
 A-Service-holder,R7,I1,PR08-2DP,ours,"its bracket and the half disc on the shaft are drawn, electronics/I1/holders and Units"
 E-Drive,R2,I1,PR08-2DP,ours,"its bracket and the half disc on the shaft are drawn, electronics/I1/holders and Units"
 H-Assembly-jig,R7,I1,PR08-2DP,ours,"its bracket and the half disc on the shaft are drawn, electronics/I1/holders and Units"

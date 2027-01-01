@@ -25,8 +25,8 @@ C = {
     ('H-Finishing', 'Servo way'): (edge, 'as the X axis'),
     ('H-Finishing', 'Braked plunge'): (edge / 2, 'half the cutting force pushes the cutter away'),
     ('H-Polymer', 'dry feed'): (
-        30,
-        'filament push. Not found in a published source: 40 N fitted, measure on the first cartridge',
+        81,
+        '30 N at the nozzle, assumed, and the friction of a dirty tube with 380 degrees of bends: filamentway.py. Trial P36 measures it',
     ),
     ('H-Turning', 'Guided electric lift'): (
         1.2 * draw,

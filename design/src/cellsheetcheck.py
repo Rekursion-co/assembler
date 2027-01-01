@@ -2354,7 +2354,8 @@ def drawn_faults(S, t):
     s8, r8 = first(S, r'\(\+[\d.]+/0\)')
     if s8:
         yield 'wrong limits of a fit', s8, lambda d: swap(d, s8.number - 1, '(+0.0', '(+0.1')
-    s10, r10 = next(((s, r) for s in S for r in s.rows if two_fits(s, (r,), r'\1 X9')), (None, None))
+    nine = lambda r: re.search(FIT, r['what'])[2][:-1] + '9'  # noqa: E731  # not where the words name that one too
+    s10, r10 = next(((s, r) for s in S for r in s.rows if re.search(FIT, r['what']) and two_fits(s, (r,), nine(r))), (None, None))  # fmt: skip
     if s10:
         code = re.search(FIT, r10['what'])[0]
         yield 'a line and the words name two fits', s10, lambda d: swap(
@@ -2745,11 +2746,12 @@ def test(name):
     doc = fitz.open(stream=pdf, filetype='pdf')
     more = [', continued' in q.get_text() for q in doc] + [False]
     alone = [i for i in range(min(3, len(doc) - 2), len(doc) - 1) if not more[i] and not more[i + 1]]  # the last page has the notes
-    doc.delete_page(alone[0])
-    again = pages(fitz.open(stream=doc.tobytes(), filetype='pdf'))
-    for q in again:
-        q.group = next(s.group for s in S if s.title == q.title)
-    out.append(('a sheet is missing', whole(t, again)))
+    if len(doc) > 1 and alone:  # the tool clip has one sheet
+        doc.delete_page(alone[0])
+        again = pages(fitz.open(stream=doc.tobytes(), filetype='pdf'))
+        for q in again:
+            q.group = next(s.group for s in S if s.title == q.title)
+        out.append(('a sheet is missing', whole(t, again)))
     for what, g, change in list_faults(t, F):
         G = {k: [dict(r) for r in v] if isinstance(v, list) else v for k, v in F.items()}
         try:

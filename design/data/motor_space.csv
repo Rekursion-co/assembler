@@ -98,7 +98,7 @@ H-Mill-drill,H-Mill-drill/X1,X servo way1,CS-42,137.0x42.3x42.3,part of its stag
 H-Mill-drill,H-Mill-drill/X2,Clamp drive,CS-42,169.0x42.3x42.3,part of its stage: motor on the end,0.0,,1238.5 2187.5 574.0,169.0x42.3x42.3,13x148x10,table
 H-Mill-drill,H-Mill-drill/Y3,Y servo way-1,CS-42,42.3x137.0x42.3,part of its stage: motor on the end,0.0,,779.0 2412.5 544.0,42.3x137.0x42.3,24x310x24,fixed
 H-Mill-drill,H-Mill-drill/Z4,Braked servo Z,CS-42,42.3x42.3x169.0,part of its stage: motor on the end,0.0,,950.0 2409.0 572.0,42.3x42.3x169.0,60x20x225,fixed
-H-Polymer,H-Polymer/F7,dry feed encoder,CS-42S,42.3x42.3x52,"own unit, Units/H-Polymer_F7",0.0,0.0,1246.0 2430.0 520.0,42.3x52x42.3,,fixed
+H-Polymer,H-Polymer/F7,dry feed encoder,CS-42S,42.3x42.3x52,"own unit, Units/H-Polymer_F7",0.0,0.0,999.0 1874.5 955.8,42.3x52x42.3,,fixed
 H-Polymer,H-Polymer/X1,X stage,CS-42,40.0x180.5x40.0,part of its stage: 5:1 geared motor across the rack,0.0,,1000.0 2362.2 836.0,40.0x180.5x40.0,350x38x24,y
 H-Polymer,H-Polymer/Y2,transfer drive-1,CS-42,40.0x97.0x40.0,"part of its stage: motor folded beside it, 1:1 belt",0.0,,845.2 2396.5 702.0,40.0x97.0x40.0,34x490x28,fixed
 H-Polymer,H-Polymer/Y2,transfer drive1,CS-42,40.0x97.0x40.0,"part of its stage: motor folded beside it, 1:1 belt",0.0,,1154.8 2396.5 702.0,40.0x97.0x40.0,34x490x28,fixed

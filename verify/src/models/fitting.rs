@@ -10,6 +10,9 @@ use crate::judge::{Finding, Worst, least, most, round};
 use crate::physics::values::Dice;
 use crate::table::{Design, Row, num};
 
+/// Lines until a cell has paid for itself that saves nothing.
+const NEVER: f64 = 999.0;
+
 pub fn run(d: &Design) -> Vec<Finding> {
     look_at(d, 4)
 }
@@ -899,7 +902,12 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
     for gauge in ["no", "yes"] {
         let saves = |case: &str| pay(gauge, "by hand") - pay(gauge, case) - wear;
         let (first, later) = (saves("expected, first"), saves("expected, later"));
-        let n = if first >= price { price / first } else { 1.0 + (price - first) / later };
+        // a cell that saves nothing never pays. A negative number of lines would look better than a good one
+        let n = match () {
+            _ if first >= price => price / first,
+            _ if later > 0.0 => 1.0 + (price - first) / later,
+            _ => NEVER,
+        };
         let with = if gauge == "yes" { "with" } else { "without" };
         lines
             .see(n, format!("{with} the gauge cell: US${first:.0} at the first line, US${later:.0} at each later one"));

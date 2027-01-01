@@ -157,7 +157,7 @@ Programs,H-Mill-drill_018,1,130 x 12 x 10,2,only a vice holds it
 Outlines,H-Mill-drill_031,1,152 x 101 x 80,5,no place for the clamps
 Programs,H-Polymer_006,1,72 x 12 x 2,1,no place for the clamps
 Programs,H-Polymer_007,1,72 x 12 x 2,1,no place for the clamps
-Programs,H-Polymer_019,1,120 x 18 x 18,3,only a vice holds it
+Programs,H-Polymer_019,1,123.6 x 20 x 18,4,only a vice holds it
 Programs,H-Turning_001,1,365 x 350 x 270,3,only the pit holds it
 Outlines,H019_A-Service-holder_spring_locknew-1,1,26 x 14.1 x 10,2,no place for the clamps
 Outlines,H020_A-Service-holder_spring_locknew1,1,26 x 14.1 x 10,2,no place for the clamps
@@ -222,7 +222,7 @@ Outlines,J190_H-Polymer_transfer_drive-1_second_stage,1,68 x 52 x 32,4,needs mor
 Outlines,J195_H-Polymer_transfer_drive1_second_stage,1,64 x 63 x 50,4,needs more metal along two axes
 Outlines,J199_H-Polymer_Y_linear_motor-1,1,64 x 28 x 6,3,too thin to be turned over
 Outlines,J202_H-Polymer_Y_linear_motor1,1,64 x 28 x 6,3,too thin to be turned over
-Outlines,J207_H-Polymer_Z_screw_module,1,16 x 14 x 3,1,no place for the clamps
+Outlines,J207_H-Polymer_Z_screw_module,1,27 x 16 x 5,1,no place for the clamps
 Outlines,J218_H-Stock-saw_Linear_motor_guide,1,471.5 x 105 x 73.25,4,the probe finds no flat face at its ends
 Outlines,J220_H-Stock-saw_Z_screw_column,1,170 x 85.75 x 71.5,4,no place for the clamps
 Outlines,J227_H-Turning_Guided_electric_lift,1,68 x 22 x 20,3,only a vice holds it

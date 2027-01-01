@@ -903,14 +903,16 @@ H-Polymer,H-Polymer/X1,X stage,body,J183,carriage of X stage,3,z,-1,987.5,2192.5
 H-Polymer,H-Polymer/X1,X stage,body,J183,carriage of X stage,3,z,-1,987.5,2217.5,846.0,8.0,0.0,4.0,12,0.5,4.0,8.0,maker's threads
 H-Polymer,H-Polymer/X1,X stage,machine,J183,carriage of Y linear motor-1,5,z,-1,868.0,2190.0,806.55,6.0,2.0,8.0,12,0.0,8.0,22.7,maker's threads
 H-Polymer,H-Polymer/X1,X stage,machine,J183,carriage of Y linear motor-1,5,z,-1,868.0,2220.0,806.55,6.0,0.0,8.0,12,0.0,8.0,22.7,maker's threads
-H-Polymer,H-Polymer/X1,X stage,body,J184,rack of X stage,5,z,1,917.5,2263.5,815.0,8.0,0.0,10.1,16,0.0,8.5,28.8,new
-H-Polymer,H-Polymer/X1,X stage,body,J184,rack of X stage,5,z,1,966.5,2264.5,815.0,8.0,0.0,10.1,16,0.0,8.5,28.8,new
-H-Polymer,H-Polymer/X1,X stage,piece,J184,J209,5,z,-1,942.5,2249.5,790.9,11.0,13.1,11.1,20,0.0,9.5,28.8,new
-H-Polymer,H-Polymer/X1,X stage,piece,J184,J209,5,z,-1,955.5,2253.5,790.9,11.0,13.1,11.1,20,0.0,9.5,28.8,new
-H-Polymer,H-Polymer/X1,X stage,body,J185,rack of X stage,5,z,1,995.5,2263.5,815.0,8.0,0.0,10.1,16,0.0,8.5,28.8,new
-H-Polymer,H-Polymer/X1,X stage,body,J185,rack of X stage,5,z,1,1054.5,2264.5,815.0,8.0,0.0,10.1,16,0.0,8.5,28.8,new
-H-Polymer,H-Polymer/X1,X stage,piece,J208,J185,3,y,1,993.9,2221.0,803.9,7.5,20.5,6.0,12,0.0,5.0,10.2,new
-H-Polymer,H-Polymer/X1,X stage,piece,J208,J185,3,y,1,993.9,2221.0,818.9,7.5,24.5,6.0,12,0.0,5.0,10.2,new
+H-Polymer,H-Polymer/X1,X stage,body,J184,rack of X stage,5,z,1,995.5,2263.5,815.0,8.0,0.0,10.1,16,0.0,8.5,28.8,new
+H-Polymer,H-Polymer/X1,X stage,body,J184,rack of X stage,5,z,1,1054.5,2264.5,815.0,8.0,0.0,10.1,16,0.0,8.5,28.8,new
+H-Polymer,H-Polymer/X1,X stage,piece,J184,J208,4,x,-1,997.0,2209.0,800.0,10.0,32.0,7.9,16,0.0,6.5,18.0,new
+H-Polymer,H-Polymer/X1,X stage,piece,J184,J208,4,x,-1,997.0,2217.0,808.0,10.0,32.0,7.9,16,0.0,6.5,18.0,new
+H-Polymer,H-Polymer/X1,X stage,body,J185,rack of X stage,5,z,1,917.5,2263.5,815.0,8.0,0.0,10.1,16,0.0,8.5,28.8,new
+H-Polymer,H-Polymer/X1,X stage,body,J185,rack of X stage,5,z,1,966.5,2264.5,815.0,8.0,0.0,10.1,16,0.0,8.5,28.8,new
+H-Polymer,H-Polymer/X1,X stage,piece,J185,J209,5,z,-1,942.5,2249.5,790.9,11.0,13.1,11.1,20,0.0,9.5,28.8,new
+H-Polymer,H-Polymer/X1,X stage,piece,J185,J209,5,z,-1,955.5,2253.5,790.9,11.0,13.1,11.1,20,0.0,9.5,28.8,new
+H-Polymer,H-Polymer/X1,X stage,piece,J183,J186,3,y,1,961.4,2219.5,850.4,7.5,45.5,6.0,12,0.0,5.0,10.2,new
+H-Polymer,H-Polymer/X1,X stage,piece,J183,J186,3,y,1,975.4,2219.5,850.4,7.5,45.5,6.0,12,0.0,5.0,10.2,new
 H-Polymer,H-Polymer/Y2,transfer drive-1,direct,unit of transfer drive-1,wall-1,5,x,-1,823.0,2060.0,633.0,5.0,0.0,6.0,10,0.0,6.0,64.6,maker's base holes
 H-Polymer,H-Polymer/Y2,transfer drive-1,direct,unit of transfer drive-1,wall-1,5,x,-1,823.0,2060.0,663.0,5.0,0.0,6.0,10,0.0,6.0,64.6,maker's base holes
 H-Polymer,H-Polymer/Y2,transfer drive-1,direct,unit of transfer drive-1,wall-1,5,x,-1,823.0,2160.0,633.0,5.0,0.0,6.0,10,0.0,6.0,64.6,maker's base holes
@@ -989,12 +991,12 @@ H-Polymer,H-Polymer/Z5,Z screw module,body,J206,carriage of Z screw module,3,y,-
 H-Polymer,H-Polymer/Z5,Z screw module,body,J206,carriage of Z screw module,3,y,-1,988.5,2239.0,804.9,9.3,2.7,3.0,12,0.0,3.0,17.1,maker's threads
 H-Polymer,H-Polymer/Z5,Z screw module,machine,J206,sliding barrel,3,x,1,991.0,2242.9,788.8,7.5,12.5,6.0,12,0.0,5.0,7.9,new
 H-Polymer,H-Polymer/Z5,Z screw module,machine,J206,sliding barrel,3,x,1,991.0,2245.9,778.8,8.0,0.0,5.5,12,0.0,4.5,7.9,new
-H-Polymer,H-Polymer/Z5,Z screw module,direct,nut of Z screw module,sliding barrel with J207,3,y,-1,993.9,2249.0,730.8,7.5,26.5,6.0,12,0.0,5.0,9.6,new
-H-Polymer,H-Polymer/Z5,Z screw module,direct,nut of Z screw module,sliding barrel with J207,3,y,-1,1000.9,2249.0,738.8,7.5,26.5,6.0,12,0.0,5.0,9.6,new
-H-Polymer,H-Polymer/Z5,Z screw module,body,J208,rail of Z screw module,4,y,1,975.0,2221.0,778.0,8.0,0.0,5.9,12,0.0,4.5,31.9,new
-H-Polymer,H-Polymer/Z5,Z screw module,body,J208,rail of Z screw module,4,y,1,987.0,2221.0,810.0,10.0,18.0,8.0,16,0.0,8.0,31.9,new
+H-Polymer,H-Polymer/Z5,Z screw module,direct,J207,nut of Z screw module,4,x,-1,1005.0,2256.0,730.9,4.1,0.0,7.8,10,0.0,6.4,17.0,new
+H-Polymer,H-Polymer/Z5,Z screw module,direct,J207,nut of Z screw module,4,x,-1,1005.0,2275.0,738.9,4.1,0.0,7.0,10,0.8,5.6,17.0,new
 H-Polymer,H-Polymer/Z5,Z screw module,body,J208,rail of Z screw module,4,y,1,975.0,2221.0,810.0,10.0,18.0,8.0,16,0.0,8.0,31.9,new
 H-Polymer,H-Polymer/Z5,Z screw module,body,J208,rail of Z screw module,4,y,1,987.0,2221.0,778.0,8.0,0.0,5.9,12,0.0,4.5,31.9,new
+H-Polymer,H-Polymer/Z5,Z screw module,body,J208,rail of Z screw module,4,y,1,975.0,2221.0,778.0,8.0,0.0,5.9,12,0.0,4.5,31.9,new
+H-Polymer,H-Polymer/Z5,Z screw module,body,J208,rail of Z screw module,4,y,1,986.0,2221.0,810.0,10.0,18.0,8.0,16,0.0,8.0,31.9,new
 H-Polymer,H-Polymer/Z5,Z screw module,machine,J208,rail of X stage,4,z,1,961.0,2193.0,822.0,8.0,0.0,5.9,12,0.0,4.5,32.4,new
 H-Polymer,H-Polymer/Z5,Z screw module,machine,J208,rail of X stage,4,z,1,1001.0,2217.0,822.0,8.0,0.0,5.9,12,0.0,4.5,32.4,new
 H-Polymer,H-Polymer/Z5,Z screw module,machine,J208,rail of X stage,4,z,1,961.0,2217.0,822.0,8.0,0.0,5.9,12,0.0,4.5,32.4,new

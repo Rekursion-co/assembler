@@ -1,5 +1,5 @@
 """Heads for our own light gate G1 in the first line, in place of the holders with the bought gate. Writes electronics/G1/holders.
-At the storage N02 it takes the place of H125 and H126. Five other places are in MORE below: there the foot and the arm of the old holder stay, and a new pocket goes on it.
+At the storage N02 it takes the place of both heads. Five other places are in MORE below: there the foot and the arm of the old holder stay, and a new pocket goes on it.
 
 A hood of 15 mm goes over the light end of the receiver, so that no lamp under the ceiling shines into the eye.
 The head stands on the same screw. Its pocket is open towards the beam: 32 x 10 x 4.8 mm with the wires, two side walls, light at the top.
@@ -27,7 +27,7 @@ HOOD, BORE, WALL, FIT = (
     1.2,
     0.15,
 )  # mm: length of the hood, its square opening, its walls, room round the head
-MACHINE, HEADS = 'N02', (('Beam sender', 'H126', 1, 'S'), ('Beam receiver', 'H125', -1, 'R'))
+MACHINE, HEADS = 'N02', (('Beam sender', 1, 'S'), ('Beam receiver', -1, 'R'))
 # place, item -> version, way of the light, where it goes through (the two sides) and how high the front of the board stands along the light, all mm of the machine.
 # None: as at the bought gate. The old holder of E-Drive has a floor of 3 mm between gate and disc, and the one of Gap eye1 is open on the side away from Gap eye0
 MORE = {
@@ -114,18 +114,19 @@ def more(q, nest, old, shapes_old, first):
 def main(check):
     every = json.loads((D / 'data/source.json').read_text(encoding='utf-8'))
     q = every[MACHINE]
-    old = {r['no']: r for r in rd(D / 'Holders/holders.csv')}
+    old = {(r['machine'], r['item']): r for r in rd(D / 'Holders/holders.csv')}
     shapes_old = json.loads((D / 'Holders/shapes.json').read_text(encoding='utf-8'))
     nest = {(r['variant'], r['what']): r for r in rd(D.parent / 'electronics/G1/nest.csv')}
     size = [float(nest['S', 'corner_high'][k]) - float(nest['S', 'corner_low'][k]) for k in ('x_mm', 'y_mm', 'z_mm')]
     names = {n for n, *_ in HEADS}
     others = [p for p in q['parts'] if p['name'] not in names]
     bad, rows, shapes, light = [], [], {}, {}
-    for i, (name, was, way, kind) in enumerate(HEADS, 1):
-        r = old.get(was)
-        if not r or (r['machine'], r['item']) != (MACHINE, name):
-            bad.append(f'{was} is no longer the head {name}')
+    for i, (name, way, kind) in enumerate(HEADS, 1):
+        r = old.get((MACHINE, name))
+        if not r:
+            bad.append(f'no holder for {name}')
             continue
+        was = r['no']
         s = shapes_old[was]
         lo, hi = np.array(s['add'][0][:3]), np.array(s['add'][0][3:])
         mid = (lo + hi) / 2

@@ -4,7 +4,7 @@
 
 For the competent person. Each line is one entry of [hazards.csv](hazards.csv). Sign a line only after you have seen the evidence and the named tests have passed. An empty line means: not accepted. Nothing on these sheets is signed yet, and nobody may work on the line before all of them are.
 
-143 hazards. Risk that is left by our own judgement: 118 low, 25 medium. Your judgement goes first.
+144 hazards. Risk that is left by our own judgement: 119 low, 25 medium. Your judgement goes first.
 
 ## Crushing
 
@@ -39,7 +39,7 @@ Evidence: [Electrical/safety.csv](../Electrical/safety.csv), [Electrical/Safety/
 | 48 | H-Finishing | 3 driven axes. Strongest Z3: up to 759 N. Most energy 0.1 J, longest stopping way 38 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
 | 50 | H-Form-press | 4 driven axes. Strongest Z2: up to 1272 N. Most energy 0.1 J, longest stopping way 120 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
 | 54 | H-Mill-drill | 5 driven axes. Strongest X2: up to 938 N. Most energy 0.0 J, longest stopping way 15 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 56 | H-Polymer | 7 driven axes. Strongest F7: up to 337 N. Most energy 0.1 J, longest stopping way 83 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 56 | H-Polymer | 7 driven axes. Strongest Z5: up to 336 N. Most energy 0.1 J, longest stopping way 83 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
 | 59 | H-Stock-saw | 6 driven axes. Strongest Z5: up to 859 N. Most energy 0.0 J, longest stopping way 38 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
 | 62 | H-Turning | 7 driven axes. Strongest Z4: up to 1031 N. Most energy 0.0 J, longest stopping way 7 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
 | 65 | L-Dispatch-station | 1 driven axes. Strongest Y1: up to 276 N. Most energy 0.0 J, longest stopping way 38 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
@@ -346,3 +346,13 @@ Evidence: [Electrical/safety.csv](../Electrical/safety.csv), [Electrical/Safety/
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
 | 143 | Control | Program or bus fault while somebody works at a machine | 2 1 2, d | The program cannot close the contactors: only the safety controller can. Bus watchdog stops every drive in 0.1 s | low | V1 V3 |  |
+
+## Changing the filament
+
+Left over: Nobody has tried it yet, trial P36 comes first
+
+Evidence: [Control/START.md](../Control/START.md)
+
+| No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
+|---|---|---|---|---|---|---|---|
+| 144 | H-Polymer, shelf | Fingers in the gears of the extruder, hot nozzle behind the panel, 2 kg taken out at knee height with 45 cm of room | 1 1 1, a | Own padlock in the door switch before anybody goes in. Nozzle below 170 °C first. Both hands on the cartridge, the lid of the extruder stays on | low | V8 |  |

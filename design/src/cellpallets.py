@@ -776,11 +776,14 @@ def test(cell):
 
     plant('a high blank and a low one change places', swap, head=True)
     plant('the lowest blank is 60 mm higher than the list says', higher)
-    plant('a blank stands 250 mm further right', aside)
+    # on the bed there may be nothing beside a short blank, so there it is planted on the loads that reach furthest right
+    right = lambda q: max(b[3] for _, _, b, _, _ in look.m.stand(q, look.rooms)[1])  # noqa: E731
+    wide = clean if cell == 'Mill' else sorted(L, key=lambda q: (-right(q), q['no']))[:4]
+    plant('a blank stands 250 mm further right', aside, on=wide)
     plant('a program that nobody has read', gone)
     # on the bed that harms only where a cutter comes low, and which loads the test has chosen changes with every plan
-    deep = clean if cell == 'Mill' else sorted(L, key=lambda q: (low(q), q['no']))[:4]
-    plant('all bars and clamps are 12 mm higher', bars, on=deep)
+    low_ = clean if cell == 'Mill' else sorted(L, key=lambda q: (low(q), q['no']))[:4]
+    plant('all bars and clamps are 12 mm higher', bars, on=low_)
     bars_ = (look.m if cell == 'Mill' else look.m.mill).bars
     most = max(
         bars_, key=lambda n: len(bars_[n])
@@ -794,13 +797,16 @@ def test(cell):
     rooms, tools = look.rooms, look.tools
 
     def lower(q):
-        n = look.m.stand(q, rooms)[1][0][1]
+        blanks = look.m.stand(q, rooms)[1]
+        n = blanks[0][1]
+        if cell == 'LongMill':  # the one that comes lowest of all, see above
+            n = min((b[1] for b in blanks if rooms[b[1]][1]), key=lambda n: min(w[0] for v in rooms[n][1].values() for w in v))  # fmt: skip
         look.rooms = rooms | {n: (rooms[n][0], deeper(rooms, n))}
 
     def short(q):
         look.tools = {k: v | dict(long=v['long'] - 25, reach=min(v['reach'], v['long'] - 25)) for k, v in tools.items()}
 
-    plant('a program goes 14 mm deeper than its row says', None, lower, lambda: setattr(look, 'rooms', rooms))
+    plant('a program goes 14 mm deeper than its row says', None, lower, lambda: setattr(look, 'rooms', rooms), on=low_)  # fmt: skip
     plant('every cutter is 25 mm shorter', None, short, lambda: setattr(look, 'tools', tools))
     if 'P' in tools:
         slim = lambda q: setattr(look, 'tools', tools | {'P': tools['P'] | dict(reach=6.0)})  # noqa: E731

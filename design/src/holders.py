@@ -90,6 +90,7 @@ OWN = {
     ('N20', 'Level eye'): 'glued flat on the outside of End1 over a 10 mm hole, drilled at assembly',
     ('A-Datum-press', 'Load cell'): 'unit A-Datum-press_cell_seat: housing, plunger and cover, Units/feeds.pdf',
     ('N12', 'LWorm'): 'plate under the gearbox feet, its own holes',
+    ('H-Polymer', 'heater'): 'unit H-Polymer_head: hot block, Units/feeds.pdf',
     ('H-Polymer', 'Shutter hoist motor'): 'unit H-Polymer_Z4: bracket, Units/feeds.pdf',
     ('N17', 'Outer leaf winch'): 'unit N17_Z2: bracket, Units/feeds.pdf',
     ('N17', 'Inner leaf winch'): 'unit N17_Z3: bracket, Units/feeds.pdf',

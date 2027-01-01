@@ -24,7 +24,6 @@ F4,2,N12 logic,1.0,P-L2,rail N12,0.75
 F4,3,N13 logic,3.0,P-L2,rail N13,0.75
 F4,4,N14 logic,4.0,P-L2,rail N14,0.75
 F4,5,N17 logic,5.0,P-L2,rail N17,0.75
-F4,6,N18 logic,1.0,P-L2,rail N18,0.75
 F4,8,S-Reference-witness logic,1.0,P-L2,rail S-Reference-witness,0.75
 F5,1,A-Service-holder logic,1.0,P-L3,rail A-Service-holder,0.75
 F5,6,E-Harness logic,3.0,P-L3,rail E-Harness,0.75
@@ -57,7 +56,6 @@ F9,9,N03 switched,1.0,P-S2,rail N03,0.75
 F9,11,N11 switched,1.0,P-S2,rail N11,0.75
 F9,12,N12 switched,1.0,P-S2,rail N12,0.75
 F10,1,N14 switched,1.0,P-S2,rail N14,0.75
-F10,2,N18 switched,1.0,P-S2,rail N18,0.75
 F10,3,N19 switched,1.0,P-S2,rail N19,0.75
 F10,6,S-Reference-witness switched,1.0,P-S2,rail S-Reference-witness,0.75
 F10,8,S-Utility-witness switched,1.0,P-S2,rail S-Utility-witness,0.75

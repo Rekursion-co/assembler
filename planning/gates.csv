@@ -118,8 +118,10 @@ F220,A,owner,the third used mill and no mill cell
 F221,not in v1,nobody,"axis cell, not built"
 F222,D,technician,a person looks at every axis before the first home run
 F225,D,technician,one cell works at a time
-F226,A,owner,the line runs from the aisle without N18
 F232,F,technician,"a flat ratchet with a torque setting, or the hand key and a mark on each of these screws"
+F240,not in v1,nobody,boards are finished by hand
+F241,F,technician,a bought dry box on the bench
+F242,F,technician,a bought complete print head on the same carriage
 F260,C,technician and safety consultant,"a bought cover round the wheel, or a shop grinds the rotors"
 F264,E,technician,a print shop makes the holders from the solid models
 F268,C,electrician,the electrician changes breaker or cable before the cells get power
@@ -127,8 +129,8 @@ F271,B,electrician,the cabinet builder draws them again from our wire lists
 F272,C,electrician,the electrician picks another breaker and thicker wire
 F273,C,electrician,the electrician picks another fuse
 F274,F,technician,the files are copied by hand
-F281,D,technician,"buy the button for 25 lbf (110 N), which shops have: it goes into the same seat and winds seven of ten kinds of motor"
 F280,D,technician,"buy that kind of motor, FirstLine/changes.csv names each"
+F281,D,technician,"buy the button for 25 lbf (110 N), which shops have: it goes into the same seat and winds seven of ten kinds of motor"
 F284,D,technician,buy the 42 and 57 mm motors
 F285,D,technician,a person drives the four screws
 F286,D,machinist,a workshop grinds the rotors between centres
@@ -137,10 +139,10 @@ F288,A,buyer,"leave parts out, in the order of planning/price_plan.csv"
 F289,D,technician,buy the motors with brake
 F290,D,technician,"a second person at the bench, or bought motors for the last machines"
 F291,D,technician,scrape the rims by hand
-F297,B,machinist,"scrape the seats, or a steel plate ground by a workshop"
-F302,C,technician,bend the lever so that it comes on where the list says
 F294,D,technician,"turn the pump faster, or the bought pump: it fits the same holes"
 F295,not in v1,nobody,the fan is bought
+F297,B,machinist,"scrape the seats, or a steel plate ground by a workshop"
+F302,C,technician,bend the lever so that it comes on where the list says
 F306,C,technician,a bought filter fan of 120 mm: it fits the same opening
 F307,E,electrician,look at the thermometer of each cabinet once a shift
 F308,E,electrician,a bought filter fan of 120 mm: it fits the same opening

@@ -273,7 +273,7 @@ FEED = {
     'Powered track': (24, 150, 6),
     'belt-1': (24, 150, 6),
     'Bucket': (40, 100, 5),
-    'dry feed': (40, 60, 0.5),
+    'dry feed': (90, 60, 0.5),
     'Payoff brake': (4, 100, 0.5),
     'Heater fan': (2, 5000, 0.05),
 }

@@ -157,7 +157,7 @@ Programs,H-Mill-drill_018,1,130 x 12 x 10,only a vice holds it,second used mill,
 Outlines,H-Mill-drill_031,1,152 x 101 x 80,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",4,0.00,0.39,0.16
 Programs,H-Polymer_006,1,72 x 12 x 2,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
 Programs,H-Polymer_007,1,72 x 12 x 2,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
-Programs,H-Polymer_019,1,120 x 18 x 18,only a vice holds it,second used mill,a milling shop,in the vice,3,0.00,0.13,0.05
+Programs,H-Polymer_019,1,123.6 x 20 x 18,only a vice holds it,second used mill,a milling shop,in the vice,4,0.00,0.20,0.08
 Programs,H-Turning_001,1,365 x 350 x 270,only the pit holds it,second used mill,a milling shop,"on blocks on the table, clamped at its lower frame",3,0.00,0.52,0.21
 Outlines,H019_A-Service-holder_spring_locknew-1,1,26 x 14.1 x 10,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
 Outlines,H020_A-Service-holder_spring_locknew1,1,26 x 14.1 x 10,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
@@ -222,7 +222,7 @@ Outlines,J190_H-Polymer_transfer_drive-1_second_stage,1,68 x 52 x 32,needs more 
 Outlines,J195_H-Polymer_transfer_drive1_second_stage,1,64 x 63 x 50,needs more metal along two axes,second used mill,a milling shop,"in the vice, turned over twice",3,0.00,0.94,0.37
 Outlines,J199_H-Polymer_Y_linear_motor-1,1,64 x 28 x 6,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.16,0.06
 Outlines,J202_H-Polymer_Y_linear_motor1,1,64 x 28 x 6,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.16,0.06
-Outlines,J207_H-Polymer_Z_screw_module,1,16 x 14 x 3,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,J207_H-Polymer_Z_screw_module,1,27 x 16 x 5,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
 Outlines,J218_H-Stock-saw_Linear_motor_guide,1,471.5 x 105 x 73.25,the probe finds no flat face at its ends,second used mill,a milling shop,"under fingers on a flat plate, a person finds its edge",3,0.00,2.32,0.93
 Outlines,J220_H-Stock-saw_Z_screw_column,1,170 x 85.75 x 71.5,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",4,0.00,1.53,0.61
 Outlines,J227_H-Turning_Guided_electric_lift,1,68 x 22 x 20,only a vice holds it,second used mill,a milling shop,in the vice,3,0.00,0.18,0.07

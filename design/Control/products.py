@@ -334,8 +334,8 @@ def main():
         )
         for b in check(C[q], name)
     ]
-    waits, wrong = line.waits(C)
-    wrong += line.waits(C, line.table('line_aisle'))[1]
+    waits, wrong = line.waits(C, line.table('line_loader'))
+    wrong += line.waits(C)[1]
     out = {}
     for q, c in C.items():
         J = [j for j in c['moves'] if j.removesuffix(' (way back)') in c.get('products', ())]

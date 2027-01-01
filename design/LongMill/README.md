@@ -4,7 +4,7 @@ A light milling machine with a bed of 2.4 metres. It makes the parts that are to
 
 ![Computer drawing of the long mill without its housing, with bars, a plate and pallets on its bed](../../docs/media/long-mill.jpg)
 
-**We calculated it against used mills, and used mills win.** A mill cell with two used mills is the cheapest mixture for one line: machines, pay and shop together US$245,400. With a long mill in place of one of them it is US$278,800, and a workshop without any used mill pays US$275,000 with one of each and US$283,800 with two. The [table](#a-line-without-used-mills) shows all of them. So build this mill only if you cannot get used machines, do not want to depend on them, or build many lines.
+**We calculated it against used mills, and used mills win.** A mill cell with two used mills is the cheapest mixture for one line: machines, pay and shop together US$245,000. With a long mill in place of one of them it is US$279,000, and a workshop without any used mill pays US$273,800 with one of each and US$283,400 with two. The [table](#a-line-without-used-mills) shows all of them. So build this mill only if you cannot get used machines, do not want to depend on them, or build many lines.
 
 It stands beside the line, not in it. With its housing it takes 1.8 by 3.6 metres and weighs about 1,670 kg.
 
@@ -48,13 +48,13 @@ In a milling program `M21` says that the part has to turn now. Each cutter begin
 
 | Question | Answer |
 |---|---|
-| How many parts can it make? | 766 pieces, on top of the 1,641 of the mill cell. 538 are left, and [elsewhere.csv](data/elsewhere.csv) names a machine for each: 477 go to the second used mill (180 hours), 31 to the first one (9 hours) and 30 to a shop with a wire. Most of them need a vice, find no place for a clamp, or need more metal than their plate has |
-| How long does it take for one line? | 15.1 days, day and night. 211 hours of that are cutting. The bed is loaded 212 times, 54 of them to drill the ends of bars and 142 on second strips, and that takes a person 114 hours. Jobs that have no program yet come on top |
-| Does every clamp find a place? | Yes, for all 1,456 clampings of these pieces, 177 times on a pallet: on a strip, in a groove, on its blank, and where no tool passes. Every cutter comes down to its blank and passes over all others. A second program reads the plan again |
+| How many parts can it make? | 767 pieces, on top of the 1,644 of the mill cell. 538 are left, and [elsewhere.csv](data/elsewhere.csv) names a machine for each: 477 go to the second used mill (168 hours), 31 to the first one (9 hours) and 30 to a shop with a wire. Most of them need a vice, find no place for a clamp, or need more metal than their plate has |
+| How long does it take for one line? | 15.5 days, day and night. 217 hours of that are cutting. The bed is loaded 213 times, 53 of them to drill the ends of bars and 137 on second strips, and that takes a person 114 hours. Jobs that have no program yet come on top |
+| Does every clamp find a place? | Yes, for all 1,460 clampings of these pieces, 171 times on a pallet: on a strip, in a groove, on its blank, and where no tool passes. Every cutter comes down to its blank and passes over all others. A second program reads the plan again |
 | Does each piece go its way? | Yes. Each has a number, lies in one place only, and its sides come in the right order. The outline and the holes of a part come from two lists, and they are one piece of metal |
-| Does anything collide? | No, in 6,913 moves with every cutter, the largest blanks, all angle heads and a bar of 3 m, and on none of the 212 loads with their real blanks, clamps and milling programs: the control program asks before each move whether the spindle passes (`Control/bedways.py`). The plan before this one was also played by a program of its own at 551,976 positions, this one not yet |
-| Do its programs cut the right shape? | Yes, in all 147 outline programs of the plan, checked by a second reader. The drilling programs are written and read by a second program |
-| Does its control program work? | On simulated hardware, yes: it reads all 212 loads of the plan with their real milling programs, and the machine would allow every move. Nine loads were played from end to end with every drive and sensor. It goes on after stops and power cuts, stops at 83 planted faults, and does not cut a second metal before a person has cleaned the bed |
+| Does anything collide? | No, in 6,913 moves with every cutter, the largest blanks, all angle heads and a bar of 3 m, and on none of the 213 loads with their real blanks, clamps and milling programs: the control program asks before each move whether the spindle passes (`Control/bedways.py`). A program of its own also played the 160 loads that lie flat, at 1,252,545 positions. It has not played the 53 loads with the ends of bars |
+| Do its programs cut the right shape? | Yes, in all 148 outline programs of the plan, checked by a second reader. The drilling programs are written and read by a second program |
+| Does its control program work? | On simulated hardware, yes: it reads all 213 loads of the plan with their real milling programs, and the machine would allow every move. Nine loads were played from end to end with every drive and sensor. It goes on after stops and power cuts, stops at 83 planted faults, and does not cut a second metal before a person has cleaned the bed |
 | What happens when one motor of the bridge stops? | Calculated: when a screw jams, the program sees 0.2 mm between the two encoders after 2 ms, and a rail block gets 6,400 of the 9,000 N that we allow. When only the current is missing, the other motor pulls both sides, and the bridge stays square to 0.03 mm |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping. At its softest place 2.2 N push the cutter aside by a thousandth of a millimetre |
 | How exact is it? | Inside the general tolerance (ISO 2768-m), with little reserve on the smallest sizes. Errors over 2 m are only estimated |
@@ -67,19 +67,19 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 
 | Machines | Days, 19 times of 20 | Machines | Pay | Milling shop | Together |
 |---|---:|---:|---:|---:|---:|
-| **Mill cell and two used mills** | 27.8 | 48,100 | 197,222 | 0 | **245,400** |
-| Three used mills, as planned today | 28.4 | 49,900 | 198,920 | 0 | 248,800 |
-| Mill cell, long mill and two used mills | 26.5 | 74,100 | 191,380 | 0 | 265,400 |
-| Mill cell, long mill and one used mill | 31.3 | 59,400 | 219,362 | 0 | 278,800 |
-| Two mill cells and two long mills | 26.4 | 77,800 | 183,712 | 22,344 | 283,800 |
-| Mill cell and long mill | 36.8 | 38,900 | 213,728 | 22,344 | 275,000 |
+| **Mill cell and two used mills** | 27.7 | 48,100 | 196,920 | 0 | **245,100** |
+| Three used mills, as planned today | 28.4 | 49,900 | 199,460 | 0 | 249,300 |
+| Mill cell, long mill and two used mills | 26.7 | 74,100 | 191,088 | 0 | 265,200 |
+| Mill cell, long mill and one used mill | 31.3 | 59,400 | 219,690 | 0 | 279,100 |
+| Two mill cells and two long mills | 26.4 | 77,800 | 183,154 | 22,343 | 283,300 |
+| Mill cell and long mill | 36.7 | 38,900 | 212,845 | 22,343 | 274,100 |
 
-- **Keep used mills beside the mill cell.** That is the cheapest row. A long mill in place of the second used mill costs US$33,400 more and takes 3.5 days longer.
-- **602 of the 3,009 milled and drilled pieces of a line leave both our mills.** A line without any used mill pays a shop about US$22,300 each time: 298 hours at US$75 (a guess), with the parts that the plan only knows by the size of their blank. They need a vice, leave no room for a clamp, are too wide or too thin, or have slots that no cutter reaches ([F158](../../planning/findings.csv)). We allow 100 hours, so this goal is missed.
+- **Keep used mills beside the mill cell.** That is the cheapest row. A long mill in place of the second used mill costs US$34,000 more and takes 3.6 days longer.
+- **601 of the 3,012 milled and drilled pieces of a line leave both our mills.** A line without any used mill pays a shop about US$22,300 each time: 298 hours at US$75 (a guess), with the parts that the plan only knows by the size of their blank. They need a vice, leave no room for a clamp, are too wide or too thin, or have slots that no cutter reaches ([F158](../../planning/findings.csv)). We allow 100 hours, so this goal is missed.
 - **One of each is not enough.** Without a used mill it takes 37 days with one of each, and 26 days with two.
 - **The machines last for more than one line.** Their price counts once, pay and shop with each line. A long mill beside both used mills lowers the pay by about US$5,800 a line, so it pays for itself after 5 lines or so. That is a small difference of two large sums, and the runs differ by as much from each other.
 - **The table still counts a used lathe.** The [lathe cell](../Lathe/README.md) is drawn to replace that one.
-- **With gauge cell and axis cell as well**, pay is US$180,900, and six people are ready after 29.3 days, with the same work for the shop on top. Table: [all_cells.csv](../data/all_cells.csv). The lathe cell is still missing in that sum.
+- **With gauge cell and axis cell as well**, pay is US$181,200, and six people are ready after 29.4 days, with the same work for the shop on top. Table: [all_cells.csv](../data/all_cells.csv). The lathe cell is still missing in that sum.
 - **The first line keeps its used mills.** Somebody has to make the first long mill, and trials P26 to P28 must pass before anybody relies on it.
 
 ## What still comes from outside

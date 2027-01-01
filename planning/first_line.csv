@@ -18,6 +18,7 @@ S-Dry-exchange,waits,no user,,swaps sealed drying cassettes,,No machine takes su
 S-Service-cassette,waits,no user,,swaps plug-in service packs,,No machine has such a pack,
 Winding,waits,replaced,motor cell,hand station that winds coils on formers,winds without a person,The first sample of a new coil needs the cell,P14
 H-Turning,waits,replaced,lathe cell,"spacers up to 20 mm thick, 14 mm long",turned parts up to 30 mm thick and 662 mm long,"The spacers share the lathe cell with 240 other turned parts of the first line. 81 more come from outside, mostly because of holes beside the middle, fine fits or thickness",P21
+N18,waits,does not reach its neighbours,,"carries a board through a small air lock to N16, N08 and N09","a person or a robot carries the board on its carrier from the aisle, inputs/line.csv","Somebody carries each board three times, and the board stands in the air of the room. The board finisher N21 and the axis cell are drawn on N18 and wait with it (finding F240)",F226
 C-Dry-pattern-bench,option,cuts patterns into film. Nothing in the line or in the first product uses one,,,,Film comes cut from outside,
 C-Receiver-adapter,option,plugs a test connector into a cassette. The first product has none,,,,A person plugs it,
 E-Conversion,option,"tests power converters. The line buys its own with approval, and the first product has none",,,,No machine test for a product with a converter,
@@ -53,7 +54,6 @@ N13,works,"sets the rails straight, also those of the mill cell",,,,,
 N14,works,the only one that joins frame panels,,,,,
 N16,works,"step print of the first product, inputs/line.csv",,,,,
 N17,works,"step port of the first product, inputs/line.csv",,,,,
-N18,works,"step transfer of the first product, inputs/line.csv",,,,,
 N19,works,"step label of the first product, inputs/line.csv",,,,,
 S-Reference-witness,works,the known sizes and weights of the line,,,,,
 S-Utility-witness,works,"tests vacuum and air flow at a machine. Its gauges for current and light come when a program reads them",,,,,

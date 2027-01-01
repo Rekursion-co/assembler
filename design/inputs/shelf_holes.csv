@@ -1,0 +1,8 @@
+unit,what,x,y,z,kind,dia,M,why
+H-Polymer_F7,"dock of the filament cartridge, front",1617,2156,1384,tapped,,5,"Hall coordinates, top of the shelf. The end bar holds the thread, 23 mm clear of the plate that joins the two shelves"
+H-Polymer_F7,"dock of the filament cartridge, front",1740,2156,1384,tapped,,5,"in the end bar of the next shelf"
+H-Polymer_F7,"dock of the filament cartridge, back",1625,2401,1384,rivet nut,,5,"behind the stop, reached from above without the cartridge"
+H-Polymer_F7,"dock of the filament cartridge, back",1733,2401,1384,rivet nut,,5,"behind the stop, reached from above without the cartridge"
+H-Polymer_F7,"filament tube to the printer",1512,2590,1384,opening,22,,"The tube goes down at 30 degrees, so the hole is wider than the 8 mm of its guide"
+H-Polymer_F7,"guide of the tube",1493,2576,1384,rivet nut,,4,"foot of the printed guide"
+H-Polymer_F7,"guide of the tube",1531,2604,1384,rivet nut,,4,"foot of the printed guide"

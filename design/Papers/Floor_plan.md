@@ -37,7 +37,7 @@ The mouth in the back is no door. There the back wall of the mill cell closes th
 | Extractor | For | Hoods | Hose, m | Longest way, m |
 |---|---|---:|---:|---|
 | Extractor for fumes | every line | 7 | 23.5 | 9.6 to N06 |
-| Extractor for fumes | the first line | 6 | 21.3 | 9.4 to C-Board-production |
+| Extractor for fumes | the first line | 5 | 20.5 | 9.4 to C-Board-production |
 | Extractor for chips | every line | 5 | 18.1 | 11.7 to H-Finishing |
 | Extractor for chips | the first line | 1 | 6.4 | 6.4 to H-Stock-saw |
 

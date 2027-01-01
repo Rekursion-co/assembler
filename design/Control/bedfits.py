@@ -26,6 +26,8 @@ FAR = dict(
     bed=170.0, end=260.0
 )  # mm, nothing on the spindle reaches further to the side. Beside the end of a bar it stands in front of it by the length of an angle head
 FACES = 'x0', 'x1', 'y0', 'y1', 'top'
+# the control program picks its touches as far as the axes go, and then refuses one outside of the room that was played. So such a place is no place
+UNPLAYED = 'the probe would touch it outside of the room that was played'
 
 
 @functools.cache
@@ -74,24 +76,26 @@ class Bed:
         """'' or what is wrong with this blank beside these others."""
         if why := s.high(b):
             return why
-        boxes, clamps, may = s.way(b, others)
-        return s.bar(b, boxes, clamps, may) if s.ends else probing.enough(s.touches(b, others), 'v')
+        if s.ends:
+            return s.bar(b, *s.way(b, others), s.way(b, others, s.limits)[2])
+        got = s.touches(b, others)
+        return probing.enough(got, 'v') or (UNPLAYED if s.touches(b, others, s.limits) != got else '')
 
-    def way(s, b, others):
-        """What stands round this blank, and whether the probe comes to a touch between all that."""
+    def way(s, b, others, room=None):
+        """What stands round this blank, and whether the probe comes to a touch between all that. room: where it may go, else where it went when the list was played."""
         v, boxes = s.v, [s.body(o) for o in others]
         clamps = [(f"the clamps of {o['program']}", *c) for o in (b, *others) for c in o['clamps']]
 
         def may(name, touch):
             p = probing.ends(name, touch, v['probe']['ball'])
             L = nb.levels([p[0], p[2]])
-            return s.comes(p, s.room) and not nb.meets(L, 0.0, s.probe, boxes, v['free_side'], v['free_up']) and not nb.meets(L, 0.0, s.probe, clamps, v['bar_side'], v['bar_up'])  # fmt: skip
+            return s.comes(p, room or s.room) and not nb.meets(L, 0.0, s.probe, boxes, v['free_side'], v['free_up']) and not nb.meets(L, 0.0, s.probe, clamps, v['bar_side'], v['bar_up'])  # fmt: skip
 
         return boxes, clamps, may
 
-    def touches(s, b, others):
+    def touches(s, b, others, room=None):
         """The touches of a blank on the bed that the probe makes between these others, as probing.spots() gives them. design/src/cellpallets.py plays them."""
-        v, may = s.v, s.way(b, others)[2]
+        v, may = s.v, s.way(b, others, room)[2]
         f, up = b['program'], b.get('under', 0.0) + s.up
         row = dict(zip(FACES, s.touch[(f, 2) if b.get('half') == 2 else f].split(';')))
         X, Y, Z = s.size[f]
@@ -101,7 +105,7 @@ class Bed:
         got = probing.spots(row, (X, Y, Z), to, v['probe']['ball'], v['probe']['bar'], 'v', lift)
         return {n: t for n, t in got.items() if n != 'top' or lift(n, t)}
 
-    def bar(s, b, boxes, clamps, may):
+    def bar(s, b, boxes, clamps, may, wide):
         v = s.v
         one = dict(name='', programs=[f"{b['program']}@{b['x']},{b['y']},{b['wide']},{b['long']}"], up=s.up)
         try:
@@ -112,6 +116,8 @@ class Bed:
         got = ends.spots(bar, rows, v['probe']['ball'], v['probe']['bar'], may)
         if why := probing.enough({n: t for n, t in got.items() if n != 'top' or may(n, t)}, 'v'):
             return why
+        if ends.spots(bar, rows, v['probe']['ball'], v['probe']['bar'], wide) != got:
+            return UNPLAYED
         stood = [bar, *(dict(box=o) for o in boxes)]
         for f, side, to, tools, _ in bar['ends']:
             for t in tools:
@@ -223,8 +229,25 @@ def test():
     def front(L):
         next(r for r in L['bed_clamps'] if float(r['high']) + float(r['up'] or 0) > 121).update(y='0')
 
+    def right(L):  # 1 to 2 mm further than the probe went when the list was played, and no axis ends there yet
+        size = {r['program']: tuple(float(r[k]) for k in 'xyz') for r in L['work']}
+        for r in L['loads_of_the_bed']:
+            if r['stands'] != 'bed':
+                continue
+            bed = Bed('bed', float(r['up'] or 0))
+            bed.blanks = blanks(L, r, size)
+            b = max(bed.blanks, key=lambda b: b['x'] + b['wide'])
+            if (t := bed.touches(b, bed.near(b, bed.blanks)).get('right')) and not b.get('under'):
+                far = max(p[0] for p in probing.ends('right', t, bed.v['probe']['ball']))
+                by = round(bed.room[0][1] + 1.5 - bed.corner[0] - far, 1)
+                q = next(q for q in L['bed_clamps'] if q['load'] == r['load'] and q['what'] == b['program'] and float(q['x']) == b['x'] and float(q['y']) == b['y'])  # fmt: skip
+                boxes = [[float(v) for v in k.split(':')] for k in q['boxes'].split()]
+                q.update(x=str(b['x'] + by), boxes=' '.join(':'.join(f'{v:g}' for v in (k[0] + by, k[1], k[2] + by, *k[3:])) for k in boxes))  # fmt: skip
+                return
+
     seen = []
     for what, change in {
+        'the probe has to leave the room that was played': right,
         'a high blank right beside a low one': beside,
         'a high bar beside the end of a low one': end,
         'more than 120 mm at the front of the bed': front,

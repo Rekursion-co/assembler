@@ -60,7 +60,8 @@ def makes(P):
 
 def groups(P):
     """{supply of the study: supply of the first line}. Whole groups of drives go together, and no motor changes its cabinet.
-    First as few supplies as possible, then room for all options, then as few drives as possible on another supply."""
+    Only neighbours on the network ring share a supply: else its breaker opens the ring in two places, and the drives between them stand still too.
+    Then as few supplies as possible, then room for all options, then as few drives as possible on another supply."""
     D = [r for r in table('Electrical/drives.csv') if '.' in r['drive']]
     most = fullest()
     first = {p for p, v in P.state.items() if v == 'works'}
@@ -76,7 +77,10 @@ def groups(P):
     for c in ('D1', 'D2'):
         G = sorted(b for b in N if b.startswith(c))
         best = None
+        ring = [b for _, b in sorted((d, b) for b in G for d in N[b])]
         for p in parts(G):
+            if any(sum(x in g and y not in g for x, y in zip(ring, ring[1:] + [''])) > 1 for g in p):
+                continue
             load = lambda who: max(sum(W[w][b] for w in who for b in g) for g in p)
             if load(['now', *P.extra]) > most:
                 continue

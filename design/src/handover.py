@@ -1,6 +1,6 @@
 """Can a piece go from one machine to the next? Two machines that hand it over have to hold it at the same place of the hall, and a person or a robot needs a free way from the aisle.
-python src/handover.py            both questions, for inputs/line_aisle.csv: the boards come from the aisle (inputs/aisle.csv). Writes data/aisle.csv and tries the planted faults too
-python src/handover.py --line     the same for inputs/line.csv, where N18 carries the board to N16, N08 and N09
+python src/handover.py            both questions for the line, inputs/line.csv: the boards come from the aisle (inputs/aisle.csv). Writes data/aisle.csv and tries the planted faults too
+python src/handover.py --loader   the same for inputs/line_loader.csv, where N18 carries the board to N16, N08 and N09. It says how far they miss each other (F226)
 All bodies are upright boxes. A machine that does not work stands at rest.
 """
 
@@ -166,8 +166,8 @@ def wrong(g, rows, shift=(), extra=()):
 def main():
     g = json.loads((H / 'data/source.json').read_text(encoding='utf-8'))
     missed = 0
-    if '--line' not in sys.argv:  # move machines, put things in the way: each must be noticed
-        A, L = rd('inputs/line_aisle.csv'), rd('inputs/line.csv')
+    if '--loader' not in sys.argv:  # move machines, put things in the way: each must be noticed
+        A, L = rd('inputs/line.csv'), rd('inputs/line_loader.csv')
         W = {w['machine']: w for w in ways(g)}
         beam = lambda n, y: (
             'planted',
@@ -179,7 +179,7 @@ def main():
             'a beam before N16': len(wrong(g, A, extra=[beam('N16', 800.0)])[0]) == 1,
             'a beam before N09': len(wrong(g, A, extra=[beam('N09', 2125.0)])[0]) == 1,
             'one machine not in the table': bool(wrong(g, [r for r in A if r['machine'] != 'N08'])[0]),
-            'a neighbour that stands elsewhere': len(wrong(g, L)[0]) >= 1,
+            'N18 hands over a board': len(given(g, L)) == 3 and all(max(d) > NEAR for *_, d in given(g, L)),
         }
         a = piece(g, 'N18', stands('N18', '^Present for N16'))
         b = piece(g, 'N16', {})
@@ -187,9 +187,9 @@ def main():
         cases['content when both meet'] = not any('N16' in t for t in wrong(g, L, {'N18': right})[0])
         [print('ok   ' if v else 'WRONG', k) for k, v in cases.items()]
         missed = sum(not v for v in cases.values())
-    name = 'line' if '--line' in sys.argv else 'line_aisle'
+    name = 'line_loader' if '--loader' in sys.argv else 'line'
     bad, G, W = wrong(g, rd(f'inputs/{name}.csv'))
-    if name == 'line_aisle':
+    if name == 'line':
         with changed(H / 'data/aisle.csv') as f:
             w = csv.DictWriter(f, W[0].keys(), lineterminator='\n')
             w.writeheader()
