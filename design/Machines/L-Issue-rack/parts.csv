@@ -8,7 +8,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 007,sealed kit0,34,MAKE,POM-C natural,100x100x40,0.564,none,loose tool or test piece,0,0
 008,sealed kit1,35,MAKE,POM-C natural,100x100x40,0.564,none,loose tool or test piece,0,0
 009,check valve cup,17,BUY,vacuum cup,34x34x19,0.0207,none,mechanical,35.0,0
-010,vacuum manifold,14,MAKE,EN AW-6082-T6,60x40x18,0.1166,"clear anodise 10 um, mask bores and threads",mechanical,36.4,7
+010,vacuum manifold,14,MAKE,EN AW-6082-T6,60x40x18,0.1166,"clear anodise 10 um, mask bores and threads",mechanical,36.4,5
 011,code imager,16,BUY,purchased,18x20x18,0.0065,none,camera_lamp,10.0,0
 012,pressure sensor,15,BUY,purchased,20x20x16,0.0064,none,axis L-Issue-rack/F4,10.0,0
 013,braked Z track,13 12,BUY,purchased,56x60x188,0.4421,none,axis L-Issue-rack/Z3,123.7,0

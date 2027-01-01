@@ -646,7 +646,9 @@ def main():
             or (x['machine'] == 'N05' and x['role'] == 'rack')  # the feed rack of N05 is the KHK rack of its own line
         ):
             continue
-        if pn == '24 V worm gearmotor':  # one that stands in choice.csv too counts there. Those with a drawn unit of their own stand only here
+        if (
+            pn == '24 V worm gearmotor'
+        ):  # one that stands in choice.csv too counts there. Those with a drawn unit of their own stand only here
             if x['machine'] in worm:
                 continue
             pn = 'RM-ASMO-05Y'

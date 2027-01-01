@@ -138,10 +138,10 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 137,machine,screw on,camera bracket,N14_022,1,bracket J400 (rail of brake drive),,the front,2 x M2.5x8,2,brackets 62,from the left (towards +x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.41,222 (low),,,0.02,,Machines/N14/drawings.pdf,8,2.0,"parts of the machine: joints.csv, screws.csv"
 138,machine,screw on,force cell,,0,plenum,,the front,2 x M4x10,2,brackets 63,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.4,243 (medium),,,0.04,,,,1.7,"only its holder H169, which stays empty: FX293X-100A-0050-L is left out, the drawn block stays without a cell; parts of the machine: joints.csv, screws.csv"
 139,machine,screw on,camera,IMX335-USB,1,camera bracket,,the front,2 x M4x10,2,brackets 64,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",1.8,243 (medium),,,0.02,,,,1.7,"parts of the machine: joints.csv, screws.csv"
-140,machine,fit after its drawing,cup -74 -20,10.01.01.00157,1,,,,,,,,,,,,,0.01,,,,3.0,
-141,machine,fit after its drawing,cup -74 20,10.01.01.00157,1,,,,,,,,,,,,,0.01,,,,3.0,
-142,machine,fit after its drawing,cup 74 -20,10.01.01.00157,1,,,,,,,,,,,,,0.01,,,,3.0,
-143,machine,fit after its drawing,cup 74 20,10.01.01.00157,1,,,,,,,,,,,,,0.01,,,,3.0,
+140,machine,screw in by hand,cup -74 -20,10.01.01.00157,1,plenum,,,,,,,,,,,,0.01,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+141,machine,screw in by hand,cup -74 20,10.01.01.00157,1,plenum,,,,,,,,,,,,0.01,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+142,machine,screw in by hand,cup 74 -20,10.01.01.00157,1,plenum,,,,,,,,,,,,0.01,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+143,machine,screw in by hand,cup 74 20,10.01.01.00157,1,plenum,,,,,,,,,,,,0.01,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
 144,machine,leave out,pressure switch -74,,0,,,,,,,,,,,,,,,,,0,"nothing is fitted here: DPS-301 is left out, its place on the rail stays free"
 145,tools and test pieces,lay in,left,N14_009,1,,,,,,,,,,,,,0.83,,Machines/N14/drawings.pdf,6,3.0,not fastened to the machine
 146,tools and test pieces,lay in,right,N14_010,1,,,,,,,,,,,,,0.83,,Machines/N14/drawings.pdf,6,3.0,not fastened to the machine

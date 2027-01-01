@@ -570,8 +570,12 @@ def work(i, n):
             m = so[0].copy()
             m.translate(FreeCAD.Vector(-bb.XMin, -bb.YMin, -bb.ZMin))
             m.exportStep(str(F / (j['name'] + '.step')))
-            metal = re.search('steel|PETG|aluminium', note)  # the first word counts: a clamp of aluminium may hold a strip of steel
-            rho = {'steel': 7.85e-6, 'PETG': 1.27e-6}.get('steel' if j['role'] == 'rack' else metal and metal[0], 2.7e-6)
+            metal = re.search(
+                'steel|PETG|aluminium', note
+            )  # the first word counts: a clamp of aluminium may hold a strip of steel
+            rho = {'steel': 7.85e-6, 'PETG': 1.27e-6}.get(
+                'steel' if j['role'] == 'rack' else metal and metal[0], 2.7e-6
+            )
             out.append(
                 dict(
                     name=j['name'],

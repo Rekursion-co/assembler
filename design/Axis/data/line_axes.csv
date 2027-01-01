@@ -57,9 +57,9 @@ H-Mill-drill/Y3,Y servo way1,26.75,6.15,328.4
 H-Mill-drill/Z4,Braked servo Z,56.37,22.42,1204.5
 H-Polymer/X1,X stage,15.3,11.9,417.0
 H-Polymer/Y2,transfer drive-1,16.12,13.35,703.0
-H-Polymer/Y2,transfer drive-1 second stage,30.69,7.11,765.9
+H-Polymer/Y2,transfer drive-1 second stage,31.41,7.31,849.9
 H-Polymer/Y2,transfer drive1,16.12,13.35,703.0
-H-Polymer/Y2,transfer drive1 second stage,30.69,7.11,765.9
+H-Polymer/Y2,transfer drive1 second stage,31.41,7.31,849.9
 H-Polymer/Y3,Y linear motor-1,8.0,12.2,474.0
 H-Polymer/Y3,Y linear motor1,8.0,12.2,474.0
 H-Polymer/Z5,Z screw module,61.65,19.81,1146.6
@@ -85,7 +85,7 @@ N01/Y5,linear motor1,57.25,20.04,1380.9
 N03/Y1,beltGuide-1,8.0,12.2,474.0
 N03/Y1,beltGuide1,8.0,12.2,474.0
 N03/Z2,brakedZ,19.05,11.9,417.0
-N03/Z2,brakedZ second stage,30.69,6.54,515.1
+N03/Z2,brakedZ second stage,31.41,6.74,599.1
 N04/X1,cross guide,8.0,12.2,474.0
 N04/Y3,encoded belt brake,31.23,7.55,955.4
 N05/X2,linear drive,8.0,12.2,474.0
@@ -95,7 +95,7 @@ N06/Y2,Y belt way1,0,0,0
 N06/Z3,Lift screw-1,59.93,20.0,1230.3
 N06/Z3,Lift screw1,59.93,20.0,1230.3
 N07/Y2,Y servo rail,0,0,0
-N07/Y2,Y servo rail second stage,30.69,7.17,791.2
+N07/Y2,Y servo rail second stage,31.41,7.37,875.2
 N07/Z5,-1servo,0,0,0
 N07/Z6,1servo,0,0,0
 N07/Z8,shear drive,0,0,0

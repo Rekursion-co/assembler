@@ -339,7 +339,7 @@ class Air:
 # --- test ---
 CAB = {
     'power': (436, 10.6, 3),
-    'D1': (305, 10.6, 2),
+    'D1': (272, 10.6, 2),
     'D2': (237, 10.6, 2),
 }  # W at full work, W/K of the walls and fans, src/cabinetwarm.py
 NEW, FULL, MASS = 63.5, 52.3, 40e3  # m3/h of a fan with new and with full mats, J/K of a cabinet
@@ -467,9 +467,12 @@ def scenes(made=Air):
     w = World(made, warm=30.0, swing=0.0).go(0.3)  # the hottest room of the plan
     yield from wrong(w.still is None, 'the line stands in the hottest room with good fans and new mats')
     w.t0, w.log = w.t, []
-    w.fans['D1'] = 1
+    w.fans['D1'], w.warm = (
+        1,
+        32.0,
+    )  # at 30 °C a dead fan alone does not stop the line any more, D1 has less heat without N18
     w.go(0.3, lambda w: w.still, 30.0)
-    yield from wrong(w.still and w.C['D1'] < 40.0, f"a dead fan in the hottest room: {w.C['D1']:.1f} C at the stop")
+    yield from wrong(w.still and w.C['D1'] < 40.0, f"a dead fan in a hot room: {w.C['D1']:.1f} C at the stop")
     t = w.t
     w.go(0.002, step=60.0)
     yield from wrong(

@@ -6,7 +6,8 @@ python teach.py N16 "SPI camera" paste --shim 0.10        a printed board withou
 python teach.py --test                                    made-up pictures: good ones have to teach, wrong ones have to be refused
 
 Let the job run to the step that looks, and press Stop. The part then stands where the camera sees it. A good part is one that a person has measured and written down.
-The contact map of C-Passive-scanner and the places of the pads under the paste camera are calculated from the circuit (references.json) and need no teaching."""
+The contact map of C-Passive-scanner and the places of the pads under the paste camera are calculated from the circuit (references.json) and need no teaching.
+"""
 
 import csv, json, math, pathlib, sys, tempfile
 

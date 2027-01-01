@@ -18,7 +18,7 @@ E-Metrology,29,17,119,0
 E-Rotary,40,18,118,0
 E-Storage,34,24,128,0
 E-Winder,31,15,118,0
-Frame,828,666,7196,287
+Frame,828,671,5079,0
 H-Assembly-jig,39,17,155,0
 H-Datum-fixture,35,14,95,1
 H-Finger-jig,39,9,56,0
@@ -29,7 +29,7 @@ H-Polymer,55,31,202,1
 H-Stock-saw,29,17,158,0
 H-Turning,34,22,192,0
 L-Dispatch-station,26,25,137,0
-L-Issue-rack,24,10,109,1
+L-Issue-rack,24,10,107,1
 L-Lot-gate,22,16,100,0
 L-Recovery-bench,28,25,174,0
 N01,96,63,526,0

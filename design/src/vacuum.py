@@ -85,6 +85,27 @@ def volume():
     return (a * a * t['tube'] + math.prod(t['pocket'])) / 1e6
 
 
+def cups(M):
+    """The suction cups of these machines: what is ordered for each, and the screws that go into it."""
+    C = {(r['machine'], r['item']): r for r in rd('Parts/choice.csv')}
+    out = []
+    for m in sorted(M):
+        S = rd(f'Machines/{m}/screws.csv')
+        for p in rd(f'Machines/{m}/parts.csv'):
+            if p['grade'] == 'vacuum cup':
+                c, n = C.get((m, p['name']), {}), p['no']
+                out.append(
+                    dict(
+                        machine=m,
+                        cup=p['name'],
+                        how=c.get('how', ''),
+                        part_number=c.get('part_number', ''),
+                        screws=sum(n in (s['head_item'], s['thread_item']) for s in S),
+                    )
+                )
+    return out
+
+
 def facts():
     """Everything from other lists that this one has to agree with."""
     L = rd('inputs/vacuum_lines.csv')
@@ -101,6 +122,7 @@ def facts():
         wires={r['machine']: rd(f"Machines/{r['machine']}/wires.csv") for r in L},
         board={r['rail'] for r in rd('../electronics/R1/use.csv') if r['variant'] == 'MV' and r['net'] == 'VAC'},
         first=line(),
+        cups=cups({r['machine'] for r in L}),
         order=rd('FirstLine/order.csv') if (H / 'FirstLine/order.csv').exists() else [],
         steps={
             m: rd(p) for m in [GAUGE, *(r['machine'] for r in L)] if (H / (p := f'FirstLine/Assembly/{m}.csv')).exists()
@@ -272,6 +294,11 @@ def errors(F, R=None):
             bad.append(f'{m}: {pumps(F, m)} pumps, the circuit is drawn for one or two')
         if F['steps'] and not any(s['do'] == STEP for s in F['steps'].get(m, [])):
             bad.append(f'{m}: its assembly list has no step for the hoses')
+    for c in F['cups']:
+        if not c['part_number'] and c['how'] != 'make':
+            bad.append(f"{c['machine']}: nobody orders or makes the {c['cup']}")
+        if c['screws']:
+            bad.append(f"{c['machine']}: {c['screws']} screws go into the rubber of the {c['cup']}")
     if GAUGE in F['first']:
         if (n := F['small'].get((GAUGE, GAUGE_END), 0)) != 2:
             bad.append(f'{GAUGE}: its block has {n} fittings for the two hoses')
@@ -591,7 +618,7 @@ def test():
     F = facts()
     R = rows(F)
     F['order'] = [dict(item=k, quantity=n) for k, n in need(R).items()]
-    F['steps'] = {r['machine']: [dict(do=STEP)] for r in F['lines']}
+    F['steps'] = {m: [dict(do=STEP)] for m in (GAUGE, *(r['machine'] for r in F['lines']))}
     for x in F['loops']:  # as the plan of the loops is with the hoses in it
         if 'air hose' not in x['what']:
             x['what'] = 'air hose, ' + x['what']
@@ -607,6 +634,8 @@ def test():
         'a machine with a pump and no hose': lambda: F_['lines'].pop(),
         'a hose without a pump': lambda: F_['supply'].remove(find('supply', machine='N13')),
         'a cup without a fitting': lambda: F_['small'].update({('N03', 'push-in fitting G1/8 female, 6 mm hose'): 3}),
+        'a cup that nobody orders': lambda: find('cups', machine='L-Issue-rack').update(how='', part_number=''),
+        'screws into a rubber cup': lambda: find('cups', machine='L-Issue-rack').update(screws=2),
         'the wrong hose for the fitting': lambda: find('lines', machine='N11').update(hose='6x4'),
         'a tube too thick for the hose': lambda: find('lines', machine='N08').update(hose='6x4'),
         'a moving tool without a loop': lambda: F_['loops'].remove(find('loops', machine='N14', group='head')),

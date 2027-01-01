@@ -20,9 +20,17 @@ OUT = H / 'Product/SB8'
 W, D, THICK = 160.0, 120.0, 2.0  # mm, the board that the carrier of N16, N18, N08 and N09 is drawn for
 GAP, RING, EDGE = 0.3, 0.3, 1.0  # mm: smallest gap between nets, ring round a hole, copper to the edge
 MARKS = ((-70.0, -50.0), (70.0, -50.0), (70.0, 50.0))  # where the list of N08 reads them
-TEST = ('S1', '24V', '0V', 'S4', 'S8')  # nets under the five contacts on each side of C-Passive-scanner, from y 16 down to -16. The same on both sides, so a turned board gives the same map
+TEST = (
+    'S1',
+    '24V',
+    '0V',
+    'S4',
+    'S8',
+)  # nets under the five contacts on each side of C-Passive-scanner, from y 16 down to -16. The same on both sides, so a turned board gives the same map
 PAD = 3.0  # mm: test pad
-PRINTS = [(x, y) for y in (-6.0, 6.0) for x in (30.5, 34.0, 37.5)]  # six pads as large as those of a lamp, in the picture of the paste camera of N16, beside the rams of the scanner. Once more after half a turn
+PRINTS = [
+    (x, y) for y in (-6.0, 6.0) for x in (30.5, 34.0, 37.5)
+]  # six pads as large as those of a lamp, in the picture of the paste camera of N16, beside the rams of the scanner. Once more after half a turn
 VIEW = (40.0, 22.5)  # mm: what that camera sees, Control/sight.csv
 LINE, POWER = 0.5, 1.2  # mm: width of a signal and of the 24 V line
 BARE = (2.54, 2.92)  # mm: sheet ATS-639004500 for terminal 43030-0001
@@ -163,7 +171,9 @@ def check(b):
                     bad.append(f'{side}: {a} and {c} only {d:.2f} mm apart')
         if any(N[n].intersection(k).area > 1e-6 for n in N if n != 'mark' for k in b.keep):
             bad.append(f'{side}: copper round a screw or a mark')
-    for net in sorted({n for L in (b.top, b.low) for n in L if not n.startswith('print')} - {'mark'}):  # one piece over both sides
+    for net in sorted(
+        {n for L in (b.top, b.low) for n in L if not n.startswith('print')} - {'mark'}
+    ):  # one piece over both sides
         P = [
             (k, p)
             for k, L in enumerate((b.top, b.low))
@@ -537,7 +547,10 @@ def faults():
         'a mark in the wrong place': lambda b: b.top['mark'].__setitem__(0, G.Point(-60, -50).buffer(0.5)),
         'paste beside the pad': lambda b: b.paste.__setitem__(3, shapely.affinity.translate(b.paste[3], 0.8, 0)),
         'a test pad beside its contact': lambda b: b.tests.__setitem__(4, ('0V', 58.0, 2.5)),
-        'a test pad on another net': lambda b: (b.tests.__setitem__(3, ('S4', -58.0, 8.0)), b.top['S4'].append(G.Point(-58, 8).buffer(1.5))),
+        'a test pad on another net': lambda b: (
+            b.tests.__setitem__(3, ('S4', -58.0, 8.0)),
+            b.top['S4'].append(G.Point(-58, 8).buffer(1.5)),
+        ),
         'no pads for the paste camera': lambda b: b.prints.__delitem__(slice(0, 3)),
         'a part out of reach': lambda b: b.place.__setitem__(0, ('D1', -58.5, 56.0, 0.0)),
     }

@@ -144,15 +144,15 @@ def cyl(row, L):
     thru = 'thru' in t
     q = []
     m = (
-        re.match(r'M[\d.]+-6H x [\d.]+, drill ([\d.]+) x ([\d.]+)', t)
+        re.match(r'(?:M[\d.]+-6H|G\d/\d) x [\d.]+, drill ([\d.]+) x ([\d.]+)', t)
         or re.match(r'ream ([\d.]+) H7 x ([\d.]+)', t)
         or re.match(r'bore ([\d.]+) N7 x ([\d.]+)', t)
     )
-    c = re.match(r'dia ([\d.]+) thru', t)
+    c = re.match(r'dia ([\d.]+) (?:thru|x ([\d.]+))', t)
     if m:
         q.append((k, *p, float(m[1]), None if thru else float(m[2])))
     elif c:
-        q.append((k, *p, float(c[1]), None))
+        q.append((k, *p, float(c[1]), float(c[2]) if c[2] else None))
     b = re.search(r'cbore ([\d.]+) x ([\d.]+)', t)
     if b:
         q.append((k, *p, float(b[1]), float(b[2])))

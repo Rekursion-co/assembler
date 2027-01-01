@@ -110,10 +110,10 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 109,machine,screw on,stop-1-1,N03_007,1,cassette,,above,1 x M3x30,1,brackets 44,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.33,,,,,,Machines/N03/drawings.pdf,7,0.3,"parts of the machine: joints.csv, screws.csv"
 110,machine,screw on,stop1-1,N03_010,1,cassette,,above,1 x M3x30,1,brackets 45,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.33,,,,,,Machines/N03/drawings.pdf,7,0.3,"parts of the machine: joints.csv, screws.csv"
 111,machine,screw on,stop-11,N03_008,1,cassette,,above,1 x M3x30,1,brackets 46,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.33,,,,,,Machines/N03/drawings.pdf,7,0.3,"parts of the machine: joints.csv, screws.csv"
-112,machine,fit after its drawing,cup-1-1,10.01.01.00156,1,,,,,,,,,,,,,0.00,,,,3.0,
-113,machine,fit after its drawing,cup-11,10.01.01.00156,1,,,,,,,,,,,,,0.00,,,,3.0,
-114,machine,fit after its drawing,cup1-1,10.01.01.00156,1,,,,,,,,,,,,,0.00,,,,3.0,
-115,machine,fit after its drawing,cup11,10.01.01.00156,1,,,,,,,,,,,,,0.00,,,,3.0,
+112,machine,screw in by hand,cup-1-1,10.01.01.00156,1,platen,,,,,,,,,,,,0.00,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+113,machine,screw in by hand,cup-11,10.01.01.00156,1,platen,,,,,,,,,,,,0.00,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+114,machine,screw in by hand,cup1-1,10.01.01.00156,1,platen,,,,,,,,,,,,0.00,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+115,machine,screw in by hand,cup11,10.01.01.00156,1,platen,,,,,,,,,,,,0.00,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
 116,tools and test pieces,lay in,sheet,N03_005,1,,,,,,,,,,,,,0.07,,Machines/N03/drawings.pdf,5,3.0,not fastened to the machine
 117,wiring,run and connect the wires,N03,,,,,,,,,,,,,,,,,Machines/N03/schematic.pdf,1,0,wire by wire after Machines/N03/wires.csv. Pull and prove each one
 118,wiring,run the air hoses,N03,,,,,,,,,,,,,,,,,Electrical/vacuum_lines.pdf,4,30,"piece by piece after the list of this machine, from the pump to the tool. Page 1 has the rules and the test"

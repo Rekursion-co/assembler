@@ -111,12 +111,12 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 110,machine: drive Z electric slide,fit,small part of Z electric slide: nut M8x1 DIN 934,nut M8x1 DIN 934,1,carriage of Z electric slide,,,,,,,,,,,,,,,,2.0,standard part of the motor end
 111,machine: drive Z electric slide,fit,belt cover of Z electric slide,A-Service-holder_Z5_Z_electric_slide_belt_cover,1,carriage of Z electric slide,,,,,,,,,,,,0.02,,Stages/drives.pdf,32,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
 112,machine: drive Z electric slide,drive complete,drive Z electric slide,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly
-113,machine,lay down,Sole plate,A-Service-holder_035,1,,,,,,,,,,,,,4.74,,Machines/A-Service-holder/drawings.pdf,,3.0,
-114,machine,hold in place,Land 8 tray insert,A-Service-holder_036,1,Sole plate,,above,,,,,,,,,,0.56,,Machines/A-Service-holder/drawings.pdf,,3.0,
-115,machine,hold in place,Land 8 tray insert,A-Service-holder_038,1,Sole plate,,above,,,,,,,,,,0.56,,Machines/A-Service-holder/drawings.pdf,,3.0,
-116,machine,hold in place,Land 8 tray insert,A-Service-holder_037,1,Sole plate,,above,,,,,,,,,,0.56,,Machines/A-Service-holder/drawings.pdf,,3.0,
-117,machine,screw on,Land 8 tray insert,A-Service-holder_039,1,Sole plate,,above,12 x M4x20,12,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.56,,Machines/A-Service-holder/drawings.pdf,,5.2,"parts of the machine: joints.csv, screws.csv"
-118,machine,lay down,tray insert,A-Service-holder_010,1,,,,,,,,,,,,,0.81,,Machines/A-Service-holder/drawings.pdf,,3.0,
+113,machine,lay down,Sole plate,A-Service-holder_035,1,,,,,,,,,,,,,4.74,,Machines/A-Service-holder/drawings.pdf,11,3.0,
+114,machine,hold in place,Land 8 tray insert,A-Service-holder_036,1,Sole plate,,above,,,,,,,,,,0.56,,Machines/A-Service-holder/drawings.pdf,12,3.0,
+115,machine,hold in place,Land 8 tray insert,A-Service-holder_038,1,Sole plate,,above,,,,,,,,,,0.56,,Machines/A-Service-holder/drawings.pdf,12,3.0,
+116,machine,hold in place,Land 8 tray insert,A-Service-holder_037,1,Sole plate,,above,,,,,,,,,,0.56,,Machines/A-Service-holder/drawings.pdf,13,3.0,
+117,machine,screw on,Land 8 tray insert,A-Service-holder_039,1,Sole plate,,above,12 x M4x20,12,brackets 5,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.56,,Machines/A-Service-holder/drawings.pdf,13,5.2,"parts of the machine: joints.csv, screws.csv"
+118,machine,lay down,tray insert,A-Service-holder_010,1,,,,,,,,,,,,,0.81,,Machines/A-Service-holder/drawings.pdf,5,3.0,
 119,machine,screw on,shoenew1,LC 029C 07 M,1,tray insert,,above,1 x M3x12,1,brackets 6,from below,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.59,243 (medium),,,0.02,,,,1.4,"parts of the machine: joints.csv, screws.csv"
 120,machine,screw on,tray insert,,,Land 8 tray insert,shoenew1,above,4 x M4x20,4,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.83,,,,2.4,"parts of the machine: joints.csv, screws.csv"
 121,machine,screw on,shoeold1,LC 029C 07 M,1,tray insert,,above,1 x M3x12,1,brackets 8,from below,"hex key 2.5 mm by hand, no room for a torque tool",0.59,243 (medium),,,0.02,,,,1.4,"parts of the machine: joints.csv, screws.csv"
@@ -125,13 +125,13 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 124,machine,more screws,J024,,,rail of Z electric slide,,,2 x M3x12,2,brackets 11,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.7,
 125,machine,take from the bench,drive braked Y feed,,,,,,,,,,,,,,,6.02,,,,5.0,
 126,machine,screw on,bracket J021 (unit of braked Y feed),J021,1,unit of braked Y feed,,the front,2 x M5x10,2,brackets 12,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,1.05,,Stages/brackets.pdf,21,1.7,one part with the places J022; threads of the bought part; J022 is one part with J021
-127,machine,screw on,receiver,A-Service-holder_031,1,carriage of Z electric slide,,above,2 x M3x12,2,brackets 13,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.13,,Machines/A-Service-holder/drawings.pdf,,1.7,threads of the bought part
-128,machine,lay down,ram,A-Service-holder_034,1,,,,,,,,,,,,,3.65,,Machines/A-Service-holder/drawings.pdf,,3.0,
+127,machine,screw on,receiver,A-Service-holder_031,1,carriage of Z electric slide,,above,2 x M3x12,2,brackets 13,from the front (towards +y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.13,,Machines/A-Service-holder/drawings.pdf,9,1.7,threads of the bought part
+128,machine,lay down,ram,A-Service-holder_034,1,,,,,,,,,,,,,3.65,,Machines/A-Service-holder/drawings.pdf,10,3.0,
 129,machine,screw on,bracket J024 (rail of Z electric slide),,,ram,"bracket J023 (nut of Z electric slide), bracket J025 (fixed block of Z electric slide), carriage of drive Z electric slide, cover of drive Z electric slide, fixed block of drive Z electric slide, motor of drive Z electric slide, nut of drive Z electric slide, rail of drive Z electric slide, receiver, screw line of drive Z electric slide",the front,2 x M5x20,2,brackets 14,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,1.36,,,,1.7,
 130,machine,take from the bench,nutrunner-1,,,,,,,,,,,,,,,0.08,,,,3.0,
 131,machine,screw on,camera1,IMX335-USB,1,nutrunner-1,,above,1 x M4x8,1,brackets 15,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,0.02,,,,1.4,"parts of the machine: joints.csv, screws.csv"
-132,machine,screw on,jaw-1,A-Service-holder_024,1,nutrunner-1,,the front,1 x M4x10,1,brackets 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.01,,Machines/A-Service-holder/drawings.pdf,,1.4,"parts of the machine: joints.csv, screws.csv"
-133,machine,screw on,jaw1,A-Service-holder_025,1,nutrunner-1,,the front,1 x M4x10,1,brackets 17,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.01,,Machines/A-Service-holder/drawings.pdf,,1.4,"parts of the machine: joints.csv, screws.csv"
+132,machine,screw on,jaw-1,A-Service-holder_024,1,nutrunner-1,,the front,1 x M4x10,1,brackets 16,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.01,,Machines/A-Service-holder/drawings.pdf,8,1.4,"parts of the machine: joints.csv, screws.csv"
+133,machine,screw on,jaw1,A-Service-holder_025,1,nutrunner-1,,the front,1 x M4x10,1,brackets 17,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.5,243 (medium),,,0.01,,Machines/A-Service-holder/drawings.pdf,8,1.4,"parts of the machine: joints.csv, screws.csv"
 134,machine,screw on,bracket J020 (carriage of braked Y feed),J020,1,carriage of braked Y feed,,above,2 x M5x16 with washers 1 mm,2,brackets 18,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.48,,Stages/brackets.pdf,20,1.7,threads of the bought part
 135,machine,more screws,J020,,,carriage of braked Y feed,,,2 x M5x20,2,brackets 18,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,,,,,0.7,threads of the bought part
 136,machine,more screws,unit of braked Y feed,,,J021,,,2 x M5x10,2,brackets 19,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,threads of the bought part
@@ -142,7 +142,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 141,machine,screw on,nutrunner-1,,,receiver,"camera1, jaw-1, jaw1",the front,2 x M4x10,2,brackets 22,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.12,,,,1.7,"parts of the machine: joints.csv, screws.csv"
 142,machine,screw on,load stopnew1,E2S-W15 1M,1,tray insert,,above,1 x M2.5x8,1,brackets 23,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,0.5,"parts of the machine: joints.csv, screws.csv"
 143,machine,screw on,load stopnew-1,E2S-W15 1M,1,tray insert,,above,1 x M2.5x8,1,brackets 24,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,,,,,0.5,"parts of the machine: joints.csv, screws.csv"
-144,machine,screw on,force master,A-Service-holder_015,1,tray insert,,above,1 x M4x16,1,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.02,,Machines/A-Service-holder/drawings.pdf,,1.4,"parts of the machine: joints.csv, screws.csv"
+144,machine,screw on,force master,A-Service-holder_015,1,tray insert,,above,1 x M4x16,1,brackets 25,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.02,,Machines/A-Service-holder/drawings.pdf,6,1.4,"parts of the machine: joints.csv, screws.csv"
 145,machine,screw on,camera-1,IMX335-USB,1,receiver,,the front,1 x M4x10,1,brackets 26,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,,,1.4,"parts of the machine: joints.csv, screws.csv"
 146,machine,more screws,camera1,,,receiver,,,1 x M4x10,1,brackets 27,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
 147,machine,more screws,camera-1,,,parallel servo,,,1 x M4x8,1,brackets 28,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,243 (medium),,,,,,,0.3,"parts of the machine: joints.csv, screws.csv"
@@ -157,8 +157,8 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 156,tools and test pieces,lay in,fingerold-1,A-Service-holder_006,1,,,,,,,,,,,,,0.02,,Machines/A-Service-holder/drawings.pdf,2,3.0,not fastened to the machine
 157,tools and test pieces,lay in,M3 flushold1,A-Service-holder_007,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,1,3.0,not fastened to the machine
 158,tools and test pieces,lay in,fingerold1,A-Service-holder_008,1,,,,,,,,,,,,,0.02,,Machines/A-Service-holder/drawings.pdf,3,3.0,not fastened to the machine
-159,tools and test pieces,lay in,padnew-1,A-Service-holder_016,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,,3.0,not fastened to the machine
-160,tools and test pieces,lay in,padnew1,A-Service-holder_017,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,,3.0,not fastened to the machine
-161,tools and test pieces,lay in,padold-1,A-Service-holder_022,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,,3.0,not fastened to the machine
-162,tools and test pieces,lay in,padold1,A-Service-holder_023,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,,3.0,not fastened to the machine
+159,tools and test pieces,lay in,padnew-1,A-Service-holder_016,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,7,3.0,not fastened to the machine
+160,tools and test pieces,lay in,padnew1,A-Service-holder_017,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,7,3.0,not fastened to the machine
+161,tools and test pieces,lay in,padold-1,A-Service-holder_022,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,7,3.0,not fastened to the machine
+162,tools and test pieces,lay in,padold1,A-Service-holder_023,1,,,,,,,,,,,,,0.00,,Machines/A-Service-holder/drawings.pdf,7,3.0,not fastened to the machine
 163,wiring,run and connect the wires,A-Service-holder,,,,,,,,,,,,,,,,,Machines/A-Service-holder/schematic.pdf,1,0,wire by wire after Machines/A-Service-holder/wires.csv. Pull and prove each one

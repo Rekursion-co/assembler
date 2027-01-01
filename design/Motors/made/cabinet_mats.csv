@@ -1,8 +1,8 @@
 cabinet,until,rise_new_K,rise_then_K,m3_h_new,m3_h_then,g_m2_in_the_first_mat,months_at_0.02_mg_m3,months_at_0.05_mg_m3,months_at_0.1_mg_m3
 power,its warning by the rise,5.9,6.6,63.5,55.3,32,1.1,0.4,0.2
 power,the limit in a room of 30 °C,5.9,10.0,63.5,33.0,181,7.7,3.1,1.5
-D1,its warning by the rise,5.1,6.5,63.5,46.0,79,3.0,1.2,0.6
-D1,the limit in a room of 30 °C,5.1,10.0,63.5,24.5,298,13.9,5.6,2.8
+D1,its warning by the rise,5.1,6.0,63.5,51.1,51,1.8,0.7,0.4
+D1,the limit in a room of 30 °C,5.1,15.0,63.5,11.1,815,over 24,17.9,8.9
 D2,its warning by the rise,4.4,5.0,63.5,54.2,37,1.3,0.5,0.3
 D2,the limit in a room of 30 °C,4.4,10.0,63.5,19.3,415,20.5,8.2,4.1
 cells cabinet,its warning by the rise,5.8,6.5,63.5,56.0,29,1.0,0.4,0.2

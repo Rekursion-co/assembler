@@ -74,8 +74,8 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 73,machine,screw on,Gap eye0,EX-19B-PN,0,Master,,above,1 x M4x10,1,brackets 23,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.01,,,,1.4,"parts of the machine: joints.csv, screws.csv"
 74,machine,screw on,Index actuator,,,Index pillar,,above,1 x M4x16,1,brackets 24,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.4,,,,0.17,,,,1.4,"parts of the machine: joints.csv, screws.csv"
 75,machine,fit after its drawing,Index pad,N13_027,1,,,,,,,,,,,,,0.16,,Machines/N13/drawings.pdf,16,3.0,
-76,machine,fit after its drawing,Cup-78,10.01.01.00159,1,,,,,,,,,,,,,0.03,,,,3.0,
-77,machine,fit after its drawing,Cup42,10.01.01.00159,1,,,,,,,,,,,,,0.03,,,,3.0,
+76,machine,screw in by hand,Cup-78,10.01.01.00159,1,Vacuum beam,,,,,,,,,,,,0.03,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+77,machine,screw in by hand,Cup42,10.01.01.00159,1,Vacuum beam,,,,,,,,,,,,0.03,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
 78,machine,leave out,Vacuum switch,,0,,,,,,,,,,,,,,,,,0,"nothing is fitted here: DPS-301 is left out, its place on the rail stays free"
 79,tools and test pieces,lay in,jig J19,Jigs_J19,1,,,,,,,,,,,,,,,Programs/jigs.pdf,19,2.0,"stays with the machine, not fastened"
 80,wiring,run and connect the wires,N13,,,,,,,,,,,,,,,,,Machines/N13/schematic.pdf,1,0,wire by wire after Machines/N13/wires.csv. Pull and prove each one

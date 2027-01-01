@@ -1,6 +1,6 @@
 program,cabinet,reads,channel,part,limit_C,warn_C,stop_C,rise_K,least_K,day_C,stops,places
 line,power,10k,1,residual current breakers,40,38,39,6.6,0.8,35,line,"on the cover of the uppermost duct, under the last residual current breaker R6"
-line,D1,10k,2,braking clamp,40,38,39,6.5,0.8,,line,"on the cover of the uppermost duct, in the middle"
+line,D1,10k,2,step drives D4,45,38,39,6,0.8,,line,"on the cover of the uppermost duct, in the middle"
 line,D2,10k,3,braking clamp,40,38,39,5,0.6,,line,"on the cover of the uppermost duct, in the middle"
 line,room,10k,4,,,,,,,,,"outside, under the floor of the cabinet power beside its cables, out of the wind of the fans"
 line,5 V,volts,5,,,,,,,,,"a wire from pin 4 of J10 to pin 3 of J7: the voltage that the thermometers get"

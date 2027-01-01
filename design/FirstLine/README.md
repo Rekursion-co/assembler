@@ -6,11 +6,11 @@ All lists for the 32 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,875 lines, **US$146,430** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,874 lines, **US$146,439** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Not in this price | The workshop, US$71,895, the first fill of materials, US$1,215, both on the order list, and the work of people |
 | Motors on drives | 115, on 7 supplies of 48 V. The numbers of the whole line stay, so 114 places in the cabinets are empty |
 | Before the clock | 2027-01-26 to 2027-09-16: trials, workshop, frame, guard, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
-| Days on the clock | 24.7 in 19 of 20 simulated runs with 4 people, 20.2 without any fault. The days in which cells and people inside the guard would meet are counted twice |
+| Days on the clock | 24.7 in 19 of 20 simulated runs with 4 people, 20.1 without any fault. The days in which cells and people inside the guard would meet are counted twice |
 | After the clock | Safety tests with all machines, cameras, first product, instruction, papers: finished on 2027-10-27 if nothing fails. The clock counts the dry run and the 48 hours in one piece, and the safety tests come before both. [after.csv](Plan/after.csv) |
 | Cables and cabinets | 111 and 97 hours of work, assumed minutes in design/inputs/first_hours.csv |
 

@@ -91,7 +91,9 @@ def more(q, nest, old, shapes_old, first):
                 u[j] = e
                 outer, hole, board, ties = pocket(kind, nest, at, n, u)
                 hit = {name for name, a, b in ob if np.all(outer[0] + 0.3 < b) and np.all(a < outer[1] - 0.3)}
-                joint = max(float(np.prod(np.maximum(0, np.minimum(outer[1], b) - np.maximum(outer[0], a)))) for a, b in foot)
+                joint = max(
+                    float(np.prod(np.maximum(0, np.minimum(outer[1], b) - np.maximum(outer[0], a)))) for a, b in foot
+                )
                 if hit or joint < 100:
                     why |= hit or {'the pocket does not hang on the foot'}
                     continue
@@ -104,10 +106,17 @@ def more(q, nest, old, shapes_old, first):
         flat = lambda b: [round(float(v), 3) for v in (*b[0], *b[1])]
         no = f'G{i}'
         lo, hi = (f(np.array([v[e] for v in (*foot, outer)]), 0) for e, f in ((0, np.min), (1, np.max)))
-        shapes[no] = dict(add=[*map(flat, foot), flat(outer)], cut=[flat(hole), *map(flat, ties)], holes=[h for h in s['holes'] if h[6] > 2.0], body=flat(board))
+        shapes[no] = dict(
+            add=[*map(flat, foot), flat(outer)],
+            cut=[flat(hole), *map(flat, ties)],
+            holes=[h for h in s['holes'] if h[6] > 2.0],
+            body=flat(board),
+        )
         rows.append(dict(no=no, instead_of=r['no'], machine=m, item=item, variant=kind, result='head with an open pocket', size='x'.join(f'{v:g}' for v in np.round(hi - lo, 1)), fixing=f"{r['fixing']}, as {r['no']}", hold='tape under the board and two cable ties 2.5 mm. First the screw of the foot, then the board', material=r['material'].replace('PETG,', 'PETG black,').replace('ASA,', 'ASA black,'), quantity=1, light_y=round(float(at[1]), 2), light_z=round(float(at[2]), 2)))  # fmt: skip
         left = [h[0] for h in shapes[no]['holes']]
-        rows[-1]['fixing'] = ' '.join(f'{v} {left.count(v)}' for v in ('bore', 'sunk', 'thread') if v in left) + f", as {r['no']}"
+        rows[-1]['fixing'] = (
+            ' '.join(f'{v} {left.count(v)}' for v in ('bore', 'sunk', 'thread') if v in left) + f", as {r['no']}"
+        )
     return rows, shapes, bad
 
 

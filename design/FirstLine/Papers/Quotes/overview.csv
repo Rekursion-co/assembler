@@ -1,5 +1,5 @@
 pack,lines,expected_USD,questions,without_shop_page
-Air_and_vacuum,48,2119,11,9
+Air_and_vacuum,48,2125,11,9
 Belts_bearings_guides,267,10492,5,21
 Cables_and_wiring,270,13540,17,121
 Contract_work,21,5356,9,17
@@ -12,6 +12,6 @@ Metal_and_stock,35,21233,0,14
 Motors_and_drives,183,7597,4,80
 Other_bought_parts,496,11182,34,330
 Own_boards,15,2641,0,5
-Screws_and_small_parts,66,589,0,66
+Screws_and_small_parts,65,589,0,65
 Workshop_machines,53,71895,0,7
 Nothing_to_ask,83,1145,0,83

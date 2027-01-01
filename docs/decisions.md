@@ -4,6 +4,8 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2027-01-02 | The suction cup of L-Issue-rack is the one of N13, Schmalz PFYN 35 with thread G1/8. It screws into the manifold by its own thread | The bought cup stood on no order, and its list asked for two screws M3x25 into the rubber | The blanks of the rack get a rough face |
+| 2027-01-02 | The stop of cabinet D1 stays at 39 °C, though its weakest part now takes 45 °C | Without N18 no braking clamp sits in it. One stop for all cabinets of the line is easier to remember | The line stops for D1 alone in a warm hall |
 | 2027-01-02 | The frame gets 196 plates of 4 mm over the joints of its shelves, screwed and not welded | Welding beside finished shelves warps them, and a place has to come apart for a repair. All plates are cut from one flat bar | Measured stiffness of the first bay is below the calculation |
 | 2027-01-02 | Limits for the frame: beams 2 mm, neighbours 1 mm, diagonals 3 mm, shelves 1 mm per m, sills 0.5 mm per m | Chosen, no calculation gives them: each machine is levelled by itself and the lift learns every place | The lift cannot teach a place |
 | 2027-01-02 | Steel is painted after welding and before milling | The mill cuts seats, holes and 3,664 threads bare afterwards, so nobody has to cover them | The coolant takes the paint off |

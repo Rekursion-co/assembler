@@ -193,7 +193,7 @@ def faults(X):
             bad.append(
                 f'{c}: with {err:g} K of error the program stops at {stop + err:.1f} °C, its parts take {most:g}'
             )
-        heat = X['cells'].get(c) or X['whole'][c]
+        heat = X['cells'].get(c) or X['first'].get(c) or X['whole'][c]
         if float(heat['limit_C']) != known[0][0]:
             bad.append(f'{c}: its heat.csv compares with {heat["limit_C"]} °C, the weakest part takes {known[0][0]:g}')
         if warn > stop - 1:
@@ -274,7 +274,7 @@ def test():
     row = lambda X, c, p='': next(r for r in X['air'] if r['cabinet'] == c and p in r['program'])
     P = {
         'the old limit of 45 °C for the power cabinet': (lambda X: row(X, 'power').update(limit_C='45'), 'lowest limit'),
-        'a stop at 40 °C without room for the error': (lambda X: row(X, 'D1').update(stop_C='40'), 'of error'),
+        'a stop at 40 °C without room for the error': (lambda X: row(X, 'D2').update(stop_C='40'), 'of error'),
         'warning and stop at the same temperature': (lambda X: row(X, 'D2').update(warn_C='39'), 'apart'),
         'a stop that comes with new mats': (lambda X: row(X, 'power').update(stop_C='35.5', warn_C='34'), 'with new mats the line stops'),
         'a warning that comes with new mats': (lambda X: row(X, 'D2').update(rise_K='4'), 'comes with new mats'),
@@ -284,7 +284,7 @@ def test():
         'a new kind of part without a limit': (lambda X: X['kinds']['D1'].add('coffee machine'), 'no row in cabinet_limits'),
         'a part that takes less than all others': (lambda X: X['limits'].append(dict(X['limits'][0], kind='NDR-480', high_C='35', part='weak supply')), 'weak supply'),
         'more heat in the power cabinet': (lambda X: X['first']['power'].update(loss_W='520'), 'power'),
-        'heat.csv compares with 45 °C again': (lambda X: X['whole']['power'].update(limit_C='45'), 'its heat.csv compares'),
+        'heat.csv compares with 45 °C again': (lambda X: X['first']['power'].update(limit_C='45'), 'its heat.csv compares'),
         'two fans in the power cabinet, as before': (lambda X: X['fans']['power'].update(fans='2'), 'power'),
         'only one fan in D1': (lambda X: X['fans']['D1'].update(fans='1'), 'D1'),
         'the mean of a day is forgotten': (lambda X: row(X, 'power').update(day_C=''), 'mean of a day'),

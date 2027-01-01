@@ -404,7 +404,7 @@ H-Mill-drill,029,Column face,1,16,agrees
 H-Mill-drill,030,Sole plate,1,22,agrees
 H-Mill-drill,031,Ram,1,9,agrees
 H-Mill-drill,032,Drill spindle housing,1,6,agrees
-H-Polymer,001,frame,1,86,agrees
+H-Polymer,001,frame,1,85,agrees
 H-Polymer,002,scale pedestal,1,6,agrees
 H-Polymer,004,heated chuck,1,2,agrees
 H-Polymer,005,tagged sheet,1,0,agrees
@@ -412,14 +412,13 @@ H-Polymer,006,flux clamp-1,2,2,agrees
 H-Polymer,008,shutter,1,2,agrees
 H-Polymer,009,nest envelope,1,0,agrees
 H-Polymer,010,stem-1,2,2,agrees
-H-Polymer,012,nozzle,1,1,agrees
 H-Polymer,018,middle,1,0,agrees
-H-Polymer,019,sliding barrel,1,5,agrees
+H-Polymer,019,sliding barrel,1,9,agrees
 H-Polymer,022,truck-1,2,0,agrees
 H-Polymer,025,back,1,4,agrees
 H-Polymer,026,header,1,4,agrees
-H-Polymer,027,lid,1,12,agrees
-H-Polymer,028,Sole plate,1,16,agrees
+H-Polymer,027,Sole plate,1,16,agrees
+H-Polymer,028,lid body 1,1,16,agrees
 H-Polymer,030,Shutter tape clamp,1,2,agrees
 H-Polymer,031,Corner block back frame 1,2,4,agrees
 H-Polymer,033,Corner block wall-1 frame 1,4,4,agrees
@@ -427,7 +426,7 @@ H-Polymer,037,Corner block lid wall-1 1,2,4,agrees
 H-Polymer,039,Corner block lid 1,1,4,agrees
 H-Polymer,040,Corner block lid 2,1,4,agrees
 H-Polymer,041,Corner block header lid 1,2,3,agrees
-H-Stock-saw,001,Bed,1,51,agrees
+H-Stock-saw,001,Bed,1,55,agrees
 H-Stock-saw,003,Way-212,1,8,agrees
 H-Stock-saw,004,Way160,1,8,agrees
 H-Stock-saw,005,Cassette,1,19,agrees
@@ -478,8 +477,7 @@ L-Dispatch-station,023,Land 17 Raised insert,4,2,agrees
 L-Issue-rack,001,plate,1,38,agrees
 L-Issue-rack,005,pan,1,17,agrees
 L-Issue-rack,006,sealed kit2,3,0,agrees
-L-Issue-rack,009,check valve cup,1,0,agrees
-L-Issue-rack,010,vacuum manifold,1,3,agrees
+L-Issue-rack,010,vacuum manifold,1,5,agrees
 L-Issue-rack,014,post-350_-305,1,3,agrees
 L-Issue-rack,015,post-350_155,1,5,agrees
 L-Issue-rack,016,post310_-305,1,5,agrees
@@ -515,7 +513,7 @@ L-Recovery-bench,026,X saddle,1,6,agrees
 L-Recovery-bench,028,Sole plate,1,18,agrees
 N01,005,mast-1,1,41,agrees
 N01,007,mast1,1,41,agrees
-N01,011,crosshead,1,44,agrees
+N01,011,crosshead,1,48,agrees
 N01,017,load shoe-1,2,0,agrees
 N01,019,keeper toe-11,1,2,agrees
 N01,020,keeper toe11,1,7,agrees
@@ -542,18 +540,15 @@ N01,055,Bearing cheek-1 inner,1,6,agrees
 N01,056,Line shaft-1,1,4,agrees
 N01,057,Idler cheek-1 outer,2,2,agrees
 N01,058,Idler cheek-1 inner,2,2,agrees
-N01,060,Belt clamp-1,1,2,agrees
-N01,061,Clamp packer-1,2,6,agrees
-N01,062,Bearing cheek1 outer,2,2,agrees
-N01,064,Line shaft1,1,4,agrees
-N01,068,Belt clamp1,1,2,agrees
-N01,071,Jaw arm foot-1,1,6,agrees
-N01,072,Jaw arm-1,1,6,agrees
-N01,074,Jaw arm foot1,1,6,agrees
-N01,075,Jaw arm1,1,6,agrees
-N01,076,Travel stop 1,2,2,agrees
-N01,078,Floor packer 1,10,2,agrees
-N01,089,Head beam body 2 body 1,1,14,agrees
+N01,060,Bearing cheek1 outer,2,2,agrees
+N01,062,Line shaft1,1,4,agrees
+N01,067,Jaw arm foot-1,1,6,agrees
+N01,068,Jaw arm-1,1,6,agrees
+N01,070,Jaw arm foot1,1,6,agrees
+N01,071,Jaw arm1,1,6,agrees
+N01,072,Travel stop 1,2,2,agrees
+N01,074,Floor packer 1,10,2,agrees
+N01,085,Head beam body 2 body 1,1,14,agrees
 N02,001,Foot plate,1,30,agrees
 N02,002,Latch mount,1,6,agrees
 N02,003,Guide foot,1,3,agrees
@@ -693,7 +688,7 @@ N09,016,SkidR,1,7,agrees
 N09,018,Centre witness,2,0,agrees
 N09,023,Quartz windowL,2,0,agrees
 N09,035,Gate guideR,1,8,agrees
-N09,036,Header,1,8,agrees
+N09,036,Header,1,12,agrees
 N09,038,Sole plate,1,32,agrees
 N09,039,Land 6 SkidL,4,2,agrees
 N09,043,Land 13 End braceL,4,2,agrees
@@ -828,7 +823,7 @@ N16,048,Fork tie,1,2,agrees
 N16,049,Lift plate body 1,1,15,agrees
 N17,001,Pan,1,40,agrees
 N17,009,Locked F240,1,0,agrees
-N17,014,Vacuum manifold,1,8,agrees
+N17,014,Vacuum manifold,1,12,agrees
 N17,015,Short slide ram,1,2,agrees
 N17,016,Intermediate lift shoe,1,2,agrees
 N17,021,Guard -125,1,13,agrees

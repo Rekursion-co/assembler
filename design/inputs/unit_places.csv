@@ -7,3 +7,4 @@ N16,unit N16_print_bar,Pressure servo,,
 N17,unit N17_cup,Vacuum manifold,,
 N17,unit N17_leaf,unit N17_inner_guide_0; unit N17_inner_guide_1; unit N17_outer_guide_0; unit N17_outer_guide_1,outer leaf 0; inner leaf 0,"five leaves for each screen, the lowest first. Each one lifts the next by its hook, their ends run in the guides"
 N19,unit reducing_bush,-,,"only for a bought motor with a shaft of 4 mm. Our own motor has 5 mm and needs none: lay them aside"
+S-Utility-witness,unit S-Utility-witness_flow,Telemetry manifold,,"screw both sensors into the block by hand until their seals touch, then a quarter turn. The set screw in its side gets thread sealant. Two screws M4x10 hold the block later"

@@ -7,7 +7,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-04,2027-02-22,,2027-01-21,49,Boards from a board maker,China,nothing: pieces of the trials P12 to P35,,1,1,10,7,"assumed, ask in the quote",board of the probe
 2027-01-04,2027-01-26,,2027-01-23,22,StepperOnline and OYO,China,nothing: pieces of the trials P12 to P35,,1,19,7,12,"assumed, ask in the quote",17HS19-2004-ME1K
 2027-01-11,2027-01-13,,2027-02-13,2,Used machines and tools,Australia,,,6,42100,28,5,"assumed, ask in the quote","First used mill, 1,050 mm table; Second used mill, smaller; Moving and setting up the machines"
-2027-01-11,2027-03-05,,2027-02-11,53,Makers in Europe,Europe,,,29,2345,21,10,"assumed, ask in the quote","temperature controller 48x48, 24 V, RS48; ITS-LS2924B-D-24VDC; D1D40"
+2027-01-11,2027-03-05,,2027-02-11,53,Makers in Europe,Europe,,,29,2352,21,10,"assumed, ask in the quote","temperature controller 48x48, 24 V, RS48; ITS-LS2924B-D-24VDC; D1D40"
 2027-01-11,2027-01-11,2027-01-16,2027-02-08,0,"Rails, HIWIN or equal",China,,,13,848,14,14,"assumed, ask in the quote",HGR-25-R1260-C; HGH25CA; roller table VRU2080
 2027-01-11,2027-01-17,2027-01-18,2027-02-02,6,JLCMC,China,,,62,834,12,10,"assumed, ask in the quote",HGR15 rail 2100 mm; CXJH-C-D25-d5-e8; CBTH-AH1-S3M100-20-d5
 2027-01-11,2027-03-15,2027-01-25,2027-02-01,63,Shops in China,China,,,7,711,5,16,"assumed, ask in the quote","fanless N100, 2 x i226-V; suction nozzle Juki 502, 503, 504 with h; pressure switch 20-200 Pa"
@@ -24,7 +24,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,6,1196,14,2,"assumed, ask in the quote","Paint and oil for the steel; Clear anodising; crimp die and punch for the terminal, on"
 2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,3,102,5,10,"assumed, ask in the quote","Modbus RTU Relay 16CH; USB to 8 x RS485, isolated; extra input and output module"
 2027-01-11,2027-01-29,,2027-01-21,18,"Dealers for plastic, resin and sand",Australia,,,4,13,7,3,"assumed, ask in the quote","polycarbonate 3 mm, for the bench N22; PETG, printed, for the bench N22; PETG, printed, black, for the bench N22"
-2027-01-11,2027-01-11,,2027-01-19,0,Shops in Australia,Australia,,,534,48332,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
+2027-01-11,2027-01-11,,2027-01-19,0,Shops in Australia,Australia,,,533,48331,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
 2027-02-22,2027-05-04,,2027-03-25,71,Magnet steel and wire,China,P12 P13 P14 P15,,2,888,14,14,"assumed, ask in the quote","steel strip with bonding varnish, 0.35 m; enamelled copper wire"
 2027-02-22,2027-05-10,,2027-03-19,77,Small parts of our own motors,China,P12 P13 P14 P15,,13,936,10,12,"assumed, ask in the quote","block magnet 12 x 5 x 2, N42SH; ring magnet 22 x 6 x 1.6; block magnet 22.5 x 9 x 3, N42SH"
 2027-02-22,2027-04-01,,2027-03-19,38,JLCMC,China,P12 P13 P14 P15,,29,315,12,10,"assumed, ask in the quote",ball screw 1202; air dryer and valve set; spring of the brake M42B

@@ -71,6 +71,7 @@ DROP = {
             *(f'H-Form-press-E0{n}' for n in range(26, 30)),
             'N13-E028',
             'N13-E029',
+            'L-Issue-rack-E033',
             *(f'N14-E0{n}' for n in range(31, 35)),
             *(f'E-Distribution-E0{n}' for n in range(40, 56)),
         )

@@ -17,7 +17,7 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not sent to anybody.
 | Motors_and_drives | 183 | 4 |
 | Other_bought_parts | 496 | 34 |
 | Own_boards | 15 | 0 |
-| Screws_and_small_parts | 66 | 0 |
+| Screws_and_small_parts | 65 | 0 |
 | Workshop_machines | 53 | 0 |
 | Nothing_to_ask | 83 | 0 |
 

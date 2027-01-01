@@ -102,10 +102,10 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 101,machine,more screws,Die bed,,,Side datum,,,2 x M2.5x6,2,brackets 27,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.46,222 (low),,,,,,,1.0,"parts of the machine: joints.csv, screws.csv"
 102,machine,screw on,Rear fence,H-Form-press_013,1,Vacuum platen,,the left,2 x M2.5x16,2,brackets 28,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 2 mm",0.19,222 (low),,,0.02,,Machines/H-Form-press/drawings.pdf,10,2.0,"parts of the machine: joints.csv, screws.csv"
 103,machine,screw on,Thickness laser,own head T1,1,Vacuum platen,,above,1 x M4x10,1,brackets 29,from the front (towards +y),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,243 (medium),,,0.01,,../electronics/T1/README.md,,1.4,"parts of the machine: joints.csv, screws.csv"
-104,machine,fit after its drawing,Cup-80_-56,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
-105,machine,fit after its drawing,Cup-80_32,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
-106,machine,fit after its drawing,Cup-35_-56,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
-107,machine,fit after its drawing,Cup-35_32,10.01.06.00089,1,,,,,,,,,,,,,0.02,,,,3.0,
+104,machine,screw in by hand,Cup-80_-56,10.01.06.00089,1,Vacuum platen,,,,,,,,,,,,0.02,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+105,machine,screw in by hand,Cup-80_32,10.01.06.00089,1,Vacuum platen,,,,,,,,,,,,0.02,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+106,machine,screw in by hand,Cup-35_-56,10.01.06.00089,1,Vacuum platen,,,,,,,,,,,,0.02,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
+107,machine,screw in by hand,Cup-35_32,10.01.06.00089,1,Vacuum platen,,,,,,,,,,,,0.02,,Electrical/vacuum_lines.pdf,,3.0,"from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn"
 108,tools and test pieces,lay in,Web,H-Form-press_006,1,,,,,,,,,,,,,0.07,,Machines/H-Form-press/drawings.pdf,6,3.0,not fastened to the machine
 109,tools and test pieces,lay in,jig J06,Jigs_J06,1,,,,,,,,,,,,,,,Programs/jigs.pdf,6,2.0,"stays with the machine, not fastened"
 110,wiring,run and connect the wires,H-Form-press,,,,,,,,,,,,,,,,,Machines/H-Form-press/schematic.pdf,1,0,wire by wire after Machines/H-Form-press/wires.csv. Pull and prove each one

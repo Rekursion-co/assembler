@@ -180,7 +180,11 @@ def missing():
             out.append(k)
         if r['by'] == 'camera' and T[k]['tool'] == 'mark' and f'{k[0]}|{k[2]}' not in AIM and '|'.join(k) not in Z:
             out.append(k)
-        if r['check'] == 'contact map' and r['machine'] not in references()['contact map'] and f"{k[0]}|{k[2]}|{r['nr']}" not in M:
+        if (
+            r['check'] == 'contact map'
+            and r['machine'] not in references()['contact map']
+            and f"{k[0]}|{k[2]}|{r['nr']}" not in M
+        ):
             out.append((k[0], k[2], r['nr']))
     return sorted(set(map(tuple, out)))
 

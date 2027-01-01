@@ -850,7 +850,15 @@ def main():
                         'https://ooznest.co.uk',
                         note='40 N per mm of width taken for a steel cord belt',
                     )
-                    a_('belt clamps', 'made here', '', 0, 'an arm and a toothed plate for each belt', made='yes', note='drawn in Units/feeds.pdf and counted in the list there')
+                    a_(
+                        'belt clamps',
+                        'made here',
+                        '',
+                        0,
+                        'an arm and a toothed plate for each belt',
+                        made='yes',
+                        note='drawn in Units/feeds.pdf and counted in the list there',
+                    )
                     a_(
                         'second brake',
                         'Matrix',

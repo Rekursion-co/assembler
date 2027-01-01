@@ -1,25 +1,25 @@
 gauge_cell,case,crew,runs,days_p95,assembler_h,pay_usd,cell_days,best
-no,by hand,4,60,36.3,1262,186767,0.0,
-no,by hand,5,60,30.5,1287,186075,0.0,
-no,by hand,6,60,28.6,1316,187825,0.0,yes
-no,"expected, first line",4,60,35.3,1230,185615,1.5,
-no,"expected, first line",5,60,30.3,1249,184463,1.5,
-no,"expected, first line",6,60,28.4,1291,187427,1.5,yes
-no,"expected, later lines",4,60,35.6,1219,185091,1.5,
-no,"expected, later lines",5,60,29.8,1242,183825,1.5,yes
-no,"expected, later lines",6,60,28.4,1285,187241,1.5,
-no,"poor, later lines",4,60,36.3,1267,187153,1.5,
-no,"poor, later lines",5,60,30.6,1291,186297,1.5,
-no,"poor, later lines",6,60,28.6,1324,188265,1.5,yes
-yes,by hand,4,60,35.9,1268,185230,0.0,
-yes,by hand,5,60,30.4,1285,183760,0.0,
-yes,by hand,6,60,28.6,1322,186121,0.0,yes
-yes,"expected, first line",4,60,35.5,1226,183474,1.5,
-yes,"expected, first line",5,60,29.9,1245,182006,1.5,yes
-yes,"expected, first line",6,60,28.3,1294,185313,1.5,
-yes,"expected, later lines",4,60,35.4,1221,183146,1.5,
-yes,"expected, later lines",5,60,29.9,1239,181708,1.5,yes
-yes,"expected, later lines",6,60,28.4,1289,184907,1.5,
-yes,"poor, later lines",4,60,36.3,1273,185662,1.5,
-yes,"poor, later lines",5,60,30.7,1291,184100,1.5,
-yes,"poor, later lines",6,60,28.7,1323,186008,1.5,yes
+no,by hand,4,60,35.9,1268,189643,0.0,
+no,by hand,5,60,30.7,1283,188235,0.0,
+no,by hand,6,60,29.4,1350,193120,0.0,yes
+no,"expected, first line",4,60,35.6,1234,187926,1.5,
+no,"expected, first line",5,60,30.4,1248,186460,1.5,
+no,"expected, first line",6,60,29.5,1331,193038,1.5,yes
+no,"expected, later lines",4,60,35.5,1225,187592,1.5,
+no,"expected, later lines",5,60,30.3,1241,186355,1.5,
+no,"expected, later lines",6,60,28.9,1321,192842,1.5,yes
+no,"poor, later lines",4,60,36.3,1276,190153,1.5,
+no,"poor, later lines",5,60,30.8,1292,188778,1.5,
+no,"poor, later lines",6,60,29.3,1355,193231,1.5,yes
+yes,by hand,4,60,35.8,1268,185554,0.0,
+yes,by hand,5,60,30.8,1289,184417,0.0,
+yes,by hand,6,60,29.3,1357,189793,0.0,yes
+yes,"expected, first line",4,60,35.4,1233,183843,1.5,
+yes,"expected, first line",5,60,30.5,1251,182387,1.5,
+yes,"expected, first line",6,60,29.4,1336,189541,1.5,yes
+yes,"expected, later lines",4,60,35.3,1221,183317,1.5,
+yes,"expected, later lines",5,60,30.4,1241,181968,1.5,
+yes,"expected, later lines",6,60,29.3,1329,189029,1.5,yes
+yes,"poor, later lines",4,60,35.7,1274,185864,1.5,
+yes,"poor, later lines",5,60,30.5,1293,184062,1.5,
+yes,"poor, later lines",6,60,29.5,1360,189932,1.5,yes

@@ -2347,7 +2347,7 @@ correction: every line in cents: the price list has whole dollars,order,PSE541-M
 correction: every line in cents: the price list has whole dollars,order,10.01.01.00156,0,0.04,0.05,cents
 correction: every line in cents: the price list has whole dollars,order,10.01.01.00157,0,0.04,0.05,cents
 correction: every line in cents: the price list has whole dollars,order,10.01.01.00158,0,0.04,0.05,cents
-correction: every line in cents: the price list has whole dollars,order,10.01.01.00159,0,0.02,0.03,cents
+correction: every line in cents: the price list has whole dollars,order,10.01.01.00159,0,-0.47,-0.64,cents
 correction: every line in cents: the price list has whole dollars,order,10.01.06.00089,0,0.04,0.05,cents
 correction: every line in cents: the price list has whole dollars,order,T201DCH,0,0.50,0.68,cents
 correction: every line in cents: the price list has whole dollars,order,EG17-G10,0,-0.22,-0.30,cents
@@ -2645,7 +2645,6 @@ correction: every line in cents: the price list has whole dollars,material,ISO 1
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M2x5,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M2x8,0,-0.22,-0.27,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x10,0,-0.30,-0.36,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x25,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x30,0,-0.38,-0.45,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x6,0,0.47,0.56,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 10642 M3x8,0,0.16,0.19,cents

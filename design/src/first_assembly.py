@@ -1481,9 +1481,28 @@ def make(m, X=None):
                 screw_rows=w['src'],
             )
     said = {(r['part'], r['item']) for r in rows if r['pieces'] != ''}
+    air = next(iter(of('inputs/vacuum_lines.csv', m, 'tool', 'ends_at')), None)
+    cup = {r['item'] for r in of('Parts/choice.csv', m, 'item', 'how') if r['how'] == 'cup'} if air else ()
     for t in T:
         if t.group == '' and (t.name, t.item) not in said:
             said.add((t.name, t.item))
+            if t.name in cup:
+                row(
+                    group='machine',
+                    do='screw in by hand',
+                    part=t.name,
+                    item=t.item,
+                    pieces=t.n,
+                    onto=air['tool'],
+                    kg=t.kg,
+                    drawing='Electrical/vacuum_lines.pdf',
+                    note=(
+                        'from below through the plate. The hose fitting above is its nut, the sealing washer lies between: turn until the seal touches, then a quarter turn'
+                        if 'female' in air['ends_at']
+                        else 'from below into the thread of the block: until the seal touches, then a quarter turn'
+                    ),
+                )
+                continue
             row(
                 group='machine',
                 do='fit after its drawing',
