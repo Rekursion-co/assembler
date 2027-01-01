@@ -15,7 +15,7 @@ import collections as C, csv, json, os, pathlib, re, shutil, subprocess, sys, te
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(H / 'src'))
-import ownmotors, ownparts, vacuum  # noqa: E402
+import hoods, ownmotors, ownparts, vacuum  # noqa: E402
 
 FC = os.environ.get('FREECAD_PYTHON', 'C:/Program Files/FreeCAD 26.3/bin/python.exe')
 N = int(os.environ.get('MODEL_WORKERS', '3'))
@@ -92,8 +92,8 @@ def cells():
 
 
 def supply():
-    """Tank and foot of the vacuum supply."""
-    return [dict(r, model=model(r)) for r in vacuum.made()]
+    """Tank and foot of the vacuum supply, collar, branch piece and bench hood of the extraction."""
+    return [dict(r, model=model(r)) for r in vacuum.made() + hoods.made()]
 
 
 def motors():
@@ -240,6 +240,7 @@ def build(to):
             (src / 'slideown.py',),
             (H.parent / 'electronics/tools_coil/parts.py',),
             (src / 'vacuum.py', '--solids', T),
+            (src / 'hoods.py', '--solids', T),
         ]
         if '--keep' in sys.argv:
             jobs = [q for q in jobs if len(q) > 3 and q[3] == T or q[0].name == 'cellsolid.py']
@@ -251,7 +252,7 @@ def build(to):
         for r in rows + more_rows:
             f = (
                 T / f"{own(r['place'], r['part'])}.step"
-                if r in more_rows and r['place'] not in ('vacuum supply', 'own motors')
+                if r in more_rows and r['place'] not in ('vacuum supply', 'extraction', 'own motors')
                 else find(r['part'], T)
             )
             if not f or not f.exists():

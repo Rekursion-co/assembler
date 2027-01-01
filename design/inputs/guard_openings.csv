@@ -3,3 +3,4 @@ G1,front,165,791,1439,1611,120,hood,N16,"the rail of its fork ends 122 mm past t
 G2,left end,624,734,1470,1580,40,hood,N16,"the motor of its lift stage ends 43 mm past the inner face when the table goes to the left"
 G3,back,4789.5,5904,0,800,90,mouth,Mill,"a person loads pallets and empties the chip bin from the back. The hatches of the mill cell have locks of their own"
 G4,front,5190,5550,1035,1405,0,cover,Motors,"a person threads the wire of the winder and changes its spools from here. From the bay of the lift the wheel of the brake is 680 mm deep, behind a gap for two fingers"
+G5,back,1100,1540,1040,1310,0,cover,H-Polymer,"the suction hoses of H-Stock-saw and H-Polymer leave here. The plate has a hole of 94.6 mm with a collar on both sides for each of them, Frame/extraction.pdf. It stays shut, its screws are a part of the guard"

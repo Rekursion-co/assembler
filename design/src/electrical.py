@@ -9,7 +9,7 @@ import csv, json, math, re, sys, collections as C, pathlib, concurrent.futures a
 sys.dont_write_bytecode = True
 import numpy as np
 from devices import classify, CLASS
-import rails, supply, cores, watches
+import hoods, rails, supply, cores, watches
 from homeswitch import FAST, PIN
 
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -792,6 +792,7 @@ def main():
         np.array([q_['aisle'], *q_['way'].values()]),
         {},
     )  # and leave the aisle and the way out of every work piece free
+    V['hoses'] = hoods.corridors(), {}  # and the suction hoses behind the machines
     P = rails.place({d['name']: (d['units'], d['L']) for d in D}, V, rails.frame())
     home = {}
     for n, (B, h) in W.items():
