@@ -1,0 +1,118 @@
+machine,no,where,to,piece,pieces,metres,maker,part_number,note
+H-Form-press,1,each pump,T-piece,"hose 6 x 4, polyurethane",2,0.3,,,into the push-in fitting at the inlet. The silencer is at the outlet
+H-Form-press,2,the pumps,check valve,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+H-Form-press,3,T-piece,check valve,"hose 6 x 4, polyurethane",1,0.1,,,
+H-Form-press,4,check valve,"tank, port A","hose 6 x 4, polyurethane",1,0.1,,,SMC AKH06-00. Its arrow points to the pump
+H-Form-press,5,tank,both ports,elbow fitting G1/8 for hose 6,2,,SMC,KQ2L06-G01A,
+H-Form-press,6,"tank, port B","valve, port 1","hose 6 x 4, polyurethane",1,0.3,,,
+H-Form-press,7,valve,ports 1 and 2,push-in fitting R1/8 for hose 6,2,,SMC,KQ2H06-01AS,"port 1 to the tank, port 2 to the tool"
+H-Form-press,8,valve,port 3,silencer R1/8,1,,SMC,AN10-01,here the air comes in that lets the part go. The silencer keeps dust out
+H-Form-press,9,"valve, port 2",T-piece,"hose 6 x 4, polyurethane",1,0.1,,,
+H-Form-press,10,T-piece,sensor and tool,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+H-Form-press,11,T-piece,sensor,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+H-Form-press,12,T-piece,sensor,"hose 4 x 2.5, polyurethane",1,0.4,,,
+H-Form-press,13,hose of the sensor,B1 on the board R1-MV,"silicone hose, 3 mm bore",1,0.04,,,pushed 15 mm over the hose and over the nose of the sensor
+H-Form-press,14,T-piece,Vacuum platen,"hose 6 x 4, polyurethane",1,2.2,,,
+H-Form-press,15,hose at the tool,Vacuum platen,"T fitting, three hoses of 6 mm",3,,SMC,KQ2T06-00A,
+H-Form-press,16,T-pieces,4 fittings,"hose 6 x 4, polyurethane",4,0.2,,,
+L-Issue-rack,1,pump,check valve,"hose 6 x 4, polyurethane",1,0.3,,,into the push-in fitting at the inlet. The silencer is at the outlet
+L-Issue-rack,2,check valve,"tank, port A","hose 6 x 4, polyurethane",1,0.1,,,SMC AKH06-00. Its arrow points to the pump
+L-Issue-rack,3,tank,both ports,elbow fitting G1/8 for hose 6,2,,SMC,KQ2L06-G01A,
+L-Issue-rack,4,"tank, port B","valve, port 1","hose 6 x 4, polyurethane",1,0.3,,,
+L-Issue-rack,5,valve,ports 1 and 2,push-in fitting R1/8 for hose 6,2,,SMC,KQ2H06-01AS,"port 1 to the tank, port 2 to the tool"
+L-Issue-rack,6,valve,port 3,silencer R1/8,1,,SMC,AN10-01,here the air comes in that lets the part go. The silencer keeps dust out
+L-Issue-rack,7,"valve, port 2",T-piece,"hose 6 x 4, polyurethane",1,0.1,,,
+L-Issue-rack,8,T-piece,sensor and tool,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+L-Issue-rack,9,T-piece,sensor,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+L-Issue-rack,10,T-piece,sensor,"hose 4 x 2.5, polyurethane",1,0.4,,,
+L-Issue-rack,11,hose of the sensor,B1 on the board R1-MV,"silicone hose, 3 mm bore",1,0.04,,,pushed 15 mm over the hose and over the nose of the sensor
+L-Issue-rack,12,T-piece,vacuum manifold,"hose 6 x 4, polyurethane",1,2.0,,,
+N03,1,each pump,T-piece,"hose 6 x 4, polyurethane",2,0.3,,,into the push-in fitting at the inlet. The silencer is at the outlet
+N03,2,the pumps,check valve,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N03,3,T-piece,check valve,"hose 6 x 4, polyurethane",1,0.1,,,
+N03,4,check valve,"tank, port A","hose 6 x 4, polyurethane",1,0.1,,,SMC AKH06-00. Its arrow points to the pump
+N03,5,tank,both ports,elbow fitting G1/8 for hose 6,2,,SMC,KQ2L06-G01A,
+N03,6,"tank, port B","valve, port 1","hose 6 x 4, polyurethane",1,0.3,,,
+N03,7,valve,ports 1 and 2,push-in fitting R1/8 for hose 6,2,,SMC,KQ2H06-01AS,"port 1 to the tank, port 2 to the tool"
+N03,8,valve,port 3,silencer R1/8,1,,SMC,AN10-01,here the air comes in that lets the part go. The silencer keeps dust out
+N03,9,"valve, port 2",T-piece,"hose 6 x 4, polyurethane",1,0.1,,,
+N03,10,T-piece,sensor and tool,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N03,11,T-piece,sensor,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N03,12,T-piece,sensor,"hose 4 x 2.5, polyurethane",1,0.4,,,
+N03,13,hose of the sensor,B1 on the board R1-MV,"silicone hose, 3 mm bore",1,0.04,,,pushed 15 mm over the hose and over the nose of the sensor
+N03,14,T-piece,platen,"hose 6 x 4, polyurethane",1,2.5,,,
+N03,15,hose at the tool,platen,"T fitting, three hoses of 6 mm",3,,SMC,KQ2T06-00A,
+N03,16,T-pieces,4 fittings,"hose 6 x 4, polyurethane",4,0.2,,,
+N08,1,pump,check valve,"hose 6 x 4, polyurethane",1,0.3,,,into the push-in fitting at the inlet. The silencer is at the outlet
+N08,2,check valve,"tank, port A","hose 6 x 4, polyurethane",1,0.1,,,SMC AKH06-00. Its arrow points to the pump
+N08,3,tank,both ports,elbow fitting G1/8 for hose 6,2,,SMC,KQ2L06-G01A,
+N08,4,"tank, port B","valve, port 1","hose 6 x 4, polyurethane",1,0.3,,,
+N08,5,valve,ports 1 and 2,push-in fitting R1/8 for hose 6,2,,SMC,KQ2H06-01AS,"port 1 to the tank, port 2 to the tool"
+N08,6,valve,port 3,silencer R1/8,1,,SMC,AN10-01,here the air comes in that lets the part go. The silencer keeps dust out
+N08,7,"valve, port 2",T-piece,"hose 6 x 4, polyurethane",1,0.1,,,
+N08,8,T-piece,sensor and tool,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N08,9,T-piece,sensor,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N08,10,T-piece,sensor,"hose 4 x 2.5, polyurethane",1,0.4,,,
+N08,11,hose of the sensor,B1 on the board R1-MV,"silicone hose, 3 mm bore",1,0.04,,,pushed 15 mm over the hose and over the nose of the sensor
+N08,12,T-piece,tool,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N08,13,T-piece,elbow over the nozzle,"hose 4 x 2.5, polyurethane",1,3.0,,,the nozzle turns by 90 degrees: leave a bow of 60 mm before the elbow
+N11,1,pump,check valve,"hose 6 x 4, polyurethane",1,0.3,,,into the push-in fitting at the inlet. The silencer is at the outlet
+N11,2,check valve,"tank, port A","hose 6 x 4, polyurethane",1,0.1,,,SMC AKH06-00. Its arrow points to the pump
+N11,3,tank,both ports,elbow fitting G1/8 for hose 6,2,,SMC,KQ2L06-G01A,
+N11,4,"tank, port B","valve, port 1","hose 6 x 4, polyurethane",1,0.3,,,
+N11,5,valve,ports 1 and 2,push-in fitting R1/8 for hose 6,2,,SMC,KQ2H06-01AS,"port 1 to the tank, port 2 to the tool"
+N11,6,valve,port 3,silencer R1/8,1,,SMC,AN10-01,here the air comes in that lets the part go. The silencer keeps dust out
+N11,7,"valve, port 2",T-piece,"hose 6 x 4, polyurethane",1,0.1,,,
+N11,8,T-piece,sensor and tool,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N11,9,T-piece,sensor,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N11,10,T-piece,sensor,"hose 4 x 2.5, polyurethane",1,0.4,,,
+N11,11,hose of the sensor,B1 on the board R1-MV,"silicone hose, 3 mm bore",1,0.04,,,pushed 15 mm over the hose and over the nose of the sensor
+N11,12,T-piece,tool,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N11,13,T-piece,vacuum sleeve round the spindle,"hose 4 x 2.5, polyurethane",1,2.0,,,
+N13,1,pump,check valve,"hose 6 x 4, polyurethane",1,0.3,,,into the push-in fitting at the inlet. The silencer is at the outlet
+N13,2,check valve,"tank, port A","hose 6 x 4, polyurethane",1,0.1,,,SMC AKH06-00. Its arrow points to the pump
+N13,3,tank,both ports,elbow fitting G1/8 for hose 6,2,,SMC,KQ2L06-G01A,
+N13,4,"tank, port B","valve, port 1","hose 6 x 4, polyurethane",1,0.3,,,
+N13,5,valve,ports 1 and 2,push-in fitting R1/8 for hose 6,2,,SMC,KQ2H06-01AS,"port 1 to the tank, port 2 to the tool"
+N13,6,valve,port 3,silencer R1/8,1,,SMC,AN10-01,here the air comes in that lets the part go. The silencer keeps dust out
+N13,7,"valve, port 2",T-piece,"hose 6 x 4, polyurethane",1,0.1,,,
+N13,8,T-piece,sensor and tool,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N13,9,T-piece,sensor,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N13,10,T-piece,sensor,"hose 4 x 2.5, polyurethane",1,0.4,,,
+N13,11,hose of the sensor,B1 on the board R1-MV,"silicone hose, 3 mm bore",1,0.04,,,pushed 15 mm over the hose and over the nose of the sensor
+N13,12,T-piece,Vacuum beam,"hose 6 x 4, polyurethane",1,2.8,,,a person carries the beam: leave the last 1.5 m loose and hang it on the hook of the beam
+N13,13,hose at the tool,Vacuum beam,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N13,14,T-pieces,2 fittings,"hose 6 x 4, polyurethane",2,0.15,,,
+N14,1,each pump,T-piece,"hose 6 x 4, polyurethane",2,0.3,,,into the push-in fitting at the inlet. The silencer is at the outlet
+N14,2,the pumps,check valve,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N14,3,T-piece,check valve,"hose 6 x 4, polyurethane",1,0.1,,,
+N14,4,check valve,"tank, port A","hose 6 x 4, polyurethane",1,0.1,,,SMC AKH06-00. Its arrow points to the pump
+N14,5,tank,both ports,elbow fitting G1/8 for hose 6,2,,SMC,KQ2L06-G01A,
+N14,6,"tank, port B","valve, port 1","hose 6 x 4, polyurethane",1,0.3,,,
+N14,7,valve,ports 1 and 2,push-in fitting R1/8 for hose 6,2,,SMC,KQ2H06-01AS,"port 1 to the tank, port 2 to the tool"
+N14,8,valve,port 3,silencer R1/8,1,,SMC,AN10-01,here the air comes in that lets the part go. The silencer keeps dust out
+N14,9,"valve, port 2",T-piece,"hose 6 x 4, polyurethane",1,0.1,,,
+N14,10,T-piece,sensor and tool,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N14,11,T-piece,sensor,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N14,12,T-piece,sensor,"hose 4 x 2.5, polyurethane",1,0.4,,,
+N14,13,hose of the sensor,B1 on the board R1-MV,"silicone hose, 3 mm bore",1,0.04,,,pushed 15 mm over the hose and over the nose of the sensor
+N14,14,T-piece,plenum,"hose 6 x 4, polyurethane",1,3.1,,,
+N14,15,hose at the tool,plenum,"T fitting, three hoses of 6 mm",3,,SMC,KQ2T06-00A,
+N14,16,T-pieces,4 fittings,"hose 6 x 4, polyurethane",4,0.2,,,
+N17,1,each pump,T-piece,"hose 6 x 4, polyurethane",2,0.3,,,into the push-in fitting at the inlet. The silencer is at the outlet
+N17,2,the pumps,check valve,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N17,3,T-piece,check valve,"hose 6 x 4, polyurethane",1,0.1,,,
+N17,4,check valve,"tank, port A","hose 6 x 4, polyurethane",1,0.1,,,SMC AKH06-00. Its arrow points to the pump
+N17,5,tank,both ports,elbow fitting G1/8 for hose 6,2,,SMC,KQ2L06-G01A,
+N17,6,"tank, port B","valve, port 1","hose 6 x 4, polyurethane",1,0.3,,,
+N17,7,valve,ports 1 and 2,push-in fitting R1/8 for hose 6,2,,SMC,KQ2H06-01AS,"port 1 to the tank, port 2 to the tool"
+N17,8,valve,port 3,silencer R1/8,1,,SMC,AN10-01,here the air comes in that lets the part go. The silencer keeps dust out
+N17,9,"valve, port 2",T-piece,"hose 6 x 4, polyurethane",1,0.1,,,
+N17,10,T-piece,sensor and tool,"T fitting, three hoses of 6 mm",1,,SMC,KQ2T06-00A,
+N17,11,T-piece,sensor,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N17,12,T-piece,sensor,"hose 4 x 2.5, polyurethane",1,0.4,,,
+N17,13,hose of the sensor,B1 on the board R1-MV,"silicone hose, 3 mm bore",1,0.04,,,pushed 15 mm over the hose and over the nose of the sensor
+N17,14,T-piece,tool,"reducer, plug 6 mm for hose 4",1,,SMC,KQ2R04-06A,
+N17,15,T-piece,Vacuum manifold,"hose 4 x 2.5, polyurethane",1,3.5,,,the last clamp sits on the boom. The head goes 14 mm up and down under it: leave a bow of 60 mm
+N17,16,hose at the tool,Vacuum manifold,"T fitting, three hoses of 4 mm",1,,SMC,KQ2T04-00A,
+N17,17,T-pieces,2 fittings,"hose 4 x 2.5, polyurethane",2,0.2,,,

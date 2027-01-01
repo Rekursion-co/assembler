@@ -23,6 +23,7 @@ import ownmotors
 import slidein
 import stagemetal
 import supply
+import vacuum
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
 
 RESERVE = rust('RESERVE')
@@ -137,7 +138,7 @@ def uses():
     for r in table('Electrical/vacuum.csv'):
         q = re.match(r'(\d+) x', r['pump'])
         take('control', '24 V vacuum pump 3-6 L/min', r['machine'], int(q[1]) if q else 1)
-        for n in ('VT307V-5G1-01', 'AKH06-00', 'PSE541-M5', 'drawing in README'):
+        for n in ('VT307V-5G1-01', 'AKH06-00', 'PSE541-M5', 'vacuum tank 0.3 L'):
             take('control', n, r['machine'], 1)
     for p in glob('Machines/*/terminals*.csv'):
         w = owner(rail_of(p))
@@ -652,8 +653,12 @@ def unit_metal(B, R, units, who):
     B.add('lathe', round(grams / 1000, 2), usd['plastic'], CELL, who=who(R), group='own units', item='epoxy with PTFE and graphite for the nuts', unit='kg', how='ask', specification='two-part casting epoxy, filled with PTFE and graphite powder. Trial P23 decides the mix', price_is='guess', note='no price seen, assumption')  # fmt: skip
     size = {(r['long_mm'], r['lead_mm']): int(r['way_screws']) for r in table('Linear/build/lengths.csv')}
     way = sum(size[r['long_mm'], r['size'].split(' x ')[1]] for r in units)
-    count = C.Counter((r['size'], r['long']) for r in table('Linear/data/screws.csv') if first_make.FLANGE not in r['parts'])
-    flange = C.Counter((r['size'], r['long']) for r in table('Linear/data/screws.csv') if first_make.FLANGE in r['parts'])
+    count = C.Counter(
+        (r['size'], r['long']) for r in table('Linear/data/screws.csv') if first_make.FLANGE not in r['parts']
+    )
+    flange = C.Counter(
+        (r['size'], r['long']) for r in table('Linear/data/screws.csv') if first_make.FLANGE in r['parts']
+    )
     flange['M3', '8'] += 4  # from the flange into the motor
     at_end = sum(r['motor'] == 'on the end' for r in own)
     drawn = next(int(r['way_screws']) for r in table('Linear/build/lengths.csv') if r['long_mm'] == '300')
@@ -1081,6 +1086,27 @@ def added(B, T):
     line(h, math.ceil(round(n * PLUGS * SPARE, 6)), f'{who}, {PLUGS} each', 'plugs that no list had')
     line(c, math.ceil(round(n * PLUGS * WAYS * SPARE / 100, 6)) * 100, f'{who}, {PLUGS * WAYS} each', 'plugs that no list had')  # fmt: skip
     B.add('added', 1, 3.0, READY, who=who, why='without it nobody sees two cores that are changed over', group='control', item='test plug for motor cables', what='two plugs like those of a motor, with a resistor from each core to one common core', how='by need', maker='any', specification='plugs 43020-0801 with pins 43031-0001, eleven resistors of 1 % between 150 ohm and 10 kohm. How it is used: electronics/E1/README.md', price_is='guess', trial='')  # fmt: skip
+    # the way of the air from the pumps to the tools, Electrical/vacuum_lines.pdf
+    n, who = vacuum.need(), ' '.join(sorted({r['machine'] for r in table('Electrical/vacuum_parts.csv')}))
+    assert set(n) == {r['item'] for r in M['vacuum']}, set(n) ^ {r['item'] for r in M['vacuum']}
+    for r in M['vacuum']:
+        line(
+            r,
+            n[r['item']],
+            who,
+            'nine machines had pump, tank and valve on the order, and nothing that joins them: F390',
+        )
+    claws = 2 * n['silencer R1/8']  # a tank and a valve for each machine, each on a foot with one claw
+    for size, k in (('M4x8', 2 * claws), ('M4x10', claws), ('M4x12', claws)):
+        i = find('material', f'ISO 4762 {size}')
+        B.put(
+            'added',
+            ('line', i),
+            k,
+            k * f(cost_lines()[i]['each_USD']),
+            factor(cost_lines()[i]),
+            'feet of the vacuum tanks and valves',
+        )
     cabinet_stock(B, T, M)
     whole_panels(B)
     i = find('material', 'ISO 10642 M2.5x10')  # two hold the tray of each of our own switches on its head

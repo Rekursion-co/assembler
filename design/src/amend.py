@@ -149,7 +149,7 @@ MAT = [
         'Guard panel in polycarbonate, drilled and screwed to steel angles.',
     ),
     ('E-Rotary', r'G10 skin', 'glass', 'g10', '', 'Glass-epoxy laminate, bonded with structural epoxy.'),
-    ('.*', r'^cup', 'rubber', 'bought', 'vacuum cup', 'Purchased cup with a threaded fitting.'),
+    ('.*', r'^cup|^check valve cup', 'rubber', 'bought', 'vacuum cup', 'Purchased cup with a threaded fitting.'),
     (
         'A-Lead-comb|E-Harness',
         r'harness insert|slot insert|saddle|keyed cheek|relief clip|land$',

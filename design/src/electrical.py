@@ -315,7 +315,7 @@ def design(m, units, q, axes):
         for p in q['parts']:
             k = nm(p['name'])
             vac |= p.get('family') == 'vacuum cup' or bool(
-                re.search('vacuum (manifold|reserve|shuttle|switch|seal|tip)', k, re.I)
+                re.search('vacuum (manifold|reserve|switch|seal|tip)', k, re.I)
             )
             if p['material'] not in ('bought', 'pcb') or p['payload'] or k in seen or k in drives:
                 continue

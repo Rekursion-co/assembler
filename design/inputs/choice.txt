@@ -140,6 +140,7 @@ H2 | 10.01.01.00156 | cup | |
 H-Datum-fixture:Cup* | 10.01.01.00158 | cup | |
 H-Form-press:Cup* | 10.01.06.00089 | cup | |
 N13:Cup# | 10.01.01.00159 | cup | |
+L-Issue-rack:check valve cup | 10.01.01.00159 | cup | |
 N14:cup* | 10.01.01.00157 | cup | |
 H5 | 22050.0106 | direct | | Screws into an M6 thread in the comb
 H15 | K0818.122 | custom | | Shank cut from 13 to 5 mm

@@ -102,7 +102,10 @@ def one(m, folder):
         if k in m['draw']:
             # a soft part is drawn as it is cut, and stands bent in its place
             flat = m.get('flat', {}).get(k)
-            (solid(flat) if flat else s).exportStep(f"{folder}/{m['kind']}_{k}.step")
+            q = solid(flat) if flat else s
+            if len(q.Solids) > 1 and max(v.Volume for v in q.Solids) - min(v.Volume for v in q.Solids) < 0.01:
+                q = q.Solids[0]  # several equal pieces stand in the motor, and the workshop makes one after the other
+            q.exportStep(f"{folder}/{m['kind']}_{k}.step")
         out['cut'][k] = [half(s, a, m.get('far', 60.0)) for a in m['angles']]
     K = list(S)
     ghost = set(m.get('ghost', ()))  # parts of the motor behind the head: they were looked at with their own kind

@@ -240,7 +240,9 @@ def lathe_hours(own, P):
         m += f(r['cell_min']) * n / 60
         p += f(r['people_min']) * n / 60
     units = sum(r['kind'] == 'unit' for r in own)
-    return m, p + units * hours()['unit_h'], units
+    nuts = sum(r['kind'] == 'screw' for r in own)  # each loose screw gets a nut that somebody casts and fits
+    each = next(f(r['value']) for r in table('Lathe/inputs/process.csv') if r['name'] == 'nut_people_min')
+    return m, p + units * hours()['unit_h'] + nuts * each / 60, units
 
 
 def cabinet_work(T):

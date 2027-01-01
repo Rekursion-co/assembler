@@ -3832,6 +3832,7 @@ def bolted():
             for p in C_
         ]
         m.screws.update({'push-in fitting G1/8 female, 6 mm hose': len(C_), 'sealing washer G1/8': len(C_)})
+    L += air_on_heads()
     m = new(
         'E-Storage_yoke',
         'E-Storage',
@@ -3855,6 +3856,79 @@ def bolted():
     )
     [m.hole('Die', 'z', (*p, 680.0), 1.05, 12, 'through: tail of a spring pin') for p in PINS()]
     return L
+
+
+def elbow(m, name, at, way, out):
+    """Elbow fitting SMC KQ2L06-G01: at = middle of the thread in the face, way = direction out of the face, out = direction of the hose."""
+    a, w, o = V(*at), V(*way), V(*out)
+    m.add(
+        name,
+        fuse(Part.makeCylinder(6, 17.6, a, w), Part.makeCylinder(5.2, 20, a + w * 12.4, o)),
+        BU,
+        'Elbow fitting G1/8 for the hose 6 x 4, SMC KQ2L06-G01. Turn its head to the hose before the thread is tight.',
+        buy=True,
+    )
+    return a + w * 12.4 + o * 20
+
+
+def air_on_heads():
+    """Fittings and short hoses on the heads whose cups had no way for the air. The way from the pump to here: Electrical/vacuum_lines.pdf."""
+    L = []
+    m = one(
+        'N17_air',
+        'N17',
+        'Vacuum manifold',
+        U_group('N17', 'Vacuum manifold'),
+        'Two bars on the manifold, each joins the two pads below it. Only 13 mm are free between manifold and boom: no elbow would stand there, so the hoses come in from the front.',
+    )
+    m.replaces = []
+    top = 718.0
+    for i, x in enumerate((705.0, 845.0), 1):
+        m.add(
+            f'air_bar_{i}',
+            cut(
+                box(x - 8, x + 8, 2180, 2300, top, top + 10),
+                box(x - 3, x + 3, 2188, 2292, top - 1, top + 4),
+                hy(4.2, x, top + 5.2, 2179, 2198),
+            ),
+            'EN AW-6082, flat bar 16x10',
+            'Groove below 6 wide and 4 deep. Hole 4.2, 18 deep and 5.2 above the glued face, from the front end into the groove, its first 7 mm with thread M5. Roughen both faces and glue the bar on the manifold over the two holes, with epoxy DP420 all round the groove. Blow through it before the epoxy is hard.',
+        )
+        m.add(
+            f'fitting_{i}',
+            hy(7.9, x, top + 5.2, 2165.3, 2180),
+            BU,
+            'Push-in fitting M5 for the hose 4 x 2.5, SMC KQ2H04-M5.',
+            buy=True,
+        )
+        for y in (2192.0, 2288.0):
+            m.hole('Vacuum manifold', 'z', (x, y, top), 8, 8, 'through: air of the pad below')
+    m.screws.update({'push-in fitting M5, 4 mm hose': 2})
+    # the screens pass in front of and behind the head, never over it: only the box round their whole way does
+    m.may |= {(p['name'], f'# inner leaf {n}') for p in m.parts for n in (3, 4)}
+    L.append(m)
+    m = one(
+        'L-Issue-rack_air',
+        'L-Issue-rack',
+        'vacuum manifold',
+        U_group('L-Issue-rack', 'vacuum manifold'),
+        'The cup screws into the block from below, the hose comes in from the side. Tighten the cup by hand and a quarter of a turn.',
+    )
+    m.replaces = []
+    m.hole('vacuum manifold', 'z', (1000.0, 2160.0, 695.0), 8.8, 14, 'G1/8 thread, 9 deep: cup with male thread')
+    m.hole(
+        'vacuum manifold', 'y', (1000.0, 2180.0, 704.0), 8.8, 22, 'G1/8 thread, 8 deep, and on into the hole of the cup'
+    )
+    elbow(m, 'elbow', (1000.0, 2180.0, 704.0), (0, 1, 0), (0, 0, 1))
+    m.screws.update({'elbow fitting G1/8, 6 mm hose': 1, 'sealing washer G1/8': 1})
+    L.append(m)
+    return L
+
+
+def U_group(machine, part):
+    import unitspace as U
+
+    return next(p['group'] for p in U.S[machine]['parts'] if p['name'] == part)
 
 
 def PINS():

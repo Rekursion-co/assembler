@@ -477,6 +477,14 @@ def own_metal(P, X, B):
                 got[f(r['length_mm']) - more] += int(n)
         if got != units:
             bad.append(f"units_cut.csv: {part} for {dict(got)}, own_units.csv has {dict(units)}")
+    flanges = sum(int(n) for r in cut for n in re.findall(rf'(\d+) x LI\d+ {first_make.FLANGE}\b', r['for']))
+    at_end = sum(r['kind'] == 'linear unit' and r['motor'] == 'on the end' for r in own)
+    if flanges != at_end:
+        bad.append(f'units_cut.csv: {flanges} flanges for the motor, {at_end} units have it on the end')
+    nuts = sum(int(f(r['pieces'])) for r in cut if 'own_nuts.pdf' in r['cut'])
+    screws = sum(r['kind'] != 'linear unit' for r in own)
+    if nuts != screws:
+        bad.append(f'units_cut.csv: {nuts} blanks for nuts, {screws} ground screws')
     for r in own:
         if r['kind'] != 'linear unit' and not any(q['length_mm'] == say(f(r['long_mm']) + 2) and r['axis'] in q['for'] for q in cut):  # fmt: skip
             bad.append(f"units_cut.csv: no bar for the ground screw {r['axis']}")
@@ -865,6 +873,11 @@ def plant(P, X, B, build):
             lambda Y: put(Y, 'Making/units_cut.csv', dict(length_mm='300'), **{'for': 'LI001 Base'}),
         ),
         ('no bar for a ground screw', lambda Y: drop(Y, 'Making/units_cut.csv', **{'for': 'S03 '})),
+        (
+            'units without the flange of their motor',
+            lambda Y: drop(Y, 'Making/units_cut.csv', **{'for': 'Motor flange'}),
+        ),
+        ('ground screws without their nuts', lambda Y: drop(Y, 'Making/units_cut.csv', **{'for': 'nut of '})),
         ('the steel of our own units is not ordered', lambda Y: drop(Y, 'order.csv', item='S275JR, flat 8 x 60')),
         ('a cell runs before the guard is closed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Guard$')),  # fmt: skip
         ('nobody closes the guard', lambda Y: drop(Y, 'Plan/before.csv', task='^Guard$')),
