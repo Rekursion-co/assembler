@@ -45,25 +45,29 @@ def sentence():
 
 # The two days that the cooling has to master: mean of a hot day, and its hottest hour. (outside °C, warmth of the sun on a light roof as K more)
 DAYS = {'mean': (30, 7), 'hottest hour': (35, 20)}
-LENGTH, WIDTH, HIGH = 11.3, 6.8, 3.0  # m, closed room round the line, see Papers/Floor_plan.md
+LENGTH, WIDTH, HIGH = (
+    11.3,
+    6.8,
+    3.5,
+)  # m, closed room round the line, see Papers/Floor_plan.md. The guard is 3.12 m high at its left end
+OVER = 0.3  # m that a hand, a lamp or a hose needs over the guard
 AREA, TALL = 350, 4.0  # m2 and m, hall of the cost table, nearly square
 SHEET = 5.0  # W/m2K, bare sheet steel
 
 
 def watts():
-    """(heat of line, cells, two people without lights in W, air drawn out in m3/h, values of physics/parameters.csv)"""
+    """(heat of line and two people in W, heat of the cells in W, air drawn out in m3/h, values of physics/parameters.csv)"""
     rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
     P = {r['name']: float(r['likely']) for r in rd('../physics/parameters.csv') if r['name'].startswith('room.')}
     line = max(2000.0, sum(float(r['loss_W']) for r in rd('Electrical/Cabinets/heat.csv')))
     cells = sum(float(r['load_A'] or 0) * 230 * 0.95 for r in rd('Electrical/Cells/circuits.csv'))
     air = max(float(r['air_m3_h']) for r in rd('inputs/fumes.csv'))
-    return line + cells + P['room.people_W'], air, P
+    return line + P['room.people_W'], cells, air, P
 
 
-def cooling():
-    """{which: (kW for the mean of a day, kW for the hottest hour)}: what keeps each kind of room as cool as numbers() asks."""
-    heat, air, P = watts()
-    (day, _), (most, _) = list(numbers().values())[:2]
+def rooms():
+    """{which: (heat made inside in W without the cells, heat through walls and air in W/K, heat of the sun in W for each K of DAYS)}, and the cells in W"""
+    heat, cells, air, P = watts()
     lamps = P['room.lights_W'] / (LENGTH * WIDTH)  # W/m2
     skin = lambda a, b, h: 2 * (a + b) * h + a * b
     side = math.sqrt(AREA)
@@ -74,12 +78,21 @@ def cooling():
         ('hall', side, side, TALL, some, 1),
         ('sheet', side, side, TALL, SHEET, 1),
     ):
-        out[name] = tuple(
-            (heat + lamps * a * b + (air * 0.33 + u * skin(a, b, h)) * (outside - inside) + sun * u * a * b * roof)
-            / 1000
+        out[name] = (heat + lamps * a * b, air * 0.33 + u * skin(a, b, h), sun * u * a * b)
+    return out, cells
+
+
+def cooling():
+    """{which: (kW for the mean of a day, kW for the hottest hour)}: what keeps each kind of room as cool as numbers() asks."""
+    (day, _), (most, _) = list(numbers().values())[:2]
+    R, cells = rooms()
+    return {
+        k: tuple(
+            (made + cells + through * (outside - inside) + sun * roof) / 1000
             for inside, (outside, roof) in zip((day, most), DAYS.values(), strict=True)
         )
-    return out
+        for k, (made, through, sun) in R.items()
+    }
 
 
 def needed():
@@ -87,12 +100,22 @@ def needed():
     return {k: math.ceil(max(v)) for k, v in cooling().items()}
 
 
+def bears(which, resting=False):
+    """Whole °C outside up to which the cooling of needed() keeps the hottest hour, with the cells at work or at rest."""
+    R, cells = rooms()
+    made, through, sun = R[which]
+    most = list(numbers().values())[1][0]
+    left = needed()[which] * 1000 - made - cells * (not resting) - sun * DAYS['hottest hour'][1]
+    return math.floor(most + left / through)
+
+
 def advice():
     """What to choose, for the same papers."""
     N = needed()
     return (
-        f'An insulated hall of {AREA} m2 needs about {N["hall"]} kW of cooling, by calculation: 35 °C outside in the hottest hour, sun on a light roof, line and all cells at work. '
-        f'A closed, insulated room of {LENGTH} x {WIDTH} m round the line inside a hall needs {N["room"]} kW. '
+        f'An insulated hall of {AREA} m2 needs about {N["hall"]} kW of cooling, by calculation: {DAYS["hottest hour"][0]} °C outside in the hottest hour, sun on a light roof, line and all cells at work. '
+        f'It keeps the hall cool enough up to {bears("hall")} °C outside, and up to {bears("hall", True)} °C while the four cells rest. Where it gets hotter the line stands still in those hours, or the cooling has to be larger: take the hottest days of the place. '
+        f'A closed, insulated room of {LENGTH} x {WIDTH} m and {HIGH} m high round the line inside a hall needs {N["room"]} kW. A lower ceiling does not clear the guard. '
         f'A hall of bare sheet steel would need {N["sheet"]} kW: insulate its roof first, or do not choose it. '
         f'Heat of the workshop (compressor, used mills, welder) is not in these numbers. '
         f'The cooling takes about a third of them from the mains, on a circuit of its own.'
@@ -100,17 +123,18 @@ def advice():
 
 
 def faults():
-    """Does the calculation of verify say the same for the closed room?"""
-    worst = next(
-        r['worst']
-        for r in csv.DictReader(open(H.parent / 'verify/results.csv', encoding='utf-8'))
-        if r['id'] == 'physics.room'
-    )
-    return [
+    """Does the calculation of verify say the same for the closed room, and does the guard stand under its ceiling?"""
+    rd = lambda p: csv.DictReader(open(p, encoding='utf-8-sig', newline=''))
+    worst = next(r['worst'] for r in rd(H.parent / 'verify/results.csv') if r['id'] == 'physics.room')
+    bad = [
         f'hall.py needs {kw:.1f} kW for the closed room, physics.room says: {worst}'
         for kw in cooling()['room']
         if f'{kw:.1f} kW' not in worst
     ]
+    top = max(float(r['above_floor']) + float(r['height']) for r in rd(H / 'Frame/guard.csv')) / 1000
+    if top + OVER > min(HIGH, TALL):
+        bad.append(f'the guard is {top:.2f} m high: a room of {min(HIGH, TALL)} m is too low')
+    return bad
 
 
 if __name__ == '__main__':
