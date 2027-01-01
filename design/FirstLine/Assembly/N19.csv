@@ -65,20 +65,20 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 64,bench: unit N19_F8,screw together,M3x6,M3x6,2,bench: unit N19_F8,,,2 x M3x6,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 65,bench: unit N19_F8,screw together,M2x5 countersunk,M2x5 countersunk,2,bench: unit N19_F8,,,2 x M2x5 countersunk,2,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,1.0,
 66,bench: unit N19_F8,unit complete,unit N19_F8,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-67,bench: unit N19_camkey,lay down,key,units_N19_camkey_key,1,,,,,,,,,,,,,0.01,,Units/units.pdf,100,3.0,
-68,bench: unit N19_camkey,fit,bush,units_N19_camkey_bush,1,key,,,,,,,,,,,,0.00,,Units/units.pdf,101,3.0,
-69,bench: unit N19_camkey,fit,washer,units_N19_camkey_washer,1,key,,,,,,,,,,,,0.00,,Units/units.pdf,102,3.0,
+67,bench: unit N19_camkey,lay down,key,units_N19_camkey_key,1,,,,,,,,,,,,,0.01,,Units/units.pdf,102,3.0,
+68,bench: unit N19_camkey,fit,bush,units_N19_camkey_bush,1,key,,,,,,,,,,,,0.00,,Units/units.pdf,103,3.0,
+69,bench: unit N19_camkey,fit,washer,units_N19_camkey_washer,1,key,,,,,,,,,,,,0.00,,Units/units.pdf,104,3.0,
 70,bench: unit N19_camkey,fit,"pulley S3M 20T, belt 10 mm, bore 5","pulley S3M 20T, belt 10 mm, bore 5",1,key,,,,,,,,,,,,,,,,2.0,
 71,bench: unit N19_camkey,fit,"pulley S3M 20T, belt 10 mm, bore 8","pulley S3M 20T, belt 10 mm, bore 8",1,key,,,,,,,,,,,,,,,,2.0,
 72,bench: unit N19_camkey,put the belt on,belt S3M 165x10,belt S3M 165x10,1,key,,,,,,,,,,,50 N in each run,,,,,2.0,
 73,bench: unit N19_camkey,screw together,M3x8 countersunk,M3x8 countersunk,1,bench: unit N19_camkey,,,1 x M3x8 countersunk,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,
 74,bench: unit N19_camkey,screw together,M4x20 countersunk,M4x20 countersunk,3,bench: unit N19_camkey,,,3 x M4x20 countersunk,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.0,
 75,bench: unit N19_camkey,unit complete,unit N19_camkey,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-76,bench: unit N19_innerkey,lay down,key,units_N19_innerkey_key,1,,,,,,,,,,,,,0.02,,Units/units.pdf,99,3.0,
+76,bench: unit N19_innerkey,lay down,key,units_N19_innerkey_key,1,,,,,,,,,,,,,0.02,,Units/units.pdf,101,3.0,
 77,bench: unit N19_innerkey,screw together,grub screw M3x4,grub screw M3x4,1,bench: unit N19_innerkey,,,1 x grub screw M3x4,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
 78,bench: unit N19_innerkey,screw together,M4x20 countersunk,M4x20 countersunk,4,bench: unit N19_innerkey,,,4 x M4x20 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
 79,bench: unit N19_innerkey,unit complete,unit N19_innerkey,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-80,bench: unit N19_outerkey,lay down,key,units_N19_outerkey_key,1,,,,,,,,,,,,,0.02,,Units/units.pdf,98,3.0,
+80,bench: unit N19_outerkey,lay down,key,units_N19_outerkey_key,1,,,,,,,,,,,,,0.02,,Units/units.pdf,100,3.0,
 81,bench: unit N19_outerkey,screw together,grub screw M3x4,grub screw M3x4,1,bench: unit N19_outerkey,,,1 x grub screw M3x4,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
 82,bench: unit N19_outerkey,screw together,M4x20 countersunk,M4x20 countersunk,4,bench: unit N19_outerkey,,,4 x M4x20 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
 83,bench: unit N19_outerkey,unit complete,unit N19_outerkey,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece

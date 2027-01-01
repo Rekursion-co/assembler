@@ -61,11 +61,11 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 60,bench: drive Y motor guide1,fit,coupling of Y motor guide1,CXJH-C-D25-d5-e8,1,linear unit of Y motor guide1,,,,,,,,,,,,,,,,2.0,"motor shaft 5 mm to screw 8 mm, at least 28 mm long"
 61,bench: drive Y motor guide1,drive complete,drive Y motor guide1,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 62,machine,lay down,Brace-1,C-Board-production_008,1,,,,,,,,,,,,,0.08,,Machines/C-Board-production/drawings.pdf,5,3.0,
-63,machine,press in,Register pin-1,,,Brace-1,,above,,,joint C-Board-production-E020,,,,,,,,,,,4.0,press spigot
+63,machine,glue in,Register pin-1,,,Brace-1,,above,,,joint C-Board-production-E020,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,,,4.0,press spigot
 64,machine,lay down,Objective,PART OF ANOTHER ITEM,1,,,,,,,,,,,,,0.02,,,,3.0,
 65,machine,stretch over,Strobe,SQR-TP-34RD,1,Objective,,above,,,joint C-Board-production-E028,,,,,,,0.01,,,,3.0,elastic ring on its shaft
 66,machine,lay down,Brace1,C-Board-production_009,1,,,,,,,,,,,,,0.08,,Machines/C-Board-production/drawings.pdf,6,3.0,
-67,machine,press in,Register pin1,,,Brace1,,above,,,joint C-Board-production-E021,,,,,,,,,,,4.0,press spigot
+67,machine,glue in,Register pin1,,,Brace1,,above,,,joint C-Board-production-E021,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,,,4.0,press spigot
 68,machine,take from the bench,drive Y motor guide1,,,,,,,,,,,,,,,8.11,,,,5.0,
 69,machine,glue,bracket J035 (carriage of Brake lift stage1),J035,1,drive Y motor guide1,,the front,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.19,,Stages/brackets.pdf,34,5.0,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 16x38 mm. Leave it overnight"
 70,machine,take from the bench,drive Brake lift stage1,,,,,,,,,,,,,,,0.43,,,,3.0,

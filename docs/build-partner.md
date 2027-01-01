@@ -64,23 +64,23 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 
 | What | US$ | From |
 |---|---:|---|
-| Parts and material of line and cells, with freight, spares and reserve | 147,483 | first list, [order.csv](../design/FirstLine/order.csv) |
+| Parts and material of line and cells, with freight, spares and reserve | 147,491 | first list, [order.csv](../design/FirstLine/order.csv) |
 | Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 65,136 | same list, group workshop-buy. It stays usable afterwards |
 | Pieces for the trials, first fill of materials | 4,068 | same list |
-| People before the clock: trials, cells, motors, cabinets, 3,300 hours | 153,848 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
-| People on the clock, 4 of them | 128,426 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
+| People before the clock: trials, cells, motors, cabinets, 3,352 hours | 156,194 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
+| People on the clock, 4 of them | 127,800 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
 | Consultant, electrician, checking of drawings, buying, first start of the programs | 31,671 | cost_lines.csv, mostly guesses |
-| Hall of 350 m2 for 8 months | 39,374 | cost_lines.csv has 3 months, the plan needs more |
+| Hall of 350 m2 for 9 months | 40,867 | cost_lines.csv has 3 months, the plan needs more |
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
-| **Together** | **574,532** | without your profit, tax and insurance |
+| **Together** | **577,753** | without your profit, tax and insurance |
 
-- 130 of 1,828 lines have no shop yet and need a quote. 362 lines rest on a guessed price, together US$9,194.
+- 130 of 1,829 lines have no shop yet and need a quote. 362 lines rest on a guessed price, together US$9,194.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).
 - The third used mill is not on the list. It is the way back if the mill cell fails trial P17, P18 or P31.
 
 ## How long it takes
 
-By calculation the work before the clock takes 32 weeks from the first trial, and the line then stands in 26.2 days in 19 of 20 simulated runs with 4 people. The dates in [order_dates.csv](../design/FirstLine/order_dates.csv) start on 2027-01-26. If you start later, all of them move.
+By calculation the work before the clock takes 34 weeks from the first trial, and the line then stands in 25.8 days in 19 of 20 simulated runs with 4 people. The dates in [order_dates.csv](../design/FirstLine/order_dates.csv) start on 2027-01-26. If you start later, all of them move.
 
 ## What only people can settle
 
@@ -274,4 +274,4 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F335 | The length error of a label adds up over the roll | technician | the light gate finds the gap of each label |
 | F338 | Bending wears the thin tape of the hoists | technician | a new tape each year with the filters |
 
-Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F295, F310, F328, F348.
+Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F295, F310, F328, F348, F353.

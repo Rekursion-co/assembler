@@ -28,8 +28,8 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 27,bench: drive Z drive,drive complete,drive Z drive,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 28,bench: small parts of the actuators,lay down,bush 6x10x10,bush 6x10x10,4,,,,,,,,,,,,,,,,,2.0,
 29,bench: small parts of the actuators,fit,pin 6h6x30,pin 6h6x30,2,bush 6x10x10,,,,,,,,,,,,,,,,2.0,
-30,bench: unit H-Form-press_R4,lay down,plate,units_H-Form-press_R4_plate,1,,,,,,,,,,,,,0.29,,Units/units.pdf,57,3.0,
-31,bench: unit H-Form-press_R4,fit,hub,units_H-Form-press_R4_hub,1,plate,,,,,,,,,,,,0.05,,Units/units.pdf,56,3.0,
+30,bench: unit H-Form-press_R4,lay down,plate,units_H-Form-press_R4_plate,1,,,,,,,,,,,,,0.29,,Units/units.pdf,59,3.0,
+31,bench: unit H-Form-press_R4,fit,hub,units_H-Form-press_R4_hub,1,plate,,,,,,,,,,,,0.05,,Units/units.pdf,58,3.0,
 32,bench: unit H-Form-press_R4,fit,key 5x5x12,key 5x5x12,1,plate,,,,,,,,,,,,,,,,2.0,
 33,bench: unit H-Form-press_R4,screw together,M5x20,M5x20,8,bench: unit H-Form-press_R4,,,8 x M5x20,8,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,2.8,
 34,bench: unit H-Form-press_R4,unit complete,unit H-Form-press_R4,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece

@@ -5332,7 +5332,9 @@
   "free": false,
   "why": "Geared motor on the head, belt to the spindle in the jaw. The jaw moves by 1 mm across the belt, which the belt does not feel.",
   "replaces": [
-   "nutrunner-1"
+   "nutrunner-1",
+   "floating bit-1",
+   "M4 captive head-1"
   ],
   "holes": [
    "jaw-1",
@@ -5405,6 +5407,41 @@
        989.0,
        2116.5,
        786.0
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "hexagon",
+    "group": "spin-1",
+    "turns": true,
+    "buy": false,
+    "mat": "hexagon key 3 mm",
+    "n": 1,
+    "box": [
+     [
+      983.27,
+      2111.0,
+      697.0
+     ],
+     [
+      986.73,
+      2114.0,
+      726.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       983.27,
+       2111.0,
+       697.0
+      ],
+      [
+       986.73,
+       2114.0,
+       726.0
       ]
      ]
     ]
@@ -6433,6 +6470,8 @@
    }
   ],
   "small": {
+   "hexagon key 3 mm": 1,
+   "M4x16": 1,
    "bearing MR106": 2,
    "shaft ring 6x0.7": 1,
    "pulley S3M 20T, belt 10 mm, bore 6": 1,
@@ -6454,7 +6493,9 @@
   "free": false,
   "why": "Geared motor on the head, belt to the spindle in the jaw. The jaw moves by 1 mm across the belt, which the belt does not feel.",
   "replaces": [
-   "nutrunner1"
+   "nutrunner1",
+   "floating bit1",
+   "M4 captive head1"
   ],
   "holes": [
    "jaw1"
@@ -6526,6 +6567,41 @@
        1019.0,
        2116.5,
        786.0
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "hexagon",
+    "group": "spin1",
+    "turns": true,
+    "buy": false,
+    "mat": "hexagon key 3 mm",
+    "n": 1,
+    "box": [
+     [
+      1013.27,
+      2111.0,
+      697.0
+     ],
+     [
+      1016.73,
+      2114.0,
+      726.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       1013.27,
+       2111.0,
+       697.0
+      ],
+      [
+       1016.73,
+       2114.0,
+       726.0
       ]
      ]
     ]
@@ -6991,6 +7067,8 @@
    }
   ],
   "small": {
+   "hexagon key 3 mm": 1,
+   "M4x16": 1,
    "bearing MR106": 2,
    "shaft ring 6x0.7": 1,
    "pulley S3M 20T, belt 10 mm, bore 6": 1,

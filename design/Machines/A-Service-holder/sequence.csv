@@ -38,7 +38,7 @@ step,fit,units,members,route,path,joints,minutes
 36,030 nutrunner-1,1,7 11 12 13 14 33 34 35 36,"[[1, -1, 0]]",+y,A-Service-holder-E030:screw 2xM4x10 1.9 Nm,1.7
 37,025 jaw1,1,32,"[[1, -1, 0]]",+y,A-Service-holder-E037:screw 1xM4x10 1.5 Nm,1.4
 38,024 jaw-1,1,10,"[[1, -1, 0]]",+y,A-Service-holder-E033:screw 1xM4x10 1.5 Nm,1.4
-39,027 floating bit1,1,38 37,"[[1, -1, 0]]",+y,A-Service-holder-E043:plain slide,3
-40,026 floating bit-1,1,16 15,"[[1, -1, 0]]",+y,A-Service-holder-E041:plain slide,3
+39,027 floating bit1 (drawn in Units/),1,38 37,"[[1, -1, 0]]",+y,"A-Service-holder-E043:plain slide (gone, see brackets.csv)",3
+40,026 floating bit-1 (drawn in Units/),1,16 15,"[[1, -1, 0]]",+y,"A-Service-holder-E041:plain slide (gone, see brackets.csv)",3
 41,029 camera1,1,39,"[[1, -1, 0]]",+y,A-Service-holder-E032:screw 1xM4x10 1.9 Nm; A-Service-holder-L39-7:screw 1xM4x8 1.4 Nm,1.7
 42,028 camera-1,1,17,"[[1, -1, 0]]",+y,A-Service-holder-E031:screw 1xM4x10 1.9 Nm; A-Service-holder-L17-7:screw 1xM4x8 1.4 Nm,1.7

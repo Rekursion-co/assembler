@@ -1,6 +1,6 @@
 # A-Service-holder: Build32 detail
 
-Digital detail is complete: 39 items (26 made, 13 bought), 24 screwed joints, lowest screw safety factor 3.92, 42 assembly steps with clear insertion. **Not released for manufacture or operation.**
+Digital detail is complete: 39 items (24 made, 13 bought), 24 screwed joints, lowest screw safety factor 3.92, 42 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
 [Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · **[To assemble it, follow this list](../../FirstLine/Assembly/A-Service-holder.csv)** · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
@@ -16,9 +16,9 @@ Digital detail is complete: 39 items (26 made, 13 bought), 24 screwed joints, lo
 - spring locknew-1 wall 1 + shoenew-1: one purchased spring plunger with nose
 - spring lockold1 wall 1 + shoeold1: one purchased spring plunger with nose
 - spring locknew1 wall 1 + shoenew1: one purchased spring plunger with nose
-- 3 joints belong to drawn drives. Real drives on brackets have taken their place. They have a mark in the lists, their holes are not drilled and their screws are not bought.
+- 7 joints belong to drawn drives. Real drives on brackets have taken their place. They have a mark in the lists, their holes are not drilled and their screws are not bought.
 - 12 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
-- 3 joints between touching parts of the same material become single machined pieces.
+- 1 joints between touching parts of the same material become single machined pieces.
 
 ## Still needs physical or vendor evidence
 

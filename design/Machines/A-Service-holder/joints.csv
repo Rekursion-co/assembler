@@ -36,11 +36,11 @@ A-Service-holder-E027,032,034,3,4,braked Y feed,ram,screw,M4x16,6,counterbore,,1
 A-Service-holder-E029,033,031,5,6,Z electric slide,receiver,screw,M4x10,2,counterbore,,1.5,1891,0.774,10.0,56.74,,yes
 A-Service-holder-E033,030,024,7,10,parallel servo,jaw-1,screw,M4x10,1,counterbore,,1.5,1891,0.411,35.0,8.11,,
 A-Service-holder-E037,030,025,7,32,parallel servo,jaw1,screw,M4x10,1,counterbore,,1.5,1891,0.41,35.0,8.11,,
-A-Service-holder-E041,024,026,10,16,jaw-1,M4 captive head-1,plain slide,,0,,,,,0.007,35.0,2.8,0.5 mm UHMW-PE slide tape in a 0.5 mm recess,
-A-Service-holder-E043,025,027,32,38,jaw1,M4 captive head1,plain slide,,0,,,,,0.007,35.0,2.8,0.5 mm UHMW-PE slide tape in a 0.5 mm recess,
+A-Service-holder-E041,024,026,10,16,jaw-1,M4 captive head-1,plain slide,,0,,,,,0.007,35.0,9,"joint of M4 captive head-1, drawn in Units/",yes
+A-Service-holder-E043,025,027,32,38,jaw1,M4 captive head1,plain slide,,0,,,,,0.007,35.0,9,"joint of M4 captive head1, drawn in Units/",yes
 A-Service-holder-E001,009,009,1,2,foot,column,one piece,,0,,,,,69.187,445.9,99,,
-A-Service-holder-E042,026,026,16,15,M4 captive head-1,floating bit-1,one piece,,0,,,,,0.004,35.0,99,,
-A-Service-holder-E044,027,027,38,37,M4 captive head1,floating bit1,one piece,,0,,,,,0.004,35.0,99,,
+A-Service-holder-E042,026,026,16,15,M4 captive head-1,floating bit-1,plain slide,,0,,,,,0.004,35.0,9,"joint of M4 captive head-1, drawn in Units/",yes
+A-Service-holder-E044,027,027,38,37,M4 captive head1,floating bit1,plain slide,,0,,,,,0.004,35.0,9,"joint of M4 captive head1, drawn in Units/",yes
 free-0,021,004,50,47,load stopnew1,fingernew1,work rests here,,,,,,,,,,,
 free-1,019,002,28,25,load stopnew-1,fingernew-1,work rests here,,,,,,,,,,,
 free-2,024,006,10,18,jaw-1,fingerold-1,work rests here,,,,,,,,,,,

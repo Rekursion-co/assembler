@@ -956,7 +956,6 @@ N01_Y5_linear_motor-1_nut_o_yp.nc,31x31x16,16.0,10.0,8.0
 N01_Y5_linear_motor1_fixed_block_o_yp.nc,31x31x20,20.0,10.0,8.0
 N01_Y5_linear_motor1_nut_o_yp.nc,31x31x16,16.0,10.0,8.0
 N02_004_o_zn.nc,24x14x18,10.0,10.0,8.0
-N02_020_o_zn.nc,16x16x16,8.0,10.0,8.0
 N02_021_o_zn.nc,16x16x16,8.0,10.0,8.0
 N02_021_o_yp.nc,16x16x16,16.0,10.0,8.0
 N03_029_o_yp.nc,334x45x38,21.0,16.0,17.0
@@ -972,9 +971,6 @@ N04_Y5_Y_cam_box_slider_camY_o_yp.nc,18.5x14x16.5,16.5,10.0,8.0
 N04_Y5_Y_cam_box_slider_camY_o_yn.nc,18.5x14x16.5,16.5,10.0,8.0
 N04_Z7_probe_slide_coupling_housing_o_xp.nc,42.3x40x42.3,7.5,4.0,34.8
 N04_Z7_probe_slide_nut_o_zp.nc,28x28x16,16.0,10.0,8.0
-N05_010_o_zp.nc,14x14x40,24.0,10.0,16.0
-N05_011_o_zp.nc,14x14x40,24.0,10.0,16.0
-N05_014_o_zp.nc,14x14x40,24.0,10.0,16.0
 N05_Y3_Y_servo_way_motor_plate_o_yp.nc,104x44.5x8,8.0,10.0,8.0
 N06_X1_Closing_slide-1_arm_o_zn.nc,40x35.5x13,7.0,16.0,8.0
 N06_X1_Closing_slide-1_housing_o_xn.nc,54x45x15,14.8,16.0,8.2

@@ -48,13 +48,13 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 47,bench: small parts of the actuators,screw together,M3x8 countersunk,M3x8 countersunk,2,bench: small parts of the actuators,,,2 x M3x8 countersunk,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.7,
 48,bench: small parts of the actuators,screw together,grub screw M3x4,grub screw M3x4,3,bench: small parts of the actuators,,,3 x grub screw M3x4,3,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,1.0,
 49,bench: unit H-Assembly-jig_R7_-25,lay down,motor of feed spindle-25,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
-50,bench: unit H-Assembly-jig_R7_-25,fit,plate,units_H-Assembly-jig_R7_-25_plate,1,motor of feed spindle-25,,,,,,,,,,,,0.16,,Units/units.pdf,49,3.0,
-51,bench: unit H-Assembly-jig_R7_-25,fit,spindle,units_H-Assembly-jig_R7_-25_spindle,1,motor of feed spindle-25,,,,,,,,,,,,0.03,,Units/units.pdf,46,3.0,
-52,bench: unit H-Assembly-jig_R7_-25,fit,body,units_H-Assembly-jig_R7_-25_body,1,motor of feed spindle-25,,,,,,,,,,,,0.03,,Units/units.pdf,43,3.0,
-53,bench: unit H-Assembly-jig_R7_-25,fit,home flag,units_H-Assembly-jig_R7_-25_home_flag,1,motor of feed spindle-25,,,,,,,,,,,,0.01,,Units/units.pdf,48,3.0,
-54,bench: unit H-Assembly-jig_R7_-25,fit,sleeve 2,units_H-Assembly-jig_R7_-25_sleeve_2,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,47,3.0,
-55,bench: unit H-Assembly-jig_R7_-25,fit,sleeve,units_H-Assembly-jig_R7_-25_sleeve,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,45,3.0,
-56,bench: unit H-Assembly-jig_R7_-25,fit,spacer,units_H-Assembly-jig_R7_-25_spacer,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,44,3.0,
+50,bench: unit H-Assembly-jig_R7_-25,fit,plate,units_H-Assembly-jig_R7_-25_plate,1,motor of feed spindle-25,,,,,,,,,,,,0.16,,Units/units.pdf,51,3.0,
+51,bench: unit H-Assembly-jig_R7_-25,fit,spindle,units_H-Assembly-jig_R7_-25_spindle,1,motor of feed spindle-25,,,,,,,,,,,,0.03,,Units/units.pdf,48,3.0,
+52,bench: unit H-Assembly-jig_R7_-25,fit,body,units_H-Assembly-jig_R7_-25_body,1,motor of feed spindle-25,,,,,,,,,,,,0.03,,Units/units.pdf,45,3.0,
+53,bench: unit H-Assembly-jig_R7_-25,fit,home flag,units_H-Assembly-jig_R7_-25_home_flag,1,motor of feed spindle-25,,,,,,,,,,,,0.01,,Units/units.pdf,50,3.0,
+54,bench: unit H-Assembly-jig_R7_-25,fit,sleeve 2,units_H-Assembly-jig_R7_-25_sleeve_2,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,49,3.0,
+55,bench: unit H-Assembly-jig_R7_-25,fit,sleeve,units_H-Assembly-jig_R7_-25_sleeve,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,47,3.0,
+56,bench: unit H-Assembly-jig_R7_-25,fit,spacer,units_H-Assembly-jig_R7_-25_spacer,1,motor of feed spindle-25,,,,,,,,,,,,0.00,,Units/units.pdf,46,3.0,
 57,bench: unit H-Assembly-jig_R7_-25,fit,bearing MR128,bearing MR128,2,motor of feed spindle-25,,,,,,,,,,,,,,,,2.0,
 58,bench: unit H-Assembly-jig_R7_-25,fit,"pulley S3M 40T, belt 10 mm, bore 8","pulley S3M 40T, belt 10 mm, bore 8",1,motor of feed spindle-25,,,,,,,,,,,,,,,,2.0,
 59,bench: unit H-Assembly-jig_R7_-25,fit,"pulley S3M 20T, belt 10 mm, bore 5","pulley S3M 20T, belt 10 mm, bore 5",1,motor of feed spindle-25,,,,,,,,,,,,,,,,2.0,
@@ -66,12 +66,12 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 65,bench: unit H-Assembly-jig_R7_-25,screw together,M3x30,M3x30,4,bench: unit H-Assembly-jig_R7_-25,,,4 x M3x30,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
 66,bench: unit H-Assembly-jig_R7_-25,unit complete,unit H-Assembly-jig_R7_-25,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 67,bench: unit H-Assembly-jig_R7_25,lay down,motor of feed spindle25,own M42,1,,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
-68,bench: unit H-Assembly-jig_R7_25,fit,spindle,units_H-Assembly-jig_R7_25_spindle,1,motor of feed spindle25,,,,,,,,,,,,0.03,,Units/units.pdf,53,3.0,
-69,bench: unit H-Assembly-jig_R7_25,fit,body,units_H-Assembly-jig_R7_25_body,1,motor of feed spindle25,,,,,,,,,,,,0.03,,Units/units.pdf,50,3.0,
-70,bench: unit H-Assembly-jig_R7_25,fit,home flag,units_H-Assembly-jig_R7_25_home_flag,1,motor of feed spindle25,,,,,,,,,,,,0.01,,Units/units.pdf,55,3.0,
-71,bench: unit H-Assembly-jig_R7_25,fit,sleeve 2,units_H-Assembly-jig_R7_25_sleeve_2,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,54,3.0,
-72,bench: unit H-Assembly-jig_R7_25,fit,sleeve,units_H-Assembly-jig_R7_25_sleeve,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,52,3.0,
-73,bench: unit H-Assembly-jig_R7_25,fit,spacer,units_H-Assembly-jig_R7_25_spacer,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,51,3.0,
+68,bench: unit H-Assembly-jig_R7_25,fit,spindle,units_H-Assembly-jig_R7_25_spindle,1,motor of feed spindle25,,,,,,,,,,,,0.03,,Units/units.pdf,55,3.0,
+69,bench: unit H-Assembly-jig_R7_25,fit,body,units_H-Assembly-jig_R7_25_body,1,motor of feed spindle25,,,,,,,,,,,,0.03,,Units/units.pdf,52,3.0,
+70,bench: unit H-Assembly-jig_R7_25,fit,home flag,units_H-Assembly-jig_R7_25_home_flag,1,motor of feed spindle25,,,,,,,,,,,,0.01,,Units/units.pdf,57,3.0,
+71,bench: unit H-Assembly-jig_R7_25,fit,sleeve 2,units_H-Assembly-jig_R7_25_sleeve_2,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,56,3.0,
+72,bench: unit H-Assembly-jig_R7_25,fit,sleeve,units_H-Assembly-jig_R7_25_sleeve,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,54,3.0,
+73,bench: unit H-Assembly-jig_R7_25,fit,spacer,units_H-Assembly-jig_R7_25_spacer,1,motor of feed spindle25,,,,,,,,,,,,0.00,,Units/units.pdf,53,3.0,
 74,bench: unit H-Assembly-jig_R7_25,fit,bearing MR128,bearing MR128,2,motor of feed spindle25,,,,,,,,,,,,,,,,2.0,
 75,bench: unit H-Assembly-jig_R7_25,fit,"pulley S3M 40T, belt 10 mm, bore 8","pulley S3M 40T, belt 10 mm, bore 8",1,motor of feed spindle25,,,,,,,,,,,,,,,,2.0,
 76,bench: unit H-Assembly-jig_R7_25,fit,"pulley S3M 20T, belt 10 mm, bore 5","pulley S3M 20T, belt 10 mm, bore 5",1,motor of feed spindle25,,,,,,,,,,,,,,,,2.0,
@@ -98,7 +98,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 97,machine,lay down,bed,H-Assembly-jig_001,1,,,,,,,,,,,,,8.47,,Machines/H-Assembly-jig/drawings.pdf,1,5.0,
 98,machine,screw on,servo guide120,,,bed,,above,2 x M4x10,2,brackets 7,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",1.9,,,,0.16,,,,1.7,"parts of the machine: joints.csv, screws.csv"
 99,machine,screw on,bracket J134 (rack of linear motor),J134,1,rack of linear motor,,the front,2 x M4x16,2,brackets 8,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,243 (medium),,,0.01,,Stages/brackets.pdf,129,1.7,
-100,machine,screw on,bracket J135 (motor of linear motor),,,bed,"bracket J133 (carriage of linear motor), bracket J134 (rack of linear motor), bracket J138 (motor of Z servo), drive Z servo, drive linear motor, truck, unit H-Assembly-jig_R7_25",above,4 x M5x16,4,brackets 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,3.23,,,,2.4,
+100,machine,screw on,bracket J135 (motor of linear motor),,,bed,"bracket J133 (carriage of linear motor), bracket J134 (rack of linear motor), bracket J138 (motor of Z servo), drive Z servo, drive linear motor, truck, unit H-Assembly-jig_R7_25",above,4 x M5x16,4,brackets 9,from below,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,3.22,,,,2.4,
 101,machine,screw on,bracket J136 (rail of linear motor),J136,1,rail of linear motor,,the front,4 x M5x20,4,brackets 10,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,0.04,,Stages/brackets.pdf,131,2.4,
 102,machine,screw on,bracket J137 (carriage of Z servo),J137,1,carriage of Z servo,,above,3 x M3x10,3,brackets 11,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.08,,Stages/brackets.pdf,132,2.0,threads of the bought part
 103,machine,more screws,J137,,,carriage of Z servo,,,1 x M3x12,1,brackets 11,from the back (towards -y),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,,,,,0.3,threads of the bought part

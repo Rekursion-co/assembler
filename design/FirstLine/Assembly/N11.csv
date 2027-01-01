@@ -36,14 +36,14 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 35,bench: drive torque spindle,lay down,gearbox of torque spindle,EG17-G10,1,,,,,,,,,,,,,,,,,2.0,10:1
 36,bench: drive torque spindle,fit,motor of torque spindle,own M42,1,gearbox of torque spindle,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
 37,bench: drive torque spindle,drive complete,drive torque spindle,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-38,bench: unit N11_R4,lay down,angle,units_N11_R4_angle,1,,,,,,,,,,,,,0.15,,Units/units.pdf,97,3.0,
-39,bench: unit N11_R4,fit,nose,units_N11_R4_nose,1,angle,,,,,,,,,,,,0.09,,Units/units.pdf,90,3.0,
-40,bench: unit N11_R4,fit,spindle,units_N11_R4_spindle,1,angle,,,,,,,,,,,,0.03,,Units/units.pdf,91,3.0,
-41,bench: unit N11_R4,fit,sleeve 2,units_N11_R4_sleeve_2,1,angle,,,,,,,,,,,,0.01,,Units/units.pdf,94,3.0,
-42,bench: unit N11_R4,fit,sleeve 1,units_N11_R4_sleeve_1,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,93,3.0,
-43,bench: unit N11_R4,fit,home flag,units_N11_R4_home_flag,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,96,3.0,
-44,bench: unit N11_R4,fit,end washer,units_N11_R4_end_washer,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,95,3.0,
-45,bench: unit N11_R4,fit,hexagon,units_N11_R4_hexagon,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,92,3.0,
+38,bench: unit N11_R4,lay down,angle,units_N11_R4_angle,1,,,,,,,,,,,,,0.15,,Units/units.pdf,99,3.0,
+39,bench: unit N11_R4,fit,nose,units_N11_R4_nose,1,angle,,,,,,,,,,,,0.09,,Units/units.pdf,92,3.0,
+40,bench: unit N11_R4,fit,spindle,units_N11_R4_spindle,1,angle,,,,,,,,,,,,0.03,,Units/units.pdf,93,3.0,
+41,bench: unit N11_R4,fit,sleeve 2,units_N11_R4_sleeve_2,1,angle,,,,,,,,,,,,0.01,,Units/units.pdf,96,3.0,
+42,bench: unit N11_R4,fit,sleeve 1,units_N11_R4_sleeve_1,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,95,3.0,
+43,bench: unit N11_R4,fit,home flag,units_N11_R4_home_flag,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,98,3.0,
+44,bench: unit N11_R4,fit,end washer,units_N11_R4_end_washer,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,97,3.0,
+45,bench: unit N11_R4,fit,hexagon,units_N11_R4_hexagon,1,angle,,,,,,,,,,,,0.00,,Units/units.pdf,94,3.0,
 46,bench: unit N11_R4,fit,bearing 688,bearing 688,2,angle,,,,,,,,,,,,,,,,2.0,
 47,bench: unit N11_R4,fit,hexagon key 2.5 mm,hexagon key 2.5 mm,1,angle,,,,,,,,,,,,,,,,2.0,
 48,bench: unit N11_R4,fit,"pulley S3M 20T, belt 10 mm, bore 8","pulley S3M 20T, belt 10 mm, bore 8",2,angle,,,,,,,,,,,,,,,,2.0,
