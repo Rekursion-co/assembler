@@ -677,7 +677,7 @@ def planted(T):
         'A-Datum-press 001', **{a: '12', 'kg': lambda r: str(f_(r['kg']) * 12 / f_(r[a]))}
     )
     yield 'stainless steel out of S275JR', put('feeds_N08_F6_cover_plate', material='S275JR')
-    yield 'a dry box of steel', put('feeds_H-Polymer_F7_lid', material='S275JR')
+    yield 'a dock of steel', put('feeds_H-Polymer_F7_dock', material='S275JR')
     yield 'a sponge out of solid rubber', put('feeds_N17_cup_pad', material='NBR 70 Shore A')
     yield 'a roller of solid rubber', put('feeds_N01_F4_a_drive_roller', material='NBR 70 Shore A')
     yield 'a dowel pin turned from S275JR', put('feeds_N13_toggle_0_pin', material='S275JR')

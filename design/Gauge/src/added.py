@@ -3,7 +3,8 @@
 python design/Gauge/src/added.py COMMIT [--write] [--procs 3]    COMMIT: a version of the project whose tables are those of data/proved.csv
 python design/Gauge/src/added.py --test                           plants changes that must not pass
 
-It compares the tables of both versions itself. Only this may differ: new bodies that stand still, and new holes in bodies that stand still.
+It compares the tables of both versions itself. Only this may differ: new bodies that stand still, new holes in bodies that stand still, and neighbours that
+are gone from data/around.csv. Where less stands beside the cell, every way that was free before is free today.
 1. Shadow: seen from above, a new body lies inside of old ones that begin below the tools and reach at least as high. So the planner, which looks from
    above, finds the same lists.
 2. Sweep: a part that hangs beside something may reach under it. So every list is followed once more with boxes round all that moves, over the whole
@@ -88,7 +89,8 @@ def constants(text):
 def compare(old, new):
     """(new bodies, what else has changed). The second list has to be empty."""
     process = lambda read: read('inputs/process.csv')  # noqa: E731
-    mixed = lambda p: old(p) if p in SEEN else new(p)  # noqa: E731
+    around = [set(read('data/around.csv').split()) for read in (old, new)]
+    mixed = lambda p: old(p) if p in SEEN or p == 'data/around.csv' and around[1] <= around[0] else new(p)  # noqa: E731
     bad = []
     if jobs.sums(process(new), mixed) != jobs.sums(process(old), old):
         bad.append('a program, an axis, a number or a neighbour of the cell has changed')
@@ -286,6 +288,7 @@ def test():
         'a hole in the cutter stand': swap(base, 'data/shapes.csv', stand, hole(stand)),
         'a body in a new bore of the cutter stand': bore,
         'another waiting time': swap(base, 'inputs/process.csv', 'settle_s,1,', 'settle_s,2,'),
+        'a neighbour is gone': base | {'data/around.csv': base['data/around.csv'].rstrip('\n').rpartition('\n')[0] + '\n'},
     }
     faults = {
         'the new body looks out by 1 mm': plug(1),
@@ -301,7 +304,8 @@ def test():
         'an axis ends earlier': swap(base, 'data/axes.csv', ',324.0,', ',300.0,'),
         'the friction is smaller': swap(base, 'inputs/process.csv', 'friction,0.35', 'friction,0.3'),
         'the ring stands higher in cell.py': swap(base, 'src/cell.py', '1502.0', '1503.0'),
-        'a neighbour stands nearer': base | {'data/around.csv': base['data/around.csv'].rstrip('\n') + '\n' + base['data/around.csv'].split('\n')[1] + '\n'},
+        'a neighbour stands nearer': base | {'data/around.csv': base['data/around.csv'].replace(base['data/around.csv'].split('\n')[1].split(',')[1] + ',', '5000,', 1)},
+        'a neighbour more': base | {'data/around.csv': base['data/around.csv'].rstrip('\n') + '\nN01,5000,2100,1400,5010,2110,1900\n'},
     }  # fmt: skip
     good = found = 0
     for what, T in sound.items():

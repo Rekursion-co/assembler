@@ -252,6 +252,8 @@ def main():
                         < 0.01
                     ):
                         continue  # steps of one bore
+                    if a['style'].startswith('G') and b['style'].startswith('G') and x[1] != y[1]:
+                        continue  # two pipe threads that lead the same air: one is drilled on into the other
                     g = cross(x, y)
                     if g < 0.4:
                         near.append((m, a['name'], a['joint'], b['joint'], round(g, 1), a['x'], a['y'], a['z']))

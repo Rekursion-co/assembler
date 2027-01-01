@@ -8,10 +8,10 @@ One board of 160 x 120 mm takes the place of the small boxes on the rail of a ma
 
 | | |
 |---|---|
-| Needed for 59 rails | 67 boards: 43 M, 11 MV, 12 N, 1 M5 |
-| Price of what it replaces | US$6,870 |
-| Price of R1 for all rails | US$1,549 from a board house, US$1,187 made here (parts and bare boards) |
-| One usual board M | US$19.06 from a board house, US$15.44 made here |
+| Needed for 59 rails | 67 boards: 44 M, 10 MV, 12 N, 1 M5 |
+| Price of what it replaces | US$6,640 |
+| Price of R1 for all rails | US$1,553 from a board house, US$1,188 made here (parts and bare boards) |
+| One usual board M | US$19.17 from a board house, US$15.56 made here |
 | Share of the price that is a guess | 4 %. Another 34 % is the price of a similar thing |
 
 Freight, tax and the work of making the cables are not in it. The lines are in [savings.csv](savings.csv) and [parts.csv](parts.csv).
@@ -90,7 +90,7 @@ From the checks in [verify/src/models/rail_board.rs](../../verify/src/models/rai
 
 | Type | In stock | Why not |
 |---|---|---|
-| Sencoch GZP6859A101KPW50K, -100 to 100 kPa | 9 at LCSC, 11 needed | half the voltage for each kPa, so the program needs another scale |
+| Sencoch GZP6859A101KPW50K, -100 to 100 kPa | 9 at LCSC, 10 needed | half the voltage for each kPa, so the program needs another scale |
 | CFSensor XGZP6859A100KPGPN, -100 to 100 kPa | 100 at DigiKey | the same, and its maker shows only 230 °C for the oven |
 
 **Solenoids of N02:** the seller lists them with 4.5 W at 24 V, that is 0.19 A. With all eight on, each of the two fuses carries 0.75 A, 84 % of what it holds. The wiring list plans its wires for 0.8 A each. Nobody has measured one.

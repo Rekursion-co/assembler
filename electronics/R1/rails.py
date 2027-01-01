@@ -2,7 +2,7 @@
 Input: design/Electrical/rails.csv, design/Control/address.csv and cores*.csv, wires*.csv of every machine. No program of design/ is used.
 """
 
-import collections, csv, pathlib, re
+import collections, csv, io, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -10,6 +10,19 @@ D = REPO / 'design'
 OLD = ('DIO8', 'RL8', 'AI8', 'AO8')  # modules that R1 answers for
 GONE = OLD + ('G12', 'G5')
 FEED_A = 1.0  # a load above this current keeps its own bought terminal in the feed
+
+
+STALE = []  # tables that differ from the saved ones, with --check
+
+
+def save(name, head, rows):
+    """Writes a table of this folder. With --check it only compares."""
+    f = io.StringIO()
+    csv.writer(f, lineterminator='\n').writerows([head, *rows])
+    if '--check' not in sys.argv:
+        (HERE / name).write_text(f.getvalue(), encoding='utf-8', newline='')
+    elif (HERE / name).read_text(encoding='utf-8') != f.getvalue():
+        STALE.append(name)
 
 
 def rd(p):

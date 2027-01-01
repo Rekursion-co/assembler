@@ -40,8 +40,8 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 
 | Question | Answer |
 |---|---|
-| What does it make for one line? | 96 screws, the ways of 50 linear units and 373 of 598 turned parts. For the first line 241 of 330 |
-| How long does it take? | 14.7 days, day and night: 288 hours of grinding and 12 hours of turning. The line is planned for 28.4 days |
+| What does it make for one line? | 96 screws, the ways of 50 linear units and 420 of 745 turned parts, with those of the four cells. For the first line 252 of 360 |
+| How long does it take? | 14.9 days, day and night: 288 hours of grinding and 16 hours of turning. A whole line takes 29.3 days in 19 of 20 plans |
 | How long can a part be? | 662 mm. The longest screw has 638 mm |
 | Does anything collide? | No, in 331 moves |
 | How exact is a bearing seat? | 2.7 µm either way, 4.5 are allowed |
@@ -58,20 +58,20 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 | | US$ |
 |---|---:|
 | The cell, with freight and 20 % reserve | 8,700 |
-| Bought units and screws that fall away in one line | 8,580, and 4,250 in the first one |
-| Material for our own units and screws | 1,510, and 940 in the first one |
-| 81 turned parts of the first line that the cell cannot make, from a workshop | 4,830. The price of US$45 for each is a guess |
+| Bought units and screws that fall away in one line | 8,580, and 5,860 in the first one |
+| Material for our own units and screws | 1,510, and 990 in the first one |
+| 104 turned parts of the first line that the cell cannot make, from a workshop | 6,210. The price of US$45 for each is a guess |
 | Used lathe with its tools that falls away once | 8,360 |
 
-The first line turns these 81 parts itself, on a bench lathe that stands on the list of its workshop: about US$1,450 with its tools, and 61 hours of a machinist (45 minutes for each part is an assumption). It also turns the shafts of the four cells. The sum above keeps the price of a workshop, so that it stays comparable.
+The first line turns these 104 parts itself, on a bench lathe that stands on the list of its workshop: about US$1,450 with its tools, and 78 hours of a machinist (45 minutes for each part is an assumption). It also turns the shafts of the four cells. The sum above keeps the price of a workshop, so that it stays comparable.
 
-**It does not pay back yet.** With units and screws the first line saves about US$1,300, after 51 hours of people who put them together. A whole line saves US$3,700. The turned parts take more than that away: a used lathe would make all of them, the cell makes only seven in ten. With the others from a workshop, and with US$660 more pay, the first line costs about **US$4,200 more** than with a used lathe. The used lathe for US$8,360 falls away. Together that is about half the price of the cell. An earlier count had only 29 parts from outside and 630 from the cell. Nobody had looked at each drawing then.
+**It does not pay back yet.** With units and screws the first line saves about US$2,800, after 53 hours of people who put them together. A whole line saves US$3,700. The turned parts take more than that away: a used lathe would make all of them, the cell makes only seven in ten. With the others from a workshop, and with US$660 more pay, the first line costs about **US$4,100 more** than with a used lathe. The used lathe for US$8,360 falls away. Together that is about half the price of the cell. An earlier count had only 29 parts from outside and 630 from the cell. Nobody had looked at each drawing then.
 
-What would help: `python design/Lathe/src/turned.py --what-if` counts it. With holes drilled afterwards at the mill cell, finer measuring and a collet with a stop, the cell makes 279 of the 330 parts of the first line. Even if every turned part came from the cell, the first line would only get back about the price of the cell.
+What would help: `python design/Lathe/src/turned.py --what-if` counts it. With holes drilled afterwards at the mill cell, finer measuring and a collet with a stop, the cell makes 310 of the 360 parts of the first line. Even if every turned part came from the cell, the first line would get back only a fifth more than the price of the cell.
 
-**It does not make the line faster.** The people at the lathe were not what the line waited for. They stand at the cell for 59 % of the time that it turns, because they load, measure, saw between the sides and cut the threads by hand.
+**It does not make the line faster.** The people at the lathe were not what the line waited for. They stand at the cell for 58 % of the time that it turns, because they load, measure, saw between the sides and cut the threads by hand.
 
-The cell is part of the first line and is built after the motor cell and the mill cell. The bench lathe of the workshop turns the shafts of all four cells. It raises the price of the parts there ([price_plan.csv](../../planning/price_plan.csv)): bought lead screws take the place of the longest ball screws, and 17 kinds of machines wait, so fewer bought units fall away. The used lathe that the workshop would need instead costs more than that.
+The cell is part of the first line and is built after the motor cell and the mill cell. The bench lathe of the workshop turns the shafts of all four cells. It raises the price of the parts there ([price_plan.csv](../../planning/price_plan.csv)): bought lead screws take the place of the longest ball screws, and 20 kinds of machines wait, so fewer bought units fall away. The used lathe that the workshop would need instead costs more than that.
 
 ## What still comes from outside
 

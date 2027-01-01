@@ -265,8 +265,8 @@ def solids(folder):
     b, w, h = BRANCH, BENCH['wide'], BENCH['high']
     n, a = V(0.5**0.5, 0.5**0.5, 0), V(b['at'], 0, 0)
     tube = lambda d, e=0.0: Part.makeCylinder(d / 2, b['long'] + 2 * e, V(-e, 0, 0), V(1, 0, 0)).fuse(
-        Part.makeCylinder(d / 2, b['arm'] + e, a, n)
-    )  # noqa: E731
+        Part.makeCylinder(d / 2 - 0.02, b['arm'] + e, a, n)
+    )  # noqa: E731  two tubes of the same size touch along a line, and the saved solid was not closed there. So the arm is 0.04 mm thinner
     branch = tube(PIPE).cut(tube(BORE, 1)).removeSplitter()
     t = BENCH['thick']
     hood = Part.makeBox(t, w, h).fuse(Part.makeBox(BENCH['foot'], w, t))
@@ -277,6 +277,11 @@ def solids(folder):
     for name, s in (('extraction_collar', collar(Part, V, (0, 0, 0), (1, 0, 0))), ('extraction_branch_piece', branch), ('extraction_bench_hood', hood)):  # fmt: skip
         assert s.isValid() and len(s.Solids) == 1, name
         s.exportStep(str(out / f'{name}.step'))
+        back = Part.Shape()
+        back.read(str(out / f'{name}.step'))
+        assert (
+            back.isValid() and len(back.Solids) == 1 and back.isClosed()
+        ), f'{name}: the saved file is not one closed solid'
         print(name, round(s.Volume / 1000, 1), 'cm3')
 
 

@@ -1,6 +1,6 @@
 cabinet,area,fan,fans,filter,filters,place,fan_x,fan_y,filter_x,filter_y,why
-power,Cabinets,M36C,3,V120,3,"door, fans below, filters above them",225 575 400,135,225 575 400,1065,"507 W, 37.6 °C with three fans"
-D1,Cabinets,M36C,2,V120,2,"door, fans below, filters above them",225 575,135,225 575,1065,"361 W, 37.5 °C with both fans"
+power,Cabinets,M36C,3,V120,3,"door, fans below, filters above them",225 575 400,135,225 575 400,1065,"505 W, 37.6 °C with three fans"
+D1,Cabinets,M36C,2,V120,2,"door, fans below, filters above them",225 575,135,225 575,1065,"362 W, 37.5 °C with both fans"
 D2,Cabinets,M36C,2,V120,2,"door, fans below, filters above them",225 575,135,225 575,1065,"410 W, 38.5 °C with both fans"
 cells cabinet,Cells,M36C,3,V120,3,"door, fans below, filters above them",225 575 400,135,225 575 400,1065,"434 W, 36.6 °C with three fans"
 Motors: Cell cabinet,Cells,M36C,1,V120,1,"door of the bought cabinet, on the side of the aisle: chips and dust stay behind the walls of the cell",485,115,180,285,"65 W. 52.0 °C without a fan, 33.0 °C with one"

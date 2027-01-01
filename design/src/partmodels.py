@@ -10,7 +10,7 @@ The solids come from the same scripts that make the drawings, so model and sheet
 size, depth, fit and finish of every hole stand on the sheet, and the sheet counts. MODEL_WORKERS says how many FreeCAD processes run at a time, 3 without it.
 """
 
-import collections as C, csv, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+import collections as C, csv, json, math, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -22,7 +22,9 @@ N = int(os.environ.get('MODEL_WORKERS', '3'))
 CELLS = {'Motors': 'motor cell', 'Mill': 'mill cell', 'Lathe': 'lathe cell', 'Gauge': 'gauge cell', 'Linear': 'own linear unit', 'Mill/pallet': 'pallets of the mill cell', 'Mill/clip': 'tool clip of the mill cell'}  # fmt: skip
 OWN = {'T1': '../electronics/T1/holders', 'G1': '../electronics/G1/holders', 'I1': '../electronics/I1/holders'}
 # g/cm3 by the first word of the material that fits, in this order
-DENSITY = [('M270', 7.65), ('bronze', 8.8), ('glass fibre', 1.85), ('epoxy', 1.6), ('polyurethane', 1.2), ('S\\d{3}|steel|C45|1\\.\\d{4}|spring|HSS|42CrMo|100Cr6', 7.85), ('EN AW|alumin', 2.7), ('polycarb|\\bPC\\b', 1.2), ('brass|CW\\d', 8.5), ('copper|Cu-', 8.96), ('PETG', 1.27), ('ASA', 1.07), ('PA12|nylon|PA6', 1.03), ('POM', 1.41), ('PTFE', 2.2), ('PEEK', 1.31), ('acryl|PMMA', 1.19), ('GPO|G10|FR4', 1.85), ('mineral', 2.3), ('plywood', 0.68), ('NBR|silicone|rubber|PU ', 1.2), ('ferrite', 5.0)]  # fmt: skip
+DENSITY = [('M270', 7.65), ('plastic with PTFE', 1.6), ('bronze', 8.8), ('glass fibre', 1.85), ('epoxy', 1.6), ('polyurethane', 1.2), ('S\\d{3}|steel|C45|Cf53|ISO 8734|hexagon key|1\\.\\d{4}|spring|HSS|42CrMo|100Cr6', 7.85), ('EN AW|alumin', 2.7), ('polycarb|\\bPC\\b', 1.2), ('brass|CW\\d', 8.5), ('copper|Cu-', 8.96), ('PETG', 1.27), ('ASA', 1.07), ('PA12|nylon|PA6', 1.03), ('POM', 1.41), ('PTFE', 2.2), ('PEEK', 1.31), ('acryl|PMMA', 1.19), ('GPO|G10|FR4', 1.85), ('mineral', 2.3), ('borosilicate', 2.23), ('EPDM sponge', 0.14), ('plywood', 0.68), ('NBR|silicone|rubber|PU ', 1.2), ('ferrite', 5.0)]  # fmt: skip
+# a flat of these parts runs on into the round beside it, on the sheet and in the model, so they weigh up to 4 g or 4 % more than their two pieces
+RUN_ON = ('H-Form-press_012', 'N11_012')
 INDEX = [
     'part',
     'place',
@@ -68,6 +70,21 @@ def own(place, no):
     return f"{re.sub(r'[^A-Za-z0-9_]+', '_', place).strip('_')}__{no}"
 
 
+def rows_of(p):
+    """The rows of equal holes, pockets and grooves of a part, as shapes to cut. Its sheet has one line for each row, so its solid for the sheet leaves them out."""
+    out = []
+    for q in p.patterns:
+        for a in q.at - p.lo:  # the solid counts from the corner of the part
+            if q.box:
+                out.append(['box', [float(v) for v in a], [float(v) for v in a + q.size], 0, 0])
+                continue
+            way = q.way / abs(q.way).max()
+            for d, deep in ((q.dia, q.deep), (q.head, q.sunk)):
+                if d:  # begins 0.5 mm over the face, so that no skin is left
+                    out.append(['rod', [float(v) for v in a - 0.5 * way], [float(v) for v in a + deep * way], d / 2, 0])
+    return out
+
+
 def cells():
     """The sheets of the cells: number and page of each group of equal parts, and its solid as boxes, rounds and holes."""
     import cellfix, cellparts as cp, cellsheets as cs
@@ -84,7 +101,8 @@ def cells():
                 sys.exit(
                     f'{name}: {Q[0].name} is not in its cut list. Make the sheets again: python design/src/cellsheets.py {name}'
                 )
-            todo[own(CELLS[name], r['no'])] = Q[0].solid  # two sets of sheets may use the same number
+            # two sets of sheets may use the same number
+            todo[own(CELLS[name], r['no'])] = Q[0].solid | dict(cut=Q[0].solid['cut'] + rows_of(Q[0]))
             rows.append(dict(part=r['no'], place=CELLS[name], pieces=r['pieces'], material=r['material'], drawing=f'{name}/build/drawings.pdf', page=r['page'], note=r['parts'], listed=r['finished_kg']))  # fmt: skip
         if by:
             sys.exit(f'{name}: no shape for {", ".join(by)}')
@@ -205,6 +223,40 @@ def listed():
         kg |= {f"{m}_{r['no']}": r['kg'] for r in rd(f'Machines/{m}/parts.csv')}
     kg |= {f"Frame_{r['no']}": r['kg'] for r in rd('Frame/parts.csv')}
     return page, kg
+
+
+def hole_volumes():
+    """part -> cm3 of its holes, and of its spigots. The lists of machines and frame weigh a part before it is drilled."""
+    holes, spigots = C.Counter(), C.Counter()
+    for f in [*(H / 'Machines').glob('*/holes.csv'), H / 'Frame/holes.csv']:
+        for h in rd(f.relative_to(H)):
+            d, deep, c, sunk = (float(h[k] or 0) for k in ('dia', 'depth', 'cbore', 'cbore_depth'))
+            sunk = min(sunk, deep)
+            v = d * d * deep
+            if c > d:
+                v += sunk * ((c * c + c * d + d * d) / 3 - d * d if h['style'] == 'countersunk' else c * c - d * d)
+            to = spigots if h['kind'] in ('spigot', 'stud') else holes
+            to[f"{f.parent.name}_{h['item']}"] += math.pi / 4 * v / 1000
+    return holes, spigots
+
+
+def weighs(r, said, holes, spigots, tubes):
+    """What the model of this line of the index should weigh, kg, by the weight in its list, and how far it may be off."""
+    p, rho = r['part'], density(r['material']) / 1000
+    if 'borosilicate' in r['material']:
+        said *= 2.23 / 2.5  # the lists take every glass for window glass
+    if p in RUN_ON:
+        return [said], 0.25 * said
+    if (
+        p in tubes
+    ):  # the model of a light part has square edges where the tube is round; its list rounds ribs, pads and levelling screws
+        q = re.search(r'[SR]HS [\dx]+x([\d.]+), (\d+) long', tubes[p])
+        t, long = (float(q[1]), float(q[2])) if q else (0, 0)
+        # corners of AS/NZS 1163: 2 t outside up to 3 mm, 2.5 t over it, one t less inside
+        return [said + (4 - math.pi) * (3 if t <= 3 else 4) * t * t * long * 7.85e-6], 0.09 * said
+    want = said - holes[p] * rho
+    # a spigot is a hole in one part and stands on the other
+    return [want, want - spigots[p] * rho], max(0.03 * want, 0.002)
 
 
 def name_in(r):
@@ -388,6 +440,8 @@ def faults(rows, want, there, cut=None):
     bad += [f'{m}: the file is missing' for m in files if m not in there]
     bad += [f'{m}: the index does not know this file' for m in there if m not in files]
     _, kg = listed()
+    holes, spigots = hole_volumes()
+    tubes = {f"Frame_{r['no']}": r['now'] for r in rd('Frame/light.csv')}
     cut = stock() if cut is None else cut
     for r in rows:
         p = r['part']
@@ -407,15 +461,19 @@ def faults(rows, want, there, cut=None):
         if not r['kg']:
             bad.append(f"{p}: nobody knows the density of {r['material']}")
             continue
-        said = kg.get(p) or want[p][2]
-        if float(said or 0) and abs(float(r['kg']) - float(said)) > max(0.03 * float(said), 0.002):
-            bad.append(f"{p}: {r['kg']} kg by its model, {said} kg in the list, {r['material']}")
+        said = float(kg.get(p) or want[p][2] or 0)
+        if not said:
+            continue
+        ok, off = weighs(r, said, holes, spigots, tubes)
+        if min(abs(float(r['kg']) - k) for k in ok) > off:
+            bad.append(f"{p}: {r['kg']} kg by its model, {ok[0]:.4g} kg by its list, {r['material']}")
     return bad
 
 
 def wanted():
     want = {
-        r['part']: (r['pieces'], r['material'], '') for r in rd('FirstLine/Making/parts.csv') + vacuum.made() + motors()
+        r['part']: (r['pieces'], r['material'], '')
+        for r in rd('FirstLine/Making/parts.csv') + vacuum.made() + hoods.made() + motors()
     }
     for name in CELLS:
         want |= {r['no']: (r['pieces'], r['material'], r['finished_kg']) for r in rd(f'{name}/build/cut_list.csv')}
@@ -440,6 +498,7 @@ def main():
     bad = faults(rows, want, there)
     if '--test' in sys.argv:
         base, k = C.Counter(bad), len(rows) // 2
+        kg = listed()[1]
         plant = dict(
             missing=(rows[:k] + rows[k + 1 :], there),
             twice=(rows + [rows[k]], there),
@@ -448,6 +507,8 @@ def main():
                 [dict(r, kg=str(float(r['kg'] or 1) * 1.2 + 0.01)) if r['part'] == 'Frame_001' else r for r in rows],
                 there,
             ),
+            undrilled=([dict(r, kg='0.6272') if r['part'] == 'PA004' else r for r in rows], there),
+            no_holes=([dict(r, kg=kg['N08_060']) if r['part'] == 'N08_060' else r for r in rows], there),
             pieces=([dict(r, solids='2') if i == k else r for i, r in enumerate(rows)], there),
             file=(rows, there - {rows[k]['model']}),
             stranger=(rows, there | {'old/part.step'}),

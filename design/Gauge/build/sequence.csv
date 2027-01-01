@@ -284,9 +284,9 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 283,cell,mount the group,Dock leg in 2,"drawings.pdf, page 60",Hose clip low,shelf + Hose,,,,,,,,shelf: two M5x16 with washers from below; Hose clip low: pushed through its ring of 40.1 mm,the front,0.239,"mark the holes of Dock leg in 2 from the part itself, take it off again, drill: marked.csv, line 3"
 284,cell,mount,Hatch hinge 2,hatch hinge,,Housing front,,,,,,,,,the front,0.05,"only put in place, M3x12 hold it as soon as Hinge strip 2 and Hinge bar 2 is there"
 285,cell,mount,Hinge bar 2,"drawings.pdf, page 109",,Hatch hinge 2 + Housing front,,,,,,,,,the right,0.0259,"only put in place, M3x12 hold it as soon as Hinge strip 2 is there"
-286,cell,mount,Hinge strip 2,"drawings.pdf, page 108",,Housing front + Hatch hinge 2 + Hinge bar 2,4 x M3x12,389 391 393 395,1,hex key 2.5,yes,"long arm in the screw, short arm in the screw",,,above,0.0048,
+286,cell,mount,Hinge strip 2,"drawings.pdf, page 108",,Housing front + Hatch hinge 2 + Hinge bar 2,4 x M3x12,389 391 393 395,1,hex key 2.5,yes,long arm in the screw,,,above,0.0048,
 287,cell,mount,Hatch 2,hatch sheet,,Hatch hinge 2,,,,,,,,,the back,0.42,"only put in place, M3x12 hold it as soon as Hinge plate 2 is there"
-288,cell,mount,Hinge plate 2,"drawings.pdf, page 110",,Hatch 2 + Hatch hinge 2,4 x M3x12,390 392 394 396,1,hex key 2.5,yes,"long arm in the screw, short arm in the screw",,,the right,0.0185,
+288,cell,mount,Hinge plate 2,"drawings.pdf, page 110",,Hatch 2 + Hatch hinge 2,4 x M3x12,390 392 394 396,1,hex key 2.5,yes,long arm in the screw,,,the right,0.0185,
 289,bench,lay down,Hatch rail 2,"drawings.pdf, page 111",,,,,,,,,,,,0.19,
 290,bench,glue in,Bridge board 2,bridge board,,Hatch rail 2,,,,,,,,"Hatch rail 2: glued into its pocket, flush with the lower edge",the back,0.002,
 291,cell,mount the group,Hatch rail 2,"drawings.pdf, page 111",Bridge board 2,Hatch 2,4 x M4x10,397 398 399 400,2.4,hex key 3,yes,long arm in the screw,,,above,0.192,

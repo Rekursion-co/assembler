@@ -17,7 +17,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-01-29,,2027-01-28,18,Dealers in the USA and Canada,USA,,,25,4718,7,10,"assumed, ask in the quote","Vices, 6 inch precision; RS 194-6347; 43-790"
 2027-01-11,2027-03-19,,2027-01-28,67,Shops in the USA,USA,,,2,374,7,10,"assumed, ask in the quote",Schaffner FN3280H-36-33; adapter FFC 1 mm to pins
 2027-01-11,2027-03-19,2027-01-20,2027-01-28,67,Boards and stencils,China,,,4,406,10,7,"assumed, ask in the quote","Circuit boards; First fill: bare boards SB8, 160 x 120 x; Trial board for the paste printer, 5 pie"
-2027-01-11,2027-01-22,2027-01-20,2027-01-28,11,Boards from a board maker,China,,,14,2590,10,7,"assumed, ask in the quote",step drive D4; gap sensor T1; rail board R1-M
+2027-01-11,2027-01-22,2027-01-20,2027-01-28,11,Boards from a board maker,China,,,14,2583,10,7,"assumed, ask in the quote",step drive D4; rail board R1-M; gap sensor T1
 2027-01-11,2027-01-22,,2027-01-28,11,Shops in Europe,Europe,,,2,488,7,10,"assumed, ask in the quote",the same ReeR MOSAIC M1S for EUR 337.04 ; SINO KA200-220 1 um TTL
 2027-01-11,2027-02-02,,2027-01-27,22,"Steel, aluminium and plastic",Australia,,,36,21303,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; S275JR
 2027-01-11,2027-01-23,,2027-01-27,12,Metal merchant,Australia,,,22,140,14,2,"assumed, ask in the quote","vacuum tank 0.3 L; EN AW-6082, plate 12 mm, for the bench N; EN AW-6082, plate 8 mm, for the bench N2"

@@ -19,7 +19,7 @@ run sheets python -B src/cellsheets.py; run sheetcheck python -B src/cellsheetch
 run schedule python -B src/schedule.py; run late python -B src/late_additions.py; run simulation "${FREECAD_PYTHON:-/c/Program Files/FreeCAD 26.3/bin/python.exe}" -B ../simulation/export.py   # the plan of the line, and the film of it. The film needs the solids of rebuild.sh
 run lathework python -B Lathe/src/work.py; run gaugework python -B Gauge/src/work.py; run millshop python -B Mill/src/shop.py
 run small python -B src/cellsmall.py                                                 # glue, grease, pins and other things that only notes name
-run cost python -B src/cost.py; run buying python -B src/buying.py; run sourced python -B ../tools/sourced.py
+run plant python -B Control/build_plant.py; run cost python -B src/cost.py; run railboards python -B ../electronics/R1/plan.py; run railprices python -B ../electronics/R1/price.py; run stepboards python -B ../electronics/tools_d4/lists.py; run buying python -B src/buying.py; run sourced python -B ../tools/sourced.py
 run plan cargo run --release --locked --manifest-path ../Cargo.toml -- price              # writes planning/price_plan.csv
 run firstline python -B src/firstline.py; run warm python -B src/cabinetwarm.py                # the heat of the cabinets needs the order, and the papers of the order name how warm the hall may be
 run firstline2 python -B src/firstline.py; run ownmotors python -B src/ownmotors.py            # drawings, lists and steps of our own motors for the number that the order asks for

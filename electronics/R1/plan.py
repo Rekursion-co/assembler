@@ -1,9 +1,10 @@
 """Lays every core that ends on a bought module today on a pin of R1, for all 59 machine rails. Writes use.csv (each core) and boards.csv (each board).
 python plan.py          writes the tables
+python plan.py --check  says which of these tables, and of those of price.py, are older than the wires of the machines
 python plan.py choice   compares numbers of inputs, outputs and analog channels by the price for the whole factory
 """
 
-import collections, csv, re, sys
+import collections, contextlib, csv, io, re, sys
 
 import rails
 from plugs import FAMILY, PLUGS, VARIANT
@@ -329,8 +330,7 @@ def every(pick=chosen):
 
 
 def table(name, head, rows):
-    with open(rails.HERE / name, 'w', encoding='utf-8', newline='') as f:
-        csv.writer(f, lineterminator='\n').writerows([head, *rows])
+    rails.save(name, head, rows)
 
 
 def write():
@@ -526,3 +526,10 @@ if __name__ == '__main__':
         choice()
     else:
         write()
+    if '--check' in sys.argv:
+        import price
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            price.main()
+        print('tables of the rail boards that are old:', ', '.join(rails.STALE) or 'none')
+        sys.exit(bool(rails.STALE))

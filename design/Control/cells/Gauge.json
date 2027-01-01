@@ -552,7 +552,7 @@
 ["job 2663","Scdce744a",{"part":"L-Dispatch-station_025 (axes of its drawing: +y +z +x to the right, to the back and up)","metal":"alu"},6.4,2.1],
 ["job 2661","Scdce744a",{"part":"L-Dispatch-station_026 (axes of its drawing: +y +z +x to the right, to the back and up)","metal":"alu"},6.4,2.1],
 ["job 1070","S97d7ca7a",{"part":"L-Issue-rack_005 (axes of its drawing: -y +x +z to the right, to the back and up)","metal":"alu"},15.1,2.7],
-["job 1101","Sc1b78a6a",{"part":"L-Issue-rack_010 (axes of its drawing: -y +x +z to the right, to the back and up)","metal":"alu"},6.7,2.2],
+["job 1101","S9b9cd51a",{"part":"L-Issue-rack_010 (axes of its drawing: -y +x +z to the right, to the back and up)","metal":"alu"},6.5,2.2],
 ["job 1081","Sf56699fa",{"part":"L-Issue-rack_014 (axes of its drawing: +y +z +x to the right, to the back and up)","metal":"alu"},8.3,4.1],
 ["job 1093","S805ea92a",{"part":"L-Issue-rack_015 (axes of its drawing: -x +z +y to the right, to the back and up)","metal":"alu"},8.6,4.6],
 ["job 1092","S561b7cda",{"part":"L-Issue-rack_016 (axes of its drawing: +y +z +x to the right, to the back and up)","metal":"alu"},8.5,4.6],

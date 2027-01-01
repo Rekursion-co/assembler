@@ -13,7 +13,6 @@ line,address,rail,machine,slot,module,uses
 1,12,C-Offline-controls,C-Offline-controls,3,DIO8,3
 1,13,N07,N07,2,AO8,5
 1,14,N07,N07,3,AI8,5
-1,15,N07,N07,4,DIO8,4
 1,16,E-Linear,E-Linear,2,AI8,2
 1,17,C-Offline-controls,C-Offline-controls,4,AI8,1
 1,18,C-Offline-controls,C-Offline-controls,5,RL8,2
@@ -46,7 +45,7 @@ line,address,rail,machine,slot,module,uses
 2,21,E-Winder,E-Winder,2,AO8,2
 2,22,E-Winder,E-Winder,3,AI8,3
 2,23,S-Utility-witness,S-Utility-witness,2,AI8,6
-2,24,C-Board-production,C-Board-production,2,DIO8,4
+2,24,C-Board-production,C-Board-production,2,DIO8,3
 3,1,N02-C,N02,2,RL8,16
 3,2,N02-C,N02,3,DIO8,8
 3,3,N02-C,N02,4,DIO8,8
@@ -175,9 +174,8 @@ line,address,rail,machine,slot,module,uses
 8,11,H-Form-press,H-Form-press,4,DIO8,5
 8,12,H-Form-press,H-Form-press,5,RL8,2
 8,13,N16,N16,2,AO8,4
-8,14,N16,N16,3,AI8,5
-8,15,N16,N16,4,DIO8,4
-8,16,N16,N16,5,RL8,1
+8,14,N16,N16,3,AI8,4
+8,15,N16,N16,4,DIO8,1
 8,17,L-Issue-rack,L-Issue-rack,2,DIO8,8
 8,18,L-Issue-rack,L-Issue-rack,3,AI8,5
 8,19,L-Issue-rack,L-Issue-rack,4,RL8,1

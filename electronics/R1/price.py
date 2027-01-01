@@ -99,8 +99,7 @@ def cable():
 
 
 def write(name, head, rows):
-    with open(HERE / name, 'w', encoding='utf-8', newline='') as f:
-        csv.writer(f, lineterminator='\n').writerows([head, *rows])
+    rails.save(name, head, rows)
 
 
 def main():
@@ -307,7 +306,7 @@ def main():
         ('DDR-15G-5', 17, price('DDR-15G-5')),
         ('BUS terminal', 59, price('RS485 terminal block')),
         ('FEED2', 59, price('feed terminal pair, 24 V lamp')),
-        ('vacuum sensor head', 11, price('PSE541-M5')),
+        ('vacuum sensor head', fleet['MV'], price('PSE541-M5')),
         ('terminals of the rail, 15 each', 59, 15 * 0.64 * 0.648298),
     ]
     out, today = [], 0.0

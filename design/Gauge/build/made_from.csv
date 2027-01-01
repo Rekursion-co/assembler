@@ -3,7 +3,7 @@ table,Gauge/data/parts.csv,05fe8d69ae29216fb2f0f4e503451338
 table,Gauge/data/shapes.csv,bc88d904417abce2b6eb9b3c5cf6f86c
 table,Gauge/data/screws.csv,5b7b068f4dd02dbaa03ec9c838dc2173
 table,Gauge/data/held.csv,d7488d18145e226e1f7f540ecadb230f
-table,Gauge/data/around.csv,7a5876930979c4153af8c240d9a8e116
+table,Gauge/data/around.csv,75285621d7dbe9b113b44770a41f3982
 table,inputs/cell_bought.csv,59a25a5e8a6b029335b18a10c773825e
 table,inputs/cell_makers.csv,f2012abf75be2b049d894e82bbb5d3ff
 script,src/cellsheets.py,f507460891bdf80b0e6811486d415cfd
@@ -19,7 +19,7 @@ script,src/cellsolid.py,7799a01ab14fbee1f2ba5aae5870d685
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
 script,src/sheets.py,0823e6475c9197b746c17514aabdfb4b
 script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
-script,src/cutlist.py,6b164c095ddcf4d0cc9aeabed28b7fed
+script,src/cutlist.py,efdf01eb1b86ee9829dfe9c24f301287
 script,src/inspection.py,9c6204dbadcf573007b20b54ea5e981a
 script,src/fixings.py,06c40292bc4db75ab7d42f3b60bff834
 script,src/release.py,261da46c2fe1a6d4bbbf73ebb8a6fe54
@@ -31,7 +31,7 @@ made,Gauge/build/marked.csv,ff12e41c964ec9df983a2ab0a4618b4d
 made,Gauge/build/welds.csv,33a2367a4dd9a9715165a873ae172274
 made,Gauge/build/patterns.csv,missing
 made,Gauge/build/inspection.csv,5666c99e285f13c83b8e97e73b401b7f
-made,Gauge/build/sequence.csv,faaac87ec4049bb01d6f3b69381ee46f
+made,Gauge/build/sequence.csv,29104f7aabae1db9e5c400743ada0232
 made,Gauge/build/README.md,efa06201007ed51f59cd37de9ceae739
 table,inputs/cell_fixings.csv,124f5a003b38fc483a35c8513bec51a6
 table,inputs/cell_sizes.csv,07ac8a2083dc5b22301928b12c06c6b3

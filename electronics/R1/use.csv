@@ -123,16 +123,14 @@ C-Board-production,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
 C-Board-production,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
 C-Board-production,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
 C-Board-production,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
-C-Board-production,1,M,J5,1,S1A,W009,Strobe,-,2,M2:DO9,2,24,DIO8,DO9
-C-Board-production,1,M,J5,5,S24F,W009,Strobe,+,1,24S+,,,,
-C-Board-production,1,M,J12,1,L24A,W007,Seat optical switch-1,+,1,24L+,,,,
-C-Board-production,1,M,J12,2,GND,W007,Seat optical switch-1,-,2,0V,,,,
-C-Board-production,1,M,J12,3,DI1,W007,Seat optical switch-1,out,3,M2:DI2,2,24,DIO8,DI2
-C-Board-production,1,M,J12,4,L24A,W008,Seat optical switch1,+,1,24L+,,,,
-C-Board-production,1,M,J12,5,GND,W008,Seat optical switch1,-,2,0V,,,,
-C-Board-production,1,M,J12,6,DI2,W008,Seat optical switch1,out,3,M2:DI3,2,24,DIO8,DI3
-C-Board-production,1,M,J12,7,L24A,W001,exhaust watch,+,1,24L+,,,,
-C-Board-production,1,M,J12,9,DI3,W001,exhaust watch,out,2,M2:DI1,2,24,DIO8,DI1
+C-Board-production,1,M,J5,1,S1A,W008,Strobe,-,2,M2:DO9,2,24,DIO8,DO9
+C-Board-production,1,M,J5,5,S24F,W008,Strobe,+,1,24S+,,,,
+C-Board-production,1,M,J12,1,L24A,W006,Seat optical switch-1,+,1,24L+,,,,
+C-Board-production,1,M,J12,2,GND,W006,Seat optical switch-1,-,2,0V,,,,
+C-Board-production,1,M,J12,3,DI1,W006,Seat optical switch-1,out,3,M2:DI1,2,24,DIO8,DI1
+C-Board-production,1,M,J12,4,L24A,W007,Seat optical switch1,+,1,24L+,,,,
+C-Board-production,1,M,J12,5,GND,W007,Seat optical switch1,-,2,0V,,,,
+C-Board-production,1,M,J12,6,DI2,W007,Seat optical switch1,out,3,M2:DI2,2,24,DIO8,DI2
 C-Dry-pattern-bench,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
 C-Dry-pattern-bench,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
 C-Dry-pattern-bench,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
@@ -1944,8 +1942,6 @@ N07,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
 N07,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
 N07,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
 N07,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
-N07,1,M,J3,1,L1A,W014,-1vacuum scorer,in,3,M4:DO9,1,15,DIO8,DO9
-N07,1,M,J3,2,L1B,W015,1vacuum scorer,in,3,M4:DO10,1,15,DIO8,DO10
 N07,1,M,J7,1,V12A,W001,N07/X1a -1strip slide,+,1,12V,,,,
 N07,1,M,J7,2,GND,W001,N07/X1a -1strip slide,-,2,0V,,,,
 N07,1,M,J7,3,AI1,W001,N07/X1a -1strip slide,position,4,M3:AI1+,1,14,AI8,AI1
@@ -1966,12 +1962,6 @@ N07,1,M,J9,2,GND,W008,N07/Z7b lift servo1,-,2,0V,,,,
 N07,1,M,J9,3,AI5,W008,N07/Z7b lift servo1,position,4,M3:AI5+,1,14,AI8,AI5
 N07,1,M,J9,4,AO5,W008,N07/Z7b lift servo1,position reference,3,M2:AO5,1,13,AO8,AO5
 N07,1,M,J9,6,V12B,W008,N07/Z7b lift servo1,+,1,12V,,,,
-N07,1,M,J12,1,L24A,W014,-1vacuum scorer,+,1,24L+,,,,
-N07,1,M,J12,2,GND,W014,-1vacuum scorer,-,2,0V,,,,
-N07,1,M,J12,3,DI1,W014,-1vacuum scorer,out,4,M4:DI1,1,15,DIO8,DI1
-N07,1,M,J12,4,L24A,W015,1vacuum scorer,+,1,24L+,,,,
-N07,1,M,J12,5,GND,W015,1vacuum scorer,-,2,0V,,,,
-N07,1,M,J12,6,DI2,W015,1vacuum scorer,out,4,M4:DI2,1,15,DIO8,DI2
 N08,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
 N08,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
 N08,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
@@ -2208,42 +2198,33 @@ N15,1,M,J12,9,DI3,W005,leak tape,out,3,M4:DI1,5,19,DIO8,DI1
 N15,1,M,J12,10,L24A,W007,seat prox,+,1,24L+,,,,
 N15,1,M,J12,11,GND,W007,seat prox,-,2,0V,,,,
 N15,1,M,J12,12,DI4,W007,seat prox,out,3,M4:DI2,5,19,DIO8,DI2
-N16,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
-N16,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
-N16,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
-N16,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
-N16,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
-N16,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
-N16,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
-N16,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
-N16,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
-N16,1,MV,J3,1,L1A,W017,Vacuum valve,in,3,M4:DO10,8,15,DIO8,DO10
-N16,1,MV,J3,4,L2A,W016,Vacuum pump,+,1,M5:RL1,8,16,RL8,RL1
-N16,1,MV,J5,1,S1A,W014,SPI projector,-,2,M4:DO9,8,15,DIO8,DO9
-N16,1,MV,J5,5,S24F,W014,SPI projector,+,1,24S+,,,,
-N16,1,MV,J7,1,V12A,W006,N16/Z5 Backup jack,+,1,12V,,,,
-N16,1,MV,J7,2,GND,W006,N16/Z5 Backup jack,-,2,0V,,,,
-N16,1,MV,J7,3,AI1,W006,N16/Z5 Backup jack,position,4,M3:AI1+,8,14,AI8,AI1
-N16,1,MV,J7,4,AO1,W006,N16/Z5 Backup jack,position reference,3,M2:AO1,8,13,AO8,AO1
-N16,1,MV,J7,6,V12A,W009,N16/R7 Theta table,+,1,12V,,,,
-N16,1,MV,J7,7,GND,W009,N16/R7 Theta table,-,2,0V,,,,
-N16,1,MV,J7,8,AI2,W009,N16/R7 Theta table,position,4,M3:AI2+,8,14,AI8,AI2
-N16,1,MV,J7,9,AO2,W009,N16/R7 Theta table,position reference,3,M2:AO2,8,13,AO8,AO2
-N16,1,MV,J8,1,V12A,W010,N16/F8a Pressure servo,+,1,12V,,,,
-N16,1,MV,J8,2,GND,W010,N16/F8a Pressure servo,-,2,0V,,,,
-N16,1,MV,J8,3,AI3,W010,N16/F8a Pressure servo,position,4,M3:AI3+,8,14,AI8,AI3
-N16,1,MV,J8,4,AO3,W010,N16/F8a Pressure servo,position reference,3,M2:AO3,8,13,AO8,AO3
-N16,1,MV,J8,7,GND,W011,N16/F8b Pressure servo,-,2,0V,,,,
-N16,1,MV,J8,8,AI4,W011,N16/F8b Pressure servo,position,4,M3:AI4+,8,14,AI8,AI4
-N16,1,MV,J8,9,AO4,W011,N16/F8b Pressure servo,position reference,3,M2:AO4,8,13,AO8,AO4
-N16,1,MV,J9,1,V12B,W011,N16/F8b Pressure servo,+,1,12V,,,,
-N16,1,MV,J12,1,L24A,W017,Vacuum valve,+,1,24L+,,,,
-N16,1,MV,J12,2,GND,W017,Vacuum valve,-,2,0V,,,,
-N16,1,MV,J12,3,DI1,W017,Vacuum valve,out,4,M4:DI2,8,15,DIO8,DI2
-N16,1,MV,J12,4,L24A,W016,Vacuum pump,switch +,3,24L+,,,,
-N16,1,MV,J12,5,GND,W016,Vacuum pump,-,2,0V,,,,
-N16,1,MV,J12,6,DI2,W016,Vacuum pump,out,4,M4:DI1,8,15,DIO8,DI1
-N16,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M3:AI5+,8,14,AI8,AI5
+N16,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N16,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N16,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N16,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N16,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N16,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N16,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N16,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N16,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N16,1,M,J5,1,S1A,W014,SPI projector,-,2,M4:DO9,8,15,DIO8,DO9
+N16,1,M,J5,5,S24F,W014,SPI projector,+,1,24S+,,,,
+N16,1,M,J7,1,V12A,W006,N16/Z5 Backup jack,+,1,12V,,,,
+N16,1,M,J7,2,GND,W006,N16/Z5 Backup jack,-,2,0V,,,,
+N16,1,M,J7,3,AI1,W006,N16/Z5 Backup jack,position,4,M3:AI1+,8,14,AI8,AI1
+N16,1,M,J7,4,AO1,W006,N16/Z5 Backup jack,position reference,3,M2:AO1,8,13,AO8,AO1
+N16,1,M,J7,6,V12A,W009,N16/R7 Theta table,+,1,12V,,,,
+N16,1,M,J7,7,GND,W009,N16/R7 Theta table,-,2,0V,,,,
+N16,1,M,J7,8,AI2,W009,N16/R7 Theta table,position,4,M3:AI2+,8,14,AI8,AI2
+N16,1,M,J7,9,AO2,W009,N16/R7 Theta table,position reference,3,M2:AO2,8,13,AO8,AO2
+N16,1,M,J8,1,V12A,W010,N16/F8a Pressure servo,+,1,12V,,,,
+N16,1,M,J8,2,GND,W010,N16/F8a Pressure servo,-,2,0V,,,,
+N16,1,M,J8,3,AI3,W010,N16/F8a Pressure servo,position,4,M3:AI3+,8,14,AI8,AI3
+N16,1,M,J8,4,AO3,W010,N16/F8a Pressure servo,position reference,3,M2:AO3,8,13,AO8,AO3
+N16,1,M,J8,7,GND,W011,N16/F8b Pressure servo,-,2,0V,,,,
+N16,1,M,J8,8,AI4,W011,N16/F8b Pressure servo,position,4,M3:AI4+,8,14,AI8,AI4
+N16,1,M,J8,9,AO4,W011,N16/F8b Pressure servo,position reference,3,M2:AO4,8,13,AO8,AO4
+N16,1,M,J9,1,V12B,W011,N16/F8b Pressure servo,+,1,12V,,,,
 N17,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
 N17,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
 N17,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,

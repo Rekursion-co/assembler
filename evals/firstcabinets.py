@@ -433,7 +433,9 @@ def fuses(D):
         may = many * (DUCT if w['kind'] == 'single wire' else TRAY).get(q, 0)
         if may and a > may + 1e-9:
             yield f"wire {w['wire']} of {w['mm2']} mm2 from {w['from_device']} to {w['to_device']} carries {may:g} A, and {a:g} A can flow"
-    if seen < 400:
+    if seen < 0.23 * len(
+        D['wires']
+    ):  # 24.3 % with N18 in the line, 24.7 % without it. Fewer: the way from the supplies is lost somewhere
         yield f'only {seen} wires hang on a fuse, a breaker or a supply'
     for r in D['feeds']:
         if f(r['protection_A']) > TRAY[f"{f(r['cable_mm2']):g}"]:

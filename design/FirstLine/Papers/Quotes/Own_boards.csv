@@ -1,6 +1,6 @@
 no,item,quantity,unit,maker,part_number,specification,drawing_or_list,page,material,finish,question,seen_at,first_pieces,quoted_each,currency,lead_time_days,offered_part,valid_until
-1747,rail board R1-M,22,pieces,"any board maker, files here",R1-M,"bare board, parts and assembly in one order",../electronics/R1/parts.csv ../electronics/R1/made,,,,,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs,,,,,,
-1748,rail board R1-MV,9,pieces,"any board maker, files here",R1-MV,"bare board, parts and assembly in one order",../electronics/R1/parts.csv ../electronics/R1/made,,,,,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs,,,,,,
+1747,rail board R1-M,23,pieces,"any board maker, files here",R1-M,"bare board, parts and assembly in one order",../electronics/R1/parts.csv ../electronics/R1/made,,,,,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs,,,,,,
+1748,rail board R1-MV,8,pieces,"any board maker, files here",R1-MV,"bare board, parts and assembly in one order",../electronics/R1/parts.csv ../electronics/R1/made,,,,,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs,,,,,,
 1749,rail board R1-N,9,pieces,"any board maker, files here",R1-N,"bare board, parts and assembly in one order",../electronics/R1/parts.csv ../electronics/R1/made,,,,,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs,,,,,,
 1750,crimped terminals and plugs for the boards R1,0.597,sets,see list,,numbers in the parts list,../electronics/R1/parts.csv,,,,,,,,,,,
 1751,"relay for the oven fan, spacers and screws of the boards R1",1,set,see list,,numbers in the parts list,../electronics/R1/parts.csv,,,,,,,,,,,

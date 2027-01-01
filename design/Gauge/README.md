@@ -48,39 +48,39 @@ The first count only compared the size of each part with this table, and it was 
 
 | The jobs of making parts in the plan of the line | Number | Hours by hand |
 |---|---:|---:|
-| The cell can break all edges | 476 | 18 |
-| It can break some of them, people do the rest | 1,576 | 47 |
-| It can do nothing | 1,905 | 86 |
+| The cell can break all edges | 624 | 21 |
+| It can break some of them, people do the rest | 1,313 | 37 |
+| It can do nothing | 2,179 | 82 |
 
-On the parts that it can hold, the cell reaches 88 % of the length of all edges. **It takes 873 of these jobs**, those that save a person at least one minute. Half of them are between 70 and 290 mm long. With all others that fit it would work much longer and save little more.
+On the parts that it can hold, the cell reaches 90 % of the length of all edges. **It takes 880 of these jobs**, those that save a person at least one minute. Half of them are between 70 and 270 mm long. With all others that fit it would work much longer and save little more.
 
 | Why not | Number | Hours by hand |
 |---|---:|---:|
-| Smaller than 16 x 8 x 3 mm | 508 | 16 |
-| Welded parts and their ribs | 351 | 32 |
-| Sloped or round outside | 277 | 6 |
-| Plastics, rubber, glass and brass | 223 | 7 |
-| No shape in the drawings, so nothing to plan with | 175 | 9 |
-| Longer than 492 mm, or heavier than 4 kg | 142 | 8 |
-| Too wide or too thick | 128 | 6 |
-| No flat place for jaws, pads or ball | 101 | 2 |
+| Smaller than 16 x 8 x 3 mm | 494 | 15 |
+| No shape in the drawings, so nothing to plan with | 400 | 14 |
+| Sloped or round outside | 276 | 6 |
+| Plastics, rubber, glass and brass | 270 | 7 |
+| Welded parts and their ribs | 227 | 22 |
+| Longer than 492 mm, or heavier than 4 kg | 201 | 9 |
+| No flat place for jaws, pads or ball | 165 | 4 |
+| Too wide or too thick | 126 | 5 |
 
-Other limits would help little. Tools for plastics would let in about 170 pieces of the whole line, with 5 hours of hand work. Jaws for parts down to 5 mm would let in about 50 pieces, with one hour. Sheets thinner than 3 mm cannot be held in this way at all.
+Other limits would help little. Tools for plastics would let in at most 270 pieces of the whole line, with 7 hours of hand work. Jaws for parts down to 5 mm would let in about 50 pieces, with one hour. Sheets thinner than 3 mm cannot be held in this way at all.
 
 ## What the simulation shows
 
 | Question | Answer |
 |---|---|
-| How long does it take for one line? | 130 hours, or 6.6 days, day and night. The line is planned for 28.4 days |
+| How long does it take for one line? | 129 hours, or 6.7 days, day and night. A whole line takes 28.8 days in 19 of 20 plans |
 | How much hand work falls away? | 33 of about 350 hours for edges and measuring |
-| How much of the measuring does it take over? | 238 of 1,091 lines of the inspection plan, a fifth of the minutes. The goal was 30 %, so it is missed |
-| Does anything collide? | No. 1,724 lists for real parts with 706,331 moves were checked. A second program played ten of the hardest again |
+| How much of the measuring does it take over? | 235 of 1,063 lines of the inspection plan, 22 % of the minutes. The goal was 30 %, so it is missed |
+| Does anything collide? | No. 1,735 lists for real parts with 716,635 moves were checked. A second program played ten of the hardest again |
 | Does the camera find a part? | In 29 of 36 drawn trays, at most 0.04 mm and 0.1 degrees off. It gave the other 7 to a person and took no part for another one |
 | How wide is a chamfer? | 0.14 to 0.49 mm in 998 of 1,000 places. 0.1 to 0.5 are allowed |
 | How exact is a bore of 22 mm? | 1.9 µm, 19 of 20 times |
-| How many bad sizes does it pass? | At worst 109 in a million. The parts that come in are assumed to have 2,700 |
+| How many bad sizes does it pass? | At worst 87 in a million. The parts that come in are assumed to have 2,700 |
 | How many good ones does it hand back? | 3 of 100 |
-| What if it measures twice as badly? | Then it can judge 87 of the 238 sizes. The edges stay as they are |
+| What if it measures twice as badly? | Then it can judge 84 of the 235 sizes. The edges stay as they are |
 | Do the neighbours disturb it? | Hardly. It waits when the shelf shakes three times as hard as usual |
 | Does it make sparks or dust that can burn? | In the model there is 13 times less dust in the hose than allowed. That does not cover the filter, see below |
 
@@ -88,15 +88,15 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 4,960 |
-| Pay that one line saves | 3,430, give or take 340 |
+| The cell, with freight and 20 % reserve | 4,830 |
+| Pay that one line saves | 3,330, give or take 320 |
 | Cutters, brushes and filters for one line | 550 |
 
-**So it does not pay for itself with the first line. It needs about two lines.** The line is ready at nearly the same time, after 28.9 days in 19 of 20 plans. Earlier plans of the line gave a saving of US$880 to 3,120. So this number moves more with each change of the plan than the scatter of its own runs shows, and nobody should count on it. An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
+**So it does not pay for itself with the first line. It needs about two lines.** The line is ready at nearly the same time, after 28.8 days in 19 of 20 plans. Earlier plans of the line gave a saving of US$880 to 3,120. So this number moves more with each change of the plan than the scatter of its own runs shows, and nobody should count on it. An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
 
 What it is still good for:
 
-- **884 pieces that nobody has to file alone.** Without the cell a person needs about 45 hours for them and for 238 measurements. With it, 12 hours of loading and finishing stay.
+- **880 pieces that nobody has to file alone.** Without the cell a person needs about 45 hours for them and for 235 measurements. With it, 12 hours of loading and finishing stay.
 - **Measuring to a few micrometres**, without a person who has learned it.
 - **The same chamfer every time**, also at night.
 
@@ -105,7 +105,7 @@ It replaces no bought part. Its price comes on top of the parts of a line ([ever
 ## What people still do
 
 - **Parts that do not fit**: long bars, large plates, sheets under 3 mm, very small parts, plastics.
-- **Edges in corners, in narrow slots and beside steps.** The cone needs about 7 mm of room. On the parts that the cell takes, 61 of 1,002 m stay for people. They were counted for each part, and the saving above leaves them out.
+- **Edges in corners, in narrow slots and beside steps.** The cone needs about 7 mm of room. On the parts that the cell takes, 58 of 995 m stay for people. They were counted for each part, and the saving above leaves them out.
 - **Welded parts** and the gaps in assemblies.
 - **Bores under 3.5 mm**, threads, roughness, and the length of parts over 320 mm.
 - **Everything that is bought.** About 40 hours of looking at deliveries stay.

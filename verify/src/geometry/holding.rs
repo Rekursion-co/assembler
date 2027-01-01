@@ -420,6 +420,9 @@ pub fn bolts(d: &Design) -> Answer {
                     if a["axis"] == b["axis"] && beside < 0.3 {
                         continue; // a recess round the same hole
                     }
+                    if a["axis"] != b["axis"] && a["style"].starts_with('G') && b["style"].starts_with('G') {
+                        continue; // two pipe threads that lead the same air: one is drilled on into the other
+                    }
                     let wall = bores(a)
                         .iter()
                         .flat_map(|x| bores(b).into_iter().map(|y| near(x, &y) - x.2 - y.2))

@@ -19,7 +19,7 @@ script,src/cellsolid.py,7799a01ab14fbee1f2ba5aae5870d685
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
 script,src/sheets.py,0823e6475c9197b746c17514aabdfb4b
 script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
-script,src/cutlist.py,6b164c095ddcf4d0cc9aeabed28b7fed
+script,src/cutlist.py,efdf01eb1b86ee9829dfe9c24f301287
 script,src/inspection.py,9c6204dbadcf573007b20b54ea5e981a
 script,src/fixings.py,06c40292bc4db75ab7d42f3b60bff834
 script,src/release.py,261da46c2fe1a6d4bbbf73ebb8a6fe54

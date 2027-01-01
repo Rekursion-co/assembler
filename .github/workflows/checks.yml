@@ -68,8 +68,9 @@ jobs:
       - if: matrix.share == 'long'
         run: cargo run --release --locked -- run --tier standard --only plant $LONG
       # A check looks and writes nothing. One that makes a table new hides from the checks after it that the table was old
+      # Line ends do not count, and pictures neither: another computer has other fonts
       - if: always()
-        run: git diff --stat --exit-code
+        run: git diff --stat --exit-code --ignore-cr-at-eol -- . ':!*.png' ':!*.svg' ':!*.pdf'
   tables:
     # The tables that the program writes, for people whose computer does not let them run it
     runs-on: ubuntu-latest

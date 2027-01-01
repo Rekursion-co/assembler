@@ -5258,7 +5258,7 @@ Programs/L-Issue-rack/005_zp.nc,L-Issue-rack_005,1,soft,360.0,120.0,25.0,holes,4
 Programs/L-Issue-rack/010_xn.nc,L-Issue-rack_010,1,soft,40.0,18.0,60.0,holes,6,0,23.0,C10:2.0 D3.3:2.7 T4:18.4,0,0,0,,0,0
 Programs/L-Issue-rack/010_yn.nc,L-Issue-rack_010,1,soft,60.0,18.0,40.0,holes,2,0,19.6,C10:1.0 D8:6.8 E6X:11.9,0,0,0,,0,0
 Programs/L-Issue-rack/010_yp.nc,L-Issue-rack_010,1,soft,60.0,18.0,40.0,holes,3,0,11.5,C10:1.0 D3.3:1.3 T4:9.2,0,0,0,,0,0
-Programs/L-Issue-rack/010_zp.nc,L-Issue-rack_010,1,soft,60.0,40.0,18.0,holes,2,0,13.9,C10:1.0 D8:4.4 E6X:8.5,0,0,0,,0,0
+Programs/L-Issue-rack/010_zp.nc,L-Issue-rack_010,1,soft,60.0,40.0,20.0,holes,2,0,29.4,C10:1.0 D8:4.4 E6X:8.5 E10:15.4,0,0,0,,2,0
 Programs/L-Issue-rack/014_xn.nc,L-Issue-rack_014,1,soft,338.0,40.0,40.0,holes,9,0,60.4,C10:3.0 D4.2:4.7 T6:52.7,0,0,0,,0,0
 Programs/L-Issue-rack/015_yp.nc,L-Issue-rack_015,1,soft,338.0,40.0,40.0,holes,9,0,60.4,C10:3.0 D4.2:4.7 T6:52.7,0,0,0,,0,0
 Programs/L-Issue-rack/015_zp.nc,L-Issue-rack_015,1,soft,40.0,40.0,338.0,holes,0,0,0,,0,0,0,too big,0,0
