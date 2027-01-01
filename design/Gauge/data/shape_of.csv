@@ -740,8 +740,8 @@ A-Service-holder_022,S9cd0b8b,1,1,A-Service-holder,NBR 70 Shore A,4x18x14,,boxes
 A-Service-holder_023,S9cd0b8b,1,1,A-Service-holder,NBR 70 Shore A,4x18x14,,boxes and holes of its tables
 A-Service-holder_024,Sa288d39,1,1,A-Service-holder,EN AW-6082-T6,10x29x10,,boxes and holes of its tables
 A-Service-holder_025,Sa288d39,1,1,A-Service-holder,EN AW-6082-T6,10x29x10,,boxes and holes of its tables
-A-Service-holder_026,,1,1,A-Service-holder,C45 bright,7x7x18,slimmer than 8 mm,boxes and holes of its tables
-A-Service-holder_027,,1,1,A-Service-holder,C45 bright,7x7x18,slimmer than 8 mm,boxes and holes of its tables
+A-Service-holder_026,,1,1,A-Service-holder,C45 bright,"sawn to size, 0/+0.5, finished size 7x7x18",no drawing with a shape,
+A-Service-holder_027,,1,1,A-Service-holder,C45 bright,"sawn to size, 0/+0.5, finished size 7x7x18",no drawing with a shape,
 A-Service-holder_031,S48bcaae,1,1,A-Service-holder,EN AW-6082-T6,86x10x58,,boxes and holes of its tables
 A-Service-holder_034,,1,1,A-Service-holder,EN AW-6082-T6,90x500x30,longer than 492 mm,boxes and holes of its tables
 A-Service-holder_035,,1,1,A-Service-holder,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
@@ -778,10 +778,10 @@ J025,S2504822,1,1,A-Service-holder,EN AW-6082-T6,72x28x36,,"its solid, 56.12 cm3
 units_A-Service-holder_R7_jaw-1_body,S5ac2801,1,1,A-Service-holder,EN AW-6082-T6,14.0x15.8x51.0,,"its solid, 6.05 cm3 in the list"
 units_A-Service-holder_R7_jaw-1_hanger,S45db6e3,1,1,A-Service-holder,S275JR,91.0x98.5x41.0,,"its solid, 47.78 cm3 in the list"
 units_A-Service-holder_R7_jaw-1_home_flag,,1,1,A-Service-holder,EN AW-6082-T6,22.5x28.0x8.0,a sloped face,"its solid, 1.93 cm3 in the list"
-units_A-Service-holder_R7_jaw-1_spindle,Sb8369f8,1,1,A-Service-holder,C45 bright,8.0x8.0x80.0,,"its solid, 2.36 cm3 in the list"
+units_A-Service-holder_R7_jaw-1_spindle,S4931977,1,1,A-Service-holder,C45 bright,8.0x8.0x80.0,,"its solid, 2.25 cm3 in the list"
 units_A-Service-holder_R7_jaw1_body,S5ac2801,1,1,A-Service-holder,EN AW-6082-T6,14.0x15.8x51.0,,"its solid, 6.05 cm3 in the list"
 units_A-Service-holder_R7_jaw1_home_flag,,1,1,A-Service-holder,EN AW-6082-T6,22.5x28.0x8.0,a sloped face,"its solid, 1.93 cm3 in the list"
-units_A-Service-holder_R7_jaw1_spindle,Sb8369f8,1,1,A-Service-holder,C45 bright,8.0x8.0x80.0,,"its solid, 2.36 cm3 in the list"
+units_A-Service-holder_R7_jaw1_spindle,S4931977,1,1,A-Service-holder,C45 bright,8.0x8.0x80.0,,"its solid, 2.25 cm3 in the list"
 C-Board-production_001,,1,1,C-Board-production,EN AW-6082-T6,500x580x285,"welded, its pieces are pulled by the seams",boxes and holes of its tables
 C-Board-production_006,S74aa75e,1,1,C-Board-production,S275JR,16x326x12,,boxes and holes of its tables
 C-Board-production_007,,1,1,C-Board-production,S275JR,232x356x12,"welded, its pieces are pulled by the seams",boxes and holes of its tables
@@ -1062,13 +1062,13 @@ units_H-Assembly-jig_R7_-25_plate,S695ba12,1,1,H-Assembly-jig,EN AW-6082-T6,165.
 units_H-Assembly-jig_R7_-25_sleeve,,1,1,H-Assembly-jig,C45 bright,9.6x9.6x13.1,shorter than 16 mm,"its solid, 0.29 cm3 in the list"
 units_H-Assembly-jig_R7_-25_sleeve_2,S82f4a56,1,1,H-Assembly-jig,steel tube 9x8,9.0x9.0x39.9,,"its solid, 0.52 cm3 in the list"
 units_H-Assembly-jig_R7_-25_spacer,,1,1,H-Assembly-jig,aluminium tube,11.9x11.9x13.1,shorter than 16 mm,"its solid, 0.3 cm3 in the list"
-units_H-Assembly-jig_R7_-25_spindle,S8300594,1,1,H-Assembly-jig,C45 bright,9.6x9.6x89.3,,"its solid, 4.15 cm3 in the list"
+units_H-Assembly-jig_R7_-25_spindle,S0b82549,1,1,H-Assembly-jig,C45 bright,9.6x9.6x89.3,,"its solid, 4.12 cm3 in the list"
 units_H-Assembly-jig_R7_25_body,S2b89ce4,1,1,H-Assembly-jig,EN AW-6082-T6,17.6x18.0x42.0,,"its solid, 9.49 cm3 in the list"
 units_H-Assembly-jig_R7_25_home_flag,Sc4214a9,1,1,H-Assembly-jig,EN AW-6082-T6,21.0x28.0x18.6,,"its solid, 3.03 cm3 in the list"
 units_H-Assembly-jig_R7_25_sleeve,,1,1,H-Assembly-jig,C45 bright,9.6x9.6x13.1,shorter than 16 mm,"its solid, 0.29 cm3 in the list"
 units_H-Assembly-jig_R7_25_sleeve_2,S82f4a56,1,1,H-Assembly-jig,steel tube 9x8,9.0x9.0x39.9,,"its solid, 0.52 cm3 in the list"
 units_H-Assembly-jig_R7_25_spacer,,1,1,H-Assembly-jig,aluminium tube,11.9x11.9x13.1,shorter than 16 mm,"its solid, 0.3 cm3 in the list"
-units_H-Assembly-jig_R7_25_spindle,S8300594,1,1,H-Assembly-jig,C45 bright,9.6x9.6x89.3,,"its solid, 4.15 cm3 in the list"
+units_H-Assembly-jig_R7_25_spindle,S0b82549,1,1,H-Assembly-jig,C45 bright,9.6x9.6x89.3,,"its solid, 4.12 cm3 in the list"
 H-Finger-jig_001,,1,1,H-Finger-jig,EN AW-6082-T6,220x170x10,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
 H-Finger-jig_002,Sae82d3f,1,1,H-Finger-jig,EN AW-6082-T6,20x70x106,,boxes and holes of its tables
 H-Finger-jig_003,Sae82d3f,1,1,H-Finger-jig,EN AW-6082-T6,20x70x106,,boxes and holes of its tables
@@ -2024,7 +2024,7 @@ units_N11_R4_home_flag,S40ed806,1,1,N11,EN AW-6082-T6,16.0x24.0x5.8,,"its solid,
 units_N11_R4_nose,Se24806a,1,1,N11,S275JR,20.0x20.0x44.8,,"its solid, 11.8 cm3 in the list"
 units_N11_R4_sleeve_1,Sda5903c,1,1,N11,steel tube,9.4x9.4x24.0,,"its solid, 0.45 cm3 in the list"
 units_N11_R4_sleeve_2,Seee62cc,1,1,N11,C45 bright,11.0x11.0x25.0,,"its solid, 1.11 cm3 in the list"
-units_N11_R4_spindle,S26a5f80,1,1,N11,C45 bright,9.6x9.6x81.8,,"its solid, 3.93 cm3 in the list"
+units_N11_R4_spindle,Sb575e23,1,1,N11,C45 bright,9.6x9.6x81.8,,"its solid, 3.91 cm3 in the list"
 H162,,1,1,N12,"PETG, printed",,no drawing with a shape,
 H164,,1,1,N12,"PETG, printed",,no drawing with a shape,
 N12_001,S34b2545,1,1,N12,"C45 ground, h6",56x14x14,,boxes and holes of its tables
@@ -2969,6 +2969,8 @@ units_E-Rotary_R3_shoe,S08875a7,0,1,E-Rotary,"steel C45, turned",42.0x42.0x8.1,,
 units_E-Rotary_R3_pad,,0,1,E-Rotary,"rubber, NBR 2 mm",42.0x42.0x2.0,thinner than 3 mm,"its solid, 2.77 cm3 in the list"
 units_E-Rotary_R3_angle_left,S5e817cb,0,1,E-Rotary,"steel, milled from flat bar 30x40",29.0x25.7x38.0,,"its solid, 6.32 cm3 in the list"
 units_E-Rotary_R3_angle_right,S3070819,0,1,E-Rotary,"steel, milled from flat bar 30x40",29.0x25.7x38.0,,"its solid, 6.32 cm3 in the list"
+units_A-Service-holder_R7_jaw-1_hexagon,,0,1,A-Service-holder,hexagon key 3 mm,3.5x3.0x29.0,slimmer than 8 mm,"its solid, 0.23 cm3 in the list"
+units_A-Service-holder_R7_jaw1_hexagon,,0,1,A-Service-holder,hexagon key 3 mm,3.5x3.0x29.0,slimmer than 8 mm,"its solid, 0.23 cm3 in the list"
 units_H-Mill-drill_R5_sleeve_1,Saa6f18e,0,1,H-Mill-drill,"steel, turned",13.0x13.0x19.0,,"its solid, 1.02 cm3 in the list"
 units_H-Mill-drill_R5_sleeve_2,,0,1,H-Mill-drill,"steel, turned",13.0x13.0x3.5,shorter than 16 mm,"its solid, 0.19 cm3 in the list"
 units_H-Mill-drill_R5_plate,S6c1f1c2,0,1,H-Mill-drill,"EN AW-6082, plate 8 mm",101.2x82.7x8.0,,"its solid, 27.82 cm3 in the list"

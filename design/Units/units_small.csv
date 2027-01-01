@@ -18,6 +18,7 @@ M3x8 countersunk,12
 M4x10,4
 M4x10 countersunk,9
 M4x12 countersunk,8
+M4x16,2
 M4x16 countersunk,6
 M4x20 countersunk,13
 M4x25,14
@@ -63,6 +64,7 @@ dowel pin 3x10,8
 grub screw M3x4,2
 grub screw M3x6,1
 hexagon key 2.5 mm,3
+hexagon key 3 mm,2
 key 3x3x12,1
 key 5x5x12,1
 key 5x5x28,1

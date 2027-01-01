@@ -40,7 +40,7 @@ There is one list for each machine and one for the frame. **Follow this list, fr
 | [frame](frame.csv) | 1 | 2025 | 612 | 1913 | 99.4 | 193.6 | 27 |
 | [A-Datum-press](A-Datum-press.csv), [pictures](A-Datum-press.pdf) | 1 | 120 | 80 | 169 | 4.7 | 9.5 | 0 |
 | [A-Lead-comb](A-Lead-comb.csv), [pictures](A-Lead-comb.pdf) | 1 | 138 | 105 | 163 | 7.0 | 9.5 | 0 |
-| [A-Service-holder](A-Service-holder.csv), [pictures](A-Service-holder.pdf) | 1 | 158 | 105 | 125 | 6.3 | 12.1 | 0 |
+| [A-Service-holder](A-Service-holder.csv), [pictures](A-Service-holder.pdf) | 1 | 162 | 107 | 127 | 6.5 | 12.1 | 0 |
 | [C-Board-production](C-Board-production.csv), [pictures](C-Board-production.pdf) | 1 | 153 | 93 | 173 | 7.9 | 11.2 | 0 |
 | [C-Passive-scanner](C-Passive-scanner.csv), [pictures](C-Passive-scanner.pdf) | 1 | 179 | 117 | 196 | 9.1 | 14.4 | 0 |
 | [E-Drive](E-Drive.csv), [pictures](E-Drive.pdf) | 1 | 118 | 81 | 146 | 4.4 | 6.5 | 0 |

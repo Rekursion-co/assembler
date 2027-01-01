@@ -2,7 +2,7 @@ module,solids,drilled_parts,holes,faults
 A-Datum-press,28,19,123,0
 A-Lead-comb,56,22,136,0
 A-Regrip-cradle,47,36,168,0
-A-Service-holder,55,17,123,0
+A-Service-holder,57,17,123,0
 C-Board-production,34,23,137,0
 C-Dry-pattern-bench,33,16,84,0
 C-Forge-verification,30,9,88,0

@@ -71,8 +71,8 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 70,bench: unit N08_F6,screw together,M4x12,M4x12,2,bench: unit N08_F6,,,2 x M4x12,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,0.7,
 71,bench: unit N08_F6,unit complete,unit N08_F6,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 72,bench: unit N08_R5,lay down,motor of theta drive,CS-20H (NEMA 8 hollow shaft),1,,,,,,,,,,,,,,,Motors/README.md,,2.0,
-73,bench: unit N08_R5,fit,bracket,units_N08_R5_bracket,1,motor of theta drive,,,,,,,,,,,,0.03,,Units/units.pdf,88,3.0,
-74,bench: unit N08_R5,fit,elbow,units_N08_R5_elbow,1,motor of theta drive,,,,,,,,,,,,0.00,,Units/units.pdf,89,3.0,
+73,bench: unit N08_R5,fit,bracket,units_N08_R5_bracket,1,motor of theta drive,,,,,,,,,,,,0.03,,Units/units.pdf,90,3.0,
+74,bench: unit N08_R5,fit,elbow,units_N08_R5_elbow,1,motor of theta drive,,,,,,,,,,,,0.00,,Units/units.pdf,91,3.0,
 75,bench: unit N08_R5,fit,O-ring 5x1,O-ring 5x1,1,motor of theta drive,,,,,,,,,,,,,,,,2.0,
 76,bench: unit N08_R5,fit,"suction nozzle Juki 502, 503, 504 with holder for a 5 mm hollow shaft","suction nozzle Juki 502, 503, 504 with holder for a 5 mm hollow shaft",1,motor of theta drive,,,,,,,,,,,,,,,,2.0,
 77,bench: unit N08_R5,screw together,M2x5 countersunk,M2x5 countersunk,4,bench: unit N08_R5,,,4 x M2x5 countersunk,4,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,2.1,

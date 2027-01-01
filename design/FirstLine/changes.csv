@@ -2067,6 +2067,7 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x6 countersunk,-16,-1.24,-1.70,"only for E-Rotary, N05"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"M3x6 countersunk, low",-3,-0.23,-0.32,only for A-Regrip-cradle
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x12 countersunk,-8,-0.62,-0.85,"only for E-Winder, N20"
+"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x16,-10,-0.78,-1.06,"only for E-Conversion, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x35,-10,-0.78,-1.06,"only for A-Regrip-cradle, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x8 countersunk,-4,-0.31,-0.43,"only for E-Metrology, E-Rotary"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M5x16,-4,-0.31,-0.43,only for H-Mill-drill
@@ -2115,7 +2116,6 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M3x8,-71,-5.52,-7.56,"only for A-Regrip-cradle, E-Conversion, H-Turning, N05, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x12,-8,-0.62,-0.85,only for E-Conversion
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x14 countersunk,-4,-0.31,-0.43,only for N20
-"correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x16,-10,-0.78,-1.06,"only for E-Conversion, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,"M4x16 countersunk, cut to 15",-2,-0.16,-0.21,only for E-Winder
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x20,-14,-1.09,-1.49,only for S-Service-cassette
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,M4x30,-6,-0.47,-0.64,only for N05
@@ -2755,6 +2755,7 @@ correction: every line in cents: the price list has whole dollars,slides,M3x6 co
 correction: every line in cents: the price list has whole dollars,slides,"M3x6 countersunk, low",0,0.23,0.32,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x10 countersunk,0,0.41,0.56,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x12 countersunk,0,0.24,0.33,cents
+correction: every line in cents: the price list has whole dollars,slides,M4x16,0,0.40,0.55,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x20 countersunk,0,0.01,0.02,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x35,0,-0.22,-0.30,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x8 countersunk,0,-0.14,-0.20,cents
@@ -2796,6 +2797,7 @@ correction: every line in cents: the price list has whole dollars,slides,"coupli
 correction: every line in cents: the price list has whole dollars,slides,dowel pin 3x10,0,-0.37,-0.51,cents
 correction: every line in cents: the price list has whole dollars,slides,grub screw M3x6,0,0.08,0.11,cents
 correction: every line in cents: the price list has whole dollars,slides,hexagon key 2.5 mm,0,-0.05,-0.07,cents
+correction: every line in cents: the price list has whole dollars,slides,hexagon key 3 mm,0,-0.03,-0.05,cents
 correction: every line in cents: the price list has whole dollars,slides,key 3x3x12,0,0.07,0.10,cents
 correction: every line in cents: the price list has whole dollars,slides,key 5x5x12,0,0.07,0.10,cents
 correction: every line in cents: the price list has whole dollars,slides,key 5x5x28,0,0.10,0.14,cents
@@ -2846,7 +2848,6 @@ correction: every line in cents: the price list has whole dollars,slides,M4x10 l
 correction: every line in cents: the price list has whole dollars,slides,M4x100 countersunk,0,0.31,0.43,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x12,0,-0.31,-0.42,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x14 countersunk,0,0.49,0.67,cents
-correction: every line in cents: the price list has whole dollars,slides,M4x16,0,0.25,0.34,cents
 correction: every line in cents: the price list has whole dollars,slides,"M4x16 countersunk, cut to 15",0,0.16,0.21,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x20,0,0.24,0.33,cents
 correction: every line in cents: the price list has whole dollars,slides,M4x30,0,-0.22,-0.30,cents

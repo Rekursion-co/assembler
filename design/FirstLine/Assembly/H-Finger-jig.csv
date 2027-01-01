@@ -23,7 +23,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 22,machine,lay down,cassette,H-Finger-jig_004,1,,,,,,,,,,,,,0.45,,Machines/H-Finger-jig/drawings.pdf,3,3.0,
 23,machine,glue,reaction fence-1,H-Finger-jig_006,1,cassette,,above,,,joint H-Finger-jig-L4-10,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/H-Finger-jig/drawings.pdf,4,5.0,
 24,machine,glue,blank-1,H-Finger-jig_022,1,reaction fence-1,,above,,,joint H-Finger-jig-E016,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/H-Finger-jig/drawings.pdf,11,5.0,
-25,machine,press in,mount stud-1,H-Finger-jig_024,1,blank-1,,above,,,joint H-Finger-jig-E030,,,,,,,,,Machines/H-Finger-jig/drawings.pdf,12,4.0,press spigot
+25,machine,glue in,mount stud-1,H-Finger-jig_024,1,blank-1,,above,,,joint H-Finger-jig-E030,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/H-Finger-jig/drawings.pdf,12,4.0,press spigot
 26,machine,glue,pad-1,H-Finger-jig_012,1,cassette,,above,,,joint H-Finger-jig-L4-6,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/H-Finger-jig/drawings.pdf,9,4.0,
 27,machine,glue,servo rail,,,cassette,,above,,,joint H-Finger-jig-E004,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.07,,,,5.0,
 28,machine,glue,return actuator1,,,cassette,,above,,,joint H-Finger-jig-E010,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.14,,,,5.0,
@@ -31,7 +31,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 30,machine,glue,end-131,H-Finger-jig_016,1,cassette,,above,,,joint H-Finger-jig-L4-26,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,
 31,machine,glue,reaction fence1,H-Finger-jig_007,1,cassette,,above,,,joint H-Finger-jig-L4-25,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/H-Finger-jig/drawings.pdf,5,5.0,
 32,machine,glue,blank1,H-Finger-jig_023,1,reaction fence1,,above,,,joint H-Finger-jig-E027,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.02,,Machines/H-Finger-jig/drawings.pdf,11,5.0,
-33,machine,press in,mount stud1,H-Finger-jig_025,1,blank1,,above,,,joint H-Finger-jig-E031,,,,,,,,,Machines/H-Finger-jig/drawings.pdf,12,4.0,press spigot
+33,machine,glue in,mount stud1,H-Finger-jig_025,1,blank1,,above,,,joint H-Finger-jig-E031,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/H-Finger-jig/drawings.pdf,12,4.0,press spigot
 34,machine,glue,pad1,H-Finger-jig_013,1,cassette,,above,,,joint H-Finger-jig-L4-21,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/H-Finger-jig/drawings.pdf,9,4.0,
 35,machine,glue,return actuator-1,,,cassette,,above,,,joint H-Finger-jig-E008,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.14,,,,5.0,
 36,machine,glue,end9-1,H-Finger-jig_015,1,cassette,,above,,,joint H-Finger-jig-L4-12,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,Machines/H-Finger-jig/drawings.pdf,10,5.0,

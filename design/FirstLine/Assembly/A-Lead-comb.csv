@@ -62,14 +62,14 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 61,machine,screw in by its own thread,1 plunger,22050.0106,1,comb backplate web 3,,the front,,,joint A-Lead-comb-L37-54,,,,,,,,,,,2.0,threaded body
 62,machine,glue,1 pad,A-Lead-comb_009,1,receiver card,,above,,,joint A-Lead-comb-E040,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/A-Lead-comb/drawings.pdf,5,4.0,
 63,machine,lay down,harness insert,A-Lead-comb_002,1,,,,,,,,,,,,,0.10,,Machines/A-Lead-comb/drawings.pdf,2,3.0,
-64,machine,press in,"(1, 1) source peg",A-Lead-comb_016,1,harness insert,,above,,,joint A-Lead-comb-L7-46,,,,,,,,,Machines/A-Lead-comb/drawings.pdf,7,4.0,press spigot
-65,machine,press in,"(1, -1) source peg",A-Lead-comb_015,1,harness insert,,above,,,joint A-Lead-comb-L7-42,,,,,,,,,Machines/A-Lead-comb/drawings.pdf,7,4.0,press spigot
+64,machine,glue in,"(1, 1) source peg",A-Lead-comb_016,1,harness insert,,above,,,joint A-Lead-comb-L7-46,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/A-Lead-comb/drawings.pdf,7,4.0,press spigot
+65,machine,glue in,"(1, -1) source peg",A-Lead-comb_015,1,harness insert,,above,,,joint A-Lead-comb-L7-42,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/A-Lead-comb/drawings.pdf,7,4.0,press spigot
 66,machine,glue,"(-1, 1) relief clip",A-Lead-comb_020,1,receiver card,,above,,,joint A-Lead-comb-L8-29,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/A-Lead-comb/drawings.pdf,9,4.0,
 67,machine,glue,"(-1, 1) keyed cheek",A-Lead-comb_019,1,receiver card,,above,,,joint A-Lead-comb-E042,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/A-Lead-comb/drawings.pdf,8,4.0,
-68,machine,press in,"(-1, 1) source peg",A-Lead-comb_014,1,harness insert,,above,,,joint A-Lead-comb-L7-26,,,,,,,,,Machines/A-Lead-comb/drawings.pdf,7,4.0,press spigot
+68,machine,glue in,"(-1, 1) source peg",A-Lead-comb_014,1,harness insert,,above,,,joint A-Lead-comb-L7-26,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/A-Lead-comb/drawings.pdf,7,4.0,press spigot
 69,machine,glue,"(-1, -1) relief clip",A-Lead-comb_018,1,receiver card,,above,,,joint A-Lead-comb-E045,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/A-Lead-comb/drawings.pdf,9,4.0,
 70,machine,glue,"(-1, -1) keyed cheek",A-Lead-comb_017,1,receiver card,,above,,,joint A-Lead-comb-E041,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/A-Lead-comb/drawings.pdf,8,4.0,
-71,machine,press in,"(-1, -1) source peg",A-Lead-comb_013,1,harness insert,,above,,,joint A-Lead-comb-L7-22,,,,,,,,,Machines/A-Lead-comb/drawings.pdf,7,4.0,press spigot
+71,machine,glue in,"(-1, -1) source peg",A-Lead-comb_013,1,harness insert,,above,,,joint A-Lead-comb-L7-22,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/A-Lead-comb/drawings.pdf,7,4.0,press spigot
 72,machine,screw in by its own thread,-1 plunger,22050.0106,1,comb backplate web 3,,the front,,,joint A-Lead-comb-L17-50,,,,,,,,,,,2.0,threaded body
 73,machine,glue,-1 pad,A-Lead-comb_008,1,receiver card,,above,,,joint A-Lead-comb-E039,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/A-Lead-comb/drawings.pdf,5,4.0,
 74,machine,take from the bench,rail of drive 1 Y drive,,,,,,,,,,,,,,,1.16,,,,3.0,

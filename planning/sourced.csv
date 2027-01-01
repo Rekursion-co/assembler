@@ -11,7 +11,7 @@ step drives,1,5793,7925,5.0,now,N21,4070,electronics/D4/savings.csv,"51 drives o
 linear units,16,5020,6867,4.3,bought,,,,Ground rails with a ball screw for 58 to 92 US dollars,Grinding within 0.01 mm over 600 mm
 small actuators,7,5003,6844,4.3,next,N21,2550,"51 pushers at 80 US dollars against motor, screw and board at about 30, estimate","51 electric pushers, each with its own gear motor and sensor","A gear motor, a screw, a printed body and a small board that measures the way"
 "screws, bearings, belts",75,4995,6833,4.3,bought,,,,Hardened and ground parts,A cylindrical grinder and hardening
-other small parts,300,4129,5648,3.6,bought,,,,"Epoxy, screw jacks, dies, pulleys and springs",Many different things in small numbers
+other small parts,301,4135,5657,3.6,bought,,,,"Epoxy, screw jacks, dies, pulleys and springs",Many different things in small numbers
 cameras and light,14,3446,4714,3.0,bought,,,,41 cameras for 49 US dollars each,The chip and the lens cost most of it
 vacuum and air,17,3241,4434,2.8,bought,,,,Pumps and valves. The 11 vacuum sensors for 69 US dollars are on R1 now and count there,"The first line makes its small pumps itself, with the pump head M36P on our motor M36"
 work done outside,6,3444,4133,2.6,later,mill,,,"Large plates, turning and grinding",A mill with 400 x 300 mm of travel and a lathe: B01 and B02 in self_build.csv

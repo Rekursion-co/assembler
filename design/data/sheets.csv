@@ -1209,71 +1209,73 @@ units_E-Rotary_R3_angle_left,Units/units.pdf,34,unit,"steel, milled from flat ba
 units_E-Rotary_R3_angle_right,Units/units.pdf,35,unit,"steel, milled from flat bar 30x40",1,14,7,0,0,0
 units_A-Service-holder_R7_jaw-1_body,Units/units.pdf,36,unit,EN AW-6082,1,6,6,2,2,0
 units_A-Service-holder_R7_jaw-1_spindle,Units/units.pdf,37,unit,"steel, 6h6",1,3,1,0,1,3
-units_A-Service-holder_R7_jaw-1_home_flag,Units/units.pdf,38,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,1,1,8
-units_A-Service-holder_R7_jaw-1_hanger,Units/units.pdf,39,unit,"steel S235, 6 and 4 mm sheet, welded",1,35,20,2,2,0
-units_A-Service-holder_R7_jaw1_body,Units/units.pdf,40,unit,EN AW-6082,1,6,6,2,2,0
-units_A-Service-holder_R7_jaw1_spindle,Units/units.pdf,41,unit,"steel, 6h6",1,3,1,0,1,3
-units_A-Service-holder_R7_jaw1_home_flag,Units/units.pdf,42,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,1,1,8
-units_H-Assembly-jig_R7_-25_body,Units/units.pdf,43,unit,EN AW-6082,1,6,6,4,1,0
-units_H-Assembly-jig_R7_-25_spacer,Units/units.pdf,44,unit,aluminium tube,1,2,1,0,0,1
-units_H-Assembly-jig_R7_-25_sleeve,Units/units.pdf,45,unit,"steel, turned",1,2,1,0,1,5
-units_H-Assembly-jig_R7_-25_spindle,Units/units.pdf,46,unit,"steel, 8h6",1,6,2,1,2,6
-units_H-Assembly-jig_R7_-25_sleeve_2,Units/units.pdf,47,unit,steel tube 9x8,1,2,1,0,1,1
-units_H-Assembly-jig_R7_-25_home_flag,Units/units.pdf,48,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,1,0,8
-units_H-Assembly-jig_R7_-25_plate,Units/units.pdf,49,unit,"EN AW-6082, plate 8 mm",1,36,17,2,0,0
-units_H-Assembly-jig_R7_25_body,Units/units.pdf,50,unit,EN AW-6082,1,6,6,4,1,0
-units_H-Assembly-jig_R7_25_spacer,Units/units.pdf,51,unit,aluminium tube,1,2,1,0,0,1
-units_H-Assembly-jig_R7_25_sleeve,Units/units.pdf,52,unit,"steel, turned",1,2,1,0,1,5
-units_H-Assembly-jig_R7_25_spindle,Units/units.pdf,53,unit,"steel, 8h6",1,6,2,1,2,6
-units_H-Assembly-jig_R7_25_sleeve_2,Units/units.pdf,54,unit,steel tube 9x8,1,2,1,0,1,1
-units_H-Assembly-jig_R7_25_home_flag,Units/units.pdf,55,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,1,0,8
-units_H-Form-press_R4_hub,Units/units.pdf,56,unit,steel C45,1,2,1,0,1,5
-units_H-Form-press_R4_plate,Units/units.pdf,57,unit,"steel S235, 8 mm",1,5,5,0,0,0
-units_H-Mill-drill_R5_sleeve_1,Units/units.pdf,58,unit,"steel, turned",1,2,1,0,1,5
-units_H-Mill-drill_R5_sleeve_2,Units/units.pdf,59,unit,"steel, turned",1,2,1,0,1,5
-units_H-Mill-drill_R5_plate,Units/units.pdf,60,unit,"EN AW-6082, plate 8 mm",1,22,6,0,0,0
-units_H-Mill-drill_R5_lug,Units/units.pdf,61,unit,EN AW-6082,1,4,4,2,0,0
-units_H-Stock-saw_R6_housing,Units/units.pdf,62,unit,"EN AW-6082, one block",1,9,9,2,2,0
-units_H-Stock-saw_R6_arbor,Units/units.pdf,63,unit,"steel C45, turned and ground",1,8,2,2,4,12
-units_H-Stock-saw_R6_flange,Units/units.pdf,64,unit,"steel C45, turned",1,5,3,0,0,8
-units_H-Stock-saw_R6_sleeve,Units/units.pdf,65,unit,"steel, turned",1,2,1,0,1,5
-units_H-Stock-saw_R6_sleeve_2,Units/units.pdf,66,unit,"steel, turned",1,3,2,0,2,6
-units_H-Stock-saw_R6_end_washer,Units/units.pdf,67,unit,steel 3 mm,1,2,1,0,0,5
-units_H-Stock-saw_R6_plate,Units/units.pdf,68,unit,"steel S235, 8 mm",1,6,5,2,0,0
-units_H-Turning_R5_housing,Units/units.pdf,69,unit,"EN AW-6082, one block",1,8,8,4,2,0
-units_H-Turning_R5_spindle,Units/units.pdf,70,unit,"steel C45, turned and ground",1,6,3,3,1,8
-units_H-Turning_R5_sleeve,Units/units.pdf,71,unit,"steel, turned",1,2,1,0,1,5
-units_H-Turning_R5_sleeve_2,Units/units.pdf,72,unit,"steel, turned",1,2,1,0,1,5
-units_H-Turning_R5_end_washer,Units/units.pdf,73,unit,steel 2.5 mm,1,2,1,0,0,5
-units_H-Turning_R5_plate,Units/units.pdf,74,unit,"steel S235, 8 mm",1,20,5,0,0,0
-units_N06_R4_jaw-1_block,Units/units.pdf,75,unit,"EN AW-6082, plate 15 mm milled to 13.5",1,10,10,3,1,0
-units_N06_R4_jaw-1_spacer,Units/units.pdf,76,unit,"steel, turned",1,2,1,0,0,5
-units_N06_R4_jaw-1_sleeve,Units/units.pdf,77,unit,"steel, turned",1,2,1,0,1,5
-units_N06_R4_jaw-1_sleeve_2,Units/units.pdf,78,unit,shim steel,1,2,1,0,1,5
-units_N06_R4_jaw-1_shaft,Units/units.pdf,79,unit,"steel C45, turned 15h6",1,5,3,1,1,4
-units_N06_R4_jaw-1_end_washer,Units/units.pdf,80,unit,steel 1.5 mm,1,2,1,0,0,5
-units_N06_R4_jaw1_block,Units/units.pdf,81,unit,"EN AW-6082, plate 15 mm milled to 13.5",1,20,20,3,1,0
-units_N06_R4_jaw1_spacer,Units/units.pdf,82,unit,"steel, turned",1,2,1,0,0,5
-units_N06_R4_jaw1_sleeve,Units/units.pdf,83,unit,"steel, turned",1,2,1,0,1,5
-units_N06_R4_jaw1_sleeve_2,Units/units.pdf,84,unit,shim steel,1,2,1,0,1,5
-units_N06_R4_jaw1_shaft,Units/units.pdf,85,unit,"steel C45, turned 15h6",1,5,3,1,1,4
-units_N06_R4_jaw1_end_washer,Units/units.pdf,86,unit,steel 1.5 mm,1,2,1,0,0,5
-units_N07_R11_mandrel_hub,Units/units.pdf,87,unit,"steel C45, turned",1,6,3,1,1,9
-units_N08_R5_bracket,Units/units.pdf,88,unit,"steel sheet 1.8 mm, bent and closed by a weld",1,6,6,0,0,0
-units_N08_R5_elbow,Units/units.pdf,89,unit,"PETG, printed",1,2,2,0,0,0
-units_N11_R4_nose,Units/units.pdf,90,unit,"steel S235, 20x20",1,9,9,6,2,0
-units_N11_R4_spindle,Units/units.pdf,91,unit,"steel, 8h6",1,5,2,1,2,5
-units_N11_R4_hexagon,Units/units.pdf,92,unit,hexagon key 2.5 mm,1,4,0,0,0,0
-units_N11_R4_sleeve_1,Units/units.pdf,93,unit,steel tube,1,2,1,0,1,1
-units_N11_R4_sleeve_2,Units/units.pdf,94,unit,"steel, turned",1,2,1,0,1,5
-units_N11_R4_end_washer,Units/units.pdf,95,unit,steel 1.5 mm,1,2,1,0,0,5
-units_N11_R4_home_flag,Units/units.pdf,96,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,0,0,7
-units_N11_R4_angle,Units/units.pdf,97,unit,"steel S235, 8 mm, welded",1,15,11,2,1,0
-units_N19_outerkey_key,Units/units.pdf,98,unit,"steel C45, turned",1,4,2,1,1,7
-units_N19_innerkey_key,Units/units.pdf,99,unit,"steel C45, turned",1,4,2,1,1,7
-units_N19_camkey_key,Units/units.pdf,100,unit,"steel C45, turned 5h6",1,4,1,1,1,4
-units_N19_camkey_bush,Units/units.pdf,101,unit,bronze bush 5x8x12,1,2,1,0,1,1
-units_N19_camkey_washer,Units/units.pdf,102,unit,steel 1.2 mm,1,2,1,0,0,5
+units_A-Service-holder_R7_jaw-1_hexagon,Units/units.pdf,38,unit,hexagon key 3 mm,1,4,0,0,0,0
+units_A-Service-holder_R7_jaw-1_home_flag,Units/units.pdf,39,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,1,1,8
+units_A-Service-holder_R7_jaw-1_hanger,Units/units.pdf,40,unit,"steel S235, 6 and 4 mm sheet, welded",1,35,20,2,2,0
+units_A-Service-holder_R7_jaw1_body,Units/units.pdf,41,unit,EN AW-6082,1,6,6,2,2,0
+units_A-Service-holder_R7_jaw1_spindle,Units/units.pdf,42,unit,"steel, 6h6",1,3,1,0,1,3
+units_A-Service-holder_R7_jaw1_hexagon,Units/units.pdf,43,unit,hexagon key 3 mm,1,4,0,0,0,0
+units_A-Service-holder_R7_jaw1_home_flag,Units/units.pdf,44,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,1,1,8
+units_H-Assembly-jig_R7_-25_body,Units/units.pdf,45,unit,EN AW-6082,1,6,6,4,1,0
+units_H-Assembly-jig_R7_-25_spacer,Units/units.pdf,46,unit,aluminium tube,1,2,1,0,0,1
+units_H-Assembly-jig_R7_-25_sleeve,Units/units.pdf,47,unit,"steel, turned",1,2,1,0,1,5
+units_H-Assembly-jig_R7_-25_spindle,Units/units.pdf,48,unit,"steel, 8h6",1,6,2,1,2,6
+units_H-Assembly-jig_R7_-25_sleeve_2,Units/units.pdf,49,unit,steel tube 9x8,1,2,1,0,1,1
+units_H-Assembly-jig_R7_-25_home_flag,Units/units.pdf,50,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,1,0,8
+units_H-Assembly-jig_R7_-25_plate,Units/units.pdf,51,unit,"EN AW-6082, plate 8 mm",1,36,17,2,0,0
+units_H-Assembly-jig_R7_25_body,Units/units.pdf,52,unit,EN AW-6082,1,6,6,4,1,0
+units_H-Assembly-jig_R7_25_spacer,Units/units.pdf,53,unit,aluminium tube,1,2,1,0,0,1
+units_H-Assembly-jig_R7_25_sleeve,Units/units.pdf,54,unit,"steel, turned",1,2,1,0,1,5
+units_H-Assembly-jig_R7_25_spindle,Units/units.pdf,55,unit,"steel, 8h6",1,6,2,1,2,6
+units_H-Assembly-jig_R7_25_sleeve_2,Units/units.pdf,56,unit,steel tube 9x8,1,2,1,0,1,1
+units_H-Assembly-jig_R7_25_home_flag,Units/units.pdf,57,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,1,0,8
+units_H-Form-press_R4_hub,Units/units.pdf,58,unit,steel C45,1,2,1,0,1,5
+units_H-Form-press_R4_plate,Units/units.pdf,59,unit,"steel S235, 8 mm",1,5,5,0,0,0
+units_H-Mill-drill_R5_sleeve_1,Units/units.pdf,60,unit,"steel, turned",1,2,1,0,1,5
+units_H-Mill-drill_R5_sleeve_2,Units/units.pdf,61,unit,"steel, turned",1,2,1,0,1,5
+units_H-Mill-drill_R5_plate,Units/units.pdf,62,unit,"EN AW-6082, plate 8 mm",1,22,6,0,0,0
+units_H-Mill-drill_R5_lug,Units/units.pdf,63,unit,EN AW-6082,1,4,4,2,0,0
+units_H-Stock-saw_R6_housing,Units/units.pdf,64,unit,"EN AW-6082, one block",1,9,9,2,2,0
+units_H-Stock-saw_R6_arbor,Units/units.pdf,65,unit,"steel C45, turned and ground",1,8,2,2,4,12
+units_H-Stock-saw_R6_flange,Units/units.pdf,66,unit,"steel C45, turned",1,5,3,0,0,8
+units_H-Stock-saw_R6_sleeve,Units/units.pdf,67,unit,"steel, turned",1,2,1,0,1,5
+units_H-Stock-saw_R6_sleeve_2,Units/units.pdf,68,unit,"steel, turned",1,3,2,0,2,6
+units_H-Stock-saw_R6_end_washer,Units/units.pdf,69,unit,steel 3 mm,1,2,1,0,0,5
+units_H-Stock-saw_R6_plate,Units/units.pdf,70,unit,"steel S235, 8 mm",1,6,5,2,0,0
+units_H-Turning_R5_housing,Units/units.pdf,71,unit,"EN AW-6082, one block",1,8,8,4,2,0
+units_H-Turning_R5_spindle,Units/units.pdf,72,unit,"steel C45, turned and ground",1,6,3,3,1,8
+units_H-Turning_R5_sleeve,Units/units.pdf,73,unit,"steel, turned",1,2,1,0,1,5
+units_H-Turning_R5_sleeve_2,Units/units.pdf,74,unit,"steel, turned",1,2,1,0,1,5
+units_H-Turning_R5_end_washer,Units/units.pdf,75,unit,steel 2.5 mm,1,2,1,0,0,5
+units_H-Turning_R5_plate,Units/units.pdf,76,unit,"steel S235, 8 mm",1,20,5,0,0,0
+units_N06_R4_jaw-1_block,Units/units.pdf,77,unit,"EN AW-6082, plate 15 mm milled to 13.5",1,10,10,3,1,0
+units_N06_R4_jaw-1_spacer,Units/units.pdf,78,unit,"steel, turned",1,2,1,0,0,5
+units_N06_R4_jaw-1_sleeve,Units/units.pdf,79,unit,"steel, turned",1,2,1,0,1,5
+units_N06_R4_jaw-1_sleeve_2,Units/units.pdf,80,unit,shim steel,1,2,1,0,1,5
+units_N06_R4_jaw-1_shaft,Units/units.pdf,81,unit,"steel C45, turned 15h6",1,5,3,1,1,4
+units_N06_R4_jaw-1_end_washer,Units/units.pdf,82,unit,steel 1.5 mm,1,2,1,0,0,5
+units_N06_R4_jaw1_block,Units/units.pdf,83,unit,"EN AW-6082, plate 15 mm milled to 13.5",1,20,20,3,1,0
+units_N06_R4_jaw1_spacer,Units/units.pdf,84,unit,"steel, turned",1,2,1,0,0,5
+units_N06_R4_jaw1_sleeve,Units/units.pdf,85,unit,"steel, turned",1,2,1,0,1,5
+units_N06_R4_jaw1_sleeve_2,Units/units.pdf,86,unit,shim steel,1,2,1,0,1,5
+units_N06_R4_jaw1_shaft,Units/units.pdf,87,unit,"steel C45, turned 15h6",1,5,3,1,1,4
+units_N06_R4_jaw1_end_washer,Units/units.pdf,88,unit,steel 1.5 mm,1,2,1,0,0,5
+units_N07_R11_mandrel_hub,Units/units.pdf,89,unit,"steel C45, turned",1,6,3,1,1,9
+units_N08_R5_bracket,Units/units.pdf,90,unit,"steel sheet 1.8 mm, bent and closed by a weld",1,6,6,0,0,0
+units_N08_R5_elbow,Units/units.pdf,91,unit,"PETG, printed",1,2,2,0,0,0
+units_N11_R4_nose,Units/units.pdf,92,unit,"steel S235, 20x20",1,9,9,6,2,0
+units_N11_R4_spindle,Units/units.pdf,93,unit,"steel, 8h6",1,5,2,1,2,5
+units_N11_R4_hexagon,Units/units.pdf,94,unit,hexagon key 2.5 mm,1,4,0,0,0,0
+units_N11_R4_sleeve_1,Units/units.pdf,95,unit,steel tube,1,2,1,0,1,1
+units_N11_R4_sleeve_2,Units/units.pdf,96,unit,"steel, turned",1,2,1,0,1,5
+units_N11_R4_end_washer,Units/units.pdf,97,unit,steel 1.5 mm,1,2,1,0,0,5
+units_N11_R4_home_flag,Units/units.pdf,98,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,0,0,7
+units_N11_R4_angle,Units/units.pdf,99,unit,"steel S235, 8 mm, welded",1,15,11,2,1,0
+units_N19_outerkey_key,Units/units.pdf,100,unit,"steel C45, turned",1,4,2,1,1,7
+units_N19_innerkey_key,Units/units.pdf,101,unit,"steel C45, turned",1,4,2,1,1,7
+units_N19_camkey_key,Units/units.pdf,102,unit,"steel C45, turned 5h6",1,4,1,1,1,4
+units_N19_camkey_bush,Units/units.pdf,103,unit,bronze bush 5x8x12,1,2,1,0,1,1
+units_N19_camkey_washer,Units/units.pdf,104,unit,steel 1.2 mm,1,2,1,0,0,5
 feeds_A-Regrip-cradle_Y4_bar,Units/feeds.pdf,1,unit,"steel, bright flat 30x15",1,31,31,23,0,0
 feeds_S-Service-cassette_Y1_bar_L,Units/feeds.pdf,2,unit,"steel, bright flat 30x20",1,32,32,24,0,0
 feeds_S-Service-cassette_Y1_shoe_L,Units/feeds.pdf,3,unit,"EN AW-6082, flat bar 30x12",1,20,20,4,0,0

@@ -24,7 +24,7 @@ The line itself. Trays travel past these stations.
 | [N12](../design/Machines/N12/README.md) Lifting legs | Raises and lowers a heavy machine evenly on four synchronised screw jacks. | 32 | 0 | E1 |  |
 | [N13](../design/Machines/N13/README.md) Rail setting jig | Lays two halves and a rail against a master and clamps them so that a new machine is straight. | 34 | 1 | E1 | F132, F294 |
 | [N14](../design/Machines/N14/README.md) Panel handler | Lifts frame panels by vacuum, seats them for joining and carries the result away. | 42 | 3 | E1 | F20, F179, F232, F294 |
-| [N15](../design/Machines/N15/README.md) Coolant station | Weighs a coolant pouch, connects it without drips, doses it and takes the waste back. | 39 | 4 | E1 | F140, F232 |
+| [N15](../design/Machines/N15/README.md) Coolant station | Weighs a coolant pouch, connects it without drips, doses it and takes the waste back. | 39 | 4 | E1 | F140, F232, F353 |
 | [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 49 | 8 | E1 | F18, F47, F54, F179, F226, F232, F294, F333 |
 | [N17](../design/Machines/N17/README.md) Tray port | Passes trays through a closed gate between the room and the line. | 28 | 5 | E1 | F294, F333, F338 |
 | [N18](../design/Machines/N18/README.md) Board loader | Takes boards through a small air lock and presents them to printer, placer and oven. | 72 | 7 | E1 | F226, F232 |
@@ -66,7 +66,7 @@ Make and test wiring, coils, motors and power modules.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [E-Conversion](../design/Machines/E-Conversion/README.md) Power module check | Reads a power converter module and checks its core gap, polarity and insulation capacitance. | 38 | 1 | E1 | F232 |
+| [E-Conversion](../design/Machines/E-Conversion/README.md) Power module check | Reads a power converter module and checks its core gap, polarity and insulation capacitance. | 38 | 1 | E1 | F232, F353 |
 | [E-Distribution](../design/Machines/E-Distribution/README.md) Distribution panel check | Measures plug seats on a distribution panel and tests 120 pairs of connections. | 58 | 2 | E1 | F45, F232 |
 | [E-Drive](../design/Machines/E-Drive/README.md) Motor drive check | Plugs a motor drive in, reads its serial number, runs its encoder and checks that it isolates. | 37 | 2 | E1 | F132, F232 |
 | [E-Harness](../design/Machines/E-Harness/README.md) Cable harness check | Pulls a finished lead out of its slot, tests one path at 2 A and proves the grip of both terminals. | 35 | 3 | E1 | F45 |
@@ -84,7 +84,7 @@ Put things together and look after the tools.
 |---|---|---:|---:|---|---|
 | [A-Datum-press](../design/Machines/A-Datum-press/README.md) Datum press | Pushes a hardened insert into a cassette, guided by two side stops, and records the force curve. | 27 | 3 | E1 | F232 |
 | [A-Lead-comb](../design/Machines/A-Lead-comb/README.md) Lead comb | Picks up a wire lead, turns it, lays it into the comb and puts both ends on their pads. | 43 | 3 | E1 |  |
-| [A-Regrip-cradle](../design/Machines/A-Regrip-cradle/README.md) Regrip cradle | Takes a square pallet from its tray, turns it by a quarter and puts it back. | 46 | 6 | E1 | F141 |
+| [A-Regrip-cradle](../design/Machines/A-Regrip-cradle/README.md) Regrip cradle | Takes a square pallet from its tray, turns it by a quarter and puts it back. | 47 | 6 | E1 | F141 |
 | [A-Service-holder](../design/Machines/A-Service-holder/README.md) Service holder | Changes worn gripper fingers: unscrews the old ones, seats new ones and tightens them. | 39 | 4 | E1 | F232 |
 
 ## Logistics

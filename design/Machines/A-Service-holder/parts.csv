@@ -24,8 +24,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 023,padold1,41,MAKE,NBR 70 Shore A,4x18x14,0.0012,none,loose tool or test piece,10.0,0
 024,jaw-1,10,MAKE,EN AW-6082-T6,10x29x10,0.0078,"clear anodise 10 um, mask bores and threads",mechanical,35.0,3
 025,jaw1,32,MAKE,EN AW-6082-T6,10x29x10,0.0078,"clear anodise 10 um, mask bores and threads",mechanical,35.0,3
-026,floating bit-1,16 15,MAKE,"C45 ground, h6",7x7x18,0.0026,"light oil, no paint",mechanical,35.0,0
-027,floating bit1,38 37,MAKE,"C45 ground, h6",7x7x18,0.0026,"light oil, no paint",mechanical,35.0,0
+026,floating bit-1 (drawn in Units/),16 15,UNIT,"C45 ground, h6",7x7x18,0.0026,,mechanical,35.0,0
+027,floating bit1 (drawn in Units/),38 37,UNIT,"C45 ground, h6",7x7x18,0.0026,,mechanical,35.0,0
 028,camera-1,17,BUY,purchased,12x24x16,0.0046,none,camera,10.0,0
 029,camera1,39,BUY,purchased,12x24x16,0.0046,none,camera,10.0,0
 030,nutrunner-1,7 11 12 13 14 33 34 35 36,BUY,purchased,62x27x51,0.1811,none,axis A-Service-holder/R7,35.0,0

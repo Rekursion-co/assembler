@@ -97,6 +97,7 @@ units_E-Drive_R2_tube,drawing,1,1,aluminium,36 x 56,,,,,,,,thicker than 30 mm,to
 units_E-Drive_R2_sleeve_1,drawing,1,1,steel,16 x 6,turned 16 x 6 36f6c8,16.0,"turning tool, drill 8, boring bar 6",Ø12,,3.05,6.5,,
 units_E-Drive_R2_sleeve_2,drawing,1,1,steel,16 x 46,,,,,,,,"a bore of 12 mm, 48 mm deep: the boring bar would chatter",too long or deep for its thickness
 units_E-Drive_R2_spindle,drawing,1,1,steel,15 x 99,,,,,,,,"too thin for its length: it gives way by 12 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
+units_E-Drive_R2_home_flag,drawing,1,1,aluminium,48 x 9.8,,,,,,,,thicker than 30 mm,too thick
 units_E-Winder_R7_end_washer,drawing,1,0,steel,20 x 2.3,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
 units_E-Winder_R7_tube,drawing,1,0,aluminium,36 x 21.8,,,,,,,,thicker than 30 mm,too thick
 units_E-Winder_R7_sleeve_1,drawing,1,0,steel,16 x 6.1,turned 16 x 6.1 7ac92a,16.0,"turning tool, drill 8, boring bar 6",Ø12,,3.06,6.5,,
@@ -116,15 +117,19 @@ units_A-Regrip-cradle_R7_shim_inner,drawing,1,0,steel,32.6 x 0.9,,,,,,,,"flat pa
 units_E-Metrology_R3_tip,drawing,1,0,steel,12.5 x 10.1,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 units_E-Rotary_R3_shoe,drawing,1,0,steel,42 x 8.1,,,,,,,,thicker than 30 mm,too thick
 units_A-Service-holder_R7_jaw-1_spindle,drawing,1,1,steel,8 x 80,,,,,,,,"Ø6 h6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+units_A-Service-holder_R7_jaw-1_home_flag,drawing,1,1,aluminium,28 x 8,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
 units_A-Service-holder_R7_jaw1_spindle,drawing,1,1,steel,8 x 80,,,,,,,,"Ø6 h6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+units_A-Service-holder_R7_jaw1_home_flag,drawing,1,1,aluminium,28 x 8,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
 units_H-Assembly-jig_R7_-25_spacer,drawing,1,1,aluminium,11.9 x 13.1,turned 11.9 x 13.1 d1bbb9,11.9,turning tool,,,0.87,3.0,,
 units_H-Assembly-jig_R7_-25_sleeve,drawing,1,1,steel,9.6 x 13.1,turned 9.6 x 13.1 36903d,12,"turning tool, drill 7.8, reamer 8 H7",,,2.6,5.0,,
 units_H-Assembly-jig_R7_-25_spindle,drawing,1,1,steel,9.6 x 89.3,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 units_H-Assembly-jig_R7_-25_sleeve_2,drawing,1,1,steel,9 x 39.9,turned 9 x 39.9 38434b,9.0,turning tool,,,0.93,3.0,,
+units_H-Assembly-jig_R7_-25_home_flag,drawing,1,1,aluminium,28 x 18.6,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
 units_H-Assembly-jig_R7_25_spacer,drawing,1,1,aluminium,11.9 x 13.1,turned 11.9 x 13.1 d1bbb9,11.9,turning tool,,,0.87,3.0,,
 units_H-Assembly-jig_R7_25_sleeve,drawing,1,1,steel,9.6 x 13.1,turned 9.6 x 13.1 36903d,12,"turning tool, drill 7.8, reamer 8 H7",,,2.6,5.0,,
 units_H-Assembly-jig_R7_25_spindle,drawing,1,1,steel,9.6 x 89.3,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 units_H-Assembly-jig_R7_25_sleeve_2,drawing,1,1,steel,9 x 39.9,turned 9 x 39.9 38434b,9.0,turning tool,,,0.93,3.0,,
+units_H-Assembly-jig_R7_25_home_flag,drawing,1,1,aluminium,28 x 18.6,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
 units_H-Form-press_R4_hub,drawing,1,1,steel,30 x 12.3,,,,,,,,Ø14 open at the side,"holes, slots or flats beside the middle"
 units_H-Mill-drill_R5_sleeve_1,drawing,1,0,steel,13 x 19,,,,,,,,"a bore of 10 mm, 21 mm deep: no boring bar goes into the drilled hole and stays calm",too long or deep for its thickness
 units_H-Mill-drill_R5_sleeve_2,drawing,1,0,steel,13 x 3.5,turned 13 x 3.5 c7c135,14.0,"turning tool, drill 8, boring bar 6",Ø10,,2.6,6.5,,
@@ -152,6 +157,7 @@ units_N11_R4_spindle,drawing,1,1,steel,9.6 x 81.8,,,,,,,,"Ø8 h6 allows 4.5 um e
 units_N11_R4_sleeve_1,drawing,1,1,steel,9.4 x 24,turned 9.4 x 24 1e9f47,9.4,turning tool,,,0.94,3.0,,
 units_N11_R4_sleeve_2,drawing,1,1,steel,11 x 25,turned 11 x 25 4e33a9,12.0,"turning tool, drill 7.8, reamer 8 H7",,,2.96,5.0,,
 units_N11_R4_end_washer,drawing,1,1,steel,12 x 1.6,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_N11_R4_home_flag,drawing,1,1,aluminium,24 x 5.8,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
 units_N19_outerkey_key,drawing,1,1,steel,14 x 40,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
 units_N19_innerkey_key,drawing,1,1,steel,14 x 40,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
 units_N19_camkey_key,drawing,1,1,steel,8 x 43.2,,,,,,,,"Ø5 h6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
@@ -270,8 +276,13 @@ own_N16_Z5_bearing_b0,drawing,1,1,bronze,8 x 5.8,turned 8 x 5.8 3c9056,8.0,turni
 own_N16_Z5_bearing_b1,drawing,1,1,bronze,8 x 5.8,turned 8 x 5.8 3c9056,8.0,turning tool,,,0.89,4.0,,
 own_N16_R7_pivot,drawing,1,1,steel,8 x 20.8,turned 8 x 20.8 f73cfd,8.0,turning tool,,,1.15,3.0,,
 own_N16_R7_pivot_bush,drawing,1,1,bronze,10 x 7.8,turned 10 x 7.8 f8b26a,10.0,turning tool,,,0.88,4.0,,
+N02 021,machine,32,24,steel,16 x 28,,,,,,,,"milled from a block, with flats beside the middle: only its end is turned","holes, slots or flats beside the middle"
 H-Assembly-jig 023,machine,1,1,steel,5.5 x 3,turned 5.5 x 3 12379b,8,turning tool,,,1.39,4.0,,
 H-Assembly-jig 024,machine,1,1,steel,5.5 x 3,turned 5.5 x 3 12379b,8,turning tool,,,1.39,4.0,,
+E-Conversion 004,machine,1,0,steel,6 x 14,,,,,,,,"Ø6 p6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+E-Conversion 005,machine,1,0,steel,6 x 14,,,,,,,,"Ø6 p6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+E-Conversion 006,machine,1,0,steel,6 x 14,,,,,,,,"Ø6 p6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+E-Conversion 007,machine,1,0,steel,6 x 14,,,,,,,,"Ø6 p6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
 N05 012,machine,1,0,steel,6.6 x 24,turned 6.6 x 24 3c0995,8.0,"turning tool, drill 2.4, flat drill 4.4",,,2.74,5.0,,
 N05 015,machine,1,0,steel,6.6 x 24,turned 6.6 x 24 3c0995,8.0,"turning tool, drill 2.4, flat drill 4.4",,,2.74,5.0,,
 H-Datum-fixture 010,machine,1,0,steel,11.98 x 17,turned 11.98 x 17 0f23c8,14.0,"turning tool, drill 3.4, flat drill 6.5",,,2.52,5.0,,
@@ -280,6 +291,7 @@ N05 034,machine,1,0,steel,26 x 10,turned 26 x 10 aba947,28.0,"turning tool, dril
 N05 035,machine,1,0,steel,26 x 10,turned 26 x 10 aba947,28.0,"turning tool, drill 3.4, flat drill 6.5",,,3.79,5.0,,
 N05 036,machine,1,0,steel,26 x 10,turned 26 x 10 aba947,28.0,"turning tool, drill 3.4, flat drill 6.5",,,3.79,5.0,,
 N05 037,machine,1,0,steel,26 x 10,turned 26 x 10 aba947,28.0,"turning tool, drill 3.4, flat drill 6.5",,,3.79,5.0,,
+N05 013,machine,1,0,steel,26 x 50,,,,,,,,"too thin for its length: it gives way by 14 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
 E-Metrology 010,machine,1,0,steel,46 x 6,,,,,,,,thicker than 30 mm,too thick
 E-Rotary 026,machine,1,0,steel,46 x 6,,,,,,,,thicker than 30 mm,too thick
 E-Winder 016,machine,1,0,steel,48 x 6,,,,,,,,thicker than 30 mm,too thick
@@ -294,32 +306,28 @@ N19 017,machine,1,1,steel,4 x 7,turned 4 x 7 469225,4.0,turning tool,,,1.05,4.0,
 N19 019,machine,1,1,steel,4 x 7,turned 4 x 7 469225,4.0,turning tool,,,1.05,4.0,,
 N19 020,machine,1,1,steel,4 x 7,turned 4 x 7 469225,4.0,turning tool,,,1.05,4.0,,
 N19 021,machine,1,1,steel,4 x 7,turned 4 x 7 469225,4.0,turning tool,,,1.05,4.0,,
-A-Lead-comb 013,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-A-Lead-comb 014,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-A-Lead-comb 015,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-A-Lead-comb 016,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Harness 010,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Harness 011,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Harness 012,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Harness 013,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Harness 014,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Harness 015,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Harness 016,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Harness 017,machine,1,1,steel,4 x 10,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-H-Finger-jig 024,machine,1,1,steel,4 x 11,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-H-Finger-jig 025,machine,1,1,steel,4 x 11,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-C-Board-production 016,machine,1,1,steel,4 x 13.6,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-C-Board-production 017,machine,1,1,steel,4 x 13.6,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
+A-Lead-comb 013,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+A-Lead-comb 014,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+A-Lead-comb 015,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+A-Lead-comb 016,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 010,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 011,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 012,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 013,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 014,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 015,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 016,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 017,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+H-Finger-jig 024,machine,1,1,steel,4 x 11,turned 4 x 11 64310c,4.0,turning tool,,,1.05,4.0,,
+H-Finger-jig 025,machine,1,1,steel,4 x 11,turned 4 x 11 64310c,4.0,turning tool,,,1.05,4.0,,
+C-Board-production 016,machine,1,1,steel,4 x 13.6,,,,,,,,"Ø2.4 f7 allows 5.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+C-Board-production 017,machine,1,1,steel,4 x 13.6,,,,,,,,"Ø2.4 f7 allows 5.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
 A-Service-holder 001,machine,1,1,steel,5 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
 A-Service-holder 003,machine,1,1,steel,5 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
 A-Service-holder 005,machine,1,1,steel,5 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
 A-Service-holder 007,machine,1,1,steel,5 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
 H-Mill-drill 023,machine,1,0,steel,5 x 50,turned 5 x 50 19f5f2,5.0,turning tool,,,1.08,3.0,,
 H-Finishing 007,machine,1,0,steel,6 x 12,turned 6 x 12 1658c1,6.0,turning tool,,,1.1,3.0,,
-E-Conversion 004,machine,1,0,steel,6 x 14,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Conversion 005,machine,1,0,steel,6 x 14,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Conversion 006,machine,1,0,steel,6 x 14,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Conversion 007,machine,1,0,steel,6 x 14,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
 C-Passive-scanner 025,machine,1,1,steel,6 x 32,turned 6 x 32 3936fa,6.0,turning tool,,,1.1,3.0,,
 C-Passive-scanner 026,machine,1,1,steel,6 x 32,turned 6 x 32 3936fa,6.0,turning tool,,,1.1,3.0,,
 C-Passive-scanner 027,machine,1,1,steel,6 x 32,turned 6 x 32 3936fa,6.0,turning tool,,,1.1,3.0,,
@@ -330,9 +338,9 @@ C-Dry-pattern-bench 002,machine,1,0,steel,12 x 20,turned 12 x 20 ebe96f,12.0,"tu
 C-Dry-pattern-bench 003,machine,1,0,steel,12 x 20,turned 12 x 20 ebe96f,12.0,"turning tool, drill 3.4, flat drill 6.5",,,1.96,4.0,,
 C-Dry-pattern-bench 022,machine,1,0,steel,12 x 20,turned 12 x 20 ebe96f,12.0,"turning tool, drill 3.4, flat drill 6.5",,,1.96,4.0,,
 C-Dry-pattern-bench 023,machine,1,0,steel,12 x 20,turned 12 x 20 ebe96f,12.0,"turning tool, drill 3.4, flat drill 6.5",,,1.96,4.0,,
-C-Dry-pattern-bench 004,machine,1,0,steel,12 x 25,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-C-Dry-pattern-bench 017,machine,1,0,steel,12 x 25,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-C-Dry-pattern-bench 018,machine,1,0,steel,12 x 25,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
+C-Dry-pattern-bench 004,machine,1,0,steel,12 x 25,turned 12 x 25 59f63a,12.0,turning tool,,,1.25,3.0,,
+C-Dry-pattern-bench 017,machine,1,0,steel,12 x 25,turned 12 x 25 59f63a,12.0,turning tool,,,1.25,3.0,,
+C-Dry-pattern-bench 018,machine,1,0,steel,12 x 25,turned 12 x 25 59f63a,12.0,turning tool,,,1.25,3.0,,
 N13 024,machine,1,1,steel,12 x 38,turned 12 x 38 e1d132,12.0,"turning tool, drill 3.4, flat drill 6.5",,,2.08,4.0,,
 N13 025,machine,1,1,steel,12 x 38,turned 12 x 38 e1d132,12.0,"turning tool, drill 3.4, flat drill 6.5",,,2.08,4.0,,
 N02 022,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, drill 3.4, countersink of 90 degrees",,,1.93,5.0,,
@@ -340,11 +348,15 @@ N02 023,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, dril
 N02 024,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, drill 3.4, countersink of 90 degrees",,,1.93,5.0,,
 N05 022,machine,1,0,steel,14 x 16,turned 14 x 16 19f758,14.0,"turning tool, drill 1.6, drill 2.5",,"1 x M2, 1 x M3",2.03,6.0,,
 N05 029,machine,1,0,steel,14 x 16,turned 14 x 16 19f758,14.0,"turning tool, drill 1.6, drill 2.5",,"1 x M2, 1 x M3",2.03,6.0,,
-A-Datum-press 018,machine,1,1,steel,14 x 23.5,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
+A-Datum-press 018,machine,1,1,steel,14 x 19.8,turned 14 x 19.8 3a8e51,14.0,turning tool,,1 x M5,1.87,4.0,,
+N05 010,machine,1,0,steel,14 x 40,,,,,,,,"too thin for its length: it gives way by 13 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
+N05 011,machine,1,0,steel,14 x 40,turned 14 x 40 0d76d4,14,"turning tool, drill 2.5",,1 x M3,5.5,4.5,,
+N05 014,machine,1,0,steel,14 x 40,turned 14 x 40 0d76d4,14,"turning tool, drill 2.5",,1 x M3,5.5,4.5,,
 N12 001,machine,1,1,steel,14 x 56,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
 N12 003,machine,1,1,steel,14 x 56,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
 N01 056,machine,1,1,steel,15 x 274,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
 N01 064,machine,1,1,steel,15 x 274,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
+N02 020,machine,32,24,steel,16 x 28,turned 16 x 28 53efcf,16,turning tool,Ø9.6,,4.0,4.5,,
 A-Datum-press 017,machine,1,1,steel,18 x 16,turned 18 x 16 7f853a,18.0,turning tool,,,1.62,3.0,,
 N13 012,machine,1,1,steel,20 x 8,turned 20 x 8 bcb4e6,20.0,"turning tool, drill 4.5, flat drill 8",,,2.33,5.0,,
 N13 013,machine,1,1,steel,20 x 8,turned 20 x 8 bcb4e6,20.0,"turning tool, drill 4.5, flat drill 8",,,2.33,5.0,,
@@ -361,19 +373,19 @@ S-Reference-witness 019,machine,1,1,steel,40 x 50.68,,,,,,,,thicker than 30 mm,t
 A-Lead-comb 010,machine,1,1,copper,2 x 240,,,,,,,,"thinner than the smallest collet, 3 mm",too short or thin to hold
 E-Harness 009,machine,1,1,copper,2 x 240,,,,,,,,"thinner than the smallest collet, 3 mm",too short or thin to hold
 N07 017,machine,1,1,copper,2 x 240,,,,,,,,"thinner than the smallest collet, 3 mm",too short or thin to hold
-H-Polymer 012,machine,1,1,copper,5 x 13.35,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
+H-Polymer 012,machine,1,1,copper,5 x 13.35,turned 5 x 13.35 ae1a48,5.0,turning tool,,1 x M2.5,1.08,4.0,,
 E-Winder 029,machine,1,0,copper,100 x 80,,,,,,,,thicker than 30 mm,too thick
 C-Dry-pattern-bench 027,machine,1,0,aluminium,60 x 160,,,,,,,,thicker than 30 mm,too thick
 E-Metrology 004,machine,1,0,aluminium,90 x 6,,,,,,,,thicker than 30 mm,too thick
 E-Rotary 004,machine,1,0,aluminium,90 x 6,,,,,,,,thicker than 30 mm,too thick
 E-Rotary 014,machine,1,0,laminate,108 x 2,,,,,,,,thicker than 30 mm,too thick
 E-Rotary 016,machine,1,0,laminate,108 x 2,,,,,,,,thicker than 30 mm,too thick
-E-Conversion 013,machine,1,0,rubber,5 x 15.75,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-E-Conversion 014,machine,1,0,rubber,5 x 15.75,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-N15 007,machine,1,0,rubber,10 x 86.5,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-N15 008,machine,1,0,rubber,10 x 86.5,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-N15 005,machine,1,0,rubber,10 x 167,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
-N15 006,machine,1,0,rubber,10 x 167,,,,,,,,holes whose place on the part is not known,"holes, slots or flats beside the middle"
+E-Conversion 013,machine,1,0,rubber,5 x 15.75,,,,,,,,rubber is not turned in the cell,rubber or laminate
+E-Conversion 014,machine,1,0,rubber,5 x 15.75,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N15 007,machine,1,0,rubber,10 x 86.5,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N15 008,machine,1,0,rubber,10 x 86.5,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N15 005,machine,1,0,rubber,10 x 167,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N15 006,machine,1,0,rubber,10 x 167,,,,,,,,rubber is not turned in the cell,rubber or laminate
 N12 013,machine,1,1,rubber,12 x 43,,,,,,,,rubber is not turned in the cell,rubber or laminate
 L-Issue-rack 009,machine,1,1,rubber,34 x 19,,,,,,,,thicker than 30 mm,too thick
 C-Dry-pattern-bench 009,machine,1,0,rubber,40 x 160,,,,,,,,thicker than 30 mm,too thick
