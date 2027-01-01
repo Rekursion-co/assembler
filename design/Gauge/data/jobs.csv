@@ -623,7 +623,7 @@ A-Datum-press_013,S7642379s,+x +y +z,A-Datum-press,1,1,40x24x24,partly,"69 mm of
 A-Datum-press_015,Sb70a639s,+x +y +z,A-Datum-press,1,1,40x24x24,partly,"69 mm of edges in corners, slots and beside steps",483,69,0,0,,471,121.6,17.4
 A-Datum-press_016,,,A-Datum-press,1,1,30x30x12,no,"POM-C natural: brush, feed and filter are for aluminium and steel",,,0,0,,,78.9,
 A-Datum-press_017,,,A-Datum-press,1,1,18x18x16,no,it has a sloped or round outline in that direction,,,0,0,,,103.1,
-A-Datum-press_018,,,A-Datum-press,1,1,14x14x23.5,no,it has a sloped or round outline in that direction,,,0,0,,,90.9,
+A-Datum-press_018,,,A-Datum-press,1,1,14x14x19.8,no,it has a sloped or round outline in that direction,,,0,0,,,90.9,
 A-Datum-press_021,S5369e6es,+z +x +y,A-Datum-press,1,1,36x36x30,partly,"41 mm of rims of holes in its sides, 43 mm of edges in corners, slots and beside steps",631,83,0,0,,456,118.3,15.6
 A-Datum-press_022,,,A-Datum-press,1,1,36x36x236,no,it has a sloped or round outline in that direction,,,0,0,,,76.9,
 A-Datum-press_023,,,A-Datum-press,1,1,36x36x236,no,it has a sloped or round outline in that direction,,,0,0,,,76.9,
@@ -1206,7 +1206,7 @@ H-Polymer_Z5_Z_screw_module_motor_plate,S57406eea,+x +y +z,H-Polymer,1,1,40x76x8
 H-Polymer_Z5_Z_screw_module_nut,S781f202a,+x +y +z,H-Polymer,1,1,31x31x16,yes,,458,0,0,0,,387,90.0,0
 H-Polymer_Z5_Z_screw_module_rail,Seac041da,-x +z +y,H-Polymer,1,1,20x8x109,yes,,650,0,1,0,I0307,490,90.0,0
 H100,,,H-Polymer,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H101,,,H-Polymer,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H102,,,H-Polymer,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J183,Sfcb0c51a,+x +y +z,H-Polymer,1,1,146x136x50,partly,"1102 mm of edges in corners, slots and beside steps, 225 mm of upright corners, no flat ends for the pads, so only one side",2137,1326,0,0,,426,90.0,55.9
 J184,Sca27c8fa,+x +y +z,H-Polymer,1,1,58x32x24,partly,"131 mm of edges in corners, slots and beside steps",721,131,0,0,,483,90.0,16.3
 J185,S8993ff2a,+x +y +z,H-Polymer,1,1,68x51x44,partly,"16 mm of rims of holes in its sides, 178 mm of edges in corners, slots and beside steps, 72 mm of upright corners",1046,266,0,0,,585,90.0,22.9
@@ -1291,8 +1291,8 @@ H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,,,H-Stock-saw,1,1,28x28x16,no,it ha
 H-Stock-saw_Z5_Z_screw_column_belt_cover,,,H-Stock-saw,1,1,57x122x24,no,"PETG: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 H-Stock-saw_Z5_Z_screw_column_motor_plate,S3b297fea,+x +y +z,H-Stock-saw,1,1,57x122x8,partly,"79 mm of edges in corners, slots and beside steps, 16 mm of upright corners",1685,95,1,0,I0078,632,90.0,5.1
 H-Stock-saw_Z5_Z_screw_column_pulley_shaft,,,H-Stock-saw,1,1,8x8x51,no,it has a sloped or round outline in that direction,,,1,1,,,90.0,
-H102,,,H-Stock-saw,1,1,"sawn to size, 0/+0.5, finished size 20x22x50, more to hold it, faced off last",no,no drawing with a shape,,,0,0,,,90.0,
-H103,,,H-Stock-saw,1,1,50x20x22,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
+H103,Se4db327a,-x +z +y,H-Stock-saw,1,1,50x20x22,yes,,388,1,0,0,,367,90.0,0
+H105,,,H-Stock-saw,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 I1-I4,,,H-Stock-saw,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 I1-tray-I4,,,H-Stock-saw,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J210,S7a3da50a,+y +z +x,H-Stock-saw,1,1,34x45x56,partly,"10 mm of rims of holes in its sides, 437 mm of edges in corners, slots and beside steps, 136 mm of upright corners, no flat ends for the pads, so only one side",892,583,0,0,,290,90.0,58.9
@@ -1315,9 +1315,8 @@ units_H-Stock-saw_R6_housing,,,H-Stock-saw,1,1,92.0x66.0x62.0,no,"too wide or to
 units_H-Stock-saw_R6_plate,Sf9ae415s,-z +y +x,H-Stock-saw,1,1,8.0x127.0x62.0,partly,"26 mm of rims of holes in its sides, 8 mm of upright corners",1259,35,0,0,,568,90.0,2.5
 units_H-Stock-saw_R6_sleeve,,,H-Stock-saw,1,1,22.0x21.0x21.0,no,it has a sloped or round outline in that direction,,,1,1,,,90.0,
 units_H-Stock-saw_R6_sleeve_2,,,H-Stock-saw,1,1,5.2x20.0x20.0,no,no two flat sides for the jaws,,,2,2,,,90.0,
-H106,,,L-Dispatch-station,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H108,,,L-Dispatch-station,1,1,"sawn to size, 0/+0.5, finished size 44x90x134",no,no drawing with a shape,,,0,0,,,90.0,
-H109,,,L-Dispatch-station,1,1,90x134x44,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
+H109,S5599e09a,-y +x +z,L-Dispatch-station,1,1,90x134x44,partly,"129 mm of edges in corners, slots and beside steps, 17 mm of upright corners",1498,147,0,0,,629,90.0,8.8
+H110,,,L-Dispatch-station,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 I1-I5,,,L-Dispatch-station,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 I1-tray-I5,,,L-Dispatch-station,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J228,Sc7a06eea,-y +x +z,L-Dispatch-station,1,1,83x68x20,partly,"91 mm of edges in corners, slots and beside steps, 97 mm of upright corners",961,187,0,0,,446,90.0,17.6
@@ -1343,8 +1342,8 @@ L-Dispatch-station_023,Scdce744a,+y +z +x,L-Dispatch-station,1,1,48x48x116,partl
 L-Dispatch-station_024,Scdce744a,+y +z +x,L-Dispatch-station,1,1,48x48x116,partly,107 mm of rims of holes in its sides,955,107,0,0,,371,125.5,14.0
 L-Dispatch-station_025,Scdce744a,+y +z +x,L-Dispatch-station,1,1,48x48x116,partly,107 mm of rims of holes in its sides,955,107,0,0,,371,125.5,14.0
 L-Dispatch-station_026,Scdce744a,+y +z +x,L-Dispatch-station,1,1,48x48x116,partly,107 mm of rims of holes in its sides,955,107,0,0,,371,125.5,14.0
-H110,,,L-Issue-rack,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H111,,,L-Issue-rack,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
+H111,,,L-Issue-rack,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H112,S2a8900aa,-y +x +z,L-Issue-rack,1,1,360x120x20,partly,"214 mm of edges in corners, slots and beside steps, 40 mm of upright corners",2901,254,0,0,,895,90.0,7.9
 J232,,,L-Issue-rack,1,1,68x118x113,no,a sloped face,,,0,0,,,90.0,
 J233,Sb714f2ea,-y +x +z,L-Issue-rack,1,1,370x60x7,yes,,1954,0,0,0,,523,90.0,0
 J235,S6b522f8a,-y +x +z,L-Issue-rack,1,1,68x38x60,partly,"40 mm of rims of holes in its sides, 261 mm of edges in corners, slots and beside steps, 31 mm of upright corners",1063,332,0,0,,535,90.0,28.1
@@ -1376,8 +1375,8 @@ L-Issue-rack_Z3_braked_Z_track_fixed_block,Sc8ef324a,+x +y +z,L-Issue-rack,1,1,3
 L-Issue-rack_Z3_braked_Z_track_motor_plate,Sa30fc6aa,-y +x +z,L-Issue-rack,1,1,76x40x8,partly,"65 mm of edges in corners, slots and beside steps, 16 mm of upright corners",1140,81,0,0,,492,90.0,6.4
 L-Issue-rack_Z3_braked_Z_track_nut,S781f202a,+x +y +z,L-Issue-rack,1,1,31x31x16,yes,,458,0,0,0,,387,90.0,0
 L-Issue-rack_Z3_braked_Z_track_rail,S4078d74a,-x +z +y,L-Issue-rack,1,1,20x8x97,yes,,539,0,1,0,I0311,460,90.0,0
-H112,,,L-Lot-gate,1,1,360x120x20,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
-H113,,,L-Lot-gate,1,1,"sawn to size, 0/+0.5, finished size 64x65x140",no,no drawing with a shape,,,0,0,,,90.0,
+H113,,,L-Lot-gate,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H114,,,L-Lot-gate,1,1,64x140x65,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 J246,S78ef2f2a,-y +x +z,L-Lot-gate,1,1,115x109x28,partly,"618 mm of edges in corners, slots and beside steps, 116 mm of upright corners, no flat ends for the pads, so only one side",1308,734,0,0,,376,90.0,50.5
 J247,,,L-Lot-gate,1,1,79x69x93,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 J248,S62d5d31a,+x +y +z,L-Lot-gate,1,1,60x84x24,partly,"16 mm of rims of holes in its sides, 70 mm of edges in corners, slots and beside steps, 4 mm of upright corners",900,90,0,0,,469,90.0,9.0
@@ -1394,7 +1393,6 @@ L-Lot-gate_019,Sc07388aa,+x +y +z,L-Lot-gate,1,1,12x18x22,yes,,218,0,0,0,,348,11
 L-Lot-gate_020,Sc07388aa,+x +y +z,L-Lot-gate,1,1,12x18x22,yes,,218,0,0,0,,348,115.0,0
 L-Lot-gate_021,Sc07388aa,+x +y +z,L-Lot-gate,1,1,12x18x22,yes,,218,0,0,0,,348,115.0,0
 G1-G5,,,N01,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H120,,,N01,1,1,104x104x100,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 J255,S55b9667a,-y +x +z,N01,1,1,36x40x38,partly,"43 mm of rims of holes in its sides, 420 mm of edges in corners, slots and beside steps, 120 mm of upright corners, no flat ends for the pads, so only one side",905,583,0,0,,297,90.0,58.0
 J256,S92a0589a,+z +x +y,N01,1,1,48x38x32,partly,"100 mm of rims of holes in its sides, 117 mm of edges in corners, slots and beside steps, 48 mm of upright corners",794,265,0,0,,512,90.0,30.1
 J258,Seff588da,+z +x +y,N01,1,1,66x40x39,partly,"113 mm of rims of holes in its sides, 181 mm of edges in corners, slots and beside steps, 82 mm of upright corners",1015,376,0,0,,530,90.0,33.3
@@ -1523,13 +1521,13 @@ feeds_N01_stub_shaft_stub_shaft,,,N01,1,1,32.0x32.0x99.0,no,a sloped face,,,2,2,
 G1-G1,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 G1-G2,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 G1-G3,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
-H124,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H127,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H128,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H129,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H130,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H131,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H132,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
+H133,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 N02_001,,,N02,24,32,490x230x8,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,244.4,
 N02_002,Se7eb3efa,+x +y +z,N02,24,32,32x44x12,yes,,429,0,0,0,,414,87.3,0
 N02_003,S4437ce5a,-y +x +z,N02,24,32,24x14x12,yes,,241,0,0,0,,386,73.1,0
@@ -1550,8 +1548,8 @@ N02_024,,,N02,24,32,14x14x3,no,shorter than 16 mm,,,0,0,,,61.2,
 N02_027,S93e8b63s,-x +z +y,N02,24,32,16x6x73,partly,"9 mm of edges in corners, slots and beside steps",420,9,0,0,,415,75.9,1.6
 N02_028,,,N02,24,32,16x7x6,no,slimmer than 8 mm,,,0,0,,,71.9,
 N02_029,,,N02,24,32,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,272.2,
-H133,,,N03,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
-H134,,,N03,1,1,28x36x8,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
+H134,Sae9f6bea,-z +y +x,N03,1,1,28x36x8,partly,"42 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",380,43,0,0,,363,90.0,10.3
+H135,,,N03,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J279,Sb1ff0e0a,-y +x +z,N03,1,1,99x68x28,partly,"146 mm of edges in corners, slots and beside steps, 140 mm of upright corners",1251,286,0,0,,579,90.0,20.6
 J280,S513df00a,-z +y +x,N03,1,1,60x80x38,partly,"53 mm of rims of holes in its sides, 231 mm of edges in corners, slots and beside steps, 38 mm of upright corners",1060,321,0,0,,533,90.0,27.3
 J281,S5790009a,-y +x +z,N03,1,1,60x68x38,partly,"135 mm of rims of holes in its sides, 63 mm of edges in corners, slots and beside steps, 60 mm of upright corners",982,258,0,0,,502,90.0,23.6
@@ -1587,10 +1585,10 @@ N03_Z2_brakedZ_rack,,,N03,1,1,12x10x90,no,"module 1 rack, C45: brush, feed and f
 N03_Z2_brakedZ_second_stage_belt_clamp,,,N03,1,1,8x14x20,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 N03_Z2_brakedZ_second_stage_belt_clamp_2,,,N03,1,1,8x14x20,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 N03_Z2_brakedZ_second_stage_rail,S1c96808a,+y +z +x,N03,1,1,20x8x103,partly,"40 mm of rims of holes in its sides, 21 mm of edges in corners, slots and beside steps",647,60,1,0,I0316,464,90.0,8.4
-H135,,,N04,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H136,,,N04,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H137,,,N04,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H138,,,N04,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H139,,,N04,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J291,S361cbc7a,-y +x +z,N04,1,1,128x62x32,partly,"272 mm of edges in corners, slots and beside steps, 90 mm of upright corners",1481,362,0,0,,655,90.0,22.0
 J292,Sf766068a,+x +y +z,N04,1,1,47x66x26,partly,"84 mm of rims of holes in its sides, 313 mm of edges in corners, slots and beside steps, 53 mm of upright corners, no flat ends for the pads, so only one side",812,450,0,0,,289,90.0,49.8
 J293,Sba0728fa,+y +z +x,N04,1,1,28x42x26,partly,"163 mm of rims of holes in its sides, 82 mm of edges in corners, slots and beside steps, 28 mm of upright corners",834,273,0,0,,464,90.0,29.5
@@ -1639,8 +1637,8 @@ N04_Z7_probe_slide_coupling_housing,,,N04,1,1,42x42x40,no,a cone that is no coun
 N04_Z7_probe_slide_fixed_block,S8ba53f1a,+x +y +z,N04,1,1,28x28x20,partly,"21 mm of rims of holes in its sides, 38 mm of edges in corners, slots and beside steps",485,59,2,0,I0094 I0771,446,90.0,10.9
 N04_Z7_probe_slide_nut,S44cee1ca,+x +y +z,N04,1,1,28x28x16,yes,,421,0,0,0,,385,90.0,0
 N04_Z7_probe_slide_rail,S3c15c37a,+y +z +x,N04,1,1,8x20x62,partly,16 mm of rims of holes in its sides,399,16,1,0,I0318,441,90.0,3.6
-H146,,,N07,1,1,80x115x10,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 H147,,,N07,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H148,,,N07,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J328,Sa95e278a,+x +y +z,N07,1,1,20x80x12,partly,16 mm of rims of holes in its sides,466,16,0,0,,356,90.0,3.0
 J329,S8b84816a,-y +x +z,N07,1,1,34x28x38,partly,"82 mm of rims of holes in its sides, 106 mm of edges in corners, slots and beside steps, 20 mm of upright corners",634,207,0,0,,422,90.0,29.4
 J330,S7fd6877a,+z +x +y,N07,1,1,42x48x60,partly,"107 mm of rims of holes in its sides, 64 mm of edges in corners, slots and beside steps, 128 mm of upright corners",867,299,0,0,,427,90.0,31.0
@@ -1749,9 +1747,9 @@ own_N07_Y3_rod_1105,,,N07,1,1,5.0x36.0x5.0,no,slimmer than 8 mm,,,1,1,,,90.0,
 own_N07_Y3_rod_945,,,N07,1,1,5.0x36.0x5.0,no,slimmer than 8 mm,,,1,1,,,90.0,
 own_N07_Y3_saddle,,,N07,1,1,24.0x21.0x24.2,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 units_N07_R11_mandrel_hub,,,N07,1,1,70.0x114.0x70.0,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,1,1,,,90.0,
-H148,,,N08,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H149,,,N08,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H150,,,N08,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H151,,,N08,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J336,S48718dba,-y +x +z,N08,1,1,67x60x38,partly,"135 mm of rims of holes in its sides, 96 mm of edges in corners, slots and beside steps, 88 mm of upright corners",1092,319,0,0,,549,90.0,26.3
 J337,S3698495a,+y +z +x,N08,1,1,30x68x78,partly,"296 mm of edges in corners, slots and beside steps, 124 mm of upright corners",1384,420,0,0,,578,90.0,27.3
 J338,,,N08,1,1,77x567x89,no,longer than 492 mm,,,0,0,,,90.0,
@@ -1826,8 +1824,7 @@ feeds_N08_F6_spool_7,,,N08,1,1,19.0x26.0x26.0,no,"PETG, printed: brush, feed and
 units_N08_R5_bracket,Sa53a36as,-z +y +x,N08,1,1,21.0x24.0x40.5,partly,"179 mm of rims of holes in its sides, 355 mm of edges in corners, slots and beside steps",749,534,0,0,,404,90.0,64.2
 units_N08_R5_elbow,,,N08,1,1,19.0x10.0x5.8,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 G1-G6,,,N09,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H151,,,N09,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
-H152,,,N09,1,1,60x60x64,no,"ASA, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
+H152,Se00b76ca,-x +z +y,N09,1,1,60x60x64,partly,"2 mm of edges in corners, slots and beside steps, 120 mm of upright corners",958,122,0,0,,444,90.0,11.5
 H153,,,N09,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H154,,,N09,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J346,S2e04613a,-y +x +z,N09,1,1,30x64x42,partly,"232 mm of edges in corners, slots and beside steps, 102 mm of upright corners",963,334,0,0,,501,90.0,31.2
@@ -1907,6 +1904,7 @@ feeds_N09_gate_packer_R,,,N09,1,1,17.0x1.0x245.0,no,thinner than 3 mm,,,0,0,,,90
 G1-G7,,,N10,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H157,,,N10,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H158,,,N10,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H159,,,N10,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J366,S123a2f5a,+x +y +z,N10,1,1,51x34x7,partly,"26 mm of edges in corners, slots and beside steps, 20 mm of upright corners",529,46,0,0,,462,90.0,7.9
 J367,Sac42dfea,+y +z +x,N10,1,1,60x137x70,partly,"94 mm of rims of holes in its sides, 823 mm of edges in corners, slots and beside steps, 308 mm of upright corners, no flat ends for the pads, so only one side",1764,1225,0,0,,347,90.0,62.5
 J368,Sf4dc42fa,+x +y +z,N10,1,1,22x64x7,partly,"22 mm of edges in corners, slots and beside steps, 8 mm of upright corners",503,30,0,0,,413,90.0,5.4
@@ -1967,7 +1965,6 @@ N10_Z6_guided_lift1_pulley_shaft,,,N10,1,1,8x8x51,no,it has a sloped or round ou
 N10_Z7_braked_shoe_cylinder_housing,,,N10,1,1,44.0x120.0x130.0,no,it has a sloped or round outline in that direction,,,1,1,,,90.0,
 N10_Z7_braked_shoe_cylinder_slider_ram,Sab16077s,-y +x +z,N10,1,1,28.2x60.6x10.5,partly,"76 mm of edges in corners, slots and beside steps, 21 mm of upright corners",622,97,0,0,,501,90.0,14.0
 N10_Z7_braked_shoe_cylinder_strap,,,N10,1,1,2.0x49.0x12.0,no,thinner than 3 mm,,,0,0,,,90.0,
-H159,,,N11,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H160,,,N11,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 I1-I10,,,N11,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 I1-I6,,,N11,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
@@ -2028,7 +2025,8 @@ units_N11_R4_nose,Se24806as,+x +y +z,N11,1,1,20.0x20.0x44.8,partly,"22 mm of rim
 units_N11_R4_sleeve_1,,,N11,1,1,9.4x9.4x24.0,no,it has a sloped or round outline in that direction,,,1,1,,,90.0,
 units_N11_R4_sleeve_2,,,N11,1,1,11.0x11.0x25.0,no,it has a sloped or round outline in that direction,,,1,1,,,90.0,
 units_N11_R4_spindle,,,N11,1,1,9.6x9.6x81.8,no,it has a sloped or round outline in that direction,,,2,2,,,90.0,
-H163,,,N12,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H162,,,N12,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H164,,,N12,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 N12_001,,,N12,1,1,56x14x14,no,it has a sloped or round outline in that direction,,,0,0,,,104.4,
 N12_002,S31bcda3a,+x +y +z,N12,1,1,36x55x40,partly,"21 mm of rims of holes in its sides, 50 mm of edges in corners, slots and beside steps",714,70,0,0,,422,118.7,11.7
 N12_003,,,N12,1,1,56x14x14,no,it has a sloped or round outline in that direction,,,0,0,,,104.4,
@@ -2055,7 +2053,6 @@ feeds_N12_jacks_tube_L,Sb073373a,-z +y +x,N12,1,1,50.0x50.0x85.0,partly,235 mm o
 feeds_N12_jacks_tube_R,Sb073373a,-z +y +x,N12,1,1,50.0x50.0x85.0,partly,235 mm of rims of holes in its sides,975,235,0,0,,423,90.0,21.7
 G1-G8,,,N13,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 G1-G9,,,N13,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H165,,,N13,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 Jigs_J19,,,N13,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
 N13_001,,,N13,1,1,920x620x10,no,longer than 492 mm,,,0,0,,,418.9,
 N13_002,S5b22a2ea,-y +x +z,N13,1,1,280x140x6,partly,"1009 mm of edges in corners, slots and beside steps",1899,1009,0,0,,572,155.7,82.8
@@ -2096,7 +2093,8 @@ feeds_N13_toggle_1_cover,S0d304e6s,+x +y +z,N13,1,1,30.0x31.0x5.0,yes,,349,0,0,0
 feeds_N13_toggle_1_pin,,,N13,1,1,30.0x6.0x6.0,no,slimmer than 8 mm,,,0,0,,,90.0,
 feeds_N13_toggle_1_ram,Se409839s,+x +y +z,N13,1,1,14.0x92.0x14.0,partly,"16 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",554,18,0,0,,432,90.0,2.9
 feeds_N13_toggle_1_stop_pin,,,N13,1,1,3.0x3.0x12.1,no,shorter than 16 mm,,,0,0,,,90.0,
-H168,,,N14,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
+H168,,,N14,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H169,S10b8f69a,+z +x +y,N14,1,1,40x28x10,partly,"21 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",384,23,0,0,,364,90.0,5.3
 J386,,,N14,1,1,382x64x43,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 J387,,,N14,1,1,124x98x111,no,it is not one piece,,,0,0,,,90.0,
 J388,S2f9632ea,-y +x +z,N14,1,1,72x60x24,partly,"97 mm of edges in corners, slots and beside steps, 4 mm of upright corners",868,101,0,0,,482,90.0,10.5
@@ -2155,8 +2153,8 @@ N14_Y2_408_linear_motor_rail,,,N14,1,1,20x597x8,no,longer than 492 mm,,,1,1,,,90
 N14_Y2_408_linear_motor_reducing_bush_12,,,N14,1,1,10x10x12,no,shorter than 16 mm,,,0,0,,,90.0,
 N14_Z3_brake_drive_rack,,,N14,1,1,10x12x258,no,"module 1 rack, C45: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 N14_Z3_brake_drive_rail,Sb7fa842a,+y +z +x,N14,1,1,8x20x271,partly,42 mm of rims of holes in its sides,1401,42,1,0,I0332,617,90.0,2.7
-H173,,,N16,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H174,,,N16,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H175,,,N16,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J414,,,N16,1,1,29x20x1,no,thinner than 3 mm,,,0,0,,,90.0,
 J415,Sfc23cb6a,+z +x +y,N16,1,1,48x34x30,partly,"113 mm of rims of holes in its sides, 106 mm of edges in corners, slots and beside steps, 13 mm of upright corners",738,232,0,0,,524,90.0,28.3
 J416,,,N16,1,1,351x20x1,no,thinner than 3 mm,,,0,0,,,90.0,
@@ -2283,9 +2281,9 @@ own_N16_Z5_post_-6,,,N16,1,1,8.0x8.0x39.0,no,it has a sloped or round outline in
 own_N16_Z5_post_32,,,N16,1,1,8.0x8.0x39.0,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
 own_N16_Z5_shaft_a,,,N16,1,1,6.0x103.0x6.0,no,slimmer than 8 mm,,,1,1,,,90.0,
 own_N16_Z5_shaft_b,,,N16,1,1,6.0x103.0x6.0,no,slimmer than 8 mm,,,1,1,,,90.0,
-H175,,,N17,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H176,,,N17,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H177,,,N17,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H180,,,N17,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 N17_001,,,N17,1,1,850x250x5,no,longer than 492 mm,,,0,0,,,356.5,
 N17_009,,,N17,1,1,240x200x160,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 N17_014,Se9e40e8a,-y +x +z,N17,1,1,200x156x8,partly,"56 mm of edges in corners, slots and beside steps",1711,56,0,0,,578,139.5,4.6
@@ -2377,11 +2375,11 @@ own_N17_Z4_pin_R,,,N17,1,1,8.0x8.0x44.0,no,it has a sloped or round outline in t
 own_N17_Z4_saddle_L,,,N17,1,1,28.0x18.2x29.5,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 own_N17_Z4_saddle_R,,,N17,1,1,28.0x18.2x29.5,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
 own_N17_Z4_spacer,Sff78650a,+x +y +z,N17,1,1,36.0x90.0x13.0,partly,71 mm of rims of holes in its sides,684,71,0,0,,410,90.0,9.3
-H178,,,N18,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H179,,,N18,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H180,,,N18,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H181,,,N18,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H182,,,N18,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H183,,,N18,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H184,,,N18,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H185,,,N18,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J442,S9ebcf0aa,-x +z +y,N18,1,1,129x23x133,partly,"918 mm of edges in corners, slots and beside steps, 86 mm of upright corners, no flat ends for the pads, so only one side",1768,1004,0,0,,398,90.0,51.1
 J443,Sd2a1b14a,-x +z +y,N18,1,1,60x38x68,partly,"135 mm of rims of holes in its sides, 72 mm of edges in corners, slots and beside steps, 80 mm of upright corners",1010,287,0,0,,498,90.0,25.6
 J444,,,N18,1,1,84x38x108,no,it has a sloped or round outline in that direction,,,0,0,,,90.0,
@@ -2548,7 +2546,7 @@ feeds_N18_X1_belt_clamp,S0c0bc4aa,+z +x +y,N18,1,1,40.0x6.0x24.5,partly,"7 mm of
 feeds_N18_X1_idler,,,N18,1,1,23.0x23.0x11.0,no,"POM-C natural: brush, feed and filter are for aluminium and steel",,,2,2,,,90.0,
 feeds_N18_X1_idler_spacer,,,N18,1,1,8.0x8.0x6.5,no,shorter than 16 mm,,,0,0,,,90.0,
 feeds_N18_X1_motor_plate,Sff976caa,+x +y +z,N18,1,1,60.0x80.0x8.0,yes,,1049,0,1,0,I0441,487,90.0,0
-H183,,,N19,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H186,,,N19,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J462,Sc3f3e79a,-y +x +z,N19,1,1,60x48x4,yes,,513,1,0,0,,401,90.0,0
 J463,Sc3f3e79a,-y +x +z,N19,1,1,60x48x4,yes,,513,1,0,0,,401,90.0,0
 J464,Se5c8f22a,+y +z +x,N19,1,1,26x8x40,partly,"86 mm of rims of holes in its sides, 45 mm of edges in corners, slots and beside steps",452,131,0,0,,394,90.0,26.0
@@ -2618,12 +2616,11 @@ units_N19_camkey_key,,,N19,1,1,43.2x8.0x8.0,no,it has a sloped or round outline 
 units_N19_camkey_washer,,,N19,1,1,1.2x9.0x9.0,no,thinner than 3 mm,,,0,0,,,90.0,
 units_N19_innerkey_key,,,N19,1,1,40.0x14.0x14.0,no,a sloped face,,,1,1,,,90.0,
 units_N19_outerkey_key,,,N19,1,1,40.0x14.0x14.0,no,a sloped face,,,1,1,,,90.0,
-H191,,,S-Reference-witness,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
-H192,,,S-Reference-witness,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
-H193,,,S-Reference-witness,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
-H194,,,S-Reference-witness,1,1,15x20x20,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
-H195,,,S-Reference-witness,1,1,15x20x20,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
-H196,,,S-Reference-witness,1,1,15x20x20,no,"PETG, printed: brush, feed and filter are for aluminium and steel",,,0,0,,,90.0,
+H194,S4a4ed1da,+x +y +z,S-Reference-witness,1,1,15x20x20,partly,"14 mm of edges in corners, slots and beside steps",272,14,0,0,,372,90.0,4.7
+H195,S4a4ed1da,+x +y +z,S-Reference-witness,1,1,15x20x20,partly,"14 mm of edges in corners, slots and beside steps",272,14,0,0,,372,90.0,4.7
+H196,S4a4ed1da,+x +y +z,S-Reference-witness,1,1,15x20x20,partly,"14 mm of edges in corners, slots and beside steps",272,14,0,0,,372,90.0,4.7
+H197,,,S-Reference-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H199,,,S-Reference-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J481,,,S-Reference-witness,1,1,24x7x1,no,thinner than 3 mm,,,0,0,,,90.0,
 J482,S4cc8bb3a,+z +x +y,S-Reference-witness,1,1,26x38x42,partly,"69 mm of rims of holes in its sides, 135 mm of edges in corners, slots and beside steps, 48 mm of upright corners",685,253,0,0,,457,90.0,33.2
 J483,Sf2dea77a,+x +y +z,S-Reference-witness,1,1,34x68x48,partly,"245 mm of rims of holes in its sides, 56 mm of edges in corners, slots and beside steps, 80 mm of upright corners",1021,381,0,0,,439,90.0,33.6
@@ -2662,13 +2659,13 @@ feeds_S-Reference-witness_X1_plate_front1,S26349b1s,-y +x +z,S-Reference-witness
 feeds_S-Reference-witness_X1_plate_front2,S26349b1s,-y +x +z,S-Reference-witness,1,1,30.0x22.0x4.0,yes,,351,1,0,0,,429,90.0,0
 feeds_S-Reference-witness_X1_plate_rear1,S26349b1s,-y +x +z,S-Reference-witness,1,1,30.0x22.0x4.0,yes,,351,1,0,0,,429,90.0,0
 feeds_S-Reference-witness_X1_plate_rear2,S26349b1s,-y +x +z,S-Reference-witness,1,1,30.0x22.0x4.0,yes,,351,1,0,0,,429,90.0,0
-H203,Sdccdca8a,-y +x +z,S-Utility-witness,1,1,20x108x12,partly,"82 mm of edges in corners, slots and beside steps",797,82,0,0,,518,90.0,9.3
-H204,Sdccdca8a,-y +x +z,S-Utility-witness,1,1,20x108x12,partly,"82 mm of edges in corners, slots and beside steps",797,82,0,0,,518,90.0,9.3
-H205,,,S-Utility-witness,1,1,"sawn to size, 0/+0.5",no,no drawing with a shape,,,0,0,,,90.0,
 H206,,,S-Utility-witness,1,1,61x64x82,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 H207,S4b5b0f5a,+y +z +x,S-Utility-witness,1,1,54x64x82,partly,"104 mm of rims of holes in its sides, 26 mm of edges in corners, slots and beside steps",1144,131,0,0,,478,90.0,10.3
 H208,S6c9b051a,+y +z +x,S-Utility-witness,1,1,60x64x82,partly,"104 mm of rims of holes in its sides, 26 mm of edges in corners, slots and beside steps",1168,131,0,0,,478,90.0,10.1
 H209,,,S-Utility-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+H210,,,S-Utility-witness,1,1,61x64x82,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
+H211,,,S-Utility-witness,1,1,61x64x82,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
+H212,,,S-Utility-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J495,Sd89f675a,+y +z +x,S-Utility-witness,1,1,28x68x76,partly,"132 mm of rims of holes in its sides, 104 mm of edges in corners, slots and beside steps, 68 mm of upright corners",1182,304,0,0,,500,90.0,23.1
 J496,Scd370b0a,-z +y +x,S-Utility-witness,1,1,36x94x60,partly,"132 mm of rims of holes in its sides, 96 mm of edges in corners, slots and beside steps, 132 mm of upright corners",1217,360,0,0,,570,90.0,26.6
 J497,Sca4b52da,-z +y +x,S-Utility-witness,1,1,21x74x60,partly,"439 mm of edges in corners, slots and beside steps, 36 mm of upright corners",1198,475,0,0,,551,90.0,35.7
@@ -3067,17 +3064,17 @@ H067,S00e0e3ca,+x +y +z,E-Rotary,0,1,104x104x24,partly,"44 mm of edges in corner
 H087,S55b2ed2a,-x +z +y,H-Datum-fixture,0,1,36x36x68,partly,"115 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",726,117,0,0,,377,90.0,14.5
 H088,S55b2ed2a,-x +z +y,H-Datum-fixture,0,1,36x36x68,partly,"115 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",726,117,0,0,,377,90.0,14.5
 H089,S0d9cd63a,-x +z +y,H-Datum-fixture,0,1,36x36x68,partly,"118 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",728,120,0,0,,377,90.0,14.8
-H114,,,L-Lot-gate,0,1,64x140x65,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 H115,,,L-Recovery-bench,0,1,104x104x100,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 H118,,,L-Recovery-bench,0,1,104x104x100,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
+H120,,,L-Recovery-bench,0,1,104x104x100,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 H145,S9695814a,+x +y +z,N06,0,1,80x115x10,partly,"125 mm of edges in corners, slots and beside steps",1210,125,0,0,,560,90.0,9.3
-H169,S10b8f69a,+z +x +y,N14,0,1,40x28x10,partly,"21 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",384,23,0,0,,364,90.0,5.3
+H146,S9695814a,+x +y +z,N06,0,1,80x115x10,partly,"125 mm of edges in corners, slots and beside steps",1210,125,0,0,,560,90.0,9.3
 H170,S60b1a57a,+y +z +x,N15,0,1,28x48x180,partly,"104 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",1380,106,0,0,,457,90.0,6.9
 H171,,,N15,0,1,90x90x92,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
 H172,S60b1a57a,+y +z +x,N15,0,1,28x48x180,partly,"104 mm of rims of holes in its sides, 2 mm of edges in corners, slots and beside steps",1380,106,0,0,,457,90.0,6.9
 H202,S88ba47da,+x +y +z,S-Service-cassette,0,1,100x80x24,partly,"121 mm of edges in corners, slots and beside steps, 41 mm of upright corners",978,162,0,0,,418,90.0,14.9
-H210,,,S-Utility-witness,0,1,61x64x82,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
-H211,,,S-Utility-witness,0,1,61x64x82,no,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",,,0,0,,,90.0,
+H203,Sdccdca8a,-y +x +z,S-Service-cassette,0,1,20x108x12,partly,"82 mm of edges in corners, slots and beside steps",797,82,0,0,,518,90.0,9.3
+H204,Sdccdca8a,-y +x +z,S-Service-cassette,0,1,20x108x12,partly,"82 mm of edges in corners, slots and beside steps",797,82,0,0,,518,90.0,9.3
 A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,,,A-Regrip-cradle,0,1,30x30x3,no,no two flat sides for the jaws,,,1,1,,,90.0,
 A-Regrip-cradle_Z6_Z_braked_screw_coupling_housing,,,A-Regrip-cradle,0,1,42x42x40,no,a cone that is no countersink,,,0,0,,,90.0,
 A-Regrip-cradle_Z6_Z_braked_screw_fixed_block,Sed6197ba,+x +y +z,A-Regrip-cradle,0,1,28x28x20,partly,"26 mm of rims of holes in its sides, 38 mm of edges in corners, slots and beside steps",491,64,2,0,I0010 I0718,458,90.0,11.8
@@ -3312,10 +3309,11 @@ A-Regrip-cradle_036,Sf811dc2a,-x +z +y,A-Regrip-cradle,0,1,48x28.56x116,partly,1
 A-Regrip-cradle_037,S6184ce2a,+y +z +x,A-Regrip-cradle,0,1,44x44x116,partly,305 mm of rims of holes in its sides,1121,305,0,0,,371,124.9,34.0
 A-Regrip-cradle_038,S2aeaf67a,+x +y +z,A-Regrip-cradle,0,1,20x152x16,partly,"117 mm of rims of holes in its sides, 28 mm of edges in corners, slots and beside steps",1022,145,0,0,,461,90.0,12.8
 A-Regrip-cradle_042,S6ca92f6a,-x +z +y,A-Regrip-cradle,0,1,14x8x19,partly,"14 mm of edges in corners, slots and beside steps",217,14,0,0,,382,90.0,5.8
-A-Regrip-cradle_043,S25347a1a,-x +z +y,A-Regrip-cradle,0,1,14x8x19,yes,,190,0,0,0,,347,90.0,0
+A-Regrip-cradle_043,S4047f06a,-x +z +y,A-Regrip-cradle,0,1,14x8x19,partly,"14 mm of edges in corners, slots and beside steps",217,14,0,0,,367,90.0,5.8
 A-Regrip-cradle_044,S51baa92a,-y +x +z,A-Regrip-cradle,0,1,24x10x6,partly,6 mm of rims of holes in its sides,187,6,0,0,,352,90.0,3.1
 A-Regrip-cradle_045,S51baa92a,-y +x +z,A-Regrip-cradle,0,1,24x10x6,partly,6 mm of rims of holes in its sides,187,6,0,0,,352,90.0,3.1
-A-Regrip-cradle_S01,S696ce41a,+y +z +x,A-Regrip-cradle,0,1,14x14x22,yes,,200,0,0,0,,345,90.0,0
+A-Regrip-cradle_S01,S5c5a85ea,-z +y +x,A-Regrip-cradle,0,1,14x22x14,yes,,200,0,0,0,,345,90.0,0
+A-Regrip-cradle_S02,S5c5a85ea,-z +y +x,A-Regrip-cradle,0,1,14x22x14,yes,,200,0,0,0,,345,90.0,0
 C-Dry-pattern-bench_001,,,C-Dry-pattern-bench,0,1,350x440x228,no,"welded, its pieces are pulled by the seams",,,0,0,,,231.0,
 C-Dry-pattern-bench_002,,,C-Dry-pattern-bench,0,1,20x12x12,no,it has a sloped or round outline in that direction,,,0,0,,,90.8,
 C-Dry-pattern-bench_003,,,C-Dry-pattern-bench,0,1,20x12x12,no,it has a sloped or round outline in that direction,,,0,0,,,102.8,

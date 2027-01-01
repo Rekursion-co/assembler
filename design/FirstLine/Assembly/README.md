@@ -12,7 +12,7 @@ There is one list for each machine and one for the frame. **Follow this list, fr
 - `screws`, `side`, `tool`, `torque_Nm`: one size of screw in each row. `side` is the side of the key. The torque is 0.2 x clamping force x diameter. The clamping force is the one that the strength of the joint was calculated with.
 - `screw_rows`: the step of `brackets.csv` that the screws come from. It proves that every screw stands here once.
 - `kg` and `lift`: the weight that you hold in this step. Above 16 kg two people or the crane, above 30 kg the crane.
-- `drawing`, `page`: where the part is drawn. Printed holders have no sheet, their shape stands in `Holders/shapes.json`. Spacers have no sheet, their size stands in `parts.csv` of the machine.
+- `drawing`, `page`: where the part is drawn. Printed holders have no sheet, their shape stands in `Holders/shapes.json`.
 
 ## What is missing
 

@@ -22,10 +22,10 @@ script,src/cellsolid.py,7eeaa194764aedef7bb9019e7030985e
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
 script,src/sheets.py,373243dece5a21067b77bd36a49655c3
 script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
-script,src/cutlist.py,3b550c15fa4a7afa8382e6d4a14581d5
+script,src/cutlist.py,2acbf445117497ddd9ef6ed5134405d6
 script,src/inspection.py,b8bf9e4799d9b703bc8d5c3e4eb3d2f9
 script,src/fixings.py,7a3d0517ee128b553df5f6d3a401f7d8
-script,src/release.py,54be3daa77e8b701fa0c5bc27f7c18b8
+script,src/release.py,b1069646456db2217dd1fd4f37f30d4c
 made,Mill/pallet/build/open_points.csv,cdd6956c2f90530a0ba441f90c234ebf
 made,Mill/pallet/build/cut_list.csv,9d97fd8366179851aab7898fc78f67cd
 made,Mill/pallet/build/drawings.pdf,80e3f7b388cfb675729a753cc0d62def

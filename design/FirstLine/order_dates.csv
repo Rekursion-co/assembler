@@ -18,7 +18,7 @@ date,what,needs
 2027-04-05,"Goods-in: count, measure the first piece of each kind",all deliveries
 2027-05-03,Earliest start of the clock if only the goods counted,all deliveries counted and measured
 2027-06-09,The cell Motors is proven and works,"a motor from the cell passes trial P15 again, laser safety signed (F107)"
-2027-08-04,The cell Mill is proven and works,"trials P17 and P18, hatch lock and stop circuit signed (F113)"
-2027-08-10,The cell Lathe is proven and works,"a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)"
-2027-08-31,The cell Gauge is proven and works,"a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)"
+2027-08-06,The cell Mill is proven and works,"trials P17 and P18, hatch lock and stop circuit signed (F113)"
+2027-08-12,The cell Lathe is proven and works,"a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)"
+2027-09-02,The cell Gauge is proven and works,"a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)"
 2027-09-13,The clock of the line starts,the last task before it is: Line motors

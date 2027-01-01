@@ -70,16 +70,16 @@ C0068,C45 bright,round,100,,15,1,0.925,"sawn, 3 mm longer, turn it and grind the
 C0069,C45 bright,round,110,,9,2,1.343,"sawn, 3 mm longer, turn it and grind the outside to h6",E-Rotary 005; E-Rotary 025
 C0070,C45 bright,round,130,,11,2,2.292,"sawn, 3 mm longer, turn it and grind the outside to h6",E-Metrology 003; E-Rotary 003
 C0071,"C45 ground, h6",round,4,,8,4,0.003,"cut 1 mm longer, face both ends",N19 017; N19 019; N19 020; N19 021
-C0072,"C45 ground, h6",round,4,,11,12,0.013,"cut 1 mm longer, face both ends",A-Lead-comb 013; A-Lead-comb 014; A-Lead-comb 015; A-Lead-comb 016; E-Harness 010; E-Harness 011; E-Harness 012; E-Harness 013; E-Harness 014; E-Harness 015; E-Harness 016; E-Harness 017
-C0073,"C45 ground, h6",round,4,,12,2,0.002,"cut 1 mm longer, face both ends",H-Finger-jig 024; H-Finger-jig 025
-C0074,"C45 ground, h6",round,4,,14.6,2,0.003,"cut 1 mm longer, face both ends",C-Board-production 016; C-Board-production 017
+C0072,"C45 ground, h6",round,4,,11,12,0.013,"cut 1 mm longer, face both ends, turn the thinner end as drawn",A-Lead-comb 013; A-Lead-comb 014; A-Lead-comb 015; A-Lead-comb 016; E-Harness 010; E-Harness 011; E-Harness 012; E-Harness 013; E-Harness 014; E-Harness 015; E-Harness 016; E-Harness 017
+C0073,"C45 ground, h6",round,4,,12,2,0.002,"cut 1 mm longer, face both ends, turn the thinner end as drawn",H-Finger-jig 024; H-Finger-jig 025
+C0074,"C45 ground, h6",round,4,,14.6,2,0.003,"cut 1 mm longer, face both ends, turn the thinner end as drawn",C-Board-production 016; C-Board-production 017
 C0075,"C45 ground, h6",round,5,,3,4,0.002,"cut 1 mm longer, face both ends",A-Service-holder 001; A-Service-holder 003; A-Service-holder 005; A-Service-holder 007
 C0076,"C45 ground, h6",round,5,,37,2,0.011,"cut 1 mm longer, face both ends",own_N07_Y3_rod_945; own_N07_Y3_rod_1105
 C0077,"C45 ground, h6",round,5,,41,1,0.006,"cut 1 mm longer, face both ends",feeds_N19_F8_roll_pin
 C0078,"C45 ground, h6",round,5,,48.6,2,0.015,"cut 1 mm longer, face both ends",feeds_N17_X1_roller_1_pin; feeds_N17_X1_roller_2_pin
 C0079,"C45 ground, h6",round,5,,51,1,0.008,"cut 1 mm longer, face both ends",H-Mill-drill 023
 C0080,"C45 ground, h6",round,6,,13,1,0.003,"cut 1 mm longer, face both ends",H-Finishing 007
-C0081,"C45 ground, h6",round,6,,15,4,0.013,"cut 1 mm longer, face both ends",E-Conversion 004; E-Conversion 005; E-Conversion 006; E-Conversion 007
+C0081,"C45 ground, h6",round,6,,15,4,0.013,"cut 1 mm longer, face both ends, turn the thinner end as drawn",E-Conversion 004; E-Conversion 005; E-Conversion 006; E-Conversion 007
 C0082,"C45 ground, h6",round,6,,20,2,0.009,"cut 1 mm longer, face both ends",feeds_N11_Y2_a_tail_axle; feeds_N11_Y2_b_tail_axle
 C0083,"C45 ground, h6",round,6,,29,14,0.09,"cut 1 mm longer, face both ends",feeds_N17_F5_a_tail_axle; feeds_N17_F5_b_tail_axle; feeds_N18_F6_0a_tail_axle; feeds_N18_F6_0b_tail_axle; feeds_N18_F6_1a_tail_axle; feeds_N18_F6_1b_tail_axle; feeds_N18_F6_2a_tail_axle; feeds_N18_F6_2b_tail_axle; feeds_N18_F7_a_tail_axle; feeds_N18_F7_c_tail_axle; feeds_N18_F7_b_tail_axle; feeds_N18_F7_d_tail_axle; feeds_N20_X1_a_tail_axle; feeds_N20_X1_b_tail_axle
 C0084,"C45 ground, h6",round,6,,33,4,0.029,"cut 1 mm longer, face both ends",C-Passive-scanner 025; C-Passive-scanner 026; C-Passive-scanner 027; C-Passive-scanner 028
@@ -92,15 +92,15 @@ C0090,"C45 ground, h6",round,8,,54,28,0.597,"cut 3 mm longer, face both ends",A-
 C0091,"C45 ground, h6",round,8,,216,1,0.085,"cut 1 mm longer, face both ends",feeds_N08_F6_shaft
 C0092,"C45 ground, h6",round,10,,42,32,0.829,"cut 1 mm longer, face both ends",N02 006
 C0093,"C45 ground, h6",round,12,,21,4,0.075,"cut 1 mm longer, face both ends",C-Dry-pattern-bench 002; C-Dry-pattern-bench 003; C-Dry-pattern-bench 022; C-Dry-pattern-bench 023
-C0094,"C45 ground, h6",round,12,,26,3,0.069,"cut 1 mm longer, face both ends",C-Dry-pattern-bench 004; C-Dry-pattern-bench 017; C-Dry-pattern-bench 018
+C0094,"C45 ground, h6",round,12,,26,3,0.069,"cut 1 mm longer, face both ends, turn the thinner end as drawn",C-Dry-pattern-bench 004; C-Dry-pattern-bench 017; C-Dry-pattern-bench 018
 C0095,"C45 ground, h6",round,12,,39,2,0.069,"cut 1 mm longer, face both ends",N13 024; N13 025
 C0096,"C45 ground, h6",round,12,,585,1,0.519,"cut 1 mm longer, face both ends",feeds_N12_jacks_rod
 C0097,"C45 ground, h6",round,14,,4,96,0.464,"cut 1 mm longer, face both ends",N02 022; N02 023; N02 024
 C0098,"C45 ground, h6",round,14,,17,2,0.041,"cut 1 mm longer, face both ends",N05 022; N05 029
-C0099,"C45 ground, h6",round,14,,24.5,1,0.03,"cut 1 mm longer, face both ends",A-Datum-press 018
+C0099,"C45 ground, h6",round,14,,20.8,1,0.025,"cut 1 mm longer, face both ends, turn the thinner end as drawn",A-Datum-press 018
 C0100,"C45 ground, h6",round,14,,57,2,0.138,"cut 1 mm longer, face both ends",N12 001; N12 003
 C0101,"C45 ground, h6",round,15,,191,1,0.265,"cut 1 mm longer, face both ends",N01_Z6_braked_servo_line_shaft_4
-C0102,"C45 ground, h6",round,15,,275,2,0.763,"cut 1 mm longer, face both ends",N01 056; N01 064
+C0102,"C45 ground, h6",round,15,,275,2,0.763,"cut 1 mm longer, face both ends, turn the thinner end as drawn",N01 056; N01 064
 C0103,"C45 ground, h6",round,18,,17,1,0.034,"cut 1 mm longer, face both ends",A-Datum-press 017
 C0104,"C45 ground, h6",round,20,,9,2,0.044,"cut 1 mm longer, face both ends",N13 012; N13 013
 C0105,"C45 ground, h6",round,20,,17,3,0.126,"cut 1 mm longer, face both ends",H-Datum-fixture 007; H-Datum-fixture 008; H-Datum-fixture 009
@@ -337,7 +337,7 @@ C0335,EN AW-6082-T6,flat,12,48,116,20,3.608,"sawn to size, 0/+0.5",C-Board-produ
 C0336,EN AW-6082-T6,flat,12,48,217,4,1.35,"sawn to size, 0/+0.5",N19 037; N19 038; N19 039; N19 040
 C0337,EN AW-6082-T6,flat,12,50,270,1,0.437,"sawn to size, 0/+0.5",E-Distribution 051
 C0338,EN AW-6082-T6,flat,12,58,120,2,0.451,"sawn to size, 0/+0.5",N18 008; N18 009
-C0339,EN AW-6082-T6,flat,15,14,22,1,0.012,"sawn to size, 0/+0.5, finished size 14x14x22",A-Regrip-cradle S01
+C0339,EN AW-6082-T6,flat,15,14,22,2,0.025,"sawn to size, 0/+0.5, finished size 14x14x22",A-Regrip-cradle S01; A-Regrip-cradle S02
 C0340,EN AW-6082-T6,flat,15,15,68,1,0.041,"sawn to size, 0/+0.5, finished size 14x15x68, more to hold it, faced off last",bracket J347
 C0341,EN AW-6082-T6,flat,15,19,38,1,0.029,"sawn to size, 0/+0.5, finished size 6x19x38, more to hold it, faced off last",bracket J318
 C0342,EN AW-6082-T6,flat,15,20,80,1,0.065,"sawn to size, 0/+0.5, finished size 12x20x80, more to hold it, faced off last",bracket J328

@@ -623,7 +623,7 @@ A-Datum-press_013,A-Datum-press,1,S275JR,C1589,Machines/A-Datum-press/drawings.p
 A-Datum-press_015,A-Datum-press,1,S275JR,C1589,Machines/A-Datum-press/drawings.pdf,015_zn,,,,,
 A-Datum-press_016,A-Datum-press,1,POM-C natural,C1399,Machines/A-Datum-press/drawings.pdf,016_zp,,,,,
 A-Datum-press_017,A-Datum-press,1,"C45 ground, h6",C0103,Machines/A-Datum-press/drawings.pdf,,,,,,
-A-Datum-press_018,A-Datum-press,1,"C45 ground, h6",C0099,Machines/A-Datum-press/drawings.pdf,018_zn,,,,,
+A-Datum-press_018,A-Datum-press,1,"C45 ground, h6",C0099,Machines/A-Datum-press/drawings.pdf,,yes,,,,
 A-Datum-press_021,A-Datum-press,1,S275JR,C1678,Machines/A-Datum-press/drawings.pdf,021_yp 021_zp,,,,,
 A-Datum-press_022,A-Datum-press,1,"C45 ground, h6",C0109,Machines/A-Datum-press/drawings.pdf,022_zn,,,,,
 A-Datum-press_023,A-Datum-press,1,"C45 ground, h6",C0109,Machines/A-Datum-press/drawings.pdf,023_zn,,,,,
@@ -672,10 +672,10 @@ A-Lead-comb_007,A-Lead-comb,1,CW004A half hard,C0120,Machines/A-Lead-comb/drawin
 A-Lead-comb_008,A-Lead-comb,1,CW004A half hard,C0119,Machines/A-Lead-comb/drawings.pdf,,,,,,
 A-Lead-comb_009,A-Lead-comb,1,CW004A half hard,C0119,Machines/A-Lead-comb/drawings.pdf,,,,,,
 A-Lead-comb_010,A-Lead-comb,1,CW004A half hard,C0115,Machines/A-Lead-comb/drawings.pdf,,,,,,
-A-Lead-comb_013,A-Lead-comb,1,"C45 ground, h6",C0072,Machines/A-Lead-comb/drawings.pdf,,,,,,I0686
-A-Lead-comb_014,A-Lead-comb,1,"C45 ground, h6",C0072,Machines/A-Lead-comb/drawings.pdf,,,,,,I0687
-A-Lead-comb_015,A-Lead-comb,1,"C45 ground, h6",C0072,Machines/A-Lead-comb/drawings.pdf,,,,,,I0688
-A-Lead-comb_016,A-Lead-comb,1,"C45 ground, h6",C0072,Machines/A-Lead-comb/drawings.pdf,,,,,,I0689
+A-Lead-comb_013,A-Lead-comb,1,"C45 ground, h6",C0072,Machines/A-Lead-comb/drawings.pdf,,yes,,,,I0686
+A-Lead-comb_014,A-Lead-comb,1,"C45 ground, h6",C0072,Machines/A-Lead-comb/drawings.pdf,,yes,,,,I0687
+A-Lead-comb_015,A-Lead-comb,1,"C45 ground, h6",C0072,Machines/A-Lead-comb/drawings.pdf,,yes,,,,I0688
+A-Lead-comb_016,A-Lead-comb,1,"C45 ground, h6",C0072,Machines/A-Lead-comb/drawings.pdf,,yes,,,,I0689
 A-Lead-comb_017,A-Lead-comb,1,G10/FR-4 glass laminate,C1318,Machines/A-Lead-comb/drawings.pdf,,,,,,
 A-Lead-comb_018,A-Lead-comb,1,G10/FR-4 glass laminate,C1329,Machines/A-Lead-comb/drawings.pdf,,,,,,
 A-Lead-comb_019,A-Lead-comb,1,G10/FR-4 glass laminate,C1318,Machines/A-Lead-comb/drawings.pdf,,,,,,
@@ -791,8 +791,8 @@ C-Board-production_010,C-Board-production,1,S275JR,C1542,Machines/C-Board-produc
 C-Board-production_011,C-Board-production,1,S275JR,C1542,Machines/C-Board-production/drawings.pdf,011_xp,,,,,
 C-Board-production_012,C-Board-production,1,EN AW-6082-T6,C0320,Machines/C-Board-production/drawings.pdf,012_xn 012_xp 012_zn,,,yes,,
 C-Board-production_013,C-Board-production,1,EN AW-6082-T6,C0320,Machines/C-Board-production/drawings.pdf,013_xn 013_xp 013_zn,,,,,
-C-Board-production_016,C-Board-production,1,"C45 ground, h6",C0074,Machines/C-Board-production/drawings.pdf,,,,,,I0690
-C-Board-production_017,C-Board-production,1,"C45 ground, h6",C0074,Machines/C-Board-production/drawings.pdf,,,,,,I0691
+C-Board-production_016,C-Board-production,1,"C45 ground, h6",C0074,Machines/C-Board-production/drawings.pdf,,yes,,,,I0690
+C-Board-production_017,C-Board-production,1,"C45 ground, h6",C0074,Machines/C-Board-production/drawings.pdf,,yes,,,,I0691
 C-Board-production_022,C-Board-production,1,EN AW-6082-T6,C0728,Machines/C-Board-production/drawings.pdf,022_zn 022_zn_2,,,,,
 C-Board-production_023,C-Board-production,1,EN AW-6082-T6,C0335,Machines/C-Board-production/drawings.pdf,023_zn,,,,,
 C-Board-production_024,C-Board-production,1,EN AW-6082-T6,C0335,Machines/C-Board-production/drawings.pdf,024_zn,,,,,
@@ -962,14 +962,14 @@ E-Harness_006,E-Harness,1,G10/FR-4 glass laminate,C1329,Machines/E-Harness/drawi
 E-Harness_007,E-Harness,1,CW004A half hard,C0120,Machines/E-Harness/drawings.pdf,,,,,,
 E-Harness_008,E-Harness,1,CW004A half hard,C0120,Machines/E-Harness/drawings.pdf,,,,,,
 E-Harness_009,E-Harness,1,CW004A half hard,C0115,Machines/E-Harness/drawings.pdf,,,,,,
-E-Harness_010,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,,,,,I0699
-E-Harness_011,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,,,,,I0700
-E-Harness_012,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,,,,,I0701
-E-Harness_013,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,,,,,I0702
-E-Harness_014,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,,,,,I0703
-E-Harness_015,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,,,,,I0704
-E-Harness_016,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,,,,,I0705
-E-Harness_017,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,,,,,I0706
+E-Harness_010,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,yes,,,,I0699
+E-Harness_011,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,yes,,,,I0700
+E-Harness_012,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,yes,,,,I0701
+E-Harness_013,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,yes,,,,I0702
+E-Harness_014,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,yes,,,,I0703
+E-Harness_015,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,yes,,,,I0704
+E-Harness_016,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,yes,,,,I0705
+E-Harness_017,E-Harness,1,"C45 ground, h6",C0072,Machines/E-Harness/drawings.pdf,,yes,,,,I0706
 E-Harness_022,E-Harness,1,S275JR,C1599,Machines/E-Harness/drawings.pdf,022_xn 022_zp,,,,,
 E-Harness_023,E-Harness,1,S275JR,C1599,Machines/E-Harness/drawings.pdf,023_xp 023_zp,,,,,
 E-Harness_024,E-Harness,1,EN AW-6082-T6,C1306,Machines/E-Harness/drawings.pdf,024_xn 024_xp,,,,,
@@ -1087,8 +1087,8 @@ H-Finger-jig_016,H-Finger-jig,1,S275JR,C1509,Machines/H-Finger-jig/drawings.pdf,
 H-Finger-jig_017,H-Finger-jig,1,S275JR,C1509,Machines/H-Finger-jig/drawings.pdf,,,,,,
 H-Finger-jig_022,H-Finger-jig,1,EN AW-6082-T6,C0283,Machines/H-Finger-jig/drawings.pdf,022_zn 022_zp,,,yes,,I0517
 H-Finger-jig_023,H-Finger-jig,1,EN AW-6082-T6,C0283,Machines/H-Finger-jig/drawings.pdf,023_zn 023_zp,,,yes,,I0518
-H-Finger-jig_024,H-Finger-jig,1,"C45 ground, h6",C0073,Machines/H-Finger-jig/drawings.pdf,,,,,,I0707
-H-Finger-jig_025,H-Finger-jig,1,"C45 ground, h6",C0073,Machines/H-Finger-jig/drawings.pdf,,,,,,I0708
+H-Finger-jig_024,H-Finger-jig,1,"C45 ground, h6",C0073,Machines/H-Finger-jig/drawings.pdf,,yes,,,,I0707
+H-Finger-jig_025,H-Finger-jig,1,"C45 ground, h6",C0073,Machines/H-Finger-jig/drawings.pdf,,yes,,,,I0708
 H-Finger-jig_026,H-Finger-jig,1,S275JR,C1516,Machines/H-Finger-jig/drawings.pdf,,,,,,
 H-Finger-jig_027,H-Finger-jig,1,S275JR,C1516,Machines/H-Finger-jig/drawings.pdf,,,,,,
 H-Finger-jig_030,H-Finger-jig,1,EN AW-6082-T6,C0676,Machines/H-Finger-jig/drawings.pdf,030_zn,,,,,
@@ -1161,7 +1161,7 @@ H-Polymer_008,H-Polymer,1,"polycarbonate, clear",C1791,Machines/H-Polymer/drawin
 H-Polymer_009,H-Polymer,1,POM-C natural,C1413,Machines/H-Polymer/drawings.pdf,,,,,,
 H-Polymer_010,H-Polymer,1,S275JR,C1643,Machines/H-Polymer/drawings.pdf,010_zp,,,,,
 H-Polymer_011,H-Polymer,1,S275JR,C1643,Machines/H-Polymer/drawings.pdf,011_zp,,,,,
-H-Polymer_012,H-Polymer,1,CW004A half hard,C0116,Machines/H-Polymer/drawings.pdf,,,,,,
+H-Polymer_012,H-Polymer,1,CW004A half hard,C0116,Machines/H-Polymer/drawings.pdf,,yes,,,,
 H-Polymer_018,H-Polymer,1,"polycarbonate, clear",C1804,Machines/H-Polymer/drawings.pdf,,,,,,
 H-Polymer_019,H-Polymer,1,S275JR,C1576,Machines/H-Polymer/drawings.pdf,019_xp 019_yn 019_zp,,,,,
 H-Polymer_022,H-Polymer,1,EN AW-6082-T6,C0321,Machines/H-Polymer/drawings.pdf,,,,,,
@@ -1450,14 +1450,14 @@ N01_050,N01,1,EN AW-6082-T6,C0596,Machines/N01/drawings.pdf,050_zn,,,yes,,
 N01_052,N01,1,EN AW-6082-T6,C0764,Machines/N01/drawings.pdf,052_yp,,,yes,,I0522
 N01_054,N01,1,EN AW-6082-T6,C0762,Machines/N01/drawings.pdf,054_xn 054_zn,,,,,I0214
 N01_055,N01,1,EN AW-6082-T6,C0762,Machines/N01/drawings.pdf,055_xn 055_zn,,,yes,,I0215
-N01_056,N01,1,"C45 ground, h6",C0102,Machines/N01/drawings.pdf,056_zn,,,,,I0709
+N01_056,N01,1,"C45 ground, h6",C0102,Machines/N01/drawings.pdf,056_zn,yes,,,,I0709
 N01_057,N01,1,EN AW-6082-T6,C0649,Machines/N01/drawings.pdf,057_zp,,,yes,,
 N01_058,N01,1,EN AW-6082-T6,C0649,Machines/N01/drawings.pdf,058_zp,,,,,
 N01_060,N01,1,EN AW-6082-T6,C0329,Machines/N01/drawings.pdf,060_yn,,,,,
 N01_061,N01,1,EN AW-6082-T6,C0651,Machines/N01/drawings.pdf,061_yn 061_yp,,,,,
 N01_062,N01,1,EN AW-6082-T6,C0762,Machines/N01/drawings.pdf,062_xp 062_zn,,,,,I0216
 N01_063,N01,1,EN AW-6082-T6,C0762,Machines/N01/drawings.pdf,063_xp 063_zn,,,,,I0217
-N01_064,N01,1,"C45 ground, h6",C0102,Machines/N01/drawings.pdf,064_zn,,,,,I0710
+N01_064,N01,1,"C45 ground, h6",C0102,Machines/N01/drawings.pdf,064_zn,yes,,,,I0710
 N01_065,N01,1,EN AW-6082-T6,C0649,Machines/N01/drawings.pdf,065_zp,,,yes,,
 N01_066,N01,1,EN AW-6082-T6,C0649,Machines/N01/drawings.pdf,066_zp,,,,,
 N01_068,N01,1,EN AW-6082-T6,C0329,Machines/N01/drawings.pdf,068_yn,,,,,

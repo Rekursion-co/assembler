@@ -623,7 +623,7 @@ A-Datum-press_013,S7642379,1,1,A-Datum-press,S275JR,40x24x24,,boxes and holes of
 A-Datum-press_015,Sb70a639,1,1,A-Datum-press,S275JR,40x24x24,,boxes and holes of its tables
 A-Datum-press_016,S08ee43b,1,1,A-Datum-press,POM-C natural,30x30x12,,boxes and holes of its tables
 A-Datum-press_017,S5afebab,1,1,A-Datum-press,"C45 ground, h6",18x18x16,,boxes and holes of its tables
-A-Datum-press_018,S5907a44,1,1,A-Datum-press,"C45 ground, h6",14x14x23.5,,boxes and holes of its tables
+A-Datum-press_018,S8f024db,1,1,A-Datum-press,"C45 ground, h6",14x14x19.8,,boxes and holes of its tables
 A-Datum-press_021,S5369e6e,1,1,A-Datum-press,S275JR,36x36x30,,boxes and holes of its tables
 A-Datum-press_022,S6d38bd4,1,1,A-Datum-press,"C45 ground, h6",36x36x236,,boxes and holes of its tables
 A-Datum-press_023,S847140c,1,1,A-Datum-press,"C45 ground, h6",36x36x236,,boxes and holes of its tables
@@ -1206,7 +1206,7 @@ H-Polymer_Z5_Z_screw_module_motor_plate,S57406ee,1,1,H-Polymer,EN AW-6082-T6,40x
 H-Polymer_Z5_Z_screw_module_nut,S781f202,1,1,H-Polymer,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
 H-Polymer_Z5_Z_screw_module_rail,Seac041d,1,1,H-Polymer,EN AW-6082-T6,20x8x109,,"its solid, 0.046 kg in the list"
 H100,,1,1,H-Polymer,"ASA, printed",,no drawing with a shape,
-H101,,1,1,H-Polymer,"ASA, printed",,no drawing with a shape,
+H102,,1,1,H-Polymer,"ASA, printed",,no drawing with a shape,
 J183,Sfcb0c51,1,1,H-Polymer,EN AW-6082-T6,146x136x50,,"its solid, 106.81 cm3 in the list"
 J184,Sca27c8f,1,1,H-Polymer,EN AW-6082-T6,58x32x24,,"its solid, 26.31 cm3 in the list"
 J185,S8993ff2,1,1,H-Polymer,EN AW-6082-T6,68x51x44,,"its solid, 79.52 cm3 in the list"
@@ -1291,8 +1291,8 @@ H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,Sdfe8f3f,1,1,H-Stock-saw,EN AW-6082
 H-Stock-saw_Z5_Z_screw_column_belt_cover,S5da4a22,1,1,H-Stock-saw,PETG,57x122x24,,"its solid, 0.028 kg in the list"
 H-Stock-saw_Z5_Z_screw_column_motor_plate,S3b297fe,1,1,H-Stock-saw,EN AW-6082-T6,57x122x8,,"its solid, 0.099 kg in the list"
 H-Stock-saw_Z5_Z_screw_column_pulley_shaft,Sfee6ad2,1,1,H-Stock-saw,"C45 ground, h6",8x8x51,,"its solid, 0.02 kg in the list"
-H102,,1,1,H-Stock-saw,EN AW-6082-T6,"sawn to size, 0/+0.5, finished size 20x22x50, more to hold it, faced off last",no drawing with a shape,
-H103,Se4db327,1,1,H-Stock-saw,"PETG, printed",50x20x22,,"its solid, 5.36 cm3 in the list"
+H103,Se4db327,1,1,H-Stock-saw,EN AW-6082-T6,50x20x22,,"its solid, 5.36 cm3 in the list"
+H105,,1,1,H-Stock-saw,"PETG, printed",,no drawing with a shape,
 I1-I4,,1,1,H-Stock-saw,"PETG black, printed",,no drawing with a shape,
 I1-tray-I4,,1,1,H-Stock-saw,"PETG black, printed",,no drawing with a shape,
 J210,S7a3da50,1,1,H-Stock-saw,EN AW-6082-T6,34x45x56,,"its solid, 36.07 cm3 in the list"
@@ -1315,9 +1315,8 @@ units_H-Stock-saw_R6_housing,,1,1,H-Stock-saw,EN AW-6082-T6,92.0x66.0x62.0,"too 
 units_H-Stock-saw_R6_plate,Sf9ae415,1,1,H-Stock-saw,S275JR,8.0x127.0x62.0,,"its solid, 46.63 cm3 in the list"
 units_H-Stock-saw_R6_sleeve,Sd7da5f2,1,1,H-Stock-saw,C45 bright,22.0x21.0x21.0,,"its solid, 2.61 cm3 in the list"
 units_H-Stock-saw_R6_sleeve_2,S8a51aa7,1,1,H-Stock-saw,C45 bright,5.2x20.0x20.0,,"its solid, 0.68 cm3 in the list"
-H106,,1,1,L-Dispatch-station,"PETG, printed",,no drawing with a shape,
-H108,,1,1,L-Dispatch-station,EN AW-6082-T6,"sawn to size, 0/+0.5, finished size 44x90x134",no drawing with a shape,
-H109,S5599e09,1,1,L-Dispatch-station,"PETG, printed",90x134x44,,"its solid, 457.61 cm3 in the list"
+H109,S5599e09,1,1,L-Dispatch-station,EN AW-6082-T6,90x134x44,,"its solid, 457.61 cm3 in the list"
+H110,,1,1,L-Dispatch-station,"PETG, printed",,no drawing with a shape,
 I1-I5,,1,1,L-Dispatch-station,"PETG black, printed",,no drawing with a shape,
 I1-tray-I5,,1,1,L-Dispatch-station,"PETG black, printed",,no drawing with a shape,
 J228,Sc7a06ee,1,1,L-Dispatch-station,EN AW-6082-T6,83x68x20,,"its solid, 38.71 cm3 in the list"
@@ -1343,8 +1342,8 @@ L-Dispatch-station_023,Scdce744,1,1,L-Dispatch-station,EN AW-6082-T6,48x48x116,,
 L-Dispatch-station_024,Scdce744,1,1,L-Dispatch-station,EN AW-6082-T6,48x48x116,,boxes and holes of its tables
 L-Dispatch-station_025,Scdce744,1,1,L-Dispatch-station,EN AW-6082-T6,48x48x116,,boxes and holes of its tables
 L-Dispatch-station_026,Scdce744,1,1,L-Dispatch-station,EN AW-6082-T6,48x48x116,,boxes and holes of its tables
-H110,,1,1,L-Issue-rack,"PETG, printed",,no drawing with a shape,
-H111,,1,1,L-Issue-rack,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+H111,,1,1,L-Issue-rack,"PETG, printed",,no drawing with a shape,
+H112,S2a8900a,1,1,L-Issue-rack,EN AW-6082-T6,360x120x20,,"its solid, 844.25 cm3 in the list"
 J232,,1,1,L-Issue-rack,EN AW-6082-T6,68x118x113,a sloped face,"its solid, 170.83 cm3 in the list"
 J233,Sb714f2e,1,1,L-Issue-rack,EN AW-6082-T6,370x60x7,,"its solid, 148.89 cm3 in the list"
 J235,S6b522f8,1,1,L-Issue-rack,EN AW-6082-T6,68x38x60,,"its solid, 53.52 cm3 in the list"
@@ -1376,8 +1375,8 @@ L-Issue-rack_Z3_braked_Z_track_fixed_block,Sc8ef324,1,1,L-Issue-rack,EN AW-6082-
 L-Issue-rack_Z3_braked_Z_track_motor_plate,Sa30fc6a,1,1,L-Issue-rack,EN AW-6082-T6,76x40x8,,"its solid, 0.047 kg in the list"
 L-Issue-rack_Z3_braked_Z_track_nut,S781f202,1,1,L-Issue-rack,EN AW-7075-T6,31x31x16,,"its solid, 0.03 kg in the list"
 L-Issue-rack_Z3_braked_Z_track_rail,S4078d74,1,1,L-Issue-rack,EN AW-6082-T6,20x8x97,,"its solid, 0.041 kg in the list"
-H112,S2a8900a,1,1,L-Lot-gate,"PETG, printed",360x120x20,,"its solid, 844.25 cm3 in the list"
-H113,,1,1,L-Lot-gate,EN AW-6082-T6,"sawn to size, 0/+0.5, finished size 64x65x140",no drawing with a shape,
+H113,,1,1,L-Lot-gate,"PETG, printed",,no drawing with a shape,
+H114,,1,1,L-Lot-gate,EN AW-6082-T6,64x140x65,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 503.65 cm3 in the list"
 J246,S78ef2f2,1,1,L-Lot-gate,EN AW-6082-T6,115x109x28,,"its solid, 66.56 cm3 in the list"
 J247,,1,1,L-Lot-gate,EN AW-6082-T6,79x69x93,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 82.27 cm3 in the list"
 J248,S62d5d31,1,1,L-Lot-gate,EN AW-6082-T6,60x84x24,,"its solid, 82.53 cm3 in the list"
@@ -1394,7 +1393,6 @@ L-Lot-gate_019,Sc07388a,1,1,L-Lot-gate,EN AW-6082-T6,12x18x22,,boxes and holes o
 L-Lot-gate_020,Sc07388a,1,1,L-Lot-gate,EN AW-6082-T6,12x18x22,,boxes and holes of its tables
 L-Lot-gate_021,Sc07388a,1,1,L-Lot-gate,EN AW-6082-T6,12x18x22,,boxes and holes of its tables
 G1-G5,,1,1,N01,"PETG black, printed",,no drawing with a shape,
-H120,,1,1,N01,"PETG, printed",104x104x100,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 1035.19 cm3 in the list"
 J255,S55b9667,1,1,N01,EN AW-6082-T6,36x40x38,,"its solid, 25.33 cm3 in the list"
 J256,S92a0589,1,1,N01,EN AW-6082-T6,48x38x32,,"its solid, 36.23 cm3 in the list"
 J258,Seff588d,1,1,N01,EN AW-6082-T6,66x40x39,,"its solid, 48.06 cm3 in the list"
@@ -1523,13 +1521,13 @@ feeds_N01_stub_shaft_stub_shaft,,1,1,N01,C45 bright,32.0x32.0x99.0,a sloped face
 G1-G1,,24,32,N02,"PETG black, printed",,no drawing with a shape,
 G1-G2,,24,32,N02,"PETG black, printed",,no drawing with a shape,
 G1-G3,,24,32,N02,"PETG black, printed",,no drawing with a shape,
-H124,,24,32,N02,"PETG, printed",,no drawing with a shape,
 H127,,24,32,N02,"PETG, printed",,no drawing with a shape,
 H128,,24,32,N02,"PETG, printed",,no drawing with a shape,
 H129,,24,32,N02,"PETG, printed",,no drawing with a shape,
 H130,,24,32,N02,"PETG, printed",,no drawing with a shape,
 H131,,24,32,N02,"PETG, printed",,no drawing with a shape,
 H132,,24,32,N02,"PETG, printed",,no drawing with a shape,
+H133,,24,32,N02,"PETG, printed",,no drawing with a shape,
 N02_001,,24,32,N02,EN AW-6082-T6,490x230x8,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
 N02_002,Se7eb3ef,24,32,N02,EN AW-6082-T6,32x44x12,,boxes and holes of its tables
 N02_003,S4437ce5,24,32,N02,EN AW-6082-T6,24x14x12,,boxes and holes of its tables
@@ -1550,8 +1548,8 @@ N02_024,,24,32,N02,"C45 ground, h6",14x14x3,shorter than 16 mm,boxes and holes o
 N02_027,S93e8b63,24,32,N02,S275JR,16x6x73,,boxes and holes of its tables
 N02_028,,24,32,N02,S275JR,16x7x6,slimmer than 8 mm,boxes and holes of its tables
 N02_029,,24,32,N02,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-H133,,1,1,N03,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-H134,Sae9f6be,1,1,N03,"PETG, printed",28x36x8,,"its solid, 5.78 cm3 in the list"
+H134,Sae9f6be,1,1,N03,EN AW-6082-T6,28x36x8,,"its solid, 5.78 cm3 in the list"
+H135,,1,1,N03,"PETG, printed",,no drawing with a shape,
 J279,Sb1ff0e0,1,1,N03,EN AW-6082-T6,99x68x28,,"its solid, 58.05 cm3 in the list"
 J280,S513df00,1,1,N03,EN AW-6082-T6,60x80x38,,"its solid, 56.33 cm3 in the list"
 J281,S5790009,1,1,N03,EN AW-6082-T6,60x68x38,,"its solid, 51.7 cm3 in the list"
@@ -1587,10 +1585,10 @@ N03_Z2_brakedZ_rack,S78df8f1,1,1,N03,"module 1 rack, C45",12x10x90,,"its solid, 
 N03_Z2_brakedZ_second_stage_belt_clamp,S3a1eb62,1,1,N03,EN AW-6082-T6,8x14x20,,"its solid, 0.005 kg in the list"
 N03_Z2_brakedZ_second_stage_belt_clamp_2,Sb5ed2b7,1,1,N03,EN AW-6082-T6,8x14x20,,"its solid, 0.005 kg in the list"
 N03_Z2_brakedZ_second_stage_rail,S1c96808,1,1,N03,EN AW-6082-T6,20x8x103,,"its solid, 0.042 kg in the list"
-H135,,1,1,N04,"PETG, printed",,no drawing with a shape,
 H136,,1,1,N04,"PETG, printed",,no drawing with a shape,
 H137,,1,1,N04,"PETG, printed",,no drawing with a shape,
 H138,,1,1,N04,"PETG, printed",,no drawing with a shape,
+H139,,1,1,N04,"PETG, printed",,no drawing with a shape,
 J291,S361cbc7,1,1,N04,EN AW-6082-T6,128x62x32,,"its solid, 77.7 cm3 in the list"
 J292,Sf766068,1,1,N04,EN AW-6082-T6,47x66x26,,"its solid, 38.36 cm3 in the list"
 J293,Sba0728f,1,1,N04,EN AW-6082-T6,28x42x26,,"its solid, 20.58 cm3 in the list"
@@ -1639,8 +1637,8 @@ N04_Z7_probe_slide_coupling_housing,,1,1,N04,EN AW-6082-T6,42x42x40,a cone that 
 N04_Z7_probe_slide_fixed_block,S8ba53f1,1,1,N04,EN AW-6082-T6,28x28x20,,"its solid, 0.032 kg in the list"
 N04_Z7_probe_slide_nut,S44cee1c,1,1,N04,EN AW-7075-T6,28x28x16,,"its solid, 0.025 kg in the list"
 N04_Z7_probe_slide_rail,S3c15c37,1,1,N04,EN AW-6082-T6,8x20x62,,"its solid, 0.026 kg in the list"
-H146,S9695814,1,1,N07,"PETG, printed",80x115x10,,"its solid, 87.81 cm3 in the list"
 H147,,1,1,N07,"PETG, printed",,no drawing with a shape,
+H148,,1,1,N07,"PETG, printed",,no drawing with a shape,
 J328,Sa95e278,1,1,N07,EN AW-6082-T6,20x80x12,,"its solid, 19.93 cm3 in the list"
 J329,S8b84816,1,1,N07,EN AW-6082-T6,34x28x38,,"its solid, 22.99 cm3 in the list"
 J330,S7fd6877,1,1,N07,EN AW-6082-T6,42x48x60,,"its solid, 65.46 cm3 in the list"
@@ -1749,9 +1747,9 @@ own_N07_Y3_rod_1105,,1,1,N07,"C45 ground, h6",5.0x36.0x5.0,slimmer than 8 mm,"it
 own_N07_Y3_rod_945,,1,1,N07,"C45 ground, h6",5.0x36.0x5.0,slimmer than 8 mm,"its solid, 0.71 cm3 in the list"
 own_N07_Y3_saddle,S76b3f73,1,1,N07,"PETG, printed",24.0x21.0x24.2,,"its solid, 5.3 cm3 in the list"
 units_N07_R11_mandrel_hub,,1,1,N07,C45 bright,70.0x114.0x70.0,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 53.47 cm3 in the list"
-H148,,1,1,N08,"PETG, printed",,no drawing with a shape,
 H149,,1,1,N08,"PETG, printed",,no drawing with a shape,
 H150,,1,1,N08,"PETG, printed",,no drawing with a shape,
+H151,,1,1,N08,"PETG, printed",,no drawing with a shape,
 J336,S48718db,1,1,N08,EN AW-6082-T6,67x60x38,,"its solid, 63.22 cm3 in the list"
 J337,S3698495,1,1,N08,EN AW-6082-T6,30x68x78,,"its solid, 67.03 cm3 in the list"
 J338,,1,1,N08,EN AW-6082-T6,77x567x89,longer than 492 mm,"its solid, 323.16 cm3 in the list"
@@ -1826,8 +1824,7 @@ feeds_N08_F6_spool_7,S87a1051,1,1,N08,"PETG, printed",19.0x26.0x26.0,,"its solid
 units_N08_R5_bracket,Sa53a36a,1,1,N08,S275JR,21.0x24.0x40.5,,"its solid, 4.35 cm3 in the list"
 units_N08_R5_elbow,S6ff8142,1,1,N08,"PETG, printed",19.0x10.0x5.8,,"its solid, 0.95 cm3 in the list"
 G1-G6,,1,1,N09,"ASA black, printed",,no drawing with a shape,
-H151,,1,1,N09,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-H152,Se00b76c,1,1,N09,"ASA, printed",60x60x64,,"its solid, 137.63 cm3 in the list"
+H152,Se00b76c,1,1,N09,EN AW-6082-T6,60x60x64,,"its solid, 137.63 cm3 in the list"
 H153,,1,1,N09,"ASA, printed",,no drawing with a shape,
 H154,,1,1,N09,"ASA, printed",,no drawing with a shape,
 J346,S2e04613,1,1,N09,EN AW-6082-T6,30x64x42,,"its solid, 36.21 cm3 in the list"
@@ -1907,6 +1904,7 @@ feeds_N09_gate_packer_R,,1,1,N09,S275JR,17.0x1.0x245.0,thinner than 3 mm,"its so
 G1-G7,,1,1,N10,"PETG black, printed",,no drawing with a shape,
 H157,,1,1,N10,"PETG, printed",,no drawing with a shape,
 H158,,1,1,N10,"PETG, printed",,no drawing with a shape,
+H159,,1,1,N10,"PETG, printed",,no drawing with a shape,
 J366,S123a2f5,1,1,N10,EN AW-6082-T6,51x34x7,,"its solid, 6.4 cm3 in the list"
 J367,Sac42dfe,1,1,N10,EN AW-6082-T6,60x137x70,,"its solid, 115.72 cm3 in the list"
 J368,Sf4dc42f,1,1,N10,EN AW-6082-T6,22x64x7,,"its solid, 6.39 cm3 in the list"
@@ -1967,7 +1965,6 @@ N10_Z6_guided_lift1_pulley_shaft,Sfee6ad2,1,1,N10,"C45 ground, h6",8x8x51,,"its 
 N10_Z7_braked_shoe_cylinder_housing,S8dfeb41,1,1,N10,EN AW-6060-T66,44.0x120.0x130.0,,"its solid, 566.4 cm3 in the list"
 N10_Z7_braked_shoe_cylinder_slider_ram,Sab16077,1,1,N10,S235 bright flat,28.2x60.6x10.5,,"its solid, 12.24 cm3 in the list"
 N10_Z7_braked_shoe_cylinder_strap,,1,1,N10,S275JR,2.0x49.0x12.0,thinner than 3 mm,"its solid, 1.14 cm3 in the list"
-H159,,1,1,N11,"PETG, printed",,no drawing with a shape,
 H160,,1,1,N11,"PETG, printed",,no drawing with a shape,
 I1-I10,,1,1,N11,"PETG black, printed",,no drawing with a shape,
 I1-I6,,1,1,N11,"PETG black, printed",,no drawing with a shape,
@@ -2028,7 +2025,8 @@ units_N11_R4_nose,Se24806a,1,1,N11,S275JR,20.0x20.0x44.8,,"its solid, 11.8 cm3 i
 units_N11_R4_sleeve_1,Sda5903c,1,1,N11,steel tube,9.4x9.4x24.0,,"its solid, 0.45 cm3 in the list"
 units_N11_R4_sleeve_2,Seee62cc,1,1,N11,C45 bright,11.0x11.0x25.0,,"its solid, 1.11 cm3 in the list"
 units_N11_R4_spindle,S26a5f80,1,1,N11,C45 bright,9.6x9.6x81.8,,"its solid, 3.93 cm3 in the list"
-H163,,1,1,N12,"PETG, printed",,no drawing with a shape,
+H162,,1,1,N12,"PETG, printed",,no drawing with a shape,
+H164,,1,1,N12,"PETG, printed",,no drawing with a shape,
 N12_001,S34b2545,1,1,N12,"C45 ground, h6",56x14x14,,boxes and holes of its tables
 N12_002,S31bcda3,1,1,N12,EN AW-6082-T6,36x55x40,,boxes and holes of its tables
 N12_003,S34b2545,1,1,N12,"C45 ground, h6",56x14x14,,boxes and holes of its tables
@@ -2055,7 +2053,6 @@ feeds_N12_jacks_tube_L,Sb073373,1,1,N12,EN AW-6082-T6,50.0x50.0x85.0,,"its solid
 feeds_N12_jacks_tube_R,Sb073373,1,1,N12,EN AW-6082-T6,50.0x50.0x85.0,,"its solid, 155.69 cm3 in the list"
 G1-G8,,1,1,N13,"PETG black, printed",,no drawing with a shape,
 G1-G9,,1,1,N13,"PETG black, printed",,no drawing with a shape,
-H165,,1,1,N13,"PETG, printed",,no drawing with a shape,
 Jigs_J19,,1,1,N13,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 N13_001,,1,1,N13,EN AW-6082-T6,920x620x10,longer than 492 mm,boxes and holes of its tables
 N13_002,S5b22a2e,1,1,N13,EN AW-6082-T6,280x140x6,,boxes and holes of its tables
@@ -2096,7 +2093,8 @@ feeds_N13_toggle_1_cover,S0d304e6,1,1,N13,S275JR,30.0x31.0x5.0,,"its solid, 4.47
 feeds_N13_toggle_1_pin,,1,1,N13,dowel pin ISO 8734,30.0x6.0x6.0,slimmer than 8 mm,"its solid, 0.85 cm3 in the list"
 feeds_N13_toggle_1_ram,Se409839,1,1,N13,S235 bright flat,14.0x92.0x14.0,,"its solid, 16.9 cm3 in the list"
 feeds_N13_toggle_1_stop_pin,,1,1,N13,dowel pin ISO 8734,3.0x3.0x12.1,shorter than 16 mm,"its solid, 0.09 cm3 in the list"
-H168,,1,1,N14,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
+H168,,1,1,N14,"PETG, printed",,no drawing with a shape,
+H169,S10b8f69,1,1,N14,EN AW-6082-T6,40x28x10,,"its solid, 8.94 cm3 in the list"
 J386,,1,1,N14,EN AW-6082-T6,382x64x43,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 155.44 cm3 in the list"
 J387,,1,1,N14,EN AW-6082-T6,124x98x111,it is not one piece,"its solid, 204.02 cm3 in the list"
 J388,S2f9632e,1,1,N14,EN AW-6082-T6,72x60x24,,"its solid, 70.96 cm3 in the list"
@@ -2155,8 +2153,8 @@ N14_Y2_408_linear_motor_rail,,1,1,N14,S235 bright flat,20x597x8,longer than 492 
 N14_Y2_408_linear_motor_reducing_bush_12,,1,1,N14,S275JR,10x10x12,shorter than 16 mm,"its solid, 0.003 kg in the list"
 N14_Z3_brake_drive_rack,S370a639,1,1,N14,"module 1 rack, C45",10x12x258,,"its solid, 0.24 kg in the list"
 N14_Z3_brake_drive_rail,Sb7fa842,1,1,N14,EN AW-6082-T6,8x20x271,,"its solid, 0.115 kg in the list"
-H173,,1,1,N16,"PETG, printed",,no drawing with a shape,
 H174,,1,1,N16,"PETG, printed",,no drawing with a shape,
+H175,,1,1,N16,"PETG, printed",,no drawing with a shape,
 J414,,1,1,N16,EN AW-6082-T6,29x20x1,thinner than 3 mm,"its solid, 0.54 cm3 in the list"
 J415,Sfc23cb6,1,1,N16,EN AW-6082-T6,48x34x30,,"its solid, 21.76 cm3 in the list"
 J416,,1,1,N16,EN AW-6082-T6,351x20x1,thinner than 3 mm,"its solid, 6.93 cm3 in the list"
@@ -2283,9 +2281,9 @@ own_N16_Z5_post_-6,S491c632,1,1,N16,"C45 ground, h6",8.0x8.0x39.0,,"its solid, 1
 own_N16_Z5_post_32,S491c632,1,1,N16,"C45 ground, h6",8.0x8.0x39.0,,"its solid, 1.79 cm3 in the list"
 own_N16_Z5_shaft_a,,1,1,N16,"C45 ground, h6",6.0x103.0x6.0,slimmer than 8 mm,"its solid, 2.91 cm3 in the list"
 own_N16_Z5_shaft_b,,1,1,N16,"C45 ground, h6",6.0x103.0x6.0,slimmer than 8 mm,"its solid, 2.91 cm3 in the list"
-H175,,1,1,N17,"PETG, printed",,no drawing with a shape,
 H176,,1,1,N17,"PETG, printed",,no drawing with a shape,
 H177,,1,1,N17,"PETG, printed",,no drawing with a shape,
+H180,,1,1,N17,"PETG, printed",,no drawing with a shape,
 N17_001,,1,1,N17,EN AW-6082-T6,850x250x5,longer than 492 mm,boxes and holes of its tables
 N17_009,,1,1,N17,POM-C natural,240x200x160,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
 N17_014,Se9e40e8,1,1,N17,EN AW-6082-T6,200x156x8,,boxes and holes of its tables
@@ -2377,11 +2375,11 @@ own_N17_Z4_pin_R,Sbc99576,1,1,N17,"C45 ground, h6",8.0x8.0x44.0,,"its solid, 2.1
 own_N17_Z4_saddle_L,S0170a37,1,1,N17,"PETG, printed",28.0x18.2x29.5,,"its solid, 6.21 cm3 in the list"
 own_N17_Z4_saddle_R,Safeec00,1,1,N17,"PETG, printed",28.0x18.2x29.5,,"its solid, 6.21 cm3 in the list"
 own_N17_Z4_spacer,Sff78650,1,1,N17,EN AW-6060-T66,36.0x90.0x13.0,,"its solid, 40.13 cm3 in the list"
-H178,,1,1,N18,"PETG, printed",,no drawing with a shape,
-H179,,1,1,N18,"PETG, printed",,no drawing with a shape,
-H180,,1,1,N18,"PETG, printed",,no drawing with a shape,
 H181,,1,1,N18,"PETG, printed",,no drawing with a shape,
 H182,,1,1,N18,"PETG, printed",,no drawing with a shape,
+H183,,1,1,N18,"PETG, printed",,no drawing with a shape,
+H184,,1,1,N18,"PETG, printed",,no drawing with a shape,
+H185,,1,1,N18,"PETG, printed",,no drawing with a shape,
 J442,S9ebcf0a,1,1,N18,EN AW-6082-T6,129x23x133,,"its solid, 79.14 cm3 in the list"
 J443,Sd2a1b14,1,1,N18,EN AW-6082-T6,60x38x68,,"its solid, 53.62 cm3 in the list"
 J444,Se62f4ef,1,1,N18,EN AW-6082-T6,84x38x108,,"its solid, 137.37 cm3 in the list"
@@ -2548,7 +2546,7 @@ feeds_N18_X1_belt_clamp,S0c0bc4a,1,1,N18,EN AW-6082-T6,40.0x6.0x24.5,,"its solid
 feeds_N18_X1_idler,Sba21a57,1,1,N18,POM-C natural,23.0x23.0x11.0,,"its solid, 2.24 cm3 in the list"
 feeds_N18_X1_idler_spacer,,1,1,N18,C45 bright,8.0x8.0x6.5,shorter than 16 mm,"its solid, 0.19 cm3 in the list"
 feeds_N18_X1_motor_plate,Sff976ca,1,1,N18,EN AW-6082-T6,60.0x80.0x8.0,,"its solid, 32.09 cm3 in the list"
-H183,,1,1,N19,"PETG, printed",,no drawing with a shape,
+H186,,1,1,N19,"PETG, printed",,no drawing with a shape,
 J462,Sc3f3e79,1,1,N19,EN AW-6082-T6,60x48x4,,"its solid, 9.81 cm3 in the list"
 J463,Sc3f3e79,1,1,N19,EN AW-6082-T6,60x48x4,,"its solid, 9.81 cm3 in the list"
 J464,Se5c8f22,1,1,N19,EN AW-6082-T6,26x8x40,,"its solid, 6.12 cm3 in the list"
@@ -2618,12 +2616,11 @@ units_N19_camkey_key,Sb1e6302,1,1,N19,C45 bright,43.2x8.0x8.0,,"its solid, 0.8 c
 units_N19_camkey_washer,,1,1,N19,S275JR,1.2x9.0x9.0,thinner than 3 mm,"its solid, 0.07 cm3 in the list"
 units_N19_innerkey_key,,1,1,N19,C45 bright,40.0x14.0x14.0,a sloped face,"its solid, 2.51 cm3 in the list"
 units_N19_outerkey_key,,1,1,N19,C45 bright,40.0x14.0x14.0,a sloped face,"its solid, 2.51 cm3 in the list"
-H191,,1,1,S-Reference-witness,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-H192,,1,1,S-Reference-witness,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-H193,,1,1,S-Reference-witness,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-H194,S4a4ed1d,1,1,S-Reference-witness,"PETG, printed",15x20x20,,"its solid, 5.16 cm3 in the list"
-H195,S4a4ed1d,1,1,S-Reference-witness,"PETG, printed",15x20x20,,"its solid, 5.16 cm3 in the list"
-H196,S4a4ed1d,1,1,S-Reference-witness,"PETG, printed",15x20x20,,"its solid, 5.16 cm3 in the list"
+H194,S4a4ed1d,1,1,S-Reference-witness,EN AW-6082-T6,15x20x20,,"its solid, 5.16 cm3 in the list"
+H195,S4a4ed1d,1,1,S-Reference-witness,EN AW-6082-T6,15x20x20,,"its solid, 5.16 cm3 in the list"
+H196,S4a4ed1d,1,1,S-Reference-witness,EN AW-6082-T6,15x20x20,,"its solid, 5.16 cm3 in the list"
+H197,,1,1,S-Reference-witness,"PETG, printed",,no drawing with a shape,
+H199,,1,1,S-Reference-witness,"PETG, printed",,no drawing with a shape,
 J481,,1,1,S-Reference-witness,EN AW-6082-T6,24x7x1,thinner than 3 mm,"its solid, 0.15 cm3 in the list"
 J482,S4cc8bb3,1,1,S-Reference-witness,EN AW-6082-T6,26x38x42,,"its solid, 26.21 cm3 in the list"
 J483,Sf2dea77,1,1,S-Reference-witness,EN AW-6082-T6,34x68x48,,"its solid, 59.91 cm3 in the list"
@@ -2662,13 +2659,13 @@ feeds_S-Reference-witness_X1_plate_front1,S26349b1,1,1,S-Reference-witness,S275J
 feeds_S-Reference-witness_X1_plate_front2,S26349b1,1,1,S-Reference-witness,S275JR,30.0x22.0x4.0,,"its solid, 2.34 cm3 in the list"
 feeds_S-Reference-witness_X1_plate_rear1,S26349b1,1,1,S-Reference-witness,S275JR,30.0x22.0x4.0,,"its solid, 2.34 cm3 in the list"
 feeds_S-Reference-witness_X1_plate_rear2,S26349b1,1,1,S-Reference-witness,S275JR,30.0x22.0x4.0,,"its solid, 2.34 cm3 in the list"
-H203,Sdccdca8,1,1,S-Utility-witness,EN AW-6082-T6,20x108x12,,"its solid, 20.6 cm3 in the list"
-H204,Sdccdca8,1,1,S-Utility-witness,EN AW-6082-T6,20x108x12,,"its solid, 20.6 cm3 in the list"
-H205,,1,1,S-Utility-witness,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
-H206,,1,1,S-Utility-witness,"PETG, printed",61x64x82,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 244.92 cm3 in the list"
+H206,,1,1,S-Utility-witness,EN AW-6082-T6,61x64x82,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 244.92 cm3 in the list"
 H207,S4b5b0f5,1,1,S-Utility-witness,EN AW-6082-T6,54x64x82,,"its solid, 214.57 cm3 in the list"
 H208,S6c9b051,1,1,S-Utility-witness,EN AW-6082-T6,60x64x82,,"its solid, 246.06 cm3 in the list"
 H209,,1,1,S-Utility-witness,"PETG, printed",,no drawing with a shape,
+H210,,1,1,S-Utility-witness,EN AW-6082-T6,61x64x82,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 244.92 cm3 in the list"
+H211,,1,1,S-Utility-witness,EN AW-6082-T6,61x64x82,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 244.92 cm3 in the list"
+H212,,1,1,S-Utility-witness,"PETG, printed",,no drawing with a shape,
 J495,Sd89f675,1,1,S-Utility-witness,EN AW-6082-T6,28x68x76,,"its solid, 53.45 cm3 in the list"
 J496,Scd370b0,1,1,S-Utility-witness,EN AW-6082-T6,36x94x60,,"its solid, 60.83 cm3 in the list"
 J497,Sca4b52d,1,1,S-Utility-witness,EN AW-6082-T6,21x74x60,,"its solid, 54.95 cm3 in the list"
@@ -3067,17 +3064,17 @@ H067,S00e0e3c,0,1,E-Rotary,"aluminium 6082, milled",104x104x24,,"its solid, 243.
 H087,S55b2ed2,0,1,H-Datum-fixture,"aluminium 6082, milled",36x36x68,,"its solid, 80.02 cm3 in the list"
 H088,S55b2ed2,0,1,H-Datum-fixture,"aluminium 6082, milled",36x36x68,,"its solid, 80.02 cm3 in the list"
 H089,S0d9cd63,0,1,H-Datum-fixture,"aluminium 6082, milled",36x36x68,,"its solid, 79.99 cm3 in the list"
-H114,,0,1,L-Lot-gate,"aluminium 6082, milled",64x140x65,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 503.65 cm3 in the list"
 H115,,0,1,L-Recovery-bench,"aluminium 6082, milled",104x104x100,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 1035.19 cm3 in the list"
 H118,,0,1,L-Recovery-bench,"aluminium 6082, milled",104x104x100,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 1035.19 cm3 in the list"
+H120,,0,1,L-Recovery-bench,"aluminium 6082, milled",104x104x100,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 1035.19 cm3 in the list"
 H145,S9695814,0,1,N06,"aluminium 6082, milled",80x115x10,,"its solid, 87.81 cm3 in the list"
-H169,S10b8f69,0,1,N14,"aluminium 6082, milled",40x28x10,,"its solid, 8.94 cm3 in the list"
+H146,S9695814,0,1,N06,"aluminium 6082, milled",80x115x10,,"its solid, 87.81 cm3 in the list"
 H170,S60b1a57,0,1,N15,"aluminium 6082, milled",28x48x180,,"its solid, 174.32 cm3 in the list"
 H171,,0,1,N15,"aluminium 6082, milled",90x90x92,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 730.94 cm3 in the list"
 H172,S60b1a57,0,1,N15,"aluminium 6082, milled",28x48x180,,"its solid, 174.32 cm3 in the list"
 H202,S88ba47d,0,1,S-Service-cassette,"aluminium 6082, milled",100x80x24,,"its solid, 142.47 cm3 in the list"
-H210,,0,1,S-Utility-witness,"aluminium 6082, milled",61x64x82,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 244.92 cm3 in the list"
-H211,,0,1,S-Utility-witness,"aluminium 6082, milled",61x64x82,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm","its solid, 244.92 cm3 in the list"
+H203,Sdccdca8,0,1,S-Service-cassette,"aluminium 6082, milled",20x108x12,,"its solid, 20.6 cm3 in the list"
+H204,Sdccdca8,0,1,S-Service-cassette,"aluminium 6082, milled",20x108x12,,"its solid, 20.6 cm3 in the list"
 A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,Saa6bb43,0,1,A-Regrip-cradle,EN AW-6082-T6,30x30x3,,"its solid, 0.003 kg in the list"
 A-Regrip-cradle_Z6_Z_braked_screw_coupling_housing,,0,1,A-Regrip-cradle,EN AW-6082-T6,42x42x40,a cone that is no countersink,"its solid, 0.113 kg in the list"
 A-Regrip-cradle_Z6_Z_braked_screw_fixed_block,Sed6197b,0,1,A-Regrip-cradle,EN AW-6082-T6,28x28x20,,"its solid, 0.031 kg in the list"
@@ -3312,10 +3309,11 @@ A-Regrip-cradle_036,Sf811dc2,0,1,A-Regrip-cradle,EN AW-6082-T6,48x28.56x116,,box
 A-Regrip-cradle_037,S6184ce2,0,1,A-Regrip-cradle,EN AW-6082-T6,44x44x116,,boxes and holes of its tables
 A-Regrip-cradle_038,S2aeaf67,0,1,A-Regrip-cradle,EN AW-6082-T6,20x152x16,,boxes and holes of its tables
 A-Regrip-cradle_042,S6ca92f6,0,1,A-Regrip-cradle,EN AW-6082-T6,14x8x19,,boxes and holes of its tables
-A-Regrip-cradle_043,S25347a1,0,1,A-Regrip-cradle,EN AW-6082-T6,14x8x19,,boxes and holes of its tables
+A-Regrip-cradle_043,S4047f06,0,1,A-Regrip-cradle,EN AW-6082-T6,14x8x19,,boxes and holes of its tables
 A-Regrip-cradle_044,S51baa92,0,1,A-Regrip-cradle,EN AW-6082-T6,24x10x6,,boxes and holes of its tables
 A-Regrip-cradle_045,S51baa92,0,1,A-Regrip-cradle,EN AW-6082-T6,24x10x6,,boxes and holes of its tables
-A-Regrip-cradle_S01,S696ce41,0,1,A-Regrip-cradle,EN AW-6082-T6,14x14x22,,boxes and holes of its tables
+A-Regrip-cradle_S01,S5c5a85e,0,1,A-Regrip-cradle,EN AW-6082-T6,14x22x14,,boxes and holes of its tables
+A-Regrip-cradle_S02,S5c5a85e,0,1,A-Regrip-cradle,EN AW-6082-T6,14x22x14,,boxes and holes of its tables
 C-Dry-pattern-bench_001,,0,1,C-Dry-pattern-bench,EN AW-6082-T6,350x440x228,"welded, its pieces are pulled by the seams",boxes and holes of its tables
 C-Dry-pattern-bench_002,Sb831d8b,0,1,C-Dry-pattern-bench,"C45 ground, h6",20x12x12,,boxes and holes of its tables
 C-Dry-pattern-bench_003,S23cc206,0,1,C-Dry-pattern-bench,"C45 ground, h6",20x12x12,,boxes and holes of its tables

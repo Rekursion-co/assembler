@@ -27,7 +27,7 @@ load,stands,up,metal,blanks,pallets,cutters,heads,kg,cut_s,other_s,people_s,stil
 26,end,30,steel,2,0,,H3.3 HC HT4,24,543,354,1050,810,0,0,0,"Programs/Frame/098_yn.holes+Programs/Frame/098_yp.holes@0.0,0.0,410.0,828.0|Programs/Frame/099_yn.holes+Programs/Frame/099_yp.holes@0.0,1032.0,410.0,828.0"
 27,end,30,steel,2,0,,H3.3 HC HT4,25,543,342,1050,810,0,0,0,"Programs/Frame/100_yn.holes+Programs/Frame/100_yp.holes@0.0,0.0,410.0,828.0|Programs/Frame/101_yp.holes@0.0,1032.0,410.0,828.0"
 28,end,30,steel,2,0,,H3.3 HC HT4,25,543,330,900,660,0,0,0,"Programs/Frame/104_yn.holes@0.0,0.0,410.0,828.0|Programs/Frame/105_yn.holes@0.0,1032.0,410.0,828.0"
-29,end,30,steel,2,0,,H3.3 HC HT4,25,611,354,1050,810,0,0,0,"Programs/Frame/106_yn.holes+Programs/Frame/106_yp.holes@0.0,0.0,410.0,828.0|Programs/Frame/107_yn.holes+Programs/Frame/107_yp.holes@0.0,1032.0,410.0,828.0"
+29,end,30,steel,2,0,,H3.3 HC HT4,24,611,354,1050,810,0,0,0,"Programs/Frame/106_yn.holes+Programs/Frame/106_yp.holes@0.0,0.0,410.0,828.0|Programs/Frame/107_yn.holes+Programs/Frame/107_yp.holes@0.0,1032.0,410.0,828.0"
 30,end,30,steel,2,0,,H3.3 HC HT4,24,611,342,1050,810,0,0,0,"Programs/Frame/108_yn.holes+Programs/Frame/108_yp.holes@0.0,0.0,410.0,828.0|Programs/Frame/109_yn.holes@0.0,1032.0,410.0,828.0"
 31,end,30,steel,2,0,,H3.3 HC HT4,24,815,354,1050,810,0,0,0,"Programs/Frame/110_yn.holes+Programs/Frame/110_yp.holes@0.0,0.0,410.0,828.0|Programs/Frame/113_yn.holes+Programs/Frame/113_yp.holes@0.0,1032.0,410.0,828.0"
 32,end,30,steel,2,0,,H3.3 HC HT4,24,483,342,900,660,0,0,0,"Programs/Frame/114_yp.holes@0.0,0.0,410.0,828.0|Programs/Frame/115_yn.holes+Programs/Frame/115_yp.holes@0.0,1032.0,410.0,828.0"

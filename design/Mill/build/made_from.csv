@@ -19,10 +19,10 @@ script,src/cellsolid.py,7eeaa194764aedef7bb9019e7030985e
 script,src/partgeo.py,149173c24ea7d6683476a4b2977897d7
 script,src/sheets.py,373243dece5a21067b77bd36a49655c3
 script,src/fits.py,e9174de9def6ec033a1a64553e676e9b
-script,src/cutlist.py,3b550c15fa4a7afa8382e6d4a14581d5
+script,src/cutlist.py,2acbf445117497ddd9ef6ed5134405d6
 script,src/inspection.py,b8bf9e4799d9b703bc8d5c3e4eb3d2f9
 script,src/fixings.py,7a3d0517ee128b553df5f6d3a401f7d8
-script,src/release.py,54be3daa77e8b701fa0c5bc27f7c18b8
+script,src/release.py,b1069646456db2217dd1fd4f37f30d4c
 made,Mill/build/open_points.csv,786a09c5342bc58970aa301a2c947e1f
 made,Mill/build/cut_list.csv,302b2b8e3409890014a1420eb7bb7d11
 made,Mill/build/drawings.pdf,e73adc57417838abbf2d147213585535

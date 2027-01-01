@@ -164,7 +164,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",contract,"Bench and Winding stations, bought parts",-0.74,-409.27,-491.12,only for Winding
 "19 places wait whose job a cell does, or that nothing uses",contract,Circuit boards,-2,-116.69,-140.03,"only for C-Forge-verification, C-Offline-controls"
 "19 places wait whose job a cell does, or that nothing uses",material,aluminium cut to size,-294.882,-1548.48,-1858.18,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-196.268,-941.57,-1129.89,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"19 places wait whose job a cell does, or that nothing uses",material,aluminium bar,-196.282,-941.64,-1129.97,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,S275JR,-24.225,-46.49,-55.78,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,POM-C natural,-7.794,-167.96,-201.56,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Winder, H-Turning, N02-D, N15, N20, S-Dry-exchange"
 "19 places wait whose job a cell does, or that nothing uses",material,"C45 ground, h6",-6.575,-55.51,-66.62,"only for E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05"
@@ -207,7 +207,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x16,-286,-22.25,-26.70,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x20,-195,-15.17,-18.21,"only for A-Regrip-cradle, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Turning, N02-D, N05, N06, N15, N20, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x25,-8,-0.62,-0.75,only for H-Turning
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x30,-1,-0.08,-0.09,only for A-Regrip-cradle
+"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x30,-2,-0.16,-0.19,only for A-Regrip-cradle
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x35,-2,-0.16,-0.19,only for N05
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M4x8,-37,-2.88,-3.45,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Metrology, E-Rotary, H-Finishing, H-Mill-drill, N15, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x10,-61,-4.75,-5.69,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, N05, N15, S-Dry-exchange, S-Service-cassette"
@@ -216,7 +216,6 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x16,-258,-20.07,-24.09,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x20,-122,-9.49,-11.39,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x25,-24,-1.87,-2.24,"only for A-Regrip-cradle, H-Finishing, H-Turning"
-"19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M5x35,-1,-0.08,-0.09,only for A-Regrip-cradle
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 4762 M6x25,-2,-0.16,-0.19,only for S-Service-cassette
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M3x10,-8,-0.62,-0.75,only for H-Turning
 "19 places wait whose job a cell does, or that nothing uses",material,ISO 7380-1 M4x10,-2,-0.16,-0.19,only for S-Dry-exchange
@@ -2653,7 +2652,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x16,0,0.35,0.42,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x20,0,0.33,0.40,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x25,0,-0.02,-0.02,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x30,0,0.08,0.09,cents
+correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x30,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x35,0,0.16,0.19,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x50,0,0.39,0.47,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M4x55,0,-0.38,-0.45,cents
@@ -2666,7 +2665,6 @@ correction: every line in cents: the price list has whole dollars,material,ISO 4
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x16,0,-0.32,-0.39,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x20,0,-0.21,-0.26,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x25,0,0.07,0.08,cents
-correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x35,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x60,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M5x8,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 4762 M6x10,0,-0.42,-0.50,cents

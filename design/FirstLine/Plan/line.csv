@@ -118,11 +118,11 @@ day,place,task,start_day,end_day,person_until_day,parts_ready_day
 9,A-Service-holder,assemble,8.59,9.36,9.36,8.26
 10,N01,test on bench,9.25,9.79,9.52,
 10,N03,test on bench,9.36,9.57,9.46,
-10,C-Board-production,assemble,9.36,9.91,9.91,8.51
+10,C-Board-production,assemble,9.36,9.91,9.91,8.5
 10,A-Datum-press,test on bench,9.46,9.66,9.55,
 10,C-Passive-scanner,assemble,9.51,10.53,10.53,8.65
 10,E-Drive,assemble,9.52,9.82,9.82,8.51
-10,E-Harness,assemble,9.55,10.34,10.34,8.58
+10,E-Harness,assemble,9.55,10.34,10.34,8.57
 10,N17,test on bench,9.82,10.64,10.39,
 10,A-Lead-comb,test on bench,9.91,10.49,10.35,
 11,A-Service-holder,test on bench,10.34,10.63,10.48,
@@ -135,8 +135,8 @@ day,place,task,start_day,end_day,person_until_day,parts_ready_day
 11,C-Passive-scanner,test on bench,10.73,11.47,11.25,
 11,E-Harness,test on bench,10.87,11.43,11.3,
 11,H-Finger-jig,test on bench,10.87,11.39,11.29,
-12,H-Stock-saw,assemble,11.25,11.82,11.82,9.91
-12,N11,assemble,11.29,11.76,11.76,10.09
+12,H-Stock-saw,assemble,11.25,11.82,11.82,9.9
+12,N11,assemble,11.29,11.76,11.76,10.08
 12,N13,assemble,11.3,11.55,11.55,9.91
 12,H-Assembly-jig,test on bench,11.55,11.84,11.67,
 12,H-Form-press,test on bench,11.67,12.25,11.79,

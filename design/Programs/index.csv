@@ -15,8 +15,7 @@ A-Datum-press/011_zp.nc,A-Datum-press,011,Sled,z+,100x120x16,4,3.1,1 of 1,17x17,
 A-Datum-press/013_zn.nc,A-Datum-press,013,Jaw carriage-1,z-,40x24x24,2,2.0,1 of 1,26x14,24,stepped block: outline first
 A-Datum-press/015_zn.nc,A-Datum-press,015,Jaw carriage1,z-,40x24x24,2,2.0,1 of 1,26x14,24,stepped block: outline first
 A-Datum-press/016_zp.nc,A-Datum-press,016,Socket,z+,30x30x12,4,2.1,1 of 1,17x17,12,
-A-Datum-press/018_zn.nc,A-Datum-press,018,Exchange nose,z-,14x14x23.5,1,1.3,1 of 1,0x0,16,
-,A-Datum-press,018,Exchange nose,z+,14x14x23.5,0,0.0,1 of 1,0x0,16,stud dia 5 by hand or on the lathe
+,A-Datum-press,018,Exchange nose,z+,14x14x19.8,0,0.0,1 of 1,0x0,16,stud dia 5 by hand or on the lathe
 A-Datum-press/021_yp.nc,A-Datum-press,021,Driven slide,y+,36x36x30,6,6.4,1 of 1,21x19,36,
 A-Datum-press/021_zp.nc,A-Datum-press,021,Driven slide,z+,36x36x30,4,3.2,1 of 1,21x22,30,
 A-Datum-press/022_zn.nc,A-Datum-press,022,Post-1,z-,36x36x236,3,8.4,1 of 1,15x15,236,
@@ -93,7 +92,7 @@ A-Regrip-cradle/037_zn.nc,A-Regrip-cradle,037,Land 19 Raised seat,z-,44x44x116,8
 A-Regrip-cradle/038_xp.nc,A-Regrip-cradle,038,Hook beam,x+,20x152x16,6,3.8,1 of 1,132x6,20,
 A-Regrip-cradle/038_zp.nc,A-Regrip-cradle,038,Hook beam,z+,20x152x16,8,3.5,1 of 1,140x0,16,
 A-Regrip-cradle/042_yp.nc,A-Regrip-cradle,042,Hook tab-1,y+,14x8x19,1,1.4,1 of 1,0x0,8,
-A-Regrip-cradle/043_yp.nc,A-Regrip-cradle,043,Hook tab1,y+,14x8x19,1,1.4,1 of 1,0x0,8,
+A-Regrip-cradle/043_yn.nc,A-Regrip-cradle,043,Hook tab1,y-,14x8x19,1,1.4,1 of 1,0x0,8,
 A-Regrip-cradle/044_xp.nc,A-Regrip-cradle,044,Probe arm-1,x+,24x10x6,1,1.5,1 of 1,0x0,24,
 A-Regrip-cradle/044_zp.nc,A-Regrip-cradle,044,Probe arm-1,z+,24x10x6,1,1.4,1 of 1,0x0,6,
 A-Regrip-cradle/045_xp.nc,A-Regrip-cradle,045,Probe arm1,x+,24x10x6,1,1.5,1 of 1,0x0,24,
