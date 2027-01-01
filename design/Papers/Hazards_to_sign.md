@@ -4,7 +4,7 @@
 
 For the competent person. Each line is one entry of [hazards.csv](hazards.csv). Sign a line only after you have seen the evidence and the named tests have passed. An empty line means: not accepted. Nothing on these sheets is signed yet, and nobody may work on the line before all of them are.
 
-144 hazards. Risk that is left by our own judgement: 119 low, 25 medium. Your judgement goes first.
+143 hazards. Risk that is left by our own judgement: 118 low, 25 medium. Your judgement goes first.
 
 ## Crushing
 
@@ -62,14 +62,14 @@ Evidence: [Electrical/safety.csv](../Electrical/safety.csv), [Electrical/Safety/
 | 108 | N14 | 3 driven axes. Strongest X1: up to 276 N. Most energy 0.3 J, longest stopping way 140 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
 | 111 | N15 | 4 driven axes. Strongest Y3: up to 916 N. Most energy 0.5 J, longest stopping way 89 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
 | 113 | N16 | 8 driven axes. Strongest Y3: up to 500 N. Most energy 0.8 J, longest stopping way 120 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 116 | N17 | 5 driven axes. Strongest Z4: up to 160 N. Most energy 1.6 J, longest stopping way 99 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 118 | N18 | 7 driven axes. Strongest Z4: up to 431 N. Most energy 0.9 J, longest stopping way 130 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 120 | N19 | 8 driven axes. Strongest Z4: up to 684 N. Most energy 0.3 J, longest stopping way 38 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 122 | N20 | 3 driven axes. Strongest X1: up to 51 N. Most energy 0.0 J, longest stopping way 73 mm | 1 1 1, a | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 123 | S-Dry-exchange | 3 driven axes. Strongest X1: up to 271 N. Most energy 0.1 J, longest stopping way 111 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 125 | S-Reference-witness | 1 driven axes. Strongest X1: up to 358 N. Most energy 0.0 J, longest stopping way 19 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 126 | S-Service-cassette | 3 driven axes. Strongest Y2: up to 662 N. Most energy 0.5 J, longest stopping way 120 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
-| 129 | S-Utility-witness | 1 driven axes. Strongest Y1: up to 325 N. Most energy 0.0 J, longest stopping way 24 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 115 | N17 | 5 driven axes. Strongest Z4: up to 160 N. Most energy 1.6 J, longest stopping way 99 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 117 | N18 | 7 driven axes. Strongest Z4: up to 431 N. Most energy 0.9 J, longest stopping way 130 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 119 | N19 | 8 driven axes. Strongest Z4: up to 684 N. Most energy 0.3 J, longest stopping way 38 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 121 | N20 | 3 driven axes. Strongest X1: up to 51 N. Most energy 0.0 J, longest stopping way 73 mm | 1 1 1, a | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 122 | S-Dry-exchange | 3 driven axes. Strongest X1: up to 271 N. Most energy 0.1 J, longest stopping way 111 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 124 | S-Reference-witness | 1 driven axes. Strongest X1: up to 358 N. Most energy 0.0 J, longest stopping way 19 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 125 | S-Service-cassette | 3 driven axes. Strongest Y2: up to 662 N. Most energy 0.5 J, longest stopping way 120 mm | 2 1 2, d | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
+| 128 | S-Utility-witness | 1 driven axes. Strongest Y1: up to 325 N. Most energy 0.0 J, longest stopping way 24 mm | 2 1 1, c | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | low | V1 V2 V3 |  |
 
 ## Magnet
 
@@ -87,7 +87,7 @@ Evidence: [Parts/order.csv](../Parts/order.csv)
 | 73 | L-Recovery-bench | Latching magnet | 1 1 1, a | Warning sign for pacemakers. Magnets handled one at a time with a wooden wedge | low | V8 |  |
 | 85 | N04 | X magnetic follower, Y magnetic follower, switch magnet | 1 1 1, a | Warning sign for pacemakers. Magnets handled one at a time with a wooden wedge | low | V8 |  |
 | 101 | N10 | latching magnet | 1 1 1, a | Warning sign for pacemakers. Magnets handled one at a time with a wooden wedge | low | V8 |  |
-| 124 | S-Dry-exchange | Magnet carriage | 1 1 1, a | Warning sign for pacemakers. Magnets handled one at a time with a wooden wedge | low | V8 |  |
+| 123 | S-Dry-exchange | Magnet carriage | 1 1 1, a | Warning sign for pacemakers. Magnets handled one at a time with a wooden wedge | low | V8 |  |
 
 ## Falling axis
 
@@ -119,9 +119,9 @@ Evidence: [Electrical/stopping.csv](../Electrical/stopping.csv)
 | 109 | N14 | Z3 carries 2.2 kg. Brake 0.4 Nm for 0.087 Nm needed | 1 1 2, b | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
 | 112 | N15 | Z4 carries 6.2 kg. Brake 0.4 Nm for 0.245 Nm needed | 2 1 2, d | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
 | 114 | N16 | Z6 carries 7.7 kg. Brake 0.4 Nm for 0.152 Nm needed | 2 1 2, d | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
-| 119 | N18 | Z4 carries 6.5 kg. Brake 0.4 Nm for 0.05 Nm needed | 2 1 2, d | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
-| 121 | N19 | Z4 carries 4.1 kg. Brake 0.4 Nm for 0.025 Nm needed | 1 1 2, b | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
-| 127 | S-Service-cassette | Z3 carries 3.1 kg. Brake 0.4 Nm for 0.097 Nm needed | 1 1 2, b | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
+| 118 | N18 | Z4 carries 6.5 kg. Brake 0.4 Nm for 0.05 Nm needed | 2 1 2, d | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
+| 120 | N19 | Z4 carries 4.1 kg. Brake 0.4 Nm for 0.025 Nm needed | 1 1 2, b | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
+| 126 | S-Service-cassette | Z3 carries 3.1 kg. Brake 0.4 Nm for 0.097 Nm needed | 1 1 2, b | Brake closes without current. Prop or lowest place before anybody reaches under it | low | V5 |  |
 
 ## Cutting or stabbing
 
@@ -171,7 +171,7 @@ Evidence: [Papers/Fumes.md](Fumes.md), [Papers/fumes.csv](fumes.csv)
 | 58 | H-Polymer | flux clamp | 1 1 1, a | Extraction at the source, nitrile gloves, safety data sheet at the machine | medium | V8 |  |
 | 72 | L-Recovery-bench | Flux sensor | 1 1 1, a | Extraction at the source, nitrile gloves, safety data sheet at the machine | medium | V8 |  |
 | 93 | N08 | pasted PCB | 1 1 1, a | Extraction at the source, nitrile gloves, safety data sheet at the machine | medium | V8 |  |
-| 128 | S-Service-cassette | FluxLatch | 1 1 1, a | Extraction at the source, nitrile gloves, safety data sheet at the machine | medium | V8 |  |
+| 127 | S-Service-cassette | FluxLatch | 1 1 1, a | Extraction at the source, nitrile gloves, safety data sheet at the machine | medium | V8 |  |
 
 ## Burn
 
@@ -204,8 +204,7 @@ Evidence: [Electrical/vacuum.csv](../Electrical/vacuum.csv)
 | 104 | N11 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
 | 107 | N13 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
 | 110 | N14 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
-| 115 | N16 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
-| 117 | N17 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 116 | N17 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
 
 ## Electric shock
 
@@ -215,7 +214,7 @@ Evidence: [Electrical/circuits.csv](../Electrical/circuits.csv), [Electrical/Cab
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 130 | Whole line | 230 V in the power cabinet and at the 48 V supplies, the servo drives and the heaters. Everything else 48 V or less | 2 1 2, d | Residual current devices 30 mA for every 230 V circuit, every metal frame earthed, cabinets locked, work only by a licensed electrician | medium | E1 to E8 |  |
+| 129 | Whole line | 230 V in the power cabinet and at the 48 V supplies, the servo drives and the heaters. Everything else 48 V or less | 2 1 2, d | Residual current devices 30 mA for every 230 V circuit, every metal frame earthed, cabinets locked, work only by a licensed electrician | medium | E1 to E8 |  |
 
 ## Somebody is locked in
 
@@ -225,7 +224,7 @@ Evidence: [Electrical/safety.csv](../Electrical/safety.csv), [Electrical/Safety/
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 131 | Whole line | A second person starts the line while the first is inside | 2 1 2, d | Everybody who goes in hangs an own padlock into the hasp of the door switch, so its tongue cannot enter. Reset button outside each door, horn 5 s before power comes, open button and escape release inside at every door | medium | V4 |  |
+| 130 | Whole line | A second person starts the line while the first is inside | 2 1 2, d | Everybody who goes in hangs an own padlock into the hasp of the door switch, so its tongue cannot enter. Reset button outside each door, horn 5 s before power comes, open button and escape release inside at every door | medium | V4 |  |
 
 ## Fire
 
@@ -235,7 +234,7 @@ Evidence: [Electrical/heaters.csv](../Electrical/heaters.csv), [Electrical/feeds
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 132 | Whole line | Heaters, soldering, lithium cells of the product, short circuit | 2 1 1, c | A fuse where each cable starts, two limits for each heater, smoke alarm with contact to the emergency stop, a second alarm that calls a phone, CO2 and lithium extinguisher, fire blanket | medium | V9 |  |
+| 131 | Whole line | Heaters, soldering, lithium cells of the product, short circuit | 2 1 1, c | A fuse where each cable starts, two limits for each heater, smoke alarm with contact to the emergency stop, a second alarm that calls a phone, CO2 and lithium extinguisher, fire blanket | medium | V9 |  |
 
 ## Reaching over or through the guard
 
@@ -245,7 +244,7 @@ Evidence: [Frame/guard.csv](../Frame/guard.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 133 | Whole line | Fingers through openings, climbing | 2 1 1, c | Openings and height by ISO 13857, checked in guard.py. Panels only come off with a tool | low | V6 |  |
+| 132 | Whole line | Fingers through openings, climbing | 2 1 1, c | Openings and height by ISO 13857, checked in guard.py. Panels only come off with a tool | low | V6 |  |
 
 ## Noise
 
@@ -255,7 +254,7 @@ Evidence: [Papers/validation.csv](validation.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 134 | Whole line | Vacuum pumps, extraction, saw | 1 2 1, b | Pumps in a box. Measure: above 80 dB(A) hearing protection | medium | V10 |  |
+| 133 | Whole line | Vacuum pumps, extraction, saw | 1 2 1, b | Pumps in a box. Measure: above 80 dB(A) hearing protection | medium | V10 |  |
 
 ## Trolley runs into a person or tips
 
@@ -265,7 +264,7 @@ Evidence: [Papers/validation.csv](validation.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 135 | Transport | Truck pushed by hand, up to the load on its plate | 1 2 1, b | Lowest shelf first, brake on two wheels, 1 m free aisle, nobody pulls it backwards | low | V8 |  |
+| 134 | Transport | Truck pushed by hand, up to the load on its plate | 1 2 1, b | Lowest shelf first, brake on two wheels, 1 m free aisle, nobody pulls it backwards | low | V8 |  |
 
 ## Lifting
 
@@ -275,7 +274,7 @@ Evidence: [Papers/heavy.csv](heavy.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 136 | Assembly | 46 parts above 16 kg, the heaviest truck body 1 with 93 kg | 2 1 1, c | Workshop crane or two people, list in Papers/heavy.csv | medium | V8 |  |
+| 135 | Assembly | 46 parts above 16 kg, the heaviest truck body 1 with 93 kg | 2 1 1, c | Workshop crane or two people, list in Papers/heavy.csv | medium | V8 |  |
 
 ## Machine tools
 
@@ -285,7 +284,7 @@ Evidence: [Papers/validation.csv](validation.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 137 | Workshop | Used saws, mills and lathe | 2 2 1, d | Buy only with guard, emergency stop and brake working. Test before first use. Instruction signed by each person | medium | V8 |  |
+| 136 | Workshop | Used saws, mills and lathe | 2 2 1, d | Buy only with guard, emergency stop and brake working. Test before first use. Instruction signed by each person | medium | V8 |  |
 
 ## Welding
 
@@ -295,7 +294,7 @@ Evidence: [Papers/validation.csv](validation.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 138 | Workshop | Light, fumes, burns, shock. Aluminium TIG and steel MIG | 2 1 1, c | Curtain, extraction, helmet, dry gloves. By a trained welder. Test pieces broken before the first load-bearing seam | medium | V8 |  |
+| 137 | Workshop | Light, fumes, burns, shock. Aluminium TIG and steel MIG | 2 1 1, c | Curtain, extraction, helmet, dry gloves. By a trained welder. Test pieces broken before the first load-bearing seam | medium | V8 |  |
 
 ## Glue and dust
 
@@ -305,7 +304,7 @@ Evidence: [Papers/Fumes.md](Fumes.md)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 139 | Workshop | Epoxy, aluminium chips, PETG fumes | 1 2 1, b | Extraction, gloves. Aluminium and steel dust never in the same vacuum cleaner | low | V8 |  |
+| 138 | Workshop | Epoxy, aluminium chips, PETG fumes | 1 2 1, b | Extraction, gloves. Aluminium and steel dust never in the same vacuum cleaner | low | V8 |  |
 
 ## Fume at the solder and glue bench
 
@@ -315,7 +314,7 @@ Evidence: [Papers/Fumes.md](Fumes.md), [Papers/fumes.csv](fumes.csv), [inputs/fu
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 140 | Benches | Rosin fume of solder, vapour of alcohol and resin | 1 2 2, c | Hood with flange 120 mm from the work, extractor that blows outside, gloves, one damper for both benches | medium | V10 |  |
+| 139 | Benches | Rosin fume of solder, vapour of alcohol and resin | 1 2 2, c | Hood with flange 120 mm from the work, extractor that blows outside, gloves, a gate at each bench with one slide for both: only one bench has air | medium | V10 |  |
 
 ## Static charge
 
@@ -325,7 +324,7 @@ Evidence: [Papers/Fumes.md](Fumes.md), [Electrical/Cabinets/earth.csv](../Electr
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 141 | Benches | A person touches an open board | 1 1 1, a | Two earthed mats with wrist strap, strap tested before each shift | low | V8 |  |
+| 140 | Benches | A person touches an open board | 1 1 1, a | Two earthed mats with wrist strap, strap tested before each shift | low | V8 |  |
 
 ## Door does not open
 
@@ -335,7 +334,7 @@ Evidence: [Electrical/Safety/settings.md](../Electrical/Safety/settings.md), [El
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 142 | Whole line | Power cut or broken lock while somebody is inside, or smoke | 2 1 1, c | Battery unit for the locks, open button inside, escape release at the back of each lock that opens it from inside | medium | V7 V3 |  |
+| 141 | Whole line | Power cut or broken lock while somebody is inside, or smoke | 2 1 1, c | Battery unit for the locks, open button inside, escape release at the back of each lock that opens it from inside | medium | V7 V3 |  |
 
 ## Unexpected start
 
@@ -345,7 +344,7 @@ Evidence: [Electrical/safety.csv](../Electrical/safety.csv), [Electrical/Safety/
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 143 | Control | Program or bus fault while somebody works at a machine | 2 1 2, d | The program cannot close the contactors: only the safety controller can. Bus watchdog stops every drive in 0.1 s | low | V1 V3 |  |
+| 142 | Control | Program or bus fault while somebody works at a machine | 2 1 2, d | The program cannot close the contactors: only the safety controller can. Bus watchdog stops every drive in 0.1 s | low | V1 V3 |  |
 
 ## Changing the filament
 
@@ -355,4 +354,4 @@ Evidence: [Control/START.md](../Control/START.md)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 144 | H-Polymer, shelf | Fingers in the gears of the extruder, hot nozzle behind the panel, 2 kg taken out at knee height with 45 cm of room | 1 1 1, a | Own padlock in the door switch before anybody goes in. Nozzle below 170 °C first. Both hands on the cartridge, the lid of the extruder stays on | low | V8 |  |
+| 143 | H-Polymer, shelf | Fingers in the gears of the extruder, hot nozzle behind the panel, 2 kg taken out at knee height with 45 cm of room | 1 1 1, a | Own padlock in the door switch before anybody goes in. Nozzle below 170 °C first. Both hands on the cartridge, the lid of the extruder stays on | low | V8 |  |

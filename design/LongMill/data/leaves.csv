@@ -443,6 +443,7 @@ Programs,S-Utility-witness_037,1,116 x 48 x 46.92,2,only a vice holds it
 Outlines,feeds_A-Datum-press_cell_seat_housing,1,28 x 28 x 9.6,2,no place for the clamps
 Outlines,feeds_E-Conversion_Y1_belt_clamp,1,40 x 22.5 x 5,3,too thin to be turned over
 Outlines,feeds_E-Winder_coupler_sleeve,1,40 x 12 x 10,4,no cutter reaches it
+Outlines,feeds_H-Stock-saw_hood_stand,1,125 x 108 x 80,4,cutter too long over so high a blank
 Outlines,feeds_N01_F4_a_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
 Outlines,feeds_N01_F4_a_plate_outer,1,93.2 x 42 x 6,2,too thin to be turned over
 Outlines,feeds_N01_F4_b_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
@@ -458,6 +459,10 @@ Outlines,feeds_N08_F6_cheek_right,1,46 x 43 x 6,2,too thin to be turned over
 Outlines,feeds_N08_F6_grooved_plate,1,192 x 160 x 14.5,5,no place for the clamps
 Outlines,feeds_N08_F6_motor_bracket,1,54 x 52 x 36,4,needs more metal along two axes
 Outlines,feeds_N09_F4_coil_frame,1,132 x 83 x 24.4,5,too big
+Outlines,feeds_N09_canopy_canopy,1,336 x 133 x 100,5,too big
+Outlines,feeds_N09_canopy_duct,1,140 x 121.9 x 108,4,metal stays behind
+Outlines,feeds_N09_canopy_duct_end,1,138 x 105.8 x 12,6,needs more metal along two axes
+Outlines,feeds_N09_canopy_duct_floor,1,138 x 120.8 x 45,5,no place for the clamps
 Outlines,feeds_N11_Y2_a_side_free,1,260 x 42.075 x 4,2,too thin to be turned over
 Outlines,feeds_N11_Y2_a_side_motor,1,260 x 42.075 x 4,2,too thin to be turned over
 Outlines,feeds_N11_Y2_b_side_free,1,260 x 42.075 x 4,2,too thin to be turned over
@@ -477,6 +482,8 @@ Outlines,feeds_N17_X1_lug,1,40 x 24 x 8,1,only a vice holds it
 Outlines,feeds_N17_X1_lug_clamp,1,40 x 24 x 5.4,3,no place for the clamps
 Outlines,feeds_N17_X1_roof_clamp,1,26 x 24 x 6.4,3,only a vice holds it
 Outlines,feeds_N17_Z3_lug,1,16 x 9.6 x 2.5,1,no place for the clamps
+Outlines,feeds_N17_air_air_bar_1,1,120 x 16 x 10,2,only a vice holds it
+Outlines,feeds_N17_air_air_bar_2,1,120 x 16 x 10,2,only a vice holds it
 Outlines,feeds_N17_leaf_leaf,10,235 x 70 x 8.2,3,both sides reach below the bars
 Outlines,feeds_N18_F6_0a_side_free,1,810 x 49.275 x 5,2,too thin to be turned over
 Outlines,feeds_N18_F6_0a_side_motor,1,810 x 49.275 x 5,2,too thin to be turned over
@@ -505,7 +512,6 @@ Outlines,feeds_N20_X1_b_side_free,1,188 x 53.075 x 5,2,too thin to be turned ove
 Outlines,feeds_N20_X1_b_side_motor,1,188 x 53.075 x 5,2,too thin to be turned over
 Outlines,feeds_N20_Y2_a_belt_clamp,1,20 x 18 x 7.6,3,too thin to be turned over
 Outlines,feeds_N20_Y2_b_belt_clamp,1,20 x 18 x 7.6,3,too thin to be turned over
-Outlines,feeds_belt_clamp_toothed_plate,14,25 x 22 x 6,2,only a vice holds it
 Outlines,own_N07_Y3_link,1,119 x 24.5 x 20,3,too slim to hold
 Outlines,own_N16_R7_strap_1,1,31 x 22 x 4.2,2,too thin to be turned over
 Outlines,own_N16_R7_strap_2,1,31 x 22 x 4.2,2,too thin to be turned over

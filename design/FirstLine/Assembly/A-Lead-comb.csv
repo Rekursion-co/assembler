@@ -51,7 +51,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 50,bench: drive braked Z servo,screw together,small part of braked Z servo: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive braked Z servo,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
 51,bench: drive braked Z servo,screw together,small part of braked Z servo: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive braked Z servo,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
 52,bench: drive braked Z servo,drive complete,drive braked Z servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-53,bench: unit A-Lead_finger,lay down,finger,feeds_A-Lead_finger_finger,8,,,,,,,,,,,,,0.00,,Units/feeds.pdf,358,3.0,
+53,bench: unit A-Lead_finger,lay down,finger,feeds_A-Lead_finger_finger,8,,,,,,,,,,,,,0.00,,Units/feeds.pdf,365,3.0,
 54,bench: unit A-Lead_finger,unit complete,unit A-Lead_finger,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 55,machine,lay down,receiver card,circuit board A-Lead-comb-receiver,1,,,,,,,,,,,,,0.14,,Boards/boards.pdf,,3.0,
 56,machine,glue,"(1, 1) relief clip",A-Lead-comb_022,1,receiver card,,above,,,joint A-Lead-comb-L8-49,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/A-Lead-comb/drawings.pdf,9,4.0,
@@ -133,7 +133,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 132,machine,screw on,-1 source land,A-Lead-comb_003,1,harness insert,,above,1 x M2.5x4,1,brackets 35,from above,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.5 mm",0.079,222 (low),,,,,Machines/A-Lead-comb/drawings.pdf,3,0.5,"parts of the machine: joints.csv, screws.csv"
 133,machine,screw on,Electric gripper L,own A15G,1,comb backplate web 3,,above,2 x M2.5x8,2,brackets 36,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.65,,Motors/made/A15G.pdf,,2.0,"parts of the machine: joints.csv, screws.csv"
 134,machine,screw on,Electric gripper R,own A15G,1,comb backplate web 3,,above,2 x M2.5x8,2,brackets 37,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",0.46,222 (low),,,0.66,,Motors/made/A15G.pdf,,2.0,"parts of the machine: joints.csv, screws.csv"
-135,machine,put it in as one piece,unit A-Lead_finger,,,Electric gripper L and Electric gripper R,,,,,,,,,,,,0.04,,Units/feeds.pdf,358,10,"two fingers on each gripper, one on each jaw, with the screws that come with the gripper. The other four are for E-Harness; after its drawing, with the screws of its list. Nobody has played this step"
+135,machine,put it in as one piece,unit A-Lead_finger,,,Electric gripper L and Electric gripper R,,,,,,,,,,,,0.04,,Units/feeds.pdf,365,10,"two fingers on each gripper, one on each jaw, with the screws that come with the gripper. The other four are for E-Harness; after its drawing, with the screws of its list. Nobody has played this step"
 136,tools and test pieces,lay in,-1 terminal,A-Lead-comb_006,1,,,,,,,,,,,,,0.00,,Machines/A-Lead-comb/drawings.pdf,4,3.0,not fastened to the machine
 137,tools and test pieces,lay in,1 terminal,A-Lead-comb_007,1,,,,,,,,,,,,,0.00,,Machines/A-Lead-comb/drawings.pdf,4,3.0,not fastened to the machine
 138,tools and test pieces,lay in,wire,A-Lead-comb_010,1,,,,,,,,,,,,,0.01,,Machines/A-Lead-comb/drawings.pdf,6,3.0,not fastened to the machine

@@ -93,7 +93,7 @@ def machines():
         lines = [(r['name'], float(r['mid_USD'])) for r in csv.DictReader(f)]
     price = lambda n: next(usd for name, usd in lines if name.startswith(n))  # noqa: E731
     # a third for each mill of what the three share: holders, probes, cutters, two of the six vices, and half of moving and connecting all machines of the workshop
-    each = (price('Tool holders BT40') + price('Tool setter and edge probe') + price('Milling cutters, about') + price('Vices, 6 inch') / 3
+    each = (price('Tool holders BT40') + price('Tool setter and edge probe') + price('Milling cutters for the used mills') + price('Vices, 6 inch') / 3
             + (price('Moving and setting up') + price('Connecting them')) / 2) / 3  # fmt: skip
     used = [price(n) + each for n in ('First used mill', 'Second used mill', 'Third used mill')]
     return own, used

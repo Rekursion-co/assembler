@@ -4,24 +4,24 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not sent to anybody.
 
 | List | Lines | With a question of their own |
 |---|---|---|
-| Air_and_vacuum | 47 | 11 |
-| Belts_bearings_guides | 268 | 5 |
-| Cables_and_wiring | 272 | 17 |
+| Air_and_vacuum | 48 | 11 |
+| Belts_bearings_guides | 267 | 5 |
+| Cables_and_wiring | 270 | 17 |
 | Contract_work | 21 | 9 |
-| Control_and_power | 227 | 1 |
+| Control_and_power | 226 | 1 |
 | Cutters_and_wheels | 40 | 34 |
 | First_fill | 20 | 0 |
 | Laser_and_optics | 4 | 2 |
 | Lenses_cameras_sensors | 48 | 3 |
 | Metal_and_stock | 35 | 0 |
-| Motors_and_drives | 181 | 4 |
-| Other_bought_parts | 489 | 34 |
+| Motors_and_drives | 183 | 4 |
+| Other_bought_parts | 496 | 34 |
 | Own_boards | 15 | 0 |
 | Screws_and_small_parts | 66 | 0 |
 | Workshop_machines | 53 | 0 |
-| Nothing_to_ask | 81 | 0 |
+| Nothing_to_ask | 83 | 0 |
 
-Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of these lists. [Nothing_to_ask.csv](Nothing_to_ask.csv) holds what is made here or comes with another line: no letter. 120 lines have a question of their own in the column question, 10 more lines that said "ask" need none, see [questions.csv](questions.csv).
+Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of these lists. [Nothing_to_ask.csv](Nothing_to_ask.csv) holds what is made here or comes with another line: no letter. 120 lines have a question of their own in the column question, 12 more lines that said "ask" need none, see [questions.csv](questions.csv).
 
 ## Letter for bought parts
 
@@ -56,7 +56,7 @@ Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of
 >
 > Please answer by <date>. <Name, company, telephone>
 
-List for this letter: [drawn_parts.csv](drawn_parts.csv), 3208 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
+List for this letter: [drawn_parts.csv](drawn_parts.csv), 3217 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
 
 **Milling programs are not part of any request (F04).** A shop that asks for them gets the drawings.
 

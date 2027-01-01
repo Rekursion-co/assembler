@@ -46,7 +46,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 45,bench: unit E-Drive_R2,screw together,M4x25,M4x25,3,bench: unit E-Drive_R2,,,3 x M4x25,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,,,,,1.0,
 46,bench: unit E-Drive_R2,screw together,set screw M4x5,set screw M4x5,2,bench: unit E-Drive_R2,,,2 x set screw M4x5,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2 mm",1.4,243 (medium),,,,,,,0.7,
 47,bench: unit E-Drive_R2,unit complete,unit E-Drive_R2,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-48,bench: unit E-Drive_spring_array,lay down,block,feeds_E-Drive_spring_array_block,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,353,3.0,
+48,bench: unit E-Drive_spring_array,lay down,block,feeds_E-Drive_spring_array_block,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,360,3.0,
 49,bench: unit E-Drive_spring_array,screw together,M3x30,M3x30,2,bench: unit E-Drive_spring_array,,,2 x M3x30,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 50,bench: unit E-Drive_spring_array,unit complete,unit E-Drive_spring_array,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 51,machine,lay down,Rail72,E-Drive_003,1,,,,,,,,,,,,,1.36,,Machines/E-Drive/drawings.pdf,2,3.0,
@@ -54,7 +54,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 53,machine,lay down,Rail-92,E-Drive_002,1,,,,,,,,,,,,,1.36,,Machines/E-Drive/drawings.pdf,2,3.0,
 54,machine,glue,Park sensor,own head I1,1,Rail-92,,above,,,joint E-Drive-E014,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,../electronics/I1/README.md,,5.0,
 55,machine,lay down,Header support body 1,E-Drive_027,1,,,,,,,,,,,,,1.12,,Machines/E-Drive/drawings.pdf,18,3.0,
-56,machine,put it in as one piece,unit E-Drive_spring_array,,,Header support,,,,,,,,,,,,0.03,,Units/feeds.pdf,353,10,"after its drawing, with the screws of its list. Nobody has played this step"
+56,machine,put it in as one piece,unit E-Drive_spring_array,,,Header support,,,,,,,,,,,,0.03,,Units/feeds.pdf,360,10,"after its drawing, with the screws of its list. Nobody has played this step"
 57,machine,glue,Key cheek43,E-Drive_014,1,Header support body 1,,above,,,joint E-Drive-E024,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/E-Drive/drawings.pdf,8,4.0,
 58,machine,glue,Key cheek31,E-Drive_013,1,Header support body 1,,above,,,joint E-Drive-L20-18,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,,,Machines/E-Drive/drawings.pdf,8,4.0,
 59,machine,lay down,Inertia reference,E-Drive_018,1,,,,,,,,,,,,,0.60,,Machines/E-Drive/drawings.pdf,10,3.0,

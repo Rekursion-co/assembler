@@ -2,7 +2,7 @@
 
 Digital detail is complete: 26 items (19 made, 7 bought), 23 screwed joints, lowest screw safety factor 2.44, 26 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
-[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
+[Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · **[To assemble it, follow this list](../../FirstLine/Assembly/L-Dispatch-station.csv)** · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
 ## Decisions
 

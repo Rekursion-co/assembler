@@ -64,30 +64,30 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 
 | What | US$ | From |
 |---|---:|---|
-| Parts and material of line and cells, with freight, spares and reserve | 145,901 | first list, [order.csv](../design/FirstLine/order.csv) |
+| Parts and material of line and cells, with freight, spares and reserve | 146,430 | first list, [order.csv](../design/FirstLine/order.csv) |
 | Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 71,895 | same list, group workshop-buy. It stays usable afterwards |
 | Pieces for the trials, first fill of materials | 4,068 | same list |
-| People before the clock: trials, cells, motors, cabinets, 3,553 hours | 166,916 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
-| People on the clock, 4 of them | 122,691 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
+| People before the clock: trials, cells, motors, cabinets, 3,574 hours | 167,852 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
+| People on the clock, 4 of them | 126,808 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
 | Consultant, electrician, checking of drawings, buying, first start of the programs | 31,671 | cost_lines.csv, mostly guesses |
-| Hall of 350 m2 for 8 months | 40,167 | cost_lines.csv has 3 months, the plan needs more |
+| Hall of 350 m2 for 8 months | 40,073 | cost_lines.csv has 3 months, the plan needs more |
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
-| **Together** | **587,835** | without your profit, tax and insurance |
+| **Together** | **593,322** | without your profit, tax and insurance |
 
-- 130 of 1,867 lines have no shop yet and need a quote. 368 lines rest on a guessed price, together US$10,145.
+- 132 of 1,875 lines have no shop yet and need a quote. 371 lines rest on a guessed price, together US$10,148.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).
 - The third used mill is not on the list. It is the way back if the mill cell fails trial P17, P18 or P31.
 
 ## How long it takes
 
-By calculation the work before the clock takes 33 weeks from the first trial, and the line then stands in 24.3 days in 19 of 20 simulated runs with 4 people. The dates in [order_dates.csv](../design/FirstLine/order_dates.csv) start on 2027-01-26. If you start later, all of them move.
+By calculation the work before the clock takes 33 weeks from the first trial, and the line then stands in 24.7 days in 19 of 20 simulated runs with 4 people. The dates in [order_dates.csv](../design/FirstLine/order_dates.csv) start on 2027-01-26. If you start later, all of them move.
 
 ## What only people can settle
 
 - **Signatures:** a laser safety officer, a licensed electrician, a person who may judge machine safety, a person for the wheel guard and the dust, an engineer for frame and anchors.
 - **Milling programs:** ours are held back until a machinist has read them ([F04](../planning/findings.csv)). Write your own from the solid models, or ask for them for a review.
 - **Law:** which rules of your country apply, what has to be registered, and which declarations the owner needs. We name kinds of papers and no laws.
-- **The hall:** floor, mains, cooling, way out for fumes, access for a truck. The hall may have at most 28 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 32 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cabinet power, the closest to its limit; with new mats 29 and 33 °C.
+- **The hall:** floor, mains, cooling, way out for fumes, access for a truck. The hall may have at most 28 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 32 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cells cabinet and the cabinet of the mill cell, the closest to their limits; with new mats 29 and 33 °C.
 
 ## Every concern that is still open
 

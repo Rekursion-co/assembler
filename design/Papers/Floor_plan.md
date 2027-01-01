@@ -62,7 +62,7 @@ The hoses go up to 2.85 m, run above the frame and come down outside the guard. 
 
 ## Before anybody chooses a hall
 
-The hall may have at most 28 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 32 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cabinet power, the closest to its limit; with new mats 29 and 33 °C. Somebody measures the hottest week of the hall, or it gets cooling.
+The hall may have at most 28 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 32 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cells cabinet and the cabinet of the mill cell, the closest to their limits; with new mats 29 and 33 °C. Somebody measures the hottest week of the hall, or it gets cooling.
 
 ## Before anybody drills the floor
 

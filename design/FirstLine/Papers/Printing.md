@@ -2,7 +2,7 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Nothing here is signed, sent, measured or tested, and nothing has been built. The settings are assumptions until the test piece below has passed.
 
-371 pieces of 139 kinds: 102 x PETG, printed, 32 x PETG black, printed, 3 x ASA, printed, 1 x ASA black, printed, 1 x PETG, printed black. All in [Printing.csv](Printing.csv). About 5.5 kg of plastic by calculation. They are printed before the clock of the line starts, on the printer that stands on the order list.
+374 pieces of 142 kinds: 102 x PETG, printed, 32 x PETG black, printed, 6 x ASA, printed, 1 x ASA black, printed, 1 x PETG, printed black. All in [Printing.csv](Printing.csv). About 5.5 kg of plastic by calculation. They are printed before the clock of the line starts, on the printer that stands on the order list.
 
 **The solid model is the drawing.** Print from the STEP file with the number of the part. It lies in the folder that `python tools/package.py` makes for the partner, and `python design/src/partmodels.py FOLDER` makes it from this repository. Parts with a sheet have it named in the last column.
 

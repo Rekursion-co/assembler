@@ -5,7 +5,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 4,bench: sensors,sensor into its holder,tray I1-tray-I1,I1-tray-I1,1,tray I1-tray-I1,,,,,,,,,,,,0.05,,../electronics/I1/holder.pdf,1,3.0,"own sensor head, see its README"
 5,bench: drive Brake servo press,lay down,fixed block of Brake servo press,A-Datum-press_Z3_Brake_servo_press_fixed_block,1,,,,,,,,,,,,,0.03,,Stages/drives.pdf,8,3.0,"aluminium 6082, pocket 17 H6 x 12 mm on the motor side for two bearings, 0.05 mm less deep than the measured pair. 4 threads M3 on a 22.4 mm circle, turned 0 degrees from the corners"
 6,bench: drive Brake servo press,press in,screw bearing of Brake servo press,BCUC-706-DF,2,fixed block of Brake servo press,,,,,,,,,,,,,,,,4.0,"matched pair, face to face on the 6 mm journal at the motor"
-7,bench: drive Brake servo press,fit,ball screw and nut of Brake servo press,BSHD-C7-8-2,1,fixed block of Brake servo press,,,,,,,,,,,,,,,,2.0,"ordered cut for 11.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
+7,bench: drive Brake servo press,fit,ball screw and nut of Brake servo press,ball screw S14 with its nut,1,fixed block of Brake servo press,,,,,,,,,,,,,,Stages/ball_screws.pdf,,2.0,"ordered cut for 11.0 mm of travel, ends turned and ground after Stages/ball_screws.pdf"
 8,bench: drive Brake servo press,fit,nut of Brake servo press,A-Datum-press_Z3_Brake_servo_press_nut,1,fixed block of Brake servo press,,,,,,,,,,,,0.02,,Stages/drives.pdf,10,3.0,"aluminium 7075, bore 16.2 mm for the nut, thread pattern of the flange to be taken from the first nut. 4 threads M3 x 6 on a 21.4 mm circle, turned 15 degrees from the corners"
 9,bench: drive Brake servo press,fit,motor plate of Brake servo press,A-Datum-press_Z3_Brake_servo_press_motor_plate,1,fixed block of Brake servo press,,,,,,,,,,,,0.04,,Stages/drives.pdf,9,3.0,"aluminium 8 mm, closes the bearing pocket: hole 15 mm, 4 holes 3.4 mm, sunk for M3x10. Pilot 22 mm and motor holes are slots, 2.5 mm to each side, to tension the belt"
 10,bench: drive Brake servo press,fit,motor of Brake servo press,own M42B,1,fixed block of Brake servo press,,,,,,,,,,,,,,Motors/made/M42B.pdf,,2.0,"with brake, in the place of a 42CME08-BZ"
@@ -59,9 +59,9 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 58,bench: small parts of the actuators,screw together,M3x10,M3x10,4,bench: small parts of the actuators,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
 59,bench: small parts of the actuators,screw together,M3x8 countersunk,M3x8 countersunk,8,bench: small parts of the actuators,,,8 x M3x8 countersunk,8,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,2.8,
 60,bench: small parts of the actuators,screw together,grub screw M3x4,grub screw M3x4,2,bench: small parts of the actuators,,,2 x grub screw M3x4,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.7,
-61,bench: unit A-Datum-press_cell_seat,lay down,cover,feeds_A-Datum-press_cell_seat_cover,1,,,,,,,,,,,,,0.02,,Units/feeds.pdf,216,3.0,
-62,bench: unit A-Datum-press_cell_seat,fit,housing,feeds_A-Datum-press_cell_seat_housing,1,cover,,,,,,,,,,,,0.01,,Units/feeds.pdf,214,3.0,
-63,bench: unit A-Datum-press_cell_seat,fit,plunger,feeds_A-Datum-press_cell_seat_plunger,1,cover,,,,,,,,,,,,0.01,,Units/feeds.pdf,215,3.0,
+61,bench: unit A-Datum-press_cell_seat,lay down,cover,feeds_A-Datum-press_cell_seat_cover,1,,,,,,,,,,,,,0.02,,Units/feeds.pdf,223,3.0,
+62,bench: unit A-Datum-press_cell_seat,fit,housing,feeds_A-Datum-press_cell_seat_housing,1,cover,,,,,,,,,,,,0.01,,Units/feeds.pdf,221,3.0,
+63,bench: unit A-Datum-press_cell_seat,fit,plunger,feeds_A-Datum-press_cell_seat_plunger,1,cover,,,,,,,,,,,,0.01,,Units/feeds.pdf,222,3.0,
 64,bench: unit A-Datum-press_cell_seat,screw together,M2.5x16 countersunk,M2.5x16 countersunk,3,bench: unit A-Datum-press_cell_seat,,,3 x M2.5x16 countersunk,3,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.42,222 (low),,,,,,,1.6,
 65,bench: unit A-Datum-press_cell_seat,unit complete,unit A-Datum-press_cell_seat,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 66,bench: unit A-Datum-press_guide,lay down,back plate,feeds_A-Datum-press_guide_back_plate,1,,,,,,,,,,,,,0.53,,Units/feeds.pdf,12,3.0,
@@ -72,7 +72,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 71,machine,lay down,Driven slide,A-Datum-press_021,1,,,,,,,,,,,,,0.31,,Machines/A-Datum-press/drawings.pdf,13,3.0,
 72,machine,screw in by its own thread,Load cell,own head F1,1,Driven slide,,the front,,,joint A-Datum-press-E028,,,,,,,0.01,,../electronics/F1/README.md,,3.0,threaded stud
 73,machine,screw in by its own thread,Exchange nose,A-Datum-press_018,1,Load cell,,the front,,,joint A-Datum-press-E029,,,,,,,0.02,,Machines/A-Datum-press/drawings.pdf,12,3.0,
-74,machine,put it in as one piece,unit A-Datum-press_cell_seat,,,Driven slide and Exchange nose,,,,,,,,,,,,0.04,,Units/feeds.pdf,214,10,"after its drawing, with the screws of its list. Nobody has played this step"
+74,machine,put it in as one piece,unit A-Datum-press_cell_seat,,,Driven slide and Exchange nose,,,,,,,,,,,,0.04,,Units/feeds.pdf,221,10,"after its drawing, with the screws of its list. Nobody has played this step"
 75,machine,glue,bracket J005 (nut of Brake servo press),J005,1,Driven slide,,above,,,brackets 1,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.06,,Stages/brackets.pdf,5,5.0,"glue under the screws of the list, which press the joint together while it cures. Face 30x34 mm. Leave it overnight"
 76,machine,take from the bench,unit A-Datum-press_guide,,,,,,,,,,,,,,,0.68,,,,3.0,
 77,machine,put in place,A-Datum-press_guide table_top,,,unit A-Datum-press_guide,,above,,,,,,,,,,0.11,,,,3.0,

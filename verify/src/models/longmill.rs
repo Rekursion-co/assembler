@@ -609,7 +609,7 @@ fn saving(d: &Design) -> Vec<Finding> {
     let old = mills.map(price).iter().sum::<f64>()
         + price("Tool holders BT40 with collets")
         + price("Tool setter and edge probe")
-        + price("Milling cutters, about 460 h of cutting") // the price of the own mills has a first set in it
+        + price("Milling cutters for the used mills") // the price of the own mills has a first set in it
         + price("Vices, 6 inch precision") / 3.0 // of six vices the long mills need four
         + 0.5 * (price("Moving and setting up the machines") + price("Connecting them, coolant, air"));
     let new = 2.0 * (cell + each);

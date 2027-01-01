@@ -4,7 +4,7 @@
 
 Method: ISO 12100, needed performance level by the risk graph of ISO 13849-1. Made from the design data. **Not reviewed, not signed. A competent person must check, complete and sign it before anybody works on the line.**
 
-- 144 hazards: Crushing 56, Falling axis 25, Cutting or stabbing 11, Part drops 11, Magnet 9, Light 7, Fumes or skin contact 5, Burn 5, Electric shock 1, Somebody is locked in 1, Fire 1, Reaching over or through the guard 1, Noise 1, Trolley runs into a person or tips 1, Lifting 1, Machine tools 1, Welding 1, Glue and dust 1, Fume at the solder and glue bench 1, Static charge 1, Door does not open 1, Unexpected start 1, Changing the filament 1. All in [hazards.csv](hazards.csv).
+- 143 hazards: Crushing 56, Falling axis 25, Cutting or stabbing 11, Part drops 10, Magnet 9, Light 7, Fumes or skin contact 5, Burn 5, Electric shock 1, Somebody is locked in 1, Fire 1, Reaching over or through the guard 1, Noise 1, Trolley runs into a person or tips 1, Lifting 1, Machine tools 1, Welding 1, Glue and dust 1, Fume at the solder and glue bench 1, Static charge 1, Door does not open 1, Unexpected start 1, Changing the filament 1. All in [hazards.csv](hazards.csv).
 - 38 need performance level d. None needs e, because nobody enters while something can move.
 - People enter for changing material and tools, cleaning and repair. Setting with the door open is not intended. If you want it, it needs an enabling switch and reduced speed, which are **not** designed.
 
@@ -42,14 +42,14 @@ Method: ISO 12100, needed performance level by the risk graph of ISO 13849-1. Ma
 | 112 | N15 | Falling axis | Z4 carries 6.2 kg. Brake 0.4 Nm for 0.245 Nm needed | Brake closes without current. Prop or lowest place before anybody reaches under it | V5 |
 | 113 | N16 | Crushing | 8 driven axes. Strongest Y3: up to 500 N. Most energy 0.8 J, longest stopping way 120 mm | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | V1 V2 V3 |
 | 114 | N16 | Falling axis | Z6 carries 7.7 kg. Brake 0.4 Nm for 0.152 Nm needed | Brake closes without current. Prop or lowest place before anybody reaches under it | V5 |
-| 118 | N18 | Crushing | 7 driven axes. Strongest Z4: up to 431 N. Most energy 0.9 J, longest stopping way 130 mm | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | V1 V2 V3 |
-| 119 | N18 | Falling axis | Z4 carries 6.5 kg. Brake 0.4 Nm for 0.05 Nm needed | Brake closes without current. Prop or lowest place before anybody reaches under it | V5 |
-| 123 | S-Dry-exchange | Crushing | 3 driven axes. Strongest X1: up to 271 N. Most energy 0.1 J, longest stopping way 111 mm | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | V1 V2 V3 |
-| 126 | S-Service-cassette | Crushing | 3 driven axes. Strongest Y2: up to 662 N. Most energy 0.5 J, longest stopping way 120 mm | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | V1 V2 V3 |
-| 130 | Whole line | Electric shock | 230 V in the power cabinet and at the 48 V supplies, the servo drives and the heaters. Everything else 48 V or less | Residual current devices 30 mA for every 230 V circuit, every metal frame earthed, cabinets locked, work only by a licensed electrician | E1 to E8 |
-| 131 | Whole line | Somebody is locked in | A second person starts the line while the first is inside | Everybody who goes in hangs an own padlock into the hasp of the door switch, so its tongue cannot enter. Reset button outside each door, horn 5 s before power comes, open button and escape release inside at every door | V4 |
-| 137 | Workshop | Machine tools | Used saws, mills and lathe | Buy only with guard, emergency stop and brake working. Test before first use. Instruction signed by each person | V8 |
-| 143 | Control | Unexpected start | Program or bus fault while somebody works at a machine | The program cannot close the contactors: only the safety controller can. Bus watchdog stops every drive in 0.1 s | V1 V3 |
+| 117 | N18 | Crushing | 7 driven axes. Strongest Z4: up to 431 N. Most energy 0.9 J, longest stopping way 130 mm | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | V1 V2 V3 |
+| 118 | N18 | Falling axis | Z4 carries 6.5 kg. Brake 0.4 Nm for 0.05 Nm needed | Brake closes without current. Prop or lowest place before anybody reaches under it | V5 |
+| 122 | S-Dry-exchange | Crushing | 3 driven axes. Strongest X1: up to 271 N. Most energy 0.1 J, longest stopping way 111 mm | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | V1 V2 V3 |
+| 125 | S-Service-cassette | Crushing | 3 driven axes. Strongest Y2: up to 662 N. Most energy 0.5 J, longest stopping way 120 mm | Closed guard with three locked doors. No entry until the contactors have been open for 17 s | V1 V2 V3 |
+| 129 | Whole line | Electric shock | 230 V in the power cabinet and at the 48 V supplies, the servo drives and the heaters. Everything else 48 V or less | Residual current devices 30 mA for every 230 V circuit, every metal frame earthed, cabinets locked, work only by a licensed electrician | E1 to E8 |
+| 130 | Whole line | Somebody is locked in | A second person starts the line while the first is inside | Everybody who goes in hangs an own padlock into the hasp of the door switch, so its tongue cannot enter. Reset button outside each door, horn 5 s before power comes, open button and escape release inside at every door | V4 |
+| 136 | Workshop | Machine tools | Used saws, mills and lathe | Buy only with guard, emergency stop and brake working. Test before first use. Instruction signed by each person | V8 |
+| 142 | Control | Unexpected start | Program or bus fault while somebody works at a machine | The program cannot close the contactors: only the safety controller can. Bus watchdog stops every drive in 0.1 s | V1 V3 |
 
 ## Safety functions that exist
 

@@ -139,18 +139,18 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 138,bench: small parts of the actuators,fit,pin 6h6x29,pin 6h6x29,2,bearing 3x8x3 (MR83),,,,,,,,,,,,,,,,2.0,
 139,bench: small parts of the actuators,screw together,M3x10,M3x10,4,bench: small parts of the actuators,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
 140,bench: small parts of the actuators,screw together,M5x16 countersunk,M5x16 countersunk,2,bench: small parts of the actuators,,,2 x M5x16 countersunk,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",4.8,,,,,,,,0.7,
-141,bench: unit N16_print_bar,lay down,bar,feeds_N16_print_bar_bar,1,,,,,,,,,,,,,0.20,,Units/feeds.pdf,339,3.0,
-142,bench: unit N16_print_bar,fit,clamp strip,feeds_N16_print_bar_clamp_strip,1,bar,,,,,,,,,,,,0.07,,Units/feeds.pdf,341,3.0,
-143,bench: unit N16_print_bar,fit,blade,feeds_N16_print_bar_blade,1,bar,,,,,,,,,,,,0.01,,Units/feeds.pdf,340,3.0,
-144,bench: unit N16_print_bar,fit,end left,feeds_N16_print_bar_end_left,1,bar,,,,,,,,,,,,0.00,,Units/feeds.pdf,342,3.0,
-145,bench: unit N16_print_bar,fit,end right,feeds_N16_print_bar_end_right,1,bar,,,,,,,,,,,,0.00,,Units/feeds.pdf,343,3.0,
+141,bench: unit N16_print_bar,lay down,bar,feeds_N16_print_bar_bar,1,,,,,,,,,,,,,0.20,,Units/feeds.pdf,346,3.0,
+142,bench: unit N16_print_bar,fit,clamp strip,feeds_N16_print_bar_clamp_strip,1,bar,,,,,,,,,,,,0.07,,Units/feeds.pdf,348,3.0,
+143,bench: unit N16_print_bar,fit,blade,feeds_N16_print_bar_blade,1,bar,,,,,,,,,,,,0.01,,Units/feeds.pdf,347,3.0,
+144,bench: unit N16_print_bar,fit,end left,feeds_N16_print_bar_end_left,1,bar,,,,,,,,,,,,0.00,,Units/feeds.pdf,349,3.0,
+145,bench: unit N16_print_bar,fit,end right,feeds_N16_print_bar_end_right,1,bar,,,,,,,,,,,,0.00,,Units/feeds.pdf,350,3.0,
 146,bench: unit N16_print_bar,screw together,M3x10 countersunk,M3x10 countersunk,5,bench: unit N16_print_bar,,,5 x M3x10 countersunk,5,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.8,
 147,bench: unit N16_print_bar,screw together,M3x8,M3x8,2,bench: unit N16_print_bar,,,2 x M3x8,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 148,bench: unit N16_print_bar,screw together,M5x20,M5x20,2,bench: unit N16_print_bar,,,2 x M5x20,2,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,0.7,
 149,bench: unit N16_print_bar,unit complete,unit N16_print_bar,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-150,bench: unit N16_projector,lay down,housing,feeds_N16_projector_housing,1,,,,,,,,,,,,,0.49,,Units/feeds.pdf,344,3.0,
-151,bench: unit N16_projector,fit,lid,feeds_N16_projector_lid,1,housing,,,,,,,,,,,,0.08,,Units/feeds.pdf,346,3.0,
-152,bench: unit N16_projector,fit,film frame,feeds_N16_projector_film_frame,1,housing,,,,,,,,,,,,0.01,,Units/feeds.pdf,345,3.0,
+150,bench: unit N16_projector,lay down,housing,feeds_N16_projector_housing,1,,,,,,,,,,,,,0.49,,Units/feeds.pdf,351,3.0,
+151,bench: unit N16_projector,fit,lid,feeds_N16_projector_lid,1,housing,,,,,,,,,,,,0.08,,Units/feeds.pdf,353,3.0,
+152,bench: unit N16_projector,fit,film frame,feeds_N16_projector_film_frame,1,housing,,,,,,,,,,,,0.01,,Units/feeds.pdf,352,3.0,
 153,bench: unit N16_projector,fit,lens M12 16 mm,lens M12 16 mm,1,housing,,,,,,,,,,,,,,,,2.0,
 154,bench: unit N16_projector,fit,LED 10 W white on star board,LED 10 W white on star board,1,housing,,,,,,,,,,,,,,,,2.0,
 155,bench: unit N16_projector,fit,"condenser lens 25 mm, f 25 mm","condenser lens 25 mm, f 25 mm",1,housing,,,,,,,,,,,,,,,,2.0,
@@ -159,7 +159,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 158,bench: unit N16_projector,screw together,M3x10,M3x10,4,bench: unit N16_projector,,,4 x M3x10,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,
 159,bench: unit N16_projector,screw together,M5x16,M5x16,4,bench: unit N16_projector,,,4 x M5x16,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,,,,,,,,1.4,
 160,bench: unit N16_projector,unit complete,unit N16_projector,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-161,bench: unit N16_wiper,lay down,bar,feeds_N16_wiper_bar,1,,,,,,,,,,,,,0.10,,Units/feeds.pdf,338,3.0,
+161,bench: unit N16_wiper,lay down,bar,feeds_N16_wiper_bar,1,,,,,,,,,,,,,0.10,,Units/feeds.pdf,345,3.0,
 162,bench: unit N16_wiper,fit,"foam strip 3x26 mm, self-adhesive, 0.2 m","foam strip 3x26 mm, self-adhesive, 0.2 m",1,bar,,,,,,,,,,,,,,,,2.0,
 163,bench: unit N16_wiper,fit,"microfibre fleece 26x200 mm, self-adhesive","microfibre fleece 26x200 mm, self-adhesive",20,bar,,,,,,,,,,,,,,,,2.0,
 164,bench: unit N16_wiper,unit complete,unit N16_wiper,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
@@ -202,7 +202,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 201,machine,screw on,fixed block of X drive R,,,Skid body 1,,above,2 x M3x12,2,brackets 14,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,,,,0.06,,,,1.7,"finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
 202,machine,put the drive together,X drive R,,,,"belt cover of X drive R, carriage of X drive R, ball screw and nut of X drive R, small part of X drive R: nut M8x1 DIN 934, belt of X drive R",the left,,,brackets 15,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.1 mm,,,Stages/drives.pdf,415,10,"the carriage goes onto the rail and the screw or the belt goes in; until here its two halves were apart: the carriage goes onto the end of the rail, then the screw or the belt goes in"
 203,machine: drive X drive R,lay down,carriage of X drive R,MGN9C carriage,1,,,,,,,,,,,,,,,,,2.0,
-204,machine: drive X drive R,fit,ball screw and nut of X drive R,"own screw S05, 10 x 10, 426 mm",1,carriage of X drive R,,,,,,,,,,,,,,Stages/ball_screws.pdf Stages/own_nuts.pdf,,2.0,made in the cells
+204,machine: drive X drive R,fit,ball screw and nut of X drive R,"own screw S06, 10 x 10, 437 mm",1,carriage of X drive R,,,,,,,,,,,,,,Stages/ball_screws.pdf Stages/own_nuts.pdf,,2.0,made in the cells
 205,machine: drive X drive R,put the belt on,belt of X drive R,CDTC-P1-S3M-100-150,1,carriage of X drive R,,,,,,,,,,,50 N in each run. Pressed with 5 N in the middle it gives 1.1 mm,,,,,2.0,"closed, S3M, 10 mm wide, centre distance 45 mm, the model has 45.0 mm"
 206,machine: drive X drive R,fit,small part of X drive R: nut M8x1 DIN 934,nut M8x1 DIN 934,1,carriage of X drive R,,,,,,,,,,,,,,,,2.0,standard part of the motor end
 207,machine: drive X drive R,fit,belt cover of X drive R,N16_X1_X_drive_R_belt_cover,1,carriage of X drive R,,,,,,,,,,,,0.02,,Stages/drives.pdf,415,3.0,"PETG, printed. Cover of the belt, one M3x25 countersunk in the middle, two tabs in the notches of the motor plate"
@@ -217,7 +217,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 216,machine,screw on,Scope arm,,,rail of Print rail,Registration scope,above,2 x M5x16,2,brackets 18,from below,"hex key 4 mm by hand, no room for a torque tool",4.8,,,,0.49,,,,1.7,
 217,machine,screw on,bracket J435 (rack of Lift stage L),J435,1,rack of Lift stage L,,above,2 x M3x16,2,brackets 19,from the front (towards +y),"hex key 2.5 mm by hand, no room for a torque tool",1,243 (medium),,,0.02,,Stages/brackets.pdf,417,1.7,
 218,machine,screw on,Pressure servo,,,bracket J431 (carriage of Print rail),,above,4 x M3x12,4,brackets 20,from the left (towards +x),"hex key 2.5 mm by hand for 1 of 4, torque screwdriver for the rest",1,243 (medium),,,0.45,,,,2.4,
-219,machine,put it in as one piece,unit N16_print_bar,,,Pressure servo,,,,,,,,,,,,0.29,,Units/feeds.pdf,339,10,"after its drawing, with the screws of its list. Nobody has played this step"
+219,machine,put it in as one piece,unit N16_print_bar,,,Pressure servo,,,,,,,,,,,,0.29,,Units/feeds.pdf,346,10,"after its drawing, with the screws of its list. Nobody has played this step"
 220,machine,screw on,bracket J432 (fixed block of Print rail),J432,1,fixed block of Print rail,,above,4 x M4x16,4,brackets 21,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.15,,Stages/brackets.pdf,413,2.4,
 221,machine,screw on,bracket J433 (free block of Print rail),J433,1,free block of Print rail,,above,2 x M4x16,2,brackets 22,from the left (towards +x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.16,,Stages/brackets.pdf,414,1.7,
 222,machine,screw on,Cassette hanger L,N16_028,1,bracket J432 (fixed block of Print rail),,above,4 x M4x12,4,brackets 23,from the right (towards -x),"hex key 3 mm by hand for 2 of 4, torque screwdriver for the rest",2.4,,,,2.33,,Machines/N16/drawings.pdf,13,2.4,
@@ -246,7 +246,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 245,machine,screw on,bracket J421 (unit of Wipe drive),J421,1,bracket J433 (free block of Print rail),,above,2 x M4x16,2,brackets 38,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 3 mm",2.4,,,,0.25,,Stages/brackets.pdf,402,1.7,
 246,machine,screw on,bracket J439 (rack of Lift stage R),J439,1,Lift plate body 1,,above,2 x M5x20,2,brackets 39,from the right (towards -x),"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",4.8,243 (medium),,,0.04,,Stages/brackets.pdf,421,1.7,
 247,machine,screw on,Bridge,N16_033,1,Skid body 1,,above,4 x M5x25,4,brackets 40,from above,"torque screwdriver 1.1 to 7.9 Nm, hex bit 4 mm",3.8,,,,16.24,two people or crane,Machines/N16/drawings.pdf,15,4.4,"parts of the machine: joints.csv, screws.csv"
-248,machine,put it in as one piece,unit N16_projector,,,Bridge,,,,,,,,,,,,0.58,,Units/feeds.pdf,344,10,"after its drawing, with the screws of its list. Nobody has played this step"
+248,machine,put it in as one piece,unit N16_projector,,,Bridge,,,,,,,,,,,,0.58,,Units/feeds.pdf,351,10,"after its drawing, with the screws of its list. Nobody has played this step"
 249,machine,"drill, ream and press in the dowels",Rear column R,dowel pin 5 mm,2,Bridge,,,,,brackets 40,,"drill, reamer 5 H7",,,,,,,,,6,"through both parts, after the screws have their torque. The order has the dowel pin 5x20: grind it flush where it stands out"
 250,machine,lay down,Lug L,N16_015,1,,,,,,,,,,,,,0.14,,Machines/N16/drawings.pdf,6,3.0,
 251,machine,screw on,Skid L,N16_017,1,Lug L,,above,3 x M3x12,3,brackets 41,from the right (towards -x),"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",0.81,243 (medium),,,0.13,,Machines/N16/drawings.pdf,8,2.0,"a carrier or a piece of the work, on a bench of its own"

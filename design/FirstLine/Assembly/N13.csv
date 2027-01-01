@@ -11,12 +11,12 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 10,bench: unit N13_cups,lay down,"push-in fitting G1/8 female, 6 mm hose","push-in fitting G1/8 female, 6 mm hose",2,,,,,,,,,,,,,,,,,2.0,
 11,bench: unit N13_cups,fit,sealing washer G1/8,sealing washer G1/8,2,"push-in fitting G1/8 female, 6 mm hose",,,,,,,,,,,,,,,,2.0,
 12,bench: unit N13_cups,unit complete,unit N13_cups,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-13,bench: unit N13_toggle_0,lay down,body,feeds_N13_toggle_0_body,1,,,,,,,,,,,,,0.54,,Units/feeds.pdf,324,3.0,
-14,bench: unit N13_toggle_0,fit,ram,feeds_N13_toggle_0_ram,1,body,,,,,,,,,,,,0.13,,Units/feeds.pdf,328,3.0,
-15,bench: unit N13_toggle_0,fit,cover,feeds_N13_toggle_0_cover,1,body,,,,,,,,,,,,0.04,,Units/feeds.pdf,325,3.0,
-16,bench: unit N13_toggle_0,fit,cam,feeds_N13_toggle_0_cam,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,327,3.0,
-17,bench: unit N13_toggle_0,fit,pin,feeds_N13_toggle_0_pin,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,326,3.0,
-18,bench: unit N13_toggle_0,fit,stop pin,feeds_N13_toggle_0_stop_pin,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,329,3.0,
+13,bench: unit N13_toggle_0,lay down,body,feeds_N13_toggle_0_body,1,,,,,,,,,,,,,0.54,,Units/feeds.pdf,331,3.0,
+14,bench: unit N13_toggle_0,fit,ram,feeds_N13_toggle_0_ram,1,body,,,,,,,,,,,,0.13,,Units/feeds.pdf,335,3.0,
+15,bench: unit N13_toggle_0,fit,cover,feeds_N13_toggle_0_cover,1,body,,,,,,,,,,,,0.04,,Units/feeds.pdf,332,3.0,
+16,bench: unit N13_toggle_0,fit,cam,feeds_N13_toggle_0_cam,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,334,3.0,
+17,bench: unit N13_toggle_0,fit,pin,feeds_N13_toggle_0_pin,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,333,3.0,
+18,bench: unit N13_toggle_0,fit,stop pin,feeds_N13_toggle_0_stop_pin,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,336,3.0,
 19,bench: unit N13_toggle_0,fit,lever M5x45 with ball,lever M5x45 with ball,1,body,,,,,,,,,,,,,,,,2.0,
 20,bench: unit N13_toggle_0,fit,spring 0.4x4.6x25,spring 0.4x4.6x25,1,body,,,,,,,,,,,,,,,,2.0,
 21,bench: unit N13_toggle_0,fit,dowel pin 3x12,dowel pin 3x12,1,body,,,,,,,,,,,,,,,,2.0,
@@ -25,12 +25,12 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 24,bench: unit N13_toggle_0,screw together,M3x8 countersunk,M3x8 countersunk,4,bench: unit N13_toggle_0,,,4 x M3x8 countersunk,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,1.4,
 25,bench: unit N13_toggle_0,screw together,M6x20 with nut and rubber cap,M6x20 with nut and rubber cap,1,bench: unit N13_toggle_0,,,1 x M6x20 with nut and rubber cap,1,small parts,,"torque wrench, hex bit 5 mm",8.2,,,,,,,,0.3,
 26,bench: unit N13_toggle_0,unit complete,unit N13_toggle_0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-27,bench: unit N13_toggle_1,lay down,body,feeds_N13_toggle_1_body,1,,,,,,,,,,,,,0.54,,Units/feeds.pdf,330,3.0,
-28,bench: unit N13_toggle_1,fit,ram,feeds_N13_toggle_1_ram,1,body,,,,,,,,,,,,0.13,,Units/feeds.pdf,334,3.0,
-29,bench: unit N13_toggle_1,fit,cover,feeds_N13_toggle_1_cover,1,body,,,,,,,,,,,,0.04,,Units/feeds.pdf,331,3.0,
-30,bench: unit N13_toggle_1,fit,cam,feeds_N13_toggle_1_cam,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,333,3.0,
-31,bench: unit N13_toggle_1,fit,pin,feeds_N13_toggle_1_pin,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,332,3.0,
-32,bench: unit N13_toggle_1,fit,stop pin,feeds_N13_toggle_1_stop_pin,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,335,3.0,
+27,bench: unit N13_toggle_1,lay down,body,feeds_N13_toggle_1_body,1,,,,,,,,,,,,,0.54,,Units/feeds.pdf,337,3.0,
+28,bench: unit N13_toggle_1,fit,ram,feeds_N13_toggle_1_ram,1,body,,,,,,,,,,,,0.13,,Units/feeds.pdf,341,3.0,
+29,bench: unit N13_toggle_1,fit,cover,feeds_N13_toggle_1_cover,1,body,,,,,,,,,,,,0.04,,Units/feeds.pdf,338,3.0,
+30,bench: unit N13_toggle_1,fit,cam,feeds_N13_toggle_1_cam,1,body,,,,,,,,,,,,0.02,,Units/feeds.pdf,340,3.0,
+31,bench: unit N13_toggle_1,fit,pin,feeds_N13_toggle_1_pin,1,body,,,,,,,,,,,,0.01,,Units/feeds.pdf,339,3.0,
+32,bench: unit N13_toggle_1,fit,stop pin,feeds_N13_toggle_1_stop_pin,1,body,,,,,,,,,,,,0.00,,Units/feeds.pdf,342,3.0,
 33,bench: unit N13_toggle_1,fit,lever M5x45 with ball,lever M5x45 with ball,1,body,,,,,,,,,,,,,,,,2.0,
 34,bench: unit N13_toggle_1,fit,spring 0.4x4.6x25,spring 0.4x4.6x25,1,body,,,,,,,,,,,,,,,,2.0,
 35,bench: unit N13_toggle_1,fit,dowel pin 3x12,dowel pin 3x12,1,body,,,,,,,,,,,,,,,,2.0,
@@ -76,6 +76,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 75,machine,fit after its drawing,Index pad,N13_027,1,,,,,,,,,,,,,0.16,,Machines/N13/drawings.pdf,16,3.0,
 76,machine,fit after its drawing,Cup-78,10.01.01.00159,1,,,,,,,,,,,,,0.03,,,,3.0,
 77,machine,fit after its drawing,Cup42,10.01.01.00159,1,,,,,,,,,,,,,0.03,,,,3.0,
-78,machine,fit after its drawing,Vacuum switch,DPS-301,1,,,,,,,,,,,,,0.01,,,,3.0,
+78,machine,leave out,Vacuum switch,,0,,,,,,,,,,,,,,,,,0,"nothing is fitted here: DPS-301 is left out, its place on the rail stays free"
 79,tools and test pieces,lay in,jig J19,Jigs_J19,1,,,,,,,,,,,,,,,Programs/jigs.pdf,19,2.0,"stays with the machine, not fastened"
 80,wiring,run and connect the wires,N13,,,,,,,,,,,,,,,,,Machines/N13/schematic.pdf,1,0,wire by wire after Machines/N13/wires.csv. Pull and prove each one
+81,wiring,run the air hoses,N13,,,,,,,,,,,,,,,,,Electrical/vacuum_lines.pdf,5,30,"piece by piece after the list of this machine, from the pump to the tool. Page 1 has the rules and the test"

@@ -2,7 +2,7 @@
 
 Made by `python design/src/first_papers.py`. Do not edit. Limits come from the design data. Empty means: not tested. The same lines stand in [tests.csv](tests.csv).
 
-34.49 kg, 4 axes, 50 screws, 18 steps to build. [Text](../../../Machines/L-Issue-rack/README.md), [drawings](../../../Machines/L-Issue-rack/drawings.pdf), [wires](../../../Machines/L-Issue-rack/wires.csv).
+34.49 kg, 4 axes, 52 screws, 18 steps to build. [Text](../../../Machines/L-Issue-rack/README.md), [drawings](../../../Machines/L-Issue-rack/drawings.pdf), [wires](../../../Machines/L-Issue-rack/wires.csv).
 
 | No | Group | What | Limit | Tool | Result | Name | Date |
 |---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Made by `python design/src/first_papers.py`. Do not edit. Limits come from the d
 | 11 | Axes | Z3: small move, then both ends | way 60 mm. Lag below 0.75 mm and the part for its speed | bench.py, ruler |  |  |  |
 | 12 | Axes | Z3: way until it stands after a stop | at most 20.6 mm | phone that films 240 pictures a second, ruler |  |  |  |
 | 13 | Axes | F4: small move | Lag below 0.75 mm and the part for its speed | bench.py, ruler |  |  |  |
-| 14 | Vacuum | 0 cups hold a part with the pump off | 60 s. By calculation 0.0 N at half the area | force gauge, stop watch |  |  |  |
+| 14 | Vacuum | 1 cups hold a part with the pump off | 60 s. By calculation 22.7 N at half the area | force gauge, stop watch |  |  |  |
 | 15 | Signals | capture: Vacuum level | 3300 mV | bench.py |  |  |  |
 | 16 | Whole machine | python design/Control/bench.py L-Issue-rack CARD PORT | bench_L-Issue-rack.json says passed, three times | bench.py |  |  |  |
 | 17 | First proof | 100 kits. Right kit, weight and place each time. | as written | as written |  |  |  |

@@ -19,7 +19,7 @@ Made by `python design/src/first_papers.py`. Do not edit. Limits come from the d
 | 11 | Axes | Z3: small move, then both ends | way 17 mm. Lag below 0.75 mm and the part for its speed | bench.py, ruler |  |  |  |
 | 12 | Axes | Z3: way until it stands after a stop | at most 6.8 mm | phone that films 240 pictures a second, ruler |  |  |  |
 | 13 | Signals | energy: KFAULT | 0.3 s | bench.py |  |  |  |
-| 14 | Signals | exhaust: exhaust watch | 30 Pa | bench.py |  |  |  |
+| 14 | Signals | exhaust: Camera: board mark | 0.5 mm | bench.py |  |  |  |
 | 15 | Signals | heat: N09: Oven heater 1 + N09: Oven heater 2 | 60 C | bench.py |  |  |  |
 | 16 | Whole machine | python design/Control/bench.py C-Board-production CARD PORT | bench_C-Board-production.json says passed, three times | bench.py |  |  |  |
 | 17 | First proof | 50 transfers. No part touched, position from the camera agrees with a hand gauge. | as written | as written |  |  |  |

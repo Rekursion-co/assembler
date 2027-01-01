@@ -54,35 +54,35 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 53,bench: drive outer brake servo,lay down,gearbox of outer brake servo,EG17-G20,1,,,,,,,,,,,,,,,,,2.0,20:1
 54,bench: drive outer brake servo,fit,motor of outer brake servo,own M42,1,gearbox of outer brake servo,,,,,,,,,,,,,,Motors/made/M42.pdf,,2.0,in the place of a 17HS19-2004-ME1K
 55,bench: drive outer brake servo,drive complete,drive outer brake servo,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-56,bench: unit N19_F8,lay down,cheek left,feeds_N19_F8_cheek_left,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,308,3.0,
-57,bench: unit N19_F8,fit,block,feeds_N19_F8_block,1,cheek left,,,,,,,,,,,,0.03,,Units/feeds.pdf,307,3.0,
-58,bench: unit N19_F8,fit,roll pin,feeds_N19_F8_roll_pin,1,cheek left,,,,,,,,,,,,0.01,,Units/feeds.pdf,310,3.0,
-59,bench: unit N19_F8,fit,peel edge,feeds_N19_F8_peel_edge,1,cheek left,,,,,,,,,,,,0.00,,Units/feeds.pdf,309,3.0,
-60,bench: unit N19_F8,fit,press roller,feeds_N19_F8_press_roller,1,cheek left,,,,,,,,,,,,0.00,,Units/feeds.pdf,311,3.0,
+56,bench: unit N19_F8,lay down,cheek left,feeds_N19_F8_cheek_left,1,,,,,,,,,,,,,0.03,,Units/feeds.pdf,315,3.0,
+57,bench: unit N19_F8,fit,block,feeds_N19_F8_block,1,cheek left,,,,,,,,,,,,0.03,,Units/feeds.pdf,314,3.0,
+58,bench: unit N19_F8,fit,roll pin,feeds_N19_F8_roll_pin,1,cheek left,,,,,,,,,,,,0.01,,Units/feeds.pdf,317,3.0,
+59,bench: unit N19_F8,fit,peel edge,feeds_N19_F8_peel_edge,1,cheek left,,,,,,,,,,,,0.00,,Units/feeds.pdf,316,3.0,
+60,bench: unit N19_F8,fit,press roller,feeds_N19_F8_press_roller,1,cheek left,,,,,,,,,,,,0.00,,Units/feeds.pdf,318,3.0,
 61,bench: unit N19_F8,fit,"roll of 50 numbered labels, 25 mm, 8 mm core","roll of 50 numbered labels, 25 mm, 8 mm core",1,cheek left,,,,,,,,,,,,,,,,2.0,
 62,bench: unit N19_F8,fit,label roll motor,own M20F,1,cheek left,,,,,,,,,,,,,,Motors/made/M20F.pdf,,2.0,
 63,bench: unit N19_F8,screw together,M3x12,M3x12,2,bench: unit N19_F8,,,2 x M3x12,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 64,bench: unit N19_F8,screw together,M3x6,M3x6,2,bench: unit N19_F8,,,2 x M3x6,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 65,bench: unit N19_F8,screw together,M2x5 countersunk,M2x5 countersunk,2,bench: unit N19_F8,,,2 x M2x5 countersunk,2,small parts,,"torque screwdriver 0.05 to 0.6 Nm, hex bit 1.3 mm",0.21,222 (low),,,,,,,1.0,
 66,bench: unit N19_F8,unit complete,unit N19_F8,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-67,bench: unit N19_camkey,lay down,key,units_N19_camkey_key,1,,,,,,,,,,,,,0.01,,Units/units.pdf,102,3.0,
-68,bench: unit N19_camkey,fit,bush,units_N19_camkey_bush,1,key,,,,,,,,,,,,0.00,,Units/units.pdf,103,3.0,
-69,bench: unit N19_camkey,fit,washer,units_N19_camkey_washer,1,key,,,,,,,,,,,,0.00,,Units/units.pdf,104,3.0,
+67,bench: unit N19_camkey,lay down,key,units_N19_camkey_key,1,,,,,,,,,,,,,0.01,,Units/units.pdf,103,3.0,
+68,bench: unit N19_camkey,fit,bush,units_N19_camkey_bush,1,key,,,,,,,,,,,,0.00,,Units/units.pdf,104,3.0,
+69,bench: unit N19_camkey,fit,washer,units_N19_camkey_washer,1,key,,,,,,,,,,,,0.00,,Units/units.pdf,105,3.0,
 70,bench: unit N19_camkey,fit,"pulley S3M 20T, belt 10 mm, bore 5","pulley S3M 20T, belt 10 mm, bore 5",1,key,,,,,,,,,,,,,,,,2.0,
 71,bench: unit N19_camkey,fit,"pulley S3M 20T, belt 10 mm, bore 8","pulley S3M 20T, belt 10 mm, bore 8",1,key,,,,,,,,,,,,,,,,2.0,
 72,bench: unit N19_camkey,put the belt on,belt S3M 165x10,belt S3M 165x10,1,key,,,,,,,,,,,50 N in each run,,,,,2.0,
 73,bench: unit N19_camkey,screw together,M3x8 countersunk,M3x8 countersunk,1,bench: unit N19_camkey,,,1 x M3x8 countersunk,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,
 74,bench: unit N19_camkey,screw together,M4x20 countersunk,M4x20 countersunk,3,bench: unit N19_camkey,,,3 x M4x20 countersunk,3,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.0,
 75,bench: unit N19_camkey,unit complete,unit N19_camkey,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-76,bench: unit N19_innerkey,lay down,key,units_N19_innerkey_key,1,,,,,,,,,,,,,0.02,,Units/units.pdf,101,3.0,
+76,bench: unit N19_innerkey,lay down,key,units_N19_innerkey_key,1,,,,,,,,,,,,,0.02,,Units/units.pdf,102,3.0,
 77,bench: unit N19_innerkey,screw together,grub screw M3x4,grub screw M3x4,1,bench: unit N19_innerkey,,,1 x grub screw M3x4,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
 78,bench: unit N19_innerkey,screw together,M4x20 countersunk,M4x20 countersunk,4,bench: unit N19_innerkey,,,4 x M4x20 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
 79,bench: unit N19_innerkey,unit complete,unit N19_innerkey,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-80,bench: unit N19_outerkey,lay down,key,units_N19_outerkey_key,1,,,,,,,,,,,,,0.02,,Units/units.pdf,100,3.0,
+80,bench: unit N19_outerkey,lay down,key,units_N19_outerkey_key,1,,,,,,,,,,,,,0.02,,Units/units.pdf,101,3.0,
 81,bench: unit N19_outerkey,screw together,grub screw M3x4,grub screw M3x4,1,bench: unit N19_outerkey,,,1 x grub screw M3x4,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 1.5 mm",0.6,243 (medium),,,,,,,0.3,
 82,bench: unit N19_outerkey,screw together,M4x20 countersunk,M4x20 countersunk,4,bench: unit N19_outerkey,,,4 x M4x20 countersunk,4,small parts,,"torque screwdriver 1.1 to 7.9 Nm, hex bit 2.5 mm",2.4,,,,,,,,1.4,
 83,bench: unit N19_outerkey,unit complete,unit N19_outerkey,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-84,bench: unit reducing_bush,lay down,bush,feeds_reducing_bush_bush,2,,,,,,,,,,,,,0.00,,Units/feeds.pdf,361,3.0,
+84,bench: unit reducing_bush,lay down,bush,feeds_reducing_bush_bush,2,,,,,,,,,,,,,0.00,,Units/feeds.pdf,366,3.0,
 85,bench: unit reducing_bush,unit complete,unit reducing_bush,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 86,machine,lay down,Rim113,N19_004,1,,,,,,,,,,,,,0.02,,Machines/N19/drawings.pdf,4,3.0,
 87,machine,glue,Seat return113,,,Rim113,,above,,,joint N19-E041,,,,,toughened epoxy (3M DP420). Leave it overnight before it carries,,0.01,,,,5.0,
@@ -116,7 +116,7 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 115,machine: drive Cascade 1 0,fit,small part of Cascade 1 0: nut M6x0.75 DIN 934,nut M6x0.75 DIN 934,1,carriage of Cascade 1 0,,,,,,,,,,,,,,,,2.0,standard part of the motor end
 116,machine: drive Cascade 1 0,drive complete,drive Cascade 1 0,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly
 117,machine,screw on,Label head plate,N19_046,1,bracket J464 (carriage of Cascade 1 0),,above,2 x M3x12,2,brackets 5,from the left (towards +x),"hex key 2.5 mm by hand, no room for a torque tool",1,243 (medium),,,0.09,,Machines/N19/drawings.pdf,17,1.7,
-118,machine,put it in as one piece,unit N19_F8,,,Label head plate,,,,,,,,,,,,0.07,,Units/feeds.pdf,307,10,"after its drawing, with the screws of its list. Nobody has played this step"
+118,machine,put it in as one piece,unit N19_F8,,,Label head plate,,,,,,,,,,,,0.07,,Units/feeds.pdf,314,10,"after its drawing, with the screws of its list. Nobody has played this step"
 119,machine,lay down,bracket J472 (fixed block of Cascade 0 0),J472,1,,,,,,,,,,,,,0.27,,Stages/brackets.pdf,455,3.0,
 120,machine,screw on,bracket J471 (free block of Cascade 0 0),J471,1,bracket J472 (fixed block of Cascade 0 0),,above,2 x M3x12,2,brackets 6,from above,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1,243 (medium),,,0.09,,Stages/brackets.pdf,454,1.7,
 121,machine,lay down,Upright-355-295,N19_001,1,,,,,,,,,,,,,3.19,,Parts/weldments.pdf,35,3.0,

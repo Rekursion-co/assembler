@@ -50,11 +50,11 @@ step,group,do,part,item,pieces,onto,with_parts,comes_from,screws,screw_pieces,sc
 49,bench: drive mast,screw together,small part of mast: screw M3x25 ISO 10642,screw M3x25 ISO 10642,1,bench: drive mast,,,1 x M3x25 ISO 10642,1,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2 mm",1.0,,,,,,,,0.3,standard part of the motor end
 50,bench: drive mast,screw together,small part of mast: screw M3x12 ISO 4762,screw M3x12 ISO 4762,4,bench: drive mast,,,4 x M3x12 ISO 4762,4,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,1.4,standard part of the motor end
 51,bench: drive mast,drive complete,drive mast,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
-52,bench: unit E-Harness_test_block,lay down,block,feeds_E-Harness_test_block_block,1,,,,,,,,,,,,,0.01,,Units/feeds.pdf,354,3.0,
+52,bench: unit E-Harness_test_block,lay down,block,feeds_E-Harness_test_block_block,1,,,,,,,,,,,,,0.01,,Units/feeds.pdf,361,3.0,
 53,bench: unit E-Harness_test_block,screw together,M3x20 with nut,M3x20 with nut,2,bench: unit E-Harness_test_block,,,2 x M3x20 with nut,2,small parts,,"torque screwdriver 0.3 to 1.2 Nm, hex bit 2.5 mm",1.0,,,,,,,,0.7,
 54,bench: unit E-Harness_test_block,unit complete,unit E-Harness_test_block,,,,,,,,,,,,,,,,,,,2,move it by hand from end to end: it runs evenly. It goes into the machine as one piece
 55,machine,lay down,slot insert,E-Harness_002,1,,,,,,,,,,,,,0.10,,Machines/E-Harness/drawings.pdf,2,3.0,
-56,machine,put it in as one piece,unit E-Harness_test_block,,,slot insert,,,,,,,,,,,,0.01,,Units/feeds.pdf,354,10,"after its drawing, with the screws of its list. Nobody has played this step"
+56,machine,put it in as one piece,unit E-Harness_test_block,,,slot insert,,,,,,,,,,,,0.01,,Units/feeds.pdf,361,10,"after its drawing, with the screws of its list. Nobody has played this step"
 57,machine,glue in,"(1, 1, -375)spring peg",E-Harness_017,1,slot insert,,above,,,joint E-Harness-L7-35,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/E-Harness/drawings.pdf,7,4.0,press spigot
 58,machine,glue in,"(1, -1, -375)spring peg",E-Harness_016,1,slot insert,,above,,,joint E-Harness-L7-34,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/E-Harness/drawings.pdf,7,4.0,press spigot
 59,machine,glue in,"(1, 1, -435)spring peg",E-Harness_015,1,slot insert,,above,,,joint E-Harness-L7-32,,,,,retaining compound for shafts. Leave it 24 h before it carries,,,,Machines/E-Harness/drawings.pdf,7,4.0,press spigot

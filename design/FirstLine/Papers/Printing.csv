@@ -57,12 +57,14 @@ feeds_H-Polymer_F7_handle,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_H-Polymer_F7_hood,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_H-Polymer_F7_lid,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_H-Polymer_F7_tube_guide,H-Polymer,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_H-Polymer_outlet_collar,H-Polymer,1,"ASA, printed",,,,,Units/feeds.pdf
 own_H-Polymer_Z6_-1_saddle,H-Polymer,1,"PETG, printed",,,,,Slides/drawings.pdf
 own_H-Polymer_Z6_1_saddle,H-Polymer,1,"PETG, printed",,,,,Slides/drawings.pdf
 H-Stock-saw_X1_Index_motor_saddle,H-Stock-saw,1,"PETG, printed",,,,,Slides/drawings.pdf
 H105,H-Stock-saw,1,"PETG, printed",Lot and length camera,87x30x60,77.2,2 x M4,
 I1-I4,H-Stock-saw,1,"PETG black, printed",Encoded stop,14x29x26,,2 x M2.5,../electronics/I1/holders/holders.pdf
 I1-tray-I4,H-Stock-saw,1,"PETG black, printed","Encoded stop, tray for the board, model electronics/I1/tray.step",17.6x56.5x3.5,1.5,,../electronics/I1/holder.pdf
+feeds_H-Stock-saw_hood_hood,H-Stock-saw,1,"ASA, printed",,,,,Units/feeds.pdf
 H110,L-Dispatch-station,1,"PETG, printed",Strobe,4x8x28,1.2,,
 I1-I5,L-Dispatch-station,1,"PETG black, printed",Home switch,18x12x27,,2 x M2.5,../electronics/I1/holders/holders.pdf
 I1-tray-I5,L-Dispatch-station,1,"PETG black, printed","Home switch, tray for the board, model electronics/I1/tray.step",17.6x56.5x3.5,1.5,,../electronics/I1/holder.pdf
@@ -90,8 +92,8 @@ N07_Z7_lift_servo-1_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
 N07_Z7_lift_servo1_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
 feeds_N07_F12_a_cover,N07,1,"PETG, printed",,,,,Units/feeds.pdf
 feeds_N07_F12_b_cover,N07,1,"PETG, printed",,,,,Units/feeds.pdf
-feeds_N07_scorer_a_funnel,N07,1,"PETG, printed",,,,,Units/feeds.pdf
-feeds_N07_scorer_b_funnel,N07,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N07_scorer_a_cup,N07,1,"PETG, printed",,,,,Units/feeds.pdf
+feeds_N07_scorer_b_cup,N07,1,"PETG, printed",,,,,Units/feeds.pdf
 own_N07_Y3_saddle,N07,1,"PETG, printed",,,,,Slides/drawings.pdf
 H149,N08,1,"PETG, printed",electropermanent coupler with seat sensor,48x27x13,15.3,,
 H150,N08,1,"PETG, printed",fiducial camera,25x24x41,30.0,,
@@ -109,6 +111,7 @@ units_N08_R5_elbow,N08,1,"PETG, printed",,,,,Units/units.pdf
 G1-G6,N09,1,"ASA black, printed",Part eye,40x42.3x114,,,../electronics/G1/holders/holders.pdf
 H153,N09,1,"ASA, printed",Inspection objectiveL,30x30x38,14.2,,
 H154,N09,1,"ASA, printed",Inspection objectiveR,30x30x38,14.2,,
+feeds_N09_canopy_pipe,N09,1,"ASA, printed",,,,,Units/feeds.pdf
 G1-G7,N10,1,"PETG black, printed",Part eye,49.1x170x24,,2 x M4,../electronics/G1/holders/holders.pdf
 H157,N10,1,"PETG, printed",latching magnet-1,12x70x18,6.5,,
 H158,N10,1,"PETG, printed",latching magnet1,12x70x18,6.5,,

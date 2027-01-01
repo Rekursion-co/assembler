@@ -520,7 +520,7 @@ def line_of(good, discs, like):
 # What counts when a row is chosen: full rows, deep blanks first, pieces with many sides first, few new cutters, no small rest, long blanks first, neighbours of one height, the sizes of reamer and boring head that stand in the disc.
 # begun: a piece that was cut before counts as if it had so many sides more, so that fewer lie beside the cell.
 # stay: how full a job has to be before nobody looks for another filling. home: what it counts that the disc can stay as it is. Found by better()
-LIKE = dict(deep=0.203, chain=1.673, new=0.008, rest=0.01, long=0.218, high=0.224, stay=0.215, home=0.229, size=0.245, begun=4.032)  # fmt: skip
+LIKE = dict(deep=0.196, chain=1.673, new=0.111, rest=0.014, long=0.218, high=0.264, stay=0.215, home=0.343, size=0.134, begun=1.761)  # fmt: skip
 RANGE = dict(deep=(0, 0.6), chain=(0.3, 4), new=(0, 0.4), rest=(0, 0.5), long=(0, 0.6), high=(0, 0.4), stay=(0.15, 0.75), home=(0, 1.0), size=(0, 0.6), begun=(0, 8))  # fmt: skip
 LIE = 250  # pieces that may wait beside the cell before they count as work
 
