@@ -323,7 +323,7 @@ N13 025,machine,1,1,steel,12 x 38,turned 12 x 38 2309eb,12.0,"turning tool, dril
 N02 022,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, drill 3.4, countersink of 90 degrees",,,1.93,5.0,,
 N02 023,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, drill 3.4, countersink of 90 degrees",,,1.93,5.0,,
 N02 024,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, drill 3.4, countersink of 90 degrees",,,1.93,5.0,,
-A-Datum-press 018,machine,1,1,steel,14 x 23.5,,,,,,,,a hole that is wider inside than at both ends,a groove
+A-Datum-press 018,machine,1,1,steel,14 x 19.8,turned 14 x 19.8 3a8e51,14.0,turning tool,,1 x M5,1.87,4.0,,
 N05 022,machine,1,0,steel,14 x 16,turned 14 x 16 19f758,14.0,"turning tool, drill 1.6, drill 2.5",,"1 x M2, 1 x M3",2.03,6.0,,
 N05 029,machine,1,0,steel,14 x 16,turned 14 x 16 19f758,14.0,"turning tool, drill 1.6, drill 2.5",,"1 x M2, 1 x M3",2.03,6.0,,
 N12 001,machine,1,1,steel,14 x 56,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"

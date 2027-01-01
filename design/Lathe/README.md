@@ -36,8 +36,8 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 
 | Question | Answer |
 |---|---|
-| What does it make for one line? | 96 screws, the ways of 50 linear units and 373 of 598 turned parts. For the first line 228 of 306 |
-| How long does it take? | 14.7 days, day and night: 288 hours of grinding and 12 hours of turning. The line is planned for 28.4 days |
+| What does it make for one line? | 96 screws, the ways of 50 linear units and 390 of 631 turned parts. For the first line 229 of 306 |
+| How long does it take? | 14.8 days, day and night: 288 hours of grinding and 13 hours of turning. The line is planned for 28.4 days |
 | How long can a part be? | 662 mm. The longest screw has 638 mm |
 | Does anything collide? | No, in 331 moves |
 | How exact is a bearing seat? | 2.7 µm either way, 4.5 are allowed |
@@ -55,14 +55,14 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 | The cell, with freight and 20 % reserve | 8,500 |
 | Bought units and screws that fall away in one line | 8,580, and 4,070 in the first one |
 | Material for our own units and screws | 1,510, and 930 in the first one |
-| 70 turned parts of the first line that the cell cannot make, from a workshop | 4,180. The price of US$45 for each is a guess |
+| 69 turned parts of the first line that the cell cannot make, from a workshop | 4,120. The price of US$45 for each is a guess |
 | Used lathe with its tools that falls away once | 8,360 |
 
-The first line turns these 70 parts itself, on a bench lathe that stands on the list of its workshop: about US$1,450 with its tools, and 53 hours of a machinist (45 minutes for each part is an assumption). It also turns the shafts of the four cells. The sum above keeps the price of a workshop, so that it stays comparable.
+The first line turns these 69 parts itself, on a bench lathe that stands on the list of its workshop: about US$1,450 with its tools, and 52 hours of a machinist (45 minutes for each part is an assumption). It also turns the shafts of the four cells. The sum above keeps the price of a workshop, so that it stays comparable.
 
-**It does not pay back yet.** With units and screws the first line saves about US$1,200, after 49 hours of people who put them together. A whole line saves US$3,700. The turned parts take more than that away: a used lathe would make all of them, the cell makes only three in four. With the others from a workshop, and with US$220 more pay, the first line costs about **US$3,200 more** than with a used lathe. The used lathe for US$8,360 falls away. Together that is a little more than half the price of the cell. An earlier count had only 29 parts from outside and 630 from the cell. Nobody had looked at each drawing then.
+**It does not pay back yet.** With units and screws the first line saves about US$1,200, after 49 hours of people who put them together. A whole line saves US$3,700. The turned parts take more than that away: a used lathe would make all of them, the cell makes only three in four. With the others from a workshop, and with US$220 more pay, the first line costs about **US$3,100 more** than with a used lathe. The used lathe for US$8,360 falls away. Together that is a little more than half the price of the cell. An earlier count had only 29 parts from outside and 630 from the cell. Nobody had looked at each drawing then.
 
-What would help: `python design/Lathe/src/turned.py --what-if` counts it. With holes drilled afterwards at the mill cell, finer measuring and a collet with a stop, the cell makes 256 of the 306 parts of the first line. Even if every turned part came from the cell, the first line would only get back about the price of the cell.
+What would help: `python design/Lathe/src/turned.py --what-if` counts it. With holes drilled afterwards at the mill cell, finer measuring and a collet with a stop, the cell makes 257 of the 306 parts of the first line. Even if every turned part came from the cell, the first line would only get back about the price of the cell.
 
 **It does not make the line faster.** The people at the lathe were not what the line waited for. They stand at the cell for 59 % of the time that it turns, because they load, measure, saw between the sides and cut the threads by hand.
 
@@ -70,7 +70,7 @@ The cell is part of the first line and is made before the other cells, because i
 
 ## What still comes from outside
 
-- **207 turned parts of a whole line**, 70 of the first one: 85 are too thick, 41 have holes, slots or flats beside the middle, 36 have a fit that the cell does not hold, and 45 have other reasons. [turned.csv](data/turned.csv) names the reason for each. 18 more are flat, and the laser cuts them.
+- **223 turned parts of a whole line**, 69 of the first one: 92 are too thick, 41 have holes, slots or flats beside the middle, 35 have a fit that the cell does not hold, and 55 have other reasons. [turned.csv](data/turned.csv) names the reason for each. 18 more are flat, and the laser cuts them.
 - **20 linear units and 9 ball screws** where load, wear or torque is too much for our own ones.
 - **Hardened round bar, wheels, bearings, collets, rails, the glass scale, drives.**
 - **Six round parts of the first cell.** It cannot turn its own. A workshop makes them for about US$45 each, a guess that the table counts.

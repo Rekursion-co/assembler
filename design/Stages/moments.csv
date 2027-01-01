@@ -60,14 +60,14 @@ H-Mill-drill,H-Mill-drill/X2,Clamp drive,rail and screw,MGN9H,1,0.14,-16 10 -15,
 H-Mill-drill,H-Mill-drill/Y3,Y servo way-1,rail and screw,MGN9C,2,6.43,148 0 35,2.86,0.0,0.63,46,0.46,2.2
 H-Mill-drill,H-Mill-drill/Y3,Y servo way1,rail only,MGN9C,2,6.43,-80 50 35,2.86,0.0,0.63,46,0.46,2.2
 H-Mill-drill,H-Mill-drill/Z4,Braked servo Z,rail and screw,MGN9C pair,1,3.95,16 -145 44,57.06,6.15,0.0,0,0.496,2.0
-H-Polymer,H-Polymer/X1,X stage,rail and rack,MGN15H rail travels,1,0.53,76 35 -97,0.4,0.0,0.18,5,0.01,101.2
+H-Polymer,H-Polymer/X1,X stage,rail and rack,MGN15H rail travels,1,0.33,76 35 -93,0.25,0.0,0.11,3,0.006,161.8
 H-Polymer,H-Polymer/Y2,transfer drive-1,KK60 lead 10,,2,4.68,135 -173 3,0.0,3.98,0.0,23,0.027,36.7
 H-Polymer,H-Polymer/Y2,transfer drive1,KK60 lead 10,,2,4.68,-136 -173 3,0.0,3.98,0.0,23,0.027,36.7
 H-Polymer,H-Polymer/Y2,transfer drive-1 second stage,rail and belt loop,MGN9C,2,1.52,121 22 8,0.0,0.17,0.0,7,0.026,38.9
 H-Polymer,H-Polymer/Y2,transfer drive1 second stage,rail and belt loop,MGN9C,2,1.52,-121 22 8,0.0,0.17,0.0,7,0.026,38.9
-H-Polymer,H-Polymer/Y3,Y linear motor-1,KK60 lead 5,,2,0.93,191 35 -21,0.16,0.0,0.0,6,0.001,756.8
-H-Polymer,H-Polymer/Y3,Y linear motor1,KK60 lead 5,,2,0.93,-103 35 -21,0.16,0.0,0.0,6,0.001,756.8
-H-Polymer,H-Polymer/Z5,Z screw module,rail and screw,MGN9C,1,0.33,18 4 -66,0.01,0.06,0.0,0,0.01,101.9
+H-Polymer,H-Polymer/Y3,Y linear motor-1,KK60 lead 5,,2,0.73,182 35 -10,0.13,0.0,0.0,4,0.001,970.8
+H-Polymer,H-Polymer/Y3,Y linear motor1,KK60 lead 5,,2,0.73,-112 35 -10,0.13,0.0,0.0,4,0.001,970.8
+H-Polymer,H-Polymer/Z5,Z screw module,rail and screw,MGN9C,1,0.13,17 4 -74,0.01,0.02,0.0,0,0.004,261.7
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,rail and screw,MGN12H,2,0.03,-20 26 -22,0.13,4.0,0.0,0,0.114,8.8
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,rail and screw,MGN12H,2,0.03,19 26 -22,0.13,4.0,0.0,0,0.114,8.8
 H-Stock-saw,H-Stock-saw/Y3,Linear motor guide,KK60 lead 5,,1,6.02,-27 -147 46,0.0,8.71,1.57,59,0.064,15.7

@@ -1006,14 +1006,19 @@ def filament():
     f = F(1, (xa + xb) / 2, za + 114.0)
     lid = yb - 3.9
     ax = [(a * 71.5, -85) for a in (-1, 1)]
-    corner = [(a, x, b, z) for a, x in ((-1, xa + 7), (1, xb - 7)) for b, z in ((-1, za + 7), (1, zb - 7))]  # the screws of the lid need something behind the wall of 4 mm
+    corner = [
+        (a, x, b, z) for a, x in ((-1, xa + 7), (1, xb - 7)) for b, z in ((-1, za + 7), (1, zb - 7))
+    ]  # the screws of the lid need something behind the wall of 4 mm
     # box, lid and hood are printed: nobody of us cuts and glues acrylic, and no list had bought any
     m.add(
         'cartridge',
         cut(
             fuse(
                 cut(box(xa, xb, ya, lid - 0.1, za, zb), box(xa + 4, xb - 4, ya + 4, yb, za + 4, zb - 4)),
-                *(box(*sorted((x + 5 * a, x - 5 * a)), ya + 2, lid - 0.1, *sorted((z + 5 * b, z - 5 * b))) for a, x, b, z in corner),
+                *(
+                    box(*sorted((x + 5 * a, x - 5 * a)), ya + 2, lid - 0.1, *sorted((z + 5 * b, z - 5 * b)))
+                    for a, x, b, z in corner
+                ),
                 *(f.cy(16, *u, ya + 3, ya + 14) for u in ax),
             ),
             hx(10, y0, zf, xb - 5, xb + 1),
@@ -1150,7 +1155,9 @@ def filament():
         'hood',
         cut(
             fuse(
-                cut(box(hx0, hx1, hy0, hy1, hz0, hz1), box(hx0 + 1.6, hx1 - 1.6, hy0 + 1.6, hy1 - 1.6, hz0 - 1, hz1 - 1)),
+                cut(
+                    box(hx0, hx1, hy0, hy1, hz0, hz1), box(hx0 + 1.6, hx1 - 1.6, hy0 + 1.6, hy1 - 1.6, hz0 - 1, hz1 - 1)
+                ),
                 *(box(*sorted((x, x + a * 12)), hy0, hy1, hz0, hz0 + 1.6) for x, a in ((hx0, -1), (hx1, 1))),
             ),
             box(*W.SLIT, hy0 - 1, hy0 + 2, hz1 - 17, hz1 - 1),
@@ -1168,8 +1175,13 @@ def filament():
         ('plunger', 'dock'),
         ('plunger', 'lid'),
         ('tube_above_the_head', '# sliding barrel'),
-        *(('tube_above_the_head', f'# {no} {item} {role}') for no, item, role, q in W.guides() if any(map(W.good, q))),  # through a hole of its own: FIXED in extend.py
-        ('tube_guide', '# neighbour'),  # through the shelf: inputs/shelf_holes.csv, filamentway.py looks at the hole and the ribs
+        *(
+            ('tube_above_the_head', f'# {no} {item} {role}') for no, item, role, q in W.guides() if any(map(W.good, q))
+        ),  # through a hole of its own: FIXED in extend.py
+        (
+            'tube_guide',
+            '# neighbour',
+        ),  # through the shelf: inputs/shelf_holes.csv, filamentway.py looks at the hole and the ribs
     }
     return [m]
 
@@ -1230,13 +1242,18 @@ def print_head():
     m.screws['grub screw M3x4'] += 1
     m.screws['M4x6'] += 3
     m.screws['long nozzle 0.4 mm, M6 x 21 mm, hardened steel, for filament of 1.75 mm'] += 1
-    m.screws['heater cartridge 24 V 50 W, 6 mm'] += 1  # its three thermocouples are in supply.py, like those of every heater
+    m.screws[
+        'heater cartridge 24 V 50 W, 6 mm'
+    ] += 1  # its three thermocouples are in supply.py, like those of every heater
     m.screws['heat break M7/M6 for filament of 1.75 mm, titanium'] += 1
     m.screws['push-in coupling to press into 8 mm bore, for tube of 4 mm'] += 1
     b = 'sliding barrel'
     m.hole(b, 'z', (x, y, 800.0), 4.2, 130, 'through, filament tube, ream it smooth')
     m.hole(b, 'z', (x, y, 800.0), 8.0, 6, '8H7, push-in coupling pressed in')
-    [m.hole(b, 'x', (x + 9, y + a, z), 2.5, 6, 'M3 thread, 5 deep, cooling plate') for a, z in ((-5.5, 700), (5.5, 716))]
+    [
+        m.hole(b, 'x', (x + 9, y + a, z), 2.5, 6, 'M3 thread, 5 deep, cooling plate')
+        for a, z in ((-5.5, 700), (5.5, 716))
+    ]
     m.hole(b, 'z', (x, y, 676.4), 6.0, 19, 'M7 thread, 17 deep, heat break')
     m.may |= {('nozzle', 'block'), ('heat_break', 'block'), ('cartridge_heater', 'block')}
     return [m]

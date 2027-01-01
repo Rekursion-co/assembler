@@ -287,11 +287,7 @@ def restart():
         for n in ('gate', 'port', 'print')
         if any(j[0] == next(t['machine'] for t in z.L.T if t['step'] == n) for j in z.jobs)
     ]
-    b += (
-        []
-        if z.L.st['place']['state'] == 'look'
-        else ['a step that was at work goes on by itself']
-    )
+    b += [] if z.L.st['place']['state'] == 'look' else ['a step that was at work goes on by itself']
     return b, f'{len(done)} steps known as done'
 
 
@@ -410,7 +406,15 @@ FAULTY = {
     'loader: does not wait for N18': dict(rows=line.table('line_loader'), sender=Hasty),
 }
 CASES = dict(
-    good=good, loader=loader, verdict=verdict, loader_verdict=lambda: verdict('line_loader'), dropped=dropped, restart=restart, asleep=asleep, rail=rail, first=first
+    good=good,
+    loader=loader,
+    verdict=verdict,
+    loader_verdict=lambda: verdict('line_loader'),
+    dropped=dropped,
+    restart=restart,
+    asleep=asleep,
+    rail=rail,
+    first=first,
 )
 
 

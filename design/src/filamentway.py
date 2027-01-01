@@ -13,7 +13,11 @@ H = pathlib.Path(__file__).resolve().parents[1]
 SHELF = 919.0  # upper side of the shelf behind the aisle
 AXIS = 1821.5, 960.0  # y and z of the filament from the spool to the extruder
 OUT = 1031.0  # x where the tube leaves the extruder
-HOLE, SLOPE, TURN = (1139.0, 1988.0), 30.0, 116.0  # hole of the tube in the shelf, how steep it goes down, its direction from above in degrees
+HOLE, SLOPE, TURN = (
+    (1139.0, 1988.0),
+    30.0,
+    116.0,
+)  # hole of the tube in the shelf, how steep it goes down, its direction from above in degrees
 GUIDE = 8.0  # mm, outside of the guide where it goes through the shelf
 R = 50.0  # mm, bend of the tube above the head
 TOP = 833.0  # z where the tube comes out of the bracket above the barrel
@@ -117,7 +121,11 @@ def tube():
     need = [length(lower(x, y)[0]) for x, y in places()]
     a = max(need) + MOVE[2]
     first = next(
-        (L for L in range(int(math.dist((OUT, AXIS[0]), ends()[0][:2])) + 6, 700, 4) if (q := loop(L)) and q[0] > LEAST),
+        (
+            L
+            for L in range(int(math.dist((OUT, AXIS[0]), ends()[0][:2])) + 6, 700, 4)
+            if (q := loop(L)) and q[0] > LEAST
+        ),
         None,
     )
     assert first, 'no loop of the tube is soft enough'
@@ -177,14 +185,24 @@ def meets(P, r, B, dx=0.0, dy=0.0, dz=0.0, skip=()):
 
 def good(h):
     """Is this a hole that holds the tube upright above the barrel?"""
-    return h[0] == 'tube' and math.dist(h[1:3], HEAD) < 0.1 and TOP - 3 <= h[3] <= TOP and 4.5 <= h[6] <= 5.5 and h[7] >= 15
+    return (
+        h[0] == 'tube'
+        and math.dist(h[1:3], HEAD) < 0.1
+        and TOP - 3 <= h[3] <= TOP
+        and 4.5 <= h[6] <= 5.5
+        and h[7] >= 15
+    )
 
 
 def guides():
     """The brackets of the X stage with holes for the tube, as (number, item, role, holes). The numbers change when a joint is added anywhere before them."""
     S = json.loads((H / 'Stages/shapes.json').read_text(encoding='utf-8'))
     A = csv.DictReader(open(H / 'Stages/adapters.csv', encoding='utf-8'))
-    L = [(r, [h for h in S[r['no']]['holes'] if h[0] == 'tube']) for r in A if r['axis'] == 'H-Polymer/X1' and r['no'] in S]
+    L = [
+        (r, [h for h in S[r['no']]['holes'] if h[0] == 'tube'])
+        for r in A
+        if r['axis'] == 'H-Polymer/X1' and r['no'] in S
+    ]
     return [(r['no'], r['item'], r['role'], q) for r, q in L if q]
 
 
@@ -205,7 +223,9 @@ def through_the_shelf(B, hole=None):
         r = rows[0]
         hole = float(r['y']) - 1451, 3500 - float(r['x']), float(r['dia'])
     d, r = down(), GUIDE / 2
-    level = r / math.sin(math.radians(SLOPE)) + 1.0 / math.tan(math.radians(SLOPE))  # half the length of the cut, and 1 mm above and below the middle of the sheet
+    level = r / math.sin(math.radians(SLOPE)) + 1.0 / math.tan(
+        math.radians(SLOPE)
+    )  # half the length of the cut, and 1 mm above and below the middle of the sheet
     off = math.dist(hole[:2], HOLE)
     if level + off + 0.5 > hole[2] / 2:
         bad.append(f'the guide needs a hole of {2 * (level + off + 0.5):.1f} mm, there are {hole[2]:g}')
@@ -262,7 +282,9 @@ def reach(B, box=CARTRIDGE, handle=HANDLE):
     if side < SLIM:
         bad.append(f'only {side:.0f} mm beside the tunnel for a person')
     end = max((r[1] + r[4] for r in tun), default=0)
-    return bad, dict(opening=opening, wide=x1 - x0, high=high, behind=out, beside=side, from_the_end=end - (x0 + x1) / 2)
+    return bad, dict(
+        opening=opening, wide=x1 - x0, high=high, behind=out, beside=side, from_the_end=end - (x0 + x1) / 2
+    )
 
 
 def look(B, heat_=None, box=CARTRIDGE, friction=FRICTION[1], r=R, skip=(), window=WINDOW, hole=None, guide=None):

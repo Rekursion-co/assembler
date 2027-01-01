@@ -1,5 +1,5 @@
 module,study_parts,loose_parts,items,make,buy,drawings,screw_joints,screws,tapped,clearance,reamed,spigots,one_piece,bonds,added_parts,spacers,min_screw_SF,steps,unplaced,axes,motors,wires,mech_h,wire_h,assembly_h,kg
-A-Datum-press,32,3,27,18,9,18,19,54,71,53,0,1,4,0,0,0,3.09,26,0,3,4,8.0,0.92,2.12,3.04,38.29
+A-Datum-press,32,3,27,18,9,18,19,54,71,52,0,1,4,0,0,0,3.09,26,0,3,4,8.0,0.92,2.12,3.04,38.29
 A-Lead-comb,64,3,43,34,9,34,21,60,70,62,4,4,8,10,0,0,3.96,39,0,3,5,6.0,2.05,1.66,3.71,21.9
 A-Regrip-cradle,56,1,47,32,15,30,36,76,88,80,0,0,4,2,5,2,2.63,43,0,6,7,12.0,1.47,2.54,4.01,29.04
 A-Service-holder,58,12,39,26,13,26,24,63,60,59,4,0,3,4,0,0,3.92,42,0,4,5,11.0,1.71,2.27,3.98,26.96

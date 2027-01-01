@@ -218,6 +218,14 @@ def faults(put, drop):
     """For --test of firstline.py: each has to be noticed."""
     W, E = 'Electrical/connections.csv', 'Electrical/'
     old = lambda a, b, **k: lambda Y: put(Y, W, {a: b}, **k)
+
+    def one_less(column, what):
+        def go(Y):
+            r = next(r for r in Y['order.csv'] if r[column] == what)
+            r['quantity'] = str(int(r['quantity']) - 1)
+
+        return go
+
     return [
         ('our own drive with the 48 V terminal of the bought one', old('to_terminal', 'VDC', to_terminal='^SUPPLY 3 and 4')),  # fmt: skip
         ('a bought drive with the plug of our own', old('to_terminal', 'SUPPLY 3 and 4', to_terminal='^VDC')),
@@ -235,7 +243,7 @@ def faults(put, drop):
         ('a board without earth', lambda Y: drop(Y, W, from_terminal='^angle$')),
         ('the order buys our drive for another place', lambda Y: put(Y, 'order.csv', dict(who='drives D1-01, D1-02'), item='^step drive D4')),  # fmt: skip
         ('drives.csv names another board', lambda Y: put(Y, E + 'drives.csv', dict(board='CL57E-4A'), board='^D4$')),
-        ('a board R1 too few', lambda Y: put(Y, 'order.csv', dict(quantity='22'), item='^rail board R1-M$')),
+        ('a board R1 too few', one_less('item', 'rail board R1-M')),
         ('a bus wire at the old bought terminal', old('to_terminal', 'X:A', to_terminal='^J2: 1')),
         ('the two wires of the bus interchanged', old('to_terminal', 'J2: 2', to_terminal='^J2: 1')),
         ('no terminals for the feed of the rails', lambda Y: drop(Y, 'order.csv', item='^rail terminals for the feed')),
@@ -244,5 +252,5 @@ def faults(put, drop):
         ('a gate with 24 V and zero interchanged', lambda Y: put(Y, E + 'own_sensors.csv', dict(sensor_terminal='0 V'), ours='^G1$', core='^1$')),  # fmt: skip
         ('a core of a sender on its missing output', lambda Y: put(Y, E + 'own_sensors.csv', dict(sensor_terminal='OUT'), sensor_terminal='^none$')),  # fmt: skip
         ('a gate that nobody connects', lambda Y: [drop(Y, E + 'own_sensors.csv', sensor='^N02-41 Beam sender$') for _ in range(3)]),  # fmt: skip
-        ('one own sensor too few', lambda Y: put(Y, 'order.csv', dict(quantity='3'), part_number='^T1$')),
+        ('one own sensor too few', one_less('part_number', 'T1')),
     ]

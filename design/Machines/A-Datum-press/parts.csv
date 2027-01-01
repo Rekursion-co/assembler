@@ -16,7 +16,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 015,Jaw carriage1,14 15,MAKE,S275JR,40x24x24,0.0723,zinc phosphate and oil,mechanical,35.0,2
 016,Socket,30,MAKE,POM-C natural,30x30x12,0.0077,none,loose tool or test piece,35.0,4
 017,Insert,31,MAKE,"C45 ground, h6",18x18x16,0.032,zinc phosphate and oil,loose tool or test piece,35.0,0
-018,Exchange nose,21,MAKE,"C45 ground, h6",14x14x16,0.0193,zinc phosphate and oil,mechanical,35.0,1
+018,Exchange nose,21,MAKE,"C45 ground, h6",14x14x16,0.0193,zinc phosphate and oil,mechanical,35.0,0
 019,Load cell,20,BUY,purchased,28x28x13,0.008,none,analog,35.0,0
 020,Depth readhead,22,BUY,purchased,12x18x30,0.0065,none,encoder,35.0,0
 021,Driven slide,19,MAKE,S275JR,36x36x30,0.3052,zinc phosphate and oil,mechanical,10.0,10

@@ -30,7 +30,9 @@ S = H / 'Stages'
 LOAD, BODY = functools.cache(X.load), functools.cache(bodies.load)
 key = lambda r: (r['axis'], r['item'], r['role'], r['group'])
 # places found by hand where the search finds none, tried first and proven the same way: key: boxes
-LIMIT = next((float(a[8:]) for a in sys.argv if a[:8] == '--limit='), 70.0)  # seconds of the processor for one joint: a busy computer must not leave a joint open
+LIMIT = next(
+    (float(a[8:]) for a in sys.argv if a[:8] == '--limit='), 70.0
+)  # seconds of the processor for one joint: a busy computer must not leave a joint open
 HAND = {
     ('E-Distribution/Z2', 'Braked guided ram', 'motor', 'reach'): [
         [[1028.15, 2131, 704, 1036.15, 2163, 746]],
@@ -650,7 +652,16 @@ def solve(m):
             break
         if '-v' in sys.argv:
             print(
-                '   ', m, *key(x)[1:3], 'candidates', len(C_), 'tried', n, round(time.process_time() - t0, 1), 's', flush=True
+                '   ',
+                m,
+                *key(x)[1:3],
+                'candidates',
+                len(C_),
+                'tried',
+                n,
+                round(time.process_time() - t0, 1),
+                's',
+                flush=True,
             )
         log.append(
             (

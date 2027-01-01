@@ -36,7 +36,9 @@ def rd(p):
 
 def main(check):
     q = json.loads((D / 'data/source.json').read_text(encoding='utf-8'))[MACHINE]
-    old = {(r['machine'], r['item']): r for r in rd(D / 'Holders/holders.csv')}  # by name: the numbers move when a holder before them goes
+    old = {
+        (r['machine'], r['item']): r for r in rd(D / 'Holders/holders.csv')
+    }  # by name: the numbers move when a holder before them goes
     shapes_old = json.loads((D / 'Holders/shapes.json').read_text(encoding='utf-8'))
     nest = {(r['variant'], r['what']): r for r in rd(D.parent / 'electronics/G1/nest.csv')}
     size = [float(nest['S', 'corner_high'][k]) - float(nest['S', 'corner_low'][k]) for k in ('x_mm', 'y_mm', 'z_mm')]

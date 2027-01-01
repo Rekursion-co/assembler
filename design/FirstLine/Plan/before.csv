@@ -14,7 +14,7 @@ P21,Trial: build our own linear unit,1 x assembler,20,2027-03-08,2027-03-10,W1,2
 P23,Trial: wear out a cast nut,1 x assembler,8,2027-03-11,2027-03-25,P21,2027-01-12,Shops in Australia,passes_if in planning/trials.csv,./trial_order.csv
 P32,Trial: try a bought lead screw with a cast nut,1 x assembler,12,2027-03-12,2027-03-29,W1,2027-02-01,"Rails, HIWIN or equal",passes_if in planning/trials.csv,./trial_order.csv
 P24,Trial: measure one ring 25 times,1 x assembler,28,2027-03-16,2027-03-19,W1,2027-01-30,No shop chosen,passes_if in planning/trials.csv,./trial_order.csv
-Motors parts,Make the parts of the cell Motors: 269 pieces. 45 turned parts on the bench lathe,2 x machinist,133.8,2027-03-17,2027-03-29,W1,2027-03-10,Metal merchant,,Motors/data/parts.csv
+Motors parts,Make the parts of the cell Motors: 269 pieces. 45 turned parts on the bench lathe,2 x machinist,133.9,2027-03-17,2027-03-29,W1,2027-03-10,Metal merchant,,Motors/data/parts.csv
 P25,Trial: break edges with cone and ring,1 x assembler,20,2027-03-22,2027-03-24,W1,2027-01-21,Shops in the USA,passes_if in planning/trials.csv,./trial_order.csv
 Cabinet D1,"Build cabinet D1: 35 devices, 126 terminals, 182 wires inside",1 x electrician,25.3,2027-03-25,2027-03-30,Boards,2027-03-18,Shops in China,"design/Papers/Electrician, signed by the electrician",./Electrical/connections.csv ./Electrical/layout.csv
 Cables 10 m,Make motor cables of 10 m: 39 pieces,1 x assembler,8.6,2027-03-29,2027-03-30,,2027-03-20,No shop chosen,"every core rings through, 500 V against the shield",./Electrical/cables.csv
@@ -27,7 +27,7 @@ Pallets,Make the pallets of the mill cell: 6 pallets and 32 bars,1 x machinist,5
 Clips,"Make the other 17 tool clips of the mill cell, when the first one has passed its trial",1 x machinist,13.2,2027-04-21,2027-04-22,"Mill parts, P34",,,every clip: arms and mouth measured as drawn,Mill/clip/build/cut_list.csv Mill/clip/build/drawings.pdf
 Lathe parts,Make the parts of the cell Lathe: 91 pieces. 20 turned parts on the bench lathe,2 x machinist,48.9,2027-04-23,2027-04-28,Mill parts,2027-04-02,Small parts of our own motors,,Lathe/data/parts.csv
 Gauge parts,Make the parts of the cell Gauge: 106 pieces. 27 turned parts on the bench lathe,2 x machinist,59.7,2027-04-29,2027-05-04,Lathe parts,2027-04-16,Small parts of our own motors,,Gauge/data/parts.csv
-Turned parts,"Turn the 70 parts of the line that the lathe cell cannot make, on the bench lathe",1 x machinist,52.5,2027-05-05,2027-05-13,Gauge parts,2027-01-27,"Steel, aluminium and plastic",every fit measured as drawn,Lathe/data/turned.csv
+Turned parts,"Turn the 69 parts of the line that the lathe cell cannot make, on the bench lathe",1 x machinist,51.8,2027-05-05,2027-05-13,Gauge parts,2027-01-27,"Steel, aluminium and plastic",every fit measured as drawn,Lathe/data/turned.csv
 Cabinet cells,"Build cabinet cells: 120 devices, those of a later cell go in when they are here, 238 terminals, 50 wires inside",1 x electrician,22.3,2027-11-15,2027-11-17,,2027-11-08,TE load cells from the maker,"design/Papers/Electrician, signed by the electrician",Electrical/Cells/wires.csv Electrical/Cells/layout.csv
 Motors wiring,Wire the cell Motors and test its safety circuit,1 x electrician,39.9,2027-11-18,2027-11-24,"Motors build, Cabinet cells",2027-11-08,TE load cells from the maker,,./Electrical/cells.csv
 Motors proof,"First moves of the cell Motors, then its trials",1 x assembler,24,2027-11-25,2027-11-29,Motors wiring,,,"a motor from the cell passes trial P15 again, laser safety signed (F107)",../planning/trials.csv

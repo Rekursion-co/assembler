@@ -4030,7 +4030,6 @@ Programs/A-Datum-press/011_zp.nc,A-Datum-press_011,1,steel,120.0,100.0,16.0,hole
 Programs/A-Datum-press/013_zn.nc,A-Datum-press_013,1,steel,40.0,24.0,24.0,holes,6,0,71.1,C10:2.0 D4.5:6.7 E4:62.4,0,0,0,,0,0
 Programs/A-Datum-press/015_zn.nc,A-Datum-press_015,1,steel,40.0,24.0,24.0,holes,6,0,71.1,C10:2.0 D4.5:6.7 E4:62.4,0,0,0,,0,0
 Programs/A-Datum-press/016_zp.nc,A-Datum-press_016,1,soft,30.0,30.0,12.0,holes,12,0,61.0,C10:4.0 D3.3:8.9 T4:48.2,0,0,0,,0,0
-Programs/A-Datum-press/018_zn.nc,A-Datum-press_018,1,steel,14.0,14.0,16.0,holes,2,0,3.3,C10:1.0 D5:2.3,0,0,0,,0,0
 Programs/A-Datum-press/021_yp.nc,A-Datum-press_021,1,steel,36.0,30.0,36.0,holes,22,0,149.2,C10:5.9 D2.5:5.2 D4.2:39.5 D6.5:36.9 D3.3:14.3 T3:47.3,0,0,0,"4 of 22, hole 6.5 mm, 29 mm deep: no cutter is so slim and so long",0,0
 Programs/A-Datum-press/021_zp.nc,A-Datum-press_021,1,steel,36.0,36.0,30.0,holes,12,0,334.3,C10:4.0 D2.5:6.4 D4.2:6.5 D6.5:5.5 E4X:101.4 T3:55.1 T8:155.4,0,0,0,,0,0
 Programs/A-Datum-press/022_zn.nc,A-Datum-press_022,1,steel,36.0,36.0,236.0,holes,0,0,0,,0,0,0,too big,0,0

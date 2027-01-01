@@ -2361,7 +2361,9 @@ def main():
             return l
         k = have[next(i for i in l['parts'] if i in have)]
         over = lambda w: sorted(min(w['centre'][i] + w['size'][i] / 2, k['centre'][i] + k['size'][i] / 2) - max(w['centre'][i] - w['size'][i] / 2, k['centre'][i] - k['size'][i] / 2) for i in range(3))  # fmt: skip
-        on = [w for w in P if w['id'][:-1] == gone[0] and ' body ' in w['name'] and over(w)[0] > -0.05 and over(w)[1] > 5]
+        on = [
+            w for w in P if w['id'][:-1] == gone[0] and ' body ' in w['name'] and over(w)[0] > -0.05 and over(w)[1] > 5
+        ]
         assert len(on) == 1, ('a corner block lies on no body of its part, or on two', l, [w['name'] for w in on])
         return dict(l, parts=sorted([on[0]['id'], k['id']]))
 

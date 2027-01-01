@@ -2185,8 +2185,8 @@ def drawn_faults(S, t):
     some = [s for s in S if len(s.group) > 1 and any(one_more(s)[0] in x for x, _ in s.spans)]
     s3 = (some or S)[0]
     yield 'the wrong quantity', s3, lambda d: swap(d, s3.number - 1, *one_more(s3))
-    s4 = next(s for s in S if 'EN AW-6082' in s.said)
-    yield 'the wrong material', s4, lambda d: swap(d, s4.number - 1, 'EN AW-6082', 'EN AW-5754')
+    s4, mat = next((s, m) for m in ('EN AW-6082', 'POM-C') for s in S if m in s.said)  # the tool clip is of plastic
+    yield 'the wrong material', s4, lambda d: swap(d, s4.number - 1, mat, 'EN AW-5754')
     m = re.search(r'Mass ([\d.]+) kg', s4.said)[0]
     yield 'the wrong mass', s4, lambda d: swap(d, s4.number - 1, m, 'Mass 9.99 kg')
     m5 = re.search(r'Scale [\d.]+:[\d.]+', s4.said)[0]
@@ -2203,7 +2203,8 @@ def drawn_faults(S, t):
     s8, r8 = first(S, r'\(\+[\d.]+/0\)')
     if s8:
         yield 'wrong limits of a fit', s8, lambda d: swap(d, s8.number - 1, '(+0.0', '(+0.1')
-    s10, r10 = next(((s, r) for s in S for r in s.rows if two_fits(s, (r,), r'\1 X9')), (None, None))
+    nine = lambda r: re.search(FIT, r['what'])[2][:-1] + '9'  # noqa: E731  # not where the words name that one too
+    s10, r10 = next(((s, r) for s in S for r in s.rows if re.search(FIT, r['what']) and two_fits(s, (r,), nine(r))), (None, None))  # fmt: skip
     if s10:
         code = re.search(FIT, r10['what'])[0]
         yield 'a line and the words name two fits', s10, lambda d: swap(
@@ -2314,6 +2315,8 @@ def list_faults(t, F):
     other = {a: next(b for b, (k, w) in SIDES.items() if (k, -w) == SIDES[a]) for a in SIDES}
 
     def through(F):
+        if len(F['sequence.csv']) < 2:
+            raise StopIteration  # one part alone may come from any side
         for q in F['sequence.csv']:
             q['comes_from'] = other.get(q['comes_from'], '')
 
@@ -2575,16 +2578,17 @@ def test(name):
     doc = fitz.open(stream=pdf, filetype='pdf')
     more = [', continued' in q.get_text() for q in doc] + [False]
     alone = [i for i in range(min(3, len(doc) - 1), len(doc)) if not more[i] and not more[i + 1]]
-    doc.delete_page(alone[0])
-    again = pages(fitz.open(stream=doc.tobytes(), filetype='pdf'))
-    for q in again:
-        q.group = next(s.group for s in S if s.title == q.title)
-    out.append(('a sheet is missing', whole(t, again)))
+    if len(doc) > 1:  # the tool clip has one sheet
+        doc.delete_page(alone[0])
+        again = pages(fitz.open(stream=doc.tobytes(), filetype='pdf'))
+        for q in again:
+            q.group = next(s.group for s in S if s.title == q.title)
+        out.append(('a sheet is missing', whole(t, again)))
     for what, g, change in list_faults(t, F):
         G = {k: [dict(r) for r in v] if isinstance(v, list) else v for k, v in F.items()}
         try:
             change(G)
-        except StopIteration:
+        except (StopIteration, IndexError):
             out.append((what, None if t.name in SMALL else []))
             continue
         out.append((what, sorted(set(group[g](t, G)) - base[g])))
@@ -2592,7 +2596,7 @@ def test(name):
         hit = []
         try:
             u = Tables(name, lambda T: hit.extend(change(T)))
-        except StopIteration:
+        except (StopIteration, IndexError):
             out.append((what, None if t.name in SMALL else []))
             continue
         V = World(u)

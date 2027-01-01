@@ -215,6 +215,13 @@ def motors(W, fr):
     index = np.concatenate([np.full(len(b), i) for i, (_, _, b) in enumerate(G_)])
     boxes = np.concatenate([b for _, _, b in G_])
     owner = np.array([o for _, o, _ in G_], object)
+    # where a unit goes down through a shelf: the frame is a block here, filamentway.py looks at the real hole and the ribs beside it
+    f = H / 'inputs/shelf_holes.csv'
+    down = [
+        (x['unit'], np.array([float(x[k]) for k in 'xyz']))
+        for x in (csv.DictReader(open(f, encoding='utf-8')) if f.exists() else ())
+        if x['kind'] == 'opening'
+    ]
     apart = {m: np.array([o != m and frozenset((o, m)) not in lock for o in owner])[index] for m in {v[0] for v in Q}}
     for (m, ax, it, lo, hi), (*_, each) in zip(Q, single):
         own = old[m][0]
@@ -226,6 +233,14 @@ def motors(W, fr):
                 continue
             # a group that goes sideways only above the frame fills less than one box round its whole way
             if not np.any(np.all((each[:, 0] + 1 < b[1]) & (each[:, 1] - 1 > b[0]), 1)):
+                continue
+            if k == 'frame' and any(
+                it.startswith(u + ' ')
+                and np.all((b[0][:2] < p[:2]) & (b[1][:2] > p[:2]))
+                and abs(b[1][2] - p[2]) < 0.1
+                and np.all((lo[:2] > p[:2] - 40) & (hi[:2] < p[:2] + 40))
+                for u, p in down
+            ):
                 continue
             x0, x1 = np.maximum(lo, b[0]) + 1, np.minimum(hi, b[1]) - 1
             if k[:5] == 'rail ' or not np.any(np.all((own[:, 0] <= x0) & (own[:, 1] >= x1), 1)):

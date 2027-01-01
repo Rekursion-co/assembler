@@ -1,6 +1,6 @@
 part,M,axis,u,v,from,to,closed_mm,wall_degrees
-Holders/H181_N18_Clear_beam_outer,4,x,7.0,72.5,0.0,1.6,1.6,360
-Holders/H181_N18_Clear_beam_outer,4,x,7.0,140.0,0.0,1.6,1.6,360
+Holders/H182_N18_Clear_beam_outer,4,x,7.0,72.5,0.0,1.6,1.6,360
+Holders/H182_N18_Clear_beam_outer,4,x,7.0,140.0,0.0,1.6,1.6,360
 Units/feeds_E-Winder_coupler_sleeve,4,z,863.0,2240.0,576.0,579.0,3.0,360
 Units/feeds_E-Winder_coupler_sleeve,4,z,877.0,2240.0,576.0,579.0,3.0,360
 Units/feeds_H-Datum-fixture_strap_strap,3,z,1012.9,2257.3,616.0,618.0,2.0,360

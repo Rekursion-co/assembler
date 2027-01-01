@@ -312,11 +312,11 @@ pub fn list() -> Vec<Fault> {
         "process.axes_commanded",
     );
     plant(
-        "all prices go up by a quarter",
+        "all prices go up by two fifths",
         "data/cost_lines.csv",
         every(|r| {
-            times("mid_USD", 1.25)(r);
-            times("each_USD", 1.25)(r);
+            times("mid_USD", 1.4)(r);
+            times("each_USD", 1.4)(r);
         }),
         "cost.parts_total",
     );

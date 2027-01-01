@@ -709,7 +709,11 @@ def check(s):
         if unit and k == 2 and not lo[1] + 40 - r > p[1]:
             m = int(re.search(r'(\d) ribs', s.light[h['item']]['now'])[1])
             ribs = [lo[0] + size[0] * (q + 1) / (m + 1) for q in range(m)]
-            if h['kind'] == 'tapped' or lo[1] + size[1] - p[1] < 40 + r + 1 or min(abs(p[0] - q) for q in ribs) < r + 3.5:
+            if (
+                h['kind'] == 'tapped'
+                or lo[1] + size[1] - p[1] < 40 + r + 1
+                or min(abs(p[0] - q) for q in ribs) < r + 3.5
+            ):
                 bad.append(('hole of a unit in a rib or a bar', h['item'], h['joint'], h['kind'], p))
         if (
             sheet

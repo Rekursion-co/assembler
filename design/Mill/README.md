@@ -41,13 +41,13 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | How many parts can it make? | 1,641 of 2,630 milled or drilled pieces, 62 %. 593 are too big for it, and 396 leave it for another reason ([list](data/elsewhere.csv) with a machine for each) |
 | How long does it take for one line? | 11.4 days, day and night. 183 hours of that are cutting |
 | Does anything collide? | No, in 2,968 moves with every cutter and the largest blanks, and on none of the 444 pallets with their real blanks and milling programs: the spindle passes neighbours, bars and jaws (`Control/pallets.py`). A second program played all 444 as well, with each blank in its place and 0.9 mm beside it (`src/cellpallets.py`). It knows the ways of the cutters from a table, as rectangles |
-| Do its programs cut the right shape? | Yes, in all outline programs of the plan and in all 3,646 drilling programs with 31,278 holes. Second readers play them and compare them with the programs of the line. None cuts into the part. 1,539 holes stay for a person, and each program names them |
+| Do its programs cut the right shape? | Yes, in all outline programs of the plan and in all 3,654 drilling programs with 31,344 holes. Second readers play them and compare them with the programs of the line. None cuts into the part. 1,543 holes stay for a person, and each program names them |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
 | Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,109 clamps has its place |
 | What does it cost? | About US$12,900 with freight and 20 % reserve, and US$1,000 for its wires |
-| What does it save? | About US$11,400 for the first line: one used mill (US$10,400), and US$1,000 of pay by calculation. That is less than the scatter of the runs |
-| Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 27.8 days at the latest, with three used mills after 28.4. 60 runs cannot tell that difference for certain |
+| What does it save? | About US$11,900 for the first line: one used mill (US$10,400), and US$1,500 of pay by calculation. That is less than the scatter of the runs |
+| Is the line ready sooner? | Hardly. In 19 of 20 calculated runs it is done after 27.7 days at the latest, with three used mills after 28.4. 60 runs cannot tell that difference for certain |
 
 **It does not replace the people.** They still clamp and turn 3,900 sides of 1,644 blanks, about 160 hours for one line, and change cutters, about 17 hours more. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
