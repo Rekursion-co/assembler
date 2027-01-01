@@ -442,7 +442,7 @@ def paste(ims, r, want=None):
         return dict(ok=None, value=None, why='stripes too weak')
     ph = np.arctan2(I[3] - I[1], I[0] - I[2])
     ref = want['ref']
-    h = np.angle(np.exp(1j * (ph - ref))) / (2 * math.pi) * r['mm_2pi']
+    h = np.angle(np.exp(1j * (ph - ref))) / (2 * math.pi) * want['mm_2pi']
     pads = want['pads']
     mask = np.ones(h.shape, bool)
     for x, y, a, b in pads:

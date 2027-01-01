@@ -2,12 +2,13 @@
 Every machine rail of the next Assembler can use one. Writes Product/SB8: Gerber and drill files, stencil openings, places of the parts, list of parts, leads and a drawing.
 
 python src/product.py            writes the files and checks them. Exit code 1 if a check fails
-python src/product.py --faults   puts six mistakes into the board. Every one has to be found
+python src/product.py --faults   puts mistakes into the board. Every one has to be found
 
-Checks: distance between nets, every net in one piece, every pin on its net, paste on its pads, parts inside the reach of N08, marks where the cameras of N08 look.
+Checks: distance between nets, every net in one piece, every pin on its net, paste on its pads, parts inside the reach of N08, marks where the cameras of N08 look, a test pad under each contact of C-Passive-scanner, pads for the paste in the picture of N16.
+Writes Control/references.json: which contacts have to be joined on a good board, and where the paste camera finds its pads.
 """
 
-import copy, csv, json, pathlib, re, sys, collections as C
+import copy, csv, json, math, pathlib, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 import shapely, shapely.affinity
@@ -19,6 +20,10 @@ OUT = H / 'Product/SB8'
 W, D, THICK = 160.0, 120.0, 2.0  # mm, the board that the carrier of N16, N18, N08 and N09 is drawn for
 GAP, RING, EDGE = 0.3, 0.3, 1.0  # mm: smallest gap between nets, ring round a hole, copper to the edge
 MARKS = ((-70.0, -50.0), (70.0, -50.0), (70.0, 50.0))  # where the list of N08 reads them
+TEST = ('S1', '24V', '0V', 'S4', 'S8')  # nets under the five contacts on each side of C-Passive-scanner, from y 16 down to -16. The same on both sides, so a turned board gives the same map
+PAD = 3.0  # mm: test pad
+PRINTS = [(x, y) for y in (-6.0, 6.0) for x in (30.5, 34.0, 37.5)]  # six pads as large as those of a lamp, in the picture of the paste camera of N16, beside the rams of the scanner. Once more after half a turn
+VIEW = (40.0, 22.5)  # mm: what that camera sees, Control/sight.csv
 LINE, POWER = 0.5, 1.2  # mm: width of a signal and of the 24 V line
 BARE = (2.54, 2.92)  # mm: sheet ATS-639004500 for terminal 43030-0001
 SMD = (1.0, 1.3, 2.0)  # mm: pad 0805 along and across, distance of the two pads
@@ -33,16 +38,19 @@ PARTS = {  # letter: what, maker, order code, how many mm from pin to pin, price
     'J9': ('header 10 pins, 3 mm, one row, through the board', 'Molex', '43650-1000'),
 }
 FEED = {'D': 1, 'R': 2}  # feeder of N08
+LOAD = -435.0  # mm: the slide of C-Passive-scanner takes the contacts so far over the board, in its own directions
 
 
 class Board:
     def __init__(s):
         s.top, s.low = C.defaultdict(list), C.defaultdict(list)  # net -> copper
         s.pins, s.holes, s.mask, s.paste, s.place = {}, [], [], [], []
+        s.tests = []  # test pads: net, x, y
+        s.prints = []  # pads that only show how well the paste was printed
         s.keep = []  # no copper of the lower side here
 
-    def line(s, net, *pts, w=LINE):
-        s.top[net].append(G.LineString(pts).buffer(w / 2, cap_style=1, join_style=1))
+    def line(s, net, *pts, w=LINE, low=False):
+        (s.low if low else s.top)[net].append(G.LineString(pts).buffer(w / 2, cap_style=1, join_style=1))
 
     def pin(s, ref, n, net, x, y, hole=1.02, pad=1.9):
         """A pin through the board. Hole 1.02 mm as the maker asks for these headers."""
@@ -57,6 +65,13 @@ class Board:
         for L in (s.top, s.low):
             L[net].append(G.Point(x, y).buffer(0.6))
         s.holes.append((0.5, x, y, net))
+
+    def test(s, net, x, y):
+        """A round pad for a contact of the scanner, without paste."""
+        p = G.Point(x, y).buffer(PAD / 2)
+        s.top[net].append(p)
+        s.tests.append((net, x, y))
+        s.mask.append(('top', p.buffer(0.05)))
 
     def chip(s, ref, a, b, x, y):
         """Two pads side by side. Pin 1 stands left, for a lamp it is the anode."""
@@ -90,11 +105,32 @@ def design():
         b.line('24V', (x - 3, top), (x - 3, bus), w=POWER)
         k = min(i, 9 - i)  # the outer lines run below the inner ones, so none crosses another
         level, to = -26 + 4.0 * k, -13.5 + 3.0 * i
-        b.line(net, (x, top), (x, level), (to, level), (to, low))
+        go = {1: (19.5, 17, -55), 8: (19.5, 15, 64)}.get(i)  # S1 and S8 make room for the test pads
+        b.line(net, (x, top), *([(x, go[0]), (go[2], go[1]), (go[2], level)] if go else [(x, level)]), (to, level), (to, low))  # fmt: skip
         b.lamp(i, net, x, 22)
     for n, e in enumerate(['24V', *(f'S{i}' for i in range(1, 9)), '0V'], 1):
         b.pin('J9', n, e, -16.5 + 3.0 * n, low)
     b.lamp(9, '24V', -68, 0)
+    for n, net in enumerate(TEST):
+        y = 16.0 - 8 * n
+        b.test(net, 58.0, y)
+        b.test(net, -58.0, y)
+        # from pad to pad along the lower side, up at both ends and at the line of the net
+        a, c = {'S1': (-55, 61), '0V': (-60.8, 61)}.get(net, (-61, 61))
+        b.line(net, (-58, y), (a, y))
+        b.line(net, (58, y), (c, y))
+        if net != '0V':
+            b.line(net, (a, y), (c, y), low=True)
+        [b.via(net, u, y) for u in (a, c) if (net, u) != ('0V', -60.8)]
+    for x, y in [*PRINTS, *((-x, -y) for x, y in PRINTS)]:
+        p = G.box(x - SMD[0] / 2, y - SMD[1] / 2, x + SMD[0] / 2, y + SMD[1] / 2)
+        b.top[f'print {x:g} {y:g}'].append(p)
+        b.mask.append(('top', p.buffer(0.05)))
+        b.paste.append(p.buffer(-0.05, join_style=2))
+        b.prints.append((x, y))
+    b.line('24V', (-68, 8), (-61, 8))
+    b.via('S4', -8.5, -8)
+    b.line('S8', (61, -16), (64, -16))
     b.bolts = [(x, y) for x in (-74.0, 74.0) for y in (-36.0, 36.0)]
     b.keep = [G.Point(p).buffer(4.5) for p in b.bolts] + [G.Point(p).buffer(1.6) for p in MARKS]
     for p in b.bolts:
@@ -127,7 +163,7 @@ def check(b):
                     bad.append(f'{side}: {a} and {c} only {d:.2f} mm apart')
         if any(N[n].intersection(k).area > 1e-6 for n in N if n != 'mark' for k in b.keep):
             bad.append(f'{side}: copper round a screw or a mark')
-    for net in sorted({n for L in (b.top, b.low) for n in L} - {'mark'}):  # one piece over both sides
+    for net in sorted({n for L in (b.top, b.low) for n in L if not n.startswith('print')} - {'mark'}):  # one piece over both sides
         P = [
             (k, p)
             for k, L in enumerate((b.top, b.low))
@@ -162,17 +198,65 @@ def check(b):
         if net and not join(b.top[net]).buffer(1e-6).contains(G.Point(x, y).buffer(h / 2 + RING)):
             bad.append(f'hole at {x:g}, {y:g}: copper ring too thin')
     pads = join([p for n, L in b.top.items() for p in L])
-    if any(not pads.contains(p) for p in b.paste) or len(b.paste) != 2 * len(b.place):
+    if any(not pads.contains(p) for p in b.paste) or len(b.paste) != 2 * len(b.place) + len(b.prints):
         bad.append('paste beside a pad')
     reach = json.loads((H / 'Control/plant.json').read_text(encoding='utf-8'))['machines']['N08']['axes']
     (x0, x1), (y0, y1) = reach['N08/X1']['limits'], reach['N08/Y3']['limits']
     for ref, x, y, _ in b.place:
         if not (x0 <= x <= x1 and y0 + 25 <= y <= y1 + 25):  # the tip stands at y 25 of the board when Y3 is at home
             bad.append(f'{ref} is out of reach for N08')
+    for turned in (False, True):
+        bad += [f'contact {n + 1} {side} of C-Passive-scanner stands on no pad' for (side, n), net in under(b, turned).items() if not net]  # fmt: skip
+    if joined(b) != [(i, i) for i in range(5)] or joined(b) != joined(b, True):
+        bad.append('the test pads do not show every contact, or a turned board gives another map')
+    u, v = spot()
+    for w in (1, -1):  # 2 mm for a camera that hangs beside its place
+        n = sum(abs(x - w * u) < VIEW[0] / 2 - 2.5 and abs(y - w * v) < VIEW[1] / 2 - 2.5 for x, y in b.prints)
+        if n < len(PRINTS):
+            bad.append(f'the paste camera of N16 sees {n} pads, {len(PRINTS)} are needed')
     have = sorted((round(p.centroid.x, 2), round(p.centroid.y, 2)) for p in b.top['mark'])
     if have != sorted(MARKS):
         bad.append('a mark is not where N08 looks')
     return bad
+
+
+def contacts():
+    """Where the tips of C-Passive-scanner stand on the board when they are down: (side, number) -> x, y."""
+    parts = {p['name']: p for p in json.loads((H / 'data/source.json').read_text(encoding='utf-8'))['C-Passive-scanner']['parts']}  # fmt: skip
+    mid = parts['PCB']['centre']
+    at = lambda q: (q[0] - mid[0], q[1] - mid[1] + LOAD)  # noqa: E731
+    return {(s, n): at(parts[f'Contact{n}{s}']['centre']) for s in 'LR' for n in range(5)}
+
+
+def spot():
+    """Middle of the picture of the paste camera on the board, in the directions of N16."""
+    m = json.loads((H / 'data/source.json').read_text(encoding='utf-8'))['N16']
+    at = {p['name']: p['centre'] for p in m['parts']}
+    go = [p['load'] for p in m['poses'] if p.get('x', [0])[0] > 0]  # the table stands under the camera
+    return tuple(at['SPI camera'][i] - at['Board'][i] - go[0][i] for i in (0, 1))
+
+
+def references(b):
+    """What the control program compares with and nobody has to teach. prints: middle and size in mm from the middle of the picture."""
+    u, v = spot()
+    w = next(w for w in (1, -1) if abs(PRINTS[0][0] - w * u) < VIEW[0] / 2)
+    return {'contact map': {'C-Passive-scanner': joined(b)}, 'paste': {'N16': [[round(x - w * u, 3), round(y - w * v, 3), SMD[0], SMD[1]] for x, y in PRINTS]}}  # fmt: skip
+
+
+def under(b, turned=False):
+    """The net under each tip, '' if it stands on no pad. The tip is 1 mm across and may stand 0.5 mm beside its place. turned: the board lies there after half a turn."""
+    out = {}
+    for k, (x, y) in contacts().items():
+        x, y = (-x, -y) if turned else (x, y)
+        tip = G.Point(x, y)
+        out[k] = next((n for n, u, v in b.tests if math.dist((x, y), (u, v)) < PAD / 2 - 1.0 and join(b.top[n]).contains(tip.buffer(0.9))), '')  # fmt: skip
+    return out
+
+
+def joined(b, turned=False):
+    """Pairs of contacts, left and right, that a good board joins. This is the map that the scanner has to find."""
+    N = under(b, turned)
+    return sorted((i, k) for i in range(5) for k in range(5) if N['L', i] and N['L', i] == N['R', k])
 
 
 def heights(raise_by=0.0):
@@ -294,6 +378,7 @@ def write(b):
     put('SB8.drill.drl', drills(b))
     put('SB8.svg', picture(b))
     put('README.md', README)
+    (H / 'Control/references.json').write_text(json.dumps(references(b)) + '\n', encoding='utf-8', newline='\n')  # fmt: skip
 
     def table(name, head, rows):
         with open(OUT / name, 'w', encoding='utf-8', newline='') as f:
@@ -397,6 +482,27 @@ It was chosen because every machine rail of the next Assembler can use one, beca
 
 All files come from `python src/product.py`. The jobs of the machines stand in [line.csv](../../inputs/line.csv), their move lists in `Control/products.json`.
 
+## Pads that belong to no circuit
+
+Six pads beside the middle, and six more for a board that lies the other way round, lie in the picture of the paste camera of N16. It measures the height of the paste on them after each print. They are as large as the pads of a lamp, and they get no part.
+
+## Test of each board
+
+Both tests have to pass, in this order. Condition A3 of [Finished.md](../../FirstLine/Papers/Finished.md) means these two.
+
+1. **C-Passive-scanner, without power.** Ten contacts stand on ten test pads, five on each side: S1, 24 V, 0 V, S4 and S8. Contact 1 on the left has to be joined with contact 1 on the right, 2 with 2 and so on, below 10 ohm. All 20 other pairs have to be apart. The program knows this map from the circuit (`Control/references.json`), nobody has to teach it. So a board with a short between its supply lines never gets power.
+2. **A person, with 24 V and at most 100 mA.** This one proves every joint. Put 24 V on pin 1 and 0 V on pin 10 of J9. Put a plug with a wire bridge from pin 1 to pin 2 into J1, then into J2, up to J8.
+
+| Look at | Right |
+| --- | --- |
+| Lamp D9 | lights as soon as there are 24 V |
+| No plug in | no other lamp lights, the board takes 1 to 4 mA |
+| Plug in J1 | only D1 lights as well, pin 2 of J9 has 23 to 25 V against pin 10, all pins of the other sensors less than 1 V |
+| Plug in J2 to J8 | the same with its lamp and the next pin of J9 |
+| All eight bridged | nine lamps, 15 to 30 mA |
+
+The currents follow from the circuit: 24 V less 2 V of the lamp through 10 kOhm is 2.2 mA for each lamp. Write the number of the board and the result into the journal.
+
 ## Limits of the lead
 
 Wire UL1007 AWG 20 (0.5 mm2) in terminal Molex 43030-0001. Values of the maker, sheet ATS-639004500:
@@ -430,6 +536,9 @@ def faults():
         'a lamp the wrong way round': lambda b: b.pins.update({'D4.1': (b.pins['D4.2'][0], *b.pins['D4.1'][1:])}),
         'a mark in the wrong place': lambda b: b.top['mark'].__setitem__(0, G.Point(-60, -50).buffer(0.5)),
         'paste beside the pad': lambda b: b.paste.__setitem__(3, shapely.affinity.translate(b.paste[3], 0.8, 0)),
+        'a test pad beside its contact': lambda b: b.tests.__setitem__(4, ('0V', 58.0, 2.5)),
+        'a test pad on another net': lambda b: (b.tests.__setitem__(3, ('S4', -58.0, 8.0)), b.top['S4'].append(G.Point(-58, 8).buffer(1.5))),
+        'no pads for the paste camera': lambda b: b.prints.__delitem__(slice(0, 3)),
         'a part out of reach': lambda b: b.place.__setitem__(0, ('D1', -58.5, 56.0, 0.0)),
     }
     left = []

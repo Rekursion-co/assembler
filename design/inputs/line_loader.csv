@@ -8,7 +8,7 @@ place,N08,SB8,1,print,N18@^Await verified N08,,part turn,,,18 parts from two tap
 solder,N09,nominal,1,place,N18@^Present for N09,,solder fillet,,,
 carrier,C-Board-production,nominal,1,transfer,,,board mark,Set the tray into the seat of the carrier transfer,,
 headers,,,1,carrier,,,,"Put J1 to J9 into the board and solder the 34 pins by hand. Look at every joint with the lens",,pins through the board cannot be printed with the thin stencil
-test,C-Passive-scanner,nominal,1,headers,,,contact map|reference,Set the board into the seat of the scanner,,the learned map is that of ten good boards SB8
+test,C-Passive-scanner,nominal,1,headers,,,contact map|reference,Set the board into the seat of the scanner,,the map follows from the circuit of SB8: Control/references.json. After this a person tests each board with 24 V: Product/SB8/README.md
 wire,N07,nominal,5,gate,,,stripped end,"Wire and terminals of leads.csv are in the machine. The slot is empty","Take the lead out and check it by work step CR1",
 leads,E-Harness,nominal,5,wire,,,loop,Lay one lead into the slot,"Test the lead with 250 V as in work step HV1. Write the value on the form",
 feet,H-Polymer,SB8,1,gate,,,,"PETG is loaded, the sheet is clean",,four feet at once

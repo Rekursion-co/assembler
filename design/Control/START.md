@@ -278,7 +278,11 @@ No camera looks exactly where the drawing says, and no tool stands exactly there
 | Width of the picture | Lay a printed grid of dots where the target lies: `python vision.py --grid N08 "fiducial camera" picture.png 2.0`. Refused if the camera is tilted too far or the lens is wrong |
 | Right place of a tool | Let the job run to the step and press *Stop*. *Hand mode*, *One step back* until the tool is above the place, then move it by 0.1 mm until it is right. *The tool stands right here: keep this place*. Every later job goes there. More than 2 mm: set the part straight instead |
 | Offset of a camera (N08, N11, N14) | *Teach the camera with the test piece*, three times. The machine finds out which way round the camera is, works on the test piece without any correction and then looks where the piece lies. The three runs must agree. N08 needs a chip 0.1 mm thick with a round mark of 1 mm in its middle, N11 a coupon without a thread and a sticker that takes the print of the driver, N14 a good panel that you push against the stops of its seat when the page asks for it |
-| Marks that are only checked | Ten good parts that somebody has measured: `eyes.store_mark(machine, camera, check, pictures)` |
+| Marks that are only checked, and surfaces | Ten good parts that somebody has measured: `python teach.py C-Board-production Camera "board mark"`. It asks for one part after the other and refuses parts that differ too much. Pictures taken before: add `--pictures FOLDER` |
+| Paste camera of N16 | A clean board SB8 without paste and a shim of 0.10 mm, measured with a micrometer: `python teach.py N16 "SPI camera" paste --shim 0.10`. It finds the six pads beside the middle of the board, stores the stripes of the bare board as zero and measures with the shim how high one stripe is |
+| Contacts of C-Passive-scanner | Nothing. The map of the joined contacts follows from the circuit of the board: `references.json`, written by `python src/product.py` |
+
+`python eyes.py` lists which checks are still to be taught.
 
 A place that is taught again deletes the offset of the camera on that machine, because the two belong together. N16 needs no offset: it sees the mark of the board and the window of the stencil in one picture. Set its turntable so that home is the middle of the way of its actuator.
 

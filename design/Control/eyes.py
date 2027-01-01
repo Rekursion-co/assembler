@@ -1,5 +1,5 @@
 """Asks cameras and meters for verdicts and hands them to runtime.py. A verdict is dict(ok, value, why): True good, False bad, None no clear answer. A check without something to compare with is never good.
-Learned pictures and contact maps stand in Control/learned. Teach them with parts that a person has measured: python eyes.py lists what is still to be taught.
+Learned pictures and contact maps stand in Control/learned. Teach them with parts that a person has measured: python eyes.py lists what is still to be taught, teach.py does it. references.json holds what follows from the circuit of the board: python design/src/product.py writes it.
 """
 
 import json, pathlib, sys, re, time, concurrent.futures as F, urllib.request
@@ -36,13 +36,22 @@ class Eyes:
             return (
                 (z['mean'], z['sd'])
                 if 'mean' in z
-                else dict(ref=z['ref'], pads=[tuple(map(int, p)) for p in z['pads']], height=float(z['height']))
+                else dict(
+                    ref=z['ref'],
+                    pads=[tuple(map(int, p)) for p in z['pads']],
+                    height=float(z['height']),
+                    mm_2pi=float(z['mm_2pi']),
+                )
             )
         g = L / 'zero.json'
         if camera and g.exists() and (z := json.loads(g.read_text()).get(f'{m}|{camera}|{check}')):
             return tuple(z)
+        if camera:
+            return None
+        if m in references().get(check, {}):  # the same after every push of the rams
+            return references()[check][m]
         g = L / 'maps.json'
-        return json.loads(g.read_text()).get(f'{m}|{check}|{nr}') if g.exists() and not camera else None
+        return json.loads(g.read_text()).get(f'{m}|{check}|{nr}') if g.exists() else None
 
     def _shot(s, m, q, want):
         # a machine that takes parts of many sizes names the size with each look
@@ -97,6 +106,11 @@ class Eyes:
             k['job'].cancel()
         else:
             s._end(k)
+
+
+def references():
+    """What follows from the circuit and the drawing of the board."""
+    return json.loads((H / 'references.json').read_text(encoding='utf-8'))
 
 
 def http(where):
@@ -166,7 +180,7 @@ def missing():
             out.append(k)
         if r['by'] == 'camera' and T[k]['tool'] == 'mark' and f'{k[0]}|{k[2]}' not in AIM and '|'.join(k) not in Z:
             out.append(k)
-        if r['check'] == 'contact map' and f"{k[0]}|{k[2]}|{r['nr']}" not in M:
+        if r['check'] == 'contact map' and r['machine'] not in references()['contact map'] and f"{k[0]}|{k[2]}|{r['nr']}" not in M:
             out.append((k[0], k[2], r['nr']))
     return sorted(set(map(tuple, out)))
 

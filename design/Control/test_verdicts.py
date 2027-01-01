@@ -142,8 +142,8 @@ def meter(a):
             say('current stays on')
         return m, case, t, bad
     if m == 'C-Passive-scanner':
-        want = [(0, 1), (2, 2), (4, 0)]
-        dut = {(0, 1): 0.4, (2, 2): 1.2, (4, 0): 0.8}
+        want = [tuple(p) for p in EY.references()['contact map'][m]]  # the map of the board that the line makes
+        dut = {p: 0.4 + 0.2 * i for i, p in enumerate(want)}
         other = (1, 3)
     else:
         want = [(0, 1), (0, 2), (1, 2), (4, 9), (10, 15)]
