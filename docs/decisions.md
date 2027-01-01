@@ -4,6 +4,16 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2027-01-02 | The frame gets 196 plates of 4 mm over the joints of its shelves, screwed and not welded | Welding beside finished shelves warps them, and a place has to come apart for a repair. All plates are cut from one flat bar | Measured stiffness of the first bay is below the calculation |
+| 2027-01-02 | Limits for the frame: beams 2 mm, neighbours 1 mm, diagonals 3 mm, shelves 1 mm per m, sills 0.5 mm per m | Chosen, no calculation gives them: each machine is levelled by itself and the lift learns every place | The lift cannot teach a place |
+| 2027-01-02 | Steel is painted after welding and before milling | The mill cuts seats, holes and 3,664 threads bare afterwards, so nobody has to cover them | The coolant takes the paint off |
+| 2027-01-02 | Parts for the anodiser, the wire and the oven are made in July, before the clock. Their hours stay in the clock as a reserve | Other shops need about 12 working days, and a machine waits for no part that way | A shop close by does it in two days |
+| 2027-01-02 | Cables are laid in the frame before the clock | 86 hours for two people do not fit between the last machine and the dry run | Cables are in the way of a machine that goes in |
+| 2027-01-02 | The mouth of the mill cell has a cover of plywood until the cell stands there | The motor cell runs ten weeks before the mill cell is built | The mill cell is built first |
+| 2027-01-02 | Two welders, two sets: TIG for aluminium and thin steel, MAG for the steel of the frame | 316 m of 335 m of seam are steel. One set would keep the second welder idle | The welding test T16 refuses MAG for a joint |
+| 2027-01-02 | Protective conductors are tested with 5 A of the bench supply and a multimeter, and F1 or the hanging scale measures forces. No tester for low resistance, no force gauge, no meter for laser light is bought | What is there or comes with the person who signs is good enough | The person who signs asks for another instrument |
+| 2027-01-02 | The newest folder of tools/package.py is the valid version. Sets of drawings are signed in its DRAWINGS.csv | No tag is needed to know what counts, and CHANGED.csv says what a change touches | The partner works with a system of their own |
+| 2027-01-02 | Four kinds of bare boards are ordered for the first line, not eight | The other seven belong to machines that wait or are options | An option is ordered |
 | 2027-01-01 | The ends of the extraction are drawn: hood at the saw, outlet of the printer, canopy at the oven, two bench hoods, plate G5 in the guard. One printed collar fits every end | Hoses and extractors were on the buying list, and no drawing said where they begin | Test V10 measures less air than design/inputs/fumes.csv plans |
 | 2027-01-01 | The oven gets a canopy above its mouth. Nothing is drawn out of the hot space | 40 m3/h of cold air through the oven would take about 3 kW, more than its heaters give | Smoke passes the canopy in trial P02 |
 | 2027-01-01 | The two benches share two gates and one slide, in place of a damper with two ways | One slide can shut only one gate. No list had the damper | Somebody finds both gates without a slide |

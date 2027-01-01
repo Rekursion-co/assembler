@@ -399,6 +399,63 @@ def used_mill(P, made, cuts):
     return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
 
 
+WEAR = {3.0: 4, 4.0: 4, 6.0: 14, 10.0: 8}  # end mills to buy: about 15 h of cutting for each. Assumed
+COMMON = (2.5, 3.3, 4.2, 4.5, 5.0, 5.5, 6.5, 6.6, 8.0, 10.0, 11.0, 12.5)  # drills that get a second one
+
+
+def cutters():
+    """Every tool of the programs for the used mills as a shop wants it: quantity, standard, cutting material, flutes and coating."""
+    R = []
+
+    def add(number, what, size, n, text, note=''):
+        R.append(dict(tool=number, what=what, size=size, quantity=n, specification=text, note=note))
+
+    for r in table('Programs/tools.csv'):
+        d, k, long = f(r['dia_mm']), r['kind'], r['length']
+        how = '' if long in ('', 'normal') else f', {long}'
+        flat = 'flat drill' in k
+        if k.endswith('drill'):
+            std = 'DIN 338' if not how else 'DIN 340' if long == 'long' else 'DIN 1869'
+            over = re.search(r'\d{3}', long)
+            text = f"HSS-Co 5 or better, {std}, 118 to 135 degrees, TiAlN or bright for aluminium" + (f', {over[0]} mm long in all at least' if over else '')  # fmt: skip
+            add(r['T'], 'drill' + how, f'{d:g} mm', 2 if d in COMMON and not how and not flat else 1, text, 'its point ground flat here, for holes that end flat' if flat else '')  # fmt: skip
+        elif k == 'mill':
+            add(r['T'], 'end mill', f'{d:g} mm', WEAR[d], 'solid carbide for aluminium, 3 flutes, 45 degrees, polished, without coating, corner sharp, shank h6. Cuts 3 times its diameter deep with a neck')  # fmt: skip
+        elif k == 'tap':
+            add(r['T'], 'machine tap', f'M{d:g}', 2, 'HSS-E, DIN 371 to M6 and DIN 376 above, 6H, spiral flutes 35 to 45 degrees for blind holes, for aluminium and steel')  # fmt: skip
+        elif k == 'spot':
+            add(r['T'], 'spot drill', f'{d:g} mm', 2, 'HSS-Co or carbide, 90 degrees')
+        elif k == 'countersink':
+            add(r['T'], 'countersink', '90 degrees, 6 to 25 mm', 1, 'set of six, HSS, DIN 335 C, three edges')
+        elif k == 'reamer':
+            add(r['T'], 'machine reamer', f'{d:g} H7', 1, 'HSS-E, DIN 212, spiral flutes, straight shank')
+        elif k == 'bore':
+            add(r['T'], 'boring head, set to size', f'{d:g} mm', 0, 'see the boring head below')
+        else:
+            raise ValueError(f'Programs/tools.csv: nobody knows how to buy a {k}')
+    if any(r['what'].startswith('boring') for r in R):
+        add('', 'fine boring head', '18 to 55 mm', 1, 'reads 0.01 mm on the diameter, BT40, with bars for 18 to 55 mm and ten inserts for aluminium')  # fmt: skip
+    add(
+        '',
+        'cutter with inserts',
+        '25 mm',
+        3,
+        'two inserts APKT 1003, straight shank 25 mm, for facing and for rough work',
+    )
+    add('', 'inserts APKT 1003', '', 30, 'carbide, polished, for aluminium. Ten more in grade P30 for welded steel')
+    return R
+
+
+def cell_screws():
+    """The cap screws of the four cells by size. Their drawings count them, the price plan has one sum for each cell. Pins, nuts, set screws and rivets are parts with a line of their own."""
+    R = []
+    for c in ('Motors', 'Mill', 'Gauge', 'Lathe'):
+        N = C.Counter((f(r['size'][1:]), f(r['long'])) for r in table(f'{c}/data/screws.csv'))
+        for (d, long), n in sorted(N.items()):
+            R.append(dict(cell=c, screw=f'M{d:g}x{long:g}', standard='ISO 4762 (DIN 912), 8.8, zinc', pieces=n, buy=n + max(2, math.ceil(n / 10))))  # fmt: skip
+    return R
+
+
 def jigs(P):
     """Drill jigs of the study, for the places that work."""
     out = []
@@ -416,4 +473,4 @@ def design(P, B, F):
     cut, gone = cut_list(P, away)
     bars = frame_cuts(away)
     made = parts(P, cut, bars, away)
-    return dict(cut=cut, bars=bars, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), units_cut=units_cut(own_units(B)), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made), used_mill=used_mill(P, made, {r['no']: r for r in cut}))  # fmt: skip
+    return dict(cut=cut, bars=bars, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), units_cut=units_cut(own_units(B)), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made), used_mill=used_mill(P, made, {r['no']: r for r in cut}), cutters=cutters(), cell_screws=cell_screws())  # fmt: skip

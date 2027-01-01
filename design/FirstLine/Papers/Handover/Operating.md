@@ -19,6 +19,7 @@ Made by `python design/src/first_papers.py`. Do not edit. Nothing here is signed
 - [7. The line](../../../Control/START.md#7-the-line)
 - [8. The four cells beside the line, the axis cell, its tray lift and the long mill](../../../Control/START.md#8-the-four-cells-beside-the-line-the-axis-cell-its-tray-lift-and-the-long-mill)
 - [After a stop](../../../Control/START.md#after-a-stop)
+- [Change the filament of the printer](../../../Control/START.md#change-the-filament-of-the-printer)
 - [Backup](../../../Control/START.md#backup)
 
 ## Cells
@@ -64,7 +65,6 @@ Made by `python design/src/first_papers.py`. Do not edit. Nothing here is signed
 | N14 | Panel handler | [what it does](../../../Machines/N14/README.md) | [test sheet](../Tests/N14.md) |
 | N16 | Paste printer | [what it does](../../../Machines/N16/README.md) | [test sheet](../Tests/N16.md) |
 | N17 | Tray port | [what it does](../../../Machines/N17/README.md) | [test sheet](../Tests/N17.md) |
-| N18 | Board loader | [what it does](../../../Machines/N18/README.md) | [test sheet](../Tests/N18.md) |
 | N19 | Tray sealer | [what it does](../../../Machines/N19/README.md) | [test sheet](../Tests/N19.md) |
 | S-Reference-witness | Reference gauge | [what it does](../../../Machines/S-Reference-witness/README.md) | [test sheet](../Tests/S-Reference-witness.md) |
 | S-Utility-witness | Supply gauge | [what it does](../../../Machines/S-Utility-witness/README.md) | [test sheet](../Tests/S-Utility-witness.md) |

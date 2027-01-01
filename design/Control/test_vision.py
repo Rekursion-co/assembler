@@ -320,14 +320,13 @@ def scene(r, good, rng):
                 spoil(al * (1.1 + 0.8 * np.cos(ref + 2 * math.pi * h / 0.6 + i * math.pi / 2)), rng, 0.8, 1.0)
                 for i in range(4)
             ],
-            dict(ref=ref, pads=pads, height=r['nominal']),
+            dict(ref=ref, pads=pads, height=r['nominal'], mm_2pi=0.6),
             [100 * q for q in v],
         )
 
 
 def prepare(r):
     r = dict(r)
-    r['mm_2pi'] = 0.6
     r['aim'] = f"{r['machine']}|{r['check']}" in aims.AIM
     r['at'] = [[500, 400], [2000, 400], [2000, 1500], [500, 1500]]
     want = None

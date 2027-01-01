@@ -416,16 +416,23 @@ def days(P, X, B):
         for k in ('parts', 'build', 'wiring', 'proof'):
             if f'{c} {k}' not in T:
                 bad.append(f'before.csv: no task "{c} {k}"')
-    for t in ('Pallets', 'Spindle', 'Turned parts', 'Frame saw', 'Frame weld', 'Frame mill', 'Frame up', 'Guard'):
+    for t in ('Pallets', 'Spindle', 'Turned parts', 'Frame saw', 'Frame weld', 'Paint', 'Frame mill', 'Frame up', 'Guard', 'Building feed', 'Shop parts', 'Shops', 'Lay cables', 'Line feed'):  # fmt: skip
         if t not in T:
             bad.append(f'before.csv: nobody has hours for {t.lower()}')
     # the cells stand in the frame, and only the closed guard with its locks keeps people away from them
-    for k, first in [('build', 'Frame up')] + [('proof', t) for t in ('Guard', 'Cabinet power')]:
+    for k, first in [('build', 'Frame up')] + [('proof', t) for t in ('Guard', 'Cabinet power', 'Building feed')]:
         for c in CELLS:
             a, b = T.get(first), T.get(f'{c} {k}')
             if a and b and a['end'] >= b['start']:
                 bad.append(f"before.csv: {c} {k} starts on {b['start']}, before {first.lower()} is done on {a['end']}")
     start = next((r['date'] for r in X['order_dates.csv'] if r['what'] == 'The clock of the line starts'), '')
+    want = [r['task'] for r in table('inputs/first_after.csv')]
+    A = X['Plan/after.csv']
+    if [r['task'] for r in A] != want or not want[0] == 'Safety':
+        bad.append(f"after.csv: the work after the clock is {', '.join(r['task'] for r in A)}")
+    for a, b in zip([dict(end=start), *A], A):
+        if a['end'] >= b['start'] or b['end'] < b['start']:
+            bad.append(f"after.csv: {b['task']} starts on {b['start']}, before {a['end']}")
     late = [r['task'] for r in T.values() if r['end'] >= start]
     bad += [f'before.csv: {t} is not done when the clock starts on {start}' for t in late]
     made = sum(not r['motor'].startswith('A6') for r in X['Electrical/drives.csv'])
@@ -880,6 +887,11 @@ def plant(P, X, B, build):
         ('ground screws without their nuts', lambda Y: drop(Y, 'Making/units_cut.csv', **{'for': 'nut of '})),
         ('the steel of our own units is not ordered', lambda Y: drop(Y, 'order.csv', item='S275JR, flat 8 x 60')),
         ('a cell runs before the guard is closed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Guard$')),  # fmt: skip
+        ('nobody paints the steel', lambda Y: drop(Y, 'Plan/before.csv', task='^Paint$')),
+        ('parts go to the anodiser when the clock runs', lambda Y: put(Y, 'Plan/before.csv', dict(end='2029-01-12'), task='^Shops$')),  # fmt: skip
+        ('nobody lays the cables', lambda Y: drop(Y, 'Plan/before.csv', task='^Lay cables$')),
+        ('a cell runs before the electrician has measured its feed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Building feed$')),  # fmt: skip
+        ('the line runs for two days before its safety is signed', lambda Y: put(Y, 'Plan/after.csv', dict(start='2029-01-08', end='2029-01-12'), task='^Safety$')),  # fmt: skip
         ('nobody closes the guard', lambda Y: drop(Y, 'Plan/before.csv', task='^Guard$')),
         ('no hours for the pallets of the mill cell', lambda Y: drop(Y, 'Plan/before.csv', task='^Pallets$')),
         ('the own spindle goes into the cell without its run in the box', lambda Y: drop(Y, 'Plan/before.csv', task='^Spindle$')),  # fmt: skip

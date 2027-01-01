@@ -6,14 +6,13 @@ Made by `python design/src/first_papers.py`. Do not edit. Nothing here is signed
 
 ## What needs a crane or two people
 
-53 single parts weigh more than 16 kg, 33 of them more than 30 kg. The heaviest is Mill, Bed, with 119 kg. All in [heavy.csv](../heavy.csv). One person alone lifts nothing above 16 kg.
+49 single parts weigh more than 16 kg, 30 of them more than 30 kg. The heaviest is Mill, Bed, with 119 kg. All in [heavy.csv](../heavy.csv). One person alone lifts nothing above 16 kg.
 
 ## Finished machines and cells
 
 | Load | kg |
 |---|---|
 | Mill cell | 469 |
-| N18 Board loader | 323 |
 | N01 Lift and shuttle | 282 |
 | Motor cell | 252 |
 | Lathe cell | 242 |
@@ -41,7 +40,7 @@ The other 14 machines weigh 30 kg or less.
 ## Gear, proposed
 
 1. Chain hoist and frame crane or shop crane for at least 500 kg: twice the weight of the heaviest single part, and more than each load below. The mill cell goes in two loads.
-2. Two endless slings of 1 t and two of 2 m, four eye bolts M12 of a known maker, edge guards. Each with its mark.
+2. Four round slings of 1 t, two of 1 m and two of 2 m round, four shackles, eye bolts M8, M10, M12 and M16 of a known maker, edge guards. Each with its mark. The M16 are for the bed of the mill cell.
 3. Pallet truck, roller boards, two levers, hard wood blocks.
 
 ## Way of each load
@@ -52,7 +51,7 @@ The other 14 machines weigh 30 kg or less.
 | Motor cell | Empty tank, take out laser source, filter box and strip coil. The floor plate carries the rest |
 | Lathe cell | Slings round the bed. Take wheel, coolant and tray out before |
 | Gauge cell | Lift the tool plate off and pack it alone: it is the measure of everything |
-| Lift N01 and dryer N18 | In the parts of heavy.csv, put together in the frame |
+| Lift N01 | In the parts of heavy.csv, put together in the frame |
 | All other machines | On their base plate, two people or crane |
 
 The cells stand inside the line: put them in before the panels of the guard and before the machines above them. Free room at each hatch: [openings.csv](../../../FirstLine/Frame/openings.csv). Doors and floor plan: [Floor_plan.md](../../../Papers/Floor_plan.md).

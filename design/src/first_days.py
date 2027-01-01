@@ -380,9 +380,12 @@ def before(P, B, T, G, R, info, held=()):
     fence = lambda r: r['item'].startswith(('Closed guard', 'Door switches'))
     put('Frame saw', 'Saw and cut the pieces of frame and guard, break their edges', 'machinist', 2, g('SAWB', 'SAWP', 'SAW', 'REGRIP', 'GATE', 'FINISH'), ['W1'], steel, book='./Making/frame_cuts.csv')  # fmt: skip
     put('Frame weld', 'Weld frame and guard', 'welder', 2, g('WELD'), ['Frame saw'], proof='every seam looked at by the welder in charge, the diagonals of each bay measured', book='Frame/light_joints.csv')  # fmt: skip
-    put('Frame mill', 'Mill, drill and measure the seats of the frame after welding', 'machinist', 2, g('MILL', 'BEAMFIT', 'INSPECT', 'POLYMER'), ['Frame weld'], proof='inspection list of the frame', book='Parts/inspection.csv')  # fmt: skip
+    m2 = sum(r['m2'] for r in buying.paint() if r['machine'] == 'Frame')
+    put('Paint', f"Clean the welded steel of frame and guard and give it primer and one coat, {m2:.0f} m2 twice. The mill cuts its seats, holes and threads afterwards, so they stay bare and nobody has to cover a thread. Where nobody welds or grinds, with open doors and masks A2P3", 'welder', 2, 2 * m2 / h['paint_m2_h'], ['Frame weld'], lambda r: r['item'].startswith('Paint and oil'), days=h['paint_days'], proof='dry to the nail, no bare steel away from the places that the mill cuts', book='Frame/light_drawings.pdf')  # fmt: skip
+    put('Frame mill', 'Mill, drill and measure the seats of the frame after welding', 'machinist', 2, g('MILL', 'BEAMFIT', 'INSPECT', 'POLYMER'), ['Paint'], proof='inspection list of the frame', book='Parts/inspection.csv')  # fmt: skip
     put('Frame up', 'Put up the frame, level it and anchor it', 'assembler', 2, g('erect', 'TRANSFER'), ['Frame mill'], proof='level and anchored, and a competent person has signed steps and railing (F182)', book='./Frame/frame_parts.csv')  # fmt: skip
-    put('Guard', 'Close the guard round the frame: panels, three doors with their locks, the stop buttons', 'assembler', 2, g('panels', 'close'), ['Frame up'], fence, proof='tests V3 and V6. From now on no cell runs while a door or a panel is open or somebody is inside', book='Frame/guard.csv')  # fmt: skip
+    put('Guard', 'Close the guard round the frame: panels, three doors with their locks, the stop buttons, and the plywood cover before mouth G3, where the mill cell is still missing', 'assembler', 2, g('panels', 'close') + h['mouth_cover_h'], ['Frame up'], fence, proof='tests V3, V4 and V6 signed, cover G3 is on. From now on no cell runs while a door or a panel is open or somebody is inside', book='Frame/guard.csv')  # fmt: skip
+    put('Building feed', 'Connect the cabinets power and cells to the building, main earth bar, tests E1 to E9 for both', 'electrician', 1, h['connect_h'], ['Cabinet power', 'Cabinet cells', 'Frame up'], proof='Electrician/tests.csv signed for these two cabinets, certificate of the building feed', book='Papers/Electrician/README.md')  # fmt: skip
     # The trials of the cells come next in the list, so they get their people first
     title = {r['id']: r['title'] for r in table('../planning/trials.csv')}
     pieces = first_order.trial_order(R)
@@ -462,9 +465,13 @@ def before(P, B, T, G, R, info, held=()):
             need.append('Lathe proof')
         if c == 'Mill':
             need += ['Clips', 'Mill bed']  # the cell cannot make its clips itself: no disc holds a tool before
-        put(c + ' build', f'Put the cell {c} together: {len(L)} parts, {ax} axes', 'assembler', 2, len(L) * fit / 60 + ax * h['axis_h'], need, lambda r, c=c: r['group'] == f'cell {c}', book=f'{c}/data/parts.csv {c}/data/screws.csv {c}/data/held.csv')  # fmt: skip
+        over = (
+            '. First the main switch of the cells off and a padlock on it, then the cover of mouth G3 comes away. The guard is closed again when the back wall of the cell stands in the mouth'
+            * (c == 'Mill')
+        )
+        put(c + ' build', f'Put the cell {c} together: {len(L)} parts, {ax} axes{over}', 'assembler', 2, len(L) * fit / 60 + ax * h['axis_h'], need, lambda r, c=c: r['group'] == f'cell {c}', book=f'{c}/data/parts.csv {c}/data/screws.csv {c}/data/held.csv')  # fmt: skip
         put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, cell_wires(c, ax), [c + ' build'] + ['Cabinet cells'] * there('Electrical/Cells/layout.csv'), lambda r, c=c: r['group'] == 'wiring of the cells' and r['who'] in (c + ' cell', 'all four cells'), book='./Electrical/cells.csv')  # fmt: skip
-        put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'] + ['Guard', 'Cabinet power'] * (c == 'Motors') + ['Pallets', 'Spindle'] * (c == 'Mill'), proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
+        put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'] + ['Guard', 'Cabinet power', 'Building feed'] * (c == 'Motors') + ['Pallets', 'Spindle'] * (c == 'Mill'), proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
         if c == 'Motors':
             # and a day in which the glue of their rotors sets on the bench
             put('First fans', f'Motor cell makes the {say(sum(fans.values()))} fans of the cells cabinet and of its own cabinet before all other motors. Until they run, the cell works one hour at a time at most and then cools down with its power off: in a room of 22 °C the cells cabinet would reach 39 °C, where the program stops, after about 70 minutes, by calculation. The program sees this cabinet only when the gauge cell is wired. Until then hang a thermometer in it and press "I looked" each day', 'assembler', 1, max(2, motor_hours(fans)[0]), [c + ' proof', 'Printed motor parts'], days=motor_play((tuple(sorted(fans.items())),), h['motor_h'])[0][0] + 1, proof='a thermometer in each of the two cabinets stays below 38 °C for a day', book='Motors/inputs/cabinet_air.csv')  # fmt: skip
@@ -475,6 +482,10 @@ def before(P, B, T, G, R, info, held=()):
     count = C.Counter(B.motors) + sum(of_cell.values(), C.Counter()) - fans
     # the mill cell and the lathe cell run only after the first motors are needed, so the workshop makes these parts
     put('Motor parts', f'Make shafts, caps and brake parts for {say(sum(count.values()))} own motors on a used mill and the bench lathe', 'machinist', 2, motor_hours(count)[1], [last_part], lambda r: r['group'] == 'own motors', proof='the first piece of each sheet measured as drawn', book='Motors/made/parts.csv')  # fmt: skip
+    away, wire, hard = info['shops']
+    n = away + wire + hard
+    put('Shop parts', f'Saw, mill and drill the {n} parts that another shop finishes: {away} to anodise, {wire} for the wire, {hard} to harden. Their hours stand in the clock as well, as a reserve', 'machinist', 2, n * info['mill_min'] / 60 * 2 / min(h['mills'], 3) + n * 5 / 60, ['Motor parts', 'Turned parts'], lambda r: r['group'] == 'material', proof='measured as drawn before they leave, bores and threads closed for the anodiser', book='./Making/parts.csv ./Making/wire_shop.csv Parts/harden.csv')  # fmt: skip
+    put('Shops', f"Anodising, wire cutting and hardening in other shops: {h['shops_days']:.0f} working days. Ask for the date when the quotes come in. Then measure every fit again", 'assembler', 1, n * 5 / 60, ['Shop parts'], days=h['shops_days'], proof='every fit inside its limits after the treatment: a coat of 10 micrometres adds 5 to each face', book='./Making/parts.csv ./Making/wire_shop.csv Parts/harden.csv')  # fmt: skip
     what, shift, days = late('Line')
     put('Line motors', f'Motor cell makes {say(sum(line.values()))} motors of the line{what}', LATE, crew, shift, ['First fans', 'Gauge motors', 'Motor parts'], lambda r: r['group'] == 'own motors', days=days, proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
     cell_h, by_hand, units = lathe_hours(B.own, P)
@@ -490,7 +501,10 @@ def before(P, B, T, G, R, info, held=()):
         mine = lambda q, own=own: q['group'] == 'wiring of the cells' and q['who'] in ('Motors cell', 'all four cells') if own else q['group'] == 'control'  # fmt: skip
         later = ', those of a later cell go in when they are here' if own else ''
         put(f"Cabinet {r['cabinet']}", f"Build cabinet {r['cabinet']}: {r['devices']} devices{later}, {r['terminals']} terminals, {r['wires_inside']} wires inside", 'electrician', 1, r['hours'], [] if own else ['Boards'], lambda q, mine=mine: mine(q) and q['how'] != 'made here', proof='design/Papers/Electrician, signed by the electrician', book='Electrical/Cells/wires.csv Electrical/Cells/layout.csv' if own else './Electrical/connections.csv ./Electrical/layout.csv')  # fmt: skip
-    put('Extraction', 'Set up both extractors, the pipe of the fumes to the outside, the hoods of the two benches, gates, branch pieces and hoses as far as the guard', 'assembler', 2, h['extraction_h'], ['Printed parts'], lambda r: r['item'].startswith('Extraction'), proof='225 m3/h at the open bench, test V10. Before that nobody solders or glues at the benches', book='Frame/extraction.pdf')  # fmt: skip
+    r = cable_work(T)[1]
+    put('Lay cables', f"Lay {r['pieces']} cables from the cabinets through the ducts of the frame to the places of the machines, a number at both ends. Each end waits in a bag at its place. By day, when the motor cell stands", 'assembler', 2, r['hours'], ['Motor cables', 'Guard', *(f"Cabinet {r['cabinet']}" for r in cabinet_work(T))], lambda q: q['group'] == 'control' and 'cable' in q['item'], proof='every cable lies in its duct, every core rings through, 500 V against the shield', book='./Electrical/cables.csv ./Electrical/leads.csv')  # fmt: skip
+    put('Line feed', 'Connect the cabinets D1 and D2, the earth of every place and the rails. Tests E1 to E8, E11 and E12', 'electrician', 1, h['connect_line_h'], ['Lay cables', 'Building feed'], proof='Electrician/tests.csv signed, except E10', book='./Electrical/earth.csv ./Electrical/feeds.csv')  # fmt: skip
+    put('Extraction', 'Set up both extractors, the pipe of the fumes to the outside, the hoods of the two benches, gates, branch pieces and hoses as far as the guard', 'assembler', 2, h['extraction_h'], ['Printed parts', 'Guard'], lambda r: r['item'].startswith('Extraction'), proof='225 m3/h at the open bench, test V10. Before that nobody solders or glues at the benches', book='Frame/extraction.pdf')  # fmt: skip
     # list scheduling: longest way first is not needed, the order of the list is the order of the work
     W = Days(None)
     free = {k: [buying.dates() and dt.date.fromisoformat(D['second_order'])] * int(h[k + 's']) for k in ('machinist', 'welder', 'assembler', 'electrician')}  # fmt: skip
@@ -539,6 +553,26 @@ def before(P, B, T, G, R, info, held=()):
             hand.append(busy)
             held = first_order.pass_on(G, held, {k: v for k, v in done.items() if k in kind})
         out.append(dict(task=t['key'], what=t['what'], who=f"{t['people']} x {t['who']}", hours=t['hours'], start=start, end=end, after=', '.join(t['after']), goods_here=here or '', last_goods_from=last, must_be_proven=t['proof'], file=t['file']))  # fmt: skip
+    return out
+
+
+def shop_parts(M):
+    """Parts of the first line that leave the workshop half done: (to anodise, for the wire, to harden). M: the lists of first_make."""
+    here = {r['part'] for r in M['parts']}
+    return (
+        sum(int(r['pieces']) for r in M['parts'] if r['anodised']),
+        sum(int(r['pieces']) for r in M['wire_shop'] if r['made_by'] == 'shop with a wire'),
+        sum(int(r['pieces']) for r in table('Parts/harden.csv') if r['part'] in here),
+    )
+
+
+def after(end):
+    """The working days after the clock: signatures, first product, long run, handover. end is the last day of the clock."""
+    W, done, out = Days(None), {}, []
+    for r in table('inputs/first_after.csv'):
+        start = W.next(max([done[a] for a in r['after'].split(', ') if a] or [end]))
+        done[r['task']] = e = W.add(start, max(f(r['days']), f(r['hours']) / f(r['people']) / hours()['hours_a_day']))
+        out.append(dict(task=r['task'], what=r['what'], who=r['who'], people=r['people'], hours=f(r['hours']), start=start, end=e, after=r['after'], must_be_proven=r['proof'], file=r['file'], basis=r['basis']))  # fmt: skip
     return out
 
 

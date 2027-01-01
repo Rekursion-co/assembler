@@ -199,13 +199,30 @@ def uses():
         if r['by'] == 'duct':
             take('control', 'pressure switch 20-200 Pa', r['machine'], 1)
             U[known['central', 'Extraction']][r['machine']] += hood()
-    for m in ('C-Forge-verification', 'C-Offline-controls'):
-        take('contract', 'Circuit boards', m, 1)
+    for m in BARE.values():
+        if m:
+            take('contract', 'Circuit boards', m, 1)
     money = lambda s: sum(f(r['quantity']) * f(r['each_AUD']) for r in table(f'Stations/{s}/purchased.csv'))
     b, w = money('Bench'), money('Winding')
     U[known['contract', 'Bench and Winding stations, bought parts']]['Winding'] += w / (b + w)
     more(V)
     return U, V
+
+
+# the bare circuit boards of design/Boards and the one machine that has each, none: several machines
+BARE = {
+    'A-Lead-comb-receiver': 'A-Lead-comb',
+    'AS5600-14': 'C-Dry-pattern-bench',
+    'C-Forge-golden-bridge': 'C-Forge-verification',
+    'C-Offline-spring-connector': 'C-Offline-controls',
+    'C-Passive-reference-bank': 'C-Passive-scanner',
+    'C-Receiver-contact-0': 'C-Receiver-adapter',
+    'C-Receiver-contact-1': 'C-Receiver-adapter',
+    'C-Receiver-interposer': 'C-Receiver-adapter',
+    'LED-bar-28': '',
+    'LED-bar-45': 'E-Conversion',
+    'S-Utility-reader': 'S-Utility-witness',
+}
 
 
 def more(V):
@@ -1460,11 +1477,46 @@ def rows(B):
             group='workshop-buy', item=t['item'], what=t['what'], quantity=n, unit=t['unit'], how='by need', maker=t['maker'], part_number=t['part_number'], specification=t['specification'],
             source=t['source'], seen=t['seen'], note=t['note'], price_is=t['price_is'], each_USD=f(t['each_USD']), line_USD=round(n * f(t['each_USD']), 2), in_the_plan=OUTSIDE['workshop-buy']))  # fmt: skip
     for r in out:
+        if r['file'] == 'Programs/tools.csv':
+            r.update(
+                file='./Making/cutters.csv',
+                specification='quantity, standard, cutting material and coating of every tool in the list',
+            )
         if r['file'] == 'Parts/cut_list.csv':  # that is the list of the whole line
             r['file'] = BENCH if re.fullmatch(r'solder bench( [\d.]+)?', r['who']) else './Making/cut_list.csv'
+        plain(B, r)
         if answers().get(r['source']) in buying.DEAD:
             r['open'] = '; '.join(x for x in (r['open'], 'this page did not open: look for the part again') if x)
     return out
+
+
+def plain(B, r):
+    """Lines that nobody could buy from: a sum for all screws of a cell, a screw of a series without its number, a board without its maker."""
+    if r['item'] == 'screws and pins' and r['group'].startswith('cell '):
+        cell = r['group'][5:]
+        L = [q for q in first_make.cell_screws() if q['cell'] == cell]
+        r.update(what=f"all cap screws of the {cell.lower()} cell", quantity=1, unit='set', how='list', maker='any to this standard', part_number='', file='./Making/cell_screws.csv', note=r['specification'], open='',
+                 specification=f"{sum(q['pieces'] for q in L)} screws in {len(L)} sizes, rows with {cell} in the list. Pins, nuts, set screws and rivets have lines of their own")  # fmt: skip
+    elif r['file'] == 'Stages/ball_screws.csv':
+        mine = [q for q in table('Stages/ball_screws.csv') if re.search(rf"\b{q['no']}\b", r['what'])]
+        made = C.Counter(q['screw'] for q in B.own if q['kind'] != 'unit')
+        left = [(q, round(f(q['pieces'])) - made[q['no']]) for q in mine if not all(B.P.waits(w.split('/')[0]) for w in q['used_for'].split('; '))]  # fmt: skip
+        left = [(q, n) for q, n in left if n > 0]
+        if sum(n for _, n in left) != round(r['quantity']):
+            raise SystemExit(f"{r['item']}: the order has {r['quantity']:g} ball screws, and {left} are not made here")
+        each = lambda q, n: f"{q['no']} {f(q['A_whole']):g} mm" + (f' ({n} pieces)' if n > 1 else '')  # noqa: E731
+        r['what'] = f"{', '.join(each(q, n) for q, n in left)}, see Stages/ball_screws.pdf"
+        r['who'] = names(C.Counter(owner(w.split('/')[0]) for q, _ in left for w in q['used_for'].split('; ')))
+    elif r['how'] == 'board' and r['part_number'].startswith('electronics/'):
+        k = r['part_number'].removeprefix('electronics/')
+        r.update(maker='any board maker, files here', specification=f"board {k}, made with the same order as the other boards {k} of this list. {r['specification'].split('. ', 1)[-1]}")  # fmt: skip
+    elif r['item'] == 'Circuit boards':
+        L = [b for b, m in BARE.items() if not m or not B.P.waits(m)]
+        r.update(what=f"{', '.join(L)}: five of each", unit='kinds', file=' '.join(f'Boards/{b}' for b in L) + ' Boards/boards.pdf')  # fmt: skip
+        if round(r['quantity']) != len(L) or {p.name for p in (H / 'Boards').iterdir() if p.is_dir()} != set(BARE):
+            raise SystemExit(f"the order has {r['quantity']:g} kinds of bare boards, the machines need {len(L)}: {', '.join(L)}")  # fmt: skip
+    if r['how'] == 'ask' and r['open'].endswith('compare the text'):
+        r['open'] = 'the page shows no number. Papers/Quotes/questions.csv has the question to the shop'
 
 
 def frame_steel(R, bars):

@@ -567,8 +567,8 @@ def rows(F, text):
                     what=f"{'bore' if q['hollow'] else 'round'} {w}, leans {lean:.1f} degrees to {to}, its middle runs from ({N(p[0])}, {N(p[1])}, {N(p[2])}) to ({N(r[0])}, {N(r[1])}, {N(r[2])})",
                 )
             )
-        elif len(set(P)) < 2:
-            continue  # the flat bottom of a hole that leans: it has one corner only
+        elif len(set(P)) < 2 or len(set(P)) == 2 and len(k) == 1 and len({p[k[0]] for p in P}) == 1:
+            continue  # the flat bottom of a hole that leans has one corner only, the ring at the end of a pipe that leans has two at one height
         elif len(k) == 1:
             k = k[0]
             i, j = [v for v in range(3) if v != k]

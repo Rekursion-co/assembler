@@ -47,9 +47,19 @@ const HOOD: f64 = (16.50 + 45.0 / 12.0 * 17.27) / 1704.0;
 /// Brackets and made parts of the stages: how their lines begin in the price list, and what the saw takes on top of their blanks.
 pub const STAGES: &str = "brackets and made parts of the stages";
 pub const SAWN: f64 = 1.08;
-/// Own circuit boards of a single machine, design/Boards.
-const BOARDS: [(&str, &str); 2] =
-    [("C-Forge-verification", "C-Forge-golden-bridge"), ("C-Offline-controls", "C-Offline-spring-connector")];
+/// Own circuit boards that only one machine has, design/Boards. The same list stands in design/src/first_order.py, BARE.
+const BOARDS: [(&str, &str); 10] = [
+    ("A-Lead-comb", "A-Lead-comb-receiver"),
+    ("C-Dry-pattern-bench", "AS5600-14"),
+    ("C-Forge-verification", "C-Forge-golden-bridge"),
+    ("C-Offline-controls", "C-Offline-spring-connector"),
+    ("C-Passive-scanner", "C-Passive-reference-bank"),
+    ("C-Receiver-adapter", "C-Receiver-contact-0"),
+    ("C-Receiver-adapter", "C-Receiver-contact-1"),
+    ("C-Receiver-adapter", "C-Receiver-interposer"),
+    ("E-Conversion", "LED-bar-45"),
+    ("S-Utility-witness", "S-Utility-reader"),
+];
 
 type Use = BTreeMap<String, f64>;
 

@@ -361,7 +361,7 @@ def risks():
             1,
             2,
             2,
-            'Hood with flange 120 mm from the work, extractor that blows outside, gloves, one damper for both benches',
+            'Hood with flange 120 mm from the work, extractor that blows outside, gloves, a gate at each bench with one slide for both: only one bench has air',
             '',
             'V10',
         ),

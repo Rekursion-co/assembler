@@ -313,6 +313,7 @@ def hoods():
                     '100 x 60, welded under each post, one anchor M10x90. This panel has no tube at the floor',
                 )
             )
+            rows.append((n, 'cover while the cell is missing', 1, 'form plywood 17', w + 40, f"{w + 40:.0f} x {o['z1'] + 20:.0f}, stands on the floor outside before the whole mouth, ten M6x35 with washers into rivet nuts M6 in the sheets at both sides and on top, edges painted. It stays on from the day the guard is closed until the back wall of the {o['for'].lower()} cell stands in the mouth, and goes back whenever that cell is pulled out. Keep it beside the cabinets"))  # fmt: skip
             rows.append((n, 'rubber edge', 1, 'rubber edge 1 to 2 mm', w + 2 * o['z1'], 'on the three edges'))
             # every hatch of the cell must open inside the mouth
             for q in read('Mill/data/shapes.csv'):
@@ -406,7 +407,7 @@ def main():
         m2 = dict(hood=hood, mouth=mouth, cover=(w + 90) * (h + 90))[o['kind']]
         kg += m2 / 1e6 * SHEET * 7.85
     thin, thick = cuts + metres('tube 25x25x2.5'), metres('SHS 40x40x3')
-    ply += 1.4 * 1.1
+    ply += 1.4 * 1.1 + sum((o['to'] - o['from'] + 40) * (o['z1'] + 20) / 1e6 for o in openings() if o['kind'] == 'mouth')  # fmt: skip
 
     def waste(area, sheet):
         return math.ceil(area * 1.12 / sheet)

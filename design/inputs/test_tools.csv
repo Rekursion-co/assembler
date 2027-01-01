@@ -1,0 +1,53 @@
+tool,from,on_the_order,note
+multimeter,order,Multimeter and three clamp meters,
+multimeter that beeps,order,Multimeter and three clamp meters,
+voltmeter,order,Multimeter and three clamp meters,
+three current clamps,order,Multimeter and three clamp meters,
+bench supply at 5 A,order,Bench supply 30 V 5 A,"5 A through the protective conductor and at most 0.5 V over it are 0.1 ohm. No tester for low resistance is bought"
+torque screwdriver,order,Torque screwdriver 0.05 to 0.6 Nm,
+ruler,order,Small instruments for the acceptance,
+thermometer,order,Small instruments for the acceptance,
+two thermometers,order,Small instruments for the acceptance,one thermometer with two thermocouples
+reflecting tape,order,Small instruments for the acceptance,
+tachometer,order,Small instruments for the acceptance,
+hot air gun,order,Small instruments for the acceptance,
+pressure gauge class 1.6,order,Small instruments for the acceptance,
+force gauge,order,Small instruments for the acceptance,"the hanging scale of 50 kg, pulled sideways or up. A pull of 100 N at a cup shows as 10 kg"
+jug,order,Small instruments for the acceptance,
+two cups,order,Small instruments for the acceptance,
+feeler gauge 1.2 mm,order,Small instruments for the acceptance,
+feeler gauges,order,Small instruments for the acceptance,
+weld gauge,order,Small instruments for the acceptance,
+smoke stick,order,Small instruments for the acceptance,
+precision level,order,Machine level 200 mm,
+hanging scale 300 kg of the trials on a lever with equal arms,order,hanging scale 300 kg,bought for trial P16. 2600 N are 265 kg
+dial gauge,order,"Surface plate, height gauge, indicators, gauges",
+height gauge,order,"Surface plate, height gauge, indicators, gauges",
+calliper,order,"Surface plate, height gauge, indicators, gauges",
+micrometer,order,"Surface plate, height gauge, indicators, gauges",
+depth gauge,order,"Surface plate, height gauge, indicators, gauges",the end of the calliper
+dial indicator on the surface plate,order,"Surface plate, height gauge, indicators, gauges",
+height gauge on the surface plate,order,"Surface plate, height gauge, indicators, gauges",
+outside micrometer,order,"Surface plate, height gauge, indicators, gauges",
+"plug gauge, go and no-go",order,"Surface plate, height gauge, indicators, gauges",
+ground rod through both bores,order,"Surface plate, height gauge, indicators, gauges",
+depth micrometer,order,Depth micrometer 0 to 100 mm,
+inner micrometer with three points,order,Three-point inner micrometers 6 to 50 mm,
+bore gauge set with a ring,order,Bore gauge 10 to 18 mm with a ring of 17 mm,
+phone that films 240 pictures a second,person,,nearly every phone can. Hold it square to the ruler
+stop watch,person,,the same phone
+lamp,person,,a torch
+foil,person,,kitchen foil
+lamp 230 V,here,,a lamp of 25 W in a socket with a plug. It stands for the source of the laser
+test finger 12 x 80 mm,here,,turned from a rest of POM on the bench lathe: 12 mm thick and 80 mm long
+two weights,here,,"rests of steel, weighed"
+insulation tester,electrician,,500 V. Part of the kit of a licensed electrician
+power meter for 1080 nm,laser safety officer,,brings it along. To buy one costs more than US$1700
+fast light sensor,laser safety officer,,brings it along
+bench.py,computer,,
+cellbench.py,computer,,
+line laser,order,"Line laser, spirit level and tape",
+steel tape,order,"Line laser, spirit level and tape",
+spirit level,order,"Line laser, spirit level and tape",
+torque wrench 10 to 60 Nm,order,Torque wrench 10 to 60 Nm,
+torque wrench 2 to 12 Nm,order,"Tumbler, belt grinder, hand tools",torque wrench set of the hand tools

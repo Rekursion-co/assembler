@@ -16,11 +16,8 @@ label_at_both_ends,from_device,from_terminal,to_device,to_terminal,way_m,lead_m,
 558,D1-14,NET out 5 1 6 2,D1-15,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
 559,D1-15,OUT 1 2 3 6,D1-16,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
 560,D1-16,NET out 5 1 6 2,D1-17,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
-561,D1-17,OUT 1 2 3 6,D1-18,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
-562,D1-18,NET out 5 1 6 2,D1-19,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
-563,D1-19,NET out 5 1 6 2,D1-20,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
-564,D1-20,OUT,D1-21,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
-565,D1-21,OUT 1 2 3 6,D1-22,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+564,D1-17,OUT 1 2 3 6,D1-21,NET in 3 7 4 8,0.4,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
+565,D1-21,NET out 5 1 6 2,D1-22,NET in 3 7 4 8,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
 566,D1-22,NET out 5 1 6 2,D1-23,IN 3 6 1 2,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive
 569,D1-23,OUT,D1-26,IN,0.9,1.5,in the ducts of the cabinet,EtherCAT from drive to drive
 570,D1-26,OUT,D1-27,IN,0.3,0.5,in the ducts of the cabinet,EtherCAT from drive to drive

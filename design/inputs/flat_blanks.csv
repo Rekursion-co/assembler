@@ -25,3 +25,8 @@ units_A-Service-holder_R7_jaw-1_hanger,1,6,91,98.5,"weld, then mill and bore",91
 units_A-Service-holder_R7_jaw-1_hanger,2,4,35,84,weld under the plate,91x98.5x41,wall
 units_A-Service-holder_R7_jaw-1_hanger,3,4,8.5,27,weld on the wall,91x98.5x41,left foot
 units_A-Service-holder_R7_jaw-1_hanger,4,4,8.5,27,weld on the wall,91x98.5x41,right foot
+feeds_H-Stock-saw_hood_stand,,2,70,354,fold 4 times,70x108x125,2 x 15 + 2 x 123 + 78
+feeds_N09_canopy_canopy,,1,298,512,"cut out the corners, fold 4 times, close the corners with solder or rivets",336x133x89,"a cross: 298 x 335 in the middle, 88.5 more at both ends"
+feeds_N09_canopy_duct,,1,121.9,354,"cut the step, fold twice",140x121.9x108,139 + 2 x 107.5
+feeds_N09_canopy_duct_floor,,1,153.9,161,"cut the corners free, fold 4 times",138x120.8x45,34.4 + 33.1 + 86.4. Across 138 + 2 x 11.5
+feeds_N09_canopy_duct_end,,1,105.8,160,fold twice,138x12x105.8,137 + 2 x 11.5

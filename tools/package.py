@@ -2,6 +2,7 @@
 
     python tools/package.py FOLDER            makes the folder. Needs FreeCAD, takes about an hour
     python tools/package.py FOLDER --models M  takes the models of a folder that design/src/partmodels.py has made and checked already
+    python tools/package.py FOLDER --changed OLD  which drawings, lists and models differ from an older folder: writes CHANGED.csv into FOLDER
     python tools/package.py FOLDER --check    is every file there and unchanged, has every part a model and a sheet, and is nothing in it that is held back?
 
 The folder does not belong in git. Milling programs are held back until a machinist has read them (finding F04): the packer stops when it finds one.
@@ -20,6 +21,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIST = 'MANIFEST.csv'
+SHEETS, CHANGED = 'DRAWINGS.csv', 'CHANGED.csv'
 HELD = ('.nc', '.tap', '.gcode')
 START = """# Start here
 
@@ -29,6 +31,8 @@ This folder is the Assembler, version {name}, commit {commit}. **It is designed,
 2. Then [design/FirstLine/README.md](design/FirstLine/README.md): the steps from an empty hall to a running line, with the list for each step.
 3. [Models/index.csv](Models/index.csv) has one row for each made part: pieces, material, drawing with page, solid model, size and weight. Quote from this list.
 4. `python tools/package.py . --check` compares every file with [MANIFEST.csv](MANIFEST.csv). Do it before you order, so that both sides work from the same version.
+5. **Which sheet is valid?** The one in the newest folder, and no other. [DRAWINGS.csv](DRAWINGS.csv) has one row for each set of drawings with its fingerprint. Whoever signs a set writes name and date into its row, and the version {name} onto the sheets. "Issue A" or "Issue B" on a sheet only names its layout.
+6. Write the version {name} into every order. After a change you get a new folder. `python tools/package.py . --changed OLD_FOLDER` lists what is different. Those sheets need a new signature, and parts that were made from the old ones are measured against the new ones.
 
 The milling programs are not in here. They are held back until a machinist has read them ({f04}).
 """
@@ -43,7 +47,8 @@ def digest(p):
 
 
 def files(to):
-    return sorted(p for p in to.rglob('*') if p.is_file() and p.name != LIST and '__pycache__' not in p.parts)
+    # people sign in DRAWINGS.csv, and CHANGED.csv is made later: neither stands in the manifest
+    return sorted(p for p in to.rglob('*') if p.is_file() and p.name not in (LIST, SHEETS, CHANGED) and '__pycache__' not in p.parts)  # fmt: skip
 
 
 def make(to):
@@ -69,6 +74,38 @@ def make(to):
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['file', 'bytes', 'sha256'])
         w.writerows([p.relative_to(to).as_posix(), p.stat().st_size, digest(p)] for p in files(to))
+    name = git('describe', '--tags', '--always')
+    with open(to / SHEETS, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['drawings', 'version', 'sha256', 'signed_by', 'date', 'remark'])
+        w.writerows([p.relative_to(to).as_posix(), name, digest(p), '', '', ''] for p in files(to) if drawing(p.relative_to(to)))  # fmt: skip
+
+
+def drawing(p):
+    """Is this file a set of drawings that somebody makes parts from?"""
+    return p.suffix == '.pdf' and p.parts[0] in ('design', 'electronics') and 'Papers' not in p.parts
+
+
+def manifest(to):
+    return {r['file']: r['sha256'] for r in csv.DictReader(open(to / LIST, encoding='utf-8', newline=''))}
+
+
+def changed(to, old):
+    """What differs from an older folder, as somebody needs it who has made parts from that one."""
+    a, b, out = manifest(old), manifest(to), []
+    for k in sorted(a.keys() | b.keys()):
+        if a.get(k) == b.get(k):
+            continue
+        p = pathlib.PurePosixPath(k)
+        kind = 'drawing' if drawing(p) else 'model' if p.parts[0] == 'Models' else 'list' if p.suffix == '.csv' else 'other'  # fmt: skip
+        out.append([kind, k, 'new' if k not in a else 'gone' if k not in b else 'changed'])
+    out.sort(key=lambda r: ('drawing', 'model', 'list', 'other').index(r[0]))
+    with open(to / CHANGED, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['kind', 'file', 'state'])
+        w.writerows(out)
+    n = collections.Counter(r[0] for r in out)
+    print(f'{CHANGED}: ' + (', '.join(f'{v} x {k}' for k, v in n.items()) or 'nothing has changed'))
 
 
 def check(to):
@@ -79,6 +116,10 @@ def check(to):
     bad += [f'{k} is not in the manifest' for k in here.keys() - R.keys()]
     bad += [f'{k} has changed' for k in R.keys() & here.keys() if digest(here[k]) != R[k]['sha256']]
     bad += [f'{k} is held back and must not be in here' for k in here if k.lower().endswith(HELD)]
+    want = {k for k in here if drawing(pathlib.PurePosixPath(k))}
+    have = {r['drawings']: r for r in csv.DictReader(open(to / SHEETS, encoding='utf-8', newline=''))}
+    bad += [f'{k} has no row in {SHEETS}' for k in sorted(want - have.keys())]
+    bad += [f'{k} in {SHEETS} is another version' for k in sorted(want & have.keys()) if have[k]['sha256'] != R.get(k, {}).get('sha256')]  # fmt: skip
     index = list(csv.DictReader(open(to / 'Models/index.csv', encoding='utf-8', newline='')))
     for r in index:
         if f'Models/{r["model"]}' not in here:
@@ -117,6 +158,9 @@ def check(to):
 
 def main():
     to = pathlib.Path(sys.argv[1])
+    if '--changed' in sys.argv:
+        changed(to, pathlib.Path(sys.argv[sys.argv.index('--changed') + 1]))
+        return
     if '--check' not in sys.argv:
         make(to)
     raise SystemExit(bool(check(to)))

@@ -149,7 +149,7 @@ def page():
         '',
         'Frame and guard come before the first cell. The cells stand in the frame, and no cell may run while the guard is open or somebody is inside ([F261](../planning/findings.csv)).',
         '',
-        'Order and make parts only from a revision with a tag, and write that tag into every order. A drawing counts when the person named in step 1 has signed it.',
+        'Order and make parts only from the newest folder that `tools/package.py` has made. START_HERE.md in it names its version: write that into every order. A set of drawings counts when the person named in step 1 has signed its row in DRAWINGS.csv. After a change there is a new folder, and its CHANGED.csv says which drawings, lists and models differ from the last one.',
         '',
         '## The gates',
         '',

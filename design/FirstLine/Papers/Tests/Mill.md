@@ -8,8 +8,8 @@ Made by `python design/src/first_papers.py`. Do not edit. Limits come from the d
 |---|---|---|---|---|---|---|---|
 | 1 | Before power | Parts measured, sizes of Mill/build/drawings.pdf | inside the limits of the sheet | as the sheet says |  |  |  |
 | 2 | Before power | All screws with their torque, thread lock where the list says so, a mark of paint on each | complete | torque screwdriver |  |  |  |
-| 3 | Before power | Every plug against the list of wires, core by core | no wrong core, no loose one | continuity tester |  |  |  |
-| 4 | Before power | Protective conductor from each metal part to the earth bar | below 0.1 ohm | low ohm tester |  |  |  |
+| 3 | Before power | Every plug against the list of wires, core by core | no wrong core, no loose one | multimeter that beeps |  |  |  |
+| 4 | Before power | Protective conductor from each metal part to the earth bar | below 0.1 ohm: at most 0.5 V while 5 A flow | bench supply at 5 A, multimeter |  |  |  |
 | 5 | Before power | Insulation 500 V of the 230 V wires against earth, supplies unplugged | above 1 Mohm | insulation tester |  |  |  |
 | 6 | First power | Supplies alone, then one fuse after the other | 24 and 48 V within 5 %, no fuse blows | multimeter |  |  |  |
 | 7 | Safety | MI-1 Stop. Press the stop button of the cell while its axes move. Then press a stop button of the line. Then open a door of the line | Axes stop at once. K21 and K22 drop 3 s later, at most 0.3 s more. No start without the blue button | stop watch, lamp |  |  |  |
