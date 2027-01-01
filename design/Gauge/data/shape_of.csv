@@ -162,22 +162,9 @@ Frame_165,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle 
 Frame_166,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,welded from tubes and ribbed sheets,boxes and holes of its tables
 Frame_167,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",40x2992x40,welded from tubes and ribbed sheets,boxes and holes of its tables
 Frame_168,,1,1,frame,S275JR,26x4x790,longer than 492 mm,boxes and holes of its tables
-Frame_169,,1,1,frame,S275JR,36x1630x100,longer than 492 mm,boxes and holes of its tables
-Frame_170,,1,1,frame,S275JR,26x1630x100,longer than 492 mm,boxes and holes of its tables
 Frame_171,,1,1,frame,S275JR,26x4x790,longer than 492 mm,boxes and holes of its tables
-Frame_172,,1,1,frame,S275JR,36x1630x100,longer than 492 mm,boxes and holes of its tables
-Frame_173,,1,1,frame,S275JR,26x1630x100,longer than 492 mm,boxes and holes of its tables
 Frame_174,,1,1,frame,S275JR,26x4x790,longer than 492 mm,boxes and holes of its tables
-Frame_175,,1,1,frame,S275JR,36x1630x100,longer than 492 mm,boxes and holes of its tables
-Frame_176,,1,1,frame,S275JR,26x1630x100,longer than 492 mm,boxes and holes of its tables
 Frame_177,,1,1,frame,S275JR,26x4x790,longer than 492 mm,boxes and holes of its tables
-Frame_178,,1,1,frame,S275JR,36x1630x100,longer than 492 mm,boxes and holes of its tables
-Frame_179,,1,1,frame,S275JR,26x1630x100,longer than 492 mm,boxes and holes of its tables
-Frame_180,,1,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
-Frame_181,,1,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
-Frame_182,,1,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
-Frame_183,,1,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
-Frame_184,,1,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
 Frame_185,,1,1,frame,S275JR,1190x40x50,longer than 492 mm,boxes and holes of its tables
 Frame_186,,1,1,frame,S275JR,1190x40x50,longer than 492 mm,boxes and holes of its tables
 Frame_349,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
@@ -201,14 +188,6 @@ Frame_378,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle 
 Frame_379,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
 Frame_380,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
 Frame_381,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
-Frame_385,S7eda032,1,1,frame,S275JR,60x4x466,,boxes and holes of its tables
-Frame_386,Sd2913ec,1,1,frame,S275JR,120x6x466,,boxes and holes of its tables
-Frame_387,S7eda032,1,1,frame,S275JR,60x4x466,,boxes and holes of its tables
-Frame_388,Sd2913ec,1,1,frame,S275JR,120x6x466,,boxes and holes of its tables
-Frame_389,S7eda032,1,1,frame,S275JR,60x4x466,,boxes and holes of its tables
-Frame_390,Sd2913ec,1,1,frame,S275JR,120x6x466,,boxes and holes of its tables
-Frame_391,S7eda032,1,1,frame,S275JR,60x4x466,,boxes and holes of its tables
-Frame_392,Se3ef54e,1,1,frame,S275JR,76x6x466,,boxes and holes of its tables
 Frame_393,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,welded from tubes and ribbed sheets,boxes and holes of its tables
 Frame_394,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,welded from tubes and ribbed sheets,boxes and holes of its tables
 Frame_395,,1,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",100x50x793,welded from tubes and ribbed sheets,boxes and holes of its tables
@@ -610,7 +589,6 @@ Frame_813,,1,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes
 Frame_814,,1,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes of its tables
 Frame_815,,1,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes of its tables
 Frame_816,,1,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes of its tables
-Jigs_J26,,1,1,frame,EN AW-6082-T6,"sawn to size, 0/+0.5",no drawing with a shape,
 A-Datum-press_001,,1,1,A-Datum-press,EN AW-6082-T6,380x505x14,longer than 492 mm,boxes and holes of its tables
 A-Datum-press_002,,1,1,A-Datum-press,EN AW-6082-T6,20x501x80,longer than 492 mm,boxes and holes of its tables
 A-Datum-press_003,,1,1,A-Datum-press,EN AW-6082-T6,100x380x102,"too wide or too thick for the jaws: 160 mm by 60 mm, over 320 mm long 140 mm by 40 mm",boxes and holes of its tables
@@ -3241,6 +3219,232 @@ S-Service-cassette_Z3_BrakeLift_coupling_housing,,0,1,S-Service-cassette,EN AW-6
 S-Service-cassette_Z3_BrakeLift_fixed_block,S734d891,0,1,S-Service-cassette,EN AW-6082-T6,40x40x20,,"its solid, 0.065 kg in the list"
 S-Service-cassette_Z3_BrakeLift_nut,S8879b54,0,1,S-Service-cassette,EN AW-7075-T6,40x40x16,,"its solid, 0.048 kg in the list"
 S-Service-cassette_Z3_BrakeLift_rail,S61a4863,0,1,S-Service-cassette,EN AW-6082-T6,8x20x69,,"its solid, 0.029 kg in the list"
+Frame_015,,0,1,frame,EN AW-6082-T6,242x502x3,longer than 492 mm,boxes and holes of its tables
+Frame_016,,0,1,frame,EN AW-6082-T6,242x502x3,longer than 492 mm,boxes and holes of its tables
+Frame_017,,0,1,frame,EN AW-6082-T6,242x502x3,longer than 492 mm,boxes and holes of its tables
+Frame_018,,0,1,frame,EN AW-6082-T6,242x502x3,longer than 492 mm,boxes and holes of its tables
+Frame_024,,0,1,frame,EN AW-6082-T6,242x502x3,longer than 492 mm,boxes and holes of its tables
+Frame_169,,0,1,frame,S275JR,36x1630x100,longer than 492 mm,boxes and holes of its tables
+Frame_170,,0,1,frame,S275JR,26x1630x100,longer than 492 mm,boxes and holes of its tables
+Frame_172,,0,1,frame,S275JR,36x1630x100,longer than 492 mm,boxes and holes of its tables
+Frame_173,,0,1,frame,S275JR,26x1630x100,longer than 492 mm,boxes and holes of its tables
+Frame_175,,0,1,frame,S275JR,36x1630x100,longer than 492 mm,boxes and holes of its tables
+Frame_176,,0,1,frame,S275JR,26x1630x100,longer than 492 mm,boxes and holes of its tables
+Frame_178,,0,1,frame,S275JR,36x1630x100,longer than 492 mm,boxes and holes of its tables
+Frame_179,,0,1,frame,S275JR,26x1630x100,longer than 492 mm,boxes and holes of its tables
+Frame_180,,0,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
+Frame_181,,0,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
+Frame_182,,0,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
+Frame_183,,0,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
+Frame_184,,0,1,frame,EN AW-6082-T6,440x1630x20,longer than 492 mm,boxes and holes of its tables
+Frame_187,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_188,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_189,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_190,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_191,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_192,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_193,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_194,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_195,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_196,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_197,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_198,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_199,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_200,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_201,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_202,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_203,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_204,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_205,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_206,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_207,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_208,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_209,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_210,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_211,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_212,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_213,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_214,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_215,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_216,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_217,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_218,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_219,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_220,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_221,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_222,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_223,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_224,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_225,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_226,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_227,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_228,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_229,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_230,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_231,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_232,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_233,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_234,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_235,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_236,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_237,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_238,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_239,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_240,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_241,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_242,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_243,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_244,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_245,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_246,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_247,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_248,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_249,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_250,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_251,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_252,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_253,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_254,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_255,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_256,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_257,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_258,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_259,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_260,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_261,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_262,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_263,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_264,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_265,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_266,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_267,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_268,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_269,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_270,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_271,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_272,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_273,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_274,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_275,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_276,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_277,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_278,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_279,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_280,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_281,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_282,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_283,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_284,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_285,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_286,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_287,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_288,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_289,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_290,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_291,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_292,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_293,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_294,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_295,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_296,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_297,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_298,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_299,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_300,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_301,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_302,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_303,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_304,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_305,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_306,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_307,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_308,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_309,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_310,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_311,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_312,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_313,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_314,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_315,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_316,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_317,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_318,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_319,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_320,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_321,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_322,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_323,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_324,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_325,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_326,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_327,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_328,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_329,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_330,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_331,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_332,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_333,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_334,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_335,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_336,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_337,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_338,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_339,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_340,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_341,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_342,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_343,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_344,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_345,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_346,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_347,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_348,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_355,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_356,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_357,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_358,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_359,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_360,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_361,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_362,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_363,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_364,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_365,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_366,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_382,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x440x5,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_383,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_384,,0,1,frame,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",430x50x75,welded from tubes and ribbed sheets,boxes and holes of its tables
+Frame_385,S7eda032,0,1,frame,S275JR,60x4x466,,boxes and holes of its tables
+Frame_386,Sd2913ec,0,1,frame,S275JR,120x6x466,,boxes and holes of its tables
+Frame_387,S7eda032,0,1,frame,S275JR,60x4x466,,boxes and holes of its tables
+Frame_388,Sd2913ec,0,1,frame,S275JR,120x6x466,,boxes and holes of its tables
+Frame_389,S7eda032,0,1,frame,S275JR,60x4x466,,boxes and holes of its tables
+Frame_390,Sd2913ec,0,1,frame,S275JR,120x6x466,,boxes and holes of its tables
+Frame_391,S7eda032,0,1,frame,S275JR,60x4x466,,boxes and holes of its tables
+Frame_392,Se3ef54e,0,1,frame,S275JR,76x6x466,,boxes and holes of its tables
+Frame_623,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_624,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_625,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_626,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_627,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_628,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_629,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_630,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_631,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_632,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_633,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_634,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_635,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_636,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_637,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_638,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_659,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_660,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_661,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_662,,0,1,frame,EN AW-6082-T6,6x6x97,slimmer than 8 mm,boxes and holes of its tables
+Frame_808,,0,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes of its tables
+Frame_809,,0,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes of its tables
+Frame_810,,0,1,frame,EN AW-6082-T6,242x502x10,longer than 492 mm,boxes and holes of its tables
 A-Regrip-cradle_001,,0,1,A-Regrip-cradle,EN AW-6082-T6,420x580x350,"welded, its pieces are pulled by the seams",boxes and holes of its tables
 A-Regrip-cradle_004,S0613377,0,1,A-Regrip-cradle,S275JR,48x22x58,,boxes and holes of its tables
 A-Regrip-cradle_005,Se5a2e1f,0,1,A-Regrip-cradle,S275JR,48x22x58,,boxes and holes of its tables
