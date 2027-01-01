@@ -40,6 +40,7 @@ TRIM = (
     0.3,
     0.6,
 )  # s of running wire for one look, and how far the brake may be off its curve: a share, and N. More is no old brake, there something is wrong
+HOME_FIRST = {'Axis/X': 'Axis/Pull', 'Axis/Shutter': 'Axis/Pull'}  # in hand mode: this axis stands still until the other one is home
 BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
 WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is broken or shorted
 LIFT_S = 0.6
@@ -224,6 +225,8 @@ class Ways:
                 a, b = a | {l: 0.0}, b | {l: 0.0}
         if s.fold:
             n = s.fold[0]
+            if s._turned(a, b, slack):
+                return True
             far = abs(a[n] - b[n]) > TURNS
             a, b = a | {n: s._fold(a[n])}, b | {n: s._fold(b[n])}
             if far:  # the disc turns: only where it turned when it was played
@@ -236,6 +239,22 @@ class Ways:
                     else any(near(at, p) for p, _ in s.still)
                 )
         return s._free(a, b, slack)
+
+    def _turned(s, a, b, slack):
+        """Is this a part of one turn that was played? After a stop the table may stand between two of its equal places. The same turn may begin at each of them."""
+        n, _, pitch = s.fold
+        i = s.names.index(n)
+        lo, hi = sorted((a[n], b[n]))
+        for p, q in s.plain:
+            if abs(p[i] - q[i]) <= TURNS or any(
+                max(abs(p[k] - q[k]), abs(a[m] - p[k]), abs(b[m] - p[k])) > slack[m] for k, m in enumerate(s.names) if k != i
+            ):
+                continue
+            u, v = sorted((p[i], q[i]))
+            j = math.ceil((hi - v - slack[n]) / pitch)  # so many places further
+            if u + j * pitch - slack[n] <= lo:
+                return True
+        return False
 
     def _free(s, a, b, slack):
         np = s.np
@@ -687,6 +706,19 @@ class Maker:
             return [dict(do=d, what=X, value=v, rate=1.5, most=1800.0)]
         if d in ('typed', 'judged'):
             return [dict(do='typed', what=X, value=v, low=lo, high=hi, judge=d == 'judged', cut=s.par.get('cut', -1), say=s.say(r, q), most=9e9)]  # fmt: skip
+        if d == 'thread':  # the wire of this motor has to lie in the closed cutter. If not, the cutter opens, a person lays it in, and the cutter shuts
+            # a new kind of motor gets its wire with its needle, so there a person comes in any case
+            out, wire, band = X + ' out', s.par['motor'], dict(low=lo, high=hi)
+            old = {} if 'if' in r else dict(wire=wire)
+            return [
+                dict(do='opens', what=X, drive=out, wire=old.get('wire'), **band, most=most, say=q['say_off']),
+                dict(do='person', what=X, **old, say=s.say(r, q), most=9e9),
+                dict(do='dial', what=out, value=v),
+                dict(do='within', what=X, **band, most=most, say=q['say']),
+                dict(do='wire', what=X, wire=wire),
+            ]
+        if d == 'wire':  # 1: the cutter holds the end of it, 0: the needle has it
+            return [dict(do=d, what=X, wire=s.par['motor'] if v else None)]
         if d in WHOLE:
             return [dict(do=d, what=X, say=s.say(r, q), most=9e9, **(dict(want=int(v)) if d == 'pass' else {}))]
         raise ValueError(f'unknown rule {d}')
@@ -992,6 +1024,17 @@ class Unit(trays.Orders, R.Machine):
     def at_home(s, n):
         super().at_home(n)
         s.stray.pop(n, None)
+
+    def before(s, n):
+        """The axis that has to be home before this one may move in hand mode, or ''. The hook of the axis cell reaches through the shutter for its trays."""
+        first = HOME_FIRST.get(n, '')
+        out = first in s.cfg['axes'] and (first in s.stray or first in s.check or abs(s.goal[first]) > 1.0)
+        return first if out else ''
+
+    def jog(s, n, by, side=None):
+        if first := s.before(n):
+            return f"First bring {first.split('/')[1]} home: it may still reach through the shutter"
+        return super().jog(n, by, side)
 
     def by_hand(s, on):
         why = super().by_hand(on)
@@ -1718,7 +1761,21 @@ class Unit(trays.Orders, R.Machine):
         return True
 
     def _person(s, r, new):
-        return s.cell.visited(s, r)
+        return bool(r.get('wire')) and s.cell.wire == r['wire'] or s.cell.visited(s, r)
+
+    def _opens(s, r, new):
+        """Another motor has another wire, and a torn one has to be threaded again: the cutter opens before a person comes. An end that it still holds stays where it is."""
+        if new:
+            if r['wire'] and s.cell.wire == r['wire'] and s.good(r, s.sees(r['what'])):
+                return True
+            s.cell.holds(None)
+            s._dial(dict(what=r['drive'], value=0.0), True)
+        s.doing = f"waits for {r['what']}"
+        return s.good(dict(low=-1.0, high=2.0), s.sees(r['what'])) or s._late(r) and s.fail(r)
+
+    def _wire(s, r, new):
+        s.cell.holds(r['wire'])
+        return True
 
     def _pass(s, r, new):
         return s.cell.passed(s, r)
@@ -1829,11 +1886,18 @@ class Unit(trays.Orders, R.Machine):
         give = getattr(s.bus, 'cal', {}).get('give', {}).get(r['what'], 0.0)
         far = r['way'] * (z - s.planned(s.job, s.k)[n]) - r['short'] - give
         if s.nominal is None:
-            s.nominal = dict(got=None)
-            if on and s.re is None:
-                return s.fail(dict(r, say=r['early']))
-            if on:
+            s.nominal = dict(got=None, back=on and s.re is None)
+            if on and s.re is not None:
                 return True  # after a stop: the screw and the brake have kept the springs down
+        if s.nominal['back'] and on:
+            # a stop has cut off the last tenths of this press, and nobody has written down where the switch came: up until it lets go, then down once more
+            gone = r['way'] * (z - s.planned(s.job, s.k)[n])
+            if gone < 0.01:
+                return s.fail(dict(r, say=r['early']))  # it was on before the press began
+            s._go({n: z - r['way'] * min(0.1, gone)}, 0.2)
+            s.seek = True
+            return False
+        s.nominal['back'] = False
         q, due = s.nominal, r['travel'] - r['tall']
         if q['got'] is None and on:
             if far < due - r['wide'] - 1e-6:
@@ -2188,19 +2252,22 @@ class Unit(trays.Orders, R.Machine):
         on, dial, guard, regs = s.standing_orders()
         own = {p for n in [*dial, *(n for n, v in on.items() if v == 'on')] for p in [n, *s.sig[n].get('proof', ())]}
         late = lambda r: dict(r, do='prove' if 'want' in r else 'within', most=20.0)
+        # pull and pulses of the wire show something only while the needle runs, and only with the brake on. So they are watched again, but nobody waits for them at rest
+        runs = {n for r in regs.values() if r['do'] == 'trim' for n in (r['by'], r['runs'])}
+        moves = lambda n, g: 'grace' in g or n in runs
         press = lambda n: [s.pressed[n]] if n in s.pressed else []  # without power the force went away
         hall = [dict(do='hall', what='air, suction and heat')] if s.unit != 'hall' and 'hall' in s.q['units'] else []
         first = [
             *hall,
             *regs.values(),
-            *(q for n, g in guard.items() if n not in own and 'grace' not in g for q in (*press(n), late(g), g)),
+            *(q for n, g in guard.items() if n not in own and not moves(n, g) for q in (*press(n), late(g), g)),
         ]
         enable = {s.sig[n].get('enable') for n in dial}
         put = [dict(do='put', what=n, v='on') for n, v in on.items() if v == 'on' and n not in enable]
         turn = [o for n, v in dial.items() for o in [dict(do='dial', what=n, value=v), *([dict(do='put', what=s.sig[n]['enable'], v='on')] if 'enable' in s.sig[n] else [])]]  # fmt: skip
         proof = [q for n, g in guard.items() if n in own for q in (late(g), g)]
         watch = [
-            g for n, g in guard.items() if n not in own and 'grace' in g
+            g for n, g in guard.items() if n not in own and moves(n, g)
         ]  # they show something only while the axis moves
         slow = [p for p in proof if s.sig[p['what']]['kind'] == 'spindle']
         for p in slow:  # not only fast enough to be allowed: at its speed
@@ -2290,7 +2357,7 @@ class Unit(trays.Orders, R.Machine):
         if s.phase and s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm'] - s.moving.get(n, 0.0)) > 0.3:
             return  # the power went away on this piece: it stands, but not where it was sent. The stop follows in the next round
         if n == 'Axis/Shutter' and not s.phase and s.cell.lift and not s.cell.lift.swings(s):
-            s.doing = 'waits until the lift stands: the shutter looks for its home mark'
+            s.since, s.doing = 0.0, 'waits until the lift stands: the shutter looks for its home mark'
             return
         super()._reference()
 
@@ -2638,7 +2705,9 @@ class Cell:
         s.coil = (
             None  # mm, what the micrometer showed on the sheet of the coil that is in now. None: nobody has typed it
         )
+        s.wire = None  # the motor cell: the motor whose wire lies in the closed cutter. None: none, or nobody knows
         s.keep = lambda mm: None  # the list of jobs puts it on the disk
+        s.note = lambda r: None
         s.over = False
         s.lamp = {}
         s.together = False  # the motor cell: one coming of a person for all units that wait for one
@@ -2648,6 +2717,11 @@ class Cell:
     def thread(s, mm):
         s.coil = mm
         s.keep(mm)
+
+    def holds(s, wire):
+        if wire != s.wire:
+            s.wire = wire
+            s.note(dict(wire=wire))
 
     def clear(s, m, move):
         """The last gate in the motor cell: the hand reaches only into a station that stands as it was played, and no station moves round the hand."""

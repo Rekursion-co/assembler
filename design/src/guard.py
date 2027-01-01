@@ -96,6 +96,8 @@ def bodies():
 
     holes = C.defaultdict(list)
     for o in openings():
+        if o['kind'] == 'cover':  # it is shut whenever something moves, and lies on the window of its panel
+            continue
         holes[o['side']].append(o)
         a, b, z0, z1, d, t = o['from'], o['to'], o['z0'], o['z1'], o['depth'], SHEET
         n = f"{o['kind']} {o['id']}"
@@ -259,7 +261,15 @@ def hoods():
     for o in openings():
         w, h, d = o['to'] - o['from'], o['z1'] - o['z0'], o['depth'] + T
         n = f"{o['kind']} {o['id']} for {o['for']}"
-        if o['kind'] == 'hood':
+        if o['kind'] == 'cover':
+            rows += [
+                (n, 'upright', 2, 'tube 25x25x2.5', HIGH - LOW - 1.5 * T, 'welded between the middle and the top tube of the panel, one on each side of the hole'),  # fmt: skip
+                (n, 'cross tube', 2, 'tube 25x25x2.5', w, f"welded between the uprights: one on the middle tube, one {o['z1']:.0f} mm above the floor"),  # fmt: skip
+                (n, 'cover', 1, 'sheet 1.5', h + 50, f'blank {w + 90:.0f} x {h + 90:.0f}, all edges folded outwards by 20, over the hole from outside'),
+                (n, 'screw', 8, 'M6x20 with a retaining washer', 20, 'hexagon socket, into rivet nuts of the four tubes. They stay in the cover when it is off'),  # fmt: skip
+            ]
+            bad.append((f'{n}: height of its middle above the floor, mm', (o['z0'] + o['z1']) / 2, 1400.0))
+        elif o['kind'] == 'hood':
             rows.append(
                 (
                     n,
@@ -337,7 +347,7 @@ def main():
         cut = [
             o
             for o in openings()
-            if o['kind'] == 'hood'
+            if o['kind'] in ('hood', 'cover')
             and o['side'] == p['side']
             and p['a'] < o['from']
             and o['to'] < p['b']
@@ -345,7 +355,7 @@ def main():
             and o['z1'] < p['z1']
         ]
         fixing += ''.join(
-            f". Window cut out {o['to'] - o['from']:.0f} x {o['z1'] - o['z0']:.0f} for hood {o['id']}, {o['from'] - p['a']:.0f} from the left edge as the line sees it, {o['z0']:.0f} above the floor"
+            f". Window cut out {o['to'] - o['from']:.0f} x {o['z1'] - o['z0']:.0f} for {o['kind']} {o['id']}, {o['from'] - p['a']:.0f} from the left edge as the line sees it, {o['z0']:.0f} above the floor"
             for o in cut
         )
         rows.append(
@@ -365,10 +375,10 @@ def main():
         )
         if w + 4 > (WIDE if kind != 'mouth' else 2400) + 0.5 or max(pane, low) > 1220:
             bad.append((f"{p['side']} {p['no']}: larger than its sheets", w, WIDE))
-    if sum(any(o['id'] in r['fixing'] for r in rows) for o in openings() if o['kind'] == 'hood') != sum(
-        o['kind'] == 'hood' for o in openings()
+    if sum(any(o['id'] in r['fixing'] for r in rows) for o in openings() if o['kind'] != 'mouth') != sum(
+        o['kind'] != 'mouth' for o in openings()
     ):
-        bad.append(('a hood that lies in no window', 1, 0))
+        bad.append(('a hood or a cover that lies in no window', 1, 0))
     extra, checks = [], []
     for f in (hoods, steps, stands):
         r, c = f()
@@ -392,7 +402,8 @@ def main():
     kg = (4 * 1.0 * 0.36 * 3 + 2 * 1.4 * 0.1 * SHEET) * 7.85  # treads and toe boards
     for o in openings():
         w, h, d = o['to'] - o['from'], o['z1'] - o['z0'], o['depth'] + T
-        m2 = w * h + 2 * (w + h) * (d + 20) if o['kind'] == 'hood' else 2 * LOW * (120 + d) + w * (LOW - h + d)
+        hood, mouth = w * h + 2 * (w + h) * (d + 20), 2 * LOW * (120 + d) + w * (LOW - h + d)
+        m2 = dict(hood=hood, mouth=mouth, cover=(w + 90) * (h + 90))[o['kind']]
         kg += m2 / 1e6 * SHEET * 7.85
     thin, thick = cuts + metres('tube 25x25x2.5'), metres('SHS 40x40x3')
     ply += 1.4 * 1.1

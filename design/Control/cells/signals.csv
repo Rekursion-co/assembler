@@ -145,7 +145,7 @@ Motors,Spindle motor pulses,turns,,,,,,0,,10,,The grinding wheel does not turn: 
 Motors,Wire brake,dial,17.2,,15.7,,,,off,,,The wire needs more pull than its brake may give,,"Shut the cell and pull the wire slowly out behind the second small pulley, with a spring scale in line with the wire. Its brake may be off by a fifth, the program corrects that while it winds"
 Motors,Wire load cell,ai,31.43,,,,,,,5,,The wire is pulled much too weakly or too hard: look at its brake and whether it lies in the grooves of its pulleys. This stator is scrap: a loose winding does not fit into its slots and a stretched wire gets thin,The load cell of the wire shows a pull while nothing pulls: look whether the arm is free,"Hold the wheel of the brake and hang 1 kg on the wire behind the wheel, over the small pulley at the leaf. That is 9.81 N"
 Motors,Wire sensor,turns,,,,,,,,8,,The wire does not run: it is torn or the spool is empty. This stator is scrap,The wire runs although the needle stands,
-Motors,Cutter drive place out,dial,30,,,,,,off,,,,,
+Motors,Cutter drive place out,dial,30,,,,,,keep,,,,,
 Motors,Cutter drive place,ai,30,,,,,,,4,,The wire cutter does not reach its place: look for a jam,The wire cutter does not go back: look for a jam,
 Motors,Join spring switch,di,513,,,,,,,2,,The pin does not reach its force: a part is missing under it,The joining place shows a force before it may: look for something that lies on the motor or for a switch that is stuck,
 Motors,Driver motor current,current,3,,,,,,,8,,A screw is missing or does not bite: look at the motor on the table,The driver shows a torque although it is free,

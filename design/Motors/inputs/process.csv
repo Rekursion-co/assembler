@@ -45,7 +45,7 @@ days_goal,26.9,days,"middle time to build one line, README.md: the set must be r
 hours_a_day,22,h,"two hours for refilling and cleaning. In the other 22 somebody comes at once when the cell asks, day and night. Assumption"
 visit_s,144,s,"one stop for a person: the hatch opens, one thing is done, the hatch closes. Read in the simulated cell: 2.4 minutes. Assumption, nobody has timed it"
 door_s,24,s,"the part of visit_s in which the hatch opens and closes. It counts once, also when the person does several things. Read in the simulated cell"
-new_kind_s,300,s,"a person changes needle, wheels, rings and strip for another kind of motor. Assumption, nobody has timed it"
+new_kind_s,600,s,"a person changes needle, wheels, rings and strip for another kind of motor, 300 s, then walks round to the cover G4 of the guard, threads the wire and screws the cover on again, 300 s. Assumption, nobody has timed it"
 port_s,60,s,"a person takes a motor or a rotor out and lays the next cap down. Assumption, nobody has timed it"
 stay_s,300,s,"so long a person stays when the next thing is near, design/Control/shop.py: STAYS"
 at_once,4,motors,"so many the program has on the way at the same time, design/Control/shop.py"

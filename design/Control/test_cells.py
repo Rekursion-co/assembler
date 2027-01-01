@@ -208,8 +208,8 @@ class Rig:
         s.B.cfg = cfg
         s.P = simcell.Plant(cfg, s.B, j)
         simcell.join(s.P, s.B)
-        coil, s.cell = s.cell.coil, cells.Cell(s.name, s.P)
-        s.cell.coil = coil  # the list of jobs has written it down at once
+        coil, wire, s.cell = s.cell.coil, s.cell.wire, cells.Cell(s.name, s.P)
+        s.cell.coil, s.cell.wire = coil, wire  # the list of jobs has written it down at once
         s.K = {s.name: s.cell}
         simcell.beside(s.B, s.K)
         s.man.plant = s.P
@@ -265,6 +265,11 @@ class Rig:
         waits = {u: dict(s.cell.m[u].goal) for u in other if s.cell.m[u].hold}
         t = s.B.now
         while not why and s.S.home and not s.S.home['asked']:
+            if 'Press Go on: it lays it' in s.S.words():
+                h = s.cell.m['hand']
+                [h.seen(n) for n in list(h.check) if abs(s.off(h, n)) < 0.5]
+                why = h.go_on()
+                waits.pop('hand', None)
             s.tick()
             if s.B.now - t > 600:
                 return 'nobody was asked to take the pieces out'
@@ -272,8 +277,16 @@ class Rig:
             [m.seen(n) for n in list(m.check) if abs(s.off(m, n)) < 0.5]
         for m in lost:
             why = why or m.by_hand(True)
-            for n, a in m.cfg['axes'].items():
+            todo = list(m.cfg['axes'])
+            while todo:
+                n = todo.pop(0)
+                a = m.cfg['axes'][n]
                 if a.get('turns') == 'free' or a.get('feed'):
+                    continue
+                if (first := m.before(n)) and first in todo:  # the page names the axis that has to go home before this one
+                    if not m.jog(n, 1.0).startswith('First bring'):
+                        return f'{n} moves in hand mode while {first} is out'
+                    todo.append(n)
                     continue
                 while not why:  # the person looks at the mark, not at the number on the page
                     z = s.B.d[a['drives'][0]]['p'] / a['per_mm']
@@ -394,6 +407,9 @@ def kinds(cell, long):
         out, d = [], str(folder())
         for h in longbed.heights(q):
             B = list(longbed.blocks(q, f'bed at {h} mm')['tool'])
+            # brush and probe alone are not played at every height. The machine refuses them there, and bedways.py runs each real load
+            dry = lambda c, h=h: dict(list=f'bed at {h} mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=[c], programs=[]))  # fmt: skip
+            B = [c for c in B if c not in ('B', 'P') or not cells.unplayed(q, 'LongMill', dry(c))[1]]
             few = [B[i : i + 16] for i in range(0, len(B), 16)] if long else [B[:3]] if h == 120 else []
             out += [(f'{h} mm, {len(c)} cutters', dict(list=f'bed at {h} mm', par=dict(metal='steel', rpm=6000, dry=True, cutters=c, programs=[])), 1) for c in few]  # fmt: skip
         # at each height, because the bridge comes back to the disc in another way over high blanks
@@ -1707,7 +1723,52 @@ def wire(long):
             bad.append(f'a brake with {what} of its pull at {pull_N} N: {said or seen[-9]}')
         if not sound and ('Wire' not in said or t > 30.0 or 'Wire brake' in wind.lit):
             bad.append(f'{what}, wire of {pull_N} N: {said!r} after {t:.0f} s')
+    for what in ('one wire for two stators', 'torn', 'opened'):
+        n += 1
+        why = ends(what, par)
+        bad += [f'the end of the wire, {what}: {why}'] if why else []
     return n, bad
+
+
+def ends(what, par):
+    """The cutter holds the end of the wire from one stator to the next, also without power. When the wire is torn, or somebody has opened the cutter, a person is asked to thread it again, and the next stator gets its coils."""
+    rig = Rig('Motors')
+    wind = rig.cell.m['wind']
+    asked = lambda: sum('its end into the open cutter' in t for t in rig.man.said)
+    for _ in range(2):
+        rig.add('job', dict(list='M42B', par=par | dict(pull_N=6.17)))
+    rig.S.going = True
+    if what == 'torn':
+        why = rig.run(until=lambda: wind.job and wind.k == 20)
+        rig.w.gone.add('wire')
+        said = why or rig.run()
+        if '(Wire' not in said:
+            return f'nobody noticed it: {said!r}'
+        for m in rig.cell.m.values():
+            m.stop = True
+        for _ in range(60):
+            rig.tick()
+        why = rig.S.drop()
+        for m in rig.cell.m.values():
+            m.hold = ''
+        if why or not rig.go_on():
+            return f'does not go on: {why}'
+        rig.S.going = True
+    else:
+        why = rig.run(until=lambda: rig.cell.wire and not wind.job and wind.ended)
+        if why or asked() != 1 or rig.w.rpm['Cutter drive place out'] < 23:
+            return f"after the first stator the cutter stands at {rig.w.rpm['Cutter drive place out']:.0f} mm, asked {asked()} times {why}"
+        rig.w.mains = False
+        for _ in range(60):
+            rig.tick()
+        if what == 'opened':
+            rig.w.rpm['Cutter drive place out'] = 0.0
+            rig.w.set.pop('Cutter drive place out', None)
+        if not rig.go_on():
+            return 'does not go on after the power cut'
+    why, c = rig.run(20000.0), rig.S.count()
+    good = (2, 0, 1) if what.startswith('one') else (1, 1, 2) if what == 'torn' else (2, 0, 2)
+    return why or ('' if (c['done'], c['scrap'], asked()) == good else f"{c['done']} done, {c['scrap']} scrap, asked {asked()} times")
 
 
 # --- how the part lies in the hand of the gauge cell ---

@@ -211,6 +211,8 @@ cellloops_bad,quick,python,src/cellloops.py --test,mechanical,Does this check no
 cellseams,quick,python,src/cellseams.py --check,electrical,"Does every seam of the laser box overlap, so that no straight way leads out between two sheets?","Straight seams of flat sheets only, no round corners. The model laserbox follows the light itself. No box has been measured"
 cellreach,standard,python,src/cellreach.py --check,safety,"Can a finger, a hand or an arm touch what moves through any gap of a housing?","Only cells with inputs/reach.csv. Every opening counts as a slot, rods and small parts close nothing"
 cellreach_bad,full,python,src/cellreach.py --test,safety,Does this check notice openings that we planted?,Only the openings that we thought of
+wirehand,quick,python,Motors/src/wirehand.py --check,making,"Can a person reach every place where the wire of the winder is threaded, through the cover of the guard?","A grid of 10 mm, two fingers of 30 and a hand of 60 mm. Nobody has tried it at the cell"
+wirehand_bad,quick,python,Motors/src/wirehand.py --test,making,Does this check notice 4 planted mistakes?,Only the mistakes that we thought of
 cellseams_bad,quick,python,src/cellseams.py --test,electrical,Does this check notice 4 planted seams that are open or only edge beside edge?,Only the mistakes that we thought of
 cellsmall,quick,python,src/cellsmall.py --check,making,"Do glue, grease, felt, keys, pins, lock nuts and other small things that the drawings of the cells name stand on the order list?",It finds them by words in notes and sheets. A small thing that no note names is not found
 cellsmall_bad,quick,python,src/cellsmall.py --test,making,Are small things noticed that a note names and no list has?,Only the 8 mistakes that we planted

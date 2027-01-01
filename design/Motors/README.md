@@ -144,7 +144,7 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 
 - **The laser can blind.** Door, roof and scrap drawer have switches that cut its power ([electrical/](electrical/README.md)), and every opening has a light trap. It stays unplugged until a laser safety officer has measured at every seam and signed ([F107](../../planning/findings.csv)).
 - **Which laser?** The plan assumes one that is made for welding. Its maker has not confirmed that it may cut, and has not stated the smallest bend of its fibre (F109). The cell needs 200 mm.
-- Where a person stands: in the bay of the lift N01, with the lift pushed aside, over the loose step at the gate. Sheets, cut lists and open points: [build/](build/README.md). Each open point names the order, the part or the step that waits for its answer.
+- Where a person stands: in the bay of the lift N01, with the lift pushed aside, over the loose step at the gate. Wire and spools are reached from the other side: through the cover G4 of the guard, with the main switch locked ([wire_hand.csv](data/wire_hand.csv)). Sheets, cut lists and open points: [build/](build/README.md). Each open point names the order, the part or the step that waits for its answer.
 - **Our own force button F1 for 44 N stands behind the winder and at the test** ([electronics/F1](../../electronics/F1/README.md)). The maker of the bought load cell names 36 weeks for it. By calculation all ten wires stay inside their limits with ours (`../Control/pull.py`). The bought one still fits both seats, with a flat pad. If our button fails nobody waits: the bought one of 111 N is in stock and good enough for all wires but those of M20, M15 and M15L, whose pull is then set with a spring scale. Calibrate each button on the bench N22 first, then once more in its place: 1 kg on the wire shows 9.8 N on the page and is 13.7 N on the button, 1 kg on a lever of 100 mm at the test shows 16.6 N.
 - **The test knows a good motor only by calculation.** Measure the first three of each kind with lever and weights, and type their voltage into [torque_seen.csv](inputs/torque_seen.csv) (`../Control/torque.py`). The cell cannot turn the motor of the small actuators A15. Three checks by hand stand in their steps.
 - Trials P12 to P15 in [trials.csv](../../planning/trials.csv) make two motors of 42 mm. Until they pass, all motors stay on the buying list.
@@ -159,6 +159,7 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 | `src/program.py` | Every move for each motor |
 | `src/cooling.py` | How long a stator cools on its block: [cooling.csv](data/cooling.csv) |
 | `src/around.py` | What stands beside the cell |
+| `src/wirehand.py` | Whether a hand reaches every place where the wire is threaded |
 | `src/draw.py` | The picture above |
 | [made/](made) | Drawings, parts and steps of the motors. Generated, do not change |
 | `../src/ownparts.py` | **The one place that says of which parts each motor consists** |
