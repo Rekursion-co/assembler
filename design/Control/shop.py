@@ -119,6 +119,8 @@ class Shop:
                     continue  # a line cut short by a power cut
                 if 'coil' in r:
                     s.cell.coil = r['coil']
+                elif 'wire' in r and 'nr' not in r:
+                    s.cell.wire = r['wire']
                 elif 'care' in r and 'nr' not in r:
                     s.care.heard(r)
                 elif r['nr'] < len(s.L):
@@ -126,6 +128,7 @@ class Shop:
                 elif r['nr'] == len(s.L) and 'spec' in r:
                     s.L.append(r)
         s.cell.keep = lambda mm: s.keep(dict(coil=mm))
+        s.cell.note = s.keep
         s.found()
 
     def found(s):
@@ -726,6 +729,10 @@ class Flow(Shop):
 
     def words(s):
         text = super().words()
+        if s.home and not s.home['asked'] and not s.said and s.hot():  # nobody may open the cell yet, and the page says why
+            if s.cell.m['hand'].hold:
+                return 'The hand holds a hot stator of another motor. Press Go on: it lays it on the block in front of the oven. When that one is cold enough to touch, the cell asks for the pieces of the dropped motor'
+            return 'The stator on the block in front of the oven is too hot to touch. When it is cold enough, the cell asks for the pieces of the dropped motor'
         if s.said or not s.run():
             return text
         if not s.told or s.now - s.told[0] > 5.0:  # the screen asks more often than that
@@ -776,6 +783,25 @@ class Flow(Shop):
         spec |= dict(par=par, nr=r['nr'], chunk=i, near=sorted(c['at']) if c['unit'] == 'hand' else [])
         return s.begin(m, f"{r['nr']}.{i} {r['spec']['list']}", spec)
 
+    def begins(s, units=None):
+        """Each piece of work that can begin now begins, units: only at these stations. False: one cannot, and the list says why."""
+        M, held = s.cell.m, s.claims()
+        for r in s.run():
+            for i, c in enumerate(jobs.phases(s.cell.q, r['spec']['list'])):
+                if units and c['unit'] not in units or str(i) in r['chunks'] or not s.ready(r, i, c, held):
+                    continue
+                why = s.start(r, i, c)
+                if why:
+                    s.said = f"{M[c['unit']].name}: {why}"
+                    s.going = False
+                    return False
+                s.said = ''
+                r['chunks'][str(i)] = 'runs'
+                s.begun[r['nr'], i] = s.now_ = s.now
+                s.set(r, 'runs')
+                held = s.claims()
+        return True
+
     def tick(s, dt):
         s.now += dt
         q, M = s.cell.q, s.cell.m
@@ -822,26 +848,14 @@ class Flow(Shop):
             s.begin(hall, 'air and suction', dict(list=q['played'][0], par={}))
         if s.home:
             s.cell.over = False
+            if not s.cell.visit and s.cell.staying(hall):
+                s.begins(('cool',))  # the clock of a hot stator has to begin, or nobody could ever open the cell for the pieces of the dropped job
             return s.go_home()
         if s.cell.visit or not s.cell.staying(hall):
             return
         # a unit waits for a person: all others go on until nothing else can begin, and then the cell asks once for everything
-        held = s.claims()
-        for r in s.run():
-            L = jobs.phases(q, r['spec']['list'])
-            for i, c in enumerate(L):
-                if str(i) in r['chunks'] or not s.ready(r, i, c, held):
-                    continue
-                why = s.start(r, i, c)
-                if why:
-                    s.said = f"{M[c['unit']].name}: {why}"
-                    s.going = False
-                    return
-                s.said = ''
-                r['chunks'][str(i)] = 'runs'
-                s.begun[r['nr'], i] = s.now_ = s.now
-                s.set(r, 'runs')
-                held = s.claims()
+        if not s.begins():
+            return
         n, on = s.next(), s.run()
         if s.going and n and s.waits_for_look(n):
             return

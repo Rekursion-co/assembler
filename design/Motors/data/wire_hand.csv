@@ -1,0 +1,23 @@
+from,place,person,fingers_way_mm,hand_stays_away_mm,good
+cover in the guard,Wire spool,puts a new spool on,240,7,yes
+cover in the guard,Wire spool 2,puts a new spool on,197,7,yes
+cover in the guard,Spool eye arm,takes it off with its two screws,227,4,yes
+cover in the guard,Felt cap,opens the felts,375,10,yes
+cover in the guard,Wheel ring 2,lays the wire three times round the wheel,325,13,yes
+cover in the guard,Wire pulley,over the pulley on the leaf,220,6,yes
+cover in the guard,Wire pulley 2,round the second pulley,298,7,yes
+cover in the guard,Wire eye 4,through this eye,328,7,yes
+cover in the guard,Wire eye,through the eye on the head,434,7,yes
+cover in the guard,Needle,through the needle,494,9,yes
+cover in the guard,Cutter pad,into the open cutter,517,13,yes
+bay of the lift,Wire spool,puts a new spool on,849,96,no
+bay of the lift,Wire spool 2,puts a new spool on,776,96,no
+bay of the lift,Spool eye arm,takes it off with its two screws,744,155,no
+bay of the lift,Felt cap,opens the felts,686,161,no
+bay of the lift,Wheel ring 2,lays the wire three times round the wheel,682,161,no
+bay of the lift,Wire pulley,over the pulley on the leaf,679,164,no
+bay of the lift,Wire pulley 2,round the second pulley,649,145,no
+bay of the lift,Wire eye 4,through this eye,657,138,no
+bay of the lift,Wire eye,through the eye on the head,440,9,yes
+bay of the lift,Needle,through the needle,410,7,yes
+bay of the lift,Cutter pad,into the open cutter,410,2,yes

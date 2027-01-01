@@ -1043,7 +1043,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'length', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'mean', 'rise', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'length', 'squeeze', 'press', 'coil', 'keep', 'free', 'least', 'mean', 'rise', 'verdict', 'watch', 'feel', 'angle', 'pass', 'seat', 'screw', 'tighten', 'camera', 'trace', 'straight', 'runin', 'play', 'trim', 'thread', 'wire') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")

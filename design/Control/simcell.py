@@ -318,6 +318,7 @@ class World:
         s.plant = None
         s.axis, s.unit = {}, {}
         s.out, s.when, s.set = {}, {}, C.defaultdict(float)
+        s.wire_end = ''  # of the winder: '', laid, cutter or tooth
         s.rpm = C.defaultdict(float)
         s.hot = {}
         s.stuck, s.wire, s.dead = {}, {}, set()  # signal -> value, signal -> uA, outputs without effect
@@ -446,7 +447,7 @@ class World:
             s.ok = False
         for n, q in s.q['signals'].items():
             if q['kind'] in ('dial', 'spindle'):
-                want = s.set[n] if s.power() and n not in s.dead and ('enable' not in q or s.on(q['enable'])) else 0.0
+                want = s.set.get(n, 0.0) if s.power() and n not in s.dead and ('enable' not in q or s.on(q['enable'])) else 0.0
                 rest = (
                     q['line'][0][0] if 'line' in q and want else 0.0
                 )  # what a brake drags without current stays as it is
@@ -456,6 +457,8 @@ class World:
                 up = q['full'] * (
                     1.0 if n == 'Laser source power' else dt / 0.1 if 'line' in q else dt / 4
                 )  # light needs no time, a powder brake a tenth of a second
+                if n.endswith(' place out') and (n not in s.set or not s.power()):
+                    continue  # without an order, and without power, its screw holds it where it is
                 s.rpm[n] += max(-up, min(up, want - s.rpm[n]))
         if s.name == 'Gauge' and s.plant:
             s._probe()
@@ -471,6 +474,7 @@ class World:
             s.bar = max(0.0, s.bar)
             s._sheet(dt)
             s._cools(dt)
+            s._wire_end()
             s._pressed()
             for n, T in s.hot.items():
                 P = 400.0 if (s.on(f'{n} relay') or f'{n} relay' in s.stuck) and s.power() else 0.0
@@ -485,6 +489,19 @@ class World:
             s.own.step(dt)
         if s.name == 'Lathe':
             s._bar(dt)
+
+    def _wire_end(s):
+        """The leaf pulls the wire back out of the needle as soon as nothing holds its end: not the cutter, and not yet the first tooth."""
+        m = s.plant.m.get('Motors wind') if s.plant else None
+        L = m.cfg['moves'].get(m.job) or () if m else ()
+        w = L[m.k]['what'].split(': ')[-1] if m and m.k < len(L) else ''
+        shut = s.rpm['Cutter drive place out'] > 20
+        if w == 'to the next tooth' and s.wire_end == 'cutter':
+            s.wire_end = 'tooth'
+        elif shut and (s.wire_end == 'laid' or s.wire_end == 'tooth' and w in ('down to the blade', 'needle up')):
+            s.wire_end = 'cutter'
+        elif not shut and s.wire_end == 'cutter':
+            s.wire_end = ''
 
     def _sheet(s, dt):
         """A sheet comes free only when beam and air went along its whole outline, and moves only with the magnet."""
@@ -789,7 +806,7 @@ class World:
         )
         par = m.spec['par']
         one = next((p for p in par.get('pallets') or [dict(par, name=par.get('load', m.spec['list']))] if r and p['name'] == r['pallet']), None)  # fmt: skip
-        if one is None:
+        if one is None or 'programs' not in one:  # a pallet without programs is bare
             return False
         long = s.name == 'LongMill'  # there the blanks lie along the bed, and Y counts to the back
         u, w, h = s.z(f'{s.name}/X') - v['corner_x'], v.get('y_way', -1) * (s.z(f'{s.name}/Y') - v['corner_y']), z - v['deck']  # fmt: skip
@@ -977,7 +994,7 @@ class World:
     def _turns(s, n):
         run = n.rsplit(' ', 1)[0] + ' run'
         if n == 'Wire sensor':
-            return 'wire' not in s.gone and any(
+            return 'wire' not in s.gone and s.wire_end and any(
                 s.bus.d[d]['plan'] for a in ('wind/Wind Z', 'wind/Wind C', 'wind/Wind X') for d in s.axis[a]['drives']
             )
         dial = n.rsplit(' ', 1)[0] + ' speed'
@@ -1194,7 +1211,7 @@ class World:
         if n in ('Powder air switch', 'Glue air switch'):
             return s.on(f"Air dryer and valves {n.split()[0].lower()} air", 0.1) and s.bar > 2.0
         if n == 'Wire load cell':
-            if 'wire' in s.gone:
+            if 'wire' in s.gone or not s.wire_end:
                 return 0.0
             return max(s.rpm['Wire brake'], pull.full()[1]) * (
                 0.5 if 'arm' in s.gone else 1.0
@@ -1287,6 +1304,15 @@ class Person:
             w.raised = int(m[1]) if 'strips' not in w.gone else w.raised
         elif 'take every second strip off' in text:
             w.raised = 0 if 'strips' not in w.gone else w.raised
+        if m := re.search(r'of the dropped job out of: ([\w, ]+)', text):
+            if re.search(r'\bcool\b', m[1]):
+                w.slab = None
+            if re.search(r'\bgrind\b', m[1]):
+                w.stator = None
+            w.carried = None if 'the hand' in m[1] else w.carried
+        if 'its end into the open cutter' in text:
+            w.gone.discard('wire')  # a new one
+            w.wire_end = 'laid' if w.rpm['Cutter drive place out'] < 2 else ''
         for i, metal in enumerate(('aluminium', 'steel'), 1):
             if f'the chip bin for {metal} in' in text:
                 w.trays = [t if f'tray {k}' in w.gone else i for k, t in enumerate(w.trays, 1)]
