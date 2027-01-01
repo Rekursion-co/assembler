@@ -37,7 +37,15 @@ pub fn learn(set: &Set, bench: &mut impl Bench, swap: bool, zero: (i32, i32)) ->
     let step = (4i64 << 28) as i32 / 1000; // 4 turns a second, 16 steps in a ms
     let (mut e, mut count) = (0u32, 0);
     for i in 0..2250 {
-        let way = if i < 200 { 0 } else if i < 1200 { 1 } else if i < 1250 { 0 } else { -1 };
+        let way = if i < 200 {
+            0
+        } else if i < 1200 {
+            1
+        } else if i < 1250 {
+            0
+        } else {
+            -1
+        };
         f.idr = set.i_learn_mA * i.min(200) / 200;
         for _ in 0..16 {
             e = e.wrapping_add_signed(way * step);
@@ -130,7 +138,8 @@ pub fn learn(set: &Set, bench: &mut impl Bench, swap: bool, zero: (i32, i32)) ->
         })
     };
     let n = cal.turns as usize;
-    (seen[0], seen[n + 1]) = (line(seen[1], start, 256 - (begin >> 24) as i32), line(seen[n], end, (f.est >> 24) as i32));
+    (seen[0], seen[n + 1]) =
+        (line(seen[1], start, 256 - (begin >> 24) as i32), line(seen[n], end, (f.est >> 24) as i32));
     cal.tab = seen;
     Ok(cal)
 }

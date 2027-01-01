@@ -95,7 +95,9 @@ def fitted(a):
     """A small drive as the drawing has it: its rod comes out along the longer side of its way, and the way fills its stroke. The bench test finds the real numbers."""
     lo, hi = a['limits']
     out = hi > -lo
-    return dict(zero=max(-lo if out else hi, 0.0), sign=1.0 if out else -1.0, stroke=a['stroke'], lo=0.0, hi=cells.PLACE)
+    return dict(
+        zero=max(-lo if out else hi, 0.0), sign=1.0 if out else -1.0, stroke=a['stroke'], lo=0.0, hi=cells.PLACE
+    )
 
 
 class Drives:
@@ -511,7 +513,9 @@ def walk(cell, table=channels):
         for far in (0.9 * z for z in a['limits'] if abs(z) > 1):
             b.move(d, far * a['per_mm'], 0.5, 0.0)
             for _ in range(400):
-                mi.a[int(back['channel']) - 1] = round(cells.PLACE * max(mo.hold[int(out['channel']) - 1] - 4000, 0) / 16000)
+                mi.a[int(back['channel']) - 1] = round(
+                    cells.PLACE * max(mo.hold[int(out['channel']) - 1] - 4000, 0) / 16000
+                )
                 b.step(0.02, 8)
             x = b.position(d) / a['per_mm']
             abs(x - far) < 0.5 and b.standstill(d) and b.lag(d) < 0.1 or bad.append(f'{d}: stands at {x:.2f} and not at {far:.2f}')  # fmt: skip

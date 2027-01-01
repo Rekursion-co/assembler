@@ -242,7 +242,11 @@ class Bench:
                     far = hi if hi > -lo else lo
                     z = round(far - 0.02 * (1 if far > 0 else -1), 3)
                     # a gear motor has its own speed: 295 mm of a shutter take 8 s
-                    T = abs(z) / a.get('speed', 8.0) + 0.5 if k == 'follow' else max(5.0, abs(z) / a.get('rate', 1e9) * 1.3 + 2.0)
+                    T = (
+                        abs(z) / a.get('speed', 8.0) + 0.5
+                        if k == 'follow'
+                        else max(5.0, abs(z) / a.get('rate', 1e9) * 1.3 + 2.0)
+                    )
                     p0 = s.bus.position(d)
                     ok = s.go(d, a, z * u, T)
                     S_ = a.get('stroke', 50.0)

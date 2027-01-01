@@ -206,7 +206,10 @@ def main():
         if k != 'bush'
     ]
     add('Bought parts of the machines', 'slides', 'bush', 'bronze bushes of the small mechanisms', G['bush'])
-    [add('Bought parts of the machines', 'slides', k, 'small mechanisms', v) for k, v in (slidein.small() + joinparts.total()[1]).items()]
+    [
+        add('Bought parts of the machines', 'slides', k, 'small mechanisms', v)
+        for k, v in (slidein.small() + joinparts.total()[1]).items()
+    ]
     for k, w, n in (
         ('extra input and output module', 'safety state for run.py', 1),
         ('strain gauge', 'N01: four on the root of each fork blade measure the load', 8),

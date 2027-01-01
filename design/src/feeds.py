@@ -575,6 +575,58 @@ def forks():
     return L
 
 
+def lift_belts():
+    """Both ends of each lift belt of N01: 12 teeth of each end lie in a toothed plate, an arm behind it carries the pull into the crosshead. One belt alone can hold the lift, 629 N."""
+    m = unit(
+        'N01_Z6_belt_a',
+        'N01',
+        'N01/Z6',
+        'braked servo',
+        'lift',
+        'The belt is open and closes to a loop in here. Its two ends meet in the middle of the toothed plate, 12 teeth for each. The teeth carry the pull, the channel in the arm is 0.2 mm shallower than the back of the belt and keeps them in.',
+        [],
+    )
+    m.replaces = []
+    foot = 2442 + 15.915 - 0.571  # foot of the teeth on the run behind the pulleys of 20 teeth
+    foot = round(foot, 2)
+    rows = [609, 643, 677, 711]
+    S_ = [(x, z) for x in (638.5, 681.5) for z in rows]
+    B_ = [(x, z) for x in (716, 782) for z in (611, 633)]
+    D_ = [(x, 622) for x in (733, 765)]
+    m.add(
+        'arm',
+        cut(
+            fuse(box(630, 708, foot, foot + 13, 602, 722), box(700, 790, 2452.5, foot + 13, 602, 642)),
+            box(647, 673, foot - 1, foot + 1.55, 601, 723),
+            *(hy(5.5, x, z, foot - 1, foot + 14) for x, z in S_),
+            *(hy(6.6, x, z, 2451, foot + 14) for x, z in B_),
+            *(hy(6, x, z, 2451, foot + 14) for x, z in D_),
+        ),
+        AL + ', plate 20 mm',
+        'The channel for the back of the belt is 26 wide and 1.55 deep, +0.05/0. Ream the two holes 6H7 together with the crosshead.',
+    )
+    m.add(
+        'toothed_plate',
+        cut(
+            box(630, 690, foot - 10, foot, 602, 722),
+            *(hx(3.2, foot - 0.5, 604.5 + 5 * i, 629, 691) for i in range(24)),
+            *(hy(4.2, x, z, foot - 11, foot + 1) for x, z in S_),
+        ),
+        AL + ', plate 10 mm',
+        '24 grooves for the belt HTD5M, 5.00 mm apart, 2.1 deep, 3.0 wide at the face, edges broken 0.3: ball nose cutter 3 mm, two paths 0.2 mm apart. Threads M5 through.',
+    )
+    m.screws['M5x25'] += 8
+    m.screws['M6x30'] += 4
+    m.screws['dowel pin 6x30'] += 2
+    for x, z in B_:
+        m.hole('crosshead', 'y', (x, 2452.5, z), 5, 16, 'M6 thread, 13 deep, arm of the lift belt')
+    for x, z in D_:
+        m.hole('crosshead', 'y', (x, 2452.5, z), 6, 13, 'H7, dowel of the arm of the lift belt, reamed together')
+    m.may |= {(p, '# Belt back strand-1') for p in ('arm', 'toothed_plate')}
+    m.notes.append('Cut the belt so that both ends have 12 whole teeth in the plate. First the eight screws M5 by hand, then crosswise with 5 Nm.')  # fmt: skip
+    return twin(m, 1000, {})
+
+
 def scale():
     m = unit(
         'N17_scale',
@@ -661,7 +713,17 @@ def cell_seat():
         'Seat for the force button F1 of 890 N, 7 mm deep, its floor flat to 0.02 mm. The board of F1 leaves through the slot of 18.6 mm. The bought button FX293X-100A-0200-L fits too.',
     )
     # F1 with its button down: ring, neck and board, which reaches 34 mm from the middle. The bought cell is a disc of 19.7 mm and as high
-    m.add('cell', fuse(hz(19.7, x, y, 640.45, 645.4), box(x + 9, x + 10.1, y - 3, y + 3, 640.65, 645.15), box(x + 10, x + 34, y - 9, y + 9, 640.65, 645.15)), BU, '', buy=True)
+    m.add(
+        'cell',
+        fuse(
+            hz(19.7, x, y, 640.45, 645.4),
+            box(x + 9, x + 10.1, y - 3, y + 3, 640.65, 645.15),
+            box(x + 10, x + 34, y - 9, y + 9, 640.65, 645.15),
+        ),
+        BU,
+        '',
+        buy=True,
+    )
     m.add(
         'plunger',
         cut(
@@ -909,7 +971,11 @@ def chip_feeder():
         'Shares the two screws of the right cheek. The four holes fit the threads in the face of our gear motor M20G.',
     )
     # the gear hangs with its motor down, and its drive board looks away from the machine
-    gear_motor(m, lie(('x', X0 + 36.1 - GEAR['face']), ('-y', f.c[0] + GEAR['y']), ('-z', f.c[1] + GEAR['z'])), 'M20G, see design/Motors/made/M20G.pdf')
+    gear_motor(
+        m,
+        lie(('x', X0 + 36.1 - GEAR['face']), ('-y', f.c[0] + GEAR['y']), ('-z', f.c[1] + GEAR['z'])),
+        'M20G, see design/Motors/made/M20G.pdf',
+    )
     m.add('worm_shaft', f.cy(6, 0, 0, X0 + 22.1, X0 + 36.0), BU, '', buy=True, group='wind')
     m.add(
         'coupling',
@@ -931,7 +997,11 @@ def chip_feeder():
 
 def shutter_hoist():
     """H-Polymer/Z4: the gear hangs beside its drum under the lid, with the motor down."""
-    y, z, w = 1974.0, 840.0, 1044.5  # axis of the drum, and the face of the gear: it stands beside the clamp of the tape, which comes up to 828
+    y, z, w = (
+        1974.0,
+        840.0,
+        1044.5,
+    )  # axis of the drum, and the face of the gear: it stands beside the clamp of the tape, which comes up to 828
     m = unit(
         'H-Polymer_Z4',
         'H-Polymer',
@@ -944,7 +1014,11 @@ def shutter_hoist():
     )
     turn = lie(('x', w - GEAR['face']), ('-y', y + GEAR['y']), ('-z', z + GEAR['z']))
     lid = [(w - 20, 1969.0), (w - 9, 1988.0)]
-    b = fuse(box(w - 4, w, 1962.6, 1992, 825.5, 858), box(w - 4, w, 1960.2, 1970, 829, 858), box(w - 24, w, 1960.2, 1992, 854, 858))
+    b = fuse(
+        box(w - 4, w, 1962.6, 1992, 825.5, 858),
+        box(w - 4, w, 1960.2, 1970, 829, 858),
+        box(w - 24, w, 1960.2, 1992, 854, 858),
+    )
     b = cut(b, hx(4, 1964.1, 831.2, w - 5, w + 1), *(hz(3.3, *p, 850, 860) for p in lid))
     down = [box(w - 15.75, w - 5.75, 1961.95, 1962.05, 598.1, 831.2)]
     hoist(m, turn, b, 'steel tape 10x0.05 mm, 0.5 m', down)
@@ -952,7 +1026,12 @@ def shutter_hoist():
     m.screws['dowel pin 4x16'] += 1
     m.screws['M4x10'] += 2
     [m.hole('lid body 3', 'z', (*p, 864.0), 4.5, 6, 'opening, through: hoist of the shutter') for p in lid]
-    m.may |= {('tape_1', '# header'), ('tape_1', '# Shutter tape clamp'), ('tape_1', '# shutter'), ('tape_1', '# nest envelope')}  # the nest only passes when the tape is wound up
+    m.may |= {
+        ('tape_1', '# header'),
+        ('tape_1', '# Shutter tape clamp'),
+        ('tape_1', '# shutter'),
+        ('tape_1', '# nest envelope'),
+    }  # the nest only passes when the tape is wound up
     return [m]
 
 
@@ -972,30 +1051,91 @@ def screen_hoists():
     y0 = SCREEN['y']  # middle of the tape
     assert y0 == w - 10.75
     roof = [(614.5, 2128.0), (635.0, 2136.0)]
-    b = cut(fuse(box(608.8, 640, w - 4, w, 804, up[0]), box(608.8, 640, w - 23, w, up[1], up[0])), *(hz(3.3, *p, 830, 836) for p in roof))
-    hoist(m, lie(('z', x - GEAR['z']), ('x', w - GEAR['face']), ('y', z - GEAR['y'])), b, 'steel tape 10x0.05 mm, 0.5 m', [box(x - 6.05, x - 5.95, y0 - 5, y0 + 5, 490, z)])
+    b = cut(
+        fuse(box(608.8, 640, w - 4, w, 804, up[0]), box(608.8, 640, w - 23, w, up[1], up[0])),
+        *(hz(3.3, *p, 830, 836) for p in roof),
+    )
+    hoist(
+        m,
+        lie(('z', x - GEAR['z']), ('x', w - GEAR['face']), ('y', z - GEAR['y'])),
+        b,
+        'steel tape 10x0.05 mm, 0.5 m',
+        [box(x - 6.05, x - 5.95, y0 - 5, y0 + 5, 490, z)],
+    )
     lug = cut(box(603.5, x - 6.05, y0 - 4.6, y0 + 5, 474, 490), hx(3.4, y0, 482, 600, 620))
-    m.add('lug', lug, AL + ', bar', 'On leaf 4: glued with epoxy and held by one screw M3 x 16 from the other side, which goes through leaf and lug into the tape strip.', group='outer4')
-    m.add('tape_strip', cut(box(x - 5.95, x - 4.45, y0 - 5, y0 + 5, 474, 490), hx(2.5, y0, 482, 600, 620)), 'steel strip 1.5 mm', 'M3 thread. Presses the end of the tape on the lug.', group='outer4')
+    m.add(
+        'lug',
+        lug,
+        AL + ', bar',
+        'On leaf 4: glued with epoxy and held by one screw M3 x 16 from the other side, which goes through leaf and lug into the tape strip.',
+        group='outer4',
+    )
+    m.add(
+        'tape_strip',
+        cut(box(x - 5.95, x - 4.45, y0 - 5, y0 + 5, 474, 490), hx(2.5, y0, 482, 600, 620)),
+        'steel strip 1.5 mm',
+        'M3 thread. Presses the end of the tape on the lug.',
+        group='outer4',
+    )
     m.screws.update({'M3x16 countersunk': 1, 'M4x10': 2})
     [m.hole('Roof body 1', 'z', (*p, 840.0), 4.5, 5, 'opening, through: hoist of the outer screen') for p in roof]
     m.may |= {(p, f'# outer leaf {i}') for p in ('lug', 'tape_strip') for i in (3, 4)}
     L.append(m)
     # inner screen: leaf 4 stands farthest from the drum. The tape goes over a small roller and down between leaves 3 and 4
-    x, z = 1382.0, SCREEN['z_in']  # the drum stands between the post at x 1371 and the channel at 1393, the motor behind the post
-    m = unit('N17_Z3', 'N17', 'N17/Z3', 'Inner leaf winch', 'fixed', why + ' The tape passes over a roller, because leaf 4 stands behind the other four.', [], ['turns', 'rolls'])
+    x, z = (
+        1382.0,
+        SCREEN['z_in'],
+    )  # the drum stands between the post at x 1371 and the channel at 1393, the motor behind the post
+    m = unit(
+        'N17_Z3',
+        'N17',
+        'N17/Z3',
+        'Inner leaf winch',
+        'fixed',
+        why + ' The tape passes over a roller, because leaf 4 stands behind the other four.',
+        [],
+        ['turns', 'rolls'],
+    )
     xt = SCREEN['inner']
     r = (xt - 4, z + 2)  # the roller of 8 mm: its top is level with the upper side of the drum
     roof = [(1380.0, 2135.5), (1408.0, 2135.5)]
-    b = cut(fuse(box(1367, 1416.6, w - 4, w, 795.5, up[0]), box(1373, 1416.6, w - 14, w, up[1], up[0])), hy(4, *r, w - 5, w + 1), *(hz(3.3, *p, 830, 836) for p in roof))
+    b = cut(
+        fuse(box(1367, 1416.6, w - 4, w, 795.5, up[0]), box(1373, 1416.6, w - 14, w, up[1], up[0])),
+        hy(4, *r, w - 5, w + 1),
+        *(hz(3.3, *p, 830, 836) for p in roof),
+    )
     down = [box(xt - 0.05, xt + 0.05, y0 - 5, y0 + 5, 490, r[1]), box(x, r[0], y0 - 5, y0 + 5, z + 5.95, z + 6.05)]
-    hoist(m, lie(('-z', x + GEAR['z']), ('x', w - GEAR['face']), ('-y', z + GEAR['y'])), b, 'steel tape 10x0.05 mm, 0.6 m', down)
-    m.add('roller', cut(hy(8, *r, w - 16.5, w - 4.5), hy(4.1, *r, w - 20, w)), 'POM, turned', 'Turns on the pin. Edges round, so that the tape does not catch.', group='rolls')
+    hoist(
+        m,
+        lie(('-z', x + GEAR['z']), ('x', w - GEAR['face']), ('-y', z + GEAR['y'])),
+        b,
+        'steel tape 10x0.05 mm, 0.6 m',
+        down,
+    )
+    m.add(
+        'roller',
+        cut(hy(8, *r, w - 16.5, w - 4.5), hy(4.1, *r, w - 20, w)),
+        'POM, turned',
+        'Turns on the pin. Edges round, so that the tape does not catch.',
+        group='rolls',
+    )
     m.add('roller_pin', hy(4, *r, w - 16.5, w), BU, '', buy=True)
     m.screws['dowel pin 4x16'] += 1
     lug = cut(box(xt + 0.05, 1419.5, y0 - 4.6, y0 + 5, 474, 490), hx(3.4, y0, 482, 1410, 1430))
-    m.add('lug', lug, AL + ', bar', 'On leaf 4, on the side of leaf 3, whose upper hook has a gap for it. Glued with epoxy and held by one screw M3 x 5 from the other side.', group='inner4')
-    m.add('tape_strip', cut(box(xt - 1.5, xt - 0.05, y0 - 5, y0 + 5, 474, 490), hx(2.5, y0, 482, 1410, 1430)), 'steel strip 1.5 mm', 'M3 thread. Presses the end of the tape on the lug.', group='inner4')
+    m.add(
+        'lug',
+        lug,
+        AL + ', bar',
+        'On leaf 4, on the side of leaf 3, whose upper hook has a gap for it. Glued with epoxy and held by one screw M3 x 5 from the other side.',
+        group='inner4',
+    )
+    m.add(
+        'tape_strip',
+        cut(box(xt - 1.5, xt - 0.05, y0 - 5, y0 + 5, 474, 490), hx(2.5, y0, 482, 1410, 1430)),
+        'steel strip 1.5 mm',
+        'M3 thread. Presses the end of the tape on the lug.',
+        group='inner4',
+    )
     m.screws.update({'M3x5 countersunk': 1, 'M4x10': 2})
     [m.hole('Roof body 1', 'z', (*p, 840.0), 4.5, 5, 'opening, through: hoist of the inner screen') for p in roof]
     m.may |= {(p, f'# inner leaf {i}') for p in ('lug', 'tape_strip') for i in (3, 4)}
@@ -1867,7 +2007,8 @@ def lie(*rows):
 
 def own_shapes(kind, turn):
     """The parts of one of our own motors as solids, from the list that its papers are made of (ownparts.py), so that both drawings stay the same.
-    Its drive board comes with it: strip_0 is the piece with the parts, strip_1 the front piece with the pads of the winding."""
+    Its drive board comes with it: strip_0 is the piece with the parts, strip_1 the front piece with the pads of the winding.
+    """
     import ownparts, ownsolids
 
     o = ownparts.build(kind)
@@ -1902,13 +2043,23 @@ def gear_motor(m, turn, note):
     own = own_shapes('M20G', turn)
     can = box(-10, 10, -10, 10, 0, ownparts.build('M20').said['long'])
     can.transformShape(turn)
-    m.add('worm_motor', fuse(own['case'], own['lid'], own['lid_screws'], can, own['tray'], own['strip_0']).removeSplitter(), BU, note, buy=True)
+    m.add(
+        'worm_motor',
+        fuse(own['case'], own['lid'], own['lid_screws'], can, own['tray'], own['strip_0']).removeSplitter(),
+        BU,
+        note,
+        buy=True,
+    )
     m.add('drive_board', own['strip_1'], BU, 'front piece of the drive board, comes with the motor', buy=True)
 
 
 def gear_holes(d, x0, x1):
     """The four holes of its face, in its own axes."""
-    return [Part.makeCylinder(d / 2, x1 - x0, V(x0, GEAR['y'] + a, GEAR['z'] + b), AX['x']) for a in (-9, 7) for b in (-10, 10)]
+    return [
+        Part.makeCylinder(d / 2, x1 - x0, V(x0, GEAR['y'] + a, GEAR['z'] + b), AX['x'])
+        for a in (-9, 7)
+        for b in (-10, 10)
+    ]
 
 
 def hoist(m, turn, bracket, tape, lug):
@@ -1917,13 +2068,42 @@ def hoist(m, turn, bracket, tape, lug):
     x = lambda d, x0, x1: Part.makeCylinder(d / 2, x1 - x0, V(x0, a, z), AX['x'])
     here = lambda s: (s.transformShape(turn), s)[1]
     gear_motor(m, turn, 'M20G, see design/Motors/made/M20G.pdf')
-    sunk = [Part.makeCone(3.2, 1.7, 1.5, V(f - 4.01, GEAR['y'] + i, GEAR['z'] + j), AX['x']) for i in (-9, 7) for j in (-10, 10)]
-    m.add('bracket', cut(bracket, *map(here, [x(8, f - 5, f + 1), *gear_holes(3.4, f - 5, f + 1), *sunk])), AL + ', angle 40x40x4', 'Four screws M3 go through it into the face of the gear motor. Cut the angle to size, then drill all holes in one clamping.')
+    sunk = [
+        Part.makeCone(3.2, 1.7, 1.5, V(f - 4.01, GEAR['y'] + i, GEAR['z'] + j), AX['x'])
+        for i in (-9, 7)
+        for j in (-10, 10)
+    ]
+    m.add(
+        'bracket',
+        cut(bracket, *map(here, [x(8, f - 5, f + 1), *gear_holes(3.4, f - 5, f + 1), *sunk])),
+        AL + ', angle 40x40x4',
+        'Four screws M3 go through it into the face of the gear motor. Cut the angle to size, then drill all holes in one clamping.',
+    )
     m.screws['M3x8 countersunk'] += 4
     d0, d1 = f - 17, f - 4.5
     side = lambda d, s: Part.makeCylinder(d / 2, 9, V((d0 + d1) / 2, a, z), V(0, s, 0))
-    m.add('drum', here(cut(fuse(x(12, d0, d1), x(16, d0, d0 + 1), x(16, d1 - 1, d1)), x(6, d0 - 1, d1 + 1), side(2.5, 1), side(1.6, -1))), AL + ', turned', 'Bore 6H7. M3 set screw on the flat of the shaft. The screw M2 on the other side holds the end of the tape. Room for a tape of 10 mm.', group='turns')
-    m.add('drum_shaft', here(cut(x(6, GEAR['end'], f - 0.01), box(GEAR['end'] - 1, f - 1, a + 2.5, a + 4, z - 4, z + 4))), BU, 'shaft of the M20G', buy=True, group='turns')
+    m.add(
+        'drum',
+        here(
+            cut(
+                fuse(x(12, d0, d1), x(16, d0, d0 + 1), x(16, d1 - 1, d1)),
+                x(6, d0 - 1, d1 + 1),
+                side(2.5, 1),
+                side(1.6, -1),
+            )
+        ),
+        AL + ', turned',
+        'Bore 6H7. M3 set screw on the flat of the shaft. The screw M2 on the other side holds the end of the tape. Room for a tape of 10 mm.',
+        group='turns',
+    )
+    m.add(
+        'drum_shaft',
+        here(cut(x(6, GEAR['end'], f - 0.01), box(GEAR['end'] - 1, f - 1, a + 2.5, a + 4, z - 4, z + 4))),
+        BU,
+        'shaft of the M20G',
+        buy=True,
+        group='turns',
+    )
     m.screws.update({'set screw M3x3': 1, 'M2x3': 1, tape: 1})
     m.may |= {('drum_shaft', 'worm_motor')}
     for i, s in enumerate(lug, 1):
@@ -1978,7 +2158,13 @@ def label_head():
         '',
     )
     m.screws['M3x6'] += 2
-    m.add('cheek_right', own['cheek'], BU, 'Comes with the motor M20F, and so do its two screws DIN 965 M3 x 6. It goes on the block before the motor, which covers their heads, and the left cheek goes on last.', buy=True)
+    m.add(
+        'cheek_right',
+        own['cheek'],
+        BU,
+        'Comes with the motor M20F, and so do its two screws DIN 965 M3 x 6. It goes on the block before the motor, which covers their heads, and the left cheek goes on last.',
+        buy=True,
+    )
     m.add(
         'peel_edge',
         box(934, 966, 2275.2, 2276.8, 806, 816),
@@ -1989,10 +2175,29 @@ def label_head():
     m.add('roll_pin', hx(5, 2296, 833, 930, 970), 'steel, 5h9 rod', 'Pull it out to change the roll.')
     m.add('label_roll', cut(hx(24, 2296, 833, 936, 964), hx(8, 2296, 833, 930, 970)), BU, '', buy=True, group='turns')
     m.screws['roll of 50 numbered labels, 25 mm, 8 mm core'] += 1
-    m.add('drive_roller', own['roller'].fuse(own['tyre']).removeSplitter(), BU, 'Comes with the motor M20F.', buy=True, group='turns')
-    m.add('small_motor', box(970, 970 + long, 2271.5, 2291.5, 811, 831), BU, 'M20F, see design/Motors/made/M20F.pdf', buy=True)
+    m.add(
+        'drive_roller',
+        own['roller'].fuse(own['tyre']).removeSplitter(),
+        BU,
+        'Comes with the motor M20F.',
+        buy=True,
+        group='turns',
+    )
+    m.add(
+        'small_motor',
+        box(970, 970 + long, 2271.5, 2291.5, 811, 831),
+        BU,
+        'M20F, see design/Motors/made/M20F.pdf',
+        buy=True,
+    )
     m.add('board_arm', own['arm'], BU, 'Comes with the motor M20F and carries its drive board.', buy=True)
-    m.add('drive_board', own['strip_0'], BU, 'longer piece of the drive board A15G, its Hall sensors stand over the magnet of the motor', buy=True)
+    m.add(
+        'drive_board',
+        own['strip_0'],
+        BU,
+        'longer piece of the drive board A15G, its Hall sensors stand over the magnet of the motor',
+        buy=True,
+    )
     m.add('drive_board_front', own['strip_1'], BU, 'front piece of the drive board', buy=True)
     for i, s in enumerate(own['motor_screws'].common(box(960, 968, 2260, 2300, 800, 840)).Solids, 1):
         m.add(f'screw_head_{i}', s, BU, 'head of a screw that holds the motor on its cheek', buy=True)
@@ -4059,7 +4264,12 @@ def small_items():
                     *([box(x0 - 1, x0 + 2, 2126, 2130, 805, 836)] if (s_, j) == ('inner', 0) else []),
                 ),
                 'EN AW-5754-H22, sheet 1.5 mm, folded',
-                'PTFE tape inside.' + (' The tape of the hoist N17_Z3 passes through the notch at the top.' if (s_, j) == ('inner', 0) else ''),
+                'PTFE tape inside.'
+                + (
+                    ' The tape of the hoist N17_Z3 passes through the notch at the top.'
+                    if (s_, j) == ('inner', 0)
+                    else ''
+                ),
             )
             m.screws.update({'M4x10 countersunk': 3, 'nut M4': 3})
             [
@@ -4230,32 +4440,6 @@ def small_items():
     )
     L.append(m)
     m = one(
-        'belt_clamp',
-        'N17',
-        'Roof servo guide',
-        'fixed',
-        'Clamps for the open belts of the second stages: N17, N03, N07, H-Polymer (two sets), N01.',
-        [],
-    )
-    m.free = True
-    m.replaces = []
-    m.add(
-        'toothed_plate',
-        cut(
-            box(0, 25, 0, 22, 0, 6),
-            *(box(-1, 15.5, 1.5 + 3 * i, 2.95 + 3 * i, 5.1, 7) for i in range(7)),
-            *(hz(4.5, 20, y, -1, 8) for y in (5, 17)),
-        ),
-        AL,
-        'Seven grooves 1.45 wide at 3.00 mm, 0.9 deep: mill them with a 1 mm cutter, or cut the plate from a bar of pulley stock.',
-        n=14,
-    )
-    m.add(
-        'flat_plate', cut(box(30, 55, 0, 22, 0, 4), *(hz(3.3, 50, y, -1, 8) for y in (5, 17))), 'steel 4 mm', '', n=14
-    )
-    m.screws.update({'M4x12': 28})
-    L.append(m)
-    m = one(
         'reducing_bush',
         'N19',
         'Cascade 0 0',
@@ -4287,6 +4471,7 @@ FEEDS = [
     tray_belts,
     scrap_belts,
     forks,
+    lift_belts,
     scale,
     cell_seat,
     oven_fan,

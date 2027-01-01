@@ -388,7 +388,9 @@ class World:
         s.offs = {}  # step -> how much farther from the edge the cone has run than it should, mm: (least, most)
         s.slow = 1.0  # tests: share of the warming time
         s.short = 1.0  # tests: share of all waiting times
-        s.slab = s.carried = s.stator = None  # °C of the stator on the cooling block, in the hand and on the grinding table
+        s.slab = s.carried = s.stator = (
+            None  # °C of the stator on the cooling block, in the hand and on the grinding table
+        )
         s.lag = 1.0  # tests: how much longer it takes to cool than calculated
         s.leaky, s.loose = (
             0.0,
@@ -447,7 +449,11 @@ class World:
             s.ok = False
         for n, q in s.q['signals'].items():
             if q['kind'] in ('dial', 'spindle'):
-                want = s.set.get(n, 0.0) if s.power() and n not in s.dead and ('enable' not in q or s.on(q['enable'])) else 0.0
+                want = (
+                    s.set.get(n, 0.0)
+                    if s.power() and n not in s.dead and ('enable' not in q or s.on(q['enable']))
+                    else 0.0
+                )
                 rest = (
                     q['line'][0][0] if 'line' in q and want else 0.0
                 )  # what a brake drags without current stays as it is
@@ -463,7 +469,9 @@ class World:
         if s.name == 'Gauge' and s.plant:
             s._probe()
         if s.name == 'Gauge':
-            s.bar = min(s.bar + (max(0.0, 3.33 - 1.42 * s.bar) / 114 * dt if s.on('Air pump run') else 0.0), 2.3)  # litres a minute of our own pump at that pressure, into 1.9 litres
+            s.bar = min(
+                s.bar + (max(0.0, 3.33 - 1.42 * s.bar) / 114 * dt if s.on('Air pump run') else 0.0), 2.3
+            )  # litres a minute of our own pump at that pressure, into 1.9 litres
             s.bar = max(0.0, s.bar - 0.05 * dt * (s.on('Puff valve') + s.on('Cutter air valve')) - s.leak * dt)
         if s.name == 'Motors':
             s.bar += (
@@ -543,7 +551,12 @@ class World:
             elif u == 'hand' and w == 'grind: open' and s.carried is not None:
                 s.stator, s.carried = s.carried, None
             elif u == 'grind' and s.stator is not None:
-                if m.moving and s.rpm['Spindle motor speed'] > 1000 and s.stator > P['grind_C'] + 1.0 and w.endswith('along the bore'):
+                if (
+                    m.moving
+                    and s.rpm['Spindle motor speed'] > 1000
+                    and s.stator > P['grind_C'] + 1.0
+                    and w.endswith('along the bore')
+                ):
                     s.harm = s.harm or f'the wheel grinds a stator of {s.stator:.0f} °C: its bore will be too tight'
         if s.slab is not None:
             over = lambda k: P[k] - P['cell_C']
@@ -994,8 +1007,14 @@ class World:
     def _turns(s, n):
         run = n.rsplit(' ', 1)[0] + ' run'
         if n == 'Wire sensor':
-            return 'wire' not in s.gone and s.wire_end and any(
-                s.bus.d[d]['plan'] for a in ('wind/Wind Z', 'wind/Wind C', 'wind/Wind X') for d in s.axis[a]['drives']
+            return (
+                'wire' not in s.gone
+                and s.wire_end
+                and any(
+                    s.bus.d[d]['plan']
+                    for a in ('wind/Wind Z', 'wind/Wind C', 'wind/Wind X')
+                    for d in s.axis[a]['drives']
+                )
             )
         dial = n.rsplit(' ', 1)[0] + ' speed'
         return s.rpm[dial] > 50 if dial in s.q['signals'] else s.on(run, 0.3)
@@ -1059,8 +1078,15 @@ class World:
     def _Lathe(s, n):
         if n == 'Turret pin sensor':
             return not s.on('Turret lock', 0.1) and abs(math.remainder(s.z('Lathe/Turret'), 60)) < 1.0
-        if n in ('Coolant flow', 'Coolant flow 2', 'Tool coolant flow'):  # three pumps, each with a flow switch of its own
-            return s.on('Coolant pump run' if n == 'Coolant flow' else n.replace('flow', 'pump'), 1.0) and not {'hose', 'coolant'} & s.gone
+        if n in (
+            'Coolant flow',
+            'Coolant flow 2',
+            'Tool coolant flow',
+        ):  # three pumps, each with a flow switch of its own
+            return (
+                s.on('Coolant pump run' if n == 'Coolant flow' else n.replace('flow', 'pump'), 1.0)
+                and not {'hose', 'coolant'} & s.gone
+            )
         if n == 'Seal air switch':
             return s.on('Seal air', 0.1) and s.air() > 2.0
         if n == 'Coolant level':

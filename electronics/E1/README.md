@@ -44,7 +44,7 @@ A ninth pad alone at the opposite edge is PWM, for the gauge cell.
 
 ## The motor cables of the first line are made here
 
-The first line makes all 129 cables of its step motors from reels, also those of 3 and 5 m. Only two bought ones stay in the order, for the trials T1 and P32 with bought motors. A cable needs two plugs at the motor end, about 13 minutes of work with its test, and no other tool than the hand crimp tool of the motor cell.
+The first line makes all 129 cables of its step motors from reels, also those of 3 and 5 m. Only two bought ones stay in the order, for the trial T1 with bought motors. A cable needs two plugs at the motor end, about 13 minutes of work with its test, and no other tool than the hand crimp tool of the motor cell.
 
 **Test of a finished cable, before it goes to a drive.** The test plug has the two plugs of a motor. In it each core goes over a resistor of its own to the core 0 V of the encoder, and that core is joined directly:
 

@@ -25,7 +25,14 @@ OFF = ('motor', 'brake', 'valve', 'heater')  # kinds of loads that a stop has to
 ON = ('module', 'lamp', 'thermometer')  # and those that must go on, so that the program and people see what is going on
 COILS = ('brake', 'valve', 'lock')
 LOADS = ('brake', 'valve', 'lamp', 'fan', 'heater')  # these are nothing but a load, whatever terminal it is
-OWN = {'m36_wire': ('M36',), 'm36_fan': ('M36F',), 'm36_oven': ('M36F',), 'm36_water': ('M36A',), 'm36_air': ('M36A',), 'm36_vacuum': ('M36A',)}  # setting of the board M36: item of the cells
+OWN = {
+    'm36_wire': ('M36',),
+    'm36_fan': ('M36F',),
+    'm36_oven': ('M36F',),
+    'm36_water': ('M36A',),
+    'm36_air': ('M36A',),
+    'm36_vacuum': ('M36A',),
+}  # setting of the board M36: item of the cells
 RETURN = {
     '-',
     '0 V',
@@ -36,7 +43,11 @@ MAINS = [('1', '2'), ('N', "N'"), ('1/L1', '2/T1'), ('3/L2', '4/T2'), ('3', '4')
 
 def load():
     T = dict(
-        sets={}, table=rd('inputs/cell_supply.csv'), outs=rd('inputs/cell_outputs.csv'), can=rd('Control/cells/can.csv'), drive=rd('../electronics/drive/settings.csv')
+        sets={},
+        table=rd('inputs/cell_supply.csv'),
+        outs=rd('inputs/cell_outputs.csv'),
+        can=rd('Control/cells/can.csv'),
+        drive=rd('../electronics/drive/settings.csv'),
     )
     for s, cells in W.SETS.items():
         for c in (*cells, s):
@@ -71,7 +82,9 @@ class Set:
             for d in t['devices']:
                 s.dev[s.full(c, d['name'])] = dict(d, cell=c)
         for d, row in s.dev.items():
-            mine = [r for r in table if r['part'] == f'{key(row)} {row["name"]}']  # the same part wired in another way at this place
+            mine = [
+                r for r in table if r['part'] == f'{key(row)} {row["name"]}'
+            ]  # the same part wired in another way at this place
             s.rows[d] = [r for r in table if ': ' in d and r['part'] == d] or mine + [r for r in table if r['part'] == key(row) and r['kind'] in ('', row.get('kind', '')) and r['terminal'] not in {m['terminal'] for m in mine}]  # fmt: skip
         for c, t in cells.items():
             for w in t['wires']:
@@ -287,8 +300,14 @@ def check(T, only=None):
             for s in T['sets'].values():
                 for c, t in s.items():
                     for d in t['devices']:
-                        if d['item'] == part and any(w['to_device'] == d['name'] and w['to_terminal'] == 'P24' for w in t['wires']) and num(r['i_in_mA']) / 1000 > num(d['amps']) + 1e-9:
-                            bad.append(f'{c}: the program {r["name"]} lets {num(r["i_in_mA"]) / 1000:g} A into {d["name"]}, the lists say {d["amps"]} A')
+                        if (
+                            d['item'] == part
+                            and any(w['to_device'] == d['name'] and w['to_terminal'] == 'P24' for w in t['wires'])
+                            and num(r['i_in_mA']) / 1000 > num(d['amps']) + 1e-9
+                        ):
+                            bad.append(
+                                f'{c}: the program {r["name"]} lets {num(r["i_in_mA"]) / 1000:g} A into {d["name"]}, the lists say {d["amps"]} A'
+                            )
     # the fast drives: what the program tells them to take at most is what the supply was chosen for
     for r in T['can']:
         d = next((d for s in T['sets'].values() for d in s.get(r['cell'], {'devices': ()})['devices'] if d['name'] == r['device']), None)  # fmt: skip

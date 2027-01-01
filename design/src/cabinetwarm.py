@@ -24,13 +24,22 @@ H = pathlib.Path(__file__).resolve().parents[1]
 WARM, MATS = H / 'Motors/made/cabinet_warm.csv', H / 'Motors/made/cabinet_mats.csv'
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 ROOM, AIR, WALL = 30.0, 0.34, 5.5  # °C of the hottest room as in cabinets.py, Wh/m3K, W/m2K
-BIG = WALL * (1.2 * 0.8 + 2 * 1.2 * 0.3 + 0.8 * 0.3)  # W/K of the cabinets power, D1 and D2 of 1200 x 800 x 300, without the back
-ERROR = {'10k': 0.9, 'PT1000': 1.0}  # K, all tolerances together. 10k: thermistor 1 % and its B 1 %, resistor 1 %, board R1 trimmed. PT1000: class B, transmitter 0.3 K (assumption)
+BIG = WALL * (
+    1.2 * 0.8 + 2 * 1.2 * 0.3 + 0.8 * 0.3
+)  # W/K of the cabinets power, D1 and D2 of 1200 x 800 x 300, without the back
+ERROR = {
+    '10k': 0.9,
+    'PT1000': 1.0,
+}  # K, all tolerances together. 10k: thermistor 1 % and its B 1 %, resistor 1 %, board R1 trimmed. PT1000: class B, transmitter 0.3 K (assumption)
 KJ_K = 40.0  # heat that a big cabinet with all in it takes, kJ/K. Guess: 45 kg of steel, 25 kg of devices
 # mats: a G3 mat of its shop goes from 35 to 250 Pa at 1.5 m/s with 400 g/m2, https://uk.rs-online.com/web/p/hvac-air-filters/2560524 read in a search result 2026-12-31. A straight line is the bad case
 PER_G = (250 - 35) / 1.5 / 400  # Pa at 1 m/s for each g/m2
 KEEPS = 0.45  # share of the dust of a room that such a mat holds, class ISO coarse 45 % of the same shop
-DUST = (0.02, 0.05, 0.1)  # mg/m3 in the room. Guess: clean room, limit of the outer air for PM10, workshop where somebody grinds
+DUST = (
+    0.02,
+    0.05,
+    0.1,
+)  # mg/m3 in the room. Guess: clean room, limit of the outer air for PM10, workshop where somebody grinds
 MONTH = 730.0  # h
 CLEANINGS = 3  # then a new mat, inputs/maintenance.csv
 MATS_ROW = 'Filter mats of the cabinets'
@@ -78,7 +87,12 @@ def case(X, c, whole=False):
     f = X['fans'].get(c)
     if c in X['cells']:
         r = X['cells'][c]
-        return float(r['loss_W']), float(r['walls_W_K']), int(r['fans']), f['fan'] if f else 'M36C'  # the second line still has bought fans of the same size
+        return (
+            float(r['loss_W']),
+            float(r['walls_W_K']),
+            int(r['fans']),
+            f['fan'] if f else 'M36C',
+        )  # the second line still has bought fans of the same size
     return float(X['whole' if whole else 'first'][c]['loss_W']), BIG, int(f['fans']), f['fan']
 
 
@@ -111,15 +125,28 @@ def mats(X):
         kind = q[3]
         area = math.prod(ownheads.GRILLE[kind]['mat'][:2]) * 1e-6
         new = rise(q, ownduty.CLEAN)
-        for what, most in (('its warning by the rise', float(r['rise_K'])), (f'the limit in a room of {ROOM:.0f} °C', float(r['limit_C']) - ROOM)):
+        for what, most in (
+            ('its warning by the rise', float(r['rise_K'])),
+            (f'the limit in a room of {ROOM:.0f} °C', float(r['limit_C']) - ROOM),
+        ):
             lo, hi = ownduty.CLEAN, 2000.0
             if rise(q, lo) >= most:
                 hi = lo
             for _ in range(40):
                 m = (lo + hi) / 2
                 lo, hi = (m, hi) if rise(q, m) < most else (lo, m)
-            grams = 2 * (lo - ownduty.CLEAN) / PER_G / (2 - KEEPS)  # g/m2 in the first mat, so that both together resist as two of lo
-            row = dict(cabinet=r['cabinet'], until=what, rise_new_K=round(new, 1), rise_then_K=round(rise(q, lo), 1), m3_h_new=round(flow(kind, ownduty.CLEAN), 1), m3_h_then=round(flow(kind, lo), 1), g_m2_in_the_first_mat=round(grams))
+            grams = (
+                2 * (lo - ownduty.CLEAN) / PER_G / (2 - KEEPS)
+            )  # g/m2 in the first mat, so that both together resist as two of lo
+            row = dict(
+                cabinet=r['cabinet'],
+                until=what,
+                rise_new_K=round(new, 1),
+                rise_then_K=round(rise(q, lo), 1),
+                m3_h_new=round(flow(kind, ownduty.CLEAN), 1),
+                m3_h_then=round(flow(kind, lo), 1),
+                g_m2_in_the_first_mat=round(grams),
+            )
             for d in DUST:
                 per = (flow(kind, ownduty.CLEAN) + flow(kind, lo)) / 2 * MONTH * d * 1e-3 * KEEPS / area
                 row[f'months_at_{d:g}_mg_m3'] = f'{grams / per:.1f}' if grams / per < 24 else 'over 24'
@@ -153,12 +180,19 @@ def faults(X):
         warn, stop, most, step = (float(r[k]) for k in ('warn_C', 'stop_C', 'limit_C', 'rise_K'))
         new, full, dead = rise(q, ownduty.CLEAN), rise(q, ownduty.FULL), rise(q, ownduty.CLEAN, 1)
         if most != known[0][0]:
-            bad.append(f'{c}: air.csv says that its parts take {most:g} °C, the lowest limit is {known[0][0]:g} °C of {known[0][1]}')
-        if not any(k in r['part'] or k in r['part'].replace('breakers', 'breaker').replace('drives', 'drive') for k in ('residual current breaker', 'braking clamp', 'step drive D4')):
+            bad.append(
+                f'{c}: air.csv says that its parts take {most:g} °C, the lowest limit is {known[0][0]:g} °C of {known[0][1]}'
+            )
+        if not any(
+            k in r['part'] or k in r['part'].replace('breakers', 'breaker').replace('drives', 'drive')
+            for k in ('residual current breaker', 'braking clamp', 'step drive D4')
+        ):
             bad.append(f'{c}: {r["part"]} is not a part that sets a limit')
         err = ERROR['10k' if r['reads'] == '10k' else 'PT1000']
         if stop + err > most + 0.01:
-            bad.append(f'{c}: with {err:g} K of error the program stops at {stop + err:.1f} °C, its parts take {most:g}')
+            bad.append(
+                f'{c}: with {err:g} K of error the program stops at {stop + err:.1f} °C, its parts take {most:g}'
+            )
         heat = X['cells'].get(c) or X['whole'][c]
         if float(heat['limit_C']) != known[0][0]:
             bad.append(f'{c}: its heat.csv compares with {heat["limit_C"]} °C, the weakest part takes {known[0][0]:g}')
@@ -172,7 +206,9 @@ def faults(X):
             bad.append(f'{c}: a dead fan gives {dead:.1f} K, the warning comes at {step:g}')
         if c in (*X['first'], 'cells cabinet') and step > full + 0.15:
             bad.append(f'{c}: full mats give {full:.1f} K, the warning comes at {step:g}')
-        if (r['day_C'] != '') != any(L['day_C'] and re.fullmatch(L['kind'], k) for L in X['limits'] for k in X['kinds'][c]):
+        if (r['day_C'] != '') != any(
+            L['day_C'] and re.fullmatch(L['kind'], k) for L in X['limits'] for k in X['kinds'][c]
+        ):
             bad.append(f'{c}: the limit for the mean of a day is missing or stands there for nothing')
         if r['program'] not in r['stops'].split():
             bad.append(f'{c}: the program that reads it does not stop')
@@ -195,7 +231,10 @@ def faults(X):
             other = ('A4', 'J10: 4') if r['cabinet'] == '5 V' else (f"{r['cabinet']} thermometer", '1')
             if ('A4', pin.get(ai), *other) not in ends:
                 bad.append(f"{r['cabinet']}: no wire goes from {' '.join(other)} to pin {pin.get(ai)} of A4")
-            if r['reads'] == '10k' and not any(a == 'A4' and b in ('J10: 2', 'J10: 7', 'J11: 2', 'J11: 7') and (c, d) == (other[0], '2') for a, b, c, d in ends):
+            if r['reads'] == '10k' and not any(
+                a == 'A4' and b in ('J10: 2', 'J10: 7', 'J11: 2', 'J11: 7') and (c, d) == (other[0], '2')
+                for a, b, c, d in ends
+            ):
                 bad.append(f"{r['cabinet']}: the thermometer has no way back to 0 V")
         else:
             if not any((c, r['reads']) in X['signals'] for c in (r['program'], '*')):
@@ -286,10 +325,17 @@ def main():
         for p, rows in ((WARM, W), (MATS, M)):
             p.write_text(text(rows), encoding='utf-8', newline='\n')
         for r in W:
-            print(f"{r['cabinet']:22} {r['loss_W']:4} W  over the room: new mats {r['rise_new_mats_K']:4}  full {r['rise_full_mats_K']:4}  one fan dead {r['rise_one_fan_dead_K']:4} K | limit {r['lowest_limit_C']} {r['its_part'][:34]:34} warns {r['warn_C']} or +{r['warn_rise_K']}, stops {r['stop_C']} °C | room at the stop {r['room_at_stop_new_mats_C']}, full mats {r['room_at_stop_full_mats_C']}, mean of a day {r['room_day_mean_new_mats_C'] or '-'}")
+            print(
+                f"{r['cabinet']:22} {r['loss_W']:4} W  over the room: new mats {r['rise_new_mats_K']:4}  full {r['rise_full_mats_K']:4}  one fan dead {r['rise_one_fan_dead_K']:4} K | limit {r['lowest_limit_C']} {r['its_part'][:34]:34} warns {r['warn_C']} or +{r['warn_rise_K']}, stops {r['stop_C']} °C | room at the stop {r['room_at_stop_new_mats_C']}, full mats {r['room_at_stop_full_mats_C']}, mean of a day {r['room_day_mean_new_mats_C'] or '-'}"
+            )
         for r in M:
-            print(f"{r['cabinet']:22} {r['until']:34} {r['rise_then_K']:4} K, {r['m3_h_then']} m3/h, months: " + ', '.join(f'{v} at {k[10:-6]} mg/m3' for k, v in r.items() if k.startswith('months')))
-        print(f'all fans of the power cabinet stand at once: 39 °C after {minutes(X, to=39.0):.0f} min, 45 °C after {minutes(X):.0f} min, 50 °C after {minutes(X, to=50.0):.0f} min')
+            print(
+                f"{r['cabinet']:22} {r['until']:34} {r['rise_then_K']:4} K, {r['m3_h_then']} m3/h, months: "
+                + ', '.join(f'{v} at {k[10:-6]} mg/m3' for k, v in r.items() if k.startswith('months'))
+            )
+        print(
+            f'all fans of the power cabinet stand at once: 39 °C after {minutes(X, to=39.0):.0f} min, 45 °C after {minutes(X):.0f} min, 50 °C after {minutes(X, to=50.0):.0f} min'
+        )
     print(*bad, sep='\n', end='\n' * bool(bad))
     print(f'cabinetwarm: {len(W)} cabinets, faults {len(bad)}')
     return bool(bad)

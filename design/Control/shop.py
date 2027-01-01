@@ -465,7 +465,10 @@ class Flow(Shop):
         s.took = {}  # (list, chunk, leg) -> (s, does it end with a step for a person), timed on the motors before
         s.legs = {}  # (nr, chunk) -> [leg, since when, does it wait for a person now]
         s.told = None  # when words() looked for the next visit, and what it found
-        s.cell.together, s.cell.calls = True, s.calm  # a method and no lambda: a copy of the list has to ask its own clock
+        s.cell.together, s.cell.calls = (
+            True,
+            s.calm,
+        )  # a method and no lambda: a copy of the list has to ask its own clock
         s.port = False  # a finished stator lies in the port
         s.works = C.Counter()  # seconds that each unit worked
         # (nr, chunk) -> when it began. After a new start of the program a wait begins again, and so does its time here
@@ -654,7 +657,9 @@ class Flow(Shop):
         leg = s.legs.setdefault((r['nr'], int(k)), [0, s.now, False])
         asks = not over and s.cell.asking(m)
         if over or asks and not leg[2]:
-            if m.unit != 'cut' or r['spec'].get('par', {}).get('only') != 'rotor':  # it cuts fewer sheets for a rotor alone
+            if (
+                m.unit != 'cut' or r['spec'].get('par', {}).get('only') != 'rotor'
+            ):  # it cuts fewer sheets for a rotor alone
                 s.took[r['spec']['list'], int(k), leg[0]] = s.now - leg[1], not over
             leg[2] = asks
         elif leg[2] and not asks:
@@ -729,7 +734,9 @@ class Flow(Shop):
 
     def words(s):
         text = super().words()
-        if s.home and not s.home['asked'] and not s.said and s.hot():  # nobody may open the cell yet, and the page says why
+        if (
+            s.home and not s.home['asked'] and not s.said and s.hot()
+        ):  # nobody may open the cell yet, and the page says why
             if s.cell.m['hand'].hold:
                 return 'The hand holds a hot stator of another motor. Press Go on: it lays it on the block in front of the oven. When that one is cold enough to touch, the cell asks for the pieces of the dropped motor'
             return 'The stator on the block in front of the oven is too hot to touch. When it is cold enough, the cell asks for the pieces of the dropped motor'
@@ -849,7 +856,9 @@ class Flow(Shop):
         if s.home:
             s.cell.over = False
             if not s.cell.visit and s.cell.staying(hall):
-                s.begins(('cool',))  # the clock of a hot stator has to begin, or nobody could ever open the cell for the pieces of the dropped job
+                s.begins(
+                    ('cool',)
+                )  # the clock of a hot stator has to begin, or nobody could ever open the cell for the pieces of the dropped job
             return s.go_home()
         if s.cell.visit or not s.cell.staying(hall):
             return

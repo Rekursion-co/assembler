@@ -9,11 +9,11 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 | | File | What it is for |
 |---:|---|---|
 | 1 | [open_points.csv](open_points.csv) | 0 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 24 made parts, 3 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 15 sheets for 24 parts, equal parts share one (16 pages) |
-| 4 | [holes.csv](holes.csv) | The 146 holes and bores to make, and 0 that the bought parts must have |
-| 5 | [inspection.csv](inspection.csv) | 34 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 49 steps to put 41 parts together, with screws, torque and key |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 25 made parts, 3 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 16 sheets for 25 parts, equal parts share one (17 pages) |
+| 4 | [holes.csv](holes.csv) | The 168 holes and bores to make, and 0 that the bought parts must have |
+| 5 | [inspection.csv](inspection.csv) | 36 sizes to measure, with limits and tool |
+| 6 | [sequence.csv](sequence.csv) | 50 steps to put 42 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 

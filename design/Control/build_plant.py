@@ -17,7 +17,9 @@ SIDE = json.loads((H / 'home_side.json').read_text()) if (H / 'home_side.json').
 SPEED = {'50': 17.0, '100': 9.0, '210': 4.3}
 AGAIN = {10: 0.1, 30: 0.2, 50: 0.3, 100: 0.5}
 TURNS = {r['axis']: r['angle'] for r in rd(B / 'inputs/turning.csv')}
-RATE = {r['axis']: float(r['mm_s']) for r in rd(B / 'inputs/drive_times.csv')}  # shutters and grippers: mm/s. control.py has put it into the times of the lists already
+RATE = {
+    r['axis']: float(r['mm_s']) for r in rd(B / 'inputs/drive_times.csv')
+}  # shutters and grippers: mm/s. control.py has put it into the times of the lists already
 OWN = {e['axis']: e['ratio'] for e in json.loads((B / 'Slides/own.json').read_text())}
 
 

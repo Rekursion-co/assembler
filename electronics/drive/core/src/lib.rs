@@ -99,8 +99,16 @@ pub struct Cal {
 }
 
 impl Cal {
-    pub const PLAIN: Cal =
-        Cal { ha0: 2048, hb0: 2048, m: [1024, 0, 0, 1024], home: 0, turns: 0, swap: false, label: 0, tab: [[0; 4]; TURNS] };
+    pub const PLAIN: Cal = Cal {
+        ha0: 2048,
+        hb0: 2048,
+        m: [1024, 0, 0, 1024],
+        home: 0,
+        turns: 0,
+        swap: false,
+        label: 0,
+        tab: [[0; 4]; TURNS],
+    };
 
     fn vector(&self, ha: i32, hb: i32) -> (i32, i32) {
         let (x, y) = (ha - self.ha0, hb - self.hb0);
@@ -206,8 +214,28 @@ pub struct Fast {
 impl Default for Fast {
     fn default() -> Fast {
         Fast {
-            oa: 1489, ob: 1489, est: 0, turn: 0, w: 0, size: 4096, ud: 0, uq: 0, idr: 0, iqr: 0, id: 0, iq: 0, vd: 0, vq: 0,
-            kv: 0, lim: 0, on: false, forced: false, elf: 0, saved: None, known: false, live: false,
+            oa: 1489,
+            ob: 1489,
+            est: 0,
+            turn: 0,
+            w: 0,
+            size: 4096,
+            ud: 0,
+            uq: 0,
+            idr: 0,
+            iqr: 0,
+            id: 0,
+            iq: 0,
+            vd: 0,
+            vq: 0,
+            kv: 0,
+            lim: 0,
+            on: false,
+            forced: false,
+            elf: 0,
+            saved: None,
+            known: false,
+            live: false,
         } // fmt: skip
     }
 }
@@ -349,8 +377,27 @@ pub struct Slow {
 impl Default for Slow {
     fn default() -> Slow {
         Slow {
-            state: State::Off, why: Why::Fine, out: 0, goal: 0, known: false, timer: 100, low: 100, blind: 0, lost: 0, stalled: 0, arrived: 0,
-            order: 0, done: false, held: true, begin: 0, was: true, iw: 0, vref: 0, amps: 0, pace: 256, uin: 0,
+            state: State::Off,
+            why: Why::Fine,
+            out: 0,
+            goal: 0,
+            known: false,
+            timer: 100,
+            low: 100,
+            blind: 0,
+            lost: 0,
+            stalled: 0,
+            arrived: 0,
+            order: 0,
+            done: false,
+            held: true,
+            begin: 0,
+            was: true,
+            iw: 0,
+            vref: 0,
+            amps: 0,
+            pace: 256,
+            uin: 0,
         } // fmt: skip
     }
 }
@@ -373,7 +420,10 @@ impl Slow {
         self.known = true;
         // the motor stops within an eighth of a turn, and the screw does not turn by itself
         let low = (f.est >> 16) as i32;
-        let was = kept.map(|k| (k, (k - low + 32_768) >> 16)).filter(|(k, was)| (k - (was * 65_536 + low)).abs() < 16_384).map(|q| q.1);
+        let was = kept
+            .map(|k| (k, (k - low + 32_768) >> 16))
+            .filter(|(k, was)| (k - (was * 65_536 + low)).abs() < 16_384)
+            .map(|q| q.1);
         if set.kind == 3 {
             self.done = true; // nothing is asked for yet
         } else if set.kind == 2 {
@@ -385,7 +435,9 @@ impl Slow {
             (f.turn, self.known) = (turn, sure);
             if best > 20_000 {
                 (self.state, self.why) = (State::Dead, Why::Place);
-            } else if let Some(n) = was.filter(|n| (0..=cal.turns).contains(n) && cal.misfit(set, rods, *n, f.est) < 6 * best + 5_000) {
+            } else if let Some(n) =
+                was.filter(|n| (0..=cal.turns).contains(n) && cal.misfit(set, rods, *n, f.est) < 6 * best + 5_000)
+            {
                 (f.turn, self.known) = (n, true);
             }
         } else if cal.place(set, 0, f.est) > (set.stroke_um + set.lead_um) >> 1 {
@@ -434,7 +486,11 @@ impl Slow {
         if matches!(self.state, State::Rest | State::Go) && stop != Why::Fine {
             (self.state, self.why, self.stalled) = (State::Pause, stop, 0);
             self.timer = if stop == Why::Supply { 100 } else { set.pause_ms };
-        } else if matches!(self.state, State::Pause | State::Off) && self.timer == 0 && self.low == 0 && stop == Why::Fine {
+        } else if matches!(self.state, State::Pause | State::Off)
+            && self.timer == 0
+            && self.low == 0
+            && stop == Why::Fine
+        {
             if self.why == Why::Place {
                 let (n, _, sure) = cal.find(set, &i.rods, f.est);
                 (turn, self.known) = (n, sure);
@@ -465,7 +521,18 @@ impl Slow {
 
     /// Where to, how fast and with what current.
     #[allow(clippy::too_many_arguments)]
-    fn drive(&mut self, f: &Fast, set: &Set, i: &Input, ua: i32, w: i32, place: i32, label: i32, turn: &mut i32, o: &mut Order) {
+    fn drive(
+        &mut self,
+        f: &Fast,
+        set: &Set,
+        i: &Input,
+        ua: i32,
+        w: i32,
+        place: i32,
+        label: i32,
+        turn: &mut i32,
+        o: &mut Order,
+    ) {
         let (mut per, mut cap) = (1000, set.i_max_mA);
         let (mut want, go);
         match set.kind {
@@ -545,8 +612,15 @@ impl Slow {
             _ => {
                 let run = !set.run_wire || ua > 400;
                 // 0 to 5 V set the speed, 24 V are full speed
-                let level = if set.run_wire && ua < 8000 { div(i64::from(set.speed) * i64::from(ua), 5000) } else { set.speed };
-                want = if !run { 0 } else if i.flip { -level } else { level };
+                let level =
+                    if set.run_wire && ua < 8000 { div(i64::from(set.speed) * i64::from(ua), 5000) } else { set.speed };
+                want = if !run {
+                    0
+                } else if i.flip {
+                    -level
+                } else {
+                    level
+                };
                 want = want.clamp(-set.speed, set.speed);
                 go = run;
                 if self.state == State::Go && !run {
@@ -585,7 +659,9 @@ impl Slow {
     fn tell(&mut self, set: &Set, place: i32) {
         self.out = match set.kind {
             0 => (place * 4095 / set.stroke_um).clamp(0, 4095),
-            2 | 3 => i32::from(self.why == Why::Fine && self.state != State::Off && self.held) + 2 * i32::from(self.done),
+            2 | 3 => {
+                i32::from(self.why == Why::Fine && self.state != State::Off && self.held) + 2 * i32::from(self.done)
+            }
             _ => 0,
         };
     }

@@ -248,7 +248,15 @@ def tables(B, page):
         put = sum(f(r['minutes']) for r in T['steps'] if r['motor'] == k)
         if base(M):  # the motor below it comes from the same hands
             u = next(r for r in T['work'] if r['motor'] == base(M))
-            mach, print_, hand, put = (a + f(u[c]) for a, c in ((mach, 'machine_min'), (print_, 'printer_min'), (hand, 'hand_min_parts'), (put, 'hand_min_assembly')))
+            mach, print_, hand, put = (
+                a + f(u[c])
+                for a, c in (
+                    (mach, 'machine_min'),
+                    (print_, 'printer_min'),
+                    (hand, 'hand_min_parts'),
+                    (put, 'hand_min_assembly'),
+                )
+            )
         a, b, c = n_of[k]
         T['work'].append(dict(motor=k, for_the_line=a, for_the_cells=b, bought_instead=c, machine_min=g(mach), printer_min=g(print_), hand_min_parts=g(hand), hand_min_assembly=g(put), machine_h=g((a + b) * mach / 60, 1), hand_h=g((a + b) * (hand + put) / 60, 1)))  # fmt: skip
         if hasattr(M, 'said_brake'):
@@ -275,10 +283,18 @@ def cost(B):
                 if p['how'] in ('buy', 'open')
                 else stock_of(p)[3] if p['how'] == 'make' else 0
             )
-            t['other' if base(M) or plain(M) else next((n for n, w in GROUPS.items() if p['key'] in w.split()), 'caps')] += p['n'] * usd
+            t[
+                (
+                    'other'
+                    if base(M) or plain(M)
+                    else next((n for n, w in GROUPS.items() if p['key'] in w.split()), 'caps')
+                )
+            ] += (p['n'] * usd)
         t['other'] += sum(f(r['usd']) / f(r['serves']) for r in glue if mine(k, r))
         if base(M):
-            t.update({n: f(v) for n, v in next(r for r in out if r['motor'] == base(M)).items() if n not in ('motor', 'all')})
+            t.update(
+                {n: f(v) for n, v in next(r for r in out if r['motor'] == base(M)).items() if n not in ('motor', 'all')}
+            )
         out.append(dict(motor=k, **{n: f'{t[n]:.2f}' for n in ('bearings', 'magnets', 'shaft', 'caps', 'electronics', 'brake', 'other')}, all=f'{sum(t.values()):.2f}'))  # fmt: skip
     return out
 
@@ -331,9 +347,7 @@ def order(count, good):
     for r in [*buy.values(), *glue]:
         more = {}
         if r['how'] == 'ask':
-            more['open'] = (
-                'nobody has drawn this part yet: design/Motors/made/open.csv'
-            )
+            more['open'] = 'nobody has drawn this part yet: design/Motors/made/open.csv'
         seen = 'search' if 'search result' in r['note'] else 'page' if r['source'] else ''
         out.append((r['pieces'], f(r['usd']), dict(item=r['item'], unit='pieces', what='for the motors that we make', who=', '.join(r['who']), how=r['how'], maker=r['maker'], part_number=r['part_number'], specification=r['specification'], source=r['source'], seen=seen, file='Motors/made/parts.csv', price_is=r['price_is'], note=r['note'], **more)))  # fmt: skip
     for s, r in bars.items():
@@ -397,7 +411,9 @@ def cut_page(doc, M, cut, n_of):
                 for wires in half:
                     for w in wires:
                         sh.draw_polyline([at(r, z, up) for r, z in w])
-                    sh.finish(width=0.35, color=(0.35, 0.4, 0.5), fill=TINT['own'], closePath=True, even_odd=True, lineJoin=1)
+                    sh.finish(
+                        width=0.35, color=(0.35, 0.4, 0.5), fill=TINT['own'], closePath=True, even_odd=True, lineJoin=1
+                    )
     for i, p in enumerate(M.parts, 1):
         if p['key'] not in cut:
             continue
@@ -613,7 +629,9 @@ def first(p):
 def use(M, p):
     who = p['who'] if p['who'] not in FIRST else f"{p['who']}. Until it runs: {first(p)}"
     s = p.get('stock')
-    return f"For {'exhaust filter' if plain(M) else 'motor'} {M.kind}. Made by: {who}." + (f' Blank: {s[0]}, {g(s[1] + SAW, 1)} long.' if s else '')
+    return f"For {'exhaust filter' if plain(M) else 'motor'} {M.kind}. Made by: {who}." + (
+        f' Blank: {s[0]}, {g(s[1] + SAW, 1)} long.' if s else ''
+    )
 
 
 def turn(p, S):
@@ -651,7 +669,9 @@ def book(M, folder, cut, T, n_of):
     for p in P:
         F = G[p['key']]
         R = sheets.rows(F, p['text'] + ' | ' + p['mat'])
-        if part_ := M[p['key'][len(k) + 1 :]].get('slats'):  # their faces would fill three pages, the text says it in one line
+        if part_ := M[p['key'][len(k) + 1 :]].get(
+            'slats'
+        ):  # their faces would fill three pages, the text says it in one line
             R = [r for r in R if not re.search(part_, r['what'])]
         part = p['key'][len(k) + 1 :]
         page[k, part] = sheets.sheet(doc, p, F, R, turn(M[part], sheets.lathe(F, R, p)))

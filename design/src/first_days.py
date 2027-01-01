@@ -214,7 +214,8 @@ def fit_minutes(P):
 def motor_play(groups, there):
     """The motors of each group, made one group after the other by the motor cell: [(working days until the group is ready, comings of a person a day, minutes of one coming)].
     groups: ((kind, pieces), ...) for each group. Motors/src/people.py plays them by the rule of the control program, with the glue of the first rotors.
-    The cell runs only while somebody is there, so many hours a day. In the shift in which people work inside the same guard it stands."""
+    The cell runs only while somebody is there, so many hours a day. In the shift in which people work inside the same guard it stands.
+    """
     if str(H / 'Motors/src') not in sys.path:
         sys.path.append(str(H / 'Motors/src'))
     import people
@@ -395,7 +396,9 @@ def before(P, B, T, G, R, info, held=()):
     for r in table('Motors/inputs/replaces.csv'):
         if r['kind'][:-5].capitalize() in of_cell and r['kind'].endswith(' cell') and r['kind'] != 'motor cell':
             of_cell[r['kind'][:-5].capitalize()][r['made']] += int(f(r['pieces']))
-    fans = C.Counter()  # two cabinets that the motor cell needs take fans that only this cell makes: their motors come before all others
+    fans = (
+        C.Counter()
+    )  # two cabinets that the motor cell needs take fans that only this cell makes: their motors come before all others
     for r in table('Motors/inputs/replaces.csv'):
         fans[r['made']] += int(f(r['pieces'])) if r['kind'] == 'cells cabinet' else 0
     fans = +fans
@@ -404,7 +407,9 @@ def before(P, B, T, G, R, info, held=()):
     played = dict(zip(groups, motor_play(tuple(tuple(sorted(n.items())) for n in groups.values()), h['motor_h'])))
     ends = {c: played[c][0] for c in groups}
 
-    crew = math.ceil(h['motor_h'] / h['hours_a_day'])  # so many of the assemblers leave the day shift when the motor cell starts
+    crew = math.ceil(
+        h['motor_h'] / h['hours_a_day']
+    )  # so many of the assemblers leave the day shift when the motor cell starts
 
     def late(c):
         """(what the people at the motor cell do, their hours, working days) for the motors of one cell or of the line."""
@@ -413,7 +418,9 @@ def before(P, B, T, G, R, info, held=()):
         _, comes, minutes = played[c]
         shift, bench = math.ceil(days) * h['motor_h'], motor_hours(groups[c])[0]
         cell_ = math.ceil(days) * comes * minutes / 60
-        when = 'late shift' if h['motor_h'] <= h['hours_a_day'] else 'late shift and the night shift, one person in each'
+        when = (
+            'late shift' if h['motor_h'] <= h['hours_a_day'] else 'late shift and the night shift, one person in each'
+        )
         what = f'. The {when}: the motor cell runs only while this person is there, and it stands while others work inside the guard. It asks about {say(round(comes))} times a day for about {say(round(minutes))} minutes and says before when. Of the {say(shift)} hours, {say(round(cell_))} are for the cell and {say(round(bench))} for the parts of the motors on the bench'
         return what, shift, days
 

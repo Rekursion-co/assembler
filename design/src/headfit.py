@@ -2,7 +2,8 @@
 
 ownmotorcheck.py asks it. Sizes come from the text of the PDF and from the shop list, the motor from Motors/made/front.csv. Only the throw of the pump and the
 numbers of the worm come from ownheads.py, because duty.csv is counted with them: there the sheet has to say the same.
-Not seen here: whether a diaphragm lasts, whether the air of a fan is what ownduty.py says, and anything that only a first piece can show."""
+Not seen here: whether a diaphragm lasts, whether the air of a fan is what ownduty.py says, and anything that only a first piece can show.
+"""
 
 import collections as C, csv, itertools, math, pathlib, re
 
@@ -13,17 +14,39 @@ f = lambda v: float(v or 0)
 BASE = {k: b for k, (_, b) in ownheads.HEADS.items() if b}  # the finished motor below each head
 SAME = {'A15G': 'M15', 'M20A': 'M20'}  # these are motors with another body or shaft
 PLAIN = ('V120',)  # the exhaust filter: it has no motor at all
-CABINETS = {'fan': ('power', 'D1', 'D2'), 'cells cabinet': ('cells cabinet', 'Motors: Cell cabinet'), 'mill cell': ('Mill: Cabinet',), 'lathe cell': ('Lathe: Cabinet',), 'gauge cell': ('Gauge: Control box',)}  # kinds of replaces.csv, and the rows of cabinet_air.csv behind them
+CABINETS = {
+    'fan': ('power', 'D1', 'D2'),
+    'cells cabinet': ('cells cabinet', 'Motors: Cell cabinet'),
+    'mill cell': ('Mill: Cabinet',),
+    'lathe cell': ('Lathe: Cabinet',),
+    'gauge cell': ('Gauge: Control box',),
+}  # kinds of replaces.csv, and the rows of cabinet_air.csv behind them
 # what lies between the heads of the screws and the face of the motor, first the part under the heads
 SEAT = {'M36P': ('clamp_ring', 'case'), 'M36A': ('clamp_ring', 'case'), 'M36C': ('frame',), 'M36D': ('frame',), 'M36B': ('frame',), 'M36H': ('stand',), 'M20G': ('case',), 'M20F': ('cheek',)}  # fmt: skip
-ONSHAFT = {'M36P': 'eccentric', 'M36A': 'eccentric', 'M36F': 'wheel', 'M36C': 'wheel', 'M36D': 'wheel', 'M36B': 'wheel', 'M36H': 'sleeve', 'M20F': 'roller'}
+ONSHAFT = {
+    'M36P': 'eccentric',
+    'M36A': 'eccentric',
+    'M36F': 'wheel',
+    'M36C': 'wheel',
+    'M36D': 'wheel',
+    'M36B': 'wheel',
+    'M36H': 'sleeve',
+    'M20F': 'roller',
+}
 WORD = dict(motor='motor', clamp_ring='ring', case='case', inserts='insert', motor_screws='screws', eccentric='eccentric', set_screws='set screw', rod_bearing='bearing', rod='rod', lower_disc='lower disc', upper_disc='upper disc', diaphragm='diaphragm', valve_plate='valve plate', valve_sheet='valve sheet', cover='cover', head_washers='washer', head_screws='long screws', nuts='nut', lid='lid', seals='seal', hose_fitting='fitting', silencer='fitting|silencer', foot='foot', foot_screws='foot', claw='small plate', claw_screw='screw', feet='washer', clips='clip', soft_hose='soft hose', worm='worm', worm_bearing='bearing', wheel='wheel', out_shaft='shaft', bushes='bush', lid_screws='lid', cheek='cheek', block_screws='block', roller='roller', tyre='rubber|roller', frame='frame|housing', grille='grille', mat='mat', door_screws='screw', door_nuts='nut|screw', wheel_nut='nut', wheel_screw='set screw', stand='stand', sleeve='sleeve', sleeve_screws='set screw', hot_shaft='shaft', plate='plate', wheel_nuts='nut', roof_screws='roof|screws', outlet='outlet', foam='foam', box_screws='eight screws', box_nuts='nut into each slot', tray='frame of the drive board', arm='arm', leads='cable', resistor='resistor of 10 ohm')  # fmt: skip
 
 
 def read():
     rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8')))
     heat = {r['cabinet']: r for p in ('Cabinets', 'Cells') for r in rd(f'Electrical/{p}/heat.csv')}
-    bodies = {c: [(r['name'], [f(r[k]) for k in ('x0', 'x1', 'y0', 'y1', 'z0', 'z1')]) for r in rd(f'{c}/data/shapes.csv') if r['what'] == 'add'] for c in ('Motors', 'Mill', 'Lathe')}
+    bodies = {
+        c: [
+            (r['name'], [f(r[k]) for k in ('x0', 'x1', 'y0', 'y1', 'z0', 'z1')])
+            for r in rd(f'{c}/data/shapes.csv')
+            if r['what'] == 'add'
+        ]
+        for c in ('Motors', 'Mill', 'Lathe')
+    }
     for c in bodies:  # a round bar stands in the table with its axis: as thick as it is
         R = [r for r in rd(f'{c}/data/shapes.csv') if r['what'] == 'add']
         for (_, b), r in zip(bodies[c], R):
@@ -33,7 +56,17 @@ def read():
     shapes = {c: rd(f'{c}/data/shapes.csv') for c in ('Mill', 'Lathe')}
     layout = {c: rd(f'{c}/electrical/layout.csv') for c in ('Motors', 'Lathe')}
     boards = next(f(r['value']) for r in rd('../electronics/M36/savings.csv') if r['name'] == 'boards.all')
-    return dict(settings=rd('../electronics/drive/settings.csv'), boards=boards, bodies=bodies, shapes=shapes, layout=layout, duty=rd('Motors/made/duty.csv'), air=rd('Motors/inputs/cabinet_air.csv'), heat=heat, roofs={k: [o[1] for s, o in ownheads.maker(k)(k)['grille']['ops'] if o[0] == 'polyx'] for k in ownheads.GRILLE})
+    return dict(
+        settings=rd('../electronics/drive/settings.csv'),
+        boards=boards,
+        bodies=bodies,
+        shapes=shapes,
+        layout=layout,
+        duty=rd('Motors/made/duty.csv'),
+        air=rd('Motors/inputs/cabinet_air.csv'),
+        heat=heat,
+        roofs={k: [o[1] for s, o in ownheads.maker(k)(k)['grille']['ops'] if o[0] == 'polyx'] for k in ownheads.GRILLE},
+    )
 
 
 def rows(s, what, along=None):
@@ -100,7 +133,11 @@ def screws(k, L, S, say):
     if any(a - b < 6 for a, b in zip(sorted((w, h)), sorted(q['sheet']))):
         say(k, 'the grille does not cover its opening by 3 mm all round')
     M = [f(v) for v in re.findall(r'[\d.]+', L['mat']['name'])]
-    if abs(M[0] - q['mat'][0]) > 0.01 or abs(M[1] - q['mat'][1]) > 0.01 or f'{M[0]:g} x {M[1]:g}' not in S['grille']['text']:
+    if (
+        abs(M[0] - q['mat'][0]) > 0.01
+        or abs(M[1] - q['mat'][1]) > 0.01
+        or f'{M[0]:g} x {M[1]:g}' not in S['grille']['text']
+    ):
         say(k, 'the mat has another size than its seat in the grille')
 
 
@@ -118,7 +155,10 @@ def air(X, P, say):
         if t > f(h['limit_C']):
             say('heat.csv', f'{c} gets {t:g} °C warm')
         if f'{said} °C' not in A[c]['why'] or not A[c]['why'].startswith(f"{h['loss_W']} W"):
-            say('cabinet_air.csv', f"{c}: the reason has another temperature than heat.csv, {h['loss_W']} W and {said} °C")
+            say(
+                'cabinet_air.csv',
+                f"{c}: the reason has another temperature than heat.csv, {h['loss_W']} W and {said} °C",
+            )
         out = int(f(A[c]['filters'])) + n * (A[c]['fan'] == 'M36D')
         if out < n:
             say('cabinet_air.csv', f'{c}: the air of {n} fans has {out} ways out')
@@ -145,7 +185,10 @@ def air(X, P, say):
             say(k, f'a straight wire of {w:.1f} mm gets through the grille')
 
 
-ROOM = {'Motors: Cell cabinet': 190.0, 'Lathe: Cabinet': 101.0}  # mm between the plate and the door or lid, as src/cellcabinet.py counts
+ROOM = {
+    'Motors: Cell cabinet': 190.0,
+    'Lathe: Cabinet': 101.0,
+}  # mm between the plate and the door or lid, as src/cellcabinet.py counts
 
 
 def openings(X, A, say):
@@ -154,21 +197,38 @@ def openings(X, A, say):
 
     def cut(cell, part, axis, mid, size, holes, d, slots=()):
         """One opening and its four holes in the shapes of a part. mid: the two other directions. slots: from where to where, if bars of the sheet stay across it."""
-        Q = [[f(r[k]) for k in ('x0', 'x1', 'y0', 'y1', 'z0', 'z1', 'r')] for r in X['shapes'][cell] if r['name'] == part and r['what'] == 'cut']
+        Q = [
+            [f(r[k]) for k in ('x0', 'x1', 'y0', 'y1', 'z0', 'z1', 'r')]
+            for r in X['shapes'][cell]
+            if r['name'] == part and r['what'] == 'cut'
+        ]
         i, j = [v for v in range(3) if v != axis]
         box = lambda q: (q[2 * i], q[2 * i + 1], q[2 * j], q[2 * j + 1])
         for low, high in slots or [(-size[1] / 2, size[1] / 2)]:
             want = (mid[0] - size[0] / 2, mid[0] + size[0] / 2, mid[1] + low, mid[1] + high)
             if not any(not q[6] and max(abs(a - b) for a, b in zip(box(q), want)) < 0.05 for q in Q):
-                say(f'{cell} cell', f'{part} has no opening of {size[0]:g} x {high - low:.4g} at {mid[0]:g}, {mid[1] + (low + high) / 2:.5g}')
+                say(
+                    f'{cell} cell',
+                    f'{part} has no opening of {size[0]:g} x {high - low:.4g} at {mid[0]:g}, {mid[1] + (low + high) / 2:.5g}',
+                )
         for u in (-holes[0], holes[0]):
             for w in (-holes[1], holes[1]):
-                if not any(abs(q[6] - d / 2) < 0.01 and math.dist((q[2 * i], q[2 * j]), (mid[0] + u, mid[1] + w)) < 0.05 for q in Q):
-                    say(f'{cell} cell', f'{part} has no hole of {d:g} at {mid[0] + u:g}, {mid[1] + w:g} for our own fan or filter')
+                if not any(
+                    abs(q[6] - d / 2) < 0.01 and math.dist((q[2 * i], q[2 * j]), (mid[0] + u, mid[1] + w)) < 0.05
+                    for q in Q
+                ):
+                    say(
+                        f'{cell} cell',
+                        f'{part} has no hole of {d:g} at {mid[0] + u:g}, {mid[1] + w:g} for our own fan or filter',
+                    )
 
     def free(name, cell, lo, hi, own):
         for n, b in X['bodies'][cell]:
-            if n not in own and not n.startswith(('Cabinet fan', 'Cabinet outlet')) and all(b[2 * i] < hi[i] - 0.01 and b[2 * i + 1] > lo[i] + 0.01 for i in range(3)):
+            if (
+                n not in own
+                and not n.startswith(('Cabinet fan', 'Cabinet outlet'))
+                and all(b[2 * i] < hi[i] - 0.01 and b[2 * i + 1] > lo[i] + 0.01 for i in range(3))
+            ):
                 say(f'{cell} cell', f'{n} stands where the {name} of the cabinet goes')
 
     def drawn(cell, name, lo, hi, axis):
@@ -180,7 +240,11 @@ def openings(X, A, say):
 
     for name, r in A.items():
         cell = name.split(':')[0]
-        P = [(r[k] or r['fan'], f(r[f'{k}_x']), f(r[f'{k}_y'])) for k in ('fan', 'filter') if r[f'{k}_x'] and ' ' not in r[f'{k}_x']]
+        P = [
+            (r[k] or r['fan'], f(r[f'{k}_x']), f(r[f'{k}_y']))
+            for k in ('fan', 'filter')
+            if r[f'{k}_x'] and ' ' not in r[f'{k}_x']
+        ]
         body = [b for n, b in X['bodies'].get(cell, ()) if n in ('Cabinet', 'Cell cabinet', 'Cabinet lid')]
         if not P or not body:
             continue
@@ -195,7 +259,9 @@ def openings(X, A, say):
                 cut(cell, 'Cabinet lid', 0, mid, q['sheet'], q['holes'], 4.5)
                 free(what, cell, (lo[0] - t, mid[0] - u, z - w), (lo[0], mid[0] + u, z + w), ())
                 drawn(cell, f'{part} grille', (lo[0] - t, mid[0] - u, z - w), (lo[0], mid[0] + u, z + w), 0)
-            elif cell == 'Motors':  # bought, its door looks to +y: nothing to compare, the text for the workshop comes from the same table
+            elif (
+                cell == 'Motors'
+            ):  # bought, its door looks to +y: nothing to compare, the text for the workshop comes from the same table
                 mid = hi[0] - x, z
                 free(what, cell, (mid[0] - u, hi[1], z - w), (mid[0] + u, hi[1] + t, z + w), ())
                 drawn(cell, f'{part} grille', (mid[0] - u, hi[1], z - w), (mid[0] + u, hi[1] + t, z + w), 1)
@@ -203,21 +269,43 @@ def openings(X, A, say):
                 mid = hi[0] - x, z
                 cut(cell, 'Cabinet', 1, mid, c['outlet' if n else 'fan'], c['screws'], 4.5)
                 cut(cell, 'Cabinet door', 1, mid, q['sheet'], q['holes'], 6.0, ownheads.slots(k))
-                if max(b - a for a, b in ownheads.slots(k)) > 20:  # ISO 13857, table 4: over 20 mm an arm goes 850 mm deep, up to 20 a hand 120
-                    say('Mill cell', 'the bars in its door leave more than 20 mm: an arm gets through when the printed grille breaks')
-                free('box of the ' + ('outlet' if n else 'fan'), cell, (mid[0] - c['wide'], hi[1], z - c['high']), (mid[0] + c['wide'], hi[1] + c['long'], z + c['high']), ('Housing back left',))
+                if (
+                    max(b - a for a, b in ownheads.slots(k)) > 20
+                ):  # ISO 13857, table 4: over 20 mm an arm goes 850 mm deep, up to 20 a hand 120
+                    say(
+                        'Mill cell',
+                        'the bars in its door leave more than 20 mm: an arm gets through when the printed grille breaks',
+                    )
+                free(
+                    'box of the ' + ('outlet' if n else 'fan'),
+                    cell,
+                    (mid[0] - c['wide'], hi[1], z - c['high']),
+                    (mid[0] + c['wide'], hi[1] + c['long'], z + c['high']),
+                    ('Housing back left',),
+                )
                 door = max(b[3] for m, b in X['bodies'][cell] if m == 'Cabinet door')
                 gap = door - q['thick'] - hi[1] - c['long']
                 if abs(gap - c['soft']) > 0.05:
-                    say('Mill cell', f'{gap:.1f} mm are left between box and door, the foam of 3 mm wants {c["soft"]:g}')
+                    say(
+                        'Mill cell', f'{gap:.1f} mm are left between box and door, the foam of 3 mm wants {c["soft"]:g}'
+                    )
                 free(what, cell, (mid[0] - u, door, z - w), (mid[0] + u, door + t, z + w), ())
                 drawn(cell, f'{part} grille', (mid[0] - u, door, z - w), (mid[0] + u, door + t, z + w), 1)
                 drawn(cell, part, (mid[0] - c['wide'], 0, z - c['high']), (mid[0] + c['wide'], 0, z + c['high']), 1)
-        if name in ROOM:  # what stands on the plate behind fan and filter. Places in layout.csv count from the plate, 15 mm inside of the door
+        if (
+            name in ROOM
+        ):  # what stands on the plate behind fan and filter. Places in layout.csv count from the plate, 15 mm inside of the door
             for (k, x, y), deep, half in zip(P, (57.5, 13.0), (74.0, 70.0)):
                 for d in X['layout'][cell]:
                     a, b = f(d['x']) + 15, f(d['y']) + 15
-                    if d['cabinet'] == name and a < x + half and a + f(d['width']) > x - half and b < y + half and b + f(d['height']) > y - half and f(d['depth']) + deep + 10 > ROOM[name]:
+                    if (
+                        d['cabinet'] == name
+                        and a < x + half
+                        and a + f(d['width']) > x - half
+                        and b < y + half
+                        and b + f(d['height']) > y - half
+                        and f(d['depth']) + deep + 10 > ROOM[name]
+                    ):
                         say(f'{cell} cell', f"{d['device']} stands less than 10 mm behind the {k} in the door")
 
 
@@ -298,7 +386,10 @@ def pump(k, L, S, say):
     size, long = longest(L['head_screws'])
     between = f(re.search(r'([\d.]+) thick', L['head_washers']['specification'])[1]) + sum(S[n]['size'][0] for n in ('cover', 'valve_sheet', 'valve_plate', 'diaphragm'))  # fmt: skip
     case = S['case']
-    R = sorted((r for r in rows(case, rf'^Ø[\d.]+ for M{size:g}\b', 'x') if r['b'] > 0.99 * case['size'][0]), key=lambda r: r['a'])
+    R = sorted(
+        (r for r in rows(case, rf'^Ø[\d.]+ for M{size:g}\b', 'x') if r['b'] > 0.99 * case['size'][0]),
+        key=lambda r: r['a'],
+    )
     low = [r for r in rows(case, rf'^Ø[\d.]+ for M{size:g}\b', 'x') if r['b'] < R[0]['a']]
     roof, end = R[0]['b'] - R[0]['a'], R[0]['b'] - min(r['a'] for r in low)
     nut = f(re.search(r'([\d.]+) high', L['nuts']['specification'])[1])
@@ -307,7 +398,10 @@ def pump(k, L, S, say):
         say(k, f'the long screws end {roof + nut - reach:.1f} before the end of their nuts')
     if reach > end - 0.2:
         say(k, 'the long screws touch the bottom of their holes')
-    sets = [apart(rows(S[n], rf'^Ø[\d.]+ for M{size:g}\b', 'x')) for n in ('case', 'diaphragm', 'valve_plate', 'valve_sheet', 'cover')]
+    sets = [
+        apart(rows(S[n], rf'^Ø[\d.]+ for M{size:g}\b', 'x'))
+        for n in ('case', 'diaphragm', 'valve_plate', 'valve_sheet', 'cover')
+    ]
     if any(a[0] != 4 or any(abs(u - v) > 0.1 for u, v in zip(sorted(a[1]), sorted(sets[0][1]))) for a in sets):
         say(k, 'the four holes of case, diaphragm, plate, sheet and cover do not lie over each other')
     # the rubber between the discs
@@ -387,7 +481,10 @@ def drive(X, say):
     for k, q in (ownheads.FAN | ownheads.PUMP).items():
         want = {q['rpm']} | ({q['water']} if 'water' in q else set())
         if k in X['count'] and S.get(k, set()) != want:
-            say('settings.csv', f'{k} is calculated with {sorted(want)} rpm, the program of its board gives {sorted(S.get(k, ()))}')
+            say(
+                'settings.csv',
+                f'{k} is calculated with {sorted(want)} rpm, the program of its board gives {sorted(S.get(k, ()))}',
+            )
     codes = [int(r['bridges']) for r in X['settings'] if r['motor'] == 'M36']
     if len(set(codes)) != len(codes):
         say('settings.csv', 'two uses of the board M36 have the same solder bridges')
@@ -427,7 +524,10 @@ def duty(X, P, say):
         if ok != (r['met'] == 'yes'):
             say('duty.csv', f"{r['kind']}: {r['what']}: the word {r['met']} does not agree with the numbers")
         if not ok and r['kind'] not in still:
-            say('duty.csv', f"{r['kind']}: {r['what']}: {r['gives']} of {r['need']} {r['unit']}, and the first line makes it all the same")
+            say(
+                'duty.csv',
+                f"{r['kind']}: {r['what']}: {r['gives']} of {r['need']} {r['unit']}, and the first line makes it all the same",
+            )
         if not r['source'] or not r['need_is']:
             say('duty.csv', f"{r['kind']}: {r['what']}: nobody says where the need comes from")
     for k in [*BASE, *SAME, *PLAIN]:
@@ -440,10 +540,24 @@ def duty(X, P, say):
 def plants(plant, X, tools):
     """Faults for ownmotorcheck.py --test."""
     put, word, move, size = tools
-    plant('screws of the pump that run into the winding', put('M36P', 'motor_screws', part_number='DIN 965 M3x12'), 'into the motor')
-    plant('screws of the pump that hold in two turns', put('M36A', 'motor_screws', part_number='DIN 965 M3x8'), 'of thread only')
-    plant('holes of a clamp ring on a circle of 25', move('M36P', 'clamp_ring', r'Ø3.4 for M3', x=0.5), 'over the threads')
-    plant('three holes in the cheek of the labels, one 0.5 away', move('M20F', 'cheek', r'Ø2.4 for M2', y=0.5), 'over the threads')
+    plant(
+        'screws of the pump that run into the winding',
+        put('M36P', 'motor_screws', part_number='DIN 965 M3x12'),
+        'into the motor',
+    )
+    plant(
+        'screws of the pump that hold in two turns',
+        put('M36A', 'motor_screws', part_number='DIN 965 M3x8'),
+        'of thread only',
+    )
+    plant(
+        'holes of a clamp ring on a circle of 25', move('M36P', 'clamp_ring', r'Ø3.4 for M3', x=0.5), 'over the threads'
+    )
+    plant(
+        'three holes in the cheek of the labels, one 0.5 away',
+        move('M20F', 'cheek', r'Ø2.4 for M2', y=0.5),
+        'over the threads',
+    )
     plant('an eccentric for a shaft of 6', word('M36P', 'eccentric', r'^Ø5 H7', 'Ø6 H7'), 'shaft of the motor')
     plant('a roller without a fit', word('M20F', 'roller', r'^Ø5 H7.*', 'Ø5'), 'shaft of the motor')
     plant('a fan wheel that sits on 5 mm', move('M36F', 'wheel', r'^Ø5 H7', a=8.0), 'too little of the shaft')
@@ -451,45 +565,141 @@ def plants(plant, X, tools):
     plant('a seat of the rod without its fit', word('M36A', 'rod', r'^Ø21 N7.*', 'Ø21'), 'seat with a fit')
     plant('long screws of 25', put('M36P', 'head_screws', part_number='DIN 912 M3x25'), 'their nuts')
     plant('long screws of 35', put('M36A', 'head_screws', part_number='DIN 912 M3x35'), 'touch the bottom')
-    plant('a hole of the valve plate 0.6 beside the others', move('M36A', 'valve_plate', r'Ø3.4 for M3', y=0.6), 'over each other')
+    plant(
+        'a hole of the valve plate 0.6 beside the others',
+        move('M36A', 'valve_plate', r'Ø3.4 for M3', y=0.6),
+        'over each other',
+    )
     plant('a cover with one port', word('M36P', 'cover', r'^Ø8\.8', 'Ø6'), 'two ports')
     plant('a lid as large as its hole', size('M36P', 'lid', 0, 0.3), 'lid does not')
     plant('a case that keeps the water', word('M36A', 'case', r'^Ø5$', 'Ø3'), 'water out')
     plant('worm and wheel 0.2 too far apart', move('M20G', 'case', r'^Ø10 H7', y=0.2), 'apart')
     plant('a bush of the lid 0.3 out of line', move('M20G', 'lid', r'^Ø10 H7', y=0.3), 'into line')
-    plant('a worm that does not go into the hollow shaft', word('M20G', 'worm', r'^outside Ø2\.58', 'outside Ø2.8'), 'hollow shaft')
+    plant(
+        'a worm that does not go into the hollow shaft',
+        word('M20G', 'worm', r'^outside Ø2\.58', 'outside Ø2.8'),
+        'hollow shaft',
+    )
     plant('a fan wheel that touches its ring', size('M36C', 'wheel', 1, 2.6), 'of air')
     plant('a grille with a hole beside its screw', move('M36C', 'grille', r'^Ø4\.5', x=1.0), 'through the door')
-    plant('an exhaust filter with a hole beside its screw', move('V120', 'grille', r'^Ø4\.5', x=1.0), 'where the door has them')
+    plant(
+        'an exhaust filter with a hole beside its screw',
+        move('V120', 'grille', r'^Ø4\.5', x=1.0),
+        'where the door has them',
+    )
     plant('a grille 2 mm too narrow for its opening', size('M36D', 'grille', 0, -18.0), 'does not cover')
     plant('a mat of 110 for the seat of 116', put('V120', 'mat', name='Filter mat 110 x 116'), 'another size')
     plant('a box of the outlet 2 mm shorter', size('M36D', 'outlet', 2, -2.0), 'does not touch the door')
     plant('an outlet with other holes', move('M36D', 'outlet', r'^Ø4\.5', x=1.0), 'different holes')
     plant('every second slat is missing', lambda Y: Y['roofs'].update(V120=Y['roofs']['V120'][::2]), 'gets through')
-    plant('flat slats 8 mm apart, as they were', lambda Y: Y['roofs'].update(M36C=[[(y, 0), (y + 2, 0), (y + 2, 6), (y, 6)] for y in range(-55, 56, 10)]), 'gets through')
-    plant('three fans in a cabinet of the table, two in heat.csv', lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'D1').update(fans='3'), 'in heat.csv')
-    plant('a cabinet with a way in and no way out', lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'cells cabinet').update(filters='0'), 'ways out')
-    plant('the fan of the lathe cell is not on the list of motors', lambda Y: Y.update(replaces=[r for r in Y['replaces'] if (r['kind'], r['made']) != ('lathe cell', 'M36C')]), 'fans for cabinets')
-    plant('one fan fewer to make than the cabinets take', lambda Y: Y['count'].update(M36C=Y['count'].get('M36C', 0) - 1), 'the cabinets take')
-    plant('the board of the cabinet fan turns it with 5,000 rpm, as it was', lambda Y: next(r for r in Y['settings'] if 'M36C' in r['note']).update(speed='83333'), 'the program of its board gives')
-    plant('two fans with the same solder bridges', lambda Y: next(r for r in Y['settings'] if 'M36D' in r['note']).update(bridges='6'), 'the same solder bridges')
+    plant(
+        'flat slats 8 mm apart, as they were',
+        lambda Y: Y['roofs'].update(M36C=[[(y, 0), (y + 2, 0), (y + 2, 6), (y, 6)] for y in range(-55, 56, 10)]),
+        'gets through',
+    )
+    plant(
+        'three fans in a cabinet of the table, two in heat.csv',
+        lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'D1').update(fans='3'),
+        'in heat.csv',
+    )
+    plant(
+        'a cabinet with a way in and no way out',
+        lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'cells cabinet').update(filters='0'),
+        'ways out',
+    )
+    plant(
+        'the fan of the lathe cell is not on the list of motors',
+        lambda Y: Y.update(replaces=[r for r in Y['replaces'] if (r['kind'], r['made']) != ('lathe cell', 'M36C')]),
+        'fans for cabinets',
+    )
+    plant(
+        'one fan fewer to make than the cabinets take',
+        lambda Y: Y['count'].update(M36C=Y['count'].get('M36C', 0) - 1),
+        'the cabinets take',
+    )
+    plant(
+        'the board of the cabinet fan turns it with 5,000 rpm, as it was',
+        lambda Y: next(r for r in Y['settings'] if 'M36C' in r['note']).update(speed='83333'),
+        'the program of its board gives',
+    )
+    plant(
+        'two fans with the same solder bridges',
+        lambda Y: next(r for r in Y['settings'] if 'M36D' in r['note']).update(bridges='6'),
+        'the same solder bridges',
+    )
     plant('three panels of drive boards, as it was', lambda Y: Y.update(boards=30), 'take a board each')
     plant('a cabinet without its fan', lambda Y: Y['heat']['Mill: Cabinet'].update(fans='0', inside_C='85.5'), 'warm')
-    plant('an old temperature in the reason', lambda Y: Y['heat']['D2'].update(inside_C_with_fans='43.1'), 'another temperature')
-    shape = lambda Y, cell, part, i: [r for r in Y['shapes'][cell] if r['name'] == part and r['what'] == 'cut' and (f(r['r']) == 0) == (i < 2)]
-    plant('an opening in the lid of the lathe cell 5 mm too low', lambda Y: shape(Y, 'Lathe', 'Cabinet lid', 0)[0].update(z0='1460', z1='1584'), 'has no opening')
-    plant('the holes of the outlet are missing in the end of the cabinet of the mill cell', lambda Y: Y['shapes'].update(Mill=[r for r in Y['shapes']['Mill'] if not (r['name'] == 'Cabinet' and f(r['z0']) > 500 and f(r['r']))]), 'has no hole')
-    plant('holes of 4.5 in the door, where rivet nuts go', lambda Y: [r.update(r='2.25') for r in Y['shapes']['Mill'] if r['name'] == 'Cabinet door' and r['r'] == '3'], 'has no hole')
-    plant('a chip rack before the fan of the mill cell', lambda Y: Y['bodies']['Mill'].append(('Chip rack', [4850, 4950, 2960, 3000, 100, 200])), 'stands where')
-    plant('a door of the mill cell without one of its bars', lambda Y: (lambda q: Y['shapes']['Mill'].remove(q[1]) or q[0].update(z1=q[1]['z1']))(shape(Y, 'Mill', 'Cabinet door', 0)[:2]), 'has no opening')
-    plant('no grille before the outlet of the mill cell', lambda Y: Y['bodies'].update(Mill=[b for b in Y['bodies']['Mill'] if b[0] != 'Cabinet outlet grille']), 'is not drawn')
-    plant('the box of the fan of the mill cell stands 5 mm too high', lambda Y: Y['bodies'].update(Mill=[(n, [*b[:4], b[4] + 5, b[5] + 5] if n == 'Cabinet fan' else b) for n, b in Y['bodies']['Mill']]), 'is not drawn')
-    plant('a door 3 mm further away', lambda Y: [b.__setitem__(slice(2, 4), [2956.0, 2958.0]) for n, b in Y['bodies']['Mill'] if n == 'Cabinet door'], 'the foam')
-    plant('a fan before the drives of the motor cell', lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'Motors: Cell cabinet').update(fan_x='180', fan_y='285'), 'stands less than')
+    plant(
+        'an old temperature in the reason',
+        lambda Y: Y['heat']['D2'].update(inside_C_with_fans='43.1'),
+        'another temperature',
+    )
+    shape = lambda Y, cell, part, i: [
+        r for r in Y['shapes'][cell] if r['name'] == part and r['what'] == 'cut' and (f(r['r']) == 0) == (i < 2)
+    ]
+    plant(
+        'an opening in the lid of the lathe cell 5 mm too low',
+        lambda Y: shape(Y, 'Lathe', 'Cabinet lid', 0)[0].update(z0='1460', z1='1584'),
+        'has no opening',
+    )
+    plant(
+        'the holes of the outlet are missing in the end of the cabinet of the mill cell',
+        lambda Y: Y['shapes'].update(
+            Mill=[r for r in Y['shapes']['Mill'] if not (r['name'] == 'Cabinet' and f(r['z0']) > 500 and f(r['r']))]
+        ),
+        'has no hole',
+    )
+    plant(
+        'holes of 4.5 in the door, where rivet nuts go',
+        lambda Y: [r.update(r='2.25') for r in Y['shapes']['Mill'] if r['name'] == 'Cabinet door' and r['r'] == '3'],
+        'has no hole',
+    )
+    plant(
+        'a chip rack before the fan of the mill cell',
+        lambda Y: Y['bodies']['Mill'].append(('Chip rack', [4850, 4950, 2960, 3000, 100, 200])),
+        'stands where',
+    )
+    plant(
+        'a door of the mill cell without one of its bars',
+        lambda Y: (lambda q: Y['shapes']['Mill'].remove(q[1]) or q[0].update(z1=q[1]['z1']))(
+            shape(Y, 'Mill', 'Cabinet door', 0)[:2]
+        ),
+        'has no opening',
+    )
+    plant(
+        'no grille before the outlet of the mill cell',
+        lambda Y: Y['bodies'].update(Mill=[b for b in Y['bodies']['Mill'] if b[0] != 'Cabinet outlet grille']),
+        'is not drawn',
+    )
+    plant(
+        'the box of the fan of the mill cell stands 5 mm too high',
+        lambda Y: Y['bodies'].update(
+            Mill=[(n, [*b[:4], b[4] + 5, b[5] + 5] if n == 'Cabinet fan' else b) for n, b in Y['bodies']['Mill']]
+        ),
+        'is not drawn',
+    )
+    plant(
+        'a door 3 mm further away',
+        lambda Y: [b.__setitem__(slice(2, 4), [2956.0, 2958.0]) for n, b in Y['bodies']['Mill'] if n == 'Cabinet door'],
+        'the foam',
+    )
+    plant(
+        'a fan before the drives of the motor cell',
+        lambda Y: next(r for r in Y['air'] if r['cabinet'] == 'Motors: Cell cabinet').update(fan_x='180', fan_y='285'),
+        'stands less than',
+    )
     plant('a plate for another roof', move('M36H', 'plate', r'^Ø4\.5', y=2.0), 'through the roof')
     plant('a finger thread 1 mm beside', move('A15G', 'jaw_b', r'^M3-6H', z=1.0), 'fingers')
-    plant('a finger thread that is called a reamed hole', word('A15G', 'jaw_a', r'^M3-6H.*', 'Ø2.5 H7 (+0.010/0)'), 'fingers')
-    plant('a thread in place of the reamed bore for the pin', word('A15G', 'jaw_b', r'^Ø2\.5 H7.*', 'M3-6H, thread 5.25 long, drill 2.5'), 'reamed bore')
+    plant(
+        'a finger thread that is called a reamed hole',
+        word('A15G', 'jaw_a', r'^M3-6H.*', 'Ø2.5 H7 (+0.010/0)'),
+        'fingers',
+    )
+    plant(
+        'a thread in place of the reamed bore for the pin',
+        word('A15G', 'jaw_b', r'^Ø2\.5 H7.*', 'M3-6H, thread 5.25 long, drill 2.5'),
+        'reamed bore',
+    )
     plant('a set screw through a fin', move('M36H', 'sleeve', r'^M3-6H', b=9.0), 'fin')
     plant('a gripper wider than its place', size('A15G', 'body', 1, 2.0), 'body')
     plant('nobody puts the diaphragm in', lambda Y: [r.update(work=r['work'].replace('diaphragm', 'part')) for r in Y['steps'] if r['motor'] == 'M36P'], 'diaphragm')  # fmt: skip

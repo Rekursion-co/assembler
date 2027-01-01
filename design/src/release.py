@@ -157,7 +157,9 @@ def wcsv(p, rows, head=None):
 def spacers(m, r):
     """The spacers that are really needed: a joint that turned out to slide has none, and where a bracket of Stages/ stands in the gap, the bracket carries."""
     P, J, out = r['parts'], {j['key']: j for j in r['joints']}, []
-    B = [q for no, s in SHAPES.items() if BRACKET[no] == m for q in s['add']]  # all machines are drawn in one place: only those of this machine count
+    B = [
+        q for no, s in SHAPES.items() if BRACKET[no] == m for q in s['add']
+    ]  # all machines are drawn in one place: only those of this machine count
     for s in r['spacers']:
         j = J.get(s['key'])
         if not j or j['joint']['type'] not in ('screw', 'bond'):
@@ -182,12 +184,40 @@ def spacer(P, r, s, name):
     lo[k], hi[k] = sorted((lo[k], hi[k]))
     size = [h - l for l, h in zip(lo, hi)]
     holes = []
-    for h in {tuple(round(v, 3) for i, v in enumerate(q['p']) if i != k): q for p in (a, b) for q in p.holes if q['key'] == s['key']}.values():
+    for h in {
+        tuple(round(v, 3) for i, v in enumerate(q['p']) if i != k): q
+        for p in (a, b)
+        for q in p.holes
+        if q['key'] == s['key']
+    }.values():
         p = list(h['p'])
         p[k] = lo[k]
-        holes.append(dict(key=s['key'], kind='clearance', M=h['M'], d=SCREW[h['M']][1], p=p, k=k, s=1, depth=size[k], through=True, style=''))
+        holes.append(
+            dict(
+                key=s['key'],
+                kind='clearance',
+                M=h['M'],
+                d=SCREW[h['M']][1],
+                p=p,
+                k=k,
+                s=1,
+                depth=size[k],
+                through=True,
+                style='',
+            )
+        )
     return types.SimpleNamespace(
-        name=name, shape='box', ax=-1, lo=lo, hi=hi, size=size, c=[(u + v) / 2 for u, v in zip(lo, hi)], bore=0, holes=holes, spigots=[], note=[]
+        name=name,
+        shape='box',
+        ax=-1,
+        lo=lo,
+        hi=hi,
+        size=size,
+        c=[(u + v) / 2 for u, v in zip(lo, hi)],
+        bore=0,
+        holes=holes,
+        spigots=[],
+        note=[],
     )
 
 
@@ -257,7 +287,11 @@ def sheet(pdf, m, no, item, qty):
             t = f"SPIGOT dia {h['d']:.4g} {code} x {h['depth']:.3g} long, " + (
                 'the rod as it comes' if rod else 'turned on this end'
             )
-            t += ', held by retaining compound' if glue else ', pressed in dry' if code == 'p6' else ', for a ball bearing'
+            t += (
+                ', held by retaining compound'
+                if glue
+                else ', pressed in dry' if code == 'p6' else ', for a ball bearing'
+            )
         elif h['kind'] == 'stud':
             t = f"M{h['M']} stud x {h['depth']:.3g}"
         else:
@@ -523,7 +557,9 @@ def make(args, r=None, d=None):
         q = j['joint']
         for h in (h for i in (j['a'], j['b']) for h in P[i].spigots if h['key'] == j['key']):
             pin, host = P[q['pin']], P[q['host']]
-            h['end'] = turnedends.rule(q['type'], grade(host) if host.mat != 'bought' else '', h['d'], pin.size, grade(pin))
+            h['end'] = turnedends.rule(
+                q['type'], grade(host) if host.mat != 'bought' else '', h['d'], pin.size, grade(pin)
+            )
     load = collections.Counter()
     for j in r['joints']:
         load[j['a']] = max(load[j['a']], j['load'])
@@ -583,7 +619,9 @@ def make(args, r=None, d=None):
         for p in ps:
             owner[p.id] = it
         I.append(it)
-    touch = [j for j in r['joints'] if j['joint']['type'] in finish.TOUCH] + [q for q in r['freed'] if q['why'] in finish.TOUCH]
+    touch = [j for j in r['joints'] if j['joint']['type'] in finish.TOUCH] + [
+        q for q in r['freed'] if q['why'] in finish.TOUCH
+    ]
     slide = {owner[j[k]]['no'] for j in touch if m != 'FRAME' for k in 'ab'}
     for it in I:
         if it['make'] == 'MAKE' and it['name'] != 'Floor slab':

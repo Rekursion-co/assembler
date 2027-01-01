@@ -20,10 +20,30 @@ HEAD = ['no', 'before', 'what', 'passes_if', 'result', 'name', 'date']
 FIRST = ('V6', 'V8')  # guard and instruction: they need no power
 LATE = ('E10',)  # needs the line and the cells at full load, so it cannot come before the power
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis', 'Lift', 'LongMill')
-CELL_FIRST = ('MO-3', 'MI-5', 'LA-8')  # laser box without the laser, strength of the two housings: before a spindle turns or the laser has mains
-CELL_GUARD = dict(V3='work', V6='power')  # the cells stand inside the guard of the line, and the motor cell has an open front. So doors and guard are proven before the first cell runs
-CELL_ELECTRIC = ('E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9')  # each cell is wired at another time than the line, so it has its own answers
-SHARED = ('CC-1', 'CC-3', 'CC-6')  # tests at the cabinet of the cells that every cell needs. CC-2 needs all four and stands with the line
+CELL_FIRST = (
+    'MO-3',
+    'MI-5',
+    'LA-8',
+)  # laser box without the laser, strength of the two housings: before a spindle turns or the laser has mains
+CELL_GUARD = dict(
+    V3='work', V6='power'
+)  # the cells stand inside the guard of the line, and the motor cell has an open front. So doors and guard are proven before the first cell runs
+CELL_ELECTRIC = (
+    'E1',
+    'E2',
+    'E3',
+    'E4',
+    'E5',
+    'E6',
+    'E7',
+    'E8',
+    'E9',
+)  # each cell is wired at another time than the line, so it has its own answers
+SHARED = (
+    'CC-1',
+    'CC-3',
+    'CC-6',
+)  # tests at the cabinet of the cells that every cell needs. CC-2 needs all four and stands with the line
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
 short = lambda text: hashlib.sha256(text.encode()).hexdigest()[:8]
 
@@ -226,7 +246,11 @@ def main():
     first = {k for k, _ in unsigned(True, place=place)}
     for k, why in left:
         print(f"{k:12} {'before any power' if k in first else 'before work':17} {why}")
-    print(f'{len(left)} of {len(wanted(place))} signatures for {place} missing' if left else f'all signatures for {place} are there')
+    print(
+        f'{len(left)} of {len(wanted(place))} signatures for {place} missing'
+        if left
+        else f'all signatures for {place} are there'
+    )
     return 1 if left else 0
 
 

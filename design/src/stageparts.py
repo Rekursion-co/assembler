@@ -1,6 +1,7 @@
 """One solid and one STEP file for every made part of the driven stages: rail bars, bearing blocks, nut housings, motor plates and coupling housings, belt pulley forks, belt clamps,
 racks, hubs, bushes and shafts. The mounting screws come from Stages/fixings.csv. Checks: one valid solid, no screw hole breaks into a bore or another hole.
 Run with FreeCAD's Python: stageparts.py part of parts. Without arguments (any Python): starts eight of them and writes Stages/stageparts.csv.
+--clamps: only the belt clamps of the second stages against their belts. --clamps-test: the same with planted faults.
 """
 
 import sys
@@ -8,7 +9,7 @@ import sys
 sys.dont_write_bytecode = True
 if len(sys.argv) > 2:
     import FreeCAD, Part  # first, because its start-up removes names that were imported before it
-import csv, json, math, pathlib, re, subprocess, collections as C
+import copy, csv, json, math, pathlib, re, subprocess, collections as C
 import motorend
 
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -70,6 +71,10 @@ def jobs():
                 stroke=float(q['stroke']),
                 motor=q['motor'],
             )
+            if role == 'belt clamp':
+                d['loop'] = (B['belt loop']['lo'], B['belt loop']['hi'])
+                u = v['faces'][1][0]
+                d['rail_side'] = 1 if B['rail']['lo'][u] + B['rail']['hi'][u] > v['lo'][u] + v['hi'][u] else -1
             if role in ('rail', 'fixed block', 'free block', 'nut', 'rack', 'belt clamp') and made:
                 out.append(dict(d, name=tag(role) + (f'_{n[role]}' if n[role] > 1 else '')))
             if role == 'motor' and (r['axis'], r['item']) in ENDS:  # motorend.py
@@ -94,6 +99,104 @@ def jobs():
             )
         )
     return out
+
+
+# S3M belt, 10 mm wide, round 20 teeth: distances from the middle of the loop, and the clamp for it
+RUN = 12.0  # half the room of the loop: here the block of the clamp begins
+LAND, BACK, TEETH = 9.17, 10.15, 7.95  # foot of the teeth, back of the belt, tips of the teeth
+JAW, STRIP = 5.5, 1.0  # inner side of the jaw in the loop, steel strip on the back of the belt
+SLOT = BACK + STRIP + 0.42  # the slot ends here: the strip has 0.4 mm to go
+WALL = 1.8  # closed side of the slot
+
+
+def clamp_places(j, SC):
+    """Axes of a belt clamp: k along the belt, t across the loop with its way out, u along the teeth with the side that stays closed (the side of the bracket, or else of the rail), and where the set screw goes (along k, along u)."""
+    k, (t, out), u = j['k'], j['faces'][0], j['faces'][1][0]
+    lo, hi = j['lo'], j['hi']
+    near = [s for s in SC if s['on']]
+    into = lambda s: s['d'] if s['thread'] else -s['d']
+    side = next((-into(s) for s in near if s['k'] == u), j['rail_side'])
+    best = None
+    for a in range(45, 156, 5):  # 4.5 to 15.5 mm along the belt
+        for c in range(50, 91, 5):
+            at = {k: lo[k] + a / 10, u: lo[u] + c / 10}
+            free = 9.0
+            for s in near:
+                r = (0.84 if s['thread'] else 1.1) * s['M'] / 2
+                if s['k'] == u:
+                    d = abs(at[k] - s['p'][k])
+                    end = s['p'][u] + into(s) * (s['depth'] + 1)
+                    if min(s['p'][u], end) - 2 > at[u] or at[u] > max(s['p'][u], end) + 2:
+                        continue
+                else:
+                    d = math.dist((at[k], at[u]), (s['p'][k], s['p'][u]))
+                free = min(free, d - r - 2.0)
+            far = math.dist((a / 10, c / 10), ((hi[k] - lo[k]) / 2, (hi[u] - lo[u]) / 2))
+            if free >= 1.0 and (best is None or far < best[0]):
+                best = far, at[k], at[u]
+    return dict(k=k, t=t, out=out, u=u, closed=side, screw=best and best[1:])
+
+
+def clamp(j, SC):
+    """The belt slides into the block from the side. Its teeth lie in half round grooves, a set screw presses a steel strip on its back."""
+    import FreeCAD, Part
+
+    c = clamp_places(j, SC)
+    k, t, out, u, closed = (c[n] for n in ('k', 't', 'out', 'u', 'closed'))
+    lo, hi = list(j['lo']), list(j['hi'])
+    mid = (lo[t] if out > 0 else hi[t]) - out * RUN  # the middle of the loop
+    at = lambda d: mid + out * d
+
+    def block(a, b, k0, k1, u0, u1):
+        P, Q = [0] * 3, [0] * 3
+        P[t], Q[t] = sorted((at(a), at(b)))
+        P[k], Q[k], (P[u], Q[u]) = k0, k1, sorted((u0, u1))
+        return Part.makeBox(*(Q[i] - P[i] for i in range(3)), FreeCAD.Vector(*P))
+
+    def rod(way, centre, a, b, dia):
+        P = [0] * 3
+        for i, v in centre.items():
+            P[i] = v
+        P[way] = min(a, b)
+        return Part.makeCylinder(dia / 2, abs(b - a), FreeCAD.Vector(*P), FreeCAD.Vector(*(float(i == way) for i in range(3))))  # fmt: skip
+
+    wall = hi[u] if closed > 0 else lo[u]  # the closed side, towards the bracket
+    gate = lo[u] if closed > 0 else hi[u]  # the belt goes in here
+    b = block(JAW, RUN + 8, lo[k], hi[k], lo[u], hi[u])
+    foot = wall - closed * WALL
+    b = b.cut(block(LAND, SLOT, lo[k] - 1, hi[k] + 1, foot, gate - closed))
+    n = int((hi[k] - lo[k]) // 3)
+    first = ((hi[k] - lo[k]) - 3 * (n - 1)) / 2
+    for i in range(n):
+        b = b.cut(rod(u, {k: lo[k] + first + 3 * i, t: at(LAND - 0.25)}, foot, gate - closed, 2.0))
+    if not c['screw']:
+        raise ValueError('no place for the set screw beside the screws of the bracket')
+    b = b.cut(rod(t, {k: c['screw'][0], u: c['screw'][1]}, at(LAND + 0.1), at(RUN + 9), 3.3))
+    note = f'aluminium. Drill the {n} grooves 2.0 first, 3.00 mm apart, then mill the slot {SLOT - LAND:.1f} high: it leaves them half open. The belt slides in from the side, its teeth in the grooves. On its back lies a steel strip 10 x 1 x 20 mm, held by one set screw M4x8, 0.3 Nm. Tighten it before the clamp goes onto its bracket'  # fmt: skip
+    return b, note
+
+
+def clamp_faults(j, SC):
+    """What is wrong with the place of one clamp: teeth on the side of the belt, belt inside the slot, jaw clear of the pulley, wall strong enough."""
+    c, bad = clamp_places(j, SC), []
+    lo, hi = j['lo'], j['hi']
+    L, B = j['loop']
+    mid = (L[c['t']] + B[c['t']]) / 2
+    face = lo[c['t']] if c['out'] > 0 else hi[c['t']]
+    if abs(c['out'] * (face - mid) - RUN) > 0.05:
+        bad.append(f"the clamp begins {c['out'] * (face - mid):.1f} mm from the middle of the loop, not {RUN}")
+    if abs((L[c['u']] + B[c['u']]) / 2 - (lo[c['u']] + hi[c['u']]) / 2) > 0.05 or hi[c['u']] - lo[c['u']] < 10 + 2 * WALL:  # fmt: skip
+        bad.append('the slot does not stand over the belt')
+    gap = min(abs(lo[c['k']] - L[c['k']]), abs(B[c['k']] - hi[c['k']])) - 11 - math.sqrt(11.5**2 - JAW**2)
+    if gap < 0.5:
+        bad.append(f'the jaw comes within {gap:.1f} mm of the pulley at the end of the travel')
+    if not c['screw']:
+        bad.append('no place for the set screw beside the screws of the bracket')
+    F = 300.0  # N, set screw M4 at 0.3 Nm
+    bend = F * (5 + WALL / 2 + 0.2) / ((hi[c['k']] - lo[c['k']]) * WALL**2 / 6)
+    if bend > 250 / 1.4:
+        bad.append(f'the closed side bends with {bend:.0f} N/mm2')
+    return bad
 
 
 def build(j, SC):
@@ -298,17 +401,7 @@ def build(j, SC):
         b = box_(lo, hi)
         note = 'module 1 rack, cut to length, mounting holes drilled'
     elif role == 'belt clamp':
-        b = box_(lo, hi)
-        w = [i for i in range(3) if i != k]
-        t = min(w, key=lambda i: hi[i] - lo[i])
-        u = next(i for i in w if i != t)
-        n = int((hi[k] - lo[k]) // 3)
-        for i in range(n):
-            P = mid[:]
-            P[k] = lo[k] + 1.5 + 3 * i
-            P[t] = hi[t]
-            b = b.cut(cyl(P, u, lo[u] + 1, hi[u] + 1, 2.0))
-        note = 'aluminium, teeth 3 mm pitch pressed on a piece of the belt, two halves with two M3'
+        b, note = clamp(j, SC)
     elif role in MADE_ENDS:
         end = ENDS[j['axis'], j['item']]
         b, note = {
@@ -362,12 +455,9 @@ def build(j, SC):
     return b, note, sorted(set(hit)) + [g for g in keep if isinstance(g, str)]
 
 
-def work(i, n):
-    import FreeCAD, Part
-
-    J = jobs()[i::n]
+def screws_of():
+    """{(machine, drive, role): screws} of Stages/fixings.csv."""
     fx = C.defaultdict(list)
-    out = []
     for r in rd(S / 'fixings.csv'):
         for side in ('clear_part', 'thread_part'):
             if r[side].endswith(' of ' + r['item']) or ' of ' in r[side]:
@@ -387,6 +477,55 @@ def work(i, n):
                         sunk=float(r['sunk_mm']) if side == 'clear_part' else 0.0,
                     )
                 )
+    return fx
+
+
+def on(j, sc):
+    for s in sc:
+        s['on'] = 'lo' in j and all(j['lo'][a] - 0.8 <= s['p'][a] <= j['hi'][a] + 0.8 for a in range(3))
+    return sc
+
+
+def clamps(test=False):
+    """The belt clamps of the second stages against their belts. test: planted faults, each must be seen."""
+    fx, J = screws_of(), [j for j in jobs() if j['role'] == 'belt clamp']
+    sc = lambda j: on(j, copy.deepcopy(fx.get((j['axis'].split('/')[0], j['item'], j['role']), [])))
+    bad = [(j['name'], t) for j in J for t in clamp_faults(j, sc(j))]
+    if not test:
+        [print(*b, sep=': ') for b in bad]
+        print(f'{len(J)} belt clamps of the second stages, {len(bad)} faults')
+        return bool(bad) or not J
+    seen = 0
+    plant = []
+    for j in J:
+        for what in ('beside', 'off', 'short', 'narrow', 'screw'):
+            q, z = copy.deepcopy(j), sc(j)
+            k, (t, out), u = q['k'], q['faces'][0], q['faces'][1][0]
+            if what == 'beside':  # the clamp stands 2 mm too far from the belt
+                q['lo'][t] += 2 * out
+                q['hi'][t] += 2 * out
+            if what == 'off':  # the belt runs 1.5 mm beside the slot
+                q['loop'][0][u] += 1.5
+                q['loop'][1][u] += 1.5
+            if what == 'short':  # the pulley stands 2 mm nearer
+                q['loop'][0][k] += 2
+                q['loop'][1][k] -= 2
+            if what == 'narrow':  # a block of 12 mm has no wall left
+                q['lo'][u] += 1
+                q['hi'][u] -= 1
+            if what == 'screw':  # screws of the bracket everywhere
+                z = [dict(on=True, k=t, d=-out, thread=True, M=5, depth=6, p=[q['lo'][0] + (a if 0 == k else b if 0 == u else 0), q['lo'][1] + (a if 1 == k else b if 1 == u else 0), q['lo'][2] + (a if 2 == k else b if 2 == u else 0)]) for a in (5, 10, 15) for b in (4, 10)]  # fmt: skip
+            plant.append((j['name'], what, clamp_faults(q, z)))
+    miss = [p[:2] for p in plant if not p[2]]
+    [print('not seen:', *m) for m in miss]
+    print(f'{len(plant)} planted faults, {len(miss)} missed')
+    return bool(miss) or bool(bad)
+
+
+def work(i, n):
+    import FreeCAD, Part
+
+    J, fx, out = jobs()[i::n], screws_of(), []
     for j in J:
         sc = fx.get((j['axis'].split('/')[0], j['item'], j['role']), [])
         e = ENDS.get((j['axis'], j['item']))
@@ -401,8 +540,7 @@ def work(i, n):
             ]
         else:
             j['seat'] = []
-        for s in sc:
-            s['on'] = 'lo' in j and all(j['lo'][a] - 0.8 <= s['p'][a] <= j['hi'][a] + 0.8 for a in range(3))
+        on(j, sc)
         try:
             b, note, bad = build(j, sc)
         except Exception as ex:
@@ -451,6 +589,8 @@ def work(i, n):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] in (['--clamps'], ['--clamps-test']):
+        sys.exit(clamps(sys.argv[1] == '--clamps-test'))
     if len(sys.argv) > 2:
         work(int(sys.argv[1]), int(sys.argv[2]))
         sys.exit()

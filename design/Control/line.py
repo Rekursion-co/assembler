@@ -214,7 +214,9 @@ class Line:
                         else next((f'{k} is in the way' for k in r['clear'].split() if s.P.busy(k)), '')
                     )
                 )
-                if not q['why'] and s.air and not host and not q.get('job'):  # a step that another machine waits for, and the way back, still end what has begun
+                if (
+                    not q['why'] and s.air and not host and not q.get('job')
+                ):  # a step that another machine waits for, and the way back, still end what has begun
                     q['why'] = s.air.blocked()
                 if q['why']:
                     continue

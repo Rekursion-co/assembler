@@ -662,6 +662,7 @@ def main():
                         url=src('CBTH-AH1-S3M100-20'),
                     )
                     screws(x, it, {'pin 5h6x24': 2, 'shim 5x8x0.5': 6})  # two beside the pulleys, four to set the belt
+                    screws(x, it, {'set screw M4x8': 2, 'steel strip 10 x 1 mm, 20 mm': 2})  # in the belt clamps
                     add(
                         x,
                         it,
@@ -849,7 +850,7 @@ def main():
                         'https://ooznest.co.uk',
                         note='40 N per mm of width taken for a steel cord belt',
                     )
-                    a_('belt clamps', 'made here', '', 2, 'toothed plates', made='yes')
+                    a_('belt clamps', 'made here', '', 0, 'an arm and a toothed plate for each belt', made='yes', note='drawn in Units/feeds.pdf and counted in the list there')
                     a_(
                         'second brake',
                         'Matrix',

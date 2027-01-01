@@ -120,7 +120,8 @@ SUPPLY_A = supply.SUPPLY_W / 24  # A of a 24 V supply of the electronics
 def relieve(T, feeds, extra=()):
     """All that hangs on a supply of the electronics has to fit without counting on parts that are off, because it runs day and night. While one has more, the cable
     that helps most goes to the supply with the smallest load, behind the last fuse there. {(block, way of the study): (block, way, supply of the study)}
-    extra: options that come later. The line without them is settled first, and then their own cables move before any that hangs there already."""
+    extra: options that come later. The line without them is settled first, and then their own cables move before any that hangs there already.
+    """
     ways = {r['feed']: r for r in rd('Electrical/Cabinets/terminals.csv')}
     last = C.Counter()
     for r in ways.values():
@@ -154,7 +155,11 @@ def relieve(T, feeds, extra=()):
 def design(P):
     """All tables of the electric side: a dictionary of lists."""
     D, new, kind = [], groups(P), makes(P)
-    own = {r['price_line']: r['made'] for r in table('Motors/inputs/replaces.csv') if r['price_line'] and r['first_line'] != 'buy'}
+    own = {
+        r['price_line']: r['made']
+        for r in table('Motors/inputs/replaces.csv')
+        if r['price_line'] and r['first_line'] != 'buy'
+    }
     for r in rd('Electrical/drives.csv'):
         if not P.rail(owner(r['machine'])):
             continue
@@ -485,7 +490,11 @@ def earth(P, T):
     return out
 
 
-WARM = (('D1', 5.0), ('D2', 5.0), ('room', 2.0))  # m of cable from the board A4 to the thermometers outside of its cabinet, Control/air.csv
+WARM = (
+    ('D1', 5.0),
+    ('D2', 5.0),
+    ('room', 2.0),
+)  # m of cable from the board A4 to the thermometers outside of its cabinet, Control/air.csv
 
 
 def cables(P, T):

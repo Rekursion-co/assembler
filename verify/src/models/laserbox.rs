@@ -209,7 +209,12 @@ fn thick(cores: f64, mm2: f64, screen: bool) -> f64 {
 /// Fullest duct of the cables, as a share of its room.
 fn ducts(d: &Design, c: &Cell) -> Worst {
     let mut worst = Worst::most();
-    let boxes: Vec<(P3, P3)> = c.parts.iter().filter(|p| p.name == "Riser" || p.name.strip_prefix("Riser ").is_some_and(|n| n.parse::<u8>().is_ok())).map(|p| (p.lo, p.hi)).collect();
+    let boxes: Vec<(P3, P3)> = c
+        .parts
+        .iter()
+        .filter(|p| p.name == "Riser" || p.name.strip_prefix("Riser ").is_some_and(|n| n.parse::<u8>().is_ok()))
+        .map(|p| (p.lo, p.hi))
+        .collect();
     let (lo, hi) = c.bounds("Back channel");
     let room = |a: f64, b: f64| (a - 2.0) * (b - 2.0); // sheet of 1 mm all round
     let mut up = vec![0.0; boxes.len()];

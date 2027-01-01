@@ -885,9 +885,11 @@ def main():
                         note.append(
                             'drill after welding'
                             if 'after welding' in r['name']
-                            else 'stepped block: outline first'
-                            if turnedends.stepped(b) is None
-                            else 'stepped round part: turn it first'
+                            else (
+                                'stepped block: outline first'
+                                if turnedends.stepped(b) is None
+                                else 'stepped round part: turn it first'
+                            )
                         )
                 else:
                     text = (OUT / nc).read_text() if nc in idx else None
@@ -906,7 +908,15 @@ def main():
             text = (OUT / nc).read_text()
         add(nc, 'Jigs', r, key, text, cnt, sec, note, [0, 0, 0], size, w, '1 of 1')
     plates = [
-        dict(jig=f'J{no:02d}', fits=name, block='x'.join(f(q) for q in size), hole=i, x_mm=h['x'], y_mm=h['y'], drill_mm=h['dia'])
+        dict(
+            jig=f'J{no:02d}',
+            fits=name,
+            block='x'.join(f(q) for q in size),
+            hole=i,
+            x_mm=h['x'],
+            y_mm=h['y'],
+            drill_mm=h['dia'],
+        )
         for no, (name, size, w) in enumerate(jigs.values(), 1)
         for i, h in enumerate(w, 1)
     ]  # whoever does not use our programs makes the jigs from this list

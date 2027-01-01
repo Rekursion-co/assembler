@@ -637,7 +637,11 @@ def lathe(F, R, p):
     """What to do at the lathe and after it, in order."""
     k = turned(F, p['mat'])
     # a disc that is turned whole and loses one half at the mill: its middle is not the middle of what is left
-    half = next((r for r in R if r['kind'] == 'round' and r['what'].endswith('180 degrees')), None) if HALF in p['mat'] else None
+    half = (
+        next((r for r in R if r['kind'] == 'round' and r['what'].endswith('180 degrees')), None)
+        if HALF in p['mat']
+        else None
+    )
     if half:
         k = 'xyz'.index(half['axis'])
     if (

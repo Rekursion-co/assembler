@@ -23,7 +23,10 @@ CALM = 60.0  # s over which a reading is smoothed, and after which a silent ther
 SLOW = 2700.0  # s that the air has to be too much over the room: a door that opens in winter cools the room at once and the cabinet in half an hour
 STILL = 0.15  # K that a thermometer moves in a day at least
 LEARN = 7 * DAY  # after a cleaning: the warmest hour of this week shows what the cabinet does with clean mats
-MORE, LEAST = 1.25, 0.6  # so many times warmer than in that week is a warning. Not below this share of the number in the table: a quiet week says little
+MORE, LEAST = (
+    1.25,
+    0.6,
+)  # so many times warmer than in that week is a warning. Not below this share of the number in the table: a quiet week says little
 TOLD = 180.0  # s that a value of another program counts
 PULL, B, LOAD = 10e3, 3950.0, 94e3  # Ohm: resistor to 5 V, B of the thermistor of 10 kOhm, input of the board R1
 GO, LOOK, CLEAN = 'air go', 'air look', 'air mats'
@@ -39,7 +42,9 @@ def degrees(mv, five):
     if not 4500 < five < 5600:
         return None
     x = mv / five
-    if not 0.1 < x < 0.85:  # over 90 °C or a short, below -20 °C or a broken wire: then the input alone pulls it down to 0.90
+    if (
+        not 0.1 < x < 0.85
+    ):  # over 90 °C or a short, below -20 °C or a broken wire: then the input alone pulls it down to 0.90
         return None
     r = 1 / (1 / (PULL * x / (1 - x)) - 1 / LOAD)
     return 1 / (1 / 298.15 + math.log(r / 10e3) / B) - 273.15
@@ -185,7 +190,9 @@ class Air:
             return
         if not L or L[-1]['h'] != h:
             if L and L[-1]['nk'] and now - q['clean'] < LEARN and L[-1]['h'] * 3600 > q['clean']:
-                q['top'] = max(q['top'], round(L[-1]['k'] / L[-1]['nk'], 2))  # the disk hears of it with the next change
+                q['top'] = max(
+                    q['top'], round(L[-1]['k'] / L[-1]['nk'], 2)
+                )  # the disk hears of it with the next change
             elif q['top'] and now - q['clean'] >= LEARN:
                 s.set(c, base=q['top'], top=0.0)
             L.append(dict(h=h, n=0, t=0.0, low=t, high=t, nk=0, k=0.0, most=None))
@@ -214,7 +221,9 @@ class Air:
                 return f'the thermometer of the cabinet {c} has shown the same for a day: it is stuck'
             K = [x['most'] for x in L if x['most'] is not None]
             if r['least_K'] and K and max(K) < float(r['least_K']):
-                return f'the thermometer of the cabinet {c} shows only the warmth of the room: does it hang in its place?'
+                return (
+                    f'the thermometer of the cabinet {c} shows only the warmth of the room: does it hang in its place?'
+                )
         return ''
 
     def cause(s, c):
@@ -264,10 +273,24 @@ class Air:
         for c, q in s.q.items():
             stop = q['held'] or q['why'] and not 0 <= now - q['blind'] < DAY
             if q['held']:
-                out.append(dict(name=c, text=s.blocked() if s.first() == c else f'cabinet {c} was too warm. {s.cause(c)}', stops=True, ask=[GO, CLEAN]))
+                out.append(
+                    dict(
+                        name=c,
+                        text=s.blocked() if s.first() == c else f'cabinet {c} was too warm. {s.cause(c)}',
+                        stops=True,
+                        ask=[GO, CLEAN],
+                    )
+                )
                 continue
             if q['why']:
-                out.append(dict(name=c, text=q['why'] + ('. Nothing new begins' if stop else '. The work goes on for a day'), stops=bool(stop), ask=[LOOK]))
+                out.append(
+                    dict(
+                        name=c,
+                        text=q['why'] + ('. Nothing new begins' if stop else '. The work goes on for a day'),
+                        stops=bool(stop),
+                        ask=[LOOK],
+                    )
+                )
             if w := s.warned(c, now):
                 out.append(dict(name=c, text=w, stops=False, ask=[CLEAN] if s.high[c] else []))
             if s.due(c, now):
@@ -314,7 +337,11 @@ class Air:
 
 
 # --- test ---
-CAB = {'power': (436, 10.6, 3), 'D1': (305, 10.6, 2), 'D2': (237, 10.6, 2)}  # W at full work, W/K of the walls and fans, src/cabinetwarm.py
+CAB = {
+    'power': (436, 10.6, 3),
+    'D1': (305, 10.6, 2),
+    'D2': (237, 10.6, 2),
+}  # W at full work, W/K of the walls and fans, src/cabinetwarm.py
 NEW, FULL, MASS = 63.5, 52.3, 40e3  # m3/h of a fan with new and with full mats, J/K of a cabinet
 
 
@@ -325,7 +352,11 @@ class World:
         s.t, s.warm, s.swing, s.share, s.lazy = 1.8e9, warm, swing, share, lazy
         s.made, s.rows, s.mem, s.lines = made, rows, {}, []
         s.fans, s.air = {c: q[2] for c, q in CAB.items()}, dict.fromkeys(CAB, NEW)
-        s.wire, s.stuck, s.loose = set(), {}, set()  # broken wires, thermometers that show the same, thermometers that hang in the room
+        s.wire, s.stuck, s.loose = (
+            set(),
+            {},
+            set(),
+        )  # broken wires, thermometers that show the same, thermometers that hang in the room
         s.C = {c: s.room() + 3.0 for c in CAB}
         s.most = dict.fromkeys(CAB, -99.0)
         s.log, s.still = [], None  # (s, warning), since when nothing new begins
@@ -365,7 +396,11 @@ class World:
             else:
                 s.still = None
             for r in s.a.view() if n % 5 == 1 else ():
-                k = r['name'], r['text'][:60] if 'days ago' in r['text'] else ''.join(x for x in r['text'] if not x.isdigit())[:120]
+                k = r['name'], (
+                    r['text'][:60]
+                    if 'days ago' in r['text']
+                    else ''.join(x for x in r['text'] if not x.isdigit())[:120]
+                )
                 if not any(k == q for _, q in s.log[-12:]):
                     s.log.append((s.t - s.t0, k))
                 if not s.lazy:
@@ -388,14 +423,21 @@ def scenes(made=Air):
 
     w = World(made).go(33, step=900.0)
     yield from wrong(w.still is None and not w.a.blocked(), 'everything is well and the line stands')
-    yield from wrong(not [k for _, k in w.log if 'days ago' not in k[1]], f'everything is well and the page says: {w.log[:3]}')
-    yield from wrong(len({k[0] for _, k in w.log}) == 3 and all(29.9 < t / DAY < 31 for t, _ in w.log), f'the mats are not asked for after 30 days: {w.log}')
+    yield from wrong(
+        not [k for _, k in w.log if 'days ago' not in k[1]], f'everything is well and the page says: {w.log[:3]}'
+    )
+    yield from wrong(
+        len({k[0] for _, k in w.log}) == 3 and all(29.9 < t / DAY < 31 for t, _ in w.log),
+        f'the mats are not asked for after 30 days: {w.log}',
+    )
     w = World(made).go(62, step=900.0)
     yield from wrong(all(q['times'] == 2 for q in w.a.q.values()), 'the mats are not counted')
     yield from wrong(len(w.lines) < 60, f'{len(w.lines)} lines on the disk in 62 days')
     w.lazy = True
     w.go(30, step=900.0)
-    yield from wrong(sum('Put in new ones' in r['text'] for r in w.a.view()) == 3, 'nobody asks for new mats the third time')
+    yield from wrong(
+        sum('Put in new ones' in r['text'] for r in w.a.view()) == 3, 'nobody asks for new mats the third time'
+    )
 
     for c in CAB:  # a dead fan in each cabinet, in an ordinary room
         w = World(made).go(2)
@@ -411,7 +453,10 @@ def scenes(made=Air):
     yield from wrong(not [k for _, k in w.log], f'a line with less heat, and the page says {w.log[:2]}')
     w.fans['power'], t = 2, w.t - w.t0
     w.go(2)
-    yield from wrong(not late(w.said('warmer than the room', t), 24), 'a dead fan is not noticed when the line makes less heat than calculated')
+    yield from wrong(
+        not late(w.said('warmer than the room', t), 24),
+        'a dead fan is not noticed when the line makes less heat than calculated',
+    )
     w = World(made, warm=26.0, lazy=True).go(1)
     w.air['power'] = FULL - 1.5
     w.go(2)
@@ -427,14 +472,19 @@ def scenes(made=Air):
     yield from wrong(w.still and w.C['D1'] < 40.0, f"a dead fan in the hottest room: {w.C['D1']:.1f} C at the stop")
     t = w.t
     w.go(0.002, step=60.0)
-    yield from wrong(w.a.accept(GO, 'D1') and w.a.accept(GO, 'power') and w.a.blocked(), 'somebody lets it go on while it is hot')
+    yield from wrong(
+        w.a.accept(GO, 'D1') and w.a.accept(GO, 'power') and w.a.blocked(), 'somebody lets it go on while it is hot'
+    )
     w.fans['D1'], w.warm = 2, 22.0
     w.go(1)
     yield from wrong(w.C['D1'] < 35 and w.a.blocked(), 'it goes on by itself when it is cool again')
     w.start()
     w.go(0.1)
     yield from wrong(w.a.blocked(), 'a new start of the program forgets the stop')
-    yield from wrong(not w.a.accept(GO, 'D1') and not w.a.blocked(), 'it does not go on when it is cool and somebody has pressed the button')
+    yield from wrong(
+        not w.a.accept(GO, 'D1') and not w.a.blocked(),
+        'it does not go on when it is cool and somebody has pressed the button',
+    )
 
     w = World(made, warm=26.0).go(0.3)
     for c in CAB:
@@ -446,7 +496,10 @@ def scenes(made=Air):
     yield from wrong('fuse of the fans' in w.a.blocked(), 'all fans stand, and nobody speaks of their fuse')
 
     w = World(made, warm=34.0, swing=0.0).go(0.4)
-    yield from wrong(w.said('the room has') is not None or 'the room has' in ' '.join(r['text'] for r in w.a.view()), 'a hot room, and the page speaks of mats')
+    yield from wrong(
+        w.said('the room has') is not None or 'the room has' in ' '.join(r['text'] for r in w.a.view()),
+        'a hot room, and the page speaks of mats',
+    )
 
     w = World(made).go(2)  # a broken wire
     w.wire.add('D2')
@@ -455,7 +508,9 @@ def scenes(made=Air):
     yield from wrong(not late(w.said('says nothing', t), 0.1), 'a broken wire is not noticed at once')
     yield from wrong(w.still is None, 'a broken wire stops the line at once')
     w.go(0.2)
-    yield from wrong(w.still is not None and not w.a.accept(LOOK, 'D2'), 'after a day with a broken wire the line goes on')
+    yield from wrong(
+        w.still is not None and not w.a.accept(LOOK, 'D2'), 'after a day with a broken wire the line goes on'
+    )
     w.go(0.1)
     yield from wrong(w.still is None, 'somebody has looked at the fans, and the line stands')
     w.start()
@@ -474,7 +529,10 @@ def scenes(made=Air):
     w.loose.add('D1')
     t = w.t - w.t0
     w.go(1.3)
-    yield from wrong(not late(w.said('only the warmth of the room', t), 26), 'a thermometer that has fallen out is not noticed in a day')
+    yield from wrong(
+        not late(w.said('only the warmth of the room', t), 26),
+        'a thermometer that has fallen out is not noticed in a day',
+    )
     w = World(made).go(1)
     w.wire.add('room')
     t = w.t - w.t0
@@ -489,7 +547,10 @@ def cells_talk(made=Air):
 
     bad, t, T = [], [1.8e9], {'Cells cabinet thermometer': 30.0, 'Cabinet thermometer': 28.0, 'Part thermometer': 22.0}
     with tempfile.TemporaryDirectory() as d:
-        A = {c: made(c, lambda r: T[r['reads']], None, None, lambda: t[0], d) for c in ('Motors', 'Mill', 'Lathe', 'Gauge')}
+        A = {
+            c: made(c, lambda r: T[r['reads']], None, None, lambda: t[0], d)
+            for c in ('Motors', 'Mill', 'Lathe', 'Gauge')
+        }
 
         def go(sec, only=tuple(A), step=75.0):
             for _ in range(int(sec / step)):
@@ -522,10 +583,17 @@ def cells_talk(made=Air):
 
 def test():
     bad = []
-    for x, v in ((25.0, 2374.0), (40.0, 1671.0)):  # by hand: 10 and 5.30 kOhm beside the 94 kOhm of the input, under 10 kOhm
+    for x, v in (
+        (25.0, 2374.0),
+        (40.0, 1671.0),
+    ):  # by hand: 10 and 5.30 kOhm beside the 94 kOhm of the input, under 10 kOhm
         if abs(volts(x) - v) > 5:
             bad.append(f'{x} C should give about {v} mV and gives {volts(x):.0f}')
-    bad += [f'{x} C reads {degrees(volts(x), 5000)}' for x in range(-15, 81, 5) if abs((degrees(volts(x), 5000) or 0) - x) > 0.01]
+    bad += [
+        f'{x} C reads {degrees(volts(x), 5000)}'
+        for x in range(-15, 81, 5)
+        if abs((degrees(volts(x), 5000) or 0) - x) > 0.01
+    ]
     bad += [f'{x} C reads otherwise at 4.8 V' for x in (0, 40) if abs(degrees(volts(x, 4800.0), 4800.0) - x) > 0.01]
     bad += [f'{name} gives {degrees(*q)}' for name, q in (('a broken wire', (volts(-99.0), 5000.0)), ('a short', (0.0, 5000.0)), ('no 5 V', (0.0, 0.0)), ('24 V on the wire', (6600.0, 5000.0)), ('a blown fuse', (1700.0, 900.0))) if degrees(*q) is not None]  # fmt: skip
     bad += [*scenes()] + cells_talk()
@@ -557,13 +625,21 @@ def test():
         'an old message counts': dict(hear=lambda s, now: getattr(s, 'was', {}) | (setattr(s, 'was', getattr(s, 'was', {}) | Air.hear(s, now)) or {})),
     }  # fmt: skip
     warm = lambda c, **v: [dict(r, **(v if r['cabinet'] == c else {})) for r in table()]
-    missed = [k for k, v in P.items() if not next(scenes(broken(**v)), '')] + [k for k, v in Q.items() if not cells_talk(broken(**v))]
-    for k, rows in {'a stop at 45 °C': warm('power', stop_C='45'), 'a stop at 37 °C': warm('power', stop_C='37', warn_C='36'), 'a warning at 20 K over the room': warm('D1', rise_K='20')}.items():
+    missed = [k for k, v in P.items() if not next(scenes(broken(**v)), '')] + [
+        k for k, v in Q.items() if not cells_talk(broken(**v))
+    ]
+    for k, rows in {
+        'a stop at 45 °C': warm('power', stop_C='45'),
+        'a stop at 37 °C': warm('power', stop_C='37', warn_C='36'),
+        'a warning at 20 K over the room': warm('D1', rise_K='20'),
+    }.items():
         if not next(scenes(lambda who, read, j, _, clock, rows=rows: Air(who, read, j, rows, clock)), ''):
             missed.append(k)
     bad += [f'planted and not noticed: {k}' for k in missed]
     print(*bad, sep='\n', end='\n' * bool(bad))
-    print(f'air.py: {len(CAB)} cabinets and four cells played, planted {len(P) + len(Q) + 3 - len(missed)} of {len(P) + len(Q) + 3} noticed, wrong {len(bad)}')
+    print(
+        f'air.py: {len(CAB)} cabinets and four cells played, planted {len(P) + len(Q) + 3 - len(missed)} of {len(P) + len(Q) + 3} noticed, wrong {len(bad)}'
+    )
     return bool(bad)
 
 

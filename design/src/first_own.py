@@ -174,7 +174,9 @@ def places(T, L):
     end = lambda R: max(f(r['x']) + f(r['width']) for r in R)
     for r in L:
         if T['make'].get(r['device']) == 'D4':
-            r |= KIND | dict(y=f"{f(r['y']) + (f(r['height']) - f(KIND['height'])) / 2:g}")  # it is higher than the drive in whose place it stands: 4 mm stay to each duct
+            r |= KIND | dict(
+                y=f"{f(r['y']) + (f(r['height']) - f(KIND['height'])) / 2:g}"
+            )  # it is higher than the drive in whose place it stands: 4 mm stay to each duct
     for c in ('D1', 'D2'):
         if f'{c} own drives' not in T['own_ways']:
             continue
@@ -201,7 +203,12 @@ def feed_terminals(rails):
     return [r for r in rails if one[r] == 1 and r not in keep]
 
 
-PAIRS = {'Beam sender': 'Beam sender and receiver', 'Beam receiver': 'Beam sender and receiver', 'Gap eye0': 'Gap eye0 and Gap eye1', 'Gap eye1': 'Gap eye0 and Gap eye1'}
+PAIRS = {
+    'Beam sender': 'Beam sender and receiver',
+    'Beam receiver': 'Beam sender and receiver',
+    'Gap eye0': 'Gap eye0 and Gap eye1',
+    'Gap eye1': 'Gap eye0 and Gap eye1',
+}
 SENDERS = 'Beam sender', 'Gap eye0'  # these shine only. src/gateholder.py says which of a pair does
 
 

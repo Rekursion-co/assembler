@@ -277,10 +277,18 @@ def warm(sender=line.Line):
     words[0], t = 'cabinet power was too warm', r.t
     guest = {q['machine'] for q in r.L.T if q['at']}
     r.until(lambda: False, 120, True)
-    b = [f'{m} begins {j}' for m, j, a, _ in [*r.jobs, *((m, j, a, 0) for m, (j, a) in r.now.items())] if a > t + 0.1 and m not in guest and not j.endswith('(way back)')]
+    b = [
+        f'{m} begins {j}'
+        for m, j, a, _ in [*r.jobs, *((m, j, a, 0) for m, (j, a) in r.now.items())]
+        if a > t + 0.1 and m not in guest and not j.endswith('(way back)')
+    ]
     b += [f'{m} still works after two minutes' for m in r.now if m not in guest]
     b += [] if any(j[3] > t for j in r.jobs) else ['what had begun does not come to its end']
-    b += [] if any('too warm' in q['why'] for q in r.L.st.values() if q['state'] == 'send') else ['the page does not say why nothing begins']
+    b += (
+        []
+        if any('too warm' in q['why'] for q in r.L.st.values() if q['state'] == 'send')
+        else ['the page does not say why nothing begins']
+    )
     n = len(r.jobs)
     words[0] = ''
     r.until(lambda: all(q['state'] == 'done' for q in r.L.st.values()), 400, True)

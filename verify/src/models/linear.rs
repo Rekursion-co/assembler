@@ -24,7 +24,6 @@ pub fn every(d: &Design) -> bool {
 fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
     let mut out = shapes(&Cell::of(d, "Linear"), d, "linear", "linear unit", false, limit).0;
     out.extend(axes(d, limit));
-    out.extend(bought_screws(d));
     if ["preload", "preload_high", "springs"].iter().any(|n| d.wants(&format!("linear.{n}"))) {
         out.extend(preload(d));
     }
@@ -224,88 +223,6 @@ fn axes(d: &Design, limit: usize) -> Vec<Finding> {
         most("linear.whip", "Speed of a screw over its first critical speed", whip.value(), "x", 0.8)
             .worst(whip.at)
             .basis("shaft held at the motor and led at the far end, core of the thread"),
-    ]
-}
-
-/// A ball screw is long from here on, mm. Shorter ones are cut from bars of 100 to 200 mm.
-const LONG: f64 = 300.0;
-
-/// Axes of the first line whose long ball screw gives way to a bought lead screw (planning/swaps.csv).
-pub fn led_by_lead_screws(d: &Design) -> std::collections::BTreeSet<String> {
-    const KEEPS: [&str; 1] = ["N04/Y3"]; // its nut would last 1,500 hours
-    let away = super::first_line::away(d);
-    (d.rows("Stages/ball_screws.csv").iter())
-        .filter(|r| r["screw"].ends_with("x 10") && r.f("A_whole") > LONG)
-        .flat_map(|r| {
-            r["used_for"].split("; ").map(|u| u.split(' ').next().unwrap_or("").to_string()).collect::<Vec<_>>()
-        })
-        .filter(|a| !KEEPS.contains(&a.as_str()) && !away.contains(a.split('/').next().unwrap_or("")))
-        .collect()
-}
-
-/// Long ball screws "to drawing" that a bought lead screw with a cast nut replaces: 8 mm, four starts of 2 mm.
-fn bought_screws(d: &Design) -> Vec<Finding> {
-    let (dia, lead, pitch, deep) = (8.0, 8.0, 2.0, 1.25);
-    let u = |n: &str| of(d, n);
-    let (stages, all, moments) = (d.rows("data/stages.csv"), d.rows("data/axes.csv"), d.rows("Stages/moments.csv"));
-    let run = travel(d);
-    let mid = dia - deep;
-    let rise = lead / PI / mid;
-    let mu = u("nut_mu") / u("thread_flank").to_radians().cos();
-    let area = PI * mid * deep * u("loose_nut_mm") / pitch / 2.0;
-    let (mut hours, mut torque, mut whip) = (Worst::least(), Worst::least(), Worst::most());
-    let mut n = 0.0;
-    let led = led_by_lead_screws(d);
-    for r in d.rows("Stages/ball_screws.csv").iter().filter(|r| r["screw"].ends_with("x 10") && r.f("A_whole") > LONG) {
-        for one in r["used_for"].split("; ") {
-            let (axis, item) = one.split_once(' ').expect("an axis and its screw");
-            if !led.contains(axis) {
-                continue;
-            }
-            let same = |q: &&Row| &q["axis"] == axis && q["item"].trim() == item.trim();
-            let (s, m) = (stages.iter().find(same).expect("a stage"), moments.iter().find(same).expect("its load"));
-            let a = all.iter().find(|a| &a["axis"] == axis).expect("an axis");
-            // the two tables of the study name different speeds for some of them: the faster one counts
-            let speed = (s.f("rpm") * s.f("lead")).max(a.f("motor_rpm") * 10.0);
-            let rpm = speed / lead;
-            let kg = or0(m, "load_kg");
-            let share = or0(a, "motors").max(1.0);
-            let steady = 0.01 * kg * 9.81 + 3.0;
-            let work = or0(a, "force_N") / share;
-            let top = steady + work + kg / share * u("accel");
-            let need = top * mid / 2000.0 * (rise + mu) / (1.0 - mu * rise);
-            let (way, round_) = run.get(axis).copied().unwrap_or((0.0, 1.0));
-            let slide = way / round_ * 3.6 * (1.0 + 1.0 / rise / rise).sqrt();
-            // three times the wear that we expect, because the screw is rolled and not ground
-            let wear = 3.0 * u("nut_wear") * (steady + work / 2.0) * slide / area;
-            let free = s.f("rail_mm") / 1000.0;
-            let core = (dia - 2.0 * deep) / 1000.0;
-            let critical = 60.0 / 2.0 / PI * 3.927f64.powi(2) / free.powi(2) * (2.1e11 / 7850.0f64).sqrt() * core / 4.0;
-            n += 1.0;
-            hours.see(round(if wear > 0.0 { (u("nut_backlash") / wear).min(99_999.0) } else { 99_999.0 }, 0), axis);
-            torque.see(round(gives(d, &s["motor"], rpm) / need, 1), axis);
-            whip.see(round(rpm / critical, 2), axis);
-        }
-    }
-    let swapped: f64 = (d.rows("../planning/swaps.csv").iter())
-        .filter(|r| r["name"].ends_with("ball screw to drawing"))
-        .map(|r| r.f("pieces"))
-        .sum();
-    let what = "bought lead screw, 8 mm, lead 8 mm, for long ball screws";
-    vec![
-        most("linear.bought_count", "Long screws in the plan of bought parts that no axis here asks for, or the other way", (swapped - n).abs(), "screws", 0.0)
-            .worst(format!("{swapped:.0} in planning/swaps.csv, {n:.0} in Stages/ball_screws.csv"))
-            .basis("the three results below hold for the screws that were counted here"),
-        least("linear.bought_nut_hours", "Hours until the cast nut on a bought lead screw has 0.05 mm of play", hours.value(), "h", u("min_hours"))
-            .worst(hours.at)
-            .basis(format!("{what}. Three times the wear of the ground screw"))
-            .note("Wear and the error of the rolled thread are not measured (trial P32). The control program corrects the error of each screw"),
-        least("linear.bought_torque", "Torque of an unlucky own motor over the need of a bought lead screw", torque.value(), "x", 1.5)
-            .worst(torque.at)
-            .basis(what),
-        most("linear.bought_whip", "Speed of a bought lead screw over its first critical speed", whip.value(), "x", 0.8)
-            .worst(whip.at)
-            .basis("shaft held at the motor and led at the far end, core of 5.5 mm"),
     ]
 }
 

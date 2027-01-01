@@ -943,16 +943,15 @@ pub fn cost(d: &Design) -> [f64; 3] {
     [cell, sum("bought_usd"), sum("material_usd")]
 }
 
-/// The own units and screws that the first line really uses: not those of machines that it is built without, and not those where a
-/// bought lead screw is planned.
+/// The own units and screws that the first line really uses: not those of machines that it is built without.
 fn first_bill(d: &Design) -> Vec<Row> {
     let here = in_first_line(d);
     d.rows("Linear/data/bill.csv").iter().filter(|r| here(&r["axis"])).cloned().collect()
 }
 
 fn in_first_line(d: &Design) -> impl Fn(&str) -> bool {
-    let (away, led) = (super::first_line::away(d), super::linear::led_by_lead_screws(d));
-    move |axis| !away.contains(axis.split('/').next().unwrap_or("")) && !led.contains(axis)
+    let away = super::first_line::away(d);
+    move |axis| !away.contains(axis.split('/').next().unwrap_or(""))
 }
 
 fn price(d: &Design) -> Vec<Finding> {

@@ -14,7 +14,10 @@ E = pathlib.Path(__file__).resolve().parents[2] / 'electronics'
 D = E.parent / 'design'
 STRIPS = ('A15', 'A15L', 'A15G', 'M20G', 'M20F')
 AIR = 0.08  # mm between a part of a board and what lies below it
-OVER = {'M20': 13.4, 'M15': 8.4}  # mm from the axis to the side of the strip with the parts: electronics/drive/motor.py counts its fields with it
+OVER = {
+    'M20': 13.4,
+    'M15': 8.4,
+}  # mm from the axis to the side of the strip with the parts: electronics/drive/motor.py counts its fields with it
 
 
 def rooms():
@@ -23,9 +26,21 @@ def rooms():
     size = lambda b: sorted(round(b['box'][1][i] - b['box'][0][i], 2) for i in range(3))
     drawn = {u['axis']: {b['name']: size(b) for b in u['boxes']} for u in U if u['axis']}
     with open(D / 'data/axes.csv', encoding='utf-8-sig', newline='') as f:
-        gears = sorted({v for r in csv.DictReader(f) if 'worm gearmotor' in ' '.join(map(str, r.values())) for v in r.values() if re.fullmatch(r'[\w-]+/[A-Z]\d+', v or '')})
+        gears = sorted(
+            {
+                v
+                for r in csv.DictReader(f)
+                if 'worm gearmotor' in ' '.join(map(str, r.values()))
+                for v in r.values()
+                if re.fullmatch(r'[\w-]+/[A-Z]\d+', v or '')
+            }
+        )
     with open(D / 'Holders/holders.csv', encoding='utf-8', newline='') as f:
-        old = [f"{r['machine']} {r['item']}" for r in csv.DictReader(f) if r['part_number'] == 'RM-ASMO-05Y' and r['result'] != 'unit of its own']
+        old = [
+            f"{r['machine']} {r['item']}"
+            for r in csv.DictReader(f)
+            if r['part_number'] == 'RM-ASMO-05Y' and r['result'] != 'unit of its own'
+        ]
     kit = re.search(r'^BOARD = ([\d.]+), ([\d.]+)', (D / 'Motors/src/kit.py').read_text(encoding='utf-8'), re.M)
     return dict(drawn=drawn, gears=gears, holders=old, back=float(kit[2]))
 
@@ -33,12 +48,24 @@ def rooms():
 def read():
     """What the check looks at, so that a test can spoil it."""
     text = (E / 'A15/circuit.py').read_text(encoding='utf-8')
-    num = lambda what: [float(v) for v in re.findall(r'-?[\d.]+', re.search(rf'^{re.escape(what)} = ([^#\n]*)', text, re.M)[1])]
+    num = lambda what: [
+        float(v) for v in re.findall(r'-?[\d.]+', re.search(rf'^{re.escape(what)} = ([^#\n]*)', text, re.M)[1])
+    ]
     B = {k: ownparts.build(k) for k in (*STRIPS, 'M20', 'M36')}
-    ops = {k: {p['key']: p['ops'] for p in M.parts if p['ops']} | ({'board': M.strip} if M.strip else {}) for k, M in B.items()}
+    ops = {
+        k: {p['key']: p['ops'] for p in M.parts if p['ops']} | ({'board': M.strip} if M.strip else {})
+        for k, M in B.items()
+    }
     for k in ('M20G', 'M20F'):
         ops[k] |= {f'motor {n}': o for n, o in ops['M20'].items()}
-    plug = {r[0]: [c.strip() for c in r[1:9]] for r in (l.strip('| \n').split('|') for l in (E / 'D4/README.md').read_text(encoding='utf-8').splitlines() if re.match(r'\| (ENC|MOTOR) 1 to 4', l))}
+    plug = {
+        r[0]: [c.strip() for c in r[1:9]]
+        for r in (
+            l.strip('| \n').split('|')
+            for l in (E / 'D4/README.md').read_text(encoding='utf-8').splitlines()
+            if re.match(r'\| (ENC|MOTOR) 1 to 4', l)
+        )
+    }
     return dict(rooms=rooms(), strip=dict(numbers=num('FACE, FLOOR, SEAT, BESIDE'), rods=num('RODS_AT'), axis=num('AXIS, SPREAD')[0], cut=num('CUT')[0], long=num('W, D')[0], halls=num('RODS')), ops=ops, plug={k.split()[0]: v for k, v in plug.items()}, own=dict(ownparts.STRIP), cut15=ownheads.CUT15, axis15=ownheads.AXIS15)  # fmt: skip
 
 
@@ -106,7 +133,11 @@ def clash(P, say, k):
 def look(X, L, say):
     """L: the parts of each kind from the lists of ownmotors.py."""
     S, own = X['strip'], X['own']
-    if [own['face'], own['floor'], own['seat'], own['over']] != S['numbers'] or own['rods'] != S['rods'][1] or own['long'] != S['long']:
+    if (
+        [own['face'], own['floor'], own['seat'], own['over']] != S['numbers']
+        or own['rods'] != S['rods'][1]
+        or own['long'] != S['long']
+    ):
         say('A15', 'electronics/A15/circuit.py looks for room in another pocket than the one of the drawing')
     if X['cut15'] != S['cut'] or X['axis15'] != S['axis']:
         say('A15G', 'the strip breaks at another place than in the drawing of the gripper')
@@ -133,9 +164,14 @@ def look(X, L, say):
             say(k, f'the Hall sensors of the shaft stand {abs(far - (a + b) / 2):.1f} beside their magnet')
         side = [v for _, q in P['board'] if q[2] - q[1] > 13.9 and q[6] - q[5] > S['cut'] + 0.5 for v in q[3:5]]
         if abs(min(abs(v) for v in side) - OVER[core]) > 0.05:
-            say(k, f'the board stands {min(abs(v) for v in side):.1f} from the axis, the simulation counts with {OVER[core]}')
+            say(
+                k,
+                f'the board stands {min(abs(v) for v in side):.1f} from the axis, the simulation counts with {OVER[core]}',
+            )
         if k in ('A15', 'A15L'):
-            if max(q[4] for _, q in P['board']) > 10.5 or max(q[6] for _, q in P['board']) > max(q[6] for g, q in P['cover'] if g > 0 and q[0] == 'box'):
+            if max(q[4] for _, q in P['board']) > 10.5 or max(q[6] for _, q in P['board']) > max(
+                q[6] for g, q in P['cover'] if g > 0 and q[0] == 'box'
+            ):
                 say(k, 'the board stands out of the actuator')
             M = [q for _, q in P.get('nut_magnets', ())]
             nut = next(q for g, q in P['nut'] if g > 0)
@@ -156,7 +192,17 @@ def look(X, L, say):
     text = lambda a: ' x '.join(f'{v:.1f}' for v in a) if a else 'nothing'
     back = [(g, o) for g, o in P['M20G']['board'] if o[4] < 0]  # the front piece of the strip lies on the other side
     P['M20G']['longer piece'] = back
-    gear = size('M20G', ('case', 'lid', 'lid_screws', 'tray', 'longer piece', *(n for n in P['M20G'] if n in ('motor front_cap', 'motor rear_cap', 'motor stator'))))
+    gear = size(
+        'M20G',
+        (
+            'case',
+            'lid',
+            'lid_screws',
+            'tray',
+            'longer piece',
+            *(n for n in P['M20G'] if n in ('motor front_cap', 'motor rear_cap', 'motor stator')),
+        ),
+    )
     del P['M20G']['longer piece']
     if len(R['gears']) < 4:
         say('M20G', f"only {len(R['gears'])} places with a worm gear motor in data/axes.csv")
@@ -198,6 +244,7 @@ def look(X, L, say):
 
 def plants(plant, put):
     """Faults that somebody could make, each has to be noticed."""
+
     def shift(k, part, **v):  # 0 to 6: numbers of its first block
         def go(Y):
             Y['ops'][k][part] = [(g, tuple(q + v.get(f'n{i}', 0) if isinstance(q, (int, float)) else q for i, q in enumerate(o))) for g, o in Y['ops'][k][part]]  # fmt: skip
@@ -208,24 +255,71 @@ def plants(plant, put):
         return lambda Y: Y['ops'][k].update({part: [*Y['ops'][k][part], (1, ('box', *box))]})
 
     plant('the pocket is 0.3 less deep', fill('A15', 'body', (-7.4, 7.4, 6.7, 7.0, 9.5, 49)), 'no room at the body')
-    plant('the upper rods stand where they stood', lambda Y: Y['ops']['A15'].update(body_screws=[(1, ('cyl', 0.78, 45.0, 78.3, x, 6.4)) for x in (-6.4, 6.4)]), 'no room at the body screws')
-    plant('the rear cap is as high as the body', fill('A15L', 'rear_cap', (-7.5, 7.5, 8.4, 10.5, 94, 97)), 'no room at the rear cap')
+    plant(
+        'the upper rods stand where they stood',
+        lambda Y: Y['ops']['A15'].update(body_screws=[(1, ('cyl', 0.78, 45.0, 78.3, x, 6.4)) for x in (-6.4, 6.4)]),
+        'no room at the body screws',
+    )
+    plant(
+        'the rear cap is as high as the body',
+        fill('A15L', 'rear_cap', (-7.5, 7.5, 8.4, 10.5, 94, 97)),
+        'no room at the rear cap',
+    )
     plant('the magnets lie 1 beside the nut', shift('A15', 'nut_magnets', n5=1.0, n6=1.0), 'do not stand 4.8 apart')
-    plant('one magnet on the nut only', lambda Y: Y['ops']['A15L'].update(nut_magnets=Y['ops']['A15L']['nut_magnets'][:1]), 'do not stand 4.8 apart')
+    plant(
+        'one magnet on the nut only',
+        lambda Y: Y['ops']['A15L'].update(nut_magnets=Y['ops']['A15L']['nut_magnets'][:1]),
+        'do not stand 4.8 apart',
+    )
     plant('the frame of the gear is 1 higher', shift('M20G', 'board', n3=-1.0, n4=-1.0), 'from the axis')
-    plant('the board of the label motor 2 beside its magnet', shift('M20F', 'board', n5=2.0, n6=2.0), 'beside their magnet')
-    plant('the board of the pump lies on its magnet', shift('M36', 'board', n5=-0.4, n6=-0.4), 'between magnet and board')
+    plant(
+        'the board of the label motor 2 beside its magnet',
+        shift('M20F', 'board', n5=2.0, n6=2.0),
+        'beside their magnet',
+    )
+    plant(
+        'the board of the pump lies on its magnet', shift('M36', 'board', n5=-0.4, n6=-0.4), 'between magnet and board'
+    )
+
     def room(axis, part, size):
         return lambda Y: Y['rooms']['drawn'][axis].update({part: size})
 
-    plant('the winch of N17 drawn as wide as the bought one', room('N17/Z2', 'worm_motor', [25.0, 32.0, 63.0]), 'N17/Z2: Units')
-    plant('the hoist of H-Polymer without its unit', lambda Y: Y['rooms']['drawn'].pop('H-Polymer/Z4'), 'H-Polymer/Z4: Units')
-    plant('a holder for the bought gear motor', lambda Y: Y['rooms']['holders'].append('N17 Outer leaf winch'), 'still a holder')
-    plant('the label head without the arm of its board', lambda Y: Y['rooms']['drawn']['N19/F8'].pop('board_arm'), 'without arm')
+    plant(
+        'the winch of N17 drawn as wide as the bought one',
+        room('N17/Z2', 'worm_motor', [25.0, 32.0, 63.0]),
+        'N17/Z2: Units',
+    )
+    plant(
+        'the hoist of H-Polymer without its unit',
+        lambda Y: Y['rooms']['drawn'].pop('H-Polymer/Z4'),
+        'H-Polymer/Z4: Units',
+    )
+    plant(
+        'a holder for the bought gear motor',
+        lambda Y: Y['rooms']['holders'].append('N17 Outer leaf winch'),
+        'still a holder',
+    )
+    plant(
+        'the label head without the arm of its board',
+        lambda Y: Y['rooms']['drawn']['N19/F8'].pop('board_arm'),
+        'without arm',
+    )
     plant('the cells draw 7 of board behind the M36', lambda Y: Y['rooms'].update(back=7.0), 'behind the motor')
-    plant('another pocket in the program of the board', lambda Y: Y['strip'].update(numbers=[8.4, 6.4, 7.0, 6.9]), 'another pocket')
-    plant('A+ and B+ changed over in the plug', lambda Y: [r.update(value=r['value'].replace('2 A+, 3 B+', '2 B+, 3 A+')) for r in Y['steps']], 'six wires of the plug')
-    plant('only four wires at the encoder', lambda Y: [r.update(value=r['value'].replace(', 6 A-, 7 B-', '')) for r in Y['steps']], 'six wires of the plug')
+    plant(
+        'another pocket in the program of the board',
+        lambda Y: Y['strip'].update(numbers=[8.4, 6.4, 7.0, 6.9]),
+        'another pocket',
+    )
+    plant(
+        'A+ and B+ changed over in the plug',
+        lambda Y: [r.update(value=r['value'].replace('2 A+, 3 B+', '2 B+, 3 A+')) for r in Y['steps']],
+        'six wires of the plug',
+    )
+    plant(
+        'only four wires at the encoder',
+        lambda Y: [r.update(value=r['value'].replace(', 6 A-, 7 B-', '')) for r in Y['steps']],
+        'six wires of the plug',
+    )
     plant('two pins too few', put('M42', 'pins', pieces='8'), 'pins for')
 
 

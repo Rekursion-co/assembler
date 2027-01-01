@@ -1034,22 +1034,7 @@ def crane():
                 axis=0,
                 family='profile rail',
             ),
-            box(10, f'Belt clamp{s}', 240, 356, 2460.5, 2472.5, 602, 642, 'aluminium', 'lift'),
-            box(
-                11,
-                f'Clamp packer{s}',
-                240,
-                292,
-                2452,
-                2460.5,
-                602,
-                642,
-                'aluminium',
-                'lift',
-                to=['crosshead', f'Belt clamp{s}'],
-                axis=1,
-            ),
-        ]
+        ]  # the clamps of the belts are the units N01_Z6_belt_a and _b of feeds.py
     return out
 
 

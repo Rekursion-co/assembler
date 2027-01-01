@@ -251,7 +251,10 @@ def round_part(mat, size, n, who, key, step, axis):
         work = f'sawn, 3 mm longer, turn it and grind {"the outside to h6" if not seat else "the seat " + seat[0]}'
         room = 0 if seat else 0.5  # the whole outside is ground, so the bar has to be thicker
     elif 'h6' in grade:
-        work = f'cut {step[2] - size[k] if step else 1:.2g} mm longer, face both ends' + ', turn the thinner end or the steps as drawn' * (key in thin_ends())
+        work = (
+            f'cut {step[2] - size[k] if step else 1:.2g} mm longer, face both ends'
+            + ', turn the thinner end or the steps as drawn' * (key in thin_ends())
+        )
     else:
         work = 'sawn, 3 mm longer to turn'
     s = max(up(D + room, ROUND) or 0, step[1] if step and step[0].startswith('Saw') else 0)
@@ -428,7 +431,11 @@ def collect():
                     k = 'xyz'.find(P[i]['shape'][0])
                     add(r['grade'], blank[m, r['no'], i], n, f"{m} {r['no']}/{i}", k >= 0, axis=k if k >= 0 else None)
             else:
-                k = 'xyz'.find(P[ids[0]]['shape'][0]) if len(ids) == 1 and ids[0] in P else turnedends.rows_of_steps().get((m, r['no']), (-1,))[0]
+                k = (
+                    'xyz'.find(P[ids[0]]['shape'][0])
+                    if len(ids) == 1 and ids[0] in P
+                    else turnedends.rows_of_steps().get((m, r['no']), (-1,))[0]
+                )
                 add(
                     r['grade'], num(r['size'])[:3], n, f"{m} {r['no']}", k >= 0, f"{m}_{r['no']}", k if k >= 0 else None
                 )

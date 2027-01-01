@@ -133,7 +133,12 @@ def buying(B):
             line(c, item, k)
         for name, r in cellcabinet.air_table().items():  # the way out has no wires, so it is no device
             if name.startswith(c + ': ') and r['filter']:
-                line(c, cellcabinet.OWN_FILTER.format(r['filter']), int(r['filters']), note=f"way out for the air of the {name.split(': ')[1].lower()}")
+                line(
+                    c,
+                    cellcabinet.OWN_FILTER.format(r['filter']),
+                    int(r['filters']),
+                    note=f"way out for the air of the {name.split(': ')[1].lower()}",
+                )
         if hot := sum(d['item'] == 'TC1' for d in p.cell.devices):
             line(c, 'terminal cover 48 x 48', hot, note='over the terminals of 230 V of the temperature controllers')
         k = sum('speed, 0 to 5 V' in d['signal'] or 'falls from' in d['signal'] for d in p.cell.devices)
@@ -203,9 +208,11 @@ def fan_door(n, cabinet=''):
         '',
         f'Each fan needs an opening of 124 x 124 mm in the door. Seen from outside, from the lower left corner of the door, its middle stands at x {x} and y {cabinets.FAN_Y + cabinets.SIZE["filter fan"][1] / 2:g} mm. '
         f'Round it go four holes of {cabinets.FAN_HOLE:g} mm on a square of {cabinets.FAN_SQUARE} mm, for the screws M4 x 12 of our own fan M36C. The frame of a bought fan covers them.',
-        f'The air leaves above the fans, at the same x and at y {y:g} mm: openings of 125 x 125 mm with the same four holes, for our own exhaust filter {out[2]}.'
-        if out
-        else '**This cabinet is not in v1, so nobody has to build or cut anything here now.** Its way out for the air is not drawn yet. Before it runs, its door needs one above each fan, 125 x 125 mm, and rows in [cabinet_air.csv](../../Motors/inputs/cabinet_air.csv) like the cabinets of the first line.',
+        (
+            f'The air leaves above the fans, at the same x and at y {y:g} mm: openings of 125 x 125 mm with the same four holes, for our own exhaust filter {out[2]}.'
+            if out
+            else '**This cabinet is not in v1, so nobody has to build or cut anything here now.** Its way out for the air is not drawn yet. Before it runs, its door needs one above each fan, 125 x 125 mm, and rows in [cabinet_air.csv](../../Motors/inputs/cabinet_air.csv) like the cabinets of the first line.'
+        ),
     ]
 
 
@@ -218,24 +225,54 @@ def door_cuts(cabinet):
         return ['Its box makes so little heat that it needs no fan and no opening.', '']
     end = Q[0][0] == 'M36D'
     bought = cabinet.startswith('Motors:')
-    where = 'the narrow end of the cabinet, behind the door in the back wall of the cell' if end else 'the door of the bought cabinet' if bought else 'the lid'
-    T = [f'Openings in {where}, seen from outside, mm from its lower left corner{" with the lid closed" if end else ""}:', '']
+    where = (
+        'the narrow end of the cabinet, behind the door in the back wall of the cell'
+        if end
+        else 'the door of the bought cabinet' if bought else 'the lid'
+    )
+    T = [
+        f'Openings in {where}, seen from outside, mm from its lower left corner{" with the lid closed" if end else ""}:',
+        '',
+    ]
     x, y = ('44', '78') if end else (f'{cabinets.FAN_SQUARE / 2:g}',) * 2
-    T += table([(f'[{k}](../../Motors/made/{k}.pdf)', 'air in' if not i else 'air out', f'{a:g} / {b:g}', f'{w:g} x {h:g}', f'four of {cabinets.FAN_HOLE:g}, {x} to both sides, {y} up and down') for i, (k, a, b, w, h) in enumerate(Q)], ('for', '', 'middle x / y', 'opening', 'holes'))
+    T += table(
+        [
+            (
+                f'[{k}](../../Motors/made/{k}.pdf)',
+                'air in' if not i else 'air out',
+                f'{a:g} / {b:g}',
+                f'{w:g} x {h:g}',
+                f'four of {cabinets.FAN_HOLE:g}, {x} to both sides, {y} up and down',
+            )
+            for i, (k, a, b, w, h) in enumerate(Q)
+        ],
+        ('for', '', 'middle x / y', 'opening', 'holes'),
+    )
     if end:
         S = ownheads.slots('M36D')
-        T += ['', f"The door in the back wall has {len(S)} level slots of {ownheads.GRILLE['M36D']['sheet'][0]:g} x {S[0][1] - S[0][0]:.1f} at each of the same places and eight holes of 6 mm for rivet nuts M4: [drawings of the cell](../build/drawings.pdf). The bars of {ownheads.GRILLE['M36D']['bars'][1]:g} mm between the slots are steel and stay: a kick may break the printed grille, but no arm gets past them to the axes. A straight wire finds no way through the grilles."]
+        T += [
+            '',
+            f"The door in the back wall has {len(S)} level slots of {ownheads.GRILLE['M36D']['sheet'][0]:g} x {S[0][1] - S[0][0]:.1f} at each of the same places and eight holes of 6 mm for rivet nuts M4: [drawings of the cell](../build/drawings.pdf). The bars of {ownheads.GRILLE['M36D']['bars'][1]:g} mm between the slots are steel and stay: a kick may break the printed grille, but no arm gets past them to the axes. A straight wire finds no way through the grilles.",
+        ]
     elif bought:
-        T += ['', 'Nobody sells it with these openings, so the workshop cuts them: take the door off, put tape on it, mark both openings and the eight holes, drill the corners, cut with a jigsaw and break the edges. Paint them. Look first that no stiffener and no lock stands behind them: no data sheet shows the inside of the door. Then the cabinet is no longer IP66. The grilles keep every straight wire out, but not water from a hose.']
+        T += [
+            '',
+            'Nobody sells it with these openings, so the workshop cuts them: take the door off, put tape on it, mark both openings and the eight holes, drill the corners, cut with a jigsaw and break the edges. Paint them. Look first that no stiffener and no lock stands behind them: no data sheet shows the inside of the door. Then the cabinet is no longer IP66. The grilles keep every straight wire out, but not water from a hose.',
+        ]
     else:
-        T += ['', 'They stand on the sheet of the lid in the [drawings of the cell](../build/drawings.pdf). The lid lies outside of the housing, where no chip and no coolant flies. The grilles keep every straight wire out, but not water from a hose.']
+        T += [
+            '',
+            'They stand on the sheet of the lid in the [drawings of the cell](../build/drawings.pdf). The lid lies outside of the housing, where no chip and no coolant flies. The grilles keep every straight wire out, but not water from a hose.',
+        ]
     return T + ['']
 
 
 def doors():
     """Every way through the guard and what watches it. The tables of the line number the locks of its doors and name no side."""
     panels = [r for r in celldevices.rd('Frame/guard.csv') if r['kind'] in ('door', 'mouth')]
-    locks = sorted({r['device'] for r in celldevices.rd('Electrical/Safety/contacts.csv') if re.fullmatch(r'B\d+', r['device'])})
+    locks = sorted(
+        {r['device'] for r in celldevices.rd('Electrical/Safety/contacts.csv') if re.fullmatch(r'B\d+', r['device'])}
+    )
     gates = {r['item'] if 'item' in r else next(iter(r.values())) for r in celldevices.rd('Frame/guard_extra.csv')}
     order = {'front': 0, 'back': 1, 'left end': 2}
     out, left = [], list(locks)

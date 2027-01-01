@@ -19,7 +19,9 @@ GLUE = 'retaining compound for shafts. Leave it 24 h before it carries'
 def rule(kind, host, d, size, grade):
     """(fit, glued, is it the rod as it comes) of one end. kind: type of the joint, host: what the end goes into, d: its diameter, size and grade: of the part itself."""
     across = [(size[(k + 1) % 3], size[(k + 2) % 3]) for k in range(3)]
-    rod = 'h6' in grade and any(abs(a - d) < 0.02 and abs(b - d) < 0.02 for a, b in across)  # as thick as the whole part
+    rod = 'h6' in grade and any(
+        abs(a - d) < 0.02 and abs(b - d) < 0.02 for a, b in across
+    )  # as thick as the whole part
     if kind == 'ball bearing':
         return 'h6', False, rod
     if 'acetal' in host or 'POM' in host:
@@ -67,7 +69,10 @@ def table():
         for h in ends:
             p, j = P[h['item']], J[h['joint']]
             host = P.get(j['b'] if j['a'] == h['item'] else j['a'], {}).get('grade', '')
-            out[f.parent.name, h['item'], h['joint']] = (*rule(j['type'], host, float(h['dia']), [float(v) for v in p['size'].split('x')], p['grade']), float(h['dia']))
+            out[f.parent.name, h['item'], h['joint']] = (
+                *rule(j['type'], host, float(h['dia']), [float(v) for v in p['size'].split('x')], p['grade']),
+                float(h['dia']),
+            )
     return out
 
 

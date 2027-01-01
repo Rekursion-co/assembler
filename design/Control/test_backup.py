@@ -23,7 +23,10 @@ def test():
     ask = lambda ok, what: ok or bad.append(what)
     # every file that git leaves out here belongs to one line, so it must be in the copy
     for g in re.findall(r'^design/Control/(\S+)$', (H.parents[1] / '.gitignore').read_text(encoding='utf-8'), re.M):
-        ask(any(fnmatch.fnmatch(g.strip('/'), o.split('/')[0]) for o in run.OURS), f'.gitignore names {g}, and --backup does not copy it')
+        ask(
+            any(fnmatch.fnmatch(g.strip('/'), o.split('/')[0]) for o in run.OURS),
+            f'.gitignore names {g}, and --backup does not copy it',
+        )
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
         a, b, new = d / 'old computer', d / 'stick', d / 'new computer'

@@ -1,6 +1,7 @@
 """FreeCAD Python. Rebuild every part as a solid, cut the released hole table, compare removed volume with the exact feature volume,
 check every screw lines up, and write one STEP assembly per machine. Usage: python solidcheck.py index count
-With a folder behind it (partmodels.py does that) it writes one STEP file for each made part into that folder, and nothing else."""
+With a folder behind it (partmodels.py does that) it writes one STEP file for each made part into that folder, and nothing else.
+"""
 
 import sys
 
@@ -252,7 +253,9 @@ for m in names:
                 s.translate(V(-b_.XMin, -b_.YMin, -b_.ZMin))  # like the sheets: sizes count from the lowest corner
                 s.exportStep(str(EACH / f"{m}_{r['no']}.step"))
                 size = [round(x, 2) for x in (b_.XLength, b_.YLength, b_.ZLength)]
-                single.append(dict(part=f"{m}_{r['no']}", size=size, cm3=s.Volume / 1000, solids=len(s.Solids), valid=s.isValid()))
+                single.append(
+                    dict(part=f"{m}_{r['no']}", size=size, cm3=s.Volume / 1000, solids=len(s.Solids), valid=s.isValid())
+                )
         print(m, len(single), flush=True)
         continue
     shapes = list(S_.values())

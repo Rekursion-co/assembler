@@ -237,11 +237,24 @@ def machines(P, made):
     return out
 
 
+FLANGE = 'Motor flange'  # the part of Linear/build that only a unit with its motor on the end needs
+
+
+def motor_at():
+    """(axis, item) of a linear unit -> where its motor stands. The bought one comes with a flange for a motor on the end, ours gets its own."""
+    return {(r['axis'], r['item']): 'on the end' if r['arrangement'] == 'motor on the end' else 'beside it' for r in table('data/stages.csv') if r['part_number'].startswith('JKK60')}  # fmt: skip
+
+
 def own_units(B):
-    return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='Linear/build/drawings.pdf Linear/build/lengths.pdf' if r['kind'] == 'unit' else 'Stages/ball_screws.pdf') for r in B.own]  # fmt: skip
+    at = motor_at()
+    return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='Linear/build/drawings.pdf Linear/build/lengths.pdf' if r['kind'] == 'unit' else 'Stages/ball_screws.pdf Stages/own_nuts.pdf', motor=at[r['axis'], r['item']] if r['kind'] == 'unit' else '') for r in B.own]  # fmt: skip
 
 
-NUT = 40, 40, 30  # mm of aluminium round the nut of a ground screw that runs in a bracket: Linear/src/choose.py pays for this block
+NUT = (
+    40,
+    40,
+    30,
+)  # mm of aluminium round the nut of a ground screw that runs in a bracket: Linear/src/choose.py pays for this block
 
 
 def units_cut(own):
@@ -266,6 +279,8 @@ def units_cut(own):
                 if p['material'].startswith('plastic'):
                     continue
                 name = p['parts'].split(' + ')[0]
+                if name == FLANGE and r['motor'] != 'on the end':
+                    continue
                 more = f(s[long[name]]) - f(drawn[long[name]]) if name in long else 0
                 d = 2.7 if p['material'].startswith('EN AW') else 7.85
                 cut = re.sub(r'(finished size [\d.]+ x [\d.]+ x )[\d.]+', lambda m: m[1] + f"{f(s[long[name]]):g}" if name in long else m[0], p['cut'])  # fmt: skip
@@ -273,7 +288,7 @@ def units_cut(own):
         else:
             d = r['size'].split(' x ')[0]
             add('Cf53 induction hardened, ground h6', 'round', d, 0, f(r['long_mm']) + 2, 1, 'cut 2 mm longer with a grinding disc, a saw does not take it. Then ground, not turned', 7.85, f"{r['screw'] or 'screw'} {r['axis']}")  # fmt: skip
-            add('EN AW-6082-T6', 'flat', NUT[2], NUT[0], NUT[1], 1, 'sawn to size, 0/+0.5: block round the nut', 2.7, f"nut of {r['axis']}")  # fmt: skip
+            add('EN AW-6082-T6', 'flat', NUT[2], NUT[0], NUT[1], 1, 'sawn to size, 0/+0.5: housing of the nut, Stages/own_nuts.pdf', 2.7, f"nut of {r['axis']}")  # fmt: skip
     out = []
     for (m, form, t, w, ln, cut), g in sorted(G.items()):
         out.append(dict(no=f'UC{len(out) + 1:03d}', material=m, form=form, thickness_or_diameter_mm=say(t), width_mm=say(w) if w else '', length_mm=say(ln), pieces=g['pieces'], kg=round(g['pieces'] * kg(form, t, w, ln, g['dens']), 3), cut=cut, **{'for': '; '.join(f'{n} x {k}' for k, n in g['who'].items())}))  # fmt: skip
@@ -316,9 +331,27 @@ def own_motors(B):
         kind = 'gripper with two jaws: motor M15, screw M3, drive board' if mk == 'A15G' else MOTOR[core] + ('' if core == m else MORE.get(m, ' with brake'))  # fmt: skip
         file = next(p for p in ('Motors/inputs/step_motors.csv', 'Motors/inputs/magnet_motors.csv') if core in {r['motor'] for r in table(p)})  # fmt: skip
         sheet = f'Motors/made/{mk}.pdf'
-        out.append(dict(motor=mk, pieces=say(n), for_the_cells=say(B.cell_motors[mk]) if B.cell_motors[mk] else '', kind=kind, sizes_of=core, drawing=sheet if there(sheet) else file))
+        out.append(
+            dict(
+                motor=mk,
+                pieces=say(n),
+                for_the_cells=say(B.cell_motors[mk]) if B.cell_motors[mk] else '',
+                kind=kind,
+                sizes_of=core,
+                drawing=sheet if there(sheet) else file,
+            )
+        )
     for k, n in B.vents.items():
-        out.append(dict(motor=k, pieces=say(n), for_the_cells='', kind='exhaust filter of a cabinet with grille and filter mat, no motor', sizes_of='', drawing=f'Motors/made/{k}.pdf'))
+        out.append(
+            dict(
+                motor=k,
+                pieces=say(n),
+                for_the_cells='',
+                kind='exhaust filter of a cabinet with grille and filter mat, no motor',
+                sizes_of='',
+                drawing=f'Motors/made/{k}.pdf',
+            )
+        )
     return sorted(out, key=lambda r: r['motor'])
 
 

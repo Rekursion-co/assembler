@@ -988,12 +988,15 @@ def assembly():  # H-Assembly-jig/R7: two screwdriver spindles through the beam,
                 f.cy(8.6, 0, 0, 621, 640),
             ),
             FLAG,
-            'Holds the pulley and goes up through the plate. Bore 4.2, countersunk at the ground of the bore of 8.6. ' + SETS,
+            'Holds the pulley and goes up through the plate. Bore 4.2, countersunk at the ground of the bore of 8.6. '
+            + SETS,
             group='turns',
         )
         m.screws['M4x20 countersunk'] += 1
         motor(m, f, 'S', u, v, 620, 1, 0, shaft=23)
-        m.may |= {('home_flag', '# H-Assembly-jig_R7_-25 plate')}  # through its bore of 16. Its disc turns 4 mm above it: src/switchholder.py
+        m.may |= {
+            ('home_flag', '# H-Assembly-jig_R7_-25 plate')
+        }  # through its bore of 16. Its disc turns 4 mm above it: src/switchholder.py
         m.hole('beam', 'z', f.p(0, 0, 596), 10, 16, 'through, opening for the spindle')
         m.screws['M3x12'] += 4
         m.screws['hexagon key 2.5 mm'] += 1
@@ -1673,7 +1676,9 @@ def driver():  # N11/R4: screwdriver spindle, geared motor above in front of the
         'Carries the gearhead in front of the slide. Bore 25H7 for its centring, its four holes are countersunk from below. Countersink the four M4 holes behind: the motor passes 2 mm in front of them. Two threads M3 from below, 7 deep, for the bracket of the home switch.',
     )
     [m.hole('Z slide body 3', 'y', f.p(a, -10, w), 3.3, 12, 'M4 thread, 10 deep: angle of the motor') for a, w in r_]
-    for i, a in enumerate((11, 41)):  # steel grows a fifth as much as the printed bracket, electronics/I1/holders/flags.csv
+    for i, a in enumerate(
+        (11, 41)
+    ):  # steel grows a fifth as much as the printed bracket, electronics/I1/holders/flags.csv
         post(m, f, 3, 6, a, -55.4, 738.5, 750.5, f'home_post_{i + 1}')
     m.hole('Z slide body 2', 'z', f.p(0, 0, 735), 12.5, 15, 'through, opening for the spindle')
     [

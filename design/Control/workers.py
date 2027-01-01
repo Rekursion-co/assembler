@@ -27,7 +27,11 @@ def _job(i):
 def main():
     with multiprocessing.get_context('spawn').Pool(2) as pool:
         try:
-            print('NOT NOTICED: a job ended without a result,', len(list(results(pool, _job, list(range(6))))), 'of 6 came')
+            print(
+                'NOT NOTICED: a job ended without a result,',
+                len(list(results(pool, _job, list(range(6))))),
+                'of 6 came',
+            )
             return 1
         except RuntimeError as e:
             print('noticed:', e)

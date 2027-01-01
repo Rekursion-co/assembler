@@ -785,7 +785,11 @@ class Machine:
             setattr(s, 'limit', t + 4.0),
         )
         # the switch is off: it turns round here. So an axis that somebody has pushed outwards does not run against its end
-        over = s.phase == 1 and hasattr(s.bus, 'passed') and all(s.bus.passed(d) and not s.bus.standstill(d) for d in a['drives'])
+        over = (
+            s.phase == 1
+            and hasattr(s.bus, 'passed')
+            and all(s.bus.passed(d) and not s.bus.standstill(d) for d in a['drives'])
+        )
         if s.phase and not over and not all(s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm'] - s.moving[n]) < a.get('inpos', INPOS) for d in a['drives']):  # fmt: skip
             return  # a drive that has just lost its power stands still as well, but not where it should
         if s.phase == 0:

@@ -43,9 +43,18 @@ HEATERS = (  # machine, heater, W, V, temperature it needs, temperature where bo
 )
 MAINS = ('N09',)  # rails whose temperature controllers take 230 V. All others take 24 V: their rails have no 230 V
 OVEN_W, OVEN_LEAK = 6, 0.25  # W and mA of such a controller: 6 VA by its data sheet, the leakage is an assumption
-HUB_W, HUB_LEAK = 28, 0.25  # W from the mains and mA for the supply of one USB hub, 12 V 2 A by its data sheet. The leakage is an assumption
+HUB_W, HUB_LEAK = (
+    28,
+    0.25,
+)  # W from the mains and mA for the supply of one USB hub, 12 V 2 A by its data sheet. The leakage is an assumption
 HEATER_BREAKER = 20.0  # A, direct current, for the heater of 15.6 A. A 16 A breaker carries only 15.3 A at 40 C (Chint, table of the NB1-63), and the supply gives 21 A at most
-OWN_FANS = sum(int(r['fans']) for r in csv.DictReader(open(pathlib.Path(__file__).resolve().parents[1] / 'Motors/inputs/cabinet_air.csv', encoding='utf-8-sig')) if r['area'] == 'Cabinets')  # in the doors of the cabinets power, D1 and D2
+OWN_FANS = sum(
+    int(r['fans'])
+    for r in csv.DictReader(
+        open(pathlib.Path(__file__).resolve().parents[1] / 'Motors/inputs/cabinet_air.csv', encoding='utf-8-sig')
+    )
+    if r['area'] == 'Cabinets'
+)  # in the doors of the cabinets power, D1 and D2
 CENTRAL = (  # 24 V inside the power cabinet: feed, what hangs on it, A. Behind the battery unit, so that a door can be opened in a power cut. The fans stand in a power cut
     ('Battery unit', 'the three feeds below and 1 A to charge', 5.75),
     ('Safety circuit', 'safety controller, its contactors and relays, one door lock of 12 W and the horns', 1.6),
@@ -251,7 +260,17 @@ def plan(motors, rails, area, hubs):
     for m, name, w, v, need, limit in HEATERS:
         length = next(float(r['supply_m']) for r in rails if r['rail'] == m)
         if v == 48:
-            feed(f'{m} {name}', 'P-H1', 'rail ' + m, 'heater', 48, w / v, length, 0.04, cut=HEATER_BREAKER if w > 300 else 6.0)
+            feed(
+                f'{m} {name}',
+                'P-H1',
+                'rail ' + m,
+                'heater',
+                48,
+                w / v,
+                length,
+                0.04,
+                cut=HEATER_BREAKER if w > 300 else 6.0,
+            )
         heaters.append(
             dict(
                 machine=m,

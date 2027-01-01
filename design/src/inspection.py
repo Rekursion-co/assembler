@@ -136,7 +136,9 @@ def lines():
         by = C.Counter()
         for h in rd(f'{d.relative_to(H)}/holes.csv'):
             if h['kind'] in ('reamed', 'bearing bore', 'spigot'):
-                code = {'reamed': 'H7', 'bearing bore': 'N7'}.get(h['kind']) or turnedends.table()[d.name, h['item'], h['joint']][0]
+                code = {'reamed': 'H7', 'bearing bore': 'N7'}.get(h['kind']) or turnedends.table()[
+                    d.name, h['item'], h['joint']
+                ][0]
                 by[h['item'], h['kind'], float(h['dia']), h['depth'], code] += 1
         for (no, kind, s, deep, code), n in sorted(by.items()):
             up, low = (v / 1000 for v in fits.limits(s, code))

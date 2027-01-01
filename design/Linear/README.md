@@ -14,8 +14,11 @@ A slide with a lead screw that takes the place of the bought unit KK60. It has t
 | Four wheels | Turned, on two small bearings each |
 | Studs of two wheels | Thin necks that bend like springs. They keep the wheels pressed on when a wheel is out of round or the unit gets warm |
 | Base, blocks and carriage | Milled in the [mill cell](../Mill/README.md) |
+| Motor flange | Milled. Only the units with the motor on their end need it: 23 of 32 in the first line |
 
-The version with 300 mm has 40 parts and 21 screws and weighs 2.4 kg.
+The version with 300 mm has 40 parts and 21 screws and weighs 2.4 kg, without the flange.
+
+Where a ground screw runs in a bracket of a machine, its nut gets a housing of its own. It has the flange of the ball nut whose place it takes: [own_nuts.pdf](../Stages/own_nuts.pdf) shows the housing, the thread and how to cast the plastic.
 
 ## Where it fits
 
@@ -56,11 +59,13 @@ All of this is finding F146 in [findings.csv](../../planning/findings.csv).
 | [inputs/](inputs) | Limits, assumptions and prices. Change these |
 | `src/cell.py` | Parts, screws and moves of the unit |
 | `src/choose.py` | Decides for each axis, and writes the bill |
+| `src/nuts.py` | Housing of the nuts that run in a bracket, with its drawing and check |
 | [data/](data) | Generated, do not change |
 
 ```sh
 python design/Linear/src/cell.py --check
 python design/Linear/src/choose.py
+python design/Linear/src/nuts.py --check
 cd verify && cargo run --release -- linear
 ```
 

@@ -21,7 +21,21 @@ CELLS = {'Motors': 'motor cell', 'Mill': 'mill cell', 'Lathe': 'lathe cell', 'Ga
 OWN = {'T1': '../electronics/T1/holders', 'G1': '../electronics/G1/holders', 'I1': '../electronics/I1/holders'}
 # g/cm3 by the first word of the material that fits, in this order
 DENSITY = [('S\\d{3}|steel|C45|1\\.\\d{4}|spring|HSS|42CrMo|100Cr6', 7.85), ('EN AW|alumin', 2.7), ('polycarb|\\bPC\\b', 1.2), ('brass|CW\\d', 8.5), ('copper|Cu-', 8.96), ('PETG', 1.27), ('PA12|nylon|PA6', 1.03), ('POM', 1.41), ('PTFE', 2.2), ('PEEK', 1.31), ('acryl|PMMA', 1.19), ('GPO|G10|FR4', 1.85), ('mineral', 2.3), ('plywood', 0.68), ('NBR|silicone|rubber|PU ', 1.2), ('ferrite', 5.0)]  # fmt: skip
-INDEX = ['part', 'place', 'pieces', 'material', 'drawing', 'page', 'model', 'size_mm', 'cm3', 'kg', 'solids', 'valid', 'note']
+INDEX = [
+    'part',
+    'place',
+    'pieces',
+    'material',
+    'drawing',
+    'page',
+    'model',
+    'size_mm',
+    'cm3',
+    'kg',
+    'solids',
+    'valid',
+    'note',
+]
 
 
 def rd(p):
@@ -65,7 +79,9 @@ def cells():
             if r is None and Q[0].make == 'buy':
                 continue  # a bought screw whose ends a shop turns after our sheet
             if r is None:
-                sys.exit(f'{name}: {Q[0].name} is not in its cut list. Make the sheets again: python design/src/cellsheets.py {name}')
+                sys.exit(
+                    f'{name}: {Q[0].name} is not in its cut list. Make the sheets again: python design/src/cellsheets.py {name}'
+                )
             todo[own(CELLS[name], r['no'])] = Q[0].solid  # two sets of sheets may use the same number
             rows.append(dict(part=r['no'], place=CELLS[name], pieces=r['pieces'], material=r['material'], drawing=f'{name}/build/drawings.pdf', page=r['page'], note=r['parts'], listed=r['finished_kg']))  # fmt: skip
         if by:
@@ -81,7 +97,16 @@ def jigs():
     out = {}
     for j, R in G.items():
         x, y, z = (float(v) for v in R[0]['block'].split('x'))
-        holes = [['cyl', [float(r['x_mm']), float(r['y_mm']), -1.0], [float(r['x_mm']), float(r['y_mm']), z + 1.0], float(r['drill_mm']) / 2, 0] for r in R]
+        holes = [
+            [
+                'cyl',
+                [float(r['x_mm']), float(r['y_mm']), -1.0],
+                [float(r['x_mm']), float(r['y_mm']), z + 1.0],
+                float(r['drill_mm']) / 2,
+                0,
+            ]
+            for r in R
+        ]
         out[f'Jigs_{j}'] = dict(add=[['box', [0, 0, 0], [x, y, z], 0, 0]], cut=holes)
     return out
 
@@ -94,7 +119,11 @@ def pages():
     for r in rd('data/sheets.csv'):
         out[r['part']] = out[r['part'].split('_')[0]] = r['page']
     three = lambda s: re.findall(r'\d{3}', s)
-    for f in [*(H / 'Machines').glob('*/drawings.pdf'), *(H / 'Frame').glob('*drawings.pdf'), H / 'Parts/weldments.pdf']:
+    for f in [
+        *(H / 'Machines').glob('*/drawings.pdf'),
+        *(H / 'Frame').glob('*drawings.pdf'),
+        H / 'Parts/weldments.pdf',
+    ]:
         with fitz.open(f) as d:
             for i, q in enumerate(d, 1):
                 t = q.get_text()
@@ -112,7 +141,12 @@ def pages():
                 for k in no:
                     out.setdefault(f'{name}_{k}', i)
     # sheets of the holders. The printed ones have none: their solid is the drawing, FirstLine/Papers/Printing.md
-    for f, find in ((H / 'Holders/holders.pdf', r'\b(H\d{3})\b'), (H.parent / 'electronics/T1/holders/holders.pdf', r'^(T\d), '), (H.parent / 'electronics/G1/holders/holders.pdf', r'^(G\d), '), (H.parent / 'electronics/I1/holders/holders.pdf', r'^(I\d+), ')):
+    for f, find in (
+        (H / 'Holders/holders.pdf', r'\b(H\d{3})\b'),
+        (H.parent / 'electronics/T1/holders/holders.pdf', r'^(T\d), '),
+        (H.parent / 'electronics/G1/holders/holders.pdf', r'^(G\d), '),
+        (H.parent / 'electronics/I1/holders/holders.pdf', r'^(I\d+), '),
+    ):
         with fitz.open(f) as d:
             for i, q in enumerate(d, 1):
                 for k in re.findall(find, q.get_text(), re.M):
@@ -137,7 +171,9 @@ def spacers():
             if re.fullmatch(r'S\d\d', r['no']):
                 size = [float(v) for v in r['size'].split('x')]
                 rows = [q for q in rd(f.parent / 'joints.csv') if 'Spacer ' + q['key'] == r['name']]
-                out[f"{f.parent.name}_{r['no']}"] = dict(add=[['box', [0, 0, 0], size, 0, 0]], cut=[drilled(size, rows[0])])
+                out[f"{f.parent.name}_{r['no']}"] = dict(
+                    add=[['box', [0, 0, 0], size, 0, 0]], cut=[drilled(size, rows[0])]
+                )
     return out
 
 
@@ -171,9 +207,18 @@ def build(to):
         n = 3 * N
         jobs = [(src / 'solidcheck.py', 'frame', 0, T), *((src / 'solidcheck.py', i, n, T) for i in range(n))]
         jobs += [(src / 'cellsolid.py', i, N, T / 'list.json', T / f'cells{i}.json', T) for i in range(N)]
-        jobs += [(src / 'holdersolid.py', i, n, 'Stages') for i in range(n)] + [(src / 'stageparts.py', i, n) for i in range(n)]
-        jobs += [(src / 'holdersolid.py', i, N, 'Holders') for i in range(N)] + [(src / 'slides.py', '--build', i, n) for i in range(n)]
-        jobs += [(src / 'holdersolid.py', 0, 1, f) for f in OWN.values()] + [(src / 'units.py',), (src / 'feeds.py',), (src / 'slideown.py',), (H.parent / 'electronics/tools_coil/parts.py',)]
+        jobs += [(src / 'holdersolid.py', i, n, 'Stages') for i in range(n)] + [
+            (src / 'stageparts.py', i, n) for i in range(n)
+        ]
+        jobs += [(src / 'holdersolid.py', i, N, 'Holders') for i in range(N)] + [
+            (src / 'slides.py', '--build', i, n) for i in range(n)
+        ]
+        jobs += [(src / 'holdersolid.py', 0, 1, f) for f in OWN.values()] + [
+            (src / 'units.py',),
+            (src / 'feeds.py',),
+            (src / 'slideown.py',),
+            (H.parent / 'electronics/tools_coil/parts.py',),
+        ]
         if '--keep' in sys.argv:
             jobs = [q for q in jobs if len(q) > 3 and q[3] == T or q[0].name == 'cellsolid.py']
         run(jobs)
@@ -200,7 +245,18 @@ def model(r):
 def lines():
     """The rows of the index for the parts of the line, still without the measured columns."""
     page = pages()
-    rows = [dict(part=r['part'], place=r['place'], pieces=r['pieces'], material=r['material'], drawing=r['drawing'], page=page.get(name_in(r), ''), note='') for r in rd('FirstLine/Making/parts.csv')]
+    rows = [
+        dict(
+            part=r['part'],
+            place=r['place'],
+            pieces=r['pieces'],
+            material=r['material'],
+            drawing=r['drawing'],
+            page=page.get(name_in(r), ''),
+            note='',
+        )
+        for r in rd('FirstLine/Making/parts.csv')
+    ]
     for r in rows:
         if not r['page'] and 'printed' in r['material']:
             r.update(drawing='', note='printed: this solid is the drawing, FirstLine/Papers/Printing.md')
@@ -223,7 +279,16 @@ def index(to, rows):
         for r in rows:
             size, cm3, solids, valid = got[r['model']]
             d = density(r['material'])
-            w.writerow(dict(r, size_mm='x'.join(f'{v:g}' for v in size), cm3=round(cm3, 3), kg=round(cm3 * d / 1000, 4) if d else '', solids=solids, valid='yes' if valid else 'no'))
+            w.writerow(
+                dict(
+                    r,
+                    size_mm='x'.join(f'{v:g}' for v in size),
+                    cm3=round(cm3, 3),
+                    kg=round(cm3 * d / 1000, 4) if d else '',
+                    solids=solids,
+                    valid='yes' if valid else 'no',
+                )
+            )
 
 
 def find(part, T):
@@ -252,13 +317,22 @@ def read(to, names, i, n):
     for name in json.loads(pathlib.Path(names).read_text(encoding='utf-8'))[int(i) :: int(n)]:
         s = Part.read(str(pathlib.Path(to) / name))
         b = s.optimalBoundingBox(False, False)
-        out[name] = [[round(v, 2) for v in (b.XLength, b.YLength, b.ZLength)], sum(q.Volume for q in s.Solids) / 1000, len(s.Solids), s.isValid()]
+        out[name] = [
+            [round(v, 2) for v in (b.XLength, b.YLength, b.ZLength)],
+            sum(q.Volume for q in s.Solids) / 1000,
+            len(s.Solids),
+            s.isValid(),
+        ]
     (pathlib.Path(names).parent / f'read{i}.json').write_text(json.dumps(out), encoding='utf-8')
 
 
 def stock():
     """part -> its line in the cut list of the first line."""
-    return {re.sub(r'^(\S+) (\d+)$', r'\1_\2', n.strip()): r for r in rd('FirstLine/Making/cut_list.csv') for n in r['for'].split('; ')}
+    return {
+        re.sub(r'^(\S+) (\d+)$', r'\1_\2', n.strip()): r
+        for r in rd('FirstLine/Making/cut_list.csv')
+        for n in r['for'].split('; ')
+    }
 
 
 def comes_out(size, r):
@@ -294,7 +368,9 @@ def faults(rows, want, there, cut=None):
             bad.append(f'{p}: pieces or material differ from the list')
         if p in cut and f'{p}/rubber' not in cut and not comes_out([float(v) for v in r['size_mm'].split('x')], cut[p]):
             q = cut[p]
-            bad.append(f"{p}: {r['size_mm']} does not come out of {q['form']} {q['thickness_or_diameter_mm']} x {q['width_mm']} x {q['length_mm']}")
+            bad.append(
+                f"{p}: {r['size_mm']} does not come out of {q['form']} {q['thickness_or_diameter_mm']} x {q['width_mm']} x {q['length_mm']}"
+            )
         if r['solids'] != '1':
             bad.append(f"{p}: {r['solids']} bodies in place of one")
         if r['valid'] != 'yes':
@@ -337,16 +413,24 @@ def main():
             missing=(rows[:k] + rows[k + 1 :], there),
             twice=(rows + [rows[k]], there),
             steel=([dict(r, material='S275JR') if i == k else r for i, r in enumerate(rows)], there),
-            heavy=([dict(r, kg=str(float(r['kg'] or 1) * 1.2 + 0.01)) if r['part'] == 'Frame_001' else r for r in rows], there),
+            heavy=(
+                [dict(r, kg=str(float(r['kg'] or 1) * 1.2 + 0.01)) if r['part'] == 'Frame_001' else r for r in rows],
+                there,
+            ),
             pieces=([dict(r, solids='2') if i == k else r for i, r in enumerate(rows)], there),
             file=(rows, there - {rows[k]['model']}),
             stranger=(rows, there | {'old/part.step'}),
             short=(rows, there, stock() | {'Frame_001': dict(stock()['Frame_001'], length_mm='20')}),
         )
         blind = [n for n, (R, F, *Q) in plant.items() if not C.Counter(faults(R, want, F, *Q)) - base]
-        print(f'{len(plant) - len(blind)} of {len(plant)} planted faults noticed' + (', not: ' + ', '.join(blind) if blind else ''))
+        print(
+            f'{len(plant) - len(blind)} of {len(plant)} planted faults noticed'
+            + (', not: ' + ', '.join(blind) if blind else '')
+        )
         return bool(blind)
-    print(f'{len(rows)} kinds of parts, {sum(int(r["pieces"]) for r in rows)} pieces, {len(there)} models, {len(bad)} faults')
+    print(
+        f'{len(rows)} kinds of parts, {sum(int(r["pieces"]) for r in rows)} pieces, {len(there)} models, {len(bad)} faults'
+    )
     [print('  ', b) for b in bad[:60]]
     return bool(bad)
 
