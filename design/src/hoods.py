@@ -32,7 +32,7 @@ PLATE = 'G5'  # in inputs/guard_openings.csv
 WAYS = {
     'H-Stock-saw': [(825.4, 2741.4, 1120), (914, 2830, 1120), (1188, 2830, 1120), (1188, 2996, 1120)],
     'H-Polymer': [(1466, 2694, 1225), (1455, 2996, 1225)],
-    'N09': [(970, 2746, 2238), (970, 2950, 2241), (970, 3050, 2268), (970, 3170, 2290)],
+    'N09': [(970, 2746, 2238), (970, 2980, 2236), (970, 3070, 2270), (970, 3170, 2290)],
 }
 FUME = ('N09', 'H-Polymer', 'Solder bench', 'Glue bench')  # ends of the fume extractor in the first line
 CHIP = ('H-Stock-saw',)
@@ -94,13 +94,15 @@ def line(P, step=10.0):
 
 
 def corridors():
-    """Boxes of the hoses, for the rails of the electronics, which look for a free place by themselves."""
+    """Boxes of the hoses with 10 mm round them, for the rails of the electronics, which look for a free place by themselves."""
     import numpy as np
 
     out = []
     for P in WAYS.values():
         L = np.array(line(P)[0])
-        out += [[L[i : i + 6].min(0) - HOSE / 2, L[i : i + 6].max(0) + HOSE / 2] for i in range(0, len(L) - 1, 5)]
+        out += [
+            [L[i : i + 6].min(0) - HOSE / 2 - 10, L[i : i + 6].max(0) + HOSE / 2 + 10] for i in range(0, len(L) - 1, 5)
+        ]
     return np.array(out)
 
 
@@ -319,7 +321,16 @@ def draw(F, R):
 
     def size(a, p, q, t, off=(0, 3), **k):
         a.annotate('', p, q, arrowprops=dict(arrowstyle='<->', lw=0.7, shrinkA=0, shrinkB=0))
-        a.text((p[0] + q[0]) / 2 + off[0], (p[1] + q[1]) / 2 + off[1], t, fontsize=8, ha='center', va='bottom', **k)
+        a.text(
+            (p[0] + q[0]) / 2 + off[0],
+            (p[1] + q[1]) / 2 + off[1],
+            t,
+            fontsize=8,
+            ha='center',
+            va='bottom',
+            bbox=dict(fc='w', ec='none', pad=0.6),
+            **k,
+        )
 
     def say(fig, x, y, L, step=0.021, **k):
         for i, t in enumerate(L):
@@ -361,7 +372,7 @@ def draw(F, R):
                 if k == (0, 2):
                     a.add_patch(Circle((u[0], v[0]), HOSE / 2, fc='none', ec=C[m], lw=1.3))
                     a.add_patch(Circle((u[-1], v[-1]), HOSE / 2, fc='none', ec=C[m], lw=1.3))
-                a.text(u[-1] + 70, v[-1], m, color=C[m], fontsize=9, va='center')
+                a.text(u[-1] + 70, v[-1], m, color=C[m], fontsize=9, va='center', bbox=dict(fc='w', ec='none', pad=0.6))
             if k == (0, 1):
                 a.axhline(F['inside'], color='k', lw=1)
                 a.text(520, F['inside'] + 8, 'inner face of the guard', fontsize=8)
@@ -372,6 +383,7 @@ def draw(F, R):
                 a.text(g['from'], g['z0'] - 30, f'plate {PLATE} in the guard', fontsize=8, va='top')
                 a.axhline(F['high'], color='k', lw=0.6, ls=':')
                 a.text(520, F['high'] + 8, 'upper edge of the guard', fontsize=8)
+        over = min(p[2] for p in L['N09'][0] if F['inside'] <= p[1] <= F['inside'] + 25) - HOSE / 2 - F['high']
         T = ['WAY OF EACH HOSE, its middle line, x / y / z']
         for m, P in F['ways'].items():
             _, r, n = L[m]
@@ -380,8 +392,8 @@ def draw(F, R):
                 f'{m}: {n / 1000:.2f} m, bends of {r:.0f} mm' if r < 399 else f'{m}: {n / 1000:.2f} m, nearly straight',
             ]
             T += ['    ' + ' / '.join(f'{v:g}' for v in p) for p in P]
-        T += ['', 'The hose of H-Stock-saw goes on to the extractor for CHIPS, all others to the extractor for FUMES.', 'Never join the two.', '',
-              'H-Stock-saw and H-Polymer leave the guard through its plate, N09 over its upper edge. Put a', 'split piece of hose over the edge there. Outside, the hoses go up the guard, above the line', f'and down to the extractors: data/floor.csv and Papers/Floor_plan.md.', '',
+        T += ['', 'The hose of H-Stock-saw goes on to the extractor for CHIPS, all others to the', 'extractor for FUMES. Never join the two.', '',
+              'H-Stock-saw and H-Polymer leave the guard through its plate, N09 over its upper edge, above', f'a door: hang it with a band from the frame so that {over:.0f} mm stay free and the door can open.', 'Outside, the hoses go up the guard, above the line and down to the extractors:', 'data/floor.csv and Papers/Floor_plan.md.', '',
               f'Take a hose that bears a bend of {BEND:.0f} mm at its middle without a kink. One clamp at each end.', 'Bend 10 mm of its steel wire under a screw of the metal part beside it: that earths the hose.', '',
               f'The plate is a part of the guard: clamps and plate come off only with a tool, and only when', 'the machine is switched off and locked.']  # fmt: skip
         say(fig, 0.62, 0.9, T)
@@ -414,7 +426,7 @@ def draw(F, R):
             a.add_patch(Rectangle((0, -d / 2), b['long'], d, fc='none', ec='k', lw=1 if d == PIPE else 0.5))
             q = [
                 (b['at'] + t * c + s * d / 2 * -c, t * c + s * d / 2 * c)
-                for t, s in ((0, -1), (b['arm'], -1), (b['arm'], 1), (0, 1))
+                for t, s in ((PIPE / 2 / c + d / 2, -1), (b['arm'], -1), (b['arm'], 1), (PIPE / 2 / c - d / 2, 1))
             ]
             a.add_patch(Polygon(q, closed=False, fc='none', ec='k', lw=1 if d == PIPE else 0.5))
         size(a, (0, -PIPE / 2 - 10), (b['long'], -PIPE / 2 - 10), f"{b['long']:g}")
@@ -441,7 +453,7 @@ def draw(F, R):
         a.add_patch(Polygon([(390, 0), (390 + h['foot'], 0), (390 + h['foot'], h['thick']), (390 + h['thick'], h['thick']), (390 + h['thick'], h['high']), (390, h['high'])], fc='0.6', ec='k'))  # fmt: skip
         size(a, (390, -14), (390 + h['foot'], -14), f"{h['foot']:g}")
         a.text(396, 120, 'work on this side,\nat most 120 mm\nfrom the plate', fontsize=8)
-        say(fig, 0.68, 0.47, [f"Blank {h['wide']:g} x {h['high'] + h['foot'] - 3:g}, 2 mm, one fold. Flat part of the foot: two holes Ø5.5,", '40 from the sides and 20 from the front edge. The collar stands behind, four M4x12 with nut.', 'A strip of thin paper glued to the upper edge of the hole shows that it draws.'], 0.019, fontsize=8.5)  # fmt: skip
+        say(fig, 0.68, 0.47, [f"Blank {h['wide']:g} x {h['high'] + h['foot'] - 3:g}, 2 mm, one fold. Flat part of the foot: two holes Ø5.5,", '40 from the sides and 20 from the front edge.', 'The collar stands behind, four M4x12 with nut.', 'A strip of thin paper glued to the upper edge of the hole shows that it draws.'], 0.019, fontsize=8.5)  # fmt: skip
         fig.text(
             0.04, 0.47, f'{"Piece":38}{"first line":>11}{"every line":>11}   Material', fontsize=9, family='monospace'
         )
@@ -536,34 +548,35 @@ def test():
     find = lambda k, **w: next(r for r in X[k] if all(r[a] == b for a, b in w.items()))  # noqa: E731
     move = lambda m, i, p: X['ways'][m].__setitem__(i, p)  # noqa: E731
     cases = {
-        'a hose through a rail': lambda: X['ways'].update({'N09': [(970, 2746, 2238), (970, 2860, 2238), (1040, 2950, 2241), (970, 3050, 2268), (970, 3170, 2290)]}),
-        'a hose through the printer': lambda: X['ways'].update({'H-Stock-saw': [(825.4, 2741.4, 1120), (1000, 2780, 1120), (1188, 2830, 1120), (1188, 2996, 1120)]}),
-        'a hose with a kink': lambda: X['ways'].update({'H-Stock-saw': [(825.4, 2741.4, 1120), (954, 2870, 1120), (1188, 2870, 1120), (1188, 2996, 1120)]}),
-        'two hoses through each other': lambda: X['ways'].update({'H-Polymer': [(1466, 2694, 1225), (1188, 2996, 1150)]}),
-        'a hose that ends before the plate': lambda: move('H-Polymer', 1, (1455, 2950, 1225)),
-        'a plate that is too small': lambda: X['plate'].update(to='1480'),
-        'no plate': lambda: X.update(plate=None),
-        'a plate across two panels': lambda: X['plate'].update({'from': '900'}),
-        'a hose that the edge of the guard cuts': lambda: move('N09', 2, (970, 3050, 2240)),
-        'a place without a hose': lambda: X['fumes'].append(dict(X['fumes'][0], place='N08')),
-        'a hose for nothing': lambda: X['watch'].remove(find('watch', machine='H-Stock-saw')),
-        'less air through the printer': lambda: find('fumes', place='H-Polymer').update(air_m3_h='40'),
-        'another hole in the wall': lambda: next(h for h in X['holes'] if h['what'].startswith('opening, through: outlet')).update(diameter='70'),
-        'a bench hood farther away': lambda: find('fumes', place='Solder bench').update(distance_m='0.2'),
-        'a canopy that nobody drew': lambda: X['made'].remove('feeds_N09_canopy_canopy'),
-        'a gate too few': lambda: X['kit']['gate'].update(quantity='10'),
-        'branch pieces that nobody makes': lambda: X['kit'].pop('branch piece'),
-        'a machine whose hose nobody fits': lambda: X['steps']['N09'].clear(),
-        'an old price': lambda: X.update(price=X['price'].replace(' gates at ', ' valves at ')),
+        ('a hose through a rail', 'deep in rail'): lambda: X['ways'].update({'N09': [(970, 2746, 2238), (970, 2820, 2200), (970, 2980, 2236), (970, 3170, 2290)]}),
+        ('a hose through the printer', 'deep in H-Polymer'): lambda: X['ways'].update({'H-Stock-saw': [(825.4, 2741.4, 1120), (1000, 2800, 1060), (1250, 2700, 1040), (1300, 2996, 1120)]}),
+        ('a hose with a kink', 'bends with'): lambda: X['ways'].update({'H-Stock-saw': [(825.4, 2741.4, 1120), (954, 2870, 1120), (1188, 2870, 1120), (1188, 2996, 1120)]}),
+        ('two hoses through each other', 'meet:'): lambda: X['ways'].update({'H-Polymer': [(1466, 2694, 1225), (1188, 2996, 1150)]}),
+        ('a hose that ends before the plate', 'before its collar'): lambda: move('H-Polymer', 1, (1455, 2950, 1225)),
+        ('a plate that is too small', 'does not fit'): lambda: X['plate'].update(to='1480'),
+        ('no plate', 'has no plate'): lambda: X.update(plate=None),
+        ('a plate across two panels', 'clear part of one panel'): lambda: X['plate'].update({'from': '900'}),
+        ('a hose that the edge of the guard cuts', 'upper edge'): lambda: move('N09', 2, (970, 3050, 2240)),
+        ('a place without a hose', 'no hose begins there'): lambda: X['fumes'].append(dict(X['fumes'][0], place='N08')),
+        ('a hose for nothing', 'nothing is drawn off'): lambda: X['watch'].remove(find('watch', machine='H-Stock-saw')),
+        ('less air through the printer', 'Pa behind the hole'): lambda: find('fumes', place='H-Polymer').update(air_m3_h='40'),
+        ('another hole in the wall', 'the same hole'): lambda: next(h for h in X['holes'] if h['what'].startswith('opening, through: outlet')).update(diameter='70'),
+        ('a bench hood farther away', 'another hood'): lambda: find('fumes', place='Solder bench').update(distance_m='0.2'),
+        ('a canopy that nobody drew', 'is not drawn'): lambda: X['made'].remove('feeds_N09_canopy_canopy'),
+        ('a gate too few', '10 x gate'): lambda: X['kit']['gate'].update(quantity='10'),
+        ('branch pieces that nobody makes', '0 x branch piece'): lambda: X['kit'].pop('branch piece'),
+        ('a machine whose hose nobody fits', 'no step'): lambda: X['steps']['N09'].clear(),
+        ('an old price', 'price of the extraction'): lambda: X.update(price=X['price'].replace(' gates at ', ' valves at ')),
     }  # fmt: skip
     missed = []
-    for name, do in cases.items():
+    for (name, word), do in cases.items():
         X = copy.deepcopy(F)
         globals()['X'] = X
         do()
         got = errors(X)
-        print(('found ' if got else 'MISSED'), name, '|', got[0][:110] if got else '')
-        missed += [] if got else [name]
+        hit = [b for b in got if word in b]
+        print(('found ' if hit else 'MISSED'), name, '|', (hit or got or [''])[0][:110])
+        missed += [] if hit else [name]
     print(f'{len(cases)} faults planted, {len(missed)} missed')
     return bool(missed)
 
