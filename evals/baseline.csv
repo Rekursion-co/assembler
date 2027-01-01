@@ -829,7 +829,7 @@ physics.loads_fall,PASS,0,lower,
 physics.loads_sink,PASS,0,lower,
 physics.oven_able,FAIL,0.9,higher,F104
 physics.placing,PASS,0.1245,lower,
-physics.room,FAIL,73.3004,lower,F117
+physics.room,FAIL,61.0615,lower,F117
 physics.short_alone,PASS,0,lower,
 physics.short_heat,PASS,0.541,lower,
 physics.stop_end,PASS,0,lower,
