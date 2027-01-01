@@ -1876,6 +1876,7 @@ def scorer():
         *(hx(4.02, y + s * 8.5, 559.7, 880, 915) for s in (1, -1)),
         *(hz(4.5, 895, y + s * 8.6, 530, 545) for s in (1, -1)),
         *(hx(2.05, y + s * 9.5, 548, 900, 909) for s in (1, -1)),
+        hx(2.05, y + 9.6, 554.5, 902, 909),
     )
     m.add(
         'body',
@@ -1970,26 +1971,19 @@ def scorer():
         group='fixed',
     )
     m.screws['M3x14'] += 2
+    # a cup hangs in the channel of the body, above the cam bar. It slides out towards the wire, below the blades
     m.add(
-        'funnel',
+        'cup',
         cut(
-            fuse(
-                (
-                    box(908.05, 911, y - 9.8, y + 9.8, 545.5, 556)
-                    if False
-                    else box(898.6, 908, y - 4.0, y + 4.0, 566.2, 576)
-                ),
-                box(903.4, 908, y - 4, y + 16, 566.2, 574.4),
-            ),
-            box(899.6, 907, y - 3.0, y + 3.0, 570.5, 577),
-            hy(3.6, 905.7, 570.3, y - 2, y + 17),
+            fuse(box(886, 911, y - 4, y + 4, 552, 574.5), box(908, 910.5, y - 4, y + 13, 552.5, 565)),
+            box(887, 910, y - 3, y + 3, 553.2, 576),
+            hx(2.7, y + 9.6, 554.5, 905, 912),
         ),
         'PETG, printed',
-        'Catches the piece of insulation. Hose 5 mm to the small extractor, over a 24 V valve.',
+        'Catches the pieces of insulation, they fall. It has room for 100. Empty it after every 80 leads: one screw M2.5 on its front, then pull it out towards the wire.',
         group=g,
     )
     m.screws['M2.5x8'] += 1
-    m.screws['valve 24 V, 5 mm hose'] += 1
     m.screws['O-ring 14x1.5'] += 1
     m.may |= {('blade_left', '# lead'), ('blade_right', '# lead'), ('lever_left', '# lead')}
     return twin(m, 1025.0, {'-1vacuum scorer': '1vacuum scorer', 'strip-1': 'strip1'})
