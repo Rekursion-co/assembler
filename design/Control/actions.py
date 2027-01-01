@@ -15,7 +15,7 @@ KIND = (
     (r'magnet|coupler|FluxLatch|magnetic holder', 'magnet'),
     (r'vacuum valve', 'valve'),
     (r'pump', 'pump'),
-    (r'strobe|darkfield|light|reader|imager|laser|vacuum scorer|driver|recorder', 'look'),
+    (r'strobe|darkfield|light|reader|imager|laser|driver|recorder', 'look'),
     (r'heater|chuck|cooling', 'heat'),
     (r'brake', 'brake'),
     (r'contact \d+|test module', 'measure'),

@@ -16,6 +16,7 @@ Whole line,Copy of the settings and records,1 week,"python run.py --backup, on a
 N09,Limits of the oven,12 months,Line V9,Both limits open,assumption,
 H-Stock-saw,Saw blade,when the motor of the blade comes near its limit,"Change with gloves, own padlock in the door switch",Cut square within 0.1 mm,assumption,
 N07,Crimp die,each new reel of wire or terminals,Work step CR1: height and pull of five crimps,0.91 to 0.99 mm and 30 N,data,Papers/hand_steps_form.csv#0.91
+N07,Cups below the stripping blades,80 leads,"One screw M2.5 each, pull the cup out towards the wire, shake the pieces of insulation out",Cup empty and its screw tight,assumption,
 Lamps,Lamps of the cameras and signal lamps,1 month,"Look at each. Light diodes, no lamp has to be changed by plan",All light up,assumption,
 Motors,Springs of press and pin,30 days,The cell does it by itself with its force block,The program compares,data,"Control/cells/care.csv#springs of press and pin,30"
 Motors,Glue needle,1 day,Look at the last motor,Glue all round both caps,data,"Control/cells/care.csv#Motors,glue,1"
