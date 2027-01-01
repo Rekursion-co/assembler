@@ -15,12 +15,14 @@ import collections as C, csv, json, os, pathlib, re, shutil, subprocess, sys, te
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(H / 'src'))
+import ownmotors, ownparts, vacuum  # noqa: E402
+
 FC = os.environ.get('FREECAD_PYTHON', 'C:/Program Files/FreeCAD 26.3/bin/python.exe')
 N = int(os.environ.get('MODEL_WORKERS', '3'))
 CELLS = {'Motors': 'motor cell', 'Mill': 'mill cell', 'Lathe': 'lathe cell', 'Gauge': 'gauge cell', 'Linear': 'own linear unit', 'Mill/pallet': 'pallets of the mill cell', 'Mill/clip': 'tool clip of the mill cell'}  # fmt: skip
 OWN = {'T1': '../electronics/T1/holders', 'G1': '../electronics/G1/holders', 'I1': '../electronics/I1/holders'}
 # g/cm3 by the first word of the material that fits, in this order
-DENSITY = [('S\\d{3}|steel|C45|1\\.\\d{4}|spring|HSS|42CrMo|100Cr6', 7.85), ('EN AW|alumin', 2.7), ('polycarb|\\bPC\\b', 1.2), ('brass|CW\\d', 8.5), ('copper|Cu-', 8.96), ('PETG', 1.27), ('PA12|nylon|PA6', 1.03), ('POM', 1.41), ('PTFE', 2.2), ('PEEK', 1.31), ('acryl|PMMA', 1.19), ('GPO|G10|FR4', 1.85), ('mineral', 2.3), ('plywood', 0.68), ('NBR|silicone|rubber|PU ', 1.2), ('ferrite', 5.0)]  # fmt: skip
+DENSITY = [('M270', 7.65), ('bronze', 8.8), ('glass fibre', 1.85), ('epoxy', 1.6), ('polyurethane', 1.2), ('S\\d{3}|steel|C45|1\\.\\d{4}|spring|HSS|42CrMo|100Cr6', 7.85), ('EN AW|alumin', 2.7), ('polycarb|\\bPC\\b', 1.2), ('brass|CW\\d', 8.5), ('copper|Cu-', 8.96), ('PETG', 1.27), ('ASA', 1.07), ('PA12|nylon|PA6', 1.03), ('POM', 1.41), ('PTFE', 2.2), ('PEEK', 1.31), ('acryl|PMMA', 1.19), ('GPO|G10|FR4', 1.85), ('mineral', 2.3), ('plywood', 0.68), ('NBR|silicone|rubber|PU ', 1.2), ('ferrite', 5.0)]  # fmt: skip
 INDEX = [
     'part',
     'place',
@@ -87,6 +89,24 @@ def cells():
         if by:
             sys.exit(f'{name}: no shape for {", ".join(by)}')
     return todo, [dict(r, model=model(r)) for r in rows]
+
+
+def supply():
+    """Tank and foot of the vacuum supply."""
+    return [dict(r, model=model(r)) for r in vacuum.made()]
+
+
+def motors():
+    """The made parts of our own motors. Wire, winding and what is poured by hand have no model: the steps of the motor tell about them."""
+    want = {r['motor']: int(float(r['pieces'])) for r in rd('FirstLine/Making/own_motors.csv')}
+    kinds = ownparts.all_kinds()
+    made = {(k, p['key']) for k in want for p in kinds[k].parts if p['how'] == 'make' and p['ops']}
+    rows = [
+        dict(part=f"{r['motor']}_{r['part']}", place='own motors', pieces=str(int(float(r['pieces'])) * want[r['motor']]), material=r['material'], drawing=r['sheet'], page=r['page'], note=r['name'])
+        for r in rd('Motors/made/parts.csv')
+        if (r['motor'], r['part']) in made and r['page'] and not re.search('wire|epoxy, filled', r['material'])
+    ]  # fmt: skip
+    return [dict(r, model=model(r)) for r in rows]
 
 
 def jigs():
@@ -199,6 +219,7 @@ def build(to):
         sys.exit(f'{to} is not empty. Name a new folder')
     todo, more = cells()
     todo |= jigs() | spacers()
+    more += supply() + motors()
     with tempfile.TemporaryDirectory(dir=to) as t:
         T = pathlib.Path(t)
         (T / 'list.json').write_text(json.dumps(todo), encoding='utf-8')
@@ -218,14 +239,21 @@ def build(to):
             (src / 'feeds.py',),
             (src / 'slideown.py',),
             (H.parent / 'electronics/tools_coil/parts.py',),
+            (src / 'vacuum.py', '--solids', T),
         ]
         if '--keep' in sys.argv:
             jobs = [q for q in jobs if len(q) > 3 and q[3] == T or q[0].name == 'cellsolid.py']
         run(jobs)
+        want = {r['motor'] for r in rd('FirstLine/Making/own_motors.csv')}
+        ownmotors.solids({k: M for k, M in ownparts.all_kinds().items() if k in want}, T)
         rows, more_rows = lines(), more
         lost = []
         for r in rows + more_rows:
-            f = T / f"{own(r['place'], r['part'])}.step" if r in more_rows else find(r['part'], T)
+            f = (
+                T / f"{own(r['place'], r['part'])}.step"
+                if r in more_rows and r['place'] not in ('vacuum supply', 'own motors')
+                else find(r['part'], T)
+            )
             if not f or not f.exists():
                 lost.append(r['part'])
                 continue
@@ -385,7 +413,9 @@ def faults(rows, want, there, cut=None):
 
 
 def wanted():
-    want = {r['part']: (r['pieces'], r['material'], '') for r in rd('FirstLine/Making/parts.csv')}
+    want = {
+        r['part']: (r['pieces'], r['material'], '') for r in rd('FirstLine/Making/parts.csv') + vacuum.made() + motors()
+    }
     for name in CELLS:
         want |= {r['no']: (r['pieces'], r['material'], r['finished_kg']) for r in rd(f'{name}/build/cut_list.csv')}
     return want
@@ -399,7 +429,7 @@ def main():
     if H.parent in to.parents:
         sys.exit('Name a folder outside the repository: solids do not belong in git')
     if '--index' in sys.argv:
-        index(to, lines() + cells()[1])
+        index(to, lines() + cells()[1] + supply() + motors())
     elif not {'--check', '--test'} & {*sys.argv}:
         build(to)
     with open(to / 'index.csv', encoding='utf-8', newline='') as f:

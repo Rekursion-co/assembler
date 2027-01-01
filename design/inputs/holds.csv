@@ -19,6 +19,5 @@ N10,latching magnet-1,z-1,centre,^lift retained,^clear tabs,,,,
 N10,latching magnet1,z1,centre,^lift retained,^clear tabs,,,,
 N11,Vacuum valve,bit,screw,^Lift and check|^wrong length,^Vent and withdraw,yes,,,
 N14,Vacuum valve,head,left right,^prove 8.14|^lift$,^vent and retract|^withdraw,yes,,,
-N16,Vacuum valve,,,^Vacuum wipe,^Integrate heights|END,,,,"only sucks while the cloth wipes the stencil. The stencil has openings, so nobody waits for a vacuum"
 N17,Vacuum valve,head,tote,^Lift above pilots,^Lock and vent,yes,,,
 S-Service-cassette,FluxLatch,lift,kit,^Lift through spring|^Extract spare,^Withdraw head,,,persistent grip reta,the cassette in use stays locked between two jobs

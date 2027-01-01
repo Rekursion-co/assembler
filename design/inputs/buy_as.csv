@@ -105,7 +105,7 @@ control,mains cable 3 x 1\.5 mm2,standard,any Australian cable shop,AS/NZS 3191 
 control,single wire 2\.5 mm2,standard,any Australian cable shop,AS/NZS 5000.1 V-90 single core,"2.5 mm2 stranded, 0.6/1 kV: brown, blue, red and black in equal lengths",,,page,,quantity in metres
 control,earth wire 6 mm2,standard,any Australian cable shop,AS/NZS 5000.1 V-90 single core,"6 mm2 stranded, green and yellow",,,page,,quantity in metres
 control,CS-10MB?,made here,made here,\0,"10 m of shielded motor cable with 4 wires for 2.5 A, 6 wires if the motor has a brake, about 7 mm round, and 10 m of shielded encoder cable with 4 pairs, about 6 mm round. The plugs of motor and drive are fitted here",,,page,,"the kind of cable is not chosen yet, see finding F166"
-control,drawing in README,made here,made here,vacuum tank,"square aluminium tube 60 x 60 x 3 mm, 110 mm long, two bonded caps, 0.3 L",,,page,,
+control,vacuum tank 0.3 L,list,metal merchant,,"for one tank: 95 mm square tube 60 x 60 x 3 EN AW-6060-T66, 62 mm flat 60 x 15 EN AW-6082-T6, sheet 3 mm EN AW-5754 62 x 62. Cut, milled and glued here",Electrical/vacuum_lines.pdf,,page,,
 control,earth bar 25 screws,made here,made here,earth bar,"copper flat CW004A 25 x 5 x 420 mm, 25 holes tapped M6 in one row, pitch 16 mm, first hole 18 mm from the end, two holes 7 mm for the fixing 9 mm from each end",,,page,,
 control,ring lug M6 6 mm2,standard,any,DIN 46237 ring lug 6-6,"insulated ring lug, 4 to 6 mm2, hole for M6, with a toothed washer DIN 6797 A 6.4",,,page,,
 control,ferrule (\S+) mm2,standard,any,DIN 46228-4 ferrule,"insulated ferrule for \1 mm2, 8 mm long (12 mm from 4 mm2 up), by the bag",,,page,,
@@ -234,6 +234,9 @@ slides,toughened epoxy,catalogue,3M,Scotch-Weld DP420,"toughened two part epoxy,
 slides,band clamp 12 mm,standard,any,DIN 3017-1 worm drive clamp,"stainless, band 12 mm, 60 to 80 mm",,,page,,
 slides,"cleat, polyurethane.*",made here,belt supplier,cleat,"polyurethane 24 x 13 x 4 mm, 92 Shore A, welded across the belt by its supplier at the pitch of the drawing",Units/feeds.pdf,,page,,
 slides,crimp die and punch.*,drawing,"maker of the chosen terminal, or made here",crimp set,"punch with shank 10 h6 and die 20 x 20 x 22 mm, profile of the chosen terminal",Units/feeds.csv,,page,,
+slides,"elbow fitting G1/8, 6 mm hose",catalogue,SMC,KQ2L06-G01A,"One-touch elbow fitting, male thread G1/8 with seal, hose 6 mm outside, stands vacuum to -100 kPa",,https://content2.smcetech.com/pdf/KQ2-Dd_EU.pdf,sheet,,
+slides,"push-in fitting M5, 4 mm hose",catalogue,SMC,KQ2H04-M5A,"One-touch fitting, male thread M5, hose 4 mm outside, stands vacuum to -100 kPa",,https://content2.smcetech.com/pdf/KQ2-Dd_EU.pdf,sheet,,
+slides,"brass tube 3x0\.5 mm, 15 mm",by need,any,,"brass tube 3 mm outside, wall 0.45 to 0.5 mm, cut 15 mm long",,,page,,
 slides,"push-in fitting G1/8 female, 6 mm hose",standard,"any, for example SMC KQ2F06-G01",ISO 14743 push-in fitting,"G1/8 inside thread, 6 mm hose, straight",,,page,,
 slides,hose fitting M12x1 for (\d) mm hose,made here,made here or any,hose fitting,"brass, thread M12 x 1, barb for \1 mm hose, sealed with O-ring 10 x 2",Units/feeds.pdf,,page,,
 slides,PTFE tube 2x4 mm.*,catalogue,Capricorn,XS Bowden tube 1.95 x 4 mm,"1 m, with two push fittings M6 or M10 for 4 mm tube",,https://www.captubes.com/shop/,search,any PTFE tube 2 x 4 mm,

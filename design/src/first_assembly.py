@@ -19,6 +19,7 @@ import sys
 sys.dont_write_bytecode = True
 import turnedends
 import joinparts
+import vacuum
 
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'FirstLine/Assembly'
@@ -1602,6 +1603,16 @@ def make(m, X=None):
             note=f'wire by wire after Machines/{m}/wires.csv. Pull and prove each one',
             minutes=0,
         )
+    if (air := vacuum.pages().get(m)) and m not in OVERRIDE:
+        row(
+            group='wiring',
+            do=vacuum.STEP,
+            part=m,
+            drawing=vacuum.FILE,
+            page=str(air),
+            note='piece by piece after the list of this machine, from the pump to the tool. Page 1 has the rules and the test',
+            minutes=30,
+        )
     fact = dict(
         machine=m,
         new=new,
@@ -1966,6 +1977,8 @@ def errors(m, rows, play=None):
     [say(t) for t in differ('made part', want, have)]
     if [int(r['step']) for r in rows] != list(range(1, len(rows) + 1)):
         say('the steps are not numbered one after the other')
+    if m in vacuum.pages() and not any(r['do'] == vacuum.STEP for r in rows):
+        say('no step for the hoses of its vacuum')
     for r in rows:
         at = f"step {r['step']}"
         if n_(r) and r['item'] in want and r['drawing'].endswith('.pdf') and not r['page']:
@@ -2343,7 +2356,7 @@ There is one list for each machine and one for the frame. **Follow this list, fr
 
 ## What the list says
 
-- `group`: first the groups `bench: ...`. Each is put together on the bench. Then `machine`, in the order in which every key gets to its screw. Then tools and test pieces, then the wiring.
+- `group`: first the groups `bench: ...`. Each is put together on the bench. Then `machine`, in the order in which every key gets to its screw. Then tools and test pieces, then the wiring and, where a machine holds by vacuum, its hoses.
 - `part`, `item`, `pieces`: what you pick up. `item` is the number of the made part, or the part number of the bought part. A row without pieces moves something that you already have in your hands, or adds screws.
 - `onto`, `with_parts`, `comes_from`: where it goes, what hangs on it already, and from which side it gets in.
 - `screws`, `side`, `tool`, `torque_Nm`: one size of screw in each row. `side` is the side of the key. The torque is 0.2 x clamping force x diameter. The clamping force is the one that the strength of the joint was calculated with.

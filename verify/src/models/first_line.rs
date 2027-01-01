@@ -163,7 +163,7 @@ fn uses(d: &Design) -> Vec<Use> {
     for r in d.rows("Electrical/vacuum.csv").iter() {
         let pumps = found(r"^(\d+) x", &r["pump"]).map_or(1.0, |n| num(&n));
         take("control", "24 V vacuum pump 3-6 L/min", &r["machine"], pumps);
-        for part in ["VT307V-5G1-01", "AKH06-00", "PSE541-M5", "drawing in README"] {
+        for part in ["VT307V-5G1-01", "AKH06-00", "PSE541-M5", "vacuum tank 0.3 L"] {
             take("control", part, &r["machine"], 1.0);
         }
     }

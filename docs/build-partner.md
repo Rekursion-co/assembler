@@ -6,7 +6,7 @@ Made by `python tools/partner.py`. Change [planning/gates.csv](../planning/gates
 
 ## What v1 is
 
-- **In:** 33 kinds of machines in one frame, the four cells for motors, milling, turning with grinding, and measuring, their cabinets, the guard, the control program, and the workshop to build it all. The list is [design/FirstLine](../design/FirstLine/README.md).
+- **In:** 32 kinds of machines in one frame, the four cells for motors, milling, turning with grinding, and measuring, their cabinets, the guard, the control program, and the workshop to build it all. The list is [design/FirstLine](../design/FirstLine/README.md).
 - **Out:** 20 places that wait and 6 options ([first_line.csv](../planning/first_line.csv), [options](options.md)), the long mill, the axis cell and the tray lift. Their folders are in this repository too. Do not quote or build from them.
 - **The first product** is the small board SB8. Other products need options.
 
@@ -33,7 +33,7 @@ Order and make parts only from a revision with a tag, and write that tag into ev
 | B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 19 |
 | C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 24 |
 | D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 52 |
-| E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 17 |
+| E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 18 |
 | F | Before the handover | The line has made real products, and each machine has passed its test sheet | 22 |
 
 The cells have open points of their own, each with a gate too: `open_points.csv` in the `build` folder of [Motors](../design/Motors/build/open_points.csv), [Mill](../design/Mill/build/open_points.csv), [Lathe](../design/Lathe/build/open_points.csv) and [Gauge](../design/Gauge/build/open_points.csv).
@@ -74,7 +74,7 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
 | **Together** | **577,753** | without your profit, tax and insurance |
 
-- 130 of 1,829 lines have no shop yet and need a quote. 362 lines rest on a guessed price, together US$9,194.
+- 130 of 1,813 lines have no shop yet and need a quote. 363 lines rest on a guessed price, together US$9,133.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).
 - The third used mill is not on the list. It is the way back if the mill cell fails trial P17, P18 or P31.
 
@@ -247,6 +247,7 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F264 | Nobody has said how the printed parts are printed | technician | a print shop makes the holders from the solid models |
 | F307 | Nobody notices when a fan of a big cabinet stands | electrician | look at the thermometer of each cabinet once a shift |
 | F308 | Nobody has measured the air of our own fans and filters | electrician | a bought filter fan of 120 mm: it fits the same opening |
+| F358 | Nothing held the ends of some belts, one of them on the lift of N01 | technician | the lift stays empty and N03, N07 and H-Polymer run at half speed until their belts have passed |
 
 ### Gate F: before the handover
 

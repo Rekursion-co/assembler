@@ -1550,9 +1550,21 @@ def tip():  # N08/R5: hollow-shaft motor under the lift
             Part.makeCylinder(1.5, 16, V(*f.p(-15, 0, 694.8)), V(1, 0, 0)),
         ),
         'PETG, printed',
-        'Pushed on the rear end of the hollow shaft with an O-ring 5x1, the hose leaves sideways.',
+        'Pushed on the rear end of the hollow shaft with an O-ring 5x1, the hose leaves sideways. Brush it once with thin epoxy, a printed wall lets air through.',
         group='theta',
     )
+    m.add(
+        'hose_tail',
+        cut(
+            Part.makeCylinder(1.48, 15, V(*f.p(-22, 0, 694.8)), V(1, 0, 0)),
+            Part.makeCylinder(1.0, 17, V(*f.p(-23, 0, 694.8)), V(1, 0, 0)),
+        ),
+        BU,
+        'Brass tube 3 x 0.5 mm, 15 mm long, glued 7 mm deep into the elbow with epoxy. The hose 4 x 2.5 is pushed over the other 8 mm.',
+        buy=True,
+        group='theta',
+    )
+    m.screws['brass tube 3x0.5 mm, 15 mm'] += 1
     m.screws['M2x5 countersunk'] += 4
     m.screws['O-ring 5x1'] += 1
     m.screws['suction nozzle Juki 502, 503, 504 with holder for a 5 mm hollow shaft'] += 1
@@ -1572,13 +1584,14 @@ def driver():  # N11/R4: screwdriver spindle, geared motor above in front of the
         'torque spindle',
         'Z',
         'The motor stands in front of the slide and drives the spindle over a short belt through a pocket in the slide.',
-        ['rotor', 'hex envelope', 'encoder index'],
+        ['rotor', 'hex envelope', 'encoder index', 'vacuum seal'],
         ['bit'],
     )
     d = span(153, 20, 20)
     th = 304
     u, v = pol(d, th)
     q = [(a * 7.4, b * 7.4) for a in (-1, 1) for b in (-1, 1)]
+    air = q[1:3]  # two corners hold the sleeve that leads the vacuum to the screw
     m.add(
         'nose',
         (
@@ -1597,11 +1610,40 @@ def driver():  # N11/R4: screwdriver spindle, geared motor above in front of the
                 bore(f, 16, 674, 682),
                 bore(f, 16, 706, 721),
                 *(f.cy(2.5, *c, 711.5, 721) for c in q),
+                *(f.cy(2.5, *c, 674, 682.2) for c in air),
             )
         ),
         'steel S235, 20x20',
-        'Bearing seats 16H7. Four M3 threads above, screwed on through the pocket of the slide.',
+        'Bearing seats 16H7. Four M3 threads above, screwed on through the pocket of the slide. Two M3 threads below, 6 deep, for the vacuum sleeve.',
     )
+    m.add(
+        'vacuum_sleeve',
+        cut(
+            f.bx(-11, 11, -11, 11, 660.25, 675.2),
+            f.cy(8.02, 0, 0, 663.5, 676),
+            f.cy(3.6, 0, 0, 659, 664),
+            f.cy(5.6, 0, 0, 659, 661),
+            Part.makeCylinder(2.1, 8, V(*f.p(0, -11.5, 664.3)), V(0, 1, 0)),
+            *(f.cy(3.4, *c, 659, 676) for c in air),
+            *(f.cy(6.2, *c, 659, 664) for c in air),
+        ),
+        'POM-C, milled',
+        'Leads the vacuum to the head of the screw that the key holds. Bore 8G7 for the spindle, which turns in it without touching a seal. Groove below 5.6 wide and 0.75 deep for an O-ring 3.5x1, glued in with two dots of cyanoacrylate. Thread M5 in front, 6 deep, for the hose. Push it up over the spindle, then the two screws M3x16: turn the spindle by hand while you tighten them.',
+    )
+    m.add(
+        'hose_fitting',
+        fuse(
+            Part.makeCylinder(4.0, 14.7, V(*f.p(0, -25.7, 664.3)), V(0, 1, 0)),
+            Part.makeCylinder(2.0, 6, V(*f.p(0, -31.7, 664.3)), V(0, 1, 0)),
+        ),
+        BU,
+        'Push-in fitting M5 for the hose 4 x 2.5, SMC KQ2H04-M5, and the first 6 mm of the hose.',
+        buy=True,
+    )
+    m.screws['O-ring 3.5x1'] += 1
+    m.screws['push-in fitting M5, 4 mm hose'] += 1
+    m.screws['M3x16'] += 2
+    m.may |= {('spindle', 'vacuum_sleeve'), ('hexagon', 'vacuum_sleeve')}
     bearing(m, f, '688', 677, tag='_1')
     bearing(m, f, '688', 706, tag='_2')
     m.add(
@@ -1622,7 +1664,7 @@ def driver():  # N11/R4: screwdriver spindle, geared motor above in front of the
         'Straight end of a key, ground flat to 27 mm, glued in with retaining compound.',
         group='bit',
     )
-    m.may |= {('spindle', 'hexagon'), ('hexagon', '# vacuum seal'), ('hexagon', '# socket')}
+    m.may |= {('spindle', 'hexagon'), ('hexagon', '# socket')}
     m.screws['hexagon key 2.5 mm'] += 1
     m.add(
         'sleeve_1',

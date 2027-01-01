@@ -1,0 +1,9 @@
+machine,group,tool,outlets,hose,ends_at,between_m,reserve_m,note
+H-Form-press,pick,Vacuum platen,4,6x4,"push-in fitting G1/8 female, 6 mm hose",0.8,0.5,
+L-Issue-rack,head,vacuum manifold,1,6x4,"elbow fitting G1/8, 6 mm hose",0,0.5,
+N03,lift,platen,4,6x4,"push-in fitting G1/8 female, 6 mm hose",0.8,0.5,
+N08,z,elbow over the nozzle,1,4x2.5,"brass tube 3x0.5 mm, 15 mm",0,0.5,the nozzle turns by 90 degrees: leave a bow of 60 mm before the elbow
+N11,Z,vacuum sleeve round the spindle,1,4x2.5,"push-in fitting M5, 4 mm hose",0,0.5,
+N13,hand,Vacuum beam,2,6x4,"push-in fitting G1/8 female, 6 mm hose",0.3,1.5,a person carries the beam: leave the last 1.5 m loose and hang it on the hook of the beam
+N14,head,plenum,4,6x4,"push-in fitting G1/8 female, 6 mm hose",0.8,0.5,
+N17,arm,Vacuum manifold,2,4x2.5,"push-in fitting M5, 4 mm hose",0.4,0.5,"the last clamp sits on the boom. The head goes 14 mm up and down under it: leave a bow of 60 mm"

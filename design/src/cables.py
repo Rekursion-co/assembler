@@ -26,6 +26,8 @@ SECTION = {
     True: 2 * 6.0**2,
     False: 4.0**2,
 }  # squared thickness: a motor has one cable for its current and brake and one for its encoder, all others have one lead
+# The air hose of a machine with a suction tool, outside 6 or 4 mm: it may bend round 15 or 10 mm, and it is never laid flat
+AIR_HOSE = {'6x4': 'air hose 6 mm', '4x2.5': 'air hose 4 mm'}
 # Where a round bundle finds no place and only small currents flow: flat cable with 10 cores at 1 mm, 0.3 mm thick and 11 mm wide, up to 1.2 A for each core (Molex
 # Premo-Flex). Radius 10 mm: bench trial with the bought cable, planning/trials.csv
 FLAT_R, LAYER, FLAT_W = 10.0, 0.5, 15.0
@@ -478,7 +480,11 @@ def riders(m, q, BOD, ms):
         for d in w['device'].split(' + '):
             if w['cable'] != 'motor cable' and by.get(d):
                 out[by[d]].append(d)
-    return {g: sorted(set(v)) for g, v in out.items()}
+    for r in rd('inputs/vacuum_lines.csv'):  # the hose to a suction tool rides in the same wrap
+        if r['machine'] == m and r['group'] in {*by.values(), *(b['group'] for b in BOD)}:
+            out[r['group']] = [d for d in out[r['group']] if not re.match('(vacuum|pressure) (switch|sensor)', d, re.I)]
+            out[r['group']].append('~' + AIR_HOSE[r['hose']])
+    return {g: sorted(set(v), key=lambda d: (not d.startswith('~'), d)) for g, v in out.items()}
 
 
 def job(a, first=()):
@@ -517,9 +523,9 @@ def job(a, first=()):
         turns = q['spin'].get(g) != q['spin'].get(h)
         R = THICK if any(n.startswith('!') for n in need[g]) else THIN
         names = set(need[g])
-        load = sum(SECTION[n.startswith('!')] for n in names)
+        load = sum(float(n.split()[-2]) ** 2 if n.startswith('~') else SECTION[n.startswith('!')] for n in names)
         W = wide(load)
-        need[g] = [n.lstrip('!') for n in names]
+        need[g] = [n.lstrip('!~') for n in names]
         deg = q.get('angle', {}).get(g if g in q['spin'] else h, 360.0) if turns else 0
         if 0 < deg <= SMALL:  # a small tilt: a slack loop takes it
             ax, c = q['spin'].get(g) or q['spin'][h]
@@ -529,7 +535,7 @@ def job(a, first=()):
         else:
             r = coil(q, g, h, see, own, R, W) if turns else loop(q, g, h, see, own, R, load)
         if isinstance(r, str) and not any(
-            n.startswith('!') for n in names
+            n.startswith(('!', '~')) for n in names
         ):  # only small currents: flat cable, one layer for each device
             W = LAYER * len(names) + AIR
             r2 = bow(q, g, h, see, own, W) if turns else loop(q, g, h, see, own, FLAT_R, load, flat=(W, FLAT_W))
@@ -540,7 +546,7 @@ def job(a, first=()):
             carried_by=h,
             carries=len(set(need[g])),
             bundle_mm=W - AIR,
-            what=', '.join(sorted(set(need[g]))[:4]),
+            what=', '.join(sorted(set(need[g]), key=lambda n: (not n.startswith('air hose'), n))[:4]),
         )
         if isinstance(r, str):
             row.update(result='OPEN: ' + r)

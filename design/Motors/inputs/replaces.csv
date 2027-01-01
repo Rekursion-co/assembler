@@ -14,7 +14,7 @@ Actuonix L12,L12,A15,42,Actuonix L12-30-50-12-I,"Motor M15, screw M2 and board i
 Actuonix L12,L12,A15L,6,Actuonix L12-30-210-12-I,"The same body with a longer motor and 10 mm of stroke, for the places with 30 N and more on a short way: E-Winder/Y5, N07/X1 (two), N10/X1, N16/F8 (two)",
 JGY-370,gear motor 24 V,M20G,4,RM-ASMO-05Y,"Worm M8 on the M20 and a wheel of POM with 40 teeth, 63 x 32 x 25 mm: an M36 is too wide for the winches of N17. Dearer than the bought one, US$8.59",
 label roll motor,gear motor 12 mm,M20F,1,label roll motor,"The M20 stands outside of the right cheek of the label head, its shaft carries the roller. It is the only motor of that head: the lists had it a second time as a geared motor N20",
-vacuum pump 24 V,pump,M36P,16,24 V vacuum pump 3-6 L/min,"One diaphragm of 40 x 40 mm on a pin 1.8 mm beside the shaft. 2.1 L/min at 58 kPa, calculated, the bought one 2.0",
+vacuum pump 24 V,pump,M36P,15,24 V vacuum pump 3-6 L/min,"One diaphragm of 40 x 40 mm on a pin 1.8 mm beside the shaft. 2.1 L/min at 58 kPa, calculated, the bought one 2.0",
 filter fan 120 mm,fan,M36C,7,"filter fan 120 mm, 24 V","Wheel of 108 mm with frame, grille and mat for the same opening of 124 x 124 in the door. Which cabinet has which fan and filter: cabinet_air.csv",
 cells cabinet M36C,cells cabinet,M36C,3,,fans in the door of the cabinet of the four cells,
 motor cell cabinet M36C,cells cabinet,M36C,1,,fan in the door of the small cabinet of the motor cell. The cell makes it and the three of the cells cabinet before all other motors. Until then it works one hour at a time at most,
