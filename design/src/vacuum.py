@@ -50,6 +50,8 @@ THREADS = ((14.5, 41.5), (45.5, 41.5), (14.5, 61.5), (45.5, 61.5))  # M4 in the 
 AIR, START, NEED = 101.3, 58.0, 50.0  # kPa: outside, tank before the valve opens, what the forces are counted with
 FLOW, LATE = 2.05, 1.0  # L/min of our pump at START, Motors/README.md; s that it may take after the valve has opened
 STEP = 'run the air hoses'  # in the assembly lists
+# The machine with the gauge: its block in Units/ has two ports, a hose of LONG m on each, and a hole of HOLE mm between two sensors
+GAUGE, GAUGE_END, LONG, HOLE = 'S-Utility-witness', 'elbow fitting G1/8, 6 mm hose', 6.0, 0.8
 
 
 def rd(path):
@@ -58,13 +60,22 @@ def rd(path):
 
 
 def line():
-    """Machines of the first line."""
-    return {r['place'] for r in rd('../planning/first_line.csv') if r['state'] != 'waits'}
+    """Machines of the first line, without its options."""
+    return {r['place'] for r in rd('../planning/first_line.csv') if r['state'] == 'works'}
 
 
 def pages():
     """{machine: page of SHEET with its list}."""
-    return {r['machine']: 3 + i // 2 for i, r in enumerate(rd('inputs/vacuum_lines.csv'))}
+    L = [r['machine'] for r in rd('inputs/vacuum_lines.csv')]
+    return {m: 3 + i // 2 for i, m in enumerate(L)} | {GAUGE: 3 + (len(L) + 1) // 2}
+
+
+def leak(d, vac=NEED):
+    """L/min of the air outside that run through the hole of the gauge: d kPa between its two sensors, vac kPa below the air outside at sensor A. 0.8 for the hole is assumed."""
+    a, b, k, t = (AIR - vac) * 1000, (AIR - vac - d) * 1000, 1.4, 293.0
+    r = b / a
+    flow = math.sqrt(2 * k / (k - 1) / 287 / t * (r ** (2 / k) - r ** ((k + 1) / k)))
+    return 0.8 * math.pi / 4 * (HOLE / 1000) ** 2 * a * flow / 1.204 * 60000
 
 
 def volume():
@@ -91,7 +102,9 @@ def facts():
         board={r['rail'] for r in rd('../electronics/R1/use.csv') if r['variant'] == 'MV' and r['net'] == 'VAC'},
         first=line(),
         order=rd('FirstLine/order.csv') if (H / 'FirstLine/order.csv').exists() else [],
-        steps={r['machine']: rd(p) for r in L if (H / (p := f"FirstLine/Assembly/{r['machine']}.csv")).exists()},
+        steps={
+            m: rd(p) for m in [GAUGE, *(r['machine'] for r in L)] if (H / (p := f'FirstLine/Assembly/{m}.csv')).exists()
+        },
     )
 
 
@@ -183,6 +196,9 @@ def rows(F):
                 int(r['outlets']),
                 round(float(r['between_m']) / int(r['outlets']), 2),
             )
+    if GAUGE in F['first']:
+        for i, (a, b) in enumerate((('port A', 'T-piece behind the valve'), ('port B', 'valve, port 2')), 1):
+            out.append(dict(machine=GAUGE, no=i, where=a, to=b, piece=HOSE['6x4'][0], pieces=1, metres=LONG, maker='', part_number='', note='both ends marked. Coiled at the machine until somebody measures'))  # fmt: skip
     return out
 
 
@@ -256,6 +272,11 @@ def errors(F, R=None):
             bad.append(f'{m}: {pumps(F, m)} pumps, the circuit is drawn for one or two')
         if F['steps'] and not any(s['do'] == STEP for s in F['steps'].get(m, [])):
             bad.append(f'{m}: its assembly list has no step for the hoses')
+    if GAUGE in F['first']:
+        if (n := F['small'].get((GAUGE, GAUGE_END), 0)) != 2:
+            bad.append(f'{GAUGE}: its block has {n} fittings for the two hoses')
+        if F['steps'] and not any(s['do'] == STEP for s in F['steps'].get(GAUGE, [])):
+            bad.append(f'{GAUGE}: its assembly list has no step for the hoses')
     if F['order']:
         got = {}
         for o in F['order']:
@@ -287,6 +308,16 @@ RULES = (
     '6. The pumps run as long as the machine may hold something. Tank and check valve only bridge the seconds after a pump fails. The valve leaks a little: its maker does not allow it to keep a vacuum for hours with the pump off.',
     'Test before the first part is held: close the tool with a flat glass plate, run the pump, open the valve. The sensor has to show 50 kPa below the air outside after 10 s. Switch the pumps off: after 5 s more than 30 kPa have to be left.',
     'Then take the glass away: the sensor has to fall below 10 kPa. Write both values into the log of the machine.',
+)
+
+
+GAUGE_RULES = (
+    '1. Valve and pumps off. Pull out the short hose between port 2 of the valve and the T-piece. Hose A of the gauge goes into the T-piece, hose B into port 2.',
+    f'2. Both sensors show about 1000 mV now: python design/Control/bench.py {GAUGE} CARD PORT. Write both values down, they are the zero. 1 kPa is 40 mV more.',
+    '3. Close the tool with the part that it holds, not with a glass plate. Run the pumps, open the valve, wait 30 s.',
+    '4. A is the vacuum at the tool. B minus A, each without its zero, gives the leak: see the table. It is calculated, 15 % too much or too little are possible.',
+    '5. The pumps are chosen for a leak of 1.0 L/min. With more, look for the place: close one cup after the other. Above 1.5 L/min for a pump stop and ask: finding F294.',
+    '6. Put the short hose back, pull at it once, and test as on page 1. Write the leak into the log of the machine.',
 )
 
 
@@ -487,6 +518,21 @@ def draw(F, R):
                 q.scale(1, 1.25)
             pdf.savefig(fig)
             plt.close(fig)
+        fig = page('How much air leaks into a machine', f'With the gauge of {GAUGE}: two sensors, and a hole of {HOLE:g} mm between them. Its block: Units/feeds.pdf')  # fmt: skip
+        y = 0.86
+        for t in GAUGE_RULES:
+            q = textwrap.wrap(t, 170, subsequent_indent='    ')
+            fig.text(0.04, y, '\n'.join(q), fontsize=10.5, va='top')
+            y -= 0.03 + 0.017 * (len(q) - 1)
+        a = fig.add_axes([0.04, y - 0.32, 0.5, 0.3])
+        a.axis('off')
+        D = (0.5, 1, 2, 3, 5, 7, 10, 15, 20)
+        q = a.table(cellText=[[f'{d:g}', f'{d * 4000 / 101:.0f}', f'{leak(d):.1f}'] for d in D], colLabels=['B minus A, kPa', 'the same in mV', f'leak, L/min of the air outside, at {NEED:g} kPa'], loc='upper left', cellLoc='center', colWidths=[0.25, 0.25, 0.5])  # fmt: skip
+        q.auto_set_font_size(False)
+        q.set_fontsize(10)
+        q.scale(1, 1.5)
+        pdf.savefig(fig)
+        plt.close(fig)
 
 
 def made():
@@ -572,6 +618,7 @@ def test():
         'a hose so long that the tank is too small': lambda: find('lines', machine='N17').update(reserve_m='30'),
         'three pumps': lambda: find('supply', machine='N17').update(pump='3 x a pump'),
         'an assembly list without the hoses': lambda: F_['steps']['N17'].clear(),
+        'a gauge without its block': lambda: F_['small'].pop((GAUGE, GAUGE_END)),
         'a T-piece missing on the order': lambda: find('order', item='T fitting, three hoses of 6 mm').update(
             quantity=3
         ),

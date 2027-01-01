@@ -3922,7 +3922,48 @@ def air_on_heads():
     elbow(m, 'elbow', (1000.0, 2180.0, 704.0), (0, 1, 0), (0, 0, 1))
     m.screws.update({'elbow fitting G1/8, 6 mm hose': 1, 'sealing washer G1/8': 1})
     L.append(m)
-    return L
+    return [*L, flow_block()]
+
+
+def flow_block():
+    """The gauge for vacuum and leak: two sensors and a small hole of known size between them. It takes the place of a printed holder that led no air to them."""
+    m = one(
+        'S-Utility-witness_flow',
+        'S-Utility-witness',
+        'Vacuum gauge and flow meter',
+        'fixed',
+        'The air of the machine under test runs in at A, through the small hole, and out at B. Sensor A shows its vacuum, the difference of both the flow. How to use it: Electrical/vacuum_lines.pdf.',
+    )
+    m.replaces = []  # the two sensors stay on the order list, Parts/choice.csv
+    x0, x1, y0, y1, z0 = 1010.0, 1071.0, 2432.5, 2496.5, 491.0
+    top, mid, A, B = z0 + 20, z0 + 10, 1025.0, 1052.0
+    m.add(
+        'block',
+        cut(
+            box(x0, x1, y0, y1, z0, top),
+            *(hy(5.0, x, mid, 2448, y1 + 1) for x in (A, B)),
+            *(hy(8.8, x, mid, y1 - 14, y1 + 1) for x in (A, B)),
+            *(hz(4.2, x, 2452.0, mid, top + 1) for x in (A, B)),
+            hx(4.2, 2464.0, mid, A + 4.5, x1 + 1),
+            hx(0.8, 2464.0, mid, A, A + 5),
+            *(hz(4.5, x, y, z0 - 1, top + 1) for x, y in ((1015.0, 2437.5), (1066.0, 2491.5))),
+            *(hz(8.0, x, y, z0 + 4, top + 1) for x, y in ((1015.0, 2437.5), (1066.0, 2491.5))),
+        ),
+        'EN AW-6082, flat bar 65x20',
+        'Two holes 5 from the back face, 48.5 deep, the first 14 with thread G1/8, face round it flat. Two holes 4.2 from above into them with thread M5, 5 deep: sensors. From the right side 4.2 to 2 mm before the left hole, its first 8 with thread M5, then drill 0.8 through the last 2 mm, no burr, no countersink: this hole measures. Stamp A beside the left port, B beside the right one. Blow it clean',
+    )
+    for n, x in (('a', A), ('b', B)):
+        m.add(
+            f'sensor_{n}',
+            fuse(hz(8.0, x, 2452.0, top, top + 5), box(x - 5, x + 5, 2443, 2461, top + 4, top + 28)),
+            BU,
+            '',
+            buy=True,
+        )
+        elbow(m, f'elbow_{n}', (x, y1, mid), (0, 1, 0), (0, 0, 1))
+    m.screws.update({'elbow fitting G1/8, 6 mm hose': 2, 'sealing washer G1/8': 2, 'set screw M5x8': 1})
+    m.may |= {(p, '# Vacuum gauge and flow meter') for p in ('block', 'sensor_a', 'sensor_b', 'elbow_a', 'elbow_b')}
+    return m
 
 
 def U_group(machine, part):

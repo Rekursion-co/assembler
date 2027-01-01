@@ -86,7 +86,7 @@ L9 | HG-C1030-P @44x25x20 | beside | 1 | Looks at the tube in the chuck from the
 L10 | DRV5055A4QLPG @4x4x2 | in | 1 | On a small holder with a 5 V supply
 L11 | HS-422S | beside | 1 | Range and thread are chosen in the order code
 L12 | EE072 | beside | 1 | Humidity and temperature over RS485, sold with a calibration certificate
-S-Utility-witness:Vacuum gauge and flow meter | PSE541-M5 x2 | in | 2 | Two pressure sensors with a small hole of known size between them give vacuum and flow. No flow meter for this line was found
+S-Utility-witness:Vacuum gauge and flow meter | PSE541-M5 x2 | in | 2 | Two pressure sensors with a small hole of known size between them give vacuum and flow: block S-Utility-witness_flow in Units/. No flow meter for this line was found
 N09:Extract flow monitor | EE575 | remote | | In the extract pipe. 0 to 10 V version
 L15 | T201DCH | in | 1 | Reads current. The servo terminals report the 48 V, the controller multiplies the two. Not a certified energy meter
 L17 | 1601-1112-1000-000 | beside | 1 | Room light sensor, 4 to 20 mA
