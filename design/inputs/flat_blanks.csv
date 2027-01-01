@@ -7,7 +7,7 @@ feeds_N17_inner_guide_1_channel,,1.5,45,370,fold twice,30x9x370,30 + 9 + 9
 feeds_N17_leaf_leaf,,1,77.2,235,fold twice,8.2x235x70,70 + 4.2 + 5
 feeds_N09_F4_coil_frame,,1,129.8,132,fold twice,132x83x24.4,83 + 24.4 + 24.4
 feeds_N08_F6_motor_bracket,,3,54,102,fold twice,36x54x52,20 + 36 + 52
-feeds_H-Polymer_F7_bracket,,4,50,121,fold once,50x50x75,75 + 50
+feeds_H-Polymer_F7_bracket,,4,61,96.5,fold once,61x43.5x57,57 + 43.5
 feeds_H-Datum-fixture_strap_strap,,2,14,258.8,fold 4 times,14x80x77.4,18 + 65.4 + 64 + 77.4 + 42
 feeds_C-Receiver_matrix_angle_1,,2,14,30,fold once,16x16x14,16 + 16
 feeds_C-Receiver_matrix_angle_2,,2,14,30,fold once,16x16x14,16 + 16

@@ -951,7 +951,7 @@ def shutter_hoist():
     m.add('guide_pin', hx(4, 1964.1, 831.2, w - 16.5, w), BU, 'keeps the tape in front of the shutter plate', buy=True)
     m.screws['dowel pin 4x16'] += 1
     m.screws['M4x10'] += 2
-    [m.hole('lid', 'z', (*p, 864.0), 4.5, 6, 'opening, through: hoist of the shutter') for p in lid]
+    [m.hole('lid body 3', 'z', (*p, 864.0), 4.5, 6, 'opening, through: hoist of the shutter') for p in lid]
     m.may |= {('tape_1', '# header'), ('tape_1', '# Shutter tape clamp'), ('tape_1', '# shutter'), ('tape_1', '# nest envelope')}  # the nest only passes when the tape is wound up
     return [m]
 
