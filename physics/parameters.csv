@@ -34,10 +34,10 @@ air.room_C,30,18,35,high,°C,assumed,Room beside the cabinets on a warm day,
 air.outside_C,28,10,40,high,°C,assumed,Air that comes in,
 cabinet.fan_m3_h,55,30,80,low,m³/h,assumed,"Our fan M36C behind its mat, by design/src/ownduty.py: 63 with new mats, 52 with full ones. Nobody has measured it",
 cabinet.wall_W_K,10.6,8,13,low,W/K,textbook,"Painted steel cabinet of 1200 x 800 x 300: 5.5 W/m²K times its free walls of 1.92 m², without the back",
-room.volume_m3,150,80,300,low,m³,assumed,No room is chosen yet,
-room.wall_W_K,120,60,250,low,W/K,assumed,Walls and roof of a workshop with some insulation,
+room.volume_m3,230,150,400,low,m³,assumed,"Closed room of 11.3 x 6.8 m round the line (floor plan), 3 m high. No room is chosen yet",
+room.wall_W_K,165,80,350,low,W/K,assumed,Walls and ceiling of that room with some insulation: 0.9 W/m²K over 185 m²,
 room.people_W,300,100,500,high,W,standard,Two persons at light work: 130 to 150 W each,
-room.lights_W,300,100,600,high,W,assumed,LED lamps of 6 W/m² over 50 m²,
+room.lights_W,460,150,900,high,W,assumed,LED lamps of 6 W/m² over 77 m²,
 oven.film_W_m2K,28,15,40,low,W/m²K,measured by others,Convection reflow ovens: most values between 15 and 40,P02
 oven.spread,0.15,0.05,0.3,high,,assumed,Difference of the heat transfer between the best and the worst place of the board,P02
 oven.board_J_K,85,70,110,high,J/K,textbook,FR-4 board of 73 g at 1100 J/kgK with copper and parts,P02

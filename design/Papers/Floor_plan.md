@@ -64,6 +64,8 @@ The hoses go up to 2.85 m, run above the frame and come down outside the guard. 
 
 The hall may have at most 28 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 32 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cells cabinet and the cabinet of the mill cell, the closest to their limits; with new mats 29 and 33 °C. Somebody measures the hottest week of the hall, or it gets cooling.
 
+An insulated hall of 350 m2 needs about 20 kW of cooling, by calculation: 35 °C outside in the hottest hour, sun on a light roof, line and all cells at work. A closed, insulated room of 11.3 x 6.8 m round the line inside a hall needs 10 kW. A hall of bare sheet steel would need 56 kW: insulate its roof first, or do not choose it. Heat of the workshop (compressor, used mills, welder) is not in these numbers. The cooling takes about a third of them from the mains, on a circuit of its own.
+
 ## Before anybody drills the floor
 
 - An electrician confirms the free floor before the cabinets.
