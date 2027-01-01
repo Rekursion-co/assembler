@@ -861,7 +861,7 @@ def plant(P, X, B, build):
         ),
         ('a part leaves the cell for another reason', lambda Y: put(Y, 'Making/used_mill.csv', dict(why='corner'), made_by='^second')),  # fmt: skip
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
-        ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
+        ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='977'), pieces='.')),  # fmt: skip
         ('the frame is put up after the first cell', lambda Y: put(Y, 'Plan/before.csv', dict(start='2029-01-08', end='2029-01-12'), task='^Frame up$')),  # fmt: skip
         (
             'parts of a motor are one lump again',
