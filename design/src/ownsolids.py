@@ -37,7 +37,9 @@ def shape(o):
         P, a, b = v
         P = [V(x, a, z) for x, z in P]
         return Part.Face(Part.makePolygon(P + P[:1])).extrude(V(0, b - a, 0))
-    if kind == 'fan':  # blades of a wheel round z, each twisted from the hub to its tip: number, radii, middle in z, (long, degrees from the plane of the wheel) at both ends, thickness
+    if (
+        kind == 'fan'
+    ):  # blades of a wheel round z, each twisted from the hub to its tip: number, radii, middle in z, (long, degrees from the plane of the wheel) at both ends, thickness
         n, r0, r1, z, foot, tip, thick = v
         W = []
         for r, (long, deg) in ((r0, foot), (r1, tip)):
@@ -49,7 +51,10 @@ def shape(o):
         for i, b in enumerate(B):
             b.rotate(V(0, 0, 0), V(0, 0, 1), 360 * i / n)
         return B[0].multiFuse(B[1:]).common(Part.makeCylinder(r1 - 0.05, 200, V(0, 0, z - 100)))
-    if kind in ('turnx', 'turnz'):  # (radius, place along the axis) turned round an axis along x at (y, z), or along z at (x, y)
+    if kind in (
+        'turnx',
+        'turnz',
+    ):  # (radius, place along the axis) turned round an axis along x at (y, z), or along z at (x, y)
         P, p, q = v
         if kind == 'turnx':
             P, o, d = [V(a, p + r, q) for r, a in P], V(0, p, q), V(1, 0, 0)

@@ -214,9 +214,15 @@ def one(job, item, target):
         lo, hi = L.foot()
         c, size = (lo + hi) / 2, hi - lo
         k = int(np.argmax(np.abs(L.n)))
-        walls = [dict(centre=[*map(float, (tray[0] + tray[1]) / 2)], size=[*map(float, tray[1] - tray[0])], group=g, id='')]
+        walls = [
+            dict(centre=[*map(float, (tray[0] + tray[1]) / 2)], size=[*map(float, tray[1] - tray[0])], group=g, id='')
+        ]
         clear = L.box(-HALF, HALF, FOOT[1] + 0.3, END + 0.5, -COVER - 0.4, BRIDGE)
-        walls.append(dict(centre=[*map(float, (clear[0] + clear[1]) / 2)], size=[*map(float, clear[1] - clear[0])], group=g, id=''))
+        walls.append(
+            dict(
+                centre=[*map(float, (clear[0] + clear[1]) / 2)], size=[*map(float, clear[1] - clear[0])], group=g, id=''
+            )
+        )
         for i in range(3):
             for d in (1, -1):
                 if (i, d) == (k, int(L.n[k])):
@@ -226,7 +232,9 @@ def one(job, item, target):
                 walls.append(dict(centre=[*map(float, at)], size=[*map(float, w)], group=g, id=''))
         move = [dict(centre=[*map(float, (a + b) / 2)], size=[*map(float, b - a)], group=g, id='') for a, b in {(tuple(a), tuple(b)) for a, b in T} for a, b in [(np.array(a), np.array(b))]]  # fmt: skip
         looks = f"{'-' if L.n[k] > 0 else '+'}{'xyz'[k]}|{target}|{GAP:g}"
-        y = dict(x, centre=' '.join(f'{v:.3f}' for v in c), box='x'.join(f'{v:.3f}' for v in size), looks='', how='beside')
+        y = dict(
+            x, centre=' '.join(f'{v:.3f}' for v in c), box='x'.join(f'{v:.3f}' for v in size), looks='', how='beside'
+        )
         y.pop('_on', None)
         q_ = dict(q, parts=[p for p in q['parts'] if p is not t])
         r, s = holders.job((m, q_, [y], holes, scr, [p for p in had if 'centre' in p] + walls + move, load))[0]
@@ -292,15 +300,28 @@ def table(sees=SEES, todo=None):
 
 
 def units():
-    return {e['name']: {b['name']: b for b in e['boxes']} for e in json.loads((D / 'Units/units.json').read_text(encoding='utf-8'))}
+    return {
+        e['name']: {b['name']: b for b in e['boxes']}
+        for e in json.loads((D / 'Units/units.json').read_text(encoding='utf-8'))
+    }
 
 
 def flag(U, name, side):
     """The flag of a unit: middle of its shaft, radius, the face that the coil looks at, and its height there. side: +1 if the coil stands above it."""
     b = U[name]['home_flag']
     lo, hi = (np.array(v) for v in b['box'])
-    c = next(np.array(b['box']).mean(0) for n, b in U[name].items() if n in ('spindle', 'motor_shaft') and np.all(np.abs(np.array(b['box']).mean(0) - (lo + hi) / 2)[:2] < 13))
-    return c[:2], float((hi - lo)[1] / 2), float(hi[2] if side > 0 else lo[2]), float(hi[2] - lo[2]), float(np.sign(((lo + hi) / 2 - np.array([*c[:2], 0]))[0]))
+    c = next(
+        np.array(b['box']).mean(0)
+        for n, b in U[name].items()
+        if n in ('spindle', 'motor_shaft') and np.all(np.abs(np.array(b['box']).mean(0) - (lo + hi) / 2)[:2] < 13)
+    )
+    return (
+        c[:2],
+        float((hi - lo)[1] / 2),
+        float(hi[2] if side > 0 else lo[2]),
+        float(hi[2] - lo[2]),
+        float(np.sign(((lo + hi) / 2 - np.array([*c[:2], 0]))[0])),
+    )
 
 
 def trays(a, U):
@@ -333,7 +354,10 @@ def turning(which=AXES, U=None):
         for L, _ in T:
             lo, hi = L.box(-HALF, HALF, *FOOT, BRIDGE, BRIDGE + 3.0)
             lo[0], hi[0] = min(lo[0], wall[0]), max(hi[0], wall[3])  # as far as the wall
-            add += [flat((lo, hi)), *(flat(L.box(*u, *FOOT, TOP - 2.3, BRIDGE + 0.5)) for u in ((GROOVE, HALF), (-HALF, -GROOVE)))]
+            add += [
+                flat((lo, hi)),
+                *(flat(L.box(*u, *FOOT, TOP - 2.3, BRIDGE + 0.5)) for u in ((GROOVE, HALF), (-HALF, -GROOVE))),
+            ]
             cut += [flat(L.box(-HALF - 0.3, HALF + 0.3, FOOT[0] - 0.3, END + 0.3, -COVER - 0.3, 2.2)), flat(L.box(-GROOVE, GROOVE, FOOT[0] - 30, FOOT[1] + 1, -COVER, BRIDGE)),
                     flat(L.box(-HALF - 0.3, HALF + 0.3, FOOT[1] + 0.2, END + 0.3, -COVER - 0.3, TOP + 0.5))]  # fmt: skip
             body.append(flat(L.box(-HALF, HALF, *FOOT, -COVER, 2.2)))
@@ -373,12 +397,26 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
         plate = U[a['foot'][0]][a['foot'][1]]
         g = plate['group']
         gone = bodies.replaced().get(m, set())
-        ob = [(p.get('name', 'motor or holder'), p.get('material') or 'bought', lo, hi) for p in q['parts'] + had if p.get('id') not in gone or not p.get('id') for lo, hi in swept(q, p, g)]
+        ob = [
+            (p.get('name', 'motor or holder'), p.get('material') or 'bought', lo, hi)
+            for p in q['parts'] + had
+            if p.get('id') not in gone or not p.get('id')
+            for lo, hi in swept(q, p, g)
+        ]
         T = trays(a, U)
         say = lambda t: bad.append(f'{no} {m} {a["item"]}: {t}')
         own = {f'{u} home_flag' for _, u in T}
-        parts = [np.array(b) for b in s['add']] + [np.concatenate(L.tray()) for L, _ in T] + [np.concatenate(L.box(-GROOVE, GROOVE, FOOT[0] - 15, FOOT[0], -COVER, BRIDGE)) for L, _ in T]
-        hit = {n for b in parts for n, _, lo, hi in ob if n not in own and np.all(b[:3] + 0.35 < hi) and np.all(b[3:] - 0.35 > lo)}
+        parts = (
+            [np.array(b) for b in s['add']]
+            + [np.concatenate(L.tray()) for L, _ in T]
+            + [np.concatenate(L.box(-GROOVE, GROOVE, FOOT[0] - 15, FOOT[0], -COVER, BRIDGE)) for L, _ in T]
+        )
+        hit = {
+            n
+            for b in parts
+            for n, _, lo, hi in ob
+            if n not in own and np.all(b[:3] + 0.35 < hi) and np.all(b[3:] - 0.35 > lo)
+        }
         [say(f'runs into {n}') for n in sorted(hit)]
         for v in rd(D / 'data/cable_loops.csv'):  # the room of the cables that move with the group of the bracket
             if v['machine'] == m and g in (v['group'], v['carried_by']) and v['centre'] and v['room_mm']:
@@ -386,7 +424,9 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
                 if any(np.all(b[:3] + 0.35 < c + w) and np.all(b[3:] - 0.35 > c - w) for b in parts[: -len(T)]):
                     say(f"stands in the loop of the cables from {v['carried_by']} to {v['group']}")
         left, one = [np.array(b) for b in s['add'][1:]], [np.array(s['add'][0])]
-        while near_ := [b for b in left if any(np.all(b[:3] <= o[3:] + 0.01) and np.all(b[3:] >= o[:3] - 0.01) for o in one)]:
+        while near_ := [
+            b for b in left if any(np.all(b[:3] <= o[3:] + 0.01) and np.all(b[3:] >= o[:3] - 0.01) for o in one)
+        ]:
             one += near_
             left = [b for b in left if not any(b is n for n in near_)]
         if left:
@@ -399,12 +439,24 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
             low, top = (face - 4.0, face) if L.n[2] > 0 else (face, face + 4.0)  # its disc
             rings.append((c, R, low, top))
             for b in [np.array(b) for b in s['add']] + [np.concatenate(k.tray()) for k, _ in T]:
-                if b[2] < top + 0.5 and b[5] > low - 0.5 and np.hypot(*np.maximum(0, np.maximum(b[:2] - c, c - b[3:5]))) < R + 0.8:
-                    if not (min(b[5], top) - max(b[2], low) < 0 and abs(b[2] - top if L.n[2] > 0 else low - b[5]) > 0.8):
+                if (
+                    b[2] < top + 0.5
+                    and b[5] > low - 0.5
+                    and np.hypot(*np.maximum(0, np.maximum(b[:2] - c, c - b[3:5]))) < R + 0.8
+                ):
+                    if not (
+                        min(b[5], top) - max(b[2], low) < 0 and abs(b[2] - top if L.n[2] > 0 else low - b[5]) > 0.8
+                    ):
                         say(f'the flag of {u} meets the bracket')
             for n, _, x, y in ob:
                 # what turns on the same shaft, and the plate of the drive with its bore for the flag, stay away from the disc itself
-                if n in own or x[2] >= top - 0.05 or y[2] <= low + 0.05 or n.split(' ')[-1] in ('spindle', 'motor_shaft') or n == 'Spindle':
+                if (
+                    n in own
+                    or x[2] >= top - 0.05
+                    or y[2] <= low + 0.05
+                    or n.split(' ')[-1] in ('spindle', 'motor_shaft')
+                    or n == 'Spindle'
+                ):
                     continue
                 if np.hypot(*np.maximum(0, np.maximum(x[:2] - c, c - y[:2]))) < R + 0.5:
                     say(f'the flag of {u} meets {n} as it turns')
@@ -413,9 +465,15 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
                     say('two flags meet')
             at = L.spot[:2] - c
             d = float(np.hypot(*at))
-            if abs(NEAR - (L.o - L.spot)[2] * L.n[2]) > 1e-6 or abs(L.spot[2] - face) > 0.05 or not 0.4 <= NEAR - COVER <= 1.4:
+            if (
+                abs(NEAR - (L.o - L.spot)[2] * L.n[2]) > 1e-6
+                or abs(L.spot[2] - face) > 0.05
+                or not 0.4 <= NEAR - COVER <= 1.4
+            ):
                 say(f'the coil does not stand in front of the flag of {u}')
-            if d < COVERED - 0.8 or d + 4.0 > R + 0.01:  # a target of 8 x 8 mm lies wholly on the disc when its half stands there
+            if (
+                d < COVERED - 0.8 or d + 4.0 > R + 0.01
+            ):  # a target of 8 x 8 mm lies wholly on the disc when its half stands there
                 say(f'the flag of {u} does not cover the coil')
             if not U[u]['home_flag']['mat'].startswith('EN AW-'):
                 say(f'the flag of {u} is not of aluminium, for which verify calculates the angle')
@@ -430,7 +488,12 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
         if a.get('sleeve'):  # sleeves of the drive between its plate and the foot
             got = [np.array(b['box']) for n, b in U[a['foot'][0]].items() if n.startswith('home_post')]
             for x, y in a['screws']:
-                if not any(np.hypot(*(b.mean(0)[:2] - (x, y))) < 0.05 and abs(np.ptp(b[:, 2]) - a['sleeve']) < 0.05 and min(abs(b[:, 2] - z)) < 0.05 for b in got):
+                if not any(
+                    np.hypot(*(b.mean(0)[:2] - (x, y))) < 0.05
+                    and abs(np.ptp(b[:, 2]) - a['sleeve']) < 0.05
+                    and min(abs(b[:, 2] - z)) < 0.05
+                    for b in got
+                ):
                     say(f'no sleeve at {x:g} {y:g}')
             z -= up * a['sleeve']
         if not any(abs(c[1 if up > 0 else 0][2] - z) < 0.05 for c in plate['cells']):
@@ -440,10 +503,22 @@ def of_axes(rows, shapes, todo, which=AXES, U=None):
             if not (f[0] + 2.9 < x < f[3] - 2.9 and f[1] + 2.9 < y < f[4] - 2.9):
                 say(f'a screw at {x:g} {y:g} has no room in its foot')
             round_it = [(x + 2.5 * i, y + 2.5 * j) for i in (-1, 1) for j in (-1, 1)]
-            if not all(any(lo[0] - 0.05 <= u <= hi[0] + 0.05 and lo[1] - 0.05 <= v <= hi[1] + 0.05 and lo[2] - 0.1 <= z <= hi[2] + 0.1 for lo, hi in plate['cells']) for u, v in round_it):
+            if not all(
+                any(
+                    lo[0] - 0.05 <= u <= hi[0] + 0.05
+                    and lo[1] - 0.05 <= v <= hi[1] + 0.05
+                    and lo[2] - 0.1 <= z <= hi[2] + 0.1
+                    for lo, hi in plate['cells']
+                )
+                for u, v in round_it
+            ):
                 say(f"no metal for the screw at {x:g} {y:g} in the {a['foot'][1]}")
             for b in s['add'][1:]:  # the key comes straight from the side that looks away from the plate
-                if b[0] - 3.05 < x < b[3] + 3.05 and b[1] - 3.05 < y < b[4] + 3.05 and (b[5] > a['add'][0][5] + 0.1 if up > 0 else b[2] < a['add'][0][2] - 0.1):
+                if (
+                    b[0] - 3.05 < x < b[3] + 3.05
+                    and b[1] - 3.05 < y < b[4] + 3.05
+                    and (b[5] > a['add'][0][5] + 0.1 if up > 0 else b[2] < a['add'][0][2] - 0.1)
+                ):
                     say(f'the key does not get to the screw at {x:g} {y:g}')
         if len(T) != r['hold'].count(' x tray') and not r['hold'].startswith(f'{len(T)} x'):
             say('wrong number of trays')
@@ -462,7 +537,12 @@ def prove(rows, shapes, todo):
             bad.append(f"{r['no']} {m} {item}: {r['sees'] if own else item} is not in the machine")
             continue
         g = own[0]['group']
-        ob = [(p.get('name', 'another holder'), a, b) for p in q['parts'] + had if p not in own and p.get('name') != item for a, b in swept(q, p, g)]
+        ob = [
+            (p.get('name', 'another holder'), a, b)
+            for p in q['parts'] + had
+            if p not in own and p.get('name') != item
+            for a, b in swept(q, p, g)
+        ]
         k, d = 'xyz'.index(r['looks'][1]), 1 if r['looks'][0] == '-' else -1
         n, spot = np.zeros(3), np.array([float(v) for v in r['spot'].split()])
         n[k] = d
@@ -509,7 +589,10 @@ def test():
         at[k] += -np.sign(z[k]) * 5
         look(f'{no} is 5 mm too far away to see', [spot(at)], shapes)
         look(f'{no} shall see a part that is not there', [r | dict(sees='no such part')], shapes)
-    for k, v in (('a finger of 10 mm', ('A-Service-holder', 'load stopnew-1')), ('a hook of 8 x 5 mm', ('H-Finger-jig', 'lock sensor-1'))):
+    for k, v in (
+        ('a finger of 10 mm', ('A-Service-holder', 'load stopnew-1')),
+        ('a hook of 8 x 5 mm', ('H-Finger-jig', 'lock sensor-1')),
+    ):
         done.append((k + ' is too small', bool(table({v: SMALL[v]}, jobs)[2])))
     # the brackets of the turning axes
     import copy
@@ -540,7 +623,13 @@ def test():
         plant('the coil looks past the rim of the disc', no, lambda a, V: coil(a, V, 26.0))
         plant('the coil looks at the shaft', no, lambda a, V: coil(a, V, 2.0))
         plant('the disc is 60 mm larger', no, lambda a, V: disc(a, V, 60.0))
-        plant('the foot ends 3 mm before its plate', no, lambda a, V: a['add'].__setitem__(0, tuple(v - 3.0 * a['up'] * (i % 3 == 2) for i, v in enumerate(a['add'][0]))))
+        plant(
+            'the foot ends 3 mm before its plate',
+            no,
+            lambda a, V: a['add'].__setitem__(
+                0, tuple(v - 3.0 * a['up'] * (i % 3 == 2) for i, v in enumerate(a['add'][0]))
+            ),
+        )
         plant('the flag stands 40 mm nearer', no, lambda a, V: lift(a, V, 40.0 * a['up']))
         plant('the wall is 60 mm deeper and 15 mm wider', no, lambda a, V: a['add'].append((a['add'][-1][0] - 15.0, a['add'][-1][1] - 60.0, a['add'][-1][2], a['add'][-1][3] + 15.0, a['add'][-1][4] + 60.0, a['add'][-1][5])))  # fmt: skip
     plant('the disc is of steel', 'I8', lambda a, V: V['E-Drive_R2']['home_flag'].update(mat='steel C45'))
@@ -569,14 +658,22 @@ def main(check):
     w = csv.DictWriter(g, list(flags()[0]), lineterminator='\n')
     w.writeheader()
     w.writerows(flags())
-    for file, text in (('holders.csv', f.getvalue()), ('flags.csv', g.getvalue()), ('shapes.json', json.dumps(shapes, indent=1) + '\n')):
+    for file, text in (
+        ('holders.csv', f.getvalue()),
+        ('flags.csv', g.getvalue()),
+        ('shapes.json', json.dumps(shapes, indent=1) + '\n'),
+    ):
         if check:
             if not (out / file).exists() or (out / file).read_text(encoding='utf-8') != text:
                 bad.append(f'{file} is old, run src/switchholder.py')
         else:
             out.mkdir(exist_ok=True)
             (out / file).write_text(text, encoding='utf-8', newline='\n')
-    print(f'{len(rows)} heads for I1 of {len(SEES) + len(AXES)} places | faults {len(bad)}', *bad, sep='\n' if bad else ' ')
+    print(
+        f'{len(rows)} heads for I1 of {len(SEES) + len(AXES)} places | faults {len(bad)}',
+        *bad,
+        sep='\n' if bad else ' ',
+    )
     return bad
 
 

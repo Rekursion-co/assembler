@@ -30,8 +30,29 @@ CABS = ('power', 'D1', 'D2')
 PLATE = (750, 1150)  # mm, mounting plate of an 800 x 1200 cabinet
 STRIPS = ('terminal', 'mains terminal')
 SINGLE = ('X400', 'X230', 'X24R', 'XS')  # every terminal of these strips stands for itself. A bridge joins the others
-DUCT = {'0.5': 7.5, '0.75': 8.6, '1': 10.3, '1.5': 13.5, '2.5': 18.3, '4': 24.0, '6': 32.0, '10': 44.0}  # A, IEC 60204-1 table 6, B1, 40 C. 6 mm2 has 31 or 32 A, by edition
-TRAY = {'0.22': 5.0, '0.25': 5.0, '0.44': 7.0, '0.5': 8.5, '0.75': 10.4, '1': 12.4, '1.5': 16.1, '2.5': 22.0, '4': 30.0, '6': 37.0, '10': 52.0}  # A, column E, a cable on a tray. 0.22 and 0.25 mm2 lead to switches, sensors and lamps, which cannot overload them: there the fuse is only for a short circuit, and one of 5 A opens long before 0.22 mm2 is hot
+DUCT = {
+    '0.5': 7.5,
+    '0.75': 8.6,
+    '1': 10.3,
+    '1.5': 13.5,
+    '2.5': 18.3,
+    '4': 24.0,
+    '6': 32.0,
+    '10': 44.0,
+}  # A, IEC 60204-1 table 6, B1, 40 C. 6 mm2 has 31 or 32 A, by edition
+TRAY = {
+    '0.22': 5.0,
+    '0.25': 5.0,
+    '0.44': 7.0,
+    '0.5': 8.5,
+    '0.75': 10.4,
+    '1': 12.4,
+    '1.5': 16.1,
+    '2.5': 22.0,
+    '4': 30.0,
+    '6': 37.0,
+    '10': 52.0,
+}  # A, column E, a cable on a tray. 0.22 and 0.25 mm2 lead to switches, sensors and lamps, which cannot overload them: there the fuse is only for a short circuit, and one of 5 A opens long before 0.22 mm2 is hot
 MORE = 1.3  # a supply gives up to 130 % before it gives in
 AMPS = {'48 V 480 W': 10.0, '24 V 480 W': 20.0, '48 V 1000 W': 21.0}  # NDR-480-48, NDR-480-24, RSP-1000-48
 BUILDING, BATTERY, SMALL = 32.0, 10.0, 5.0  # A: breaker of the building, fuse of the batteries, DDR-60G-12
@@ -61,7 +82,11 @@ def load():
     for r in D['order']:
         t = rolls.get(r['item'])
         r.update(dict(item=t['item'], quantity=str(f(r['quantity']) * int(t['per_roll']))) if t else {})
-    D['machines'] = [r for p in sorted(H.glob('Machines/*/wires*.csv')) for r in ({'rail': rail_of(p)} | q for q in rd(p.relative_to(H)))]
+    D['machines'] = [
+        r
+        for p in sorted(H.glob('Machines/*/wires*.csv'))
+        for r in ({'rail': rail_of(p)} | q for q in rd(p.relative_to(H)))
+    ]
     site = (H / 'Control/run.py').read_text(encoding='utf-8')
     D['safety_line'] = re.search(r'safety=dict\(\s*line=(\d+),\s*address=(\d+)', site).groups()
     D['sheets'] = {}
@@ -138,7 +163,14 @@ def wires_end(D):
                 elif L[c, d]['kind'] in STRIPS and (c, n) not in T:
                     yield f"wire {w['wire']} ends at {n} in {c}, and the strip has no such terminal"
                 used |= {(c, d), (c, n)}
-            elif d.startswith(('motor ', 'rail ')) and d not in outside or not d.startswith(('motor ', 'rail ', 'home ', 'line ', 'socket ', 'cells cabinet ', 'room thermometer')) and d not in field:
+            elif (
+                d.startswith(('motor ', 'rail '))
+                and d not in outside
+                or not d.startswith(
+                    ('motor ', 'rail ', 'home ', 'line ', 'socket ', 'cells cabinet ', 'room thermometer')
+                )
+                and d not in field
+            ):
                 yield f"wire {w['wire']} ends at {d}, which no list knows"
     for r in here(D):
         k = r['cabinet'], r['device']
@@ -154,7 +186,14 @@ def wires_end(D):
     if len(W) != len(D['connections']) + len(D['safety']):
         yield f"wires.csv has {len(W)} wires, the lists behind it {len(D['connections']) + len(D['safety'])}"
     for w in D['wires']:
-        if w['kind'] == 'single wire' and not (f(w['length_m']) > 0 and w['route'] and w['colour'] and w['end_from'] and w['end_to'] and w['label_at_both_ends']):
+        if w['kind'] == 'single wire' and not (
+            f(w['length_m']) > 0
+            and w['route']
+            and w['colour']
+            and w['end_from']
+            and w['end_to']
+            and w['label_at_both_ends']
+        ):
             yield f"wire {w['wire']} has no length, way, colour, end or label"
 
 
@@ -176,7 +215,9 @@ def clamps(D):
             yield f'{d} in {c} has 24 screws, and a wire is under the screw {max(t)}'
     for c in CABS:
         have = 24 * sum(k.startswith('bar') and d.startswith('PE') for (x, d), k in L.items() if x == c)
-        k = sum(v for x, v in n.items() if x[0] == c and x[1].startswith('PE')) + sum(r['to'] == f'bar in {c}' for r in D['earth'])
+        k = sum(v for x, v in n.items() if x[0] == c and x[1].startswith('PE')) + sum(
+            r['to'] == f'bar in {c}' for r in D['earth']
+        )
         if k > have:
             yield f'{k} earth wires in {c}, and {have} screws'
 
@@ -194,23 +235,49 @@ def room(D):
                     yield f"{a} in {c} is {r['depth']} mm deep, and there are {r['depth_free']}"
                 yield from (f'{a} stands on {b} in {c}' for b, q, _ in R[i + 1 :] if cut(p, q))
                 if on == 'plate':
-                    yield from (f'{a} stands on a duct in {c}' for q in D['ducts'] if q['cabinet'] == c and cut(p, box(q)))
+                    yield from (
+                        f'{a} stands on a duct in {c}' for q in D['ducts'] if q['cabinet'] == c and cut(p, box(q))
+                    )
         O = [(r['what'], (f(r['x']) - f(r['width']) / 2, f(r['y']) - f(r['height']) / 2, f(r['x']) + f(r['width']) / 2, f(r['y']) + f(r['height']) / 2), r['on']) for r in D['cutouts'] if r['cabinet'] == c]  # fmt: skip
-        yield from (f'the openings {a} and {b} of {c} cut each other' for i, (a, p, s) in enumerate(O) for b, q, t in O[i + 1 :] if s == t and cut(p, q))
-        doors = {r['device'] for r in here(D) if r['cabinet'] == c and r['on'] == 'door' and r['kind'] in ('filter fan', 'exhaust filter', 'main switch 63 A')}
+        yield from (
+            f'the openings {a} and {b} of {c} cut each other'
+            for i, (a, p, s) in enumerate(O)
+            for b, q, t in O[i + 1 :]
+            if s == t and cut(p, q)
+        )
+        doors = {
+            r['device']
+            for r in here(D)
+            if r['cabinet'] == c
+            and r['on'] == 'door'
+            and r['kind'] in ('filter fan', 'exhaust filter', 'main switch 63 A')
+        }
         missing = doors - {o for o, _, _ in O}
         yield from (f'no opening for {d} in the door of {c}' for d in sorted(missing))
         for r in D['drilling']:
             if r['cabinet'] == c and not (0 < f(r['x']) < PLATE[0] and 0 < f(r['y']) < PLATE[1]):
                 yield f"hole {r['number']} of {c} is beside the plate"
         held = ' '.join(r['holds'] for r in D['drilling'] if r['cabinet'] == c).split()
-        rows = [(f(r['x']), f(r['y'])) for r in D['drilling'] if r['cabinet'] == c and r['holds'].startswith('mounting rail')]
+        rows = [
+            (f(r['x']), f(r['y']))
+            for r in D['drilling']
+            if r['cabinet'] == c and r['holds'].startswith('mounting rail')
+        ]
         for r in here(D):
             x0, y0, x1, y1 = box(r)
-            if r['cabinet'] == c and r['on'] == 'plate' and r['device'] not in held and not any(y0 < y < y1 for _, y in rows):
+            if (
+                r['cabinet'] == c
+                and r['on'] == 'plate'
+                and r['device'] not in held
+                and not any(y0 < y < y1 for _, y in rows)
+            ):
                 yield f"nothing holds {r['device']} in {c}"
     # our own fan M36C and our own exhaust filter V120 are held by four screws at 66 mm to all sides of the middle of their openings, in the cells cabinet as well
-    P = [(r['cabinet'], r['what'], f(r['x']), f(r['y']), f(r['width'])) for r in D['cutouts'] if r['on'] == 'door' and re.search(' (fan|outlet) ', r['what'])]
+    P = [
+        (r['cabinet'], r['what'], f(r['x']), f(r['y']), f(r['width']))
+        for r in D['cutouts']
+        if r['on'] == 'door' and re.search(' (fan|outlet) ', r['what'])
+    ]
     for q in D['air']:
         for what, n in (('fan', q['fans']), ('outlet', q['filters'])):
             X = [(x, y, w) for c, a, x, y, w in P if c == q['cabinet'] and f' {what} ' in a and ' hole ' not in a]
@@ -220,7 +287,11 @@ def room(D):
                 yield f"an opening for the {what} of {q['cabinet']} has another size than our own fan or filter"
     for c, a, x, y, _ in P:
         if ' hole ' not in a:
-            got = {(round(u - x, 1), round(v - y, 1)) for k, b, u, v, w in P if k == c and b.startswith(a + ' hole ') and 4.3 <= w <= 5}
+            got = {
+                (round(u - x, 1), round(v - y, 1))
+                for k, b, u, v, w in P
+                if k == c and b.startswith(a + ' hole ') and 4.3 <= w <= 5
+            }
             if got != {(i, j) for i in (-66.0, 66.0) for j in (-66.0, 66.0)}:
                 yield f'the holes of our own fan or filter do not stand round {a} of {c}'
 
@@ -244,11 +315,19 @@ def lines(D):
             yield f'line {n} needs one end resistor, on its last rail'
         first = R[0]['starts_at'].split()[0] if R else ''
         for x in 'AB':
-            W = [w for w in D['wires'] if w['to_device'] == f'line {n}' and w['to_terminal'].endswith('1' if x == 'A' else '2')]
+            W = [
+                w
+                for w in D['wires']
+                if w['to_device'] == f'line {n}' and w['to_terminal'].endswith('1' if x == 'A' else '2')
+            ]
             if [w['from_device'] for w in W] != [first]:
                 yield f'line {n}: the wire {x} to its first rail does not start at {first}'
     line, address = D['safety_line']
-    P = {(w['from_terminal'], w['to_terminal']) for w in D['wires'] if w['from_device'] == 'A3' and w['to_device'] == 'A2'}
+    P = {
+        (w['from_terminal'], w['to_terminal'])
+        for w in D['wires']
+        if w['from_device'] == 'A3' and w['to_device'] == 'A2'
+    }
     if P != {(line + 'A', 'A'), (line + 'B', 'B')}:
         yield f'run.py asks the safety module on line {line}, and its wires come from {sorted(p[0] for p in P)}'
     if any(r['line'] == line and r['address'] == address for r in D['address']):
@@ -274,7 +353,12 @@ def loads(D):
             yield f"{r['phase']} carries {r['together_A']} A behind {main:g} A"
 
 
-THROUGH = {'main switch 63 A': 'pairs', 'LC1D25BD': 'pairs', 'residual current breaker': 'pairs', 'mains filter': 'filter'}
+THROUGH = {
+    'main switch 63 A': 'pairs',
+    'LC1D25BD': 'pairs',
+    'residual current breaker': 'pairs',
+    'mains filter': 'filter',
+}
 
 
 def fed(D):
@@ -283,7 +367,9 @@ def fed(D):
     fuse = {('power', r['block'], r['number']): f(r['fuse_A']) for r in D['terminals']}
     fuse |= {(c, b, n): a for (_, b, n), a in fuse.items() for c in CABS}
     amps = {r['circuit']: AMPS.get(r['supply'], 0) for r in D['circuits']}
-    size = {r['circuit']: f(r['breaker'][1:]) for r in D['circuits']} | {r['feed']: f(r['protection_A']) for r in D['feeds']}
+    size = {r['circuit']: f(r['breaker'][1:]) for r in D['circuits']} | {
+        r['feed']: f(r['protection_A']) for r in D['feeds']
+    }
 
     def node(c, d, t):
         k = L.get((c, d), '')
@@ -368,7 +454,14 @@ def bought(D):
     A = [r for r in D['air'] if r['area'] == 'Cabinets']
     mats = sum(f(r['fans']) * (1 + (r['fan'] == 'M36D')) + f(r['filters']) for r in D['air'])
     if n['filter mat G3, one piece'] >= mats:
-        n['filter fan 120 mm, 24 V'] += min(sum(f(r['fans']) for r in A), sum(f(r['pieces']) for r in D['own'] if r['made'] == 'M36C' and r['kind'] == 'fan' and r['first_line'] != 'buy'))
+        n['filter fan 120 mm, 24 V'] += min(
+            sum(f(r['fans']) for r in A),
+            sum(
+                f(r['pieces'])
+                for r in D['own']
+                if r['made'] == 'M36C' and r['kind'] == 'fan' and r['first_line'] != 'buy'
+            ),
+        )
         n['exhaust filter 120 mm'] += sum(f(r['filters']) for r in A)
     elif mats:
         yield f"{mats:g} filter mats for our own fans and exhaust filters, {n['filter mat G3, one piece']:g} on the order list"
@@ -383,7 +476,9 @@ def bought(D):
         if n[f'MCB {b} 1P+N'] != k:
             yield f"{k} breakers {b} in the cabinets and {n[f'MCB {b} 1P+N']:g} on the order list"
     dc = {r['feed']: f(r['protection_A']) for r in D['feeds'] if r['protection'] == 'breaker, DC'}
-    for a, k in C.Counter(f"{dc.get(r['device'].partition(':')[2], 16):g}" for r in here(D) if r['kind'] == 'DC breaker').items():
+    for a, k in C.Counter(
+        f"{dc.get(r['device'].partition(':')[2], 16):g}" for r in here(D) if r['kind'] == 'DC breaker'
+    ).items():
         if n[f'DC breaker {a} A'] != k:
             yield f"{k} DC breakers of {a} A in the cabinets and {n[f'DC breaker {a} A']:g} on the order list"
     bars = sum(r['kind'] == 'bar with 24 screws' for r in here(D))
@@ -456,7 +551,11 @@ def cells(D):
                 continue
             # bars and combs have no fixed terminal in the lists of the cells: PE cells, X230N N, X0V 0
             bar = re.fullmatch(r'PE|X230N|X0V', d[6:])
-            if not any(x.rstrip('123456789') == d[6:] if d[6:] == 'PE' else x == d[6:] and (bar or y == t) for c, x, y in ends(ours[0]) if c == 'power'):
+            if not any(
+                x.rstrip('123456789') == d[6:] if d[6:] == 'PE' else x == d[6:] and (bar or y == t)
+                for c, x, y in ends(ours[0])
+                if c == 'power'
+            ):
                 yield f"wire {r['wire']} of the cells starts at {d} {t}, and wire {ours[0]['wire']} does not"
     many = sum(any(r[s + '_device'].startswith('power ') for s in ('from', 'to')) for r in D['cells'])
     if not many or len(P) < many:
@@ -472,9 +571,19 @@ def drawings(D):
                 yield f"{of_strip(r)} is not in {c}.pdf"
         words = [set(re.findall(r'[^\s,]+', t)) for t in D['sheets'][c]]
         for w in D['wires']:
-            if w['sheet'].startswith(c + ' ') and not {'w' + w['wire'], w['wire']} & words[int(w['sheet'].split()[1].split('.')[0]) - 1]:
+            if (
+                w['sheet'].startswith(c + ' ')
+                and not {'w' + w['wire'], w['wire']} & words[int(w['sheet'].split()[1].split('.')[0]) - 1]
+            ):
                 yield f"wire {w['wire']} is not on sheet {w['sheet']}"
-        gone = {r['device'] for r in here(D) if r['cabinet'] == c and r['on'] == 'plate' and r['kind'] not in STRIPS and r['device'].split()[0].split(':')[-1] not in plate}
+        gone = {
+            r['device']
+            for r in here(D)
+            if r['cabinet'] == c
+            and r['on'] == 'plate'
+            and r['kind'] not in STRIPS
+            and r['device'].split()[0].split(':')[-1] not in plate
+        }
         yield from (f'{d} is not on the drawing of the plate of {c}' for d in sorted(gone))
         k = sum(r['cabinet'] == c for r in D['drilling'])
         if str(k) not in D['sheets'][c][4]:
@@ -483,7 +592,18 @@ def drawings(D):
             yield f'{c}.pdf does not say that no electrician has checked it'
 
 
-ASK = dict(names=names, ends=wires_end, clamps=clamps, room=room, lines=lines, loads=loads, fuses=fuses, bought=bought, cells=cells, drawings=drawings)
+ASK = dict(
+    names=names,
+    ends=wires_end,
+    clamps=clamps,
+    room=room,
+    lines=lines,
+    loads=loads,
+    fuses=fuses,
+    bought=bought,
+    cells=cells,
+    drawings=drawings,
+)
 
 
 def faults(D):

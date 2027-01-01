@@ -405,7 +405,9 @@ class HomeSwitch:
     """A home switch as it really is: on at the home side of its place, and off again only some way behind it. A turning axis has half a disc for a flag, which comes by at every turn, both its ends late.
     place(): where the axis stands, mm or degrees. off(): how far the switch sits from its drawn place."""
 
-    LATE = dict(mm=0.8, degree=6.0)  # the most that the data sheet of the lever switch SS-01GL allows, and more than our coil I1 needs at its flags
+    LATE = dict(
+        mm=0.8, degree=6.0
+    )  # the most that the data sheet of the lever switch SS-01GL allows, and more than our coil I1 needs at its flags
     PIN = 0.12  # mm, switch with a pin, for an axis with less than 1 mm to its switch
 
     def __init__(s, a, place, off):

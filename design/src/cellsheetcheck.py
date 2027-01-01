@@ -36,7 +36,8 @@ NM = dict(alu={3: 1.0, 4: 2.4, 5: 4.8, 6: 8.2, 8: 19.8}, steel={3: 1.2, 4: 2.8, 
 WEIGHT = {
     'EN': 2.7,
     'S2': 7.85,
-    'C4': 7.85, 'Cf': 7.85,
+    'C4': 7.85,
+    'Cf': 7.85,
     'PO': 1.41,
     'PE': 1.27,
     'mi': 2.3,
@@ -523,7 +524,9 @@ def two_fits(s, rows, wrong=None):
             if named and (wrong or code) not in named:
                 out.append(f"Ø{d:g} is {code} in the table and {' or '.join(sorted(named))} in the words")
     line = {r['n']: re.findall(FIT, r['what']) for r in rows if re.search(FIT, r['what'])}
-    for n, d, code in [] if wrong else re.findall(rf'[Ll]ine (\d+)[^:;.]*: {FIT}', s.said):  # a step at the lathe repeats the fit of its line
+    for n, d, code in (
+        [] if wrong else re.findall(rf'[Ll]ine (\d+)[^:;.]*: {FIT}', s.said)
+    ):  # a step at the lathe repeats the fit of its line
         if int(n) in line and (d, code) not in line[int(n)]:
             out.append(f"line {n} is {' '.join(line[int(n)][0])} in the table and {d} {code} in a step")
     return out
@@ -621,11 +624,15 @@ def sheet(t, s):
         rounds = (
             [(c, c.r) for c in q.lone if c.round]
             + [(c, c.inner) for c in q.plus if c.round and c.inner]
-            + [(c, -c.inner) for c in q.lone if c.round and c.inner]  # what stands in the middle of a ring that is milled away
+            + [
+                (c, -c.inner) for c in q.lone if c.round and c.inner
+            ]  # what stands in the middle of a ring that is milled away
             + [(c, -c.r) for c in q.plus if c.round]
         )
         # small bars of a printed part may stand in one line with their number: they come out of the STEP file
-        free = p.make == 'print' and next((m for x in s.other if (m := re.match(r'(\d+) small bars make its free shape', x['what']))), None)
+        free = p.make == 'print' and next(
+            (m for x in s.other if (m := re.match(r'(\d+) small bars make its free shape', x['what']))), None
+        )
         small = sum(c.round and c.r < 2.5 for c in q.plus)
         if free and int(free[1]) != small:
             say(f'{free[1]} small bars on the sheet, the cell has {small}')
@@ -948,7 +955,9 @@ def maker(t, p, r, a, flat, page):
         if small != ('printer of the workshop' in first and 'larger' not in first):
             bad.append('the printer of the workshop is ' + ('large enough' if small else 'too small'))
     s = SHOP['bench lathe of the workshop']
-    if ('lathe' in first or 'turning' in first) and not p.note.startswith('hardened bar'):  # that one is ground and never turned
+    if ('lathe' in first or 'turning' in first) and not p.note.startswith(
+        'hardened bar'
+    ):  # that one is ground and never turned
         d = a[0] if r['form'] == 'round' else max(a)
         on = seat(t, p)
         big = d > s['over_bed'] or r['form'] == 'round' and a[1] > s['between'] and d > s['bore']
@@ -1345,7 +1354,11 @@ def castings(t, R):
             bad.append(f'sequence.csv: {a} is not poured into {b} on the bench')
         if r['fastened_to'] != b:
             bad.append(f"sequence.csv: {a} is poured into {r['fastened_to']}, not into {b}")
-        bad += [f'sequence.csv: {x} is welded to {y} after {a} was poured in' for x, y, k in met if k == 'weld' and b in (x, y) and met[x, y, k][0] > n]
+        bad += [
+            f'sequence.csv: {x} is welded to {y} after {a} was poured in'
+            for x, y, k in met
+            if k == 'weld' and b in (x, y) and met[x, y, k][0] > n
+        ]
     return bad
 
 
@@ -1435,7 +1448,9 @@ def gates(t, F):
         elif (t.by[name].make == 'buy') != (what == 'order') and what != 'mount':
             say(f"{name} is {'bought' if what == 'make' else 'made here'}, so its gate is not to {what} it")
         elif what == 'mount':
-            at = next((q['step'] for q in F['sequence.csv'] if name in (q['part'], *q['with_parts'].split(' + '))), None)
+            at = next(
+                (q['step'] for q in F['sequence.csv'] if name in (q['part'], *q['with_parts'].split(' + '))), None
+            )
             if at != step:
                 say(f'{name} comes in step {at}, not {step}')
     bad += [f"inputs/cell_gates.csv: no open point of {t.name} is meant by {q['kind']}, {q['parts']}" for n, q in enumerate(L) if n not in used and q['cell'] == t.name]  # fmt: skip
@@ -2500,7 +2515,9 @@ def list_faults(t, F):
         yield 'an open point for which nothing waits', 'points', put('open_points.csv', two, gate='')
         yield 'an open point that nobody settles', 'points', put('open_points.csv', two, person='somebody')
         yield 'an open point without a way out', 'points', put('open_points.csv', two, fallback='')
-        yield 'a gate at a part that this cell has not', 'points', put('open_points.csv', two, gate='mount Moon, step 3')
+        yield 'a gate at a part that this cell has not', 'points', put(
+            'open_points.csv', two, gate='mount Moon, step 3'
+        )
     if any(r['gate'].startswith('mount') for r in F['open_points.csv']):
         yield 'a gate at a step after the part is mounted', 'points', put('open_points.csv', lambda r: r['gate'].startswith('mount'), gate=lambda r: r['gate'] + '9')  # fmt: skip
     if any(r['gate'].startswith('task') for r in F['open_points.csv']):
@@ -2745,7 +2762,9 @@ def test(name):
         out.append((what, sorted(bad)))
     doc = fitz.open(stream=pdf, filetype='pdf')
     more = [', continued' in q.get_text() for q in doc] + [False]
-    alone = [i for i in range(min(3, len(doc) - 2), len(doc) - 1) if not more[i] and not more[i + 1]]  # the last page has the notes
+    alone = [
+        i for i in range(min(3, len(doc) - 2), len(doc) - 1) if not more[i] and not more[i + 1]
+    ]  # the last page has the notes
     if len(doc) > 1 and alone:  # the tool clip has one sheet
         doc.delete_page(alone[0])
         again = pages(fitz.open(stream=doc.tobytes(), filetype='pdf'))

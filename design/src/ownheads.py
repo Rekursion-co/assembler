@@ -219,7 +219,10 @@ GRIP = dict(
 )
 
 
-CUT15, AXIS15 = 27.0, 72.7  # mm: here the strip A15 breaks into its two pieces, and here its two Hall sensors stand: CUT and AXIS of electronics/A15/circuit.py
+CUT15, AXIS15 = (
+    27.0,
+    72.7,
+)  # mm: here the strip A15 breaks into its two pieces, and here its two Hall sensors stand: CUT and AXIS of electronics/A15/circuit.py
 
 
 def gripper(kind, Motor, screws, base):
@@ -239,7 +242,9 @@ def gripper(kind, Motor, screws, base):
     z0 = F - 0.3 - fb[2]
     pins = (-7.5, 7.5)
     x0, z5, zc = q['place'], q['guide'], q['cross']
-    s0, place = P.in_actuator(top)  # the longer piece of the drive board lies as in the A15, the front piece is folded over onto its back
+    s0, place = P.in_actuator(
+        top
+    )  # the longer piece of the drive board lies as in the A15, the front piece is folded over onto its back
     fold = s0 + 2 * CUT15
     M.add(
         'body', 'Body', 1, 'make', AL,
@@ -295,7 +300,9 @@ def gripper(kind, Motor, screws, base):
     M.add('body_screws', 'Tie rod M1.6 with nut', 4, 'buy', 'rod M1.6', ops=[(1, cyl(0.78, F - 4, top + 1.3, *c)) for c in C4])  # fmt: skip
     M.add('sensor_magnet', 'Magnet of the angle sensor', 1, 'buy', 'magnet 4x2', ops=[(1, cyl(2.0, end, end + 2.0))])
     back = P.STRIP['face'] + 2.0 + 0.5  # behind the longer piece a foam tape of 0.5
-    board = P.board_ops('A15', 'A15G', place, 'back') + P.board_ops('A15', 'A15G', lambda x, y, z: (P.STRIP['half'] - y, back + 2.0 + z, fold - x), 'front')
+    board = P.board_ops('A15', 'A15G', place, 'back') + P.board_ops(
+        'A15', 'A15G', lambda x, y, z: (P.STRIP['half'] - y, back + 2.0 + z, fold - x), 'front'
+    )
     M.add('board', 'Drive board in two pieces, with angle sensor', 1, 'buy', 'board A15', ops=board)
     M.add('cover', 'Cover over sensor and wires', 1, 'make', 'PETG, printed', 'Glued on with silicone, so that it can come off again. The same cover as in the A15.', P.strip_cover(top, E, C4), minutes=(8, 0.5), who='printer')  # fmt: skip
     M.add(
@@ -398,7 +405,14 @@ def roller(kind, Motor, screws, base):
         minutes=(6, 1), who='mill cell', stock=('S235 flat 50x2', 42), work='Laser and mill', steps=['Cut the outline and all holes with the laser, or drill them', 'Countersink the two holes Ø3.4 to Ø6.4, on the side of the motor', 'Take the burr off'],
     )  # fmt: skip
     M.add('motor_screws', 'Screws into the motor', 3, 'buy', 'DIN 912 M2x4', ops=[(1, o) for p in three for o in (('cyl', 0.98, face, 2, *p), ('cyl', 1.9, face - 2, face, *p))], torque=0.25)  # fmt: skip
-    M.add('block_screws', 'Screws of the cheek into the block of the label head, before the motor goes on', 2, 'buy', 'DIN 965 M3x6', torque=0.6)
+    M.add(
+        'block_screws',
+        'Screws of the cheek into the block of the label head, before the motor goes on',
+        2,
+        'buy',
+        'DIN 965 M3x6',
+        torque=0.6,
+    )
     a, b = -37.0, -4.5  # the roller from end to end, without its journal
     M.add(
         'roller', 'Core of the roller', 1, 'make', 'steel C45, turned',
@@ -418,7 +432,9 @@ def roller(kind, Motor, screws, base):
     mid = 24.0 + P.RING20[3] - P.RING20[2] / 2
     low, end = 13.4, mid + AXIS15  # height of the side with the parts, z of the end x = 0 of the whole strip
     M.strip = P.board_ops('A15', 'A15G', lambda x, y, w: (y - P.STRIP['half'], low - w, end - x), 'back')
-    M.strip += P.board_ops('A15', 'A15G', lambda x, y, w: (y - P.STRIP['half'], low + 7.2 + w, end - 2 * CUT15 + x), 'front')
+    M.strip += P.board_ops(
+        'A15', 'A15G', lambda x, y, w: (y - P.STRIP['half'], low + 7.2 + w, end - 2 * CUT15 + x), 'front'
+    )
     M.add(
         'arm', 'Arm for the drive board', 1, 'make', 'PETG, printed',
         'Its foot is glued on both caps of the motor, with a cable tie round motor and foot. The longer piece of the drive board is glued below the arm with its parts down, its two Hall sensors over the ring magnet. The front piece lies on the arm, five short wires go round the end.',
@@ -434,20 +450,85 @@ def roller(kind, Motor, screws, base):
 
 # The wheel of 108 is the one of the radiators in mill and lathe cell, wheel() in Motors/src/kit.py. round: outside of the wheel, hub, deep, middle: z of the wheel, blades: number, (long, degrees) at the hub and at the tip, rpm: how fast it turns in its place
 FAN = {
-    'M36F': dict(round=108.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(26.0, 22.0), way=1, thick=2.4, rpm=5000),
-    'M36C': dict(round=108.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(26.0, 22.0), way=1, thick=2.4, rpm=6000),
-    'M36D': dict(round=90.0, hub=34.0, deep=12.0, z=-22.0, blades=7, foot=(15.0, 40.0), tip=(24.0, 24.0), way=1, thick=2.2, rpm=7000, minutes=520, mm3=102800),
-    'M36B': dict(round=55.0, hub=26.0, deep=12.0, z=-18.0, blades=6, foot=(12.0, 45.0), tip=(17.0, 30.0), way=-1, thick=1.8, rpm=7500),
+    'M36F': dict(
+        round=108.0,
+        hub=34.0,
+        deep=12.0,
+        z=-22.0,
+        blades=7,
+        foot=(15.0, 40.0),
+        tip=(26.0, 22.0),
+        way=1,
+        thick=2.4,
+        rpm=5000,
+    ),
+    'M36C': dict(
+        round=108.0,
+        hub=34.0,
+        deep=12.0,
+        z=-22.0,
+        blades=7,
+        foot=(15.0, 40.0),
+        tip=(26.0, 22.0),
+        way=1,
+        thick=2.4,
+        rpm=6000,
+    ),
+    'M36D': dict(
+        round=90.0,
+        hub=34.0,
+        deep=12.0,
+        z=-22.0,
+        blades=7,
+        foot=(15.0, 40.0),
+        tip=(24.0, 24.0),
+        way=1,
+        thick=2.2,
+        rpm=7000,
+        minutes=520,
+        mm3=102800,
+    ),
+    'M36B': dict(
+        round=55.0,
+        hub=26.0,
+        deep=12.0,
+        z=-18.0,
+        blades=6,
+        foot=(12.0, 45.0),
+        tip=(17.0, 30.0),
+        way=-1,
+        thick=1.8,
+        rpm=7500,
+    ),
 }
 # Grille of a cabinet. mat: wide, high and thick. flange: half wide and half high. holes: x and y of its four screws. sheet: opening in the door or lid.
 # bars: how many level bars of the sheet stay across that opening, and how high. Behind the door of the mill cell lie its axes, and a kick breaks a printed grille. Then no arm gets through the steel
 GRILLE = {
-    'M36C': dict(mat=(116.0, 116.0, 9.0), flange=(74.0, 74.0), holes=(66.0, 66.0), sheet=(124.0, 124.0), thick=1.5, minutes=350, mm3=82572),
-    'M36D': dict(mat=(92.0, 150.0, 9.0), flange=(55.0, 98.0), holes=(40.0, 92.0), sheet=(88.0, 146.0), thick=2.0, minutes=345, mm3=81900, bars=(5, 6.0)),
+    'M36C': dict(
+        mat=(116.0, 116.0, 9.0),
+        flange=(74.0, 74.0),
+        holes=(66.0, 66.0),
+        sheet=(124.0, 124.0),
+        thick=1.5,
+        minutes=350,
+        mm3=82572,
+    ),
+    'M36D': dict(
+        mat=(92.0, 150.0, 9.0),
+        flange=(55.0, 98.0),
+        holes=(40.0, 92.0),
+        sheet=(88.0, 146.0),
+        thick=2.0,
+        minutes=345,
+        mm3=81900,
+        bars=(5, 6.0),
+    ),
 }
 GRILLE['V120'] = GRILLE['M36C'] | dict(sheet=(125.0, 125.0))
 RIM, WALL = 3.0, 2.4  # mm: the rim that lies on the sheet, the walls round the mat
-SLAT = dict(pitch=6.1, thick=1.2, deep=9.0)  # slats like small roofs, all with the same distance. No straight wire passes: see wire()
+SLAT = dict(
+    pitch=6.1, thick=1.2, deep=9.0
+)  # slats like small roofs, all with the same distance. No straight wire passes: see wire()
 
 
 def slots(kind):
@@ -463,7 +544,9 @@ def slats(kind):
     q = GRILLE[kind]
     high = SLAT['thick'] * math.sqrt(2)
     rise = SLAT['deep'] / 2
-    way = q['mat'][1] - 2 + 0.6 - rise - high  # the lowest one starts in the lower wall, the top of the highest one ends in the upper wall
+    way = (
+        q['mat'][1] - 2 + 0.6 - rise - high
+    )  # the lowest one starts in the lower wall, the top of the highest one ends in the upper wall
     n = math.ceil(way / SLAT['pitch'])
     return n + 1, way / n, high, way / n - high
 
@@ -497,7 +580,14 @@ def grille(M, kind, door, n=1):
          *[(-1, ('cyl', 2.25, door - RIM - 0.1, door + 0.1, u, v)) for u in (-x, x) for v in (-y, y)]],
         minutes=(q['minutes'], 3), who='printer', mm3=q['mm3'], slats='^(slanted face|face slanted)',
     )  # fmt: skip
-    M.add('mat', f'Filter mat {2 * w:g} x {2 * h:g}', n, 'buy', 'filter mat G3', ops=[(1, box(-w, w, -h, h, b, door - 1.3))])
+    M.add(
+        'mat',
+        f'Filter mat {2 * w:g} x {2 * h:g}',
+        n,
+        'buy',
+        'filter mat G3',
+        ops=[(1, box(-w, w, -h, h, b, door - 1.3))],
+    )
 
 
 def wheel(M, kind):
@@ -517,7 +607,12 @@ def wheel(M, kind):
 
 
 def hexagon(x, y, r, a, b):
-    return ('poly', [(x + r * math.cos(math.radians(v)), y + r * math.sin(math.radians(v))) for v in range(0, 360, 60)], a, b)
+    return (
+        'poly',
+        [(x + r * math.cos(math.radians(v)), y + r * math.sin(math.radians(v))) for v in range(0, 360, 60)],
+        a,
+        b,
+    )
 
 
 def bolt(p, seat, way=1):
@@ -525,7 +620,18 @@ def bolt(p, seat, way=1):
     return ('cyl', 1.96, *sorted((seat, seat + 12 * way)), *p), ('cyl', 3.5, *sorted((seat, seat - 4 * way)), *p)
 
 
-CHANNEL = dict(screws=(44.0, 78.0), fan=(88.0, 110.0), outlet=(88.0, 140.0), wide=50.0, high=84.0, long=43.0, soft=2.0, apart=440.0, minutes=260, mm3=57100)  # its screws and its two openings in the end wall of the cabinet, half width, half height and length of the two boxes between cabinet and door, the foam of 3 mm pressed between box and door, height of the outlet over the fan
+CHANNEL = dict(
+    screws=(44.0, 78.0),
+    fan=(88.0, 110.0),
+    outlet=(88.0, 140.0),
+    wide=50.0,
+    high=84.0,
+    long=43.0,
+    soft=2.0,
+    apart=440.0,
+    minutes=260,
+    mm3=57100,
+)  # its screws and its two openings in the end wall of the cabinet, half width, half height and length of the two boxes between cabinet and door, the foam of 3 mm pressed between box and door, height of the outlet over the fan
 
 
 def channel(M, kind, screws, ways):
@@ -534,19 +640,45 @@ def channel(M, kind, screws, ways):
     c, q = CHANNEL, FAN[kind]
     X, Y, R = c['wide'], c['high'], q['round'] / 2
     front = -33.0
-    back, door = front + c['long'], front - c['soft'] - GRILLE[kind]['thick']  # face on the cabinet, outer face of the door
+    back, door = (
+        front + c['long'],
+        front - c['soft'] - GRILLE[kind]['thick'],
+    )  # face on the cabinet, outer face of the door
     at = [(x, y) for x in (-c['screws'][0], c['screws'][0]) for y in (-c['screws'][1], c['screws'][1])]
     t = 2.4
 
     def shell(up=0.0):
         """Box, its four seats for the nuts, with the slots for them from the side, and the holes for the screws."""
-        ends = [(1, box(*sorted((s * 38, s * X)), up + min(v * 72, v * Y), up + max(v * 72, v * Y), back - 13, back)) for s in (-1, 1) for v in (-1, 1)]
-        out = [(1, box(-X, X, up - Y, up + Y, front, back)), (-1, box(t - X, X - t, up + t - Y, up + Y - t, front - 0.1, back + 0.1)), *ends]
+        ends = [
+            (1, box(*sorted((s * 38, s * X)), up + min(v * 72, v * Y), up + max(v * 72, v * Y), back - 13, back))
+            for s in (-1, 1)
+            for v in (-1, 1)
+        ]
+        out = [
+            (1, box(-X, X, up - Y, up + Y, front, back)),
+            (-1, box(t - X, X - t, up + t - Y, up + Y - t, front - 0.1, back + 0.1)),
+            *ends,
+        ]
         cut = [(-1, ('cyl', 2.25, back - 13.1, back + 0.1, x, up + y)) for x, y in at]
-        return out, cut + [(-1, box(*sorted((math.copysign(39.8, x), math.copysign(X + 0.1, x))), up + y - 3.65, up + y + 3.65, back - 9.9, back - 6.5)) for x, y in at]
+        return out, cut + [
+            (
+                -1,
+                box(
+                    *sorted((math.copysign(39.8, x), math.copysign(X + 0.1, x))),
+                    up + y - 3.65,
+                    up + y + 3.65,
+                    back - 9.9,
+                    back - 6.5,
+                ),
+            )
+            for x, y in at
+        ]
 
     add, cut = shell()
-    arm = [box(*v) for v in ((16, 47, -7, 7, -4, 0), (-47, -16, -7, 7, -4, 0), (-5, 5, 16, 47, -4, 0), (-5, 5, -47, -16, -4, 0))]
+    arm = [
+        box(*v)
+        for v in ((16, 47, -7, 7, -4, 0), (-47, -16, -7, 7, -4, 0), (-5, 5, 16, 47, -4, 0), (-5, 5, -47, -16, -4, 0))
+    ]
     M.add(
         'frame', 'Box with the seat of the motor', 1, 'make', ASA,
         f'Between the end wall of the cabinet and the door of the cell, screwed to the cabinet. Printed on its face towards the door, with support below plate and arms. The wheel runs in the ring Ø{2 * R + 3:g}: 1.5 of air all round. Its edge towards the door presses 1 mm into the foam there.',
@@ -609,7 +741,15 @@ def fan(kind, Motor, screws, base):
         channel(M, kind, screws, ways)
     elif kind == 'M36B':
         lo, hi = -21.0, 43.0
-        arm = [box(*v) for v in ((16, 29, -3, 3, -4, 0), (-29, -16, -3, 3, -4, 0), (-3, 3, 16, 29, -4, 0), (-3, 3, -29, -16, -4, 0))]
+        arm = [
+            box(*v)
+            for v in (
+                (16, 29, -3, 3, -4, 0),
+                (-29, -16, -3, 3, -4, 0),
+                (-3, 3, 16, 29, -4, 0),
+                (-3, 3, -29, -16, -4, 0),
+            )
+        ]
         M.add(
             'frame', 'Housing 60 x 60 x 64', 1, 'make', ASA,
             'As large as the place that is kept free for the bought fan in its holder, 64 high with the filter. Printed with the wheel side down, support below the four arms. The wheel runs in the bore Ø56.6: 0.8 of air all round.',

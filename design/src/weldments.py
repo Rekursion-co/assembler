@@ -78,7 +78,13 @@ def parts():
         named = set()
         for j in rd(f'Machines/{m}/joints.csv'):
             a, b = j['part_a'], j['part_b']
-            if (a in A) == (b in A) or j['type'] not in CARRIES or a not in box or b not in box or j.get('replaced') == 'yes':
+            if (
+                (a in A) == (b in A)
+                or j['type'] not in CARRIES
+                or a not in box
+                or b not in box
+                or j.get('replaced') == 'yes'
+            ):
                 continue
             i, o = (a, b) if a in A else (b, a)
             named.add(j['key'])

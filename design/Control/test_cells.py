@@ -283,7 +283,9 @@ class Rig:
                 a = m.cfg['axes'][n]
                 if a.get('turns') == 'free' or a.get('feed'):
                     continue
-                if (first := m.before(n)) and first in todo:  # the page names the axis that has to go home before this one
+                if (
+                    first := m.before(n)
+                ) and first in todo:  # the page names the axis that has to go home before this one
                     if not m.jog(n, 1.0).startswith('First bring'):
                         return f'{n} moves in hand mode while {first} is out'
                     todo.append(n)
@@ -1259,7 +1261,12 @@ def more_motors(film):
         *springs('Join', 'joining table'),
         ('a job gives the hot stator one minute to cool', minute, cool, ['the stator comes from the oven']),
         ('the wait for the hot stator is not in the tables', at_once, cool, ['the wheel would touch a hot stator']),
-        ('a job lets a person in after one minute beside the hot stator', soon, cool, ['a stator on the cooling block']),
+        (
+            'a job lets a person in after one minute beside the hot stator',
+            soon,
+            cool,
+            ['a stator on the cooling block'],
+        ),
         ('a stator cools three times as slowly', set_('lag', 3.0), cool, ['']),
     ]
 
@@ -1385,7 +1392,14 @@ def shaken(rig):
 
 def more_lathe(film):
     out = tray('Tray code')(film)
-    t, x = next(((t, x) for t, _, do, x, r in film.used if x in ('Coolant flow', 'Tool coolant flow') and do == 'prove' and r['want']), (None, None))
+    t, x = next(
+        (
+            (t, x)
+            for t, _, do, x, r in film.used
+            if x in ('Coolant flow', 'Tool coolant flow') and do == 'prove' and r['want']
+        ),
+        (None, None),
+    )
     if t is not None:
 
         def dry(rig):
@@ -1768,7 +1782,11 @@ def ends(what, par):
             return 'does not go on after the power cut'
     why, c = rig.run(20000.0), rig.S.count()
     good = (2, 0, 1) if what.startswith('one') else (1, 1, 2) if what == 'torn' else (2, 0, 2)
-    return why or ('' if (c['done'], c['scrap'], asked()) == good else f"{c['done']} done, {c['scrap']} scrap, asked {asked()} times")
+    return why or (
+        ''
+        if (c['done'], c['scrap'], asked()) == good
+        else f"{c['done']} done, {c['scrap']} scrap, asked {asked()} times"
+    )
 
 
 # --- how the part lies in the hand of the gauge cell ---
@@ -2916,7 +2934,9 @@ def queue(cell):
     q = rig.cell.q
     alone = {r['spec']['par']['motor'] for r in rig.S.L if r['spec'].get('par', {}).get('only') == 'rotor'}
     joins = {
-        name.split(',')[0].removesuffix('B') for name, L in q['lists'].items() if any(r[2] == 'driver over a screw' for r in L)
+        name.split(',')[0].removesuffix('B')
+        for name, L in q['lists'].items()
+        if any(r[2] == 'driver over a screw' for r in L)
     }
     if n['can'] + n['cannot'] != len(q['work']) + len(alone) or cell == 'Motors' and {m.removesuffix('B') for m in alone} != {m for m in joins if any(w[1].split(',')[0].removesuffix('B') == m for w in q['work'])}:  # fmt: skip
         out.append(f'{cell}: {n} of {len(q["work"])} jobs, and {len(alone)} rotors that are made first')

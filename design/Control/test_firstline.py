@@ -74,7 +74,9 @@ class Line:
         run.safety_input(s.bus, q.site['safety'])
         m = run.air_input(s.bus, q.site['air']) if q.site.get('air') else None
         s.plant = R.Plant(cfg, s.bus, None, {})
-        s.air = air.Air('line', air.of_board(s.bus, m, air.table()), s.plant.j, clock=lambda: 1.8e9 + s.t) if m else None
+        s.air = (
+            air.Air('line', air.of_board(s.bus, m, air.table()), s.plant.j, clock=lambda: 1.8e9 + s.t) if m else None
+        )
         s.gate = ring.Gate(s.chain, s.plant.j, lambda: s.t) if s.chain and s.chain.master.ring else None
 
     def volts(s, i):
@@ -82,7 +84,11 @@ class Line:
         ai = WORDS[3 + i]
         pin = {7: 'J10: 3', 8: 'J10: 8', 9: 'J11: 3', 10: 'J11: 8', 1: 'J7: 3'}.get(ai, '')
         far = WARM.get(pin, '')
-        return 5000 if pin == 'J7: 3' and far == 'A4' else round(air.volts(s.C[far.split()[0]])) if far.endswith('thermometer') else 0
+        return (
+            5000
+            if pin == 'J7: 3' and far == 'A4'
+            else round(air.volts(s.C[far.split()[0]])) if far.endswith('thermometer') else 0
+        )
 
     def _spent(s, sec):
         s.used += sec
@@ -232,7 +238,11 @@ def cabinets(bad):
 
         go(300)
         got = {c: x.air.T.get(c) for c in x.C}
-        bad += [f'the thermometer {c} has {t} °C and the program reads {got[c]}' for c, t in x.C.items() if got[c] is None or abs(got[c] - t) > 0.2]
+        bad += [
+            f'the thermometer {c} has {t} °C and the program reads {got[c]}'
+            for c, t in x.C.items()
+            if got[c] is None or abs(got[c] - t) > 0.2
+        ]
         said = x.air.view()
         bad += [f'cool cabinets, and the page says {said}'] * bool(said)
         list_ = line.Line(x.plant, rows=[dict(r, machine='N04') for r in line.table()[:1]])
@@ -357,7 +367,10 @@ def main():
     return bad
 
 
-WORDS = [int(v, 16) for v in next(csv.DictReader(open(H.parent / 'Electrical/cabinet_board.csv', encoding='utf-8')))['words'].split()]
+WORDS = [
+    int(v, 16)
+    for v in next(csv.DictReader(open(H.parent / 'Electrical/cabinet_board.csv', encoding='utf-8')))['words'].split()
+]
 WARM = {r['from_terminal']: r['to_device'] for r in csv.DictReader(open(H.parent / 'Electrical/Cabinets/connections.csv', encoding='utf-8-sig')) if r['from_device'] == 'A4'}  # fmt: skip
 WARM |= {r['to_terminal']: r['from_device'] for r in csv.DictReader(open(H.parent / 'Electrical/Cabinets/connections.csv', encoding='utf-8-sig')) if r['to_device'] == 'A4'}  # fmt: skip
 KEEP = standin.time, ethercat.time, ethercat.threading

@@ -167,7 +167,9 @@ def test():
     want('a box 0.5 mm away', [r['radius'] for r in look(L, [], [box(10.5, 0, 10.5, 20, 30, 20)])] == ['1.5'])
     want('a box beside the edge', look(L, [], [box(10, 31, 10, 20, 40, 20)]) == [])
     want('a round bar in the corner', look(L, [], [('bar', *box(10, 0, 10, 20, 30, 20)[1:3], 1)]) == [])
-    P = boxes([(0, 0, 0, 40, 40, 20)]), boxes([(5, 5, 5, 35, 35, 30)])  # a pocket: four corners and four edges at its floor
+    P = boxes([(0, 0, 0, 40, 40, 20)]), boxes(
+        [(5, 5, 5, 35, 35, 30)]
+    )  # a pocket: four corners and four edges at its floor
     want('a pocket has eight inside edges', len(concave(*P)) == 8)
     want('a body in the pocket', len(look(*P, [box(5.2, 5.2, 5, 34.8, 34.8, 25)])) == 8)
     old = table()

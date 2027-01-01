@@ -115,11 +115,17 @@ def turned_clear(src, P, B, j, tool, others):
     ways = []
     for s in (1, -1):
         q = [list(tool[0]), list(tool[1])]
-        corner = [(c[u] - s * (y - c[v]), c[v] + s * (x - c[u])) for x in (tool[0][u], tool[1][u]) for y in (tool[0][v], tool[1][v])]
+        corner = [
+            (c[u] - s * (y - c[v]), c[v] + s * (x - c[u]))
+            for x in (tool[0][u], tool[1][u])
+            for y in (tool[0][v], tool[1][v])
+        ]
         for i, w in ((u, 0), (v, 1)):
             q[0][i], q[1][i] = min(k[w] for k in corner), max(k[w] for k in corner)
         ways.append(q)
-    return not any(meet(t, x) for i in others for t in ([tool] if spin.get(P[i]['group']) == at else ways) for x in B[i])
+    return not any(
+        meet(t, x) for i in others for t in ([tool] if spin.get(P[i]['group']) == at else ways) for x in B[i]
+    )
 
 
 def machine(m, src, bores, seq, joints, screws, errs):
@@ -484,8 +490,12 @@ def strength(m, joints, errs, src=None, screws=()):
             errs.append((m, j['key'], f"{j['torque_Nm']} Nm do not give the clamping force of {Fv:.0f} N"))
         if Fv > 0.6 * 450 * As * 1.001 + 1:
             errs.append((m, j['key'], 'preload above 0.6 of proof'))
-        if abs(float(j['torque_Nm'] or 0) / (0.2 * Fv * d / 1000) - 1) > (0.06 if m != 'Frame' else 9):  # the frame has rivet nuts and a table of its own
-            errs.append((m, j['key'], f"{j['torque_Nm']} Nm does not give the {Fv:.0f} N that the joint is calculated with"))
+        if abs(float(j['torque_Nm'] or 0) / (0.2 * Fv * d / 1000) - 1) > (
+            0.06 if m != 'Frame' else 9
+        ):  # the frame has rivet nuts and a table of its own
+            errs.append(
+                (m, j['key'], f"{j['torque_Nm']} Nm does not give the {Fv:.0f} N that the joint is calculated with")
+            )
         cap = n * 0.15 * Fv
         if j['dowels']:
             cap = max(cap, 2 * 0.6 * 600 * math.pi * float(j['dowels'][2:]) ** 2 / 4)

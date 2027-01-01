@@ -156,7 +156,10 @@ def body_places(kind):
         return [(round(x, 2), round(y, 2)) for x, y in P]
     p = {'M36': 13.9, 'M15': 6.4, 'M15L': 6.4}.get(k) or FRONT[k]['at']
     p = 24.75 if k == 'M60F' else p
-    if k in ('M15', 'M15L'):  # the drive board lies above the two upper rods. They stand 0.27 beside the stator, and a person tightens them, not the cell
+    if k in (
+        'M15',
+        'M15L',
+    ):  # the drive board lies above the two upper rods. They stand 0.27 beside the stator, and a person tightens them, not the cell
         return [(p, STRIP['rods']), (-p, STRIP['rods']), (-p, -p), (p, -p)]
     return [(p, p), (-p, p), (-p, -p), (p, -p)]
 
@@ -194,7 +197,11 @@ STRIP = dict(face=8.4, floor=6.7, over=6.9, seat=7.0, rods=5.2, long=75.5, out=4
 
 def board_ops(board, kind, place, only=None):
     """A drive board as blocks, from the file that its own program writes: electronics/<board>/shape.csv. place: x, y, z of the board -> x, y, z of the motor. only: 'front' for the piece that breaks off, 'back' for the other one."""
-    R = [r for r in csv.DictReader(open(H.parent / f'electronics/{board}/shape.csv', encoding='utf-8')) if r['kind'] == kind]
+    R = [
+        r
+        for r in csv.DictReader(open(H.parent / f'electronics/{board}/shape.csv', encoding='utf-8'))
+        if r['kind'] == kind
+    ]
     cut = max((float(r['x1_mm']) for r in R if r['part'] == 'front board'), default=0.0)
     out = []
     for r in sorted(R, key=lambda r: 'board' not in r['part']):
@@ -215,13 +222,20 @@ def pocket(z0, F, wide):
     """What the strip takes out of a body: a floor on which its front end lies, a deeper one below its parts, a little less deep over the bearing."""
     q, top = STRIP, 30.0
     box = lambda x0, x1, y, a, b: (-1, ('box', x0, x1, y, top, a, b))
-    return [box(-wide, wide, q['face'], z0 - 0.2, F + 0.1), box(3.2, wide, q['floor'], z0 + 3.4, F + 0.1), box(-wide, -3.2, q['floor'], z0 + 3.4, F + 0.1), box(-3.3, 3.3, q['over'], max(43.4, z0 + 3.4), F + 0.1)]
+    return [
+        box(-wide, wide, q['face'], z0 - 0.2, F + 0.1),
+        box(3.2, wide, q['floor'], z0 + 3.4, F + 0.1),
+        box(-wide, -3.2, q['floor'], z0 + 3.4, F + 0.1),
+        box(-3.3, 3.3, q['over'], max(43.4, z0 + 3.4), F + 0.1),
+    ]
 
 
 def low_cap(a, b):
     """The rear cap below the strip: it lies on both sides, its Hall sensors stand in the middle."""
     q = STRIP
-    return [(1, ('box', -7.5, 7.5, -7.5, q['face'], a, b))], [(-1, ('box', -5.0, 5.0, q['seat'], 20.0, a - 0.1, b + 0.1))]
+    return [(1, ('box', -7.5, 7.5, -7.5, q['face'], a, b))], [
+        (-1, ('box', -5.0, 5.0, q['seat'], 20.0, a - 0.1, b + 0.1))
+    ]
 
 
 def strip_cover(top, E, P):
@@ -555,7 +569,12 @@ def round_core(M, kind, F):
     return S, n
 
 
-RING20 = (10.0, 5.0, 4.0, 4.3)  # the magnet behind the M20: outside, inside, long, and where it ends behind the rear cap
+RING20 = (
+    10.0,
+    5.0,
+    4.0,
+    4.3,
+)  # the magnet behind the M20: outside, inside, long, and where it ends behind the rear cap
 
 
 def servo(kind):
@@ -630,7 +649,9 @@ def servo(kind):
         text = 'Ø14 h6 at the front and in the rotor, Ø15 m6 for the front bearing, Ø12 h6 for the rear one. The rotor comes from behind up to the collar.'
         stock = (f"{'C45' if k == 'M60F' else '1.4305'} round 16", q['shaft'] + end + 4)
     elif k == 'M20':
-        end = top + (m['encoder'] + 3.4 if kind == 'M20A' else RING20[3])  # a ring magnet for the Hall sensors sits on it
+        end = top + (
+            m['encoder'] + 3.4 if kind == 'M20A' else RING20[3]
+        )  # a ring magnet for the Hall sensors sits on it
         ops, mat = [(1, cyl(2.5, -q['shaft'], end)), (-1, cyl(1.3, -q['shaft'], end))], '1.4305, turned'
         text, stock = 'Hollow, Ø5 h6 outside, Ø2.6 inside: air goes through it. Run-out 0.01.', (
             '1.4305 round 6',
@@ -655,9 +676,18 @@ def servo(kind):
         )
         tail(M, brake)
     else:
-        if k == 'M36':  # the board stands over the end of the shaft, with its parts on the far side: 1.2 from the middle of the magnet to its lower face
+        if (
+            k == 'M36'
+        ):  # the board stands over the end of the shaft, with its parts on the far side: 1.2 from the middle of the magnet to its lower face
             up = end + 0.75 + 1.2
-            M.add('sensor_magnet', 'Magnet of the angle sensor', 1, 'buy', 'magnet 6x1.5', ops=[(1, cyl(3.0, end, end + 1.5))])
+            M.add(
+                'sensor_magnet',
+                'Magnet of the angle sensor',
+                1,
+                'buy',
+                'magnet 6x1.5',
+                ops=[(1, cyl(3.0, end, end + 1.5))],
+            )
             M.add('seat', 'Frame below the drive board', 1, 'make', 'PETG, printed', f'{up - top:.2f} high: it keeps the board {up - end - 1.5:.2f} over the magnet. Glued to cap and board with silicone. The six round pads below the board stay free.', [(1, ('box', -17, 17, -13, 13, top, up)), (-1, ('box', -14.5, 14.5, -10.5, 10.5, top, up)), (-1, ('box', -3, 3, -13.1, -10, top, up)), *[(-1, cyl(2.8, top, up, *p)) for p in places]], minutes=(8, 0.5), who='printer')  # fmt: skip
             ops = board_ops('M36', 'M36', lambda x, y, z: (x - 17.0, y - 13.0, up + 2.0 + z))
             M.add('board', 'Drive board with three phases, 24 V', 1, 'buy', 'board M36', ops=ops)
@@ -754,7 +784,14 @@ def actuator(kind):
     bearing(M, 'rear_bearing', 'Ball bearing, rear', 'MR52ZZ', y0)
     M.add('body_screws', 'Tie rod M1.6 with nut', 4, 'buy', 'rod M1.6', ops=[(1, cyl(0.78, F - 4, top + 1.3, *p)) for p in P])  # fmt: skip
     M.add('sensor_magnet', 'Magnet of the angle sensor', 1, 'buy', 'magnet 4x2', ops=[(1, cyl(2.0, end, end + 2.0))])
-    M.add('board', 'Drive board with the sensors of angle and place', 1, 'buy', 'board A15', ops=board_ops('A15', kind, place))
+    M.add(
+        'board',
+        'Drive board with the sensors of angle and place',
+        1,
+        'buy',
+        'board A15',
+        ops=board_ops('A15', kind, place),
+    )
     M.add('cover', 'Cover over sensor and wires', 1, 'make', 'PETG, printed', 'Glued on with silicone, so that it can come off again. The rear end of the drive board closes it above.', strip_cover(top, E, P), minutes=(8, 0.5), who='printer')  # fmt: skip
     M.add('leads', 'Cable with 4 wires, 300 mm', 1, 'buy', 'cable 4')
     M.said = dict(front=F, stack=S, rear=B, brake=0, encoder=E, long=top + E, table={'A15': 82.0, 'A15L': 102.0}[kind], sheets=n, stroke=stroke)  # fmt: skip

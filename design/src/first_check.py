@@ -199,7 +199,9 @@ def nobody_who_waits(P, X, B):
             for k, v in r.items():
                 if k in ('note', 'why', 'file', 'open') and n == 'order.csv' or k.endswith('of_the_study'):  # fmt: skip
                     continue
-                m = no.search(re.sub(r'motor N20\b|\bN20 (?=motor|size)', '', str(v)))  # a size of small motors, not a place
+                m = no.search(
+                    re.sub(r'motor N20\b|\bN20 (?=motor|size)', '', str(v))
+                )  # a size of small motors, not a place
                 if m:
                     bad.append(f'{n} line {i}: {m[1]} waits, but stands in the column {k}')
     return bad
@@ -284,7 +286,9 @@ def counted(P, X, B):
         if not fed[b]:
             bad.append(f'connections.csv: no supply feeds the fuse block {b}')
         elif fed[b] != want:
-            bad.append(f"connections.csv: {' and '.join(sorted(fed[b]))} feeds the fuse block {b}, terminals.csv says {s}")
+            bad.append(
+                f"connections.csv: {' and '.join(sorted(fed[b]))} feeds the fuse block {b}, terminals.csv says {s}"
+            )
     return bad
 
 
@@ -461,7 +465,12 @@ def own_metal(P, X, B):
     """Every linear unit and ground screw has its bar on the saw list, as long as its name says, and the order has the metal of the whole list."""
     bad, own, cut = [], X['Making/own_units.csv'], X['Making/units_cut.csv']
     units = C.Counter(f(r['long_mm']) for r in own if r['kind'] == 'linear unit')
-    for part, more in (('Base', 70), ('Way left', -16), ('Way right', -16), ('Screw', 24)):  # mm longer than the name of the unit
+    for part, more in (
+        ('Base', 70),
+        ('Way left', -16),
+        ('Way right', -16),
+        ('Screw', 24),
+    ):  # mm longer than the name of the unit
         got = C.Counter()
         for r in cut:
             for n in re.findall(rf'(\d+) x LI\d+ {part}\b(?! \d)', r['for']):
@@ -839,10 +848,22 @@ def plant(P, X, B, build):
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
         ('the frame is put up after the first cell', lambda Y: put(Y, 'Plan/before.csv', dict(start='2029-01-08', end='2029-01-12'), task='^Frame up$')),  # fmt: skip
-        ('parts of a motor are one lump again', lambda Y: put(Y, 'order.csv', dict(item='material for our own motor M42'), item='ball bearing 625ZZ')),
-        ('the resin comes from the metal merchant', lambda Y: put(Y, 'order.csv', dict(maker='metal merchant'), item='epoxy resin with its hardener')),
-        ('a sensor of a cell stands in no list with a price', lambda Y: drop(Y, 'order.csv', item='pressure switch 0 to 10 bar with contact')),
-        ('a base of our own unit is cut for another length', lambda Y: put(Y, 'Making/units_cut.csv', dict(length_mm='300'), **{'for': 'LI001 Base'})),
+        (
+            'parts of a motor are one lump again',
+            lambda Y: put(Y, 'order.csv', dict(item='material for our own motor M42'), item='ball bearing 625ZZ'),
+        ),
+        (
+            'the resin comes from the metal merchant',
+            lambda Y: put(Y, 'order.csv', dict(maker='metal merchant'), item='epoxy resin with its hardener'),
+        ),
+        (
+            'a sensor of a cell stands in no list with a price',
+            lambda Y: drop(Y, 'order.csv', item='pressure switch 0 to 10 bar with contact'),
+        ),
+        (
+            'a base of our own unit is cut for another length',
+            lambda Y: put(Y, 'Making/units_cut.csv', dict(length_mm='300'), **{'for': 'LI001 Base'}),
+        ),
         ('no bar for a ground screw', lambda Y: drop(Y, 'Making/units_cut.csv', **{'for': 'S03 '})),
         ('the steel of our own units is not ordered', lambda Y: drop(Y, 'order.csv', item='S275JR, flat 8 x 60')),
         ('a cell runs before the guard is closed', lambda Y: put(Y, 'Plan/before.csv', dict(start=T0['Motors proof']['start'], end=T0['Motors proof']['end']), task='^Guard$')),  # fmt: skip

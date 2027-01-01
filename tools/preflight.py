@@ -234,7 +234,9 @@ def code():
         try:
             text = (ROOT / f).read_text(encoding='utf-8-sig')
             compile(text, f, 'exec')
-            bad += [f'{f}: {n} is given in the lines {L}, a function sees only the last' for n, L in twice(ast.parse(text))]
+            bad += [
+                f'{f}: {n} is given in the lines {L}, a function sees only the last' for n, L in twice(ast.parse(text))
+            ]
         except SyntaxError as e:
             bad.append(f'{f}: line {e.lineno}: {e.msg}')
     ours = [f for f in py if f.startswith(('design/src/', 'design/Control/', 'physics/', 'evals/', 'tools/'))]

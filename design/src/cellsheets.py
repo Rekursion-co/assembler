@@ -230,7 +230,13 @@ def lines(p, F):
         R = keep
         for i, r in enumerate(R, 1):
             r['n'] = i
-        R.append(dict(n=len(R) + 1, kind='free', what=f'{bars} small bars make its free shape: print it from its STEP file, `python design/src/partmodels.py`'))
+        R.append(
+            dict(
+                n=len(R) + 1,
+                kind='free',
+                what=f'{bars} small bars make its free shape: print it from its STEP file, `python design/src/partmodels.py`',
+            )
+        )
     for e in p.leans:
         q = next(
             (
@@ -454,7 +460,9 @@ def unfold(p):
         fam = next((f for k, f in FAMILY.items() if p.material.startswith(k)), 'plastic')
         if fam == 'plastic' and re.match('spring steel', p.material):
             fam = 'steel'
-        thin = next((v for v in cl.THIN if abs(v - s.t) < 0.011), None)  # strip, foil and shim are bought as thick as the part
+        thin = next(
+            (v for v in cl.THIN if abs(v - s.t) < 0.011), None
+        )  # strip, foil and shim are bought as thick as the part
         s.t = thin or (cellfold.stock(s.t, fam) if fam in ('aluminium', 'steel') and s.t <= 10 else cl.up(s.t, cl.PLATE[fam])) or s.t  # fmt: skip
     return p.laid
 
@@ -498,7 +506,9 @@ def letters(name):
         raise SystemExit(f'cellsheets: {name} has no letters for its part numbers, give it two of its own in LETTERS')
     same = [n for n, v in LETTERS.items() if v == LETTERS[name] and n != name]
     if same:
-        raise SystemExit(f"cellsheets: {name} and {' and '.join(same)} both number their parts {LETTERS[name]}001 and on")
+        raise SystemExit(
+            f"cellsheets: {name} and {' and '.join(same)} both number their parts {LETTERS[name]}001 and on"
+        )
     return LETTERS[name]
 
 
@@ -704,13 +714,20 @@ def sequence(cell, R, steps, page, fix):
                 step=i,
                 where='bench' if s['bench'] else 'cell',
                 do=(
-                    'set in the mould' if 'mould' in s else 'lay down'
-                    if 'first' in s
-                    else 'pour' if 'poured' in s
+                    'set in the mould'
+                    if 'mould' in s
                     else (
-                        'mount the group'
-                        if others
-                        else next((d for t, d in DO if not rows and re.search(t, held)), 'mount')
+                        'lay down'
+                        if 'first' in s
+                        else (
+                            'pour'
+                            if 'poured' in s
+                            else (
+                                'mount the group'
+                                if others
+                                else next((d for t, d in DO if not rows and re.search(t, held)), 'mount')
+                            )
+                        )
                     )
                 ),
                 part=p.name,
@@ -1028,7 +1045,11 @@ def readme(cell, G, T, pages, page):
         ),
         '- Threads in bought parts are taken from the screws. Compare them with the maker\'s sheet before ordering.',
         '- Not covered: cables, hoses, wiring, paint, the correction of flat sheets for their bend radius, '
-        + ('and whether a screw is strong enough. The bed has a casting sheet of its own: [../bed](../bed/README.md).' if (H / cell.name / 'bed/casting.pdf').exists() else 'the shape of moulds, and whether a screw is strong enough.'),
+        + (
+            'and whether a screw is strong enough. The bed has a casting sheet of its own: [../bed](../bed/README.md).'
+            if (H / cell.name / 'bed/casting.pdf').exists()
+            else 'the shape of moulds, and whether a screw is strong enough.'
+        ),
         '- A competent person has to check and sign the sheets, the fits and the torque values.',
         '',
     ]
@@ -1171,7 +1192,9 @@ def one(name):
         if rows:
             (to / f).write_text(text_of(rows), encoding='utf-8', newline='\n')
         elif f == 'open_points.csv':  # its page points at it: an empty list says more than no list
-            (to / f).write_text('no,weight,kind,parts,count,what,proposal,place,gate,person,fallback\n', encoding='utf-8', newline='\n')
+            (to / f).write_text(
+                'no,weight,kind,parts,count,what,proposal,place,gate,person,fallback\n', encoding='utf-8', newline='\n'
+            )
         elif (to / f).exists():  # this cell has no weld, or no hole to mark
             (to / f).unlink()
     (to / 'README.md').write_text(readme(cell, G, T, pages, page), encoding='utf-8', newline='\n')

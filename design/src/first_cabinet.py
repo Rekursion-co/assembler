@@ -81,7 +81,12 @@ def volts(w):
         return '12 V DC'
     if w['colour'] in ('black',) and re.search(r'D\d-F\d[+-]|Q:|V:|X48|[+-]V\b', ends):
         return '48 V DC'
-    if w['colour'] in ('brown', 'light blue', 'black') and w['mm2'] != '0.44' or 'FC' in ends or 'cells cabinet XP' in ends:
+    if (
+        w['colour'] in ('brown', 'light blue', 'black')
+        and w['mm2'] != '0.44'
+        or 'FC' in ends
+        or 'cells cabinet XP' in ends
+    ):
         return '230 V' if w['colour'] == 'light blue' or 'X230' in ends or 'FB:' in ends else '400 V'
     return '24 V DC'
 
@@ -373,7 +378,16 @@ def cutouts(T):
     for kind, what, y, q, own in (('fan', 'fan', cabinets.FAN_Y, FAN_CUT, 'fan M36C'), ('filter', 'outlet', cabinets.OUT_Y, OUT_CUT, 'exhaust filter V120')):  # fmt: skip
         w, h = cabinets.SIZE['filter fan'][:2]
         for i, x in cabinets.fans_of(CELLS, kind):
-            add(CELLS, 'door', x + w / 2, y + h / 2, q, q, f'{CELLS} {what} {i}', 'square, corners at most 3 mm round, paint the edge')
+            add(
+                CELLS,
+                'door',
+                x + w / 2,
+                y + h / 2,
+                q,
+                q,
+                f'{CELLS} {what} {i}',
+                'square, corners at most 3 mm round, paint the edge',
+            )
             screws(CELLS, f'{CELLS} {what} {i}', x + w / 2, y + h / 2, own)
     G = glands(T)
     for c in CABS:
@@ -441,7 +455,9 @@ def need(T):
     L = [r for r in T['layout'] if r['state'] == 'in place' and r['kind'] in STRIPS]
     for r in L:
         n['terminal', '10' if r['kind'] == 'mains terminal' else '2.5', ''] += 1
-    for (c, s), k in C.Counter((r['cabinet'], r['device'].rpartition(':')[0]) for r in L if joined(r['device'])).items():
+    for (c, s), k in C.Counter(
+        (r['cabinet'], r['device'].rpartition(':')[0]) for r in L if joined(r['device'])
+    ).items():
         big = s in ('X230N',)
         n['bridge', '10' if big else '2.5', ''] += math.ceil((k - 1) / (4 if big else 9))
     for r in T['earth']:
@@ -808,7 +824,11 @@ def plate_sheet(book, T, c):
 
 
 def door_sheet(book, T, c):
-    what = 'door seen from outside and side walls seen from inside' if c != CELLS else 'door of the cells cabinet, a cabinet of its own, seen from outside'
+    what = (
+        'door seen from outside and side walls seen from inside'
+        if c != CELLS
+        else 'door of the cells cabinet, a cabinet of its own, seen from outside'
+    )
     q = book.sheet(f'{what}, scale 1 : 5, mm from the lower left corner')
     k, X, Y = 0.2, 15, 28
     q.box(X, Y, DOOR[0] * k, DOOR[1] * k, 1)
@@ -828,7 +848,9 @@ def door_sheet(book, T, c):
             q.box(X + (x - w / 2) * k, Y + (y - h / 2) * k, w * k, h * k, 0.8)
         q.line(X + (x - 12) * k, Y + y * k, X + (x + 12) * k, Y + y * k, 0.3)
         q.line(X + x * k, Y + (y - 12) * k, X + x * k, Y + (y + 12) * k, 0.3)
-        q.text(X + x * k, Y + (y - ph / 2) * k - 3, f"{r['what']}: {f'{w:g} x {h:g}' if w else 'template'}", 5, mid=True)
+        q.text(
+            X + x * k, Y + (y - ph / 2) * k - 3, f"{r['what']}: {f'{w:g} x {h:g}' if w else 'template'}", 5, mid=True
+        )
         q.text(X + x * k, Y + (y - ph / 2) * k - 5.5, f'middle at {x:g} / {y:g}', 5, mid=True)
     if c == CELLS:
         return  # design/Electrical/Cells/layout.csv has what stands on its walls

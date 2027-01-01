@@ -114,8 +114,20 @@ def layout_page(pdf, shelf, n, name):
         if own == 'M36D':  # in the narrow end, not before the plate
             continue
         x, y = x - cellcabinet.MARGIN, y - cellcabinet.MARGIN  # from the corner of the door to the corner of the plate
-        a.add_patch(Rectangle((20 + (x - w / 2) * k, 20 + (y - h / 2) * k), w * k, h * k, fill=False, lw=0.9, ls='--', ec='tab:red'))
-        a.text(20 + x * k, 20 + (y - h / 2) * k + 2, f'{own}: opening {w:g} x {h:g} in the door', ha='center', va='bottom', fontsize=5, color='tab:red')
+        a.add_patch(
+            Rectangle(
+                (20 + (x - w / 2) * k, 20 + (y - h / 2) * k), w * k, h * k, fill=False, lw=0.9, ls='--', ec='tab:red'
+            )
+        )
+        a.text(
+            20 + x * k,
+            20 + (y - h / 2) * k + 2,
+            f'{own}: opening {w:g} x {h:g} in the door',
+            ha='center',
+            va='bottom',
+            fontsize=5,
+            color='tab:red',
+        )
     pdf.savefig(f)
     plt.close(f)
 

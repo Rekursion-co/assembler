@@ -74,7 +74,9 @@ def money():
     """[(what, US$, where from)]: everything that somebody has to pay until the line stands, and not only the parts."""
     order = C.Counter()
     for r in read(LINE + 'order.csv'):
-        kind = {'workshop-buy': 'workshop', 'fill': 'fill', 'trials': 'trials', 'engineering': 'trials'}.get(r['group'], 'parts')
+        kind = {'workshop-buy': 'workshop', 'fill': 'fill', 'trials': 'trials', 'engineering': 'trials'}.get(
+            r['group'], 'parts'
+        )
         order[kind] += f(r['line_USD'])
     order['parts'] = next(f(r['here_USD']) for r in read(LINE + 'price.csv') if r['why'].startswith('with freight'))
     cost = {r['name']: r for r in read('design/data/cost_lines.csv')}

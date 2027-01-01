@@ -548,7 +548,9 @@ def gates(cell, points, steps, R):
         if q['weight'] > 2:
             continue
         both = ' + '.join(q['parts'])
-        r = next((r for r in L if fnmatch.fnmatchcase(q['kind'], r['kind']) and fnmatch.fnmatchcase(both, r['parts'])), None)
+        r = next(
+            (r for r in L if fnmatch.fnmatchcase(q['kind'], r['kind']) and fnmatch.fnmatchcase(both, r['parts'])), None
+        )
         if not r:
             continue
         what, name = r['gate'].split(' ', 1)
@@ -557,7 +559,11 @@ def gates(cell, points, steps, R):
             name = known[0]
             if what == 'order' and len(known) > 1:
                 name += f" and {len(known) - 1} more"
-        q.update(gate=f'{what} {name}' + (f', step {at.get(name)}' if what == 'mount' else ''), person=r['person'], fallback=r['fallback'])
+        q.update(
+            gate=f'{what} {name}' + (f', step {at.get(name)}' if what == 'mount' else ''),
+            person=r['person'],
+            fallback=r['fallback'],
+        )
 
 
 def seam(a, b, sides):

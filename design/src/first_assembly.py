@@ -156,7 +156,14 @@ def rail_torque(r):
     k = r['screws'].split(' x ')[-1]
     if r['screw_rows'] != 'rails and nuts' or not r['note'].startswith('rail onto its bar'):
         return None
-    rule = next((q for q in table('inputs/buy_as.csv', 'group', 'match', 'specification') if q['group'] == 'material' and re.fullmatch(q['match'], f'ISO 4762 {k}')), None)
+    rule = next(
+        (
+            q
+            for q in table('inputs/buy_as.csv', 'group', 'match', 'specification')
+            if q['group'] == 'material' and re.fullmatch(q['match'], f'ISO 4762 {k}')
+        ),
+        None,
+    )
     if not rule or 'class 12.9 only' not in rule['specification']:
         return None
     return max((v[3] for v in joinparts.RAIL.values() if v[1] == k), default=None)
@@ -200,7 +207,9 @@ def time(kg, n, M, do):
 
 def fastened(m):
     """Names that brackets.csv screws on. A part called loose in parts.csv whose screws stand in the order of the build is not laid in at the end."""
-    return {n for r in table(f'Machines/{m}/brackets.csv', optional=True) if r['screws'] for n in (r['part'], r['onto'])}
+    return {
+        n for r in table(f'Machines/{m}/brackets.csv', optional=True) if r['screws'] for n in (r['part'], r['onto'])
+    }
 
 
 @functools.lru_cache(maxsize=None)
@@ -312,7 +321,10 @@ def own_drive(no, axis=''):
             return None  # Motors/inputs/still_bought.csv
         strong = {w.strip(',.()') for r in R if r['made'] == 'A15L' for w in r['note'].split() if '/' in w}
         return 'A15L' if axis in strong else 'A15'
-    return next((r['made'] for r in R if r['price_line'] == no and r['kind'].startswith(('CS-', 'gripper', 'gear motor 24 V'))), None)
+    return next(
+        (r['made'] for r in R if r['price_line'] == no and r['kind'].startswith(('CS-', 'gripper', 'gear motor 24 V'))),
+        None,
+    )
 
 
 def bare(axis):
@@ -541,7 +553,11 @@ def things(m, X=None):
             node,
             f'drive {item}' if node or not u else f'unit {u}',
             'motor',
-            ', '.join(filter(None, ('with brake' if r['brake'] == 'yes' else '', f"in the place of a {r['kit']}" if mk else ''))),
+            ', '.join(
+                filter(
+                    None, ('with brake' if r['brake'] == 'yes' else '', f"in the place of a {r['kit']}" if mk else '')
+                )
+            ),
             f'Motors/made/{mk}.pdf' if mk else 'Motors/README.md',
         )
     for u in units:
@@ -595,7 +611,17 @@ def things(m, X=None):
                 r['fixing'],
             )
         elif re.match(r'[TGI]1-', p):
-            add(f"{'tray' if '-tray-' in p else 'holder'} {p}", '', left[p], 0.05, p, '', 'sensors', 'holder', 'own sensor head, see its README')
+            add(
+                f"{'tray' if '-tray-' in p else 'holder'} {p}",
+                '',
+                left[p],
+                0.05,
+                p,
+                '',
+                'sensors',
+                'holder',
+                'own sensor head, see its README',
+            )
         elif p.startswith('Jigs_'):
             add(f'jig {p[5:]}', '', left[p], 0.0, p, '', 'loose', 'jig', 'stays with the machine, not fastened')
     lost = {k: v for k, v in left.items() if v}
@@ -918,7 +944,11 @@ def bench(name, T, row):
         elif 'bearing' in t.role and i:
             do = 'press in'
         row(**dict(k, do=do, glue=g, belt=b))
-    for t in plain:  # the rail on its bar, the flange of the ball nut on its block: joinparts.py puts their screws on the order
+    for (
+        t
+    ) in (
+        plain
+    ):  # the rail on its bar, the flange of the ball nut on its block: joinparts.py puts their screws on the order
         n, M = re.search(r'(\d+) threads (M\d(?:\.\d)?)', t.note).groups()
         v = small_torque(size(M))
         if t.role == 'rail bar':
@@ -1434,7 +1464,11 @@ def make(m, X=None):
                     if r['list'] or 'screw' in r['note']
                     else 'after the glue has cured overnight'
                 )
-                + ('' if 'x' in d else f". The order has the {joinparts.PIN[re.match('[0-9]+', d)[0]]}: grind it flush where it stands out"),
+                + (
+                    ''
+                    if 'x' in d
+                    else f". The order has the {joinparts.PIN[re.match('[0-9]+', d)[0]]}: grind it flush where it stands out"
+                ),
                 minutes=3 * n,
             )
             rows.insert(i + 1, rows.pop())
@@ -2407,7 +2441,9 @@ def test():
     expect(
         'a post called loose that the order screws on',
         '',
-        lambda Y: [r.update(role='loose tool or test piece') for r in Y[f'Machines/{m}/parts.csv'] if r['name'] == 'Post'],
+        lambda Y: [
+            r.update(role='loose tool or test piece') for r in Y[f'Machines/{m}/parts.csv'] if r['name'] == 'Post'
+        ],
         good=True,
     )
     for what, k, want in (

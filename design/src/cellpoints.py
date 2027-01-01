@@ -318,7 +318,9 @@ def look(cell, R, free, why, solid, fix):
                 'head': f'pocket Ø{N(h.d)} for the head of {h.screw.size}',
             }[h.kind]
             wall = {'thread': max(0.8, 0.25 * h.M), 'clear': 0.8, 'head': 0.5}[h.kind]
-            Q = [np.concatenate([ring(h.k, h.c, h.d / 2 + e, v) for v in t]) for e in (0.03, wall - 0.01)]  # a wall of just this size is not less than it
+            Q = [
+                np.concatenate([ring(h.k, h.c, h.d / 2 + e, v) for v in t]) for e in (0.03, wall - 0.01)
+            ]  # a wall of just this size is not less than it
             # a pocket for a head may be a slot that is drawn open to one side
             slot = lambda q: np.any([c.has(q) for c in p.cut if not c.rod] or [np.zeros(len(q), bool)], axis=0)
             share = [(p.has(q) | slot(q)).mean() if h.kind == 'head' else p.has(q).mean() for q in Q]

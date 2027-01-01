@@ -28,7 +28,11 @@ def line(material):
     """The line of prices.csv. 7075 costs more than its line says, but there are 2.5 kg of it."""
     if material.startswith('EN AW'):
         return 'aluminium bar'
-    return 'S275JR' if material.startswith('S275') else 'steel' if material[:3] in ('C45', '42C', 'S35') or material == 'S235 bright flat' else material
+    return (
+        'S275JR'
+        if material.startswith('S275')
+        else 'steel' if material[:3] in ('C45', '42C', 'S35') or material == 'S235 bright flat' else material
+    )
 
 
 def rows():

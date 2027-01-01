@@ -293,7 +293,9 @@ def losses(cells, shelves, at, shared, set_):
             fans = own[1]
         wired = n == big or any(d['name'] == 'Cabinet fan' for d in cells[n.split(':')[0]].devices)
         if bool(fans) != wired:
-            raise SystemExit(f'{n}: {fans} fans in Motors/inputs/cabinet_air.csv, and inputs/cell_added.csv says something else')
+            raise SystemExit(
+                f'{n}: {fans} fans in Motors/inputs/cabinet_air.csv, and inputs/cell_added.csv says something else'
+            )
         out.append(cellcabinet.heat(L[n], s, fans))
     return out
 

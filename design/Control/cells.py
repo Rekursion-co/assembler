@@ -40,7 +40,10 @@ TRIM = (
     0.3,
     0.6,
 )  # s of running wire for one look, and how far the brake may be off its curve: a share, and N. More is no old brake, there something is wrong
-HOME_FIRST = {'Axis/X': 'Axis/Pull', 'Axis/Shutter': 'Axis/Pull'}  # in hand mode: this axis stands still until the other one is home
+HOME_FIRST = {
+    'Axis/X': 'Axis/Pull',
+    'Axis/Shutter': 'Axis/Pull',
+}  # in hand mode: this axis stands still until the other one is home
 BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
 WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is broken or shorted
 LIFT_S = 0.6
@@ -247,7 +250,9 @@ class Ways:
         lo, hi = sorted((a[n], b[n]))
         for p, q in s.plain:
             if abs(p[i] - q[i]) <= TURNS or any(
-                max(abs(p[k] - q[k]), abs(a[m] - p[k]), abs(b[m] - p[k])) > slack[m] for k, m in enumerate(s.names) if k != i
+                max(abs(p[k] - q[k]), abs(a[m] - p[k]), abs(b[m] - p[k])) > slack[m]
+                for k, m in enumerate(s.names)
+                if k != i
             ):
                 continue
             u, v = sorted((p[i], q[i]))
@@ -706,7 +711,9 @@ class Maker:
             return [dict(do=d, what=X, value=v, rate=1.5, most=1800.0)]
         if d in ('typed', 'judged'):
             return [dict(do='typed', what=X, value=v, low=lo, high=hi, judge=d == 'judged', cut=s.par.get('cut', -1), say=s.say(r, q), most=9e9)]  # fmt: skip
-        if d == 'thread':  # the wire of this motor has to lie in the closed cutter. If not, the cutter opens, a person lays it in, and the cutter shuts
+        if (
+            d == 'thread'
+        ):  # the wire of this motor has to lie in the closed cutter. If not, the cutter opens, a person lays it in, and the cutter shuts
             # a new kind of motor gets its wire with its needle, so there a person comes in any case
             out, wire, band = X + ' out', s.par['motor'], dict(low=lo, high=hi)
             old = {} if 'if' in r else dict(wire=wire)

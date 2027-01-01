@@ -145,7 +145,10 @@ class Shelves:
             x, y = i['x'], i['y'] + i['height'] + max(wires, down)
             if not row or y + h + up > row['top'] or x + w > s.width - s.side:
                 continue
-            if any(x < j['x'] + j['width'] + 5 and j['x'] < x + w + 5 and y < j['y'] + j['height'] and j['y'] < y + h + up for j in s.items):
+            if any(
+                x < j['x'] + j['width'] + 5 and j['x'] < x + w + 5 and y < j['y'] + j['height'] and j['y'] < y + h + up
+                for j in s.items
+            ):
                 continue
             s.items.append(dict(cabinet=s.name, device=name, kind=kind, x=x, y=round(y, 1), width=w, height=h, depth=d))
             return True
@@ -174,7 +177,9 @@ def plate(cell):
     if not n:
         return None  # all its devices stand in the cabinet of its set
     (lo, hi), own = cell.box[n], 0
-    if n == 'Cabinet' and (lid := cell.box.get('Cabinet lid')):  # our own one: its lid closes it like the door of a bought one
+    if n == 'Cabinet' and (
+        lid := cell.box.get('Cabinet lid')
+    ):  # our own one: its lid closes it like the door of a bought one
         lo, hi = [min(p) for p in zip(lo, lid[0])], [max(p) for p in zip(hi, lid[1])]
         own = 1  # its plate stands 1 mm further in than the one of a bought cabinet
     a, b, c = (hi[i] - lo[i] for i in range(3))
@@ -301,7 +306,18 @@ def openings(cabinet):
     for k in ('fan', 'filter'):
         if r.get(f'{k}_x') and ' ' not in r[f'{k}_x']:
             own = r[k] or r['fan']
-            out.append((own, float(r[f'{k}_x']), float(r[f'{k}_y']), *(ownheads.CHANNEL['fan' if k == 'fan' else 'outlet'] if own == 'M36D' else ownheads.GRILLE[own]['sheet'])))
+            out.append(
+                (
+                    own,
+                    float(r[f'{k}_x']),
+                    float(r[f'{k}_y']),
+                    *(
+                        ownheads.CHANNEL['fan' if k == 'fan' else 'outlet']
+                        if own == 'M36D'
+                        else ownheads.GRILLE[own]['sheet']
+                    ),
+                )
+            )
     return out
 
 

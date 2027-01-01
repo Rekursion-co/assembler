@@ -3,7 +3,8 @@
 python src/ownduty.py           writes Motors/made/duty.csv
 python src/ownduty.py --check   says whether the saved file belongs to the newest sizes, and whether inputs/drive_times.csv has the speeds of the drawn gear and gripper
 
-The needs stand in Motors/inputs/own_duty.csv with the file that they come from. The sizes come from ownheads.py, the torque from Motors/data/motors.csv (the unlucky motor)."""
+The needs stand in Motors/inputs/own_duty.csv with the file that they come from. The sizes come from ownheads.py, the torque from Motors/data/motors.csv (the unlucky motor).
+"""
 
 import csv, functools, io, math, pathlib, sys
 
@@ -66,7 +67,8 @@ def air(kind, rpm, low, high):
 
 def stalls(kind):
     """bar over the room at which the motor cannot turn the shaft any more, when the outlet is shut. Water stops it in the middle of a stroke.
-    Air gives way until the rod is nearly up, where the pin has the better lever: so it stops later, and the higher of the two counts."""
+    Air gives way until the rod is nearly up, where the pin has the better lever: so it stops later, and the higher of the two counts.
+    """
     e, A, T = h.PUMP[kind]['throw'] * 1e-3, h.area() * 1e-6, torque('M36', 0)
     wet = T / (A * e) / 1e5
     dry = next(b / 20 for b in range(10, 120) if air(kind, 600, AIR, AIR + b * 5e3)[1] >= T)
@@ -116,10 +118,19 @@ def coolant():
         re = max(1.0, v * d * 1e-3 * WATER / THICK)
         return (64 / re if re < 2300 else 0.3164 / re**0.25) * m / (d * 1e-3) * 0.5 * WATER * v * v
 
-    out = lambda Q, d: 0.5 * WATER * (Q / 6e4 / (math.pi * (d * 1e-3) ** 2 / 4) / 0.8) ** 2  # the nozzle lets 0.8 of its bore through
+    out = (
+        lambda Q, d: 0.5 * WATER * (Q / 6e4 / (math.pi * (d * 1e-3) ** 2 / 4) / 0.8) ** 2
+    )  # the nozzle lets 0.8 of its bore through
     up = 9.81 * P['coolant_lift_mm']
-    wheel = lambda Q: P['coolant_filter_bar'] * 1e5 * Q + P['coolant_radiator_bar'] * 1e5 * Q * Q + way(Q, 8, P['coolant_hose_m']) + out(Q, P['coolant_nozzle_mm'])
-    tools = lambda Q: way(Q, 5.5, P['coolant_hose_m']) + out(Q, math.hypot(P['coolant_turn_mm'], P['coolant_drill_mm']))  # two bores side by side
+    wheel = (
+        lambda Q: P['coolant_filter_bar'] * 1e5 * Q
+        + P['coolant_radiator_bar'] * 1e5 * Q * Q
+        + way(Q, 8, P['coolant_hose_m'])
+        + out(Q, P['coolant_nozzle_mm'])
+    )
+    tools = lambda Q: way(Q, 5.5, P['coolant_hose_m']) + out(
+        Q, math.hypot(P['coolant_turn_mm'], P['coolant_drill_mm'])
+    )  # two bores side by side
     push = lambda F, k: lambda Q: math.copysign(F(abs(k * Q)), Q) + up
     a, t, _ = water('M36A', W, 0.1, 0.4, push(wheel, n))
     b, _, _ = water('M36A', W, 0.1, 0.4, push(tools, 1))
@@ -193,7 +204,15 @@ def way(kind, vent=True):
     """Mat and holes on the way of the air: grille and mat, ring, and the same grille and mat where it leaves the cabinet."""
     w, t = h.GRILLE[kind]['mat'][:2]
     mats = 1 + vent
-    end = [(1.5, math.prod(h.CHANNEL['fan']) - 36 * 36), (1.5, math.prod(h.CHANNEL['outlet'])), *[(1.5, h.GRILLE[kind]['sheet'][0] * sum(b - a for a, b in h.slots(kind)))] * 2] if kind == 'M36D' else []  # both openings in the end wall of the cabinet, and both in the door
+    end = (
+        [
+            (1.5, math.prod(h.CHANNEL['fan']) - 36 * 36),
+            (1.5, math.prod(h.CHANNEL['outlet'])),
+            *[(1.5, h.GRILLE[kind]['sheet'][0] * sum(b - a for a, b in h.slots(kind)))] * 2,
+        ]
+        if kind == 'M36D'
+        else []
+    )  # both openings in the end wall of the cabinet, and both in the door
     return w * t, mats, [(1.5, ring(kind)), *[(BEND, h.between(kind))] * mats, *end]
 
 
@@ -246,17 +265,25 @@ def given():
     C, D = h.FAN['M36C']['rpm'], h.FAN['M36D']['rpm']
     g['cabinet_flow'], g['mill_flow'] = flows('M36C', C, *way('M36C')), flows('M36D', D, *way('M36D'))
     g['cabinet_dust'], g['mill_dust'] = flows('M36C', C, *way('M36C'), dust=FULL), flows('M36D', D, *way('M36D'), dust=FULL)  # fmt: skip
-    g['bought_vent'] = g['cabinet_flow'] / flows('M36C', C, *way('M36C', vent=False), more=lambda q: ef118(q) * DUST / CLEAN)
+    g['bought_vent'] = g['cabinet_flow'] / flows(
+        'M36C', C, *way('M36C', vent=False), more=lambda q: ef118(q) * DUST / CLEAN
+    )
     g['cabinet_torque'], g['mill_torque'] = drives('M36C', g['cabinet_flow']), drives('M36D', g['mill_flow'])
-    g['vent_loss'] = filter_loss(42, h.GRILLE['V120']['mat'][0] * h.GRILLE['V120']['mat'][1], 1, [(BEND, h.between('V120'))], CLEAN)
+    g['vent_loss'] = filter_loss(
+        42, h.GRILLE['V120']['mat'][0] * h.GRILLE['V120']['mat'][1], 1, [(BEND, h.between('V120'))], CLEAN
+    )
     g['vent_wire'], g['mill_wire'] = h.wire('V120'), h.wire('M36D')
     g['inlet_flow'] = flows('M36B', h.FAN['M36B']['rpm'], 56 * 56, 1, [(1.5, 56.4**2 - 36**2)])
     g['fan_torque'] = drives('M36B', g['inlet_flow'])
-    g['oven_round'] = 2 * max(p[1][1][1][0] for p in [M for M in ownparts.build('M36H')['wheel']['ops'] if M[1][0] == 'poly'])
+    g['oven_round'] = 2 * max(
+        p[1][1][1][0] for p in [M for M in ownparts.build('M36H')['wheel']['ops'] if M[1][0] == 'poly']
+    )
     g['oven_heat'] = hot_end()
     g['label_pull'] = torque('M20', 60) / 4.7e-3
     g['tip_torque'] = torque('M20', 60)
-    g['tip_shaft'] = 2.4 + 0.0 + ownparts.build('M20A')['shaft']['ops'][0][1][3] - ownparts.build('M20A').said['long'] - 2.4
+    g['tip_shaft'] = (
+        2.4 + 0.0 + ownparts.build('M20A')['shaft']['ops'][0][1][3] - ownparts.build('M20A').said['long'] - 2.4
+    )
     return g
 
 
@@ -312,7 +339,9 @@ def main():
         return bool(wrong or slow) or old != s.getvalue()
     OUT.write_text(s.getvalue(), encoding='utf-8', newline='\n')
     for r in R:
-        print(f"{r['kind']:5} {r['what'][:60]:60} {r['rule']} {r['need']:>7} has {r['gives']:>7} {r['unit']:6} x{r['margin']} {r['met']}")
+        print(
+            f"{r['kind']:5} {r['what'][:60]:60} {r['rule']} {r['need']:>7} has {r['gives']:>7} {r['unit']:6} x{r['margin']} {r['met']}"
+        )
     print(*slow, sep='\n', end='\n' * bool(slow))
     return bool(wrong or slow)
 

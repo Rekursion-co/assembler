@@ -39,7 +39,9 @@ ROOM_C, INSIDE_C, FAN_M3H = (
     45,
     55,
 )  # hottest room, hottest air inside when no part says less, see limit() (supplies carry full load to 50 C), air of one fan with its filter: order it by this figure
-WALLS = 5.5 * (1.2 * 0.8 + 2 * 1.2 * 0.3 + 0.8 * 0.3)  # W/K through the painted walls of a cabinet of 1200 x 800 x 300, without its back
+WALLS = 5.5 * (
+    1.2 * 0.8 + 2 * 1.2 * 0.3 + 0.8 * 0.3
+)  # W/K through the painted walls of a cabinet of 1200 x 800 x 300, without its back
 AIR = 0.34  # Wh/m3K
 TOGETHER = 0.7  # as in supply.py
 SMALLEST = 'C2'  # breaker of a circuit without a supply of its own, supply.py
@@ -55,13 +57,37 @@ SIZE = {
     'braking clamp': (60, 100, 60, 15, 10, 5, 'assumption'),
     'braking resistor': (50, 70, 30, 40, 15, 8, 'usual size of a 100 W resistor in an aluminium housing'),
     'DC breaker': (36, 86, 78, 5, 5, 2, 'two poles, Chint data sheet of the NB1-63'),
-    'breaker 1P+N': (18, 85, 70, 5, 5, 2, 'Clipsal MAX9 MX9MN, width from the page of the shop. Other makers need 36 mm'),
+    'breaker 1P+N': (
+        18,
+        85,
+        70,
+        5,
+        5,
+        2,
+        'Clipsal MAX9 MX9MN, width from the page of the shop. Other makers need 36 mm',
+    ),
     'breaker C2 1P+N': (36, 81, 78, 5, 5, 2, 'Chint data sheet of the NXB-63'),
     'breaker C32 3P+N': (72, 81, 78, 5, 5, 10, 'Chint data sheet of the NXB-63'),
     'breaker C25 3P+N': (72, 81, 78, 5, 5, 8, 'Chint data sheet of the NXB-63'),
     'main switch 63 A': (90, 102, 128, 5, 5, 6, 'Eaton P3-63/EA/SVB/N, built into the door'),
-    'filter fan': (150, 150, 70, 5, 5, 8, 'our own fan M36C: 148 x 148, 57.5 deep behind the door, opening 124 x 124 and four holes, see fan_holes(). The bought Leipole FK5522.024 has the same opening, its depth is an assumption'),
-    'exhaust filter': (150, 150, 30, 5, 5, 0, 'our own exhaust filter V120: 148 x 148, 18 before the door and its nuts behind it, opening 125 x 125 and four holes as round the fan. The bought STEGO EF 118 has the same opening and is 16 deep'),
+    'filter fan': (
+        150,
+        150,
+        70,
+        5,
+        5,
+        8,
+        'our own fan M36C: 148 x 148, 57.5 deep behind the door, opening 124 x 124 and four holes, see fan_holes(). The bought Leipole FK5522.024 has the same opening, its depth is an assumption',
+    ),
+    'exhaust filter': (
+        150,
+        150,
+        30,
+        5,
+        5,
+        0,
+        'our own exhaust filter V120: 148 x 148, 18 before the door and its nuts behind it, opening 125 x 125 and four holes as round the fan. The bought STEGO EF 118 has the same opening and is 16 deep',
+    ),
     'residual current breaker': (36, 85, 70, 5, 5, 3, 'usual size of a rail breaker'),
     'LC1D25BD': (45, 85, 130, 10, 10, 6, 'Schneider data sheet'),
     'MOSAIC M1S': (22.5, 99, 115, 10, 10, 3, 'manual, module 22.5 mm'),
@@ -78,26 +104,64 @@ SIZE = {
     'USB network adapter': (25, 70, 16, 10, 10, 1, 'assumption, held by a cable tie'),
     'DDR-60G-12': (52.5, 90, 54.5, 10, 10, 5, 'Mean Well data sheet'),
     'network switch 16 ports': (100, 180, 30, 10, 10, 12, 'assumption'),
-    'rail board R1': (160, 120, 45, 5, 5, 2, 'our own board R1-M on spacers of 10 mm, electronics/R1. Height with its plugs is an assumption'),
-    'thermometer': (10, 10, 85, 0, 0, 0, 'our own: a bead of 3 mm at the end of its two wires, 20 mm in front of the cover, held by a cable tie on a glued base'),
+    'rail board R1': (
+        160,
+        120,
+        45,
+        5,
+        5,
+        2,
+        'our own board R1-M on spacers of 10 mm, electronics/R1. Height with its plugs is an assumption',
+    ),
+    'thermometer': (
+        10,
+        10,
+        85,
+        0,
+        0,
+        0,
+        'our own: a bead of 3 mm at the end of its two wires, 20 mm in front of the cover, held by a cable tie on a glued base',
+    ),
 }
 
 
-FAN_AT = ((1, 150), (2, 500))  # number and x of the left edge of each fan in a door that cabinet_air.csv does not have yet, see fans_of()
+FAN_AT = (
+    (1, 150),
+    (2, 500),
+)  # number and x of the left edge of each fan in a door that cabinet_air.csv does not have yet, see fans_of()
 FAN_Y, OUT_Y = 60, 990  # their lower edges: fans at the bottom, filters at the top
-FAN_SQUARE, FAN_HOLE = 132, 4.5  # mm: the four screws M4 x 12 of our own fan M36C and of our exhaust filter V120, Motors/made
+FAN_SQUARE, FAN_HOLE = (
+    132,
+    4.5,
+)  # mm: the four screws M4 x 12 of our own fan M36C and of our exhaust filter V120, Motors/made
 
 
 def fans_of(name, what='fan'):
     """FAN_AT for the door of this cabinet, from the one table of all fans and exhaust filters. what: fan or filter."""
-    r = next((r for r in csv.DictReader(open(H / 'Motors/inputs/cabinet_air.csv', encoding='utf-8-sig', newline='')) if r['cabinet'] == name), None)
-    return tuple((i, int(x) - SIZE['filter fan'][0] // 2) for i, x in enumerate(r[f'{what}_x'].split(), 1)) if r else FAN_AT
+    r = next(
+        (
+            r
+            for r in csv.DictReader(open(H / 'Motors/inputs/cabinet_air.csv', encoding='utf-8-sig', newline=''))
+            if r['cabinet'] == name
+        ),
+        None,
+    )
+    return (
+        tuple((i, int(x) - SIZE['filter fan'][0] // 2) for i, x in enumerate(r[f'{what}_x'].split(), 1))
+        if r
+        else FAN_AT
+    )
 
 
 def limit(kinds):
     """°C that the weakest part in a cabinet takes, from the data sheets in Motors/inputs/cabinet_limits.csv. At most INSIDE_C, because some parts have no figure."""
     L = csv.DictReader(open(H / 'Motors/inputs/cabinet_limits.csv', encoding='utf-8-sig', newline=''))
-    return min([INSIDE_C, *(int(r['high_C']) for r in L if r['counts'] == 'limit' and any(re.fullmatch(r['kind'], k) for k in kinds))])
+    return min(
+        [
+            INSIDE_C,
+            *(int(r['high_C']) for r in L if r['counts'] == 'limit' and any(re.fullmatch(r['kind'], k) for k in kinds)),
+        ]
+    )
 
 
 def fan_holes(x, y):
@@ -139,8 +203,7 @@ class Cabinet:
             )
             x += w + (
                 gap
-                if k
-                not in ('terminal', 'mains terminal', 'breaker 1P+N', 'residual current breaker', 'DC breaker')
+                if k not in ('terminal', 'mains terminal', 'breaker 1P+N', 'residual current breaker', 'DC breaker')
                 else 0
             )
         s.y -= up + high + down
@@ -195,7 +258,11 @@ def layout(W, fuse, strips, bars):
         (f'{s.name}:{i + 1}', 'terminal')
         for s in strips
         if s.cab == c
-        and (s.name in lone and s.name.startswith(which) if which in lone else s.name not in lone and (s.name[-1] in '+-') == bool(which))
+        and (
+            s.name in lone and s.name.startswith(which)
+            if which in lone
+            else s.name not in lone and (s.name[-1] in '+-') == bool(which)
+        )
         for i in range((s.n + 1) // 2)
     ]
     cabs = []
@@ -216,7 +283,15 @@ def layout(W, fuse, strips, bars):
             for u, _ in servo
             if any(r['drive'] == u and r['axis'] in back for r in drives)
         ]
-        k.row(servo + heat + [(f'V:{x}', 'braking clamp') for x in clamp] + own(c, 'X230') + own(c, 'X24R') + teeth(c, '+-'), duct=SMALL)
+        k.row(
+            servo
+            + heat
+            + [(f'V:{x}', 'braking clamp') for x in clamp]
+            + own(c, 'X230')
+            + own(c, 'X24R')
+            + teeth(c, '+-'),
+            duct=SMALL,
+        )
         k.row(teeth(c), duct=SMALL)
         k.row([(b, 'bar with 24 screws') for b in bars[c]], duct=0)
         boards = sorted({d for w in W if w[0] == c for d in (w[1], w[3]) if d.startswith('KB')})
@@ -309,7 +384,11 @@ def layout(W, fuse, strips, bars):
     p.items.append(dict(cabinet='power', device='A4', kind='rail board R1', on='right wall', x=60, y=PLATE[1] - 560, width=a[0], height=a[1], depth=a[2]))  # fmt: skip
     cabs.append(p)
     a = SIZE['thermometer']
-    for k in cabs:  # in front of the first duct: under the residual current breakers, or under the filters where the air leaves
+    for (
+        k
+    ) in (
+        cabs
+    ):  # in front of the first duct: under the residual current breakers, or under the filters where the air leaves
         x = next((i['x'] + i['width'] / 2 for i in k.items if i['device'] == rcd[-1]), PLATE[0] / 2)
         _, y, _, h = k.ducts[0]
         k.items.append(dict(cabinet=k.name, device=f'{k.name} thermometer', kind='thermometer', on='duct cover', x=round(x - a[0] / 2, 1), y=round(y + h / 2 - a[1] / 2, 1), width=a[0], height=a[1], depth=a[2]))  # fmt: skip
@@ -324,8 +403,19 @@ def thermometers(w, comb, zero):
     for pin, t, col in ((1, 'A', WH), (2, 'B', BN)):
         w(P, 'A2', t, 'A4', f'J2: {pin}', 0.25, col, 'RS485 line 8, on to the board that reads the thermometers')
     for name, plug, pin in (('power', 'J10', 1), ('D1', 'J10', 6), ('D2', 'J11', 1), ('room', 'J11', 6)):
-        use = 'cable 2 x 0.25 mm2, ' * (name != P) + ('thermometer of the room' if name == 'room' else f'thermometer in {name}')
-        w(P, 'A4', f'{plug}: {pin + 2}', f'{name} thermometer', 1, 0.25, WH, use + f'. In the same crimp: 10 kohm from {plug}: {pin + 3}, 5 V')
+        use = 'cable 2 x 0.25 mm2, ' * (name != P) + (
+            'thermometer of the room' if name == 'room' else f'thermometer in {name}'
+        )
+        w(
+            P,
+            'A4',
+            f'{plug}: {pin + 2}',
+            f'{name} thermometer',
+            1,
+            0.25,
+            WH,
+            use + f'. In the same crimp: 10 kohm from {plug}: {pin + 3}, 5 V',
+        )
         w(P, 'A4', f'{plug}: {pin + 1}', f'{name} thermometer', 2, 0.25, BN, use)
     w(P, 'A4', 'J10: 4', 'A4', 'J7: 3', 0.25, 'white', 'the board measures the 5 V of its thermometers')
 
@@ -345,7 +435,9 @@ def taps(R):
     seen, out = C.defaultdict(list), {}
     for r, phase, off in R:
         n = int(phase[1])
-        a = ('K2', f'{2 * n}/T{n}') if off else ('K1', f'{2 * n - 1}/{phase}')  # the line side of K1 stays live in a stop
+        a = (
+            ('K2', f'{2 * n}/T{n}') if off else ('K1', f'{2 * n - 1}/{phase}')
+        )  # the line side of K1 stays live in a stop
         room = 2 if off else 1
         L = seen[a]
         out[r] = a if len(L) < room else (L[len(L) - room], '1')
@@ -567,7 +659,16 @@ def connections(fuse):
             P, 'N1' if n == 'PC1' else n, 'LAN' if n == 'PC1' else 'LAN1', 'SW1', i + 1, 'Cat 6', 'cable', 'network'
         )  # both ports of PC1 belong to the drives
     for t in 'AB':
-        w(P, 'A3', f'8{t}', 'A2', t, 0.25, 'white' if t == 'A' else 'brown', 'RS485 line 8, first the module that reads the safety state')
+        w(
+            P,
+            'A3',
+            f'8{t}',
+            'A2',
+            t,
+            0.25,
+            'white' if t == 'A' else 'brown',
+            'RS485 line 8, first the module that reads the safety state',
+        )
         for n in range(1, 8):
             w(
                 P,
@@ -709,7 +810,11 @@ def misfits(cabs):
         for d in (i for i in c.items if i['on'] == 'door'):  # what stands in the door reaches over the plate
             x, y = d['x'] - EDGE, d['y'] - EDGE
             over = [i for i in P if i['x'] < x + d['width'] and x < i['x'] + i['width'] and i['y'] < y + d['height'] and y < i['y'] + i['height']]  # fmt: skip
-            bad += [f"{c.name} {d['device']} in the door touches {i['device']}" for i in over if d['depth'] + i['depth'] > DEEP]
+            bad += [
+                f"{c.name} {d['device']} in the door touches {i['device']}"
+                for i in over
+                if d['depth'] + i['depth'] > DEEP
+            ]
             if min(d['x'], d['y']) < 40 or d['x'] + d['width'] > DOOR[0] - 40 or d['y'] + d['height'] > DOOR[1] - 40:
                 bad.append(f"{c.name} {d['device']} is too near to the edge of the door")
         for on in ('side wall', 'right wall'):
@@ -1016,8 +1121,15 @@ def main():
         ],
     )
     save('safety_clamps.csv', clamps)
-    sides = lambda c: [*((SIDE, y, PLATE[0] - 2 * SIDE, h) for _, y, _, h in c.ducts), (0, 0, SIDE, PLATE[1]), (PLATE[0] - SIDE, 0, SIDE, PLATE[1])]
-    save('ducts.csv', [dict(cabinet=c.name, x=x, y=round(y, 1), width=w, height=h) for c in cabs for x, y, w, h in sides(c)])
+    sides = lambda c: [
+        *((SIDE, y, PLATE[0] - 2 * SIDE, h) for _, y, _, h in c.ducts),
+        (0, 0, SIDE, PLATE[1]),
+        (PLATE[0] - SIDE, 0, SIDE, PLATE[1]),
+    ]
+    save(
+        'ducts.csv',
+        [dict(cabinet=c.name, x=x, y=round(y, 1), width=w, height=h) for c in cabs for x, y, w, h in sides(c)],
+    )
     save('leads.csv', leads.table(rd('Cabinets/connections.csv'), rd('Cabinets/layout.csv')))
     save('earth.csv', [dict(part=p, to=b, mm2=q, how=h) for p, b, q, h in R])
     save('heat.csv', heats)
@@ -1042,7 +1154,10 @@ def main():
             long[q[3]] += q[2] / 1000
     import first_cabinet  # it reads the lists of this script, so it comes late
 
-    rail = sum(r[2] for c in first_cabinet.CABS for r in first_cabinet.rails(dict(layout=rd('Cabinets/layout.csv')), c)) / 1000
+    rail = (
+        sum(r[2] for c in first_cabinet.CABS for r in first_cabinet.rails(dict(layout=rd('Cabinets/layout.csv')), c))
+        / 1000
+    )
     print(
         'to buy:',
         len(points),

@@ -2,7 +2,8 @@
 so that a drawing cannot say one thing and the order another. finishcheck.py reads the finished files back.
 
 Aluminium stays as the mill leaves it. Only what slides or touches the product is anodised, and only that is ordered. Plate, flat bar and tube of plain steel get primer and one coat.
-Ground, bright, turned and hardened steel gets light oil: paint would spoil its fits. Stainless steel, spring strip, copper, brass, plastic, rubber and glass get nothing."""
+Ground, bright, turned and hardened steel gets light oil: paint would spoil its fits. Stainless steel, spring strip, copper, brass, plastic, rubber and glass get nothing.
+"""
 
 import re
 
@@ -22,7 +23,9 @@ SLIDES = re.compile(r'belt slides on it|slides on the housing|strip lies on it')
 
 # steel that runs on something or is clamped between rings: paint would rub off or set
 RUNS = re.compile(r'\d ?[hg]\d\b|[Gg]rease|guides the|runs in|moves freely|polished|washer|shaft|bush|cap\b')
-HOT = re.compile(r'oven wall|shutter|board its play|on top of the roof')  # sheet at the oven of N09: paint and oil would smoke
+HOT = re.compile(
+    r'oven wall|shutter|board its play|on top of the roof'
+)  # sheet at the oven of N09: paint and oil would smoke
 OIL = r'\dh\d|\bh\d\b|ground|harden|silver steel|tool steel|blade|bright|drawn|c45|cf53|turned|rack|\brod\b|\bpins?\b|steel tube|hexagon key'
 
 
@@ -58,7 +61,8 @@ def part(file, name, material, note=''):
 
 def flat(t, middle, folds):
     """Length of the flat sheet. middle: length of the profile along the middle of its thickness, with sharp corners. Each fold of 90 degrees has an inside radius
-    of one thickness, and what lies at 0.42 of the thickness keeps its length: usual values for a press brake, not measured. One trial strip shows the rest."""
+    of one thickness, and what lies at 0.42 of the thickness keeps its length: usual values for a press brake, not measured. One trial strip shows the rest.
+    """
     return round(middle - folds * (3 - 3.14159 / 2 * 1.42) * t, 1)
 
 

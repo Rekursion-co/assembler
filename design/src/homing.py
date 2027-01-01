@@ -27,7 +27,8 @@ def inside(a, r):
 
 def spins(m, q, tr, group, by, gone, block=False):
     """Turns what this axis turns from home by so many degrees, everything else at home. What it meets that it did not touch before. None: no list turns it.
-    block: puts a cube of 1.6 mm in the way of the corner that swings furthest, which has to be found. 'round' where every part is so round or so near to the centre that nothing can stand in the way."""
+    block: puts a cube of 1.6 mm in the way of the corner that swings furthest, which has to be found. 'round' where every part is so round or so near to the centre that nothing can stand in the way.
+    """
     ride = place = None
     for L in tr.values():
         for st in L:
@@ -44,17 +45,39 @@ def spins(m, q, tr, group, by, gone, block=False):
     if block:
         at, k = np.array(place[1:]) + np.array(q['offset'], float), 'xyz'.find(place[0])
         solids = [b for p in q['parts'] if p['group'] in ride for b in sweep.solid(m, p)]
-        turns = [b for p in q['parts'] if p['group'] in ride for b in [sweep.solid(m, p)] if sweep.turned(p, b, k, at, by, (m, p['group']) in sweep.OWN) is not b]
+        turns = [
+            b
+            for p in q['parts']
+            if p['group'] in ride
+            for b in [sweep.solid(m, p)]
+            if sweep.turned(p, b, k, at, by, (m, p['group']) in sweep.OWN) is not b
+        ]
         R, best = sweep.rotm(k, by), None
         for l, u in (b for L in turns for b in L):  # a disc on the axis has no corners
-            for c in (c for i in (0.05, 0.2) for c in itertools.product(*zip(l * (1 - i) + u * i, l * i + u * (1 - i)))):
+            for c in (
+                c for i in (0.05, 0.2) for c in itertools.product(*zip(l * (1 - i) + u * i, l * i + u * (1 - i)))
+            ):
                 z = R @ (np.array(c) - at) + at
                 clear = min(max((a - 0.9 - z).max(), (z - b - 0.9).max()) for a, b in solids)
                 if clear > 0 and (best is None or clear > best[0]):
                     best = clear, z
         if best is None:
             return 'round'
-        q = dict(q, parts=[p for p in q['parts'] if p['group'] in ride] + [dict(q['parts'][0], id='planted', name='planted', group='planted', centre=list(best[1]), size=[1.6] * 3, payload=False)])
+        q = dict(
+            q,
+            parts=[p for p in q['parts'] if p['group'] in ride]
+            + [
+                dict(
+                    q['parts'][0],
+                    id='planted',
+                    name='planted',
+                    group='planted',
+                    centre=list(best[1]),
+                    size=[1.6] * 3,
+                    payload=False,
+                )
+            ],
+        )
     N = {p['id']: p['name'] for p in q['parts']}
     pose = lambda b: {'move': {h: [0, 0, 0, place[0], b, *place[1:]] for h in ride}}
     go = lambda *L: sweep.run((m, q, 0.3, dict(traces=dict(home=[pose(b) for b in L]))))[1]
@@ -162,14 +185,22 @@ def main(seed=False):
             if k < 0:
                 hit = spins(m, q, tr, x['group'], s * far, gone, seed)
                 if seed:
-                    spun[n] = 'round' if hit == 'round' else 'found' if any('planted' in h[:2] for h in hit or ()) else 'missed'
+                    spun[n] = (
+                        'round'
+                        if hit == 'round'
+                        else 'found' if any('planted' in h[:2] for h in hit or ()) else 'missed'
+                    )
                     hit = []
                 elif hit is None:
                     hit = [('no list turns it, so nothing is known about its centre', '', 0)]
                 elif hit and not seed and not spins(m, q, tr, x['group'], -s * far, gone):
                     turn[n] = -s
                     hit = []
-            w = 'first move of a recorded list' if first and k >= 0 else 'boxes moved' if k >= 0 else f'turned by {far:g} degrees in small steps'
+            w = (
+                'first move of a recorded list'
+                if first and k >= 0
+                else 'boxes moved' if k >= 0 else f'turned by {far:g} degrees in small steps'
+            )
             how[w] += 1
             if hit:
                 bad.append((n, hit[:3]))
@@ -192,9 +223,11 @@ def main(seed=False):
                         + (
                             ' - here 0.2 mm, this axis has only 1 mm of room: mount it in a slot'
                             if abs(a['edge']) < 1
-                            else ' - here 0.2 mm, the slide has only 3 mm behind its home: look that the carriage can go 2.8 mm past home before you turn the motor on'
-                            if 'room' in a
-                            else ''
+                            else (
+                                ' - here 0.2 mm, the slide has only 3 mm behind its home: look that the carriage can go 2.8 mm past home before you turn the motor on'
+                                if 'room' in a
+                                else ''
+                            )
                         ),
                     )
                 )

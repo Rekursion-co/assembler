@@ -365,7 +365,9 @@ def wrong(T):
     hold = FELT * math.exp(GRIP * 2 * math.pi * TURNS)
     P = values()
     h = highest()
-    if told := {r['material'] for r in rd(M / 'data/parts.csv') if r['name'] in ('Wire load cell', 'Load cell')} - {CELL}:
+    if told := {r['material'] for r in rd(M / 'data/parts.csv') if r['name'] in ('Wire load cell', 'Load cell')} - {
+        CELL
+    }:
         out.append(f'the motor cell has another load cell than this file: {told}')
     for name, (most_N, off) in CELLS.items():
         if h * ARM > 0.8 * most_N:
@@ -440,7 +442,13 @@ def plants():
         ('the bigger button of TE winds the thinnest wire', 'CELLS', {CELL: (111.2, 0.01)}, 'M20', 'too rough'),
         ('a force button that has lost its calibration', 'CELLS', {CELL: (44.0, 0.05)}, 'M20', 'too rough'),
         ('a load cell for 20 N', 'CELLS', {CELL: (20.0, 0.009)}, 'M60S', 'ends before'),
-        ('the motor cell buys another load cell than this file says', 'CELL', 'load cell FX293X-040B-0010-L', 'M20', 'another load cell'),
+        (
+            'the motor cell buys another load cell than this file says',
+            'CELL',
+            'load cell FX293X-040B-0010-L',
+            'M20',
+            'another load cell',
+        ),
         ('the wire scrapes over eyes and needle', 'RUB', (0.15, 0.1, 0.45), 'M42', 'a jerk'),
         ('four eyes in place of two', 'EYES', (4, 40.0), 'M20', 'the maker'),
     ]

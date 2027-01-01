@@ -55,7 +55,11 @@ def note_pins(note):
     """(pieces, pin) that a note of brackets.csv asks for. The pin of a turning idler is an axle: the lists of the small parts have it."""
     if not re.search(r'\bdowels?\b', note, re.I):
         return None
-    m = re.search(r'\b(\w+) (\d+) mm dowel pins?', note) or re.search(r'\b(\w+) dowel pins? (\d+) m', note) or re.search(r'\b(\w+) dowels? (\d+) mm', note)
+    m = (
+        re.search(r'\b(\w+) (\d+) mm dowel pins?', note)
+        or re.search(r'\b(\w+) dowel pins? (\d+) m', note)
+        or re.search(r'\b(\w+) dowels? (\d+) mm', note)
+    )
     if not m or m[1].lower() not in WORD or m[2] not in PIN:
         raise ValueError(f'cannot read the pins in "{note[:140]}"')
     long = re.search(r'dowel pins? \d+ m6 x (\d+)', note)
@@ -79,7 +83,9 @@ def screws(parts=None):
 def pins(joints=None, brackets=None):
     """[(machine, dowel pin, pieces)]. A joint that is gone needs none, and a joint that both files name counts once."""
     out = []
-    of = lambda name: [(pathlib.Path(p).parent.name, r) for p in sorted(glob.glob(str(H / f'Machines/*/{name}.csv'))) for r in rd(p)]
+    of = lambda name: [
+        (pathlib.Path(p).parent.name, r) for p in sorted(glob.glob(str(H / f'Machines/*/{name}.csv'))) for r in rd(p)
+    ]
     seen = C.Counter()
     for m, r in joints if joints is not None else of('joints'):
         if r['dowels'] and r.get('replaced') != 'yes':
@@ -106,7 +112,11 @@ def total():
 
 def test():
     bar = dict(axis='N04/Y1', role='rail', note='drawn steel, 22 threads M3 every 20 mm for the rail, first at 5.0 mm')
-    block = dict(axis='N04/Y1', role='nut', note='aluminium 7075, bore 18.2 mm for the nut, thread pattern to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 0')
+    block = dict(
+        axis='N04/Y1',
+        role='nut',
+        note='aluminium 7075, bore 18.2 mm for the nut, thread pattern to be taken from the first nut. 4 threads M3 x 6 on a 24.4 mm circle, turned 0',
+    )
     joint = dict(name_a='A', name_b='B', dowels='2x5')
     say = 'two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 14x48 mm'
 
@@ -121,7 +131,8 @@ def test():
         'rail screws': screws([bar]) == [('N04', 'ISO 4762 M3x8', 22)],
         'torque on steel': rail(bar['note'])[3] == 1.86,
         'torque on aluminium': rail(bar['note'].replace('drawn steel', 'aluminium 6082'))[3] == 0.98,
-        'size 15 has longer ones': screws([dict(bar, note=bar['note'].replace('20 mm', '40 mm'))])[0][1] == 'ISO 4762 M3x10',
+        'size 15 has longer ones': screws([dict(bar, note=bar['note'].replace('20 mm', '40 mm'))])[0][1]
+        == 'ISO 4762 M3x10',
         'size 5 brings its own': screws([dict(bar, note=bar['note'].replace('M3 every 20', 'M2 every 15'))]) == [],
         'an unknown rail': fails(lambda: screws([dict(bar, note=bar['note'].replace('20 mm', '60 mm'))])),
         'a bar without threads': fails(lambda: screws([dict(bar, note='drawn steel')])),
@@ -130,11 +141,19 @@ def test():
         'pins of a joint': pins([('N03', joint)], []) == [('N03', 'dowel pin 5x20', 2)],
         'a joint that is gone': pins([('N03', dict(joint, replaced='yes'))], []) == [],
         'a joint with a bracket number': len(pins([('N03', dict(joint, replaced='J011'))], [])) == 1,
-        'pins of a glued bracket': pins([], [('N04', dict(part='J1', onto='arm', note='glue only, ' + say))]) == [('N04', 'dowel pin 3x16', 2)],
-        'pins after the screws': note_pins('see joints.csv. Then two dowels 5 mm, drilled and reamed through both') == (2, 'dowel pin 5x20'),
-        'pins with a length': note_pins('drill and ream through both parts for two dowel pins 4 m6 x 14 (ISO 8734) at 728.5') == (2, 'dowel pin 4x14'),
+        'pins of a glued bracket': pins([], [('N04', dict(part='J1', onto='arm', note='glue only, ' + say))])
+        == [('N04', 'dowel pin 3x16', 2)],
+        'pins after the screws': note_pins('see joints.csv. Then two dowels 5 mm, drilled and reamed through both')
+        == (2, 'dowel pin 5x20'),
+        'pins with a length': note_pins(
+            'drill and ream through both parts for two dowel pins 4 m6 x 14 (ISO 8734) at 728.5'
+        )
+        == (2, 'dowel pin 4x14'),
         'the axle of an idler': note_pins('the idler turns on a hardened pin 5 h6 x 22') is None,
-        'the same joint in both files': len(pins([('N03', joint)], [('N03', dict(part='B', onto='A', note='Then two dowels 5 mm, drilled'))])) == 1,
+        'the same joint in both files': len(
+            pins([('N03', joint)], [('N03', dict(part='B', onto='A', note='Then two dowels 5 mm, drilled'))])
+        )
+        == 1,
         'pins that nobody can read': fails(lambda: note_pins('with dowels')),
         'a pin that nobody buys': fails(lambda: pins([('N03', dict(joint, dowels='2x7'))], [])),
     }

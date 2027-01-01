@@ -258,7 +258,16 @@ def one(a):
     for name, (way, at) in ways(housing, wall, danger, max(r['over_mm'], 2.0), deep + 50).items():
         far = way <= deep
         out.append(
-            dict(case=case, danger=name, opening_mm=f"{r['over_mm']:g} to {r['to_mm']:g}", what=r['part'], reaches_mm=f'{deep:g}', way_mm=f'{way:.0f}' if way < np.inf else f'more than {deep + 50:g}', gets_in_at=at, touches='yes' if far else 'no')
+            dict(
+                case=case,
+                danger=name,
+                opening_mm=f"{r['over_mm']:g} to {r['to_mm']:g}",
+                what=r['part'],
+                reaches_mm=f'{deep:g}',
+                way_mm=f'{way:.0f}' if way < np.inf else f'more than {deep + 50:g}',
+                gets_in_at=at,
+                touches='yes' if far else 'no',
+            )
         )
     return out
 
@@ -318,7 +327,13 @@ def test(name):
         def change(T):
             at = [six(r) for r in T['shapes'] if r['what'] == 'add' and fnmatch.fnmatchcase(r['name'], what)]
             lo, hi = np.min([b[0] for b in at], 0), np.max([b[1] for b in at], 0)
-            cut = [r for r in T['shapes'] if (r['name'], r['what'], r['shape']) == (sheet, 'cut', 'box') and (six(r)[0] < hi).all() and (six(r)[1] > lo).all()]
+            cut = [
+                r
+                for r in T['shapes']
+                if (r['name'], r['what'], r['shape']) == (sheet, 'cut', 'box')
+                and (six(r)[0] < hi).all()
+                and (six(r)[1] > lo).all()
+            ]
             gone(what)(T)
             q = np.array([np.min([six(r)[0] for r in cut], 0), np.max([six(r)[1] for r in cut], 0)])
             T['shapes'].append(cut[0] | {f'{a}{i}': str(q[i, j]) for i in (0, 1) for j, a in enumerate('xyz')})

@@ -1,5 +1,6 @@
 """Builds the solids of cell parts from boxes, round bars and holes, and reads features and three views from them. Runs in FreeCAD's Python and is started by cellsheets.py:
-cellsolid.py <number> <of how many> <list.json> <result.json>. The solids are not kept, unless a folder for STEP files stands behind it (partmodels.py)."""
+cellsolid.py <number> <of how many> <list.json> <result.json>. The solids are not kept, unless a folder for STEP files stands behind it (partmodels.py).
+"""
 
 import FreeCAD, Part  # first, its start-up removes names imported before it
 import json, pathlib, sys
@@ -34,7 +35,12 @@ def one(p, step=None):
     )  # a cut may take the corner away. All sizes count from the corner that is left
     if step:
         s.exportStep(step)
-        return dict(size=[round(b - a, 2) for a, b in zip(g.box(s)[:3], g.box(s)[3:])], cm3=volume / 1000, solids=n, valid=s.isValid())
+        return dict(
+            size=[round(b - a, 2) for a, b in zip(g.box(s)[:3], g.box(s)[3:])],
+            cm3=volume / 1000,
+            solids=n,
+            valid=s.isValid(),
+        )
     F = g.features(s)
     F['pieces'], F['views'], F['corner'], F['volume'] = n, g.lines(s), corner, round(volume, 1)
     return F

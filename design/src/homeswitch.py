@@ -36,8 +36,14 @@ def turns():
 
 _rows = [*csv.DictReader(open(H / 'Electrical/home_switches.csv', encoding='utf-8-sig'))]
 with_switch = {r['axis'] for r in _rows}
-LEVER, PLUNGER, INDUCTIVE = 'SS-01GL micro switch', 'SS-01 micro switch', 'PR08-2DP'  # as they are named in the lists to buy
-PIN = {r['axis'] for r in _rows if r.get('switch') == PLUNGER}  # less than 1 mm to the switch: a lever goes off too late there
+LEVER, PLUNGER, INDUCTIVE = (
+    'SS-01GL micro switch',
+    'SS-01 micro switch',
+    'PR08-2DP',
+)  # as they are named in the lists to buy
+PIN = {
+    r['axis'] for r in _rows if r.get('switch') == PLUNGER
+}  # less than 1 mm to the switch: a lever goes off too late there
 FAST = {n: v for n, v in turns().items() if v > SWITCH_PER_MIN and n in with_switch}
 HALF = {}  # axis -> its flags, half a disc each
 for _r in csv.DictReader(open(H.parent / 'electronics/I1/holders/flags.csv', encoding='utf-8-sig')):
@@ -191,8 +197,19 @@ def half_disc(plt, Circle, Rectangle, Wedge):
     a = f.add_axes([0.02, 0.02, 0.96, 0.96])
     a.set_xlim(0, 420), a.set_ylim(0, 297), a.axis('off')
     a.add_patch(Rectangle((2, 2), 416, 293, fill=False, lw=1))
-    a.text(8, 284, 'Home switch of the fast turning axes of the first line: our own switch I1 and half a disc', fontsize=15, weight='bold')
-    a.text(8, 6, 'Not to scale. Calculated and simulated, not tested. Flags: Units/units.pdf. Brackets: electronics/I1/holders/holders.pdf. Board and tray: electronics/I1.', fontsize=8)
+    a.text(
+        8,
+        284,
+        'Home switch of the fast turning axes of the first line: our own switch I1 and half a disc',
+        fontsize=15,
+        weight='bold',
+    )
+    a.text(
+        8,
+        6,
+        'Not to scale. Calculated and simulated, not tested. Flags: Units/units.pdf. Brackets: electronics/I1/holders/holders.pdf. Board and tray: electronics/I1.',
+        fontsize=8,
+    )
     k, x, y = 5.0, 90, 185
     a.text(20, 270, 'Seen by the switch, along the shaft', fontsize=11, weight='bold')
     a.add_patch(Wedge((x, y), 12 * k, -90, 90, fc='0.8', ec='black'))
@@ -201,26 +218,72 @@ def half_disc(plt, Circle, Rectangle, Wedge):
     a.add_patch(Rectangle((x - 7 * k, y - 14.75 * k), 14 * k, 13.5 * k, fc='#dfe9f5', ec='black', alpha=0.75))
     a.add_patch(Circle((x, y - 8 * k), 5 * k, fill=False, ec='#b05000', lw=1.5))
     a.plot([x, x], [y - 12 * k, y + 12 * k], color='black', lw=1)
-    a.annotate('flag, half a disc of aluminium, 4 mm deep', (x + 9 * k, y + 5 * k), (x + 40, y + 66), fontsize=9, arrowprops=dict(arrowstyle='->', lw=0.8))
-    a.annotate('coil of I1', (x + 5 * k, y - 8 * k), (x + 70, y - 58), fontsize=9, arrowprops=dict(arrowstyle='->', lw=0.8))
-    a.annotate('the wires leave away from the shaft', (x, y - 14.75 * k), (x - 40, y - 96), fontsize=9, arrowprops=dict(arrowstyle='->', lw=0.8))
-    for i, t in enumerate((
-        'The switch looks along the shaft at the flat face of the flag. It is on for one half of a turn and off for the other, as the program of the control expects it.',
-        'Setting: bring the axis to its home mark, turn it by 1.5 degrees to the side of home_switches.csv, turn the flag on its shaft the way that the axis goes home until the lamp of the switch comes on, tighten.',
-        'Turn the axis by hand over the place ten times, always towards home. The lamp has to come on within half a degree each time: beyond that the program says that the axis has lost steps. It goes off some degrees later, that does not count.',
-        'Aluminium is right for this switch. A bought switch for iron would see it only from much nearer.',
-    )):
+    a.annotate(
+        'flag, half a disc of aluminium, 4 mm deep',
+        (x + 9 * k, y + 5 * k),
+        (x + 40, y + 66),
+        fontsize=9,
+        arrowprops=dict(arrowstyle='->', lw=0.8),
+    )
+    a.annotate(
+        'coil of I1', (x + 5 * k, y - 8 * k), (x + 70, y - 58), fontsize=9, arrowprops=dict(arrowstyle='->', lw=0.8)
+    )
+    a.annotate(
+        'the wires leave away from the shaft',
+        (x, y - 14.75 * k),
+        (x - 40, y - 96),
+        fontsize=9,
+        arrowprops=dict(arrowstyle='->', lw=0.8),
+    )
+    for i, t in enumerate(
+        (
+            'The switch looks along the shaft at the flat face of the flag. It is on for one half of a turn and off for the other, as the program of the control expects it.',
+            'Setting: bring the axis to its home mark, turn it by 1.5 degrees to the side of home_switches.csv, turn the flag on its shaft the way that the axis goes home until the lamp of the switch comes on, tighten.',
+            'Turn the axis by hand over the place ten times, always towards home. The lamp has to come on within half a degree each time: beyond that the program says that the axis has lost steps. It goes off some degrees later, that does not count.',
+            'Aluminium is right for this switch. A bought switch for iron would see it only from much nearer.',
+        )
+    ):
         a.text(20, 66 - 8 * i, t, fontsize=9)
-    head = ('Axis', 0), ('bracket', 62), ('coil at mm', 84), ('disc to mm', 108), ('gap mm', 132), ('turns/min', 152), ('on for ms', 174)
+    head = (
+        ('Axis', 0),
+        ('bracket', 62),
+        ('coil at mm', 84),
+        ('disc to mm', 108),
+        ('gap mm', 132),
+        ('turns/min', 152),
+        ('on for ms', 174),
+    )
     [a.text(200 + dx, 255, t, fontsize=9, weight='bold') for t, dx in head]
     for i, (n, q) in enumerate(sorted((n, q) for n, L in HALF.items() for q in L[:1])):
-        for (t, dx), v in zip(head, (n + (f', {len(HALF[n])} spindles' if len(HALF[n]) > 1 else ''), q['head'], q['coil_at_mm'], q['flag_to_mm'], q['gap_mm'], f'{FAST[n]:.0f}', f'{30000 / FAST[n]:.0f}')):
+        for (t, dx), v in zip(
+            head,
+            (
+                n + (f', {len(HALF[n])} spindles' if len(HALF[n]) > 1 else ''),
+                q['head'],
+                q['coil_at_mm'],
+                q['flag_to_mm'],
+                q['gap_mm'],
+                f'{FAST[n]:.0f}',
+                f'{30000 / FAST[n]:.0f}',
+            ),
+        ):
             a.text(200 + dx, 247 - 7 * i, v, fontsize=9)
     a.text(200, 205, 'Wires', fontsize=11, weight='bold')
-    for i, (t, w, c) in enumerate((('+', '24 V: plug ENC of our drive D4, pin 4', 'red'), ('0', '0 V: pin 5', 'black'), ('S', 'input of this motor: pin 8. On a CL57E-4A input DI1, with DICOM on 0 V', 'blue'))):
+    for i, (t, w, c) in enumerate(
+        (
+            ('+', '24 V: plug ENC of our drive D4, pin 4', 'red'),
+            ('0', '0 V: pin 5', 'black'),
+            ('S', 'input of this motor: pin 8. On a CL57E-4A input DI1, with DICOM on 0 V', 'blue'),
+        )
+    ):
         a.plot([200, 222], [195 - 9 * i] * 2, color=c, lw=2)
         a.text(226, 194 - 9 * i, f'{t}   {w}', fontsize=9)
-    a.text(200, 165, 'Control cable 4 x 0.44 mm2, stripped by 5 mm into the three terminals of the board. The switch takes 22 mA.', fontsize=9)
+    a.text(
+        200,
+        165,
+        'Control cable 4 x 0.44 mm2, stripped by 5 mm into the three terminals of the board. The switch takes 22 mA.',
+        fontsize=9,
+    )
     return f
 
 
@@ -245,9 +308,11 @@ def main():
                     SENSOR_HZ,
                     round(ms, 1),
                     1000 * DRIVE_S,
-                    '+ to 24 V, 0 to 0 V, S to the input of this motor: pins 4, 5 and 8 of the plug ENC of our drive D4. On a CL57E-4A input DI1, with DICOM on 0 V'
-                    if n in HALF
-                    else 'brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V',
+                    (
+                        '+ to 24 V, 0 to 0 V, S to the input of this motor: pins 4, 5 and 8 of the plug ENC of our drive D4. On a CL57E-4A input DI1, with DICOM on 0 V'
+                        if n in HALF
+                        else 'brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V'
+                    ),
                     round(degrees(n)),
                     SENSOR if n in HALF else '',
                 ]

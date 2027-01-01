@@ -536,12 +536,12 @@ fn supply(d: &Design, all: &[Load]) -> Vec<Finding> {
     let mut pulled = Worst::most();
     let mut blind = vec![];
     for l in all {
-        l.fuses
-            .iter()
-            .for_each(|(n, a)| fuse.see(a / hold(n, l.box_c), format!("{} {n}, {a:.2} A at {:.0} °C", l.name, l.box_c)));
-        l.solenoids
-            .iter()
-            .for_each(|(n, a)| pulled.see(a / hold(n, l.box_c), format!("{} {n}, {a:.2} A at {:.0} °C", l.name, l.box_c)));
+        l.fuses.iter().for_each(|(n, a)| {
+            fuse.see(a / hold(n, l.box_c), format!("{} {n}, {a:.2} A at {:.0} °C", l.name, l.box_c))
+        });
+        l.solenoids.iter().for_each(|(n, a)| {
+            pulled.see(a / hold(n, l.box_c), format!("{} {n}, {a:.2} A at {:.0} °C", l.name, l.box_c))
+        });
         let mut flows: Vec<(String, f64)> = l.fuses.iter().map(|(n, a)| (n.clone(), *a)).collect();
         for (n, a) in [("L24IN", l.logic), ("S24IN", l.switched)] {
             pin.see(a, format!("{} {n}", l.name));

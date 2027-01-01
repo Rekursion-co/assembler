@@ -6,7 +6,8 @@
 A part is anodised on its sheet exactly if the list for the anodiser has it, and painted exactly if the paint list has it. Aluminium that slides or touches the product has to be
 anodised. No sheet asks for a finish that nobody ordered. Every set ends with the general notes. A folded part has a flat size that fits its volume, a hardened one a hardness,
 a welded one a size that carries its load, a rolled one no lathe steps. A turned end can be made from the bar that is ordered, and a hexagon key goes into its bore. Every part that the first line makes stands on a sheet of the drawing that its list names.
-Not covered: whether a finish is the best one for a part, and the made parts of the cells, which cellsheetcheck.py reads."""
+Not covered: whether a finish is the best one for a part, and the made parts of the cells, which cellsheetcheck.py reads.
+"""
 
 import collections as C, copy, csv, glob, math, pathlib, re, sys
 
@@ -17,7 +18,12 @@ H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 SETS = ('Stages/brackets.pdf', 'Stages/drives.pdf', 'Holders/holders.pdf', 'Units/units.pdf', 'Units/feeds.pdf', 'Slides/drawings.pdf')  # fmt: skip
 OTHER = ('Parts/weldments.pdf', 'Programs/jigs.pdf', 'Linear/build/lengths.pdf', '../electronics/T1/holders/holders.pdf', '../electronics/G1/holders/holders.pdf', '../electronics/I1/holders/holders.pdf')  # fmt: skip
-UNSEEN = {'Stages/drives.pdf', 'Units/units.pdf', 'Units/feeds.pdf', 'Slides/drawings.pdf'}  # corners.py has no boxes for these
+UNSEEN = {
+    'Stages/drives.pdf',
+    'Units/units.pdf',
+    'Units/feeds.pdf',
+    'Slides/drawings.pdf',
+}  # corners.py has no boxes for these
 MOVES = {'plain slide', 'moving contact', 'work rests here', 'contact land'}
 SEAM = 360 / (math.sqrt(3) * 0.8 * 1.25)  # N/mm2 that a seam on S235 may carry, EN 1993-1-8
 FORBID = [
@@ -52,7 +58,10 @@ def load():
                 same = re.search(r'^Also for items ((?:\w+ ?|\n(?=[\d ]+$))+)', t, re.M)
                 for no in [h[1], *re.findall(r'\b\d{3}\b', same[1] if same else '')]:
                     X['sheet'][m, no] = f[1].strip()
-                    X['ends'] += [(m, no, float(d), code, 'as it comes' in w) for d, code, w in re.findall(r'SPIGOT dia ([\d.]+) (\w\d) (.*)', t)]
+                    X['ends'] += [
+                        (m, no, float(d), code, 'as it comes' in w)
+                        for d, code, w in re.findall(r'SPIGOT dia ([\d.]+) (\w\d) (.*)', t)
+                    ]
     T = texts(H / 'Frame/light_drawings.pdf')
     X['last']['Frame/light_drawings.pdf'] = T[-1] if T else ''
     X['words']['Frame/light_drawings.pdf'] = '\n'.join(T[:-1])
@@ -70,7 +79,9 @@ def load():
             if f:
                 cur = next((l for l in t.split('\n') if ' ' in l and l in X_KEYS(s)), None)
                 if cur is None:  # the part is gone and its sheet is still there
-                    sys.exit(f"{s} is old: a sheet belongs to no part, {re.sub(chr(10), ' ', t)[-160:]!r}. Make it again: python src/sheets.py")
+                    sys.exit(
+                        f"{s} is old: a sheet belongs to no part, {re.sub(chr(10), ' ', t)[-160:]!r}. Make it again: python src/sheets.py"
+                    )
                 X['sheet'][s, cur] = f[1].strip()
             X['page'][s, cur] = X['page'].get((s, cur), '') + t
     for s in OTHER:
@@ -104,7 +115,9 @@ def KEYS():
     """The parts of each set, from the tables and not from the list of sheets: {set: {name: material}}"""
     if not _K:
         g = lambda f: {r['name']: r['material'] for r in rd(f)}
-        with_ = {n for L in bodies.blocks().values() for n in L[1:]}  # milled in one piece with another bracket, whose sheet shows them
+        with_ = {
+            n for L in bodies.blocks().values() for n in L[1:]
+        }  # milled in one piece with another bracket, whose sheet shows them
         _K['Stages/brackets.pdf'] = {p.stem: '' for r in rd('Stages/adapters.csv') if r['no'] and r['no'] not in with_ for p in [pathlib.Path(name(r['no'], r['machine'], r['item']))]}  # fmt: skip
         _K['Stages/drives.pdf'] = {r['name']: r['note'].split(',')[0] for r in rd('Stages/stageparts.csv')}
         _K['Holders/holders.pdf'] = {name(r['no'], r['machine'], r['item']): r['material'] for r in rd('Holders/holders.csv') if not r['solid'].startswith('no file')}  # fmt: skip
@@ -174,7 +187,9 @@ def check(X):
             if w not in re.sub(r'\s+', ' ', t):
                 say(s, f'its last page does not say {w!r}')
                 break
-        if (s in UNSEEN or '/build/drawings' in s) != ('look whether a neighbour sits in the corner' in re.sub(r'\s+', ' ', t)):
+        if (s in UNSEEN or '/build/drawings' in s) != (
+            'look whether a neighbour sits in the corner' in re.sub(r'\s+', ' ', t)
+        ):
             say(s, 'its notes and corners.py do not agree which corners were looked at')
     # folds, welds, hardness, lathe
     note = C.defaultdict(list)
@@ -213,7 +228,9 @@ def check(X):
         if r['make'] == 'MAKE' and r['name'] != 'Floor slab' and (m, no) not in X['sheet']:
             say(f'{m} {no}', r['name'], 'is on no sheet')
     # the first line: every made part on the drawing that its list names
-    listed = {(s, v) for s in SETS for n in KEYS()[s] for v in (n, n.split('_')[0])}  # brackets and holders stand there with their number only
+    listed = {
+        (s, v) for s in SETS for n in KEYS()[s] for v in (n, n.split('_')[0])
+    }  # brackets and holders stand there with their number only
     drawn = {(q[0], v) for q in X['sheet'] if q[0] in SETS for v in (q[1], q[1].split(' ')[0])}
     for r in X['made']:
         d, k = r['drawing'], r['part']
@@ -228,7 +245,9 @@ def check(X):
         elif d == 'Parts/weldments.pdf':
             ok = k.replace('_', ' ') + ' ' in X['words'][d]
         else:
-            ok = d in X['words'] and re.search('^I1, tray' if '-tray-' in k else rf"^{re.escape(k.split('-')[-1])},", X['words'][d], re.M)
+            ok = d in X['words'] and re.search(
+                '^I1, tray' if '-tray-' in k else rf"^{re.escape(k.split('-')[-1])},", X['words'][d], re.M
+            )
         if not ok:
             say('FirstLine/Making/parts.csv', k, f'is on no sheet of {d or "any drawing"}')
     have = {(r['long_mm'], r['lead_mm']): r for r in X['lengths']}
@@ -240,13 +259,23 @@ def check(X):
             continue
         stock = float(b['thickness_or_diameter_mm'])
         if rod and (code != 'h6' or 'h6' not in b['material'] or abs(stock - d) > 0.01):
-            say(f'{m}/drawings.pdf', no, f'the end is to be the rod itself, Ø{d:g} {code}, and the blank is {b["material"]} {stock:g}')
+            say(
+                f'{m}/drawings.pdf',
+                no,
+                f'the end is to be the rod itself, Ø{d:g} {code}, and the blank is {b["material"]} {stock:g}',
+            )
         if not rod and stock < d + max(up, 0) + 0.01:
             say(f'{m}/drawings.pdf', no, f'nobody can turn Ø{d:g} {code} from a bar of {stock:g} mm')
     for k, t in X['spindles'].items():
-        b, s = re.search(r'Bore ([\d.]+)', t), re.search(r'([\d.]+) mm hexagon key', t) or re.search(r'hexagon key ([\d.]+)', t)
+        b, s = re.search(r'Bore ([\d.]+)', t), re.search(r'([\d.]+) mm hexagon key', t) or re.search(
+            r'hexagon key ([\d.]+)', t
+        )
         if b and s and not 0 <= float(b[1]) - 2 * float(s[1]) / math.sqrt(3) <= 0.3:
-            say('Units/units.csv', k, f'a hexagon key of {s[1]} mm is {2 * float(s[1]) / math.sqrt(3):.2f} wide across its corners and does not fit a bore of {b[1]}')
+            say(
+                'Units/units.csv',
+                k,
+                f'a hexagon key of {s[1]} mm is {2 * float(s[1]) / math.sqrt(3):.2f} wide across its corners and does not fit a bore of {b[1]}',
+            )
     for r in X['units']:
         if r['kind'] == 'linear unit' and (r['long_mm'], r['size'].split('x')[1].strip()) not in have:
             say('own_units.csv', r['axis'], f"nobody says how to make {r['size']} with {r['long_mm']} mm")
@@ -295,7 +324,10 @@ def test(X):
     plant('anodise on every aluminium part, as before', lambda Y: both(Y, al, X['parts'][slide]['finish']))
     plant('a sliding part left bare', lambda Y: (both(Y, slide, 'as machined, bare'), Y.update(anodise=[r for r in Y['anodise'] if (r['machine'], r['no']) != slide])))  # fmt: skip
     plant('a housing of a slide missing at the anodiser', lambda Y: Y.update(anodise=[r for r in Y['anodise'] if not r['no'].endswith('_housing')]))  # fmt: skip
-    plant('zinc phosphate on a sheet', words('N16/drawings.pdf', r'Finish primer', 'Finish zinc phosphate and oil, primer'))
+    plant(
+        'zinc phosphate on a sheet',
+        words('N16/drawings.pdf', r'Finish primer', 'Finish zinc phosphate and oil, primer'),
+    )
     plant('steel without any finish', lambda Y: (both(Y, steel, 'none'), Y.update(paint=[r for r in Y['paint'] if (r['machine'], r['no']) != steel])))  # fmt: skip
     plant('sheet and list differ', lambda Y: Y['sheet'].__setitem__(steel, 'light oil, no paint'))
     plant('paint on a stainless sheet', lambda Y: (Y['sheet'].__setitem__(('Units/feeds.pdf', 'feeds N09 F4 coil frame'), X['parts'][steel]['finish']), Y['paint'].append(dict(machine='N09', no='feeds_N09_F4_coil_frame'))))  # fmt: skip
@@ -318,7 +350,9 @@ def test(X):
     plant('a drill jig without a sheet', words('Programs/jigs.pdf', r'J\d+ drill jig', 'jig'))
     plant('a linear unit of a length that nobody describes', lambda Y: next(r for r in Y['units'] if r['kind'] == 'linear unit').update(long_mm='350'))  # fmt: skip
     at = next(i for i, e in enumerate(X['ends']) if e[4])
-    plant('an end thicker than its rod, as before', lambda Y: Y['ends'].__setitem__(at, (*X['ends'][at][:3], 'p6', False)))
+    plant(
+        'an end thicker than its rod, as before', lambda Y: Y['ends'].__setitem__(at, (*X['ends'][at][:3], 'p6', False))
+    )
     plant('a key that does not go into its bore, as before', lambda Y: Y['spindles'].update({k: t.replace('Bore 2.9', 'Bore 2.6') for k, t in X['spindles'].items()}))  # fmt: skip
     plant('a motor without a kind', lambda Y: Y['motors'][0].update(kind=''))
     print(f'finishcheck: faults planted {tried}, not noticed {len(missed)}', missed or '')

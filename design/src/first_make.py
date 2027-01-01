@@ -241,7 +241,11 @@ def own_units(B):
     return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='Linear/build/drawings.pdf Linear/build/lengths.pdf' if r['kind'] == 'unit' else 'Stages/ball_screws.pdf') for r in B.own]  # fmt: skip
 
 
-NUT = 40, 40, 30  # mm of aluminium round the nut of a ground screw that runs in a bracket: Linear/src/choose.py pays for this block
+NUT = (
+    40,
+    40,
+    30,
+)  # mm of aluminium round the nut of a ground screw that runs in a bracket: Linear/src/choose.py pays for this block
 
 
 def units_cut(own):
@@ -316,9 +320,27 @@ def own_motors(B):
         kind = 'gripper with two jaws: motor M15, screw M3, drive board' if mk == 'A15G' else MOTOR[core] + ('' if core == m else MORE.get(m, ' with brake'))  # fmt: skip
         file = next(p for p in ('Motors/inputs/step_motors.csv', 'Motors/inputs/magnet_motors.csv') if core in {r['motor'] for r in table(p)})  # fmt: skip
         sheet = f'Motors/made/{mk}.pdf'
-        out.append(dict(motor=mk, pieces=say(n), for_the_cells=say(B.cell_motors[mk]) if B.cell_motors[mk] else '', kind=kind, sizes_of=core, drawing=sheet if there(sheet) else file))
+        out.append(
+            dict(
+                motor=mk,
+                pieces=say(n),
+                for_the_cells=say(B.cell_motors[mk]) if B.cell_motors[mk] else '',
+                kind=kind,
+                sizes_of=core,
+                drawing=sheet if there(sheet) else file,
+            )
+        )
     for k, n in B.vents.items():
-        out.append(dict(motor=k, pieces=say(n), for_the_cells='', kind='exhaust filter of a cabinet with grille and filter mat, no motor', sizes_of='', drawing=f'Motors/made/{k}.pdf'))
+        out.append(
+            dict(
+                motor=k,
+                pieces=say(n),
+                for_the_cells='',
+                kind='exhaust filter of a cabinet with grille and filter mat, no motor',
+                sizes_of='',
+                drawing=f'Motors/made/{k}.pdf',
+            )
+        )
     return sorted(out, key=lambda r: r['motor'])
 
 

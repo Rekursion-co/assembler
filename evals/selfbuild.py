@@ -82,7 +82,9 @@ def main():
     for f in sorted(DESIGN.glob('Machines/*/joints.csv')) + [DESIGN / 'Frame/joints.csv']:
         for j in rows(f.relative_to(DESIGN)):
             m = re.match(r'M([\d.]+)', j['screw'])
-            if j['type'] == 'screw' and m and j.get('replaced') != 'yes':  # yes: a bought drive took the place of the drawn part
+            if (
+                j['type'] == 'screw' and m and j.get('replaced') != 'yes'
+            ):  # yes: a bought drive took the place of the drawn part
                 every += num(j['n'])
                 small += num(j['n']) if float(m[1]) <= SCREW and 'Frame' not in str(f) else 0
 

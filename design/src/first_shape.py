@@ -19,7 +19,23 @@ WAYS = {(0, 1): 'the left', (0, -1): 'the right', (1, 1): 'the front', (1, -1): 
 TOGETHER = ({'rail', 'carriage'}, {'unit', 'carriage'}, {'screw line', 'nut', 'fixed block', 'free block'}, {'motor', 'pinion'}, {'belt loop', 'belt clamp', 'pulley block'})  # fmt: skip
 
 
-WHOLE = 'rail', 'unit', 'rack', 'band', 'fixed block', 'free block', 'pulley block', 'motor', 'cover', 'carriage', 'nut', 'belt clamp', 'pinion', 'screw line', 'belt loop'  # the parts of a drive, the one that carries the others first
+WHOLE = (
+    'rail',
+    'unit',
+    'rack',
+    'band',
+    'fixed block',
+    'free block',
+    'pulley block',
+    'motor',
+    'cover',
+    'carriage',
+    'nut',
+    'belt clamp',
+    'pinion',
+    'screw line',
+    'belt loop',
+)  # the parts of a drive, the one that carries the others first
 
 
 @functools.lru_cache(maxsize=None)
@@ -50,7 +66,9 @@ class Shape:
         s.halves, s.bench = {}, {}  # bench: which two bodies come together on the bench, by the names of their groups
         for (_, item), v in of.items():
             if item in apart:
-                s.halves[item] = [v[r] for r in WHOLE if r in v]  # none of them holds another before that row: undo.py takes all of them apart in one step
+                s.halves[item] = [
+                    v[r] for r in WHOLE if r in v
+                ]  # none of them holds another before that row: undo.py takes all of them apart in one step
                 continue
             for w in [set(v)] if whole else TOGETHER:
                 q = [v[r] for r in sorted(w) if r in v]
@@ -126,7 +144,8 @@ class Shape:
     def way(s, S, R, bare=(), at=None):
         """(nodes of R that S cannot pass, the way it comes from). S and R are sets of nodes. Bodies that stand in each other are a shaft in its bore: they do not count.
         bare: two bodies that come together on the bench before their drives are put together. Of their drives only these two are there.
-        at: the two bodies that the joint holds. What slides in S and what slides in R is not tied together before that joint is closed, so each side may stand in a place of its own."""
+        at: the two bodies that the joint holds. What slides in S and what slides in R is not tied together before that joint is closed, so each side may stand in a place of its own.
+        """
         S, R = ([n for n in sorted(Q) if not n.startswith('band of ')] for Q in (S, R))
         if not S or not R:
             return set(), 'around it'  # a strap goes round
@@ -360,7 +379,9 @@ def settle(s, events, glue=()):
                 break
         if not cure:  # the nearest other place in the order at which it goes
             at = next((i for i, e in enumerate(events) if e[0] == bad[0][1]), None)
-            for i in sorted((i for i in range(len(events)) if i != at), key=lambda i: abs(i - at)) if at is not None else ():
+            for i in (
+                sorted((i for i in range(len(events)) if i != at), key=lambda i: abs(i - at)) if at is not None else ()
+            ):
                 new = events[:at] + events[at + 1 :]
                 new.insert(i, events[at])
                 a, b = play(s, new, glue)

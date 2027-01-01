@@ -19,7 +19,9 @@ def world(*M, seed=3):
     c = dict(machines={m: dict(CFG['machines'][m], serve={}) for m in M}, interlocks=[])
     T = [r for r in TAB if r['machine'] in M]
     w = simhw.World(c, T, random.Random(seed), drop=0.002, spoil=0.002)
-    own = min(i for i in range(1, 9) if i not in w.port)  # a line with nothing on it but the safety input and the thermometers of the cabinets
+    own = min(
+        i for i in range(1, 9) if i not in w.port
+    )  # a line with nothing on it but the safety input and the thermometers of the cabinets
     w.port[own] = simhw.SimPort({60: simhw.switch(lambda: w.power), 61: simhw.warm()}, random.Random(5), 0.002, 0.002)
     return c, w, own
 

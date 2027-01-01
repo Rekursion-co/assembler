@@ -882,7 +882,9 @@ def motors(q, unit, spec):
                     r[3]['cut/Cut feed'] = feed
                 out.append(r)
 
-        rotor = p.get('only') == 'rotor'  # the first one of a kind is made alone, and its glue sets while the cell works
+        rotor = (
+            p.get('only') == 'rotor'
+        )  # the first one of a kind is made alone, and its glue sets while the cell works
         for k in range(len(R) if rotor else len(T)):
             if rotor:  # a sheet for the next cup leaves the stacker where the head has not been played beside it
                 lay(L[i : i + 1], 0.0)

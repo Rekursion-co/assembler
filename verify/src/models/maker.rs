@@ -465,7 +465,8 @@ fn actuators(d: &Design, usual: &[Made]) -> Vec<Finding> {
     const MAGNET: f64 = 0.95; // magnets 5 % weaker than drawn
     let (lead, radius) = (0.4e-3, 0.87e-3);
     let set = d.rows("../electronics/drive/settings.csv");
-    let amps_rms = |name: &str| set.iter().find(|r| &r["name"] == name).map_or(0.0, |r| r.f("i_max_mA")) / 1000.0 / 2f64.sqrt();
+    let amps_rms =
+        |name: &str| set.iter().find(|r| &r["name"] == name).map_or(0.0, |r| r.f("i_max_mA")) / 1000.0 / 2f64.sqrt();
     let rise = lead / (2.0 * PI * radius);
     let rub = FRICTION / (30f64.to_radians()).cos();
     let arm = radius * (rise + rub) / (1.0 - rise * rub);
@@ -481,7 +482,9 @@ fn actuators(d: &Design, usual: &[Made]) -> Vec<Finding> {
         let need = (hangs / help + feed) / two + 2.0;
         // the strong version has 10 mm of stroke
         let m = motor(usual, if feed / two > 25.0 && r.f("stroke") <= 10.0 { "A15L" } else { "A15" });
-        let can = (amps_rms(if m.name.ends_with('L') { "a15l" } else { "a15" }) * m.nm_per_amp * MAGNET - REST).max(0.0) * per_nm;
+        let can = (amps_rms(if m.name.ends_with('L') { "a15l" } else { "a15" }) * m.nm_per_amp * MAGNET - REST)
+            .max(0.0)
+            * per_nm;
         force.see(can / need, format!("{} needs {need:.0} N, it gives {can:.0} N", &r["axis"]));
         // one stroke at 8 mm/s with the current that this force needs, out and home every minute
         let amps = need / per_nm / m.nm_per_amp;

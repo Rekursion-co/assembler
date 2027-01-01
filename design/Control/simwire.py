@@ -124,7 +124,9 @@ class Hard:
         """The home switch, see simhw.HomeSwitch: it goes off later than it comes on."""
         a = s.per[d]
         if d not in s.homes:
-            s.homes[d] = simhw.HomeSwitch(a, lambda: s.dr[d].p / a['per_mm'], lambda: s.shift[d] * (1 if a['edge'] > 0 else -1))
+            s.homes[d] = simhw.HomeSwitch(
+                a, lambda: s.dr[d].p / a['per_mm'], lambda: s.shift[d] * (1 if a['edge'] > 0 else -1)
+            )
         on = s.homes[d]()
         return on and not s.w.blind(s.axis[d])
 

@@ -93,8 +93,16 @@ def check(to):
             bad.append(f'{r["part"]}: no page in {r["drawing"]}')
     made = {r['part'] for r in csv.DictReader(open(to / 'design/FirstLine/Making/parts.csv', encoding='utf-8-sig'))}
     bad += [f'{k} has no model' for k in sorted(made - {r['part'] for r in index})]
-    cells = {r['no'] for f in (to / 'design').glob('*/**/build/cut_list.csv') for r in csv.DictReader(open(f, encoding='utf-8-sig'))}
-    bad += [f"{r['part']} has a model, but no list of the first line asks for it" for r in index if r['part'] not in made | cells]
+    cells = {
+        r['no']
+        for f in (to / 'design').glob('*/**/build/cut_list.csv')
+        for r in csv.DictReader(open(f, encoding='utf-8-sig'))
+    }
+    bad += [
+        f"{r['part']} has a model, but no list of the first line asks for it"
+        for r in index
+        if r['part'] not in made | cells
+    ]
     twice = [k for k, n in collections.Counter(r['part'] for r in index).items() if n > 1]
     bad += [f'{k} is the number of two different parts' for k in twice]
     size = sum(p.stat().st_size for p in here.values()) / 1e6

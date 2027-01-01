@@ -39,7 +39,9 @@ TUBE, BAR = 'AS/NZS 1163 C350 or EN 10219 S355J2H', 'AS/NZS 3679.1 grade 300 or 
 GRADE = {'SHS': TUBE, 'RHS': TUBE, 'flat': BAR, 'angle': BAR, 'sheet': 'AS/NZS 1594 HA250 or EN 10025-2 S275JR', 'plate': 'AS/NZS 3678 grade 250 or EN 10025-2 S275JR'}  # fmt: skip
 SAID = 'steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR'  # for a part that is welded from several
 SHEET_KG = 3.0  # AUD per kg: whole sheets at 2.55 to 2.70 in the same shops, and 15 % left over between the pieces
-KEEP = {54: 3}  # ribs of a panel that stay where they are: the decks of the motor cell are screwed to it between them. Its sag is checked like all others
+KEEP = {
+    54: 3
+}  # ribs of a panel that stay where they are: the decks of the motor cell are screwed to it between them. Its sag is checked like all others
 SHEET = f'sheet, bought cut to size, {SHEET_KG * AUD:.2f} USD per kg'
 
 

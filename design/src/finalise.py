@@ -1354,8 +1354,16 @@ def solve_once(args, whole=()):
                         if not sl
                         else [b for v in rest + sub for i in units[v] if i not in sl for b in parts[i].boxes()]
                     )
-                    if rod_end(parts[c['thread']], c['axis']):  # its group is driven to where the screw is free: a hook turns with its head
-                        ar = [b for v in rest + sub for i in units[v] if parts[i].group == parts[c['thread']].group for b in parts[i].boxes()]
+                    if rod_end(
+                        parts[c['thread']], c['axis']
+                    ):  # its group is driven to where the screw is free: a hook turns with its head
+                        ar = [
+                            b
+                            for v in rest + sub
+                            for i in units[v]
+                            if parts[i].group == parts[c['thread']].group
+                            for b in parts[i].boxes()
+                        ]
                     if not clash(inflate(tool_boxes(c, plist), 0.1), ar):
                         q = c
                         break

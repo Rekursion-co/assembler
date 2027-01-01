@@ -54,7 +54,10 @@ OURS = (
 )  # maker and product that our own step drive D4 gives, electronics/D4/esi.py. The numbers of the bought drives are not known yet
 SLIP = 0.5  # mm or degrees: a home switch met further from its place than this means lost steps
 DARK = 0.5  # s that an axis may stand at home while its home switch is off
-OUT_MM, OUT_DEG = 1.5, 12.0  # how far an axis goes past the place where its home switch comes on before it returns over it, see swing()
+OUT_MM, OUT_DEG = (
+    1.5,
+    12.0,
+)  # how far an axis goes past the place where its home switch comes on before it returns over it, see swing()
 
 
 def layout(names, places=None):
@@ -201,7 +204,8 @@ LONG = struct.calcsize(TX)
 def swing(a):
     """How far past the place where its home switch comes on this axis goes, before it comes back over it and takes its place from there. By then the switch has to be off again.
     A lever switch goes off up to 0.8 mm later than it comes on (Omron SS-01GL and SS-5GL, movement differential), our coil I1 and an inductive sensor some degrees later at a flag that turns.
-    An axis with less than 1 mm to its switch has one with a pin (SS-5, 0.12 mm). room: all that an axis has, where it is not enough."""
+    An axis with less than 1 mm to its switch has one with a pin (SS-5, 0.12 mm). room: all that an axis has, where it is not enough.
+    """
     e = abs(a['edge'])
     if e < 1.0:
         return 0.7 * e / 1.5
@@ -350,7 +354,11 @@ class Drive:
             if on and home:
                 s.met = met
             late = off if s.edge > 0 else -off
-            if s.sure and (abs(off) > step if on and home else not (on or home) and not -step < late < step + (OUT_DEG if s.round else OUT_MM) * s.per):
+            if s.sure and (
+                abs(off) > step
+                if on and home
+                else not (on or home) and not -step < late < step + (OUT_DEG if s.round else OUT_MM) * s.per
+            ):
                 s.slip = off / s.per
         s.di = on
         s.gone = 0 if on else s.gone + 1
@@ -577,9 +585,11 @@ class Chain:
                 else (
                     f'lost its place by {d.slip:.1f}'
                     if d.slip
-                    else 'stands at home, but its home switch is off: a belt has jumped, or the switch is dead'
-                    if d.off_home
-                    else ('' if d.ok and state(d.status) != 'fault' else (f'fault {d.err:04X}h' if d.ok else d.why))
+                    else (
+                        'stands at home, but its home switch is off: a belt has jumped, or the switch is dead'
+                        if d.off_home
+                        else ('' if d.ok and state(d.status) != 'fault' else (f'fault {d.err:04X}h' if d.ok else d.why))
+                    )
                 )
             )
         )

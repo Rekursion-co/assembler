@@ -546,7 +546,9 @@ def order(cell):
             # pressed, glued and welded joints are opened last, so they are made first. Resin burns beside a seam: a tube is welded, then
             # filled, and only then anything else is fixed to it. What is cast in belongs together from the first day
             ties = [lambda j: j.firm or j.cast, lambda j: False]
-            full = {i for j in live if j.cast for i in j.parts}  # only seams on what is filled wait for each other, all other welds are opened as before
+            full = {
+                i for j in live if j.cast for i in j.parts
+            }  # only seams on what is filled wait for each other, all other welds are opened as before
             if full:
                 ties[1:1] = [lambda j: j.cast or j.weld and full & {*j.parts}, lambda j: j.weld and full & {*j.parts}]
             for level, tied in enumerate(ties):
@@ -633,7 +635,11 @@ def poured(R, steps):
     """A casting comes after what lies in its mould: the inserts are set first, then it is poured round them."""
     for s in [s for s in steps if 'first' in s and R.P[s['head']].make == 'cast']:
         b = s['head']
-        L = [q for q in steps if len(q['parts']) == 1 and q['joints'] and all(j.cast and b in j.parts for j in q['joints'])]
+        L = [
+            q
+            for q in steps
+            if len(q['parts']) == 1 and q['joints'] and all(j.cast and b in j.parts for j in q['joints'])
+        ]
         if not L:
             continue
         s['joints'] = [j for q in L for j in q['joints']]

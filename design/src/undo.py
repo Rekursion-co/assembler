@@ -50,7 +50,8 @@ def ends(m, j):
 
 def model(m, plant=None, work=True):
     """Everything about one machine that decides what can be reached: its bodies, its screws, its links and the places it moves to. first_assembly.py builds the order of the first line with it, without the work pieces.
-    plant: (name of a joint's clamped part, of its other part, lo, hi) puts a block of metal there, in one piece with the other part. Only for the test."""
+    plant: (name of a joint's clamped part, of its other part, lo, hi) puts a block of metal there, in one piece with the other part. Only for the test.
+    """
     G, new = stagecheck.build([m], units=True)
     q = G.get(m) or json.loads((H / 'data/source.json').read_text())[m]
     name = C.defaultdict(list)
@@ -176,7 +177,21 @@ def model(m, plant=None, work=True):
         v = sorted(v)
         drive += [(v[0], x, ('drive', of[1], '')) for x in v[1:]]
     free = {(a, b) for a, b, n in drive if n[0] != 'slide'}
-    return types.SimpleNamespace(q=q, new=new, B=B, f=f, one=one, nodes=nodes, J=J, held=held, drive=drive, free=free, near=near, lost=lost, grp=grp)
+    return types.SimpleNamespace(
+        q=q,
+        new=new,
+        B=B,
+        f=f,
+        one=one,
+        nodes=nodes,
+        J=J,
+        held=held,
+        drive=drive,
+        free=free,
+        near=near,
+        lost=lost,
+        grp=grp,
+    )
 
 
 def machine(m, plant=None):

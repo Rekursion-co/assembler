@@ -531,13 +531,23 @@ def wire_signal(p, d, m, typ, k, kind, text):
             here = (q, y)
         p.w(here, end, DC, text, 0.5, 24, 0.02, cable='W state')
         return
-    if d['driven_by'].startswith('KM relay '):  # our own pump, fan or motor with its board M36. A relay gives it 24 V, because the outputs of the module only pull to zero
+    if d['driven_by'].startswith(
+        'KM relay '
+    ):  # our own pump, fan or motor with its board M36. A relay gives it 24 V, because the outputs of the module only pull to zero
         i = d['driven_by'].split(',')[0].split()[-1]
         if n not in p.done:
             p.done.add(n)
             if 'KM' not in p.done:
                 p.done.add('KM')
-                p.w(p.plus('outputs', p.place('KM')), ('KM', '24V'), DC, 'coils of the relays for the motors', 0.5, 24, 0.1)
+                p.w(
+                    p.plus('outputs', p.place('KM')),
+                    ('KM', '24V'),
+                    DC,
+                    'coils of the relays for the motors',
+                    0.5,
+                    24,
+                    0.1,
+                )
                 p.w(('KM', '0V'), p.tooth('X0', p.place('KM')), DZ, 'coils of the relays for the motors', 0.5, 24, 0.1)
             f, q = p.feed(n, 'on' if d['kind'] in ('fan', 'pump') else 'off', a)
             mm = max(area(a, p.length(f[0], 'KM') + p.length('KM', n), 24, 0.05, q), 0.75)
