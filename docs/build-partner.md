@@ -276,4 +276,4 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F335 | The length error of a label adds up over the roll | technician | the light gate finds the gap of each label |
 | F338 | Bending wears the thin tape of the hoists | technician | a new tape each year with the filters |
 
-Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F240, F295, F310, F328, F348, F353.
+Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F240, F295, F310, F328, F348, F353, F391.

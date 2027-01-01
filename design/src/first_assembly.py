@@ -1610,8 +1610,12 @@ def make(m, X=None):
             part=m,
             drawing=vacuum.FILE,
             page=str(air),
-            note='piece by piece after the list of this machine, from the pump to the tool. Page 1 has the rules and the test',
-            minutes=30,
+            note=(
+                'two hoses of 6 m on the block of the gauge, both ends marked A and B'
+                if m == vacuum.GAUGE
+                else 'piece by piece after the list of this machine, from the pump to the tool. Page 1 has the rules and the test'
+            ),
+            minutes=10 if m == vacuum.GAUGE else 30,
         )
     fact = dict(
         machine=m,
