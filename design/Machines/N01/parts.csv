@@ -9,7 +9,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 008,belt column1,42 A53 A54 A55,BUY,purchased,36x36x2519,3.56,none,mechanical,35.0,0
 009,braked servo,4,BUY,purchased,60x105x60,2.31,none,axis N01/Z6,110.0,0
 010,travel servo,2 A19,BUY,purchased,82x82x414,1.7568,none,axis N01/X1,113.2,0
-011,crosshead,5,MAKE,EN AW-6082-T6,586x160x40,10.1261,"clear anodise 10 um, mask bores and threads",mechanical,1329.3,44
+011,crosshead,5,MAKE,EN AW-6082-T6,586x160x40,10.1261,"clear anodise 10 um, mask bores and threads",mechanical,1329.3,48
 012,linear motor-1,26,BUY,purchased,48x820x40,1.5744,none,axis N01/Y5,1329.3,0
 013,linear motor1,52,BUY,purchased,48x820x40,1.5744,none,axis N01/Y5,167.9,0
 014,fork drive,6,BUY,purchased,84x160x52,0.5443,none,mechanical,110.0,0
@@ -58,33 +58,29 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 057,Idler cheek-1 outer,A44,MAKE,EN AW-6082-T6,10x34x34,0.0312,"clear anodise 10 um, mask bores and threads",mechanical,35.0,2
 058,Idler cheek-1 inner,A45,MAKE,EN AW-6082-T6,10x34x34,0.0312,"as machined, bare",mechanical,35.0,2
 059,Mast rail-1,A46 A47,BUY,profile rail,28x34x2100,1.6031,none,mechanical,110.0,0
-060,Belt clamp-1,A48,MAKE,EN AW-6082-T6,116x12x40,0.1503,"as machined, bare",mechanical,35.0,2
-061,Clamp packer-1,A49,MAKE,EN AW-6082-T6,52x8.5x40,0.0477,"as machined, bare",mechanical,35.0,6
-062,Bearing cheek1 outer,A50,MAKE,EN AW-6082-T6,12x96x81,0.2519,"as machined, bare",mechanical,110.0,2
-063,Bearing cheek1 inner,A51,MAKE,EN AW-6082-T6,12x96x81,0.2519,"as machined, bare",mechanical,110.0,2
-064,Line shaft1,A52,MAKE,"C45 ground, h6",274x15x15,0.38,"light oil, no paint",mechanical,110.0,2
-065,Idler cheek1 outer,A56,MAKE,EN AW-6082-T6,10x34x34,0.0312,"clear anodise 10 um, mask bores and threads",mechanical,35.0,2
-066,Idler cheek1 inner,A57,MAKE,EN AW-6082-T6,10x34x34,0.0312,"as machined, bare",mechanical,35.0,2
-067,Mast rail1,A58 A59,BUY,profile rail,28x34x2100,1.6031,none,mechanical,110.0,0
-068,Belt clamp1,A60,MAKE,EN AW-6082-T6,116x12x40,0.1503,"as machined, bare",mechanical,35.0,2
-069,Clamp packer1,A61,MAKE,EN AW-6082-T6,52x8.5x40,0.0477,"as machined, bare",mechanical,35.0,6
-070,Jaw rail-1,A23 A24,BUY,profile rail,172x27x13,0.0679,none,mechanical,35.0,0
-071,Jaw arm foot-1,A29,MAKE,EN AW-6082-T6,45x46x8,0.0447,"clear anodise 10 um, mask bores and threads",mechanical,35.0,6
-072,Jaw arm-1,A30,MAKE,EN AW-6082-T6,12x60x79,0.1536,"as machined, bare",mechanical,35.0,6
-073,Jaw rail1,A27 A28,BUY,profile rail,172x27x13,0.0679,none,mechanical,35.0,0
-074,Jaw arm foot1,A33,MAKE,EN AW-6082-T6,45x46x8,0.0447,"clear anodise 10 um, mask bores and threads",mechanical,35.0,6
-075,Jaw arm1,A34,MAKE,EN AW-6082-T6,12x60x79,0.1536,"as machined, bare",mechanical,35.0,6
-076,Travel stop 1,A5,MAKE,S275JR,40x60x36,0.6782,"primer and one coat, but threads, fits and contact faces bare",loose tool or test piece,110.0,2
-077,Travel stop 2,A6,MAKE,S275JR,40x60x36,0.6782,"primer and one coat, but threads, fits and contact faces bare",loose tool or test piece,110.0,2
-078,Floor packer 1,A7,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-079,Floor packer 2,A8,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-080,Floor packer 3,A9,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-081,Floor packer 4,A10,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-082,Floor packer 5,A11,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-083,Floor packer 6,A12,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-084,Floor packer 7,A13,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-085,Floor packer 8,A14,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-086,Floor packer 9,A15,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-087,Floor packer 10,A16,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
-088,Part eye,W1,BUY,purchased,12x36x20,0.0259,none,switch,10.0,0
-089,Head beam body 2 body 1,A22a A22c A22ba A22bb A22bc,MAKE,EN AW-6082-T6,756x174x12,4.0624,"as machined, bare",mechanical,110.0,14
+060,Bearing cheek1 outer,A50,MAKE,EN AW-6082-T6,12x96x81,0.2519,"as machined, bare",mechanical,110.0,2
+061,Bearing cheek1 inner,A51,MAKE,EN AW-6082-T6,12x96x81,0.2519,"as machined, bare",mechanical,110.0,2
+062,Line shaft1,A52,MAKE,"C45 ground, h6",274x15x15,0.38,"light oil, no paint",mechanical,110.0,2
+063,Idler cheek1 outer,A56,MAKE,EN AW-6082-T6,10x34x34,0.0312,"clear anodise 10 um, mask bores and threads",mechanical,35.0,2
+064,Idler cheek1 inner,A57,MAKE,EN AW-6082-T6,10x34x34,0.0312,"as machined, bare",mechanical,35.0,2
+065,Mast rail1,A58 A59,BUY,profile rail,28x34x2100,1.6031,none,mechanical,110.0,0
+066,Jaw rail-1,A23 A24,BUY,profile rail,172x27x13,0.0679,none,mechanical,35.0,0
+067,Jaw arm foot-1,A29,MAKE,EN AW-6082-T6,45x46x8,0.0447,"clear anodise 10 um, mask bores and threads",mechanical,35.0,6
+068,Jaw arm-1,A30,MAKE,EN AW-6082-T6,12x60x79,0.1536,"as machined, bare",mechanical,35.0,6
+069,Jaw rail1,A27 A28,BUY,profile rail,172x27x13,0.0679,none,mechanical,35.0,0
+070,Jaw arm foot1,A33,MAKE,EN AW-6082-T6,45x46x8,0.0447,"clear anodise 10 um, mask bores and threads",mechanical,35.0,6
+071,Jaw arm1,A34,MAKE,EN AW-6082-T6,12x60x79,0.1536,"as machined, bare",mechanical,35.0,6
+072,Travel stop 1,A5,MAKE,S275JR,40x60x36,0.6782,"primer and one coat, but threads, fits and contact faces bare",loose tool or test piece,110.0,2
+073,Travel stop 2,A6,MAKE,S275JR,40x60x36,0.6782,"primer and one coat, but threads, fits and contact faces bare",loose tool or test piece,110.0,2
+074,Floor packer 1,A7,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+075,Floor packer 2,A8,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+076,Floor packer 3,A9,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+077,Floor packer 4,A10,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+078,Floor packer 5,A11,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+079,Floor packer 6,A12,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+080,Floor packer 7,A13,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+081,Floor packer 8,A14,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+082,Floor packer 9,A15,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+083,Floor packer 10,A16,MAKE,EN AW-6082-T6,80x60x50,0.648,"as machined, bare",loose tool or test piece,110.0,2
+084,Part eye,W1,BUY,purchased,12x36x20,0.0259,none,switch,10.0,0
+085,Head beam body 2 body 1,A22a A22c A22ba A22bb A22bc,MAKE,EN AW-6082-T6,756x174x12,4.0624,"as machined, bare",mechanical,110.0,14

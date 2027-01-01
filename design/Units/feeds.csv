@@ -204,6 +204,10 @@ feeds_N01_F4_b_plate_outer,N01,N01/F4,transfer belt1,"EN AW-6082, plate 6 mm",6.
 feeds_N01_F4_b_drive_roller,N01,N01/F4,transfer belt1,"steel, turned, with 2 mm rubber vulcanised or glued on",28.0x19.1x19.1,7.4,10.2,"Bore 5H7, two M3 grub screws, sunk below the rubber: tighten them before the belt goes on. Crown it by 0.2 mm so that the belt stays in the middle.",1
 feeds_N01_F4_b_tip_roller,N01,N01/F4,transfer belt1,"steel, turned",23.2x13.2x13.2,2.0,4.0,Bore 8H7 for two bearings MR84.,1
 feeds_N01_F4_b_snub_roller,N01,N01/F4,transfer belt1,"POM, turned",24.0x10.0x10.0,1.57,2.4,Lifts the return run into the groove.,1
+feeds_N01_Z6_belt_a_arm,N01,N01/Z6,braked servo,"EN AW-6082, plate 20 mm",160.0x17.8x120.0,170.99,342.5,"The channel for the back of the belt is 26 wide and 1.55 deep, +0.05/0. Ream the two holes 6H7 together with the crosshead.",1
+feeds_N01_Z6_belt_a_toothed_plate,N01,N01/Z6,braked servo,"EN AW-6082, plate 10 mm",60.0x10.0x120.0,62.95,72.0,"24 grooves for the belt HTD5M, 5.00 mm apart, 2.1 deep, 3.0 wide at the face, edges broken 0.3: ball nose cutter 3 mm, two paths 0.2 mm apart. Threads M5 through.",1
+feeds_N01_Z6_belt_b_arm,N01,N01/Z6,braked servo,"EN AW-6082, plate 20 mm",160.0x17.8x120.0,170.99,342.5,"The channel for the back of the belt is 26 wide and 1.55 deep, +0.05/0. Ream the two holes 6H7 together with the crosshead.",1
+feeds_N01_Z6_belt_b_toothed_plate,N01,N01/Z6,braked servo,"EN AW-6082, plate 10 mm",60.0x10.0x120.0,62.95,72.0,"24 grooves for the belt HTD5M, 5.00 mm apart, 2.1 deep, 3.0 wide at the face, edges broken 0.3: ball nose cutter 3 mm, two paths 0.2 mm apart. Threads M5 through.",1
 feeds_N17_scale_deck,N17,N17/F5,Scale,"EN AW-6082, plate 10 mm",520.0x192.0x10.0,996.04,998.4,M6 threads over the load buttons. Two bushes 6x10x10 in the middle keep it in place sideways.,1
 feeds_N17_scale_puck_1,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57,13.9,"Seat for a load button, with a slot for its cable.",1
 feeds_N17_scale_puck_2,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57,13.9,"Seat for a load button, with a slot for its cable.",1
@@ -355,6 +359,4 @@ feeds_N01_stub_shaft_stub_shaft,N01,,Travel pinion,"steel C45, turned, 20h6",32.
 feeds_N01_stub_shaft_distance_ring,N01,,Travel pinion,"steel, turned",26.0x26.0x5.0,1.07,3.4,Between the hub of the pinion and the inner ring of the bearing.,1
 feeds_N01_stub_shaft_bearing_plate,N01,,Travel pinion,"EN AW-6082, plate 16 mm",92.0x53.4x14.0,31.22,68.8,"Bore 42 J7, 12 deep, and the round boss in one clamping. The boss stands in the opening of the truck and centres the plate. Four M5 screws from below into the truck.",1
 feeds_A-Lead_finger_finger,A-Lead-comb,,Electric gripper L,EN 1.4310 spring strip 2 mm,10.0x2.0x34.0,0.62,0.7,"All eight are the same. The two countersinks are on the side of the notch and no wider than 5.8, because the holes are 6 apart: use a countersink of carbide. The screws DIN 965 M3 x 6 come with our own gripper A15G, their heads must not stand out.",8
-feeds_belt_clamp_toothed_plate,N17,,Roof servo guide,EN AW-6082,25.0x22.0x6.0,2.97,3.3,"Seven grooves 1.45 wide at 3.00 mm, 0.9 deep: mill them with a 1 mm cutter, or cut the plate from a bar of pulley stock.",14
-feeds_belt_clamp_flat_plate,N17,,Roof servo guide,steel 4 mm,25.0x22.0x4.0,2.13,2.2,,14
 feeds_reducing_bush_bush,N19,,Cascade 0 0,steel tube 5x0.5,5.0x5.0x12.0,0.08,0.3,,2

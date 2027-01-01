@@ -90,14 +90,6 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 011,N01-E017,5,crosshead,1089.0,2297.5,642.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 011,N01-E017,5,crosshead,1089.0,2372.5,642.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
 011,N01-E017,5,crosshead,1089.0,2447.5,642.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
-011,N01-A49-crosshead,5,crosshead,713.0,2292.5,614.5,y,1,4.5,160.0,clearance,4,counterbore,8.0,110,0
-011,N01-A49-crosshead,5,crosshead,713.0,2292.5,629.5,y,1,4.5,160.0,clearance,4,counterbore,8.0,110,0
-011,N01-A49-crosshead,5,crosshead,755.0,2292.5,614.5,y,1,4.5,160.0,clearance,4,counterbore,8.0,110,0
-011,N01-A49-crosshead,5,crosshead,755.0,2292.5,629.5,y,1,4.5,160.0,clearance,4,counterbore,8.0,110,0
-011,N01-A61-crosshead,5,crosshead,1245.0,2292.5,614.5,y,1,4.5,160.0,clearance,4,counterbore,8.0,110,0
-011,N01-A61-crosshead,5,crosshead,1245.0,2292.5,629.5,y,1,4.5,160.0,clearance,4,counterbore,8.0,110,0
-011,N01-A61-crosshead,5,crosshead,1287.0,2292.5,614.5,y,1,4.5,160.0,clearance,4,counterbore,8.0,110,0
-011,N01-A61-crosshead,5,crosshead,1287.0,2292.5,629.5,y,1,4.5,160.0,clearance,4,counterbore,8.0,110,0
 011,N01-L5-43,5,crosshead,1276.0,2372.5,642.0,z,-1,3.3,12.0,tapped,4,,0,0,10.0
 011,N01-SL195,5,crosshead,744.0,2372.5,642.0,z,-1,2.5,9.0,tapped,3,,0,0,6.6
 011,N01-SL196,5,crosshead,769.0,2372.5,642.0,z,-1,2.5,9.0,tapped,3,,0,0,6.6
@@ -113,6 +105,18 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 011,N01-SL210,5,crosshead,1156.0,2372.5,642.0,z,-1,2.5,9.0,tapped,3,,0,0,6.6
 011,N01-SL211,5,crosshead,1131.0,2372.5,642.0,z,-1,2.5,9.0,tapped,3,,0,0,6.6
 011,N01-SL212,5,crosshead,1106.0,2372.5,642.0,z,-1,2.5,9.0,tapped,3,,0,0,6.6
+011,N01-SL246,5,crosshead,716.0,2452.5,611.0,y,-1,5.0,16.0,tapped,6,,0,0,13.2
+011,N01-SL247,5,crosshead,716.0,2452.5,633.0,y,-1,5.0,16.0,tapped,6,,0,0,13.2
+011,N01-SL248,5,crosshead,782.0,2452.5,611.0,y,-1,5.0,16.0,tapped,6,,0,0,13.2
+011,N01-SL249,5,crosshead,782.0,2452.5,633.0,y,-1,5.0,16.0,tapped,6,,0,0,13.2
+011,N01-SL250,5,crosshead,733.0,2452.5,622.0,y,-1,6.0,13.0,reamed,0,,0,0,0
+011,N01-SL251,5,crosshead,765.0,2452.5,622.0,y,-1,6.0,13.0,reamed,0,,0,0,0
+011,N01-SL252,5,crosshead,1284.0,2452.5,611.0,y,-1,5.0,16.0,tapped,6,,0,0,13.2
+011,N01-SL253,5,crosshead,1284.0,2452.5,633.0,y,-1,5.0,16.0,tapped,6,,0,0,13.2
+011,N01-SL254,5,crosshead,1218.0,2452.5,611.0,y,-1,5.0,16.0,tapped,6,,0,0,13.2
+011,N01-SL255,5,crosshead,1218.0,2452.5,633.0,y,-1,5.0,16.0,tapped,6,,0,0,13.2
+011,N01-SL256,5,crosshead,1267.0,2452.5,622.0,y,-1,6.0,13.0,reamed,0,,0,0,0
+011,N01-SL257,5,crosshead,1235.0,2452.5,622.0,y,-1,6.0,13.0,reamed,0,,0,0,0
 011,N01-BR007,5,crosshead,845.97,2435.5,642.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
 011,N01-BR008,5,crosshead,885.97,2448.5,642.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
 011,N01-BR009,5,crosshead,845.97,2448.5,642.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
@@ -332,8 +336,8 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 040,N01-SL94,1a,truck body 1,682.5,2690.0,564.0,z,-1,6.6,54.0,clearance,6,counterbore,11.0,6.4,0
 040,N01-SL95,1a,truck body 1,717.5,2655.0,564.0,z,-1,6.6,54.0,clearance,6,counterbore,11.0,6.4,0
 040,N01-SL96,1a,truck body 1,717.5,2690.0,564.0,z,-1,6.6,54.0,clearance,6,counterbore,11.0,6.4,0
-040,N01-SL246,1a,truck body 1,1171.0,2592.0,510.0,z,1,4.2,14.0,tapped,5,,0,0,11.0
-040,N01-SL248,1a,truck body 1,1171.0,2628.0,510.0,z,1,4.2,14.0,tapped,5,,0,0,11.0
+040,N01-SL258,1a,truck body 1,1171.0,2592.0,510.0,z,1,4.2,14.0,tapped,5,,0,0,11.0
+040,N01-SL260,1a,truck body 1,1171.0,2628.0,510.0,z,1,4.2,14.0,tapped,5,,0,0,11.0
 040,N01-A56-truck_body_2,1b,truck body 2,1366.0,2429.0,510.0,z,1,4.5,54.0,clearance,4,counterbore,8.0,42.0,0
 040,N01-A56-truck_body_2,1b,truck body 2,1366.0,2453.0,510.0,z,1,4.5,54.0,clearance,4,counterbore,8.0,42.0,0
 040,N01-A57-truck_body_2,1b,truck body 2,1314.0,2429.0,510.0,z,1,4.5,54.0,clearance,4,counterbore,8.0,42.0,0
@@ -350,8 +354,8 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 040,N01-SL98,1b,truck body 2,1282.5,2690.0,564.0,z,-1,6.6,54.0,clearance,6,counterbore,11.0,6.4,0
 040,N01-SL99,1b,truck body 2,1317.5,2655.0,564.0,z,-1,6.6,54.0,clearance,6,counterbore,11.0,6.4,0
 040,N01-SL100,1b,truck body 2,1317.5,2690.0,564.0,z,-1,6.6,54.0,clearance,6,counterbore,11.0,6.4,0
-040,N01-SL247,1b,truck body 2,1249.0,2592.0,510.0,z,1,4.2,14.0,tapped,5,,0,0,11.0
-040,N01-SL249,1b,truck body 2,1249.0,2628.0,510.0,z,1,4.2,14.0,tapped,5,,0,0,11.0
+040,N01-SL259,1b,truck body 2,1249.0,2592.0,510.0,z,1,4.2,14.0,tapped,5,,0,0,11.0
+040,N01-SL261,1b,truck body 2,1249.0,2628.0,510.0,z,1,4.2,14.0,tapped,5,,0,0,11.0
 041,N01-L29-27,29a,blade-1 body 1,914.0,2276.25,732.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
 041,N01-L29-27,29a,blade-1 body 1,914.0,2468.75,732.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
 041,N01-SL236,29a,blade-1 body 1,910.0,2042.0,725.0,x,1,3.3,8.0,tapped,4,,0,0,7.6
@@ -451,93 +455,77 @@ item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,th
 057,N01-A44-truck_body_1,A44,Idler cheek-1 outer,634.0,2453.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
 058,N01-A45-truck_body_1,A45,Idler cheek-1 inner,686.0,2429.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
 058,N01-A45-truck_body_1,A45,Idler cheek-1 inner,686.0,2453.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
-060,N01-A49-Belt_clamp-1,A48,Belt clamp-1,713.0,2472.5,607.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-060,N01-A49-Belt_clamp-1,A48,Belt clamp-1,755.0,2472.5,637.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-061,N01-A49-Belt_clamp-1,A49,Clamp packer-1,713.0,2460.5,607.0,y,-1,3.3,8.5,tapped,4,,0,0,8.3
-061,N01-A49-Belt_clamp-1,A49,Clamp packer-1,755.0,2460.5,637.0,y,-1,3.3,8.5,tapped,4,,0,0,8.3
-061,N01-A49-crosshead,A49,Clamp packer-1,713.0,2452.0,614.5,y,1,3.3,8.5,tapped,4,,0,0,5.0
-061,N01-A49-crosshead,A49,Clamp packer-1,713.0,2452.0,629.5,y,1,3.3,8.5,tapped,4,,0,0,5.0
-061,N01-A49-crosshead,A49,Clamp packer-1,755.0,2452.0,614.5,y,1,3.3,8.5,tapped,4,,0,0,5.0
-061,N01-A49-crosshead,A49,Clamp packer-1,755.0,2452.0,629.5,y,1,3.3,8.5,tapped,4,,0,0,5.0
-062,N01-LA52-A50,A50,Bearing cheek1 outer,1362.0,2442.0,3067.0,x,1,32,9,bearing bore,0,,0,0,0
-062,N01-A50-Head_beam,A50,Bearing cheek1 outer,1368.0,2418.0,3093.0,z,-1,4.5,81.0,clearance,4,counterbore,8.0,69.0,0
-063,N01-LA52-A51,A51,Bearing cheek1 inner,1306.0,2442.0,3067.0,x,1,32,9,bearing bore,0,,0,0,0
-063,N01-A51-Head_beam,A51,Bearing cheek1 inner,1312.0,2418.0,3093.0,z,-1,4.5,81.0,clearance,4,counterbore,8.0,69.0,0
-064,N01-LA52-A53,A52,Line shaft1,1325.75,2442.0,3074.5,z,-1,2.5,5.5,tapped,3,,0,0,4.0
-064,N01-LA52-A53,A52,Line shaft1,1354.25,2442.0,3074.5,z,-1,2.5,5.5,tapped,3,,0,0,4.0
-064,N01-LA52-A50,A52,Line shaft1,1362.0,2442.0,3067.0,x,1,15,9,spigot,0,,0,0,0
-064,N01-LA52-A51,A52,Line shaft1,1306.0,2442.0,3067.0,x,1,15,9,spigot,0,,0,0,0
-065,N01-A56-truck_body_2,A56,Idler cheek1 outer,1366.0,2429.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
-065,N01-A56-truck_body_2,A56,Idler cheek1 outer,1366.0,2453.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
-066,N01-A57-truck_body_2,A57,Idler cheek1 inner,1314.0,2429.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
-066,N01-A57-truck_body_2,A57,Idler cheek1 inner,1314.0,2453.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
-068,N01-A61-Belt_clamp1,A60,Belt clamp1,1245.0,2472.5,607.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-068,N01-A61-Belt_clamp1,A60,Belt clamp1,1287.0,2472.5,637.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-069,N01-A61-Belt_clamp1,A61,Clamp packer1,1245.0,2460.5,607.0,y,-1,3.3,8.5,tapped,4,,0,0,8.3
-069,N01-A61-Belt_clamp1,A61,Clamp packer1,1287.0,2460.5,637.0,y,-1,3.3,8.5,tapped,4,,0,0,8.3
-069,N01-A61-crosshead,A61,Clamp packer1,1245.0,2452.0,614.5,y,1,3.3,8.5,tapped,4,,0,0,5.0
-069,N01-A61-crosshead,A61,Clamp packer1,1245.0,2452.0,629.5,y,1,3.3,8.5,tapped,4,,0,0,5.0
-069,N01-A61-crosshead,A61,Clamp packer1,1287.0,2452.0,614.5,y,1,3.3,8.5,tapped,4,,0,0,5.0
-069,N01-A61-crosshead,A61,Clamp packer1,1287.0,2452.0,629.5,y,1,3.3,8.5,tapped,4,,0,0,5.0
-071,N01-A30-Jaw_arm_foot-1,A29,Jaw arm foot-1,752.0,2364.0,663.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
-071,N01-A30-Jaw_arm_foot-1,A29,Jaw arm foot-1,752.0,2397.5,663.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
-071,N01-SL202,A29,Jaw arm foot-1,746.0,2362.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
-071,N01-SL203,A29,Jaw arm foot-1,746.0,2382.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
-071,N01-SL204,A29,Jaw arm foot-1,766.0,2362.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
-071,N01-SL205,A29,Jaw arm foot-1,766.0,2382.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
-072,N01-A30-Jaw_arm_foot-1,A30,Jaw arm-1,752.0,2364.0,742.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
-072,N01-A30-Jaw_arm_foot-1,A30,Jaw arm-1,752.0,2397.5,742.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
-072,N01-BR001,A30,Jaw arm-1,758.0,2391.4,694.9,x,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
-072,N01-BR002,A30,Jaw arm-1,758.0,2391.4,704.9,x,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
-072,N01-BR003,A30,Jaw arm-1,750.5,2349.0,742.0,z,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
-072,N01-BR004,A30,Jaw arm-1,753.5,2376.0,742.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
-074,N01-A34-Jaw_arm_foot1,A33,Jaw arm foot1,1248.0,2364.0,663.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
-074,N01-A34-Jaw_arm_foot1,A33,Jaw arm foot1,1248.0,2397.5,663.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
-074,N01-SL213,A33,Jaw arm foot1,1234.0,2362.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
-074,N01-SL214,A33,Jaw arm foot1,1234.0,2382.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
-074,N01-SL215,A33,Jaw arm foot1,1254.0,2362.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
-074,N01-SL216,A33,Jaw arm foot1,1254.0,2382.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
-075,N01-A34-Jaw_arm_foot1,A34,Jaw arm1,1248.0,2364.0,742.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
-075,N01-A34-Jaw_arm_foot1,A34,Jaw arm1,1248.0,2397.5,742.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
-075,N01-BR017,A34,Jaw arm1,1242.0,2391.4,677.9,x,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
-075,N01-BR018,A34,Jaw arm1,1242.0,2391.4,701.9,x,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
-075,N01-BR019,A34,Jaw arm1,1246.0,2370.5,742.0,z,-1,3.3,6.9,tapped,4,,0.0,0.0,5.5
-075,N01-BR020,A34,Jaw arm1,1247.0,2381.5,742.0,z,-1,3.3,6.9,tapped,4,,0.0,0.0,5.5
-076,N01-A5-Sole_plate,A5,Travel stop 1,703.0,2347.5,460.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
-076,N01-A5-Sole_plate,A5,Travel stop 1,733.0,2397.5,460.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
-077,N01-A6-Sole_plate,A6,Travel stop 2,1267.0,2347.5,460.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
-077,N01-A6-Sole_plate,A6,Travel stop 2,1297.0,2397.5,460.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
-078,N01-A7-Sole_plate,A7,Floor packer 1,411.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-078,N01-A7-Sole_plate,A7,Floor packer 1,481.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-079,N01-A8-Sole_plate,A8,Floor packer 2,781.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-079,N01-A8-Sole_plate,A8,Floor packer 2,851.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-080,N01-A9-Sole_plate,A9,Floor packer 3,971.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-080,N01-A9-Sole_plate,A9,Floor packer 3,1041.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-081,N01-A10-Sole_plate,A10,Floor packer 4,1161.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-081,N01-A10-Sole_plate,A10,Floor packer 4,1231.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-082,N01-A11-Sole_plate,A11,Floor packer 5,1531.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-082,N01-A11-Sole_plate,A11,Floor packer 5,1601.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-083,N01-A12-Sole_plate,A12,Floor packer 6,411.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-083,N01-A12-Sole_plate,A12,Floor packer 6,481.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-084,N01-A13-Sole_plate,A13,Floor packer 7,781.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-084,N01-A13-Sole_plate,A13,Floor packer 7,851.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-085,N01-A14-Sole_plate,A14,Floor packer 8,971.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-085,N01-A14-Sole_plate,A14,Floor packer 8,1041.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-086,N01-A15-Sole_plate,A15,Floor packer 9,1161.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-086,N01-A15-Sole_plate,A15,Floor packer 9,1231.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-087,N01-A16-Sole_plate,A16,Floor packer 10,1531.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-087,N01-A16-Sole_plate,A16,Floor packer 10,1601.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
-089,N01-A38-Head_beam,A22a,Head beam body 1,632.0,2418.0,3012.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
-089,N01-A22-mast-1,A22c,Head beam body 3,643.0,2327.5,3012.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-089,N01-A22-mast-1,A22c,Head beam body 3,677.0,2417.0,3012.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-089,N01-A39-Head_beam,A22ba,Head beam body 2 body 1,688.0,2418.0,3012.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
-089,N01-A51-Head_beam,A22ba,Head beam body 2 body 1,1312.0,2418.0,3012.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
-089,N01-A35-Head_beam,A22ba,Head beam body 2 body 1,957.0,2397.0,3012.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
-089,N01-A35-Head_beam,A22ba,Head beam body 2 body 1,1043.0,2487.0,3012.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
-089,N01-SL218,A22ba,Head beam body 2 body 1,970.0,2407.0,3012.0,z,-1,5.0,12.0,tapped,6,,0,0,11.6
-089,N01-SL220,A22ba,Head beam body 2 body 1,970.0,2477.0,3012.0,z,-1,5.0,12.0,tapped,6,,0,0,11.6
-089,N01-SL222,A22ba,Head beam body 2 body 1,1030.0,2407.0,3012.0,z,-1,5.0,12.0,tapped,6,,0,0,11.6
-089,N01-SL224,A22ba,Head beam body 2 body 1,1030.0,2477.0,3012.0,z,-1,5.0,12.0,tapped,6,,0,0,11.6
-089,N01-A50-Head_beam,A22bb,Head beam body 2 body 2,1368.0,2418.0,3012.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
-089,N01-A22-mast1,A22bc,Head beam body 2 body 3,1323.0,2327.5,3012.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
-089,N01-A22-mast1,A22bc,Head beam body 2 body 3,1357.0,2417.0,3012.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+060,N01-LA52-A50,A50,Bearing cheek1 outer,1362.0,2442.0,3067.0,x,1,32,9,bearing bore,0,,0,0,0
+060,N01-A50-Head_beam,A50,Bearing cheek1 outer,1368.0,2418.0,3093.0,z,-1,4.5,81.0,clearance,4,counterbore,8.0,69.0,0
+061,N01-LA52-A51,A51,Bearing cheek1 inner,1306.0,2442.0,3067.0,x,1,32,9,bearing bore,0,,0,0,0
+061,N01-A51-Head_beam,A51,Bearing cheek1 inner,1312.0,2418.0,3093.0,z,-1,4.5,81.0,clearance,4,counterbore,8.0,69.0,0
+062,N01-LA52-A53,A52,Line shaft1,1325.75,2442.0,3074.5,z,-1,2.5,5.5,tapped,3,,0,0,4.0
+062,N01-LA52-A53,A52,Line shaft1,1354.25,2442.0,3074.5,z,-1,2.5,5.5,tapped,3,,0,0,4.0
+062,N01-LA52-A50,A52,Line shaft1,1362.0,2442.0,3067.0,x,1,15,9,spigot,0,,0,0,0
+062,N01-LA52-A51,A52,Line shaft1,1306.0,2442.0,3067.0,x,1,15,9,spigot,0,,0,0,0
+063,N01-A56-truck_body_2,A56,Idler cheek1 outer,1366.0,2429.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
+063,N01-A56-truck_body_2,A56,Idler cheek1 outer,1366.0,2453.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
+064,N01-A57-truck_body_2,A57,Idler cheek1 inner,1314.0,2429.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
+064,N01-A57-truck_body_2,A57,Idler cheek1 inner,1314.0,2453.0,564.0,z,1,3.3,10.0,tapped,4,,0,0,8.0
+067,N01-A30-Jaw_arm_foot-1,A29,Jaw arm foot-1,752.0,2364.0,663.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+067,N01-A30-Jaw_arm_foot-1,A29,Jaw arm foot-1,752.0,2397.5,663.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+067,N01-SL202,A29,Jaw arm foot-1,746.0,2362.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+067,N01-SL203,A29,Jaw arm foot-1,746.0,2382.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+067,N01-SL204,A29,Jaw arm foot-1,766.0,2362.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+067,N01-SL205,A29,Jaw arm foot-1,766.0,2382.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+068,N01-A30-Jaw_arm_foot-1,A30,Jaw arm-1,752.0,2364.0,742.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
+068,N01-A30-Jaw_arm_foot-1,A30,Jaw arm-1,752.0,2397.5,742.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
+068,N01-BR001,A30,Jaw arm-1,758.0,2391.4,694.9,x,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+068,N01-BR002,A30,Jaw arm-1,758.0,2391.4,704.9,x,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+068,N01-BR003,A30,Jaw arm-1,750.5,2349.0,742.0,z,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+068,N01-BR004,A30,Jaw arm-1,753.5,2376.0,742.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+070,N01-A34-Jaw_arm_foot1,A33,Jaw arm foot1,1248.0,2364.0,663.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+070,N01-A34-Jaw_arm_foot1,A33,Jaw arm foot1,1248.0,2397.5,663.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+070,N01-SL213,A33,Jaw arm foot1,1234.0,2362.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+070,N01-SL214,A33,Jaw arm foot1,1234.0,2382.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+070,N01-SL215,A33,Jaw arm foot1,1254.0,2362.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+070,N01-SL216,A33,Jaw arm foot1,1254.0,2382.5,663.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+071,N01-A34-Jaw_arm_foot1,A34,Jaw arm1,1248.0,2364.0,742.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
+071,N01-A34-Jaw_arm_foot1,A34,Jaw arm1,1248.0,2397.5,742.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
+071,N01-BR017,A34,Jaw arm1,1242.0,2391.4,677.9,x,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+071,N01-BR018,A34,Jaw arm1,1242.0,2391.4,701.9,x,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+071,N01-BR019,A34,Jaw arm1,1246.0,2370.5,742.0,z,-1,3.3,6.9,tapped,4,,0.0,0.0,5.5
+071,N01-BR020,A34,Jaw arm1,1247.0,2381.5,742.0,z,-1,3.3,6.9,tapped,4,,0.0,0.0,5.5
+072,N01-A5-Sole_plate,A5,Travel stop 1,703.0,2347.5,460.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
+072,N01-A5-Sole_plate,A5,Travel stop 1,733.0,2397.5,460.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
+073,N01-A6-Sole_plate,A6,Travel stop 2,1267.0,2347.5,460.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
+073,N01-A6-Sole_plate,A6,Travel stop 2,1297.0,2397.5,460.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
+074,N01-A7-Sole_plate,A7,Floor packer 1,411.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+074,N01-A7-Sole_plate,A7,Floor packer 1,481.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+075,N01-A8-Sole_plate,A8,Floor packer 2,781.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+075,N01-A8-Sole_plate,A8,Floor packer 2,851.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+076,N01-A9-Sole_plate,A9,Floor packer 3,971.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+076,N01-A9-Sole_plate,A9,Floor packer 3,1041.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+077,N01-A10-Sole_plate,A10,Floor packer 4,1161.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+077,N01-A10-Sole_plate,A10,Floor packer 4,1231.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+078,N01-A11-Sole_plate,A11,Floor packer 5,1531.0,2047.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+078,N01-A11-Sole_plate,A11,Floor packer 5,1601.0,2097.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+079,N01-A12-Sole_plate,A12,Floor packer 6,411.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+079,N01-A12-Sole_plate,A12,Floor packer 6,481.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+080,N01-A13-Sole_plate,A13,Floor packer 7,781.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+080,N01-A13-Sole_plate,A13,Floor packer 7,851.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+081,N01-A14-Sole_plate,A14,Floor packer 8,971.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+081,N01-A14-Sole_plate,A14,Floor packer 8,1041.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+082,N01-A15-Sole_plate,A15,Floor packer 9,1161.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+082,N01-A15-Sole_plate,A15,Floor packer 9,1231.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+083,N01-A16-Sole_plate,A16,Floor packer 10,1531.0,2647.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+083,N01-A16-Sole_plate,A16,Floor packer 10,1601.0,2697.5,450.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+085,N01-A38-Head_beam,A22a,Head beam body 1,632.0,2418.0,3012.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+085,N01-A22-mast-1,A22c,Head beam body 3,643.0,2327.5,3012.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+085,N01-A22-mast-1,A22c,Head beam body 3,677.0,2417.0,3012.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+085,N01-A39-Head_beam,A22ba,Head beam body 2 body 1,688.0,2418.0,3012.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+085,N01-A51-Head_beam,A22ba,Head beam body 2 body 1,1312.0,2418.0,3012.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+085,N01-A35-Head_beam,A22ba,Head beam body 2 body 1,957.0,2397.0,3012.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+085,N01-A35-Head_beam,A22ba,Head beam body 2 body 1,1043.0,2487.0,3012.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+085,N01-SL218,A22ba,Head beam body 2 body 1,970.0,2407.0,3012.0,z,-1,5.0,12.0,tapped,6,,0,0,11.6
+085,N01-SL220,A22ba,Head beam body 2 body 1,970.0,2477.0,3012.0,z,-1,5.0,12.0,tapped,6,,0,0,11.6
+085,N01-SL222,A22ba,Head beam body 2 body 1,1030.0,2407.0,3012.0,z,-1,5.0,12.0,tapped,6,,0,0,11.6
+085,N01-SL224,A22ba,Head beam body 2 body 1,1030.0,2477.0,3012.0,z,-1,5.0,12.0,tapped,6,,0,0,11.6
+085,N01-A50-Head_beam,A22bb,Head beam body 2 body 2,1368.0,2418.0,3012.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+085,N01-A22-mast1,A22bc,Head beam body 2 body 3,1323.0,2327.5,3012.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+085,N01-A22-mast1,A22bc,Head beam body 2 body 3,1357.0,2417.0,3012.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0

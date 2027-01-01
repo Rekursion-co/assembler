@@ -64,7 +64,7 @@ L-Lot-gate,scan,fixed,2,8.0,"Light, Reader",free,U loop,y,166.0,30.0,237,971.0 2
 L-Recovery-bench,Y,X,3,13.0,"Braked rack drive motor, Flux sensor, Latching magnet",free,U loop,y,485.0,45.0,686,1000.5 2134.2 841.5,17x568x107,1000.5 2408.5 796.5,1000.5 2408.5 886.5,32.0,61.0
 L-Recovery-bench,X,fixed,4,16.0,"Braked rack drive motor, Flux sensor, Latching magnet, Y guided belt motor",free,U loop,x,190.0,45.0,296,895.0 2531.5 831.0,275x20x110,957.5 2531.5 786.0,862.5 2531.5 876.0,0.0,37.0
 L-Recovery-bench,Z,Y,2,8.0,"Flux sensor, Latching magnet",free,U loop,z,62.0,30.0,185,1054.0 2360.5 728.0,12x72x128,1054.0 2330.5 720.0,1054.0 2390.5 751.0,10.0,20.0
-N01,lift,cart,9,30.0,"N01_F4_a motor, N01_F4_b motor, Part eye, jaw drive-1 motor",free,U loop,z,1816.0,45.0,1109,688.0 2266.5 1640.0,124x34x1908,733.0 2266.5 768.0,643.0 2266.5 1676.0,0.0,39.0
+N01,lift,cart,9,30.0,"N01_F4_a motor, N01_F4_b motor, Part eye, jaw drive-1 motor",free,U loop,z,1816.0,45.0,1109,611.0 2413.5 1556.0,34x124x1908,611.0 2458.5 684.0,611.0 2368.5 1592.0,2.0,2.0
 N01,cart,fixed,10,30.0,"N01_F4_a motor, N01_F4_b motor, Part eye, Second lift brake",free,U loop,x,480.0,45.0,441,1432.3 2793.2 538.6,572x34x124,1396.3 2793.2 583.6,1396.3 2793.2 493.6,18.3,16.6
 N01,fork,lift,4,21.0,"N01_F4_a motor, N01_F4_b motor, transfer belt-1 motor, transfer belt1 motor",free,U loop,y,305.0,45.0,506,984.0 2131.6 804.5,25x392x115,984.0 2012.8 759.5,984.0 2317.8 849.5,6.9,45.5
 N03,Y,fixed,3,13.0,"brakedZ motor, loadCell, stackProbe",free,U loop,y,280.0,45.0,341,780.8 2312.2 798.5,17x364x107,780.8 2484.0 843.5,780.8 2344.0 753.5,7.8,66.6
@@ -107,7 +107,7 @@ N16,head,fixed,1,8.0,Pressure servo motor,free,U loop,y,145.0,30.0,227,891.0 232
 N16,lift,turn,2,12.0,"Backup jack motor, Y linear motor R motor",free,U loop,z,27.0,45.0,215,868.9 2119.1 564.0,16x106x110,868.9 2164.1 519.0,868.9 2074.1 532.5,8.1,26.5
 N16,turn,x,4,19.0,"Backup jack motor, Lift stage L motor, Lift stage R motor, Y linear motor R motor",free,U loop,x,13.0,45.0,208,773.2 2412.7 562.5,100x23x113,806.5 2412.7 607.5,806.5 2412.7 517.5,12.0,86.5
 N17,arm,stage,1,8.0,Guided lift motor,free,U loop,x,612.5,30.0,767,1065.0 2148.0 756.6,679x12x72,781.7 2148.0 726.6,1394.2 2148.0 786.6,50.5,86.3
-N17,stage,fixed,1,8.0,Guided lift motor,free,U loop,x,612.5,30.0,460,1038.2 2332.0 796.0,678x12x72,709.0 2332.0 766.0,1015.2 2332.0 826.0,43.0,3.0
+N17,stage,fixed,1,8.0,Guided lift motor,free,U loop,x,612.5,30.0,460,966.2 2332.0 796.0,678x12x72,637.0 2332.0 766.0,943.2 2332.0 826.0,43.0,3.0
 N18,cart,fixed,8,26.0,"Cross wedge-1 motor, Cross wedge1 motor, End sensor-1, End sensor1",free,U loop,x,970.0,45.0,686,1282.8 3189.5 721.5,1060x120x30,1732.8 3234.5 721.5,1247.8 3144.5 721.5,2.8,120.5
 N18,down,cart,4,21.0,"N18_F7_a motor, N18_F7_b motor, Receiver belt-1 motor, Receiver belt1 motor",free,U loop,z,24.0,45.0,213,1282.0 3328.0 563.8,115x25x112,1237.0 3328.0 542.0,1327.0 3328.0 530.0,8.0,32.0
 N18,up,fixed,4,21.0,"N18_F7_c motor, N18_F7_d motor, Pickup belt-1 motor, Pickup belt1 motor",free,U loop,z,24.0,45.0,213,1313.0 1463.0 532.2,25x115x112,1313.0 1418.0 554.0,1313.0 1508.0 566.0,1.0,16.0

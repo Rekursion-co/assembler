@@ -33,7 +33,7 @@ M4x10,128
 M4x10 countersunk,22
 M4x10 low head,4
 M4x100 countersunk,4
-M4x12,86
+M4x12,58
 M4x12 countersunk,8
 M4x14 countersunk,32
 M4x16,108
@@ -56,6 +56,7 @@ M5x16,28
 M5x16 countersunk,45
 M5x20,28
 M5x20 countersunk,32
+M5x25,16
 M5x30,2
 M5x30 countersunk,9
 M5x35,4
@@ -64,7 +65,7 @@ M5x70 countersunk,6
 M6x16,4
 M6x20 with nut and rubber cap,2
 M6x25,13
-M6x30,40
+M6x30,48
 M6x55,16
 M6x70,8
 O-ring 10x2,1
@@ -122,7 +123,7 @@ dowel pin 4x24,4
 dowel pin 4x40,2
 dowel pin 4x50,2
 dowel pin 5x20,22
-dowel pin 6x30,2
+dowel pin 6x30,6
 drying agent bag 50 g,1
 "extruder BMG type, 1.75 mm, right hand",1
 "flat belt PU 1.2 mm, 22 mm wide, endless 1405 mm, for rollers from 12 mm",1

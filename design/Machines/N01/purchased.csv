@@ -18,7 +18,7 @@ item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
 051,Lift worm gearbox,mechanical,no wiring,78x123x121.5,110.0,NMRV040-15-B14,StepperOnline,,inside the space,Feet up under the gearbox pad
 053,Second lift brake,brake,"spring-applied brake on the safe 24 V group, with release switch",50x102x102,110.0,RS 194-6347,Matrix,,inside the space,Sits on the second end of the gearbox shaft and holds the load alone when power is off
 059,Mast rail-1,mechanical,no wiring,28x34x2100,110.0,HGR15 rail 2100 mm,"any, HIWIN size",,inside the space,
-067,Mast rail1,mechanical,no wiring,28x34x2100,110.0,HGR15 rail 2100 mm,"any, HIWIN size",,inside the space,
-070,Jaw rail-1,mechanical,no wiring,172x27x13,35.0,MGN-R12-R300-HM,HIWIN,,inside the space,Cut to 172 mm
-073,Jaw rail1,mechanical,no wiring,172x27x13,35.0,MGN-R12-R300-HM,HIWIN,,inside the space,Cut to 172 mm
-088,Part eye,switch,"sensor or switch, 24 V PNP, three wires",12x36x20,10.0,EX-14A-PN,Panasonic,,"beside the item, looks from 12 mm","Sees the edge of the deck from 12 mm. Two M2 screws, 0.2 Nm at most. Looks at deck; slotted holes give 8 mm of adjustment"
+065,Mast rail1,mechanical,no wiring,28x34x2100,110.0,HGR15 rail 2100 mm,"any, HIWIN size",,inside the space,
+066,Jaw rail-1,mechanical,no wiring,172x27x13,35.0,MGN-R12-R300-HM,HIWIN,,inside the space,Cut to 172 mm
+069,Jaw rail1,mechanical,no wiring,172x27x13,35.0,MGN-R12-R300-HM,HIWIN,,inside the space,Cut to 172 mm
+084,Part eye,switch,"sensor or switch, 24 V PNP, three wires",12x36x20,10.0,EX-14A-PN,Panasonic,,"beside the item, looks from 12 mm","Sees the edge of the deck from 12 mm. Two M2 screws, 0.2 Nm at most. Looks at deck; slotted holes give 8 mm of adjustment"

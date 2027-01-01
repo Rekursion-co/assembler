@@ -22368,6 +22368,288 @@
   "notes": []
  },
  {
+  "name": "N01_Z6_belt_a",
+  "machine": "N01",
+  "axis": "N01/Z6",
+  "item": "braked servo",
+  "group": "lift",
+  "free": false,
+  "why": "The belt is open and closes to a loop in here. Its two ends meet in the middle of the toothed plate, 12 teeth for each. The teeth carry the pull, the channel in the arm is 0.2 mm shallower than the back of the belt and keeps them in.",
+  "replaces": [],
+  "holes": [
+   "crosshead"
+  ],
+  "boxes": [
+   {
+    "name": "arm",
+    "group": "lift",
+    "turns": false,
+    "buy": false,
+    "mat": "EN AW-6082, plate 20 mm",
+    "n": 1,
+    "box": [
+     [
+      630.0,
+      2452.5,
+      602.0
+     ],
+     [
+      790.0,
+      2470.34,
+      722.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       630.0,
+       2457.34,
+       602.0
+      ],
+      [
+       647.78,
+       2470.34,
+       722.0
+      ]
+     ],
+     [
+      [
+       647.78,
+       2458.89,
+       602.0
+      ],
+      [
+       665.56,
+       2470.34,
+       722.0
+      ]
+     ],
+     [
+      [
+       665.56,
+       2457.34,
+       602.0
+      ],
+      [
+       683.33,
+       2470.34,
+       722.0
+      ]
+     ],
+     [
+      [
+       683.33,
+       2452.5,
+       602.0
+      ],
+      [
+       790.0,
+       2470.34,
+       642.0
+      ]
+     ],
+     [
+      [
+       683.33,
+       2457.34,
+       642.0
+      ],
+      [
+       708.0,
+       2470.34,
+       722.0
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "toothed_plate",
+    "group": "lift",
+    "turns": false,
+    "buy": false,
+    "mat": "EN AW-6082, plate 10 mm",
+    "n": 1,
+    "box": [
+     [
+      630.0,
+      2447.34,
+      602.0
+     ],
+     [
+      690.0,
+      2457.34,
+      722.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       630.0,
+       2447.34,
+       602.0
+      ],
+      [
+       690.0,
+       2457.34,
+       722.0
+      ]
+     ]
+    ]
+   }
+  ],
+  "small": {
+   "M5x25": 8,
+   "M6x30": 4,
+   "dowel pin 6x30": 2
+  },
+  "notes": [
+   "Cut the belt so that both ends have 12 whole teeth in the plate. First the eight screws M5 by hand, then crosswise with 5 Nm."
+  ]
+ },
+ {
+  "name": "N01_Z6_belt_b",
+  "machine": "N01",
+  "axis": "N01/Z6",
+  "item": "braked servo",
+  "group": "lift",
+  "free": false,
+  "why": "The belt is open and closes to a loop in here. Its two ends meet in the middle of the toothed plate, 12 teeth for each. The teeth carry the pull, the channel in the arm is 0.2 mm shallower than the back of the belt and keeps them in.",
+  "replaces": [],
+  "holes": [
+   "crosshead"
+  ],
+  "boxes": [
+   {
+    "name": "arm",
+    "group": "lift",
+    "turns": false,
+    "buy": false,
+    "mat": "EN AW-6082, plate 20 mm",
+    "n": 1,
+    "box": [
+     [
+      1210.0,
+      2452.5,
+      602.0
+     ],
+     [
+      1370.0,
+      2470.34,
+      722.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       1210.0,
+       2452.5,
+       602.0
+      ],
+      [
+       1316.67,
+       2470.34,
+       642.0
+      ]
+     ],
+     [
+      [
+       1292.0,
+       2457.34,
+       642.0
+      ],
+      [
+       1316.67,
+       2470.34,
+       722.0
+      ]
+     ],
+     [
+      [
+       1316.67,
+       2457.34,
+       602.0
+      ],
+      [
+       1334.44,
+       2470.34,
+       722.0
+      ]
+     ],
+     [
+      [
+       1334.44,
+       2458.89,
+       602.0
+      ],
+      [
+       1352.22,
+       2470.34,
+       722.0
+      ]
+     ],
+     [
+      [
+       1352.22,
+       2457.34,
+       602.0
+      ],
+      [
+       1370.0,
+       2470.34,
+       722.0
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "toothed_plate",
+    "group": "lift",
+    "turns": false,
+    "buy": false,
+    "mat": "EN AW-6082, plate 10 mm",
+    "n": 1,
+    "box": [
+     [
+      1310.0,
+      2447.34,
+      602.0
+     ],
+     [
+      1370.0,
+      2457.34,
+      722.0
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       1310.0,
+       2447.34,
+       602.0
+      ],
+      [
+       1370.0,
+       2457.34,
+       722.0
+      ]
+     ]
+    ]
+   }
+  ],
+  "small": {
+   "M5x25": 8,
+   "M6x30": 4,
+   "dowel pin 6x30": 2
+  },
+  "notes": [
+   "Mirror image of the other side."
+  ]
+ },
+ {
   "name": "N17_scale",
   "machine": "N17",
   "axis": "N17/F5",
@@ -27890,7 +28172,7 @@
   "item": "heater",
   "group": "head",
   "free": false,
-  "why": "The drawn head had a solid barrel with a screw on its axis, so no plastic could reach the nozzle, and its heater sat in nylon (F242).",
+  "why": "The drawn head had a solid barrel with a screw on its axis, so no plastic could reach the nozzle, and its heater sat in plastic (F242).",
   "replaces": [
    "heater",
    "nozzle"
@@ -35353,93 +35635,6 @@
    }
   ],
   "small": {},
-  "notes": []
- },
- {
-  "name": "belt_clamp",
-  "machine": "N17",
-  "axis": "",
-  "item": "Roof servo guide",
-  "group": "fixed",
-  "free": true,
-  "why": "Clamps for the open belts of the second stages: N17, N03, N07, H-Polymer (two sets), N01.",
-  "replaces": [],
-  "holes": [],
-  "boxes": [
-   {
-    "name": "toothed_plate",
-    "group": "fixed",
-    "turns": false,
-    "buy": false,
-    "mat": "EN AW-6082",
-    "n": 14,
-    "box": [
-     [
-      0.0,
-      0.0,
-      0.0
-     ],
-     [
-      25.0,
-      22.0,
-      6.0
-     ]
-    ],
-    "round": "",
-    "cells": [
-     [
-      [
-       0.0,
-       0.0,
-       0.0
-      ],
-      [
-       25.0,
-       22.0,
-       6.0
-      ]
-     ]
-    ]
-   },
-   {
-    "name": "flat_plate",
-    "group": "fixed",
-    "turns": false,
-    "buy": false,
-    "mat": "steel 4 mm",
-    "n": 14,
-    "box": [
-     [
-      30.0,
-      0.0,
-      0.0
-     ],
-     [
-      55.0,
-      22.0,
-      4.0
-     ]
-    ],
-    "round": "",
-    "cells": [
-     [
-      [
-       30.0,
-       0.0,
-       0.0
-      ],
-      [
-       55.0,
-       22.0,
-       4.0
-      ]
-     ]
-    ]
-   }
-  ],
-  "small": {
-   "M4x12": 28
-  },
   "notes": []
  },
  {

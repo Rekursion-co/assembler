@@ -35,7 +35,7 @@ H-Finishing,aluminium bar,12.838,22
 H-Form-press,aluminium bar,4.887,8
 H-Mill-drill,aluminium bar,5.464,46
 H-Polymer,S275JR,0.009,1
-H-Polymer,aluminium bar,11.24,39
+H-Polymer,aluminium bar,11.262,39
 H-Polymer,steel,0.877,4
 H-Stock-saw,aluminium bar,21.276,24
 H-Stock-saw,steel,0.021,1
@@ -49,7 +49,7 @@ L-Recovery-bench,steel,0.021,1
 N01,S275JR,20.294,2
 N01,aluminium bar,8.114,39
 N01,steel,1.137,3
-N03,aluminium bar,4.749,14
+N03,aluminium bar,4.76,14
 N04,aluminium bar,4.836,17
 N04,steel,0.561,1
 N05,S275JR,0.009,1
@@ -59,7 +59,7 @@ N06,S275JR,0.019,2
 N06,aluminium bar,12.815,28
 N06,steel,2.559,2
 N07,S275JR,1.596,1
-N07,aluminium bar,3.872,10
+N07,aluminium bar,3.883,10
 N07,steel,0.445,1
 N08,aluminium bar,18.054,12
 N08,steel,0.021,1

@@ -946,7 +946,7 @@ L-Recovery-bench_Z3_Braked_rack_drive_motor_plate_o_zp.nc,90.25x60x8,8.0,10.0,8.
 N01_040_o_zp.nc,800x800x54,54.0,25.0,11.0
 N01_041_o_zp.nc,716.5x40x14,14.0,25.0,8.0
 N01_042_o_zp.nc,668.5x40x14,14.0,25.0,8.0
-N01_089_o_zp.nc,756x174x12,12.0,25.0,8.0
+N01_085_o_zp.nc,756x174x12,12.0,25.0,8.0
 N01_X2_jaw_drive-1_motor_plate_o_xn.nc,76x40x8,8.0,16.0,8.0
 N01_X2_jaw_drive-1_nut_o_xp.nc,31x31x16,16.0,10.0,8.0
 N01_X3_jaw_drive1_coupling_housing_o_yp.nc,42.3x40x42.3,7.5,4.0,34.8
@@ -1117,6 +1117,10 @@ feeds_N01_F4_a_plate_inner_o_xp.nc,93.2x42x6,6.0,16.0,8.0
 feeds_N01_F4_a_plate_outer_o_xp.nc,93.2x42x6,6.0,16.0,8.0
 feeds_N01_F4_b_plate_inner_o_xp.nc,93.2x42x6,6.0,16.0,8.0
 feeds_N01_F4_b_plate_outer_o_xp.nc,93.2x42x6,6.0,16.0,8.0
+feeds_N01_Z6_belt_a_arm_o_yp.nc,160x120x17.84,17.8,25.0,8.0
+feeds_N01_Z6_belt_a_toothed_plate_o_yn.nc,120x60x10,2.1,16.0,8.9
+feeds_N01_Z6_belt_b_arm_o_yp.nc,160x120x17.84,17.8,25.0,8.0
+feeds_N01_Z6_belt_b_toothed_plate_o_yn.nc,120x60x10,2.1,16.0,8.9
 feeds_N01_brake_plate_flange_o_xn.nc,123x105x8,2.5,4.0,8.5
 feeds_N01_stub_shaft_bearing_plate_o_zn.nc,92x53.4x14,14.0,16.0,8.0
 feeds_N01_stub_shaft_bearing_plate_o_zp.nc,92x53.4x14,14.0,10.0,8.0
@@ -1251,7 +1255,6 @@ feeds_N20_Y2_b_motor_plate_o_xp.nc,56x54x8,8.0,10.0,8.0
 feeds_N20_Y2_b_plate_o_zn.nc,78x42x6,6.0,10.0,8.0
 feeds_N20_Y2_b_plate_o_zp.nc,78x42x6,6.0,10.0,8.0
 feeds_N20_Y2_b_wall_o_xn.nc,365x82x12,12.0,16.0,8.0
-feeds_belt_clamp_toothed_plate_o_zn.nc,25x22x6,0.9,6.0,8.1
 feeds_reducing_bush_bush_o_zp.nc,5x4.968x12,12.0,10.0,8.0
 own_H-Polymer_Z6_-1_arm_o_yp.nc,23.6x11.8x8,8.0,10.0,8.0
 own_H-Polymer_Z6_-1_housing_o_xn.nc,90x45x30,30.0,16.0,8.0
