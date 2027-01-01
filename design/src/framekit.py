@@ -452,7 +452,7 @@ def draw(F):
             'The floor is the guard against a fall of 0.9 m. Do not walk in the aisle before all clips are tight.',
             'Trial load before the first use: two people on the middle of the longest panel. It must not rock or rattle.',
         ]
-        f.text(0.62, 0.5, '\n'.join('\n'.join(textwrap.wrap(q, 74)) for q in t), size=8, va='top', linespacing=1.45)
+        f.text(0.62, 0.5, '\n'.join('\n'.join(textwrap.wrap(q, 68)) for q in t), size=8, va='top', linespacing=1.45)
         pdf.savefig(f)
         plt.close(f)
 
