@@ -815,7 +815,12 @@ The nozzle has 250 °C, the bed up to 100 °C. ASA only with the chamber shut an
 
 def build(S, P):
     kg, heavy = weights(S)
-    heavy = [r for r in heavy if r['where'] in P.work or r['where'] in CELLS or r['where'].lower() == 'frame']
+    away = P.frame_out()  # the crane never lifts what the frame of the first line does not have
+    heavy = [
+        r
+        for r in heavy
+        if r['where'] in P.work or r['where'] in CELLS or r['where'].lower() == 'frame' and r['part'] not in away
+    ]
     R = hazards(S, P, kg, heavy)
     V = validation()
     T, cells, M = sheets(S, P, V)
@@ -1024,6 +1029,8 @@ def errors(S, P, F):
         for r in back.get(k, []):
             if {r.get('where'), r.get('sheet'), r.get('place')} & word:
                 bad.append(f'{k} has a line for a place that waits')
+            if r.get('where') == 'Frame' and r.get('part') in P.frame_out():
+                bad.append(f'{k} names a part that the frame of the first line does not have')
     O = S.rd('FirstLine/order.csv')
     placed = C.Counter(r['no'] for k, R in back.items() if k.startswith('Quotes/') and 'overview' not in k and 'questions' not in k and 'drawn' not in k for r in R)  # fmt: skip
     for r in O:
@@ -1128,6 +1135,10 @@ def plant(P):
         'a machine that waits stands in a text': (
             source(H_, lambda R: put(R, 0, measure=f'as at {waits}')),
             f'names {waits}',
+        ),
+        'the tunnel stands in the heavy parts': (
+            file('heavy.csv', lambda R: put(R, 0, where='Frame', part='Tunnel bearer')),
+            'does not have',
         ),
         'Winding stands in the heavy parts': (
             file('heavy.csv', lambda R: put(R, 0, where='Winding')),

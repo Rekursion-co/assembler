@@ -343,3 +343,24 @@ no,name,size,grade,kg,x,y,z,carries,first_line
 814,Lock plate under a nest,242x502x10,EN AW-6082-T6,3.28,2552,358,1853,N02,stays
 815,Lock plate under a nest,242x502x10,EN AW-6082-T6,3.28,2552,358,1963,"N02, N02-D",stays
 816,Lock plate under a nest,242x502x10,EN AW-6082-T6,3.28,2552,358,2073,"N02, N02-D",stays
+170,Tunnel bearer,26x1630x100,S275JR,33.268,40,36,1850,"N18, Axis",can be left out
+173,Tunnel bearer,26x1630x100,S275JR,33.268,800,36,1850,"N18, Axis",can be left out
+176,Tunnel bearer,26x1630x100,S275JR,33.268,1560,36,1850,"N18, Axis",can be left out
+179,Tunnel bearer,26x1630x100,S275JR,33.268,2210,36,1850,"N18, Axis",can be left out
+180,Tunnel divider,440x1630x20,EN AW-6082-T6,38.729,40,36,1950,"N18, Axis",can be left out
+181,Tunnel divider,440x1630x20,EN AW-6082-T6,38.729,480,36,1950,"N18, Axis",can be left out
+182,Tunnel divider,440x1630x20,EN AW-6082-T6,38.729,920,36,1950,"N18, Axis",can be left out
+183,Tunnel divider,440x1630x20,EN AW-6082-T6,38.729,1360,36,1950,"N18, Axis",can be left out
+184,Tunnel divider,440x1630x20,EN AW-6082-T6,38.729,1800,36,1950,"N18, Axis",can be left out
+385,Tunnel riser,60x4x466,S275JR,0.878,40,36,1384,"N18, Axis",can be left out
+386,Tunnel riser,120x6x466,S275JR,2.634,40,864,1384,"N18, Axis",can be left out
+387,Tunnel riser,60x4x466,S275JR,0.878,800,36,1384,"N18, Axis",can be left out
+388,Tunnel riser,120x6x466,S275JR,2.634,800,864,1384,"N18, Axis",can be left out
+389,Tunnel riser,60x4x466,S275JR,0.878,1560,36,1384,"N18, Axis",can be left out
+390,Tunnel riser,120x6x466,S275JR,2.634,1560,864,1384,"N18, Axis",can be left out
+391,Tunnel riser,60x4x466,S275JR,0.878,2210,36,1384,"N18, Axis",can be left out
+392,Tunnel riser,76x6x466,S275JR,1.668,2160,864,1384,"N18, Axis",can be left out
+169,Bearer cheek,36x1630x100,S275JR,46.064,66,36,1850,"N18, Axis",can be left out
+172,Bearer cheek,36x1630x100,S275JR,46.064,826,36,1850,"N18, Axis",can be left out
+175,Bearer cheek,36x1630x100,S275JR,46.064,1586,36,1850,"N18, Axis",can be left out
+178,Bearer cheek,36x1630x100,S275JR,46.064,2236,36,1850,"N18, Axis",can be left out

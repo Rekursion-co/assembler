@@ -1,0 +1,67 @@
+line,joints,part,no,stress_MPa,limit_MPa,safety,what
+whole line,soft,the whole frame,,,,0.5,times the weight until it tips over sideways
+whole line,soft,Tunnel riser,385,311.6,250,0.8,1.5 times the weight and 10% of it from the side
+whole line,soft,Shelf tie,529,163.8,250,1.5,1.5 times the weight and 10% of it from the side
+whole line,soft,Edge standard,028,74.0,350,4.7,1.5 times the weight and 10% of it from the side
+whole line,soft,Nose web,666,63.3,250,4.0,1.5 times the weight and 10% of it from the side
+whole line,soft,Deck beam,152,49.8,350,7.0,1.5 times the weight and 10% of it from the side
+whole line,soft,Tunnel bearer,173,18.3,250,13.7,1.5 times the weight and 10% of it from the side
+whole line,soft,Sill,412,17.3,350,20.3,1.5 times the weight and 10% of it from the side
+whole line,soft,Bearer cheek,175,14.6,250,17.1,1.5 times the weight and 10% of it from the side
+whole line,soft,Rear anchor,171,11.0,250,22.8,1.5 times the weight and 10% of it from the side
+whole line,soft,Deck foot,395,10.3,350,34.1,1.5 times the weight and 10% of it from the side
+whole line,soft,Roof tie,159,8.6,350,40.7,1.5 times the weight and 10% of it from the side
+whole line,soft,Tunnel divider,181,5.6,240,42.5,1.5 times the weight and 10% of it from the side
+whole line,middle,the whole frame,,,,0.4,times the weight until it tips over sideways
+whole line,middle,Tunnel riser,385,207.7,250,1.2,1.5 times the weight and 10% of it from the side
+whole line,middle,Shelf tie,529,98.6,250,2.5,1.5 times the weight and 10% of it from the side
+whole line,middle,Edge standard,028,73.4,350,4.8,1.5 times the weight and 10% of it from the side
+whole line,middle,Deck beam,152,46.8,350,7.5,1.5 times the weight and 10% of it from the side
+whole line,middle,Nose web,666,45.1,250,5.5,1.5 times the weight and 10% of it from the side
+whole line,middle,Sill,412,16.2,350,21.5,1.5 times the weight and 10% of it from the side
+whole line,middle,Tunnel bearer,173,16.1,250,15.5,1.5 times the weight and 10% of it from the side
+whole line,middle,Bearer cheek,175,14.4,250,17.4,1.5 times the weight and 10% of it from the side
+whole line,middle,Deck foot,395,11.7,350,29.9,1.5 times the weight and 10% of it from the side
+whole line,middle,Rear anchor,171,10.5,250,23.8,1.5 times the weight and 10% of it from the side
+whole line,middle,Roof tie,162,9.6,350,36.5,1.5 times the weight and 10% of it from the side
+whole line,middle,Tunnel divider,181,5.6,240,42.5,1.5 times the weight and 10% of it from the side
+whole line,stiff,the whole frame,,,,0.5,times the weight until it tips over sideways
+whole line,stiff,Tunnel riser,385,129.2,250,1.9,1.5 times the weight and 10% of it from the side
+whole line,stiff,Edge standard,028,76.3,350,4.6,1.5 times the weight and 10% of it from the side
+whole line,stiff,Shelf tie,529,65.0,250,3.8,1.5 times the weight and 10% of it from the side
+whole line,stiff,Nose web,666,42.9,250,5.8,1.5 times the weight and 10% of it from the side
+whole line,stiff,Deck beam,152,42.3,350,8.3,1.5 times the weight and 10% of it from the side
+whole line,stiff,Sill,412,14.7,350,23.8,1.5 times the weight and 10% of it from the side
+whole line,stiff,Bearer cheek,175,14.2,250,17.6,1.5 times the weight and 10% of it from the side
+whole line,stiff,Tunnel bearer,170,13.9,250,17.9,1.5 times the weight and 10% of it from the side
+whole line,stiff,Deck foot,395,13.9,350,25.2,1.5 times the weight and 10% of it from the side
+whole line,stiff,Rear anchor,171,10.9,250,23.0,1.5 times the weight and 10% of it from the side
+whole line,stiff,Roof tie,162,10.3,350,33.9,1.5 times the weight and 10% of it from the side
+whole line,stiff,Tunnel divider,181,5.6,240,42.5,1.5 times the weight and 10% of it from the side
+first line,soft,the whole frame,,,,20.1,times the weight until it tips over sideways
+first line,soft,Shelf tie,529,129.3,250,1.9,1.5 times the weight and 10% of it from the side
+first line,soft,Edge standard,038,60.8,350,5.8,1.5 times the weight and 10% of it from the side
+first line,soft,Nose web,684,32.1,250,7.8,1.5 times the weight and 10% of it from the side
+first line,soft,Deck beam,154,27.9,350,12.5,1.5 times the weight and 10% of it from the side
+first line,soft,Sill,422,13.8,350,25.4,1.5 times the weight and 10% of it from the side
+first line,soft,Roof tie,159,7.6,350,46.1,1.5 times the weight and 10% of it from the side
+first line,soft,Deck foot,400,7.1,350,49.6,1.5 times the weight and 10% of it from the side
+first line,soft,Rear anchor,177,4.9,250,51.3,1.5 times the weight and 10% of it from the side
+first line,middle,the whole frame,,,,50.2,times the weight until it tips over sideways
+first line,middle,Shelf tie,529,77.0,250,3.2,1.5 times the weight and 10% of it from the side
+first line,middle,Edge standard,038,47.9,350,7.3,1.5 times the weight and 10% of it from the side
+first line,middle,Nose web,705,26.9,250,9.3,1.5 times the weight and 10% of it from the side
+first line,middle,Deck beam,154,26.8,350,13.1,1.5 times the weight and 10% of it from the side
+first line,middle,Sill,422,12.5,350,28.1,1.5 times the weight and 10% of it from the side
+first line,middle,Roof tie,159,9.3,350,37.5,1.5 times the weight and 10% of it from the side
+first line,middle,Deck foot,400,8.0,350,43.6,1.5 times the weight and 10% of it from the side
+first line,middle,Rear anchor,177,5.9,250,42.7,1.5 times the weight and 10% of it from the side
+first line,stiff,the whole frame,,,,88.8,times the weight until it tips over sideways
+first line,stiff,Edge standard,038,49.9,350,7.0,1.5 times the weight and 10% of it from the side
+first line,stiff,Shelf tie,529,49.9,250,5.0,1.5 times the weight and 10% of it from the side
+first line,stiff,Nose web,705,27.0,250,9.2,1.5 times the weight and 10% of it from the side
+first line,stiff,Deck beam,154,25.0,350,14.0,1.5 times the weight and 10% of it from the side
+first line,stiff,Sill,422,10.8,350,32.3,1.5 times the weight and 10% of it from the side
+first line,stiff,Roof tie,159,10.3,350,34.0,1.5 times the weight and 10% of it from the side
+first line,stiff,Deck foot,400,9.5,350,36.9,1.5 times the weight and 10% of it from the side
+first line,stiff,Rear anchor,168,7.0,250,35.9,1.5 times the weight and 10% of it from the side

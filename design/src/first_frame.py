@@ -10,6 +10,7 @@ import json
 import math
 import re
 
+import first_order
 import framemodes
 import guard
 import neighbours
@@ -138,7 +139,9 @@ def places(P):
 
 
 def loose(P):
-    """Parts of the frame that stiffen nothing (framemodes.py leaves them out) and carry only places that wait, or nobody."""
+    """Parts of the frame that carry only places that wait, or nobody. Most of them stiffen nothing (framemodes.py leaves them out).
+    The others stand in inputs/frame_users.csv, and framemodes.py calculates the frame of the first line without them.
+    """
     parts = {r['ids']: r for r in table('Frame/parts.csv')}
     box = {n: (p, B[:, 0].min(0), B[:, 1].max(0)) for n, (p, B) in machines().items()}
     cell = [(c, np.min([q[1] for q in cell_boxes(c)], 0), np.max([q[2] for q in cell_boxes(c)], 0)) for c in CELLS]
@@ -163,14 +166,22 @@ def loose(P):
         # a nest with its lock plate also carries the station that hangs above and below it
         ok = not w or all(p in P.wait for p in w)
         out.append(dict(no=r['no'], name=n, size=r['size'], grade=r['grade'], kg=f(r['kg']), x=round(a[0]), y=round(a[1]), z=round(a[2]), carries=', '.join(sorted(w)) or 'nobody', first_line='can be left out' if ok else 'stays'))  # fmt: skip
+    for u in table('inputs/frame_users.csv'):
+        for n, i, a, b in frame():
+            if n == u['part']:
+                r = parts[i]
+                out.append(dict(no=r['no'], name=n, size=r['size'], grade=r['grade'], kg=f(r['kg']), x=round(a[0]), y=round(a[1]), z=round(a[2]), carries=', '.join(u['stands_for'].split()), first_line='can be left out' if P.nobody(u['stands_for']) else 'stays'))  # fmt: skip
     return out
 
 
-def stock_price():
-    """US$ for a kg of each kind of frame part, from the lists that the price uses."""
-    cuts = {r['stock']: f(r['total_USD']) / f(r['kg']) for r in table('Frame/light_stock.csv')}
-    bar = next(f(r['each_USD']) for r in table('data/cost_lines.csv') if r['name'] == 'aluminium bar')
-    return {'Nest plate': cuts['sheet 5'], 'Bed sill': cuts['RHS 75x50x3']}, bar
+def price(r):
+    """US$ for the metal of a row of loose(), from the lists that the price uses."""
+    cuts = {q['stock']: f(q['total_USD']) / f(q['kg']) for q in table('Frame/light_stock.csv')}
+    stock = {'Nest plate': 'sheet 5', 'Bed sill': 'RHS 75x50x3'}.get(r['name'])
+    if stock:
+        return r['kg'] * cuts[stock]
+    line, share = first_order.metal(r['grade'], first_order.nums(r['size']))
+    return r['kg'] * share * next(f(q['each_USD']) for q in table('data/cost_lines.csv') if q['name'] == line)
 
 
 def frame_parts(P):
@@ -186,12 +197,13 @@ def frame_parts(P):
         n[k] += 1
         kg[k] += f(r['kg'])
     out = [dict(name=k, pieces=v, kg=round(kg[k], 1), stays=v, can_be_left_out=0, USD=0, why='stiffens or closes the frame: data/frame_modes.csv counts it. Without it that calculation does not hold') for k, v in n.items() if k != 'Floor slab']  # fmt: skip
-    light, bar = stock_price()
+    alone = 'The frame holds without it: data/frame_strength.csv and data/frame_modes_first.csv'
+    why = {r['part']: f"stands there only for {' and '.join(r['stands_for'].replace('Axis', 'the axis cell').split(' ', 1))}. {alone}" for r in table('inputs/frame_users.csv')}  # fmt: skip
     for k in dict.fromkeys(r['name'] for r in L):
         Q = [r for r in L if r['name'] == k]
         away = [r for r in Q if r['first_line'] == 'can be left out']
         who = sorted({r['carries'] for r in away})
-        out.append(dict(name=k, pieces=len(Q), kg=round(sum(r['kg'] for r in Q), 1), stays=len(Q) - len(away), can_be_left_out=len(away), USD=round(sum(r['kg'] for r in away) * light.get(k, bar * 1.25)), why=(f"those carry {' or '.join(who)}" if away else 'carries machines that work')))  # fmt: skip
+        out.append(dict(name=k, pieces=len(Q), kg=round(sum(r['kg'] for r in Q), 1), stays=len(Q) - len(away), can_be_left_out=len(away), USD=round(sum(map(price, away))), why=why[k] if k in why and away else f"those carry {' or '.join(who)}" if away else 'carries machines that work'))  # fmt: skip
     return out
 
 

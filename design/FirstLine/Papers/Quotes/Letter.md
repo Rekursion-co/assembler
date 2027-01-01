@@ -8,7 +8,7 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not sent to anybody.
 | Belts_bearings_guides | 267 | 5 |
 | Cables_and_wiring | 270 | 17 |
 | Contract_work | 21 | 9 |
-| Control_and_power | 226 | 1 |
+| Control_and_power | 225 | 1 |
 | Cutters_and_wheels | 40 | 34 |
 | First_fill | 20 | 0 |
 | Laser_and_optics | 4 | 2 |
@@ -56,7 +56,7 @@ Every line of [order.csv](../../../FirstLine/order.csv) stands in exactly one of
 >
 > Please answer by <date>. <Name, company, telephone>
 
-List for this letter: [drawn_parts.csv](drawn_parts.csv), 3217 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
+List for this letter: [drawn_parts.csv](drawn_parts.csv), 3195 rows. The plan makes these parts in the own workshop. The list is for a partner who wants to give some of them away.
 
 **Milling programs are not part of any request (F04).** A shop that asks for them gets the drawings.
 

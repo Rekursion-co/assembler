@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use crate::judge::{Finding, Worst, least, most, none};
+use crate::judge::{Finding, Worst, least, most, none, round};
 use crate::table::{Design, Row, array, axis, floats, re, text};
 
 const FRICTION: f64 = 0.15; // dry aluminium or painted steel, lower bound
@@ -128,45 +128,57 @@ fn weld_distortion(d: &Design) -> Finding {
     .note(format!("{} parts, {n} faces beside the datum", welded.len()))
 }
 
-/// The frame sways at a few hertz. A machine carries tool and workpiece on one base plate, so the sway only matters through the sag of the machine itself:
-/// movement between tool and workpiece = sag under gravity x shaking of the base / g. The tool side and the work side may both sag.
-fn frame_modes(d: &Design) -> Finding {
-    let modes: Vec<f64> =
-        d.rows("data/frame_modes.csv").iter().filter(|r| &r["no"] == "1").map(|r| r.f("Hz")).collect();
-    let axes = d.rows("data/axes.csv");
-    let mut heavy: HashMap<&str, f64> = HashMap::new();
-    for r in axes.iter().filter(|r| re(r"/[XY]").is_match(&r["axis"])) {
-        let v = heavy.entry(&r["machine"]).or_default();
+/// Heaviest mass that one level axis of each machine and each cell moves, in kg at the 0.5 m/s² of the machines.
+/// A cell starts harder than the machines, so its slides count as more mass.
+fn pushing(d: &Design) -> HashMap<String, f64> {
+    let mut heavy: HashMap<String, f64> = HashMap::new();
+    for r in d.rows("data/axes.csv").iter().filter(|r| re(r"/[XY]").is_match(&r["axis"])) {
+        let v = heavy.entry(r["machine"].into()).or_default();
         *v = v.max(r.f("moved_kg"));
     }
+    for cell in ["Motors", "Lathe", "Gauge", "Axis"] {
+        let level =
+            |r: &&Row| &r["kind"] == "slide" && r["way"].split(' ').nth(2).is_some_and(|z| z.parse() == Ok(0.0));
+        for r in d.rows(&format!("{cell}/data/axes.csv")).iter().filter(level) {
+            let v = heavy.entry(cell.into()).or_default();
+            *v = v.max(r.f("moved_kg") * r.f("accel") / 1000.0 / 0.5);
+        }
+    }
+    heavy
+}
+
+/// The frame sways at a few hertz. A machine carries tool and workpiece on one base plate, so the sway only matters through the sag of the machine itself:
+/// movement between tool and workpiece = sag under gravity x shaking of the base / g. The tool side and the work side may both sag.
+fn sways(d: &Design, name: &'static str, question: &str, file: &str, waits: &HashSet<String>) -> Finding {
+    let modes: Vec<f64> =
+        d.rows(&format!("data/frame_modes{file}.csv")).iter().filter(|r| &r["no"] == "1").map(|r| r.f("Hz")).collect();
+    let axes = d.rows("data/axes.csv");
+    let heavy = pushing(d);
     let sag = 2.0 * d.rows("Stages/adapters.csv").iter().map(|r| r.f("bend_mm")).fold(0.0, f64::max);
-    let (mut seen, mut worst) = (HashSet::new(), Worst::most());
-    let sway = d.rows("data/frame_sway.csv");
+    let (mut seen, mut worst, mut still) = (HashSet::new(), Worst::most(), None);
+    let sway = d.rows(&format!("data/frame_sway{file}.csv"));
     for r in sway.iter() {
         let short = |n: &str| n.split('-').next().unwrap().to_string();
         let m = &r["machine"];
         seen.insert(if m.starts_with("N02") { "N02".into() } else { m.to_string() });
         let by = &r["shaken_by"];
-        let kg = heavy.get(by).or_else(|| heavy.get(short(by).as_str())).copied().unwrap_or(0.0);
-        let shake = r.f("per_N") * 0.5 * kg; // mm/s² at the 0.5 m/s² of every axis
+        let kg = heavy.get(by).or_else(|| heavy.get(&short(by))).copied();
+        if kg.is_none() {
+            still = Some(format!("nobody knows what {by} moves"));
+        }
+        let shake = r.f("per_N") * 0.5 * kg.unwrap_or(0.0); // mm/s² at the 0.5 m/s² of every axis
         worst.see(sag * shake / 9810.0, format!("{m}, shaken by {by}, joints {}", &r["joints"]));
     }
     let machines = d.rows("data/machines.csv");
     let kg = |m: &str| machines.iter().find(|r| &r["module"] == m).map_or(0.0, |r| r.f("kg"));
-    let lost = axes
-        .iter()
-        .map(|r| &r["machine"])
-        .find(|m| !seen.contains(*m) && *m != "N01" && !m.starts_with("N02") && kg(m) != 0.0);
+    let lost = (axes.iter().map(|r| &r["machine"]))
+        .find(|m| !seen.contains(*m) && !waits.contains(*m) && *m != "N01" && !m.starts_with("N02") && kg(m) != 0.0)
+        .map(|m| format!("not in data/frame_sway{file}.csv: {m}"))
+        .or(still);
     let sure = lost.is_none() && modes.len() >= 3;
-    most(
-        "structure.frame_modes",
-        "Movement between tool and workpiece while the shared frame sways",
-        worst.value().filter(|_| sure),
-        "mm",
-        0.01,
-    )
-    .worst(lost.map_or(worst.at, |m| format!("not in data/frame_sway.csv: {m}")))
-    .basis("beam model src/framemodes.py with soft, middle and stiff joints, damping 2 %; pushes from data/axes.csv, sag from Stages/adapters.csv")
+    most(name, question, worst.value().filter(|_| sure), "mm", 0.01)
+    .worst(lost.unwrap_or(worst.at))
+    .basis("beam model src/framemodes.py with soft, middle and stiff joints, damping 2 %; pushes from data/axes.csv and the axes of the cells, sag from Stages/adapters.csv")
     .note(format!(
         "The frame itself sways at {:.1} to {:.1} Hz, far below 15 Hz. The machines are decoupled: a fifth of the 0.05 mm tasks is allowed. The lift stands on the floor. Joint stiffness is assumed until the bump test on the real frame",
         modes.iter().copied().fold(f64::INFINITY, f64::min),
@@ -174,6 +186,45 @@ fn frame_modes(d: &Design) -> Finding {
     ))
 }
 
+fn frame_modes(d: &Design) -> Vec<Finding> {
+    let question = "Movement between tool and workpiece while the shared frame sways";
+    let places = d.rows("../planning/first_line.csv");
+    let waits = places.iter().filter(|r| &r["state"] == "waits").map(|r| r["place"].to_string()).collect();
+    vec![
+        sways(d, "structure.frame_modes", question, "", &HashSet::new()),
+        sways(d, "structure.frame_first", &format!("{question}, first line"), "_first", &waits),
+    ]
+}
+
+/// The frame of the first line under its weight and a push from the side. It has no parts that stand there only for machines that wait.
+fn frame_strength(d: &Design) -> Vec<Finding> {
+    let (mut bar, mut whole, mut joints) = (Worst::least(), Worst::least(), HashSet::new());
+    for r in d.rows("data/frame_strength.csv").iter().filter(|r| &r["line"] == "first line") {
+        joints.insert(r["joints"].to_string());
+        if r["no"].is_empty() {
+            whole.see(r.f("safety"), format!("joints {}", &r["joints"]));
+        } else {
+            bar.see(
+                r.f("limit_MPa") / r.f("stress_MPa"),
+                format!("{} {}, joints {}", &r["part"], &r["no"], &r["joints"]),
+            );
+        }
+    }
+    let sure = joints.len() >= 3;
+    vec![
+        least("structure.first_strength", "Lowest safety of a bar in the frame of the first line", bar.value().filter(|_| sure).map(|v| round(v, 2)), "x", 1.5)
+            .worst(bar.at)
+            .basis("beam model src/framemodes.py: 1.5 times the weight, and a tenth of it from the side")
+            .note("No proof against an earthquake. An engineer signs the frame"),
+        least("structure.first_tips", "Times its weight until the frame of the first line tips over sideways", whole.value().filter(|_| sure), "x", 10.0)
+            .worst(whole.at)
+            .basis("the same model with the pressed bars pushing themselves out of line. Above 10 EN 1993-1-1 asks for no finer calculation"),
+    ]
+}
+
 pub fn run(d: &Design) -> Vec<Finding> {
-    vec![friction_joints(d), screw_safety(d), brackets(d), shelves(d), frame_modes(d), weld_distortion(d)]
+    let mut out = vec![friction_joints(d), screw_safety(d), brackets(d), shelves(d), weld_distortion(d)];
+    out.extend(frame_modes(d));
+    out.extend(frame_strength(d));
+    out
 }

@@ -39,11 +39,6 @@ def rd(path):
         return list(csv.DictReader(f))
 
 
-def number(x):
-    """Number in parts.csv of a part of data/frame_source.json."""
-    return f'{int(x) + 1:03d}' if x.isdigit() else x
-
-
 def facts():
     import numpy as np
     import hoods
@@ -55,9 +50,12 @@ def facts():
     box = {k: np.array([[r[1], r[2], r[3]], [r[1] + r[4], r[2] + r[5], r[3] + r[6]]], float) for k, r in src.items()}
     loose = {r['no'] for r in rd('FirstLine/Frame/loose.csv') if r['first_line'] != 'stays'}
     return dict(
-        joints=[j for j in rd('Frame/joints.csv') if not loose & {number(j['part_a']), number(j['part_b'])}],
+        joints=[j for j in rd('Frame/joints.csv') if not loose & {j['a'], j['b']}],
         holes=[h for h in rd('Frame/light_holes.csv') if h['no'] not in loose],
         box=box,
+        no={
+            i: r['no'] for r in rd('Frame/parts.csv') for i in r['ids'].split()
+        },  # part of data/frame_source.json -> its number
         name={k: r[0] for k, r in src.items()},
         others=(names, np.array([F['boxes'][i] for i in keep])),
         kit=[r for r in rd('inputs/kits_to_buy.csv') if r['kit'] == KIT],
@@ -127,7 +125,7 @@ def blocked(F, q, own):
     """Who stands in the place of a plate. Its screw heads are flush."""
     import numpy as np
 
-    bad = [F['name'][k] + ' ' + number(k) for k, b in F['box'].items() if k not in own and crosses(b, q)]
+    bad = [F['name'][k] + ' ' + F['no'][k] for k, b in F['box'].items() if k not in own and crosses(b, q)]
     N, B = F['others']
     hit = ((B[:, 1] - q[0] > 0.05) & (q[1] - B[:, 0] > 0.05)).all(1)
     return bad + sorted({N[i] for i in np.nonzero(hit)[0]})
@@ -241,7 +239,7 @@ def places(F):
                 x='' if b is None else f'{b[0][0]:g}',
                 y='' if b is None else f'{b[0][1]:g}',
                 z='' if b is None else f'{b[0][2]:g}',
-                parts=' '.join(number(k) for k in p['of']),
+                parts=' '.join(F['no'][k] for k in p['of']),
                 joints=' '.join(p['joints']),
                 screws=', '.join(f'{n} x {s}' for s, n in p['screws'].items()),
                 side=side(F, p),
@@ -266,7 +264,10 @@ def errors(F):
     want = {j['key'] for j in F['joints'] if j['type'] == 'splice plate'}
     if have != want:
         bad.append(f'joints without a plate: {sorted(want - have)[:5]}')
+    drawn = {j['key']: {j['a'], j['b']} for j in F['joints']}
     for p in P:
+        if lost := {n for k in p['joints'] for n in drawn[k]} - {F['no'][k] for k in p['of']}:
+            bad.append(f"{p['joints'][0]}: the plate does not name part {', '.join(sorted(lost))} of its joint")
         if p['kind'] == 'upright' and not (p['holds'] and p['over'] >= 14):
             bad.append(f"{p['joints'][0]}: no upright holds the strap")
         if p['box'] is None:
@@ -378,23 +379,24 @@ def draw(F):
         dim(a, (-40, -8), (40, -8), '80', (0, -6))
         dim(a, (48, 0), (48, 40), '40', (6, 0))
         a.text(-56, 78, 'end bars 40 x 20 up to the broken line', size=6.5)
-        a = ax(f, [0.77, 0.55, 0.2, 0.34], 'C  Tunnel, from below', (-75, 95), (-40, 470))
-        box(a, -70, -30, 70, 490, fc='#f2f2f2')
-        box(a, 0, -30, 70, 490, fc='#f2f2f2')
-        box(a, -40, 0, 80, 440, lw=1.4)
-        [a.add_patch(Circle((x, 20 + 40 * i), 3.3, fc='w', ec='k', lw=0.6)) for x in (-20, 20) for i in range(11)]
-        dim(a, (80, 0), (80, 440), '440', (18, 0))
         K = C.Counter((p['kind'], size(p)) for p in P if p['box'] is not None)
         k = C.Counter(p['kind'] for p in P)
+        if k['tunnel']:
+            a = ax(f, [0.77, 0.55, 0.2, 0.34], 'C  Tunnel, from below', (-75, 95), (-40, 470))
+            box(a, -70, -30, 70, 490, fc='#f2f2f2')
+            box(a, 0, -30, 70, 490, fc='#f2f2f2')
+            box(a, -40, 0, 80, 440, lw=1.4)
+            [a.add_patch(Circle((x, 20 + 40 * i), 3.3, fc='w', ec='k', lw=0.6)) for x in (-20, 20) for i in range(11)]
+            dim(a, (80, 0), (80, 440), '440', (18, 0))
         t = [
             'Steel 4 mm, grade 250, from flat bar 80 x 4. Edges broken. Countersunk so that the heads lie flush. Hold the plate on both parts with a clamp, drill through all of it, then tap the part behind it. Thread-locking compound, medium.',
-            'Small screws: drill 4.2, tap M5, plate drilled to 5.5, torque 3.8 Nm. Tunnel: drill 5, tap M6, plate 6.6, 6.5 Nm.',
+            'Small screws: drill 4.2, tap M5, plate drilled to 5.5, torque 3.8 Nm.' + ' Tunnel: drill 5, tap M6, plate 6.6, 6.5 Nm.' * bool(k['tunnel']),  # fmt: skip
             f"A: {k['strap']} plates. Two screws M5x8 in each strap, four M5x12 in the edge bar of the panel. They share one plate where a strap stands above and another below. Sizes: "
             + ', '.join(f'{n} of {s}' for (q, s), n in sorted(K.items()) if q == 'strap')
             + '.',
             f"   Where an upright stands behind a strap, the plate is as wide as the free part beside it. {k['upright']} straps have no room for two screws there: they get two M5x12 through the strap into the wall of the upright, which holds the panel.",
             f"B: {k['panels']} plates 80 x 40 x 4, four M5x12 each, at the end of the panels where nothing lies below. {k['sill']} more joints need none: both panels are screwed to the same sill.",
-            f"C: {k['tunnel']} plates 440 x 80 x 4, 22 screws M6x12 each.",
+            f"C: {k['tunnel']} plates 440 x 80 x 4, 22 screws M6x12 each." if k['tunnel'] else 'C: none. The first line has no tunnel over the aisle, FirstLine/Frame/loose.csv.',  # fmt: skip
             f"D: {k['web']} webs at the front lie on the edge of the panel: two M5x16 through the web into the edge bar, no plate.",
             'Where each one sits: Frame/splices.csv, with the numbers of its parts and joints. The plates are free of the frame, of every machine in every recorded move and of the rails for cables (calculated).',
         ]
@@ -544,7 +546,7 @@ def test(F):
         G['others'] = (G['others'][0] + ['planted machine'], np.concatenate([G['others'][1], [p['box']]]))
 
     def below(G):
-        p = next(p for p in plates(G) if p['kind'] == 'tunnel')
+        p = next(p for p in plates(G) if p['kind'] in ('tunnel', 'panels'))
         b = p['box'] + np.array([[0, -2000.0, 0], [0, 2000.0, 0]])
         G['others'] = (G['others'][0] + ['planted machine'], np.concatenate([G['others'][1], [b]]))
 
@@ -565,10 +567,14 @@ def test(F):
         p = next(p for p in plates(G) if p['kind'] == 'upright')
         G['joints'] = [j for j in G['joints'] if {j['part_a'], j['part_b']} != {p['of'][0], p['of'][2]}]
 
+    def count_up(G):
+        G['no'] = {k: f'{int(k) + 1:03d}' if k.isdigit() else k for k in G['no']}
+
     T = [
+        ('the number of a part is its place in the list plus one', count_up, 'does not name part'),
         ('strap not flush with the panel', strap, 'flush with neither'),
         ('a machine in the place of a plate', wall, 'stands in planted'),
-        ('a machine under the tunnel', below, 'stands in planted'),
+        ('a machine under the whole joint of two panels', below, 'stands in planted'),
         ('panel longer than a sheet', long, 'one sheet of grating'),
         ('eight more feet than anchors', more, 'anchor M10'),
         ('one sheet of grating', kit('grating sheet', '1'), 'grating sheet'),

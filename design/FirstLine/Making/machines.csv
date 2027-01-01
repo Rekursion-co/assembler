@@ -1,5 +1,5 @@
 place,what,count,drawings,light_parts,circuit,parts,screws,sequence,steps,assembly_h,pieces_made,programs
-frame,"frame, floor, crane and guard",1,Frame/drawings.pdf,Frame/light_drawings.pdf,,Frame/parts.csv,Frame/screws.csv,Frame/sequence.csv,859,,612,353
+frame,"frame, floor, crane and guard",1,Frame/drawings.pdf,Frame/light_drawings.pdf,,Frame/parts.csv,Frame/screws.csv,Frame/sequence.csv,859,,590,316
 A-Datum-press,Datum press,1,Machines/A-Datum-press/drawings.pdf,,Machines/A-Datum-press/schematic.pdf,Machines/A-Datum-press/parts.csv,Machines/A-Datum-press/screws.csv,Machines/A-Datum-press/sequence.csv,26,3.04,52,24
 A-Lead-comb,Lead comb,1,Machines/A-Lead-comb/drawings.pdf,,Machines/A-Lead-comb/schematic.pdf,Machines/A-Lead-comb/parts.csv,Machines/A-Lead-comb/screws.csv,Machines/A-Lead-comb/sequence.csv,39,3.71,67,26
 A-Service-holder,Service holder,1,Machines/A-Service-holder/drawings.pdf,,Machines/A-Service-holder/schematic.pdf,Machines/A-Service-holder/parts.csv,Machines/A-Service-holder/screws.csv,Machines/A-Service-holder/sequence.csv,42,3.98,60,22

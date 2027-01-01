@@ -1153,6 +1153,34 @@ pub fn list() -> Vec<Fault> {
         "structure.frame_modes",
     );
     plant(
+        "frame of the first line that shakes ten times harder",
+        "data/frame_sway_first.csv",
+        every(times("per_N", 10.0)),
+        "structure.frame_first",
+    );
+    plant(
+        "motor cell that starts ten times harder",
+        "Motors/data/axes.csv",
+        every(times("accel", 10.0)),
+        "structure.frame_modes",
+    );
+    plant(
+        "bars of the frame half as thick",
+        "data/frame_strength.csv",
+        every(|r| {
+            if !r["no"].is_empty() {
+                r.set("stress_MPa", r.f("stress_MPa") * 2.0)
+            }
+        }),
+        "structure.first_strength",
+    );
+    plant(
+        "frame of the first line with posts that stand loose",
+        "data/frame_strength.csv",
+        first(|r| &r["line"] == "first line" && r["no"].is_empty(), times("safety", 0.4)),
+        "structure.first_tips",
+    );
+    plant(
         "rail pair without its steps",
         "Machines/N16/brackets.csv",
         keep(|r| !(&r["do"] == "shim" && r["note"].contains("N16/X1"))),

@@ -66,7 +66,7 @@ def rd(p):
 
 def tables():
     """Everything that this script reads."""
-    names = ('Mill/data/parts_in_reach.csv', 'LongMill/data/parts_in_reach.csv', 'Mill/data/leaves.csv', 'LongMill/data/leaves.csv', 'Mill/data/work.csv', 'LongMill/data/work.csv', 'Outlines/index.csv', 'Programs/index.csv', '../planning/first_line.csv', '../planning/machines.csv')  # fmt: skip
+    names = ('Mill/data/parts_in_reach.csv', 'LongMill/data/parts_in_reach.csv', 'Mill/data/leaves.csv', 'LongMill/data/leaves.csv', 'Mill/data/work.csv', 'LongMill/data/work.csv', 'Outlines/index.csv', 'Programs/index.csv', '../planning/first_line.csv', '../planning/machines.csv', 'FirstLine/Frame/loose.csv')  # fmt: skip
     X = {n: rd(n) for n in names}
     return without_old(X)
 
@@ -151,6 +151,7 @@ def made(X):
     cell = {(r['source'], r['part']) for r in X['Mill/data/parts_in_reach.csv']}
     long = {r['part'] for r in X['LongMill/data/parts_in_reach.csv']}
     waits = {r['place'] for r in X['../planning/first_line.csv'] if r['state'] != 'works'}
+    loose = {f"Frame_{r['no']}" for r in X['FirstLine/Frame/loose.csv'] if r['first_line'] != 'stays'}
     names = sorted({r['place'] for r in X['../planning/first_line.csv']} | {r['id'] for r in X['../planning/machines.csv']}, key=len, reverse=True)  # fmt: skip
     place = lambda k: next(
         (n for n in names if re.search(rf'(^|[_ ]){re.escape(n)}([_ ]|$)', k)), 'Frame or shared'
@@ -164,7 +165,7 @@ def made(X):
     time, out, shop, seen = minutes(X), [], [], set()
     for r in X['Mill/data/leaves.csv'] + newer(X):
         k, blank = (r['source'], r['part']), [float(v) for v in r['blank'].split(' x ')]
-        first, times = 'no' if place(k[1]) in waits else 'yes', 1
+        first, times = 'no' if place(k[1]) in waits or k[1] in loose else 'yes', 1
         seen.add(k)
         if k in cell:
             bad.append(f'{k[1]}: the cell makes it, and it leaves the cell too')
@@ -306,6 +307,7 @@ def test():
         'a round blank counts the time for its seat': all(
             float(r['moves_h']) for r in who if 'round' in r['why'] and float(r['mill_h'])
         ),
+        'a bar of the tunnel is not for the first line': all(r['first_line'] == 'no' for r in who if r['part'] == 'Frame_170'),
         'no part leaves without a machine': all(r['who'] and r['held'] for r in who),
         'a part with another blank than in the plan goes to a used mill': newer_shape(
             {k: [dict(r) for r in v] for k, v in X.items()}
@@ -313,7 +315,7 @@ def test():
     }.items():
         right += ok
         print('right' if ok else 'WRONG', name)
-    total = len(plants) + len(long) + 7
+    total = len(plants) + len(long) + 8
     print(f'{right} of {total} right')
     return [] if right == total else ['not all']
 

@@ -213,32 +213,32 @@ Programs,Frame_011,yes,1,502 x 242 x 3,too big,second used mill,long mill,with c
 Programs,Frame_012,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
 Programs,Frame_013,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
 Programs,Frame_014,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
-Programs,Frame_015,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
-Programs,Frame_016,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
-Programs,Frame_017,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
-Programs,Frame_018,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_015,no,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_016,no,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_017,no,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
+Programs,Frame_018,no,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
 Programs,Frame_019,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
 Programs,Frame_020,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
 Programs,Frame_021,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
 Programs,Frame_022,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
 Programs,Frame_023,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,2,0.00,0.14,0.05
-Programs,Frame_024,yes,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
+Programs,Frame_024,no,1,502 x 242 x 3,too big,second used mill,long mill,with clamps on the table,1,0.00,0.05,0.02
 Programs,Frame_168,yes,1,790 x 26 x 4,too big,first used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
-Programs,Frame_169,yes,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
-Programs,Frame_170,yes,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_169,no,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
+Programs,Frame_170,no,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
 Programs,Frame_171,yes,1,790 x 26 x 4,too big,first used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
-Programs,Frame_172,yes,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
-Programs,Frame_173,yes,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_172,no,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
+Programs,Frame_173,no,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
 Programs,Frame_174,yes,1,790 x 26 x 4,too big,first used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
-Programs,Frame_175,yes,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
-Programs,Frame_176,yes,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_175,no,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.39,0.16
+Programs,Frame_176,no,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
 Programs,Frame_177,yes,1,790 x 26 x 4,too big,first used mill,long mill,with clamps on the table,1,0.00,0.07,0.03
-Programs,Frame_178,yes,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
-Programs,Frame_179,yes,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.40,0.16
-Programs,Frame_180,yes,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
-Programs,Frame_181,yes,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
-Programs,Frame_183,yes,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
-Programs,Frame_184,yes,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_178,no,1,1630 x 100 x 36,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
+Programs,Frame_179,no,1,1630 x 100 x 26,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",8,0.67,0.40,0.16
+Programs,Frame_180,no,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
+Programs,Frame_181,no,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
+Programs,Frame_183,no,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.19,0.08
+Programs,Frame_184,no,1,1630 x 440 x 20,too big,first used mill,long mill,"with clamps on the table, each side in 2 clampings",4,0.33,0.20,0.08
 Programs,Frame_684,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
 Programs,Frame_685,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
 Programs,Frame_686,yes,1,491 x 72 x 5,an axis ends before the hole or the edge,second used mill,long mill,in the vice,1,0.00,0.06,0.02
@@ -265,9 +265,9 @@ Programs,Frame_804,yes,1,502 x 242 x 10,too big,second used mill,long mill,with 
 Programs,Frame_805,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
 Programs,Frame_806,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
 Programs,Frame_807,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
-Programs,Frame_808,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
-Programs,Frame_809,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
-Programs,Frame_810,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_808,no,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
+Programs,Frame_809,no,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
+Programs,Frame_810,no,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
 Programs,Frame_811,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.12,0.05
 Programs,Frame_812,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06
 Programs,Frame_813,yes,1,502 x 242 x 10,too big,second used mill,long mill,with clamps on the table,2,0.00,0.15,0.06

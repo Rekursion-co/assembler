@@ -1909,6 +1909,8 @@ Load cell electronics that no program reads,control,"4-channel load cell transmi
 Load cell electronics that no program reads,order,1-VY41-3/350,-4,-25.93,-35.47,"left out, the beams stay without a gauge"
 Plates and sills on the floor on which nobody stands,material,frame: sheet 5,-11.1,-847.37,-1016.85,left out
 Plates and sills on the floor on which nobody stands,material,frame: RHS 75x50x3,-56,-611.52,-733.82,left out
+"The tunnel over the aisle, which only the board loader and the axis cell need",material,aluminium cut to size,-209.14,-1098.24,-1317.88,left out
+"The tunnel over the aisle, which only the board loader and the axis cell need",material,S275JR,-413.03,-792.60,-951.13,left out
 Five vacuum switches that no program reads,order,DPS-301,-5,-100.00,-136.80,"left out, its place on the rail stays free"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,42CME06,0,0,-26.30,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
 "correction: bought motors, units and screws taken away with the freight share of a cell",control,42CME08-BZ,0,0,-124.94,"the plan takes it away with the freight share of a cell, but it stood in the list with the share of a bought part"
@@ -2581,7 +2583,7 @@ correction: every line in cents: the price list has whole dollars,control,adapte
 correction: every line in cents: the price list has whole dollars,control,P-clip 12 mm,0,0.12,0.16,cents
 correction: every line in cents: the price list has whole dollars,central,Closed guard round the line,0,-0.08,-0.10,cents
 correction: every line in cents: the price list has whole dollars,central,Extraction,0,-0.27,-0.36,cents
-correction: every line in cents: the price list has whole dollars,central,Floor of the aisle and fixings of the frame,0,0.03,0.04,cents
+correction: every line in cents: the price list has whole dollars,central,Floor of the aisle and fixings of the frame,0,-0.47,-0.64,cents
 correction: every line in cents: the price list has whole dollars,central,Test benches,0,0.40,0.54,cents
 correction: every line in cents: the price list has whole dollars,contract,Clear anodising,0,0.16,0.20,cents
 correction: every line in cents: the price list has whole dollars,contract,Paint and oil for the steel,0,-0.18,-0.22,cents

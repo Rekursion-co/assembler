@@ -1,16 +1,20 @@
 """Does the shared frame shake? Beam model of the whole frame with everything that stands on it: lowest natural frequencies, and how far each machine moves when an axis on the frame starts.
 
-    python -B src/framemodes.py            calculate, write data/frame_modes.csv and data/frame_sway.csv
+    python -B src/framemodes.py            calculate, write data/frame_modes.csv and data/frame_sway.csv, the same with _first for the first line, and data/frame_strength.csv
     python -B src/framemodes.py --check    the same without writing, exit code 1 if the tables are older than the frame
+    python -B src/framemodes.py --test     plants faults in the frame of the first line, and the strength has to show each
 
 A machine's tool and its workpiece stand on one base plate. When the frame sways, both go along: the tool lags behind only by its own sag under gravity times the shaking divided by g.
 So a swaying frame does not spoil the work, as long as the machine itself is stiff. may_sag_mm in data/frame_sway.csv says how stiff. The lift and its cart stand on the floor slab.
 Every tube, flat and shelf panel of Frame/parts.csv is a beam with its real section (a panel is two end bars, its ribs and a stiff sheet). Beams are joined where Frame/joints.csv has
 a screw, a splice, a weld or an anchor, with a spring for the joint. Parts that only touch carry weight and nothing else. The weights of the machines come from data/machines.csv and lie on
 the panels they stand on. Not known before the frame stands: the stiffness of a screwed joint and of the slab, so all is calculated three times, with soft, middle and stiff joints.
+
+The first line has fewer machines, and inputs/frame_users.csv says which parts of the frame stand there for machines that wait. They are left out, so the frame of the first line is calculated by itself.
+Machines that may come back soon count in it: the options of docs/options.md and the eight docks that wait.
 """
 
-import csv, json, math, pathlib, re, sys, collections as C
+import concurrent.futures, csv, json, math, pathlib, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 import numpy as np
@@ -18,7 +22,7 @@ import numpy as np
 H = pathlib.Path(__file__).resolve().parents[1]
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8')))
 sys.path.insert(0, str(H / 'src'))
-import lightframe, lightparts
+import first_places, lightframe, lightparts
 
 STEEL, ALU = (210e3, 7.85e-9), (70e3, 2.70e-9)  # N/mm2, t/mm3
 # N/mm along and N mm/rad around a joint of this kind. Assumed: a bolted lap joint in 3 to 9 mm steel gives 0.02 to 0.05 mm under 1000 N
@@ -67,6 +71,9 @@ def section(name, size, wall):
 class Model:
     def __init__(s):
         s.x, s.K, s.M = [], [], []  # places of the nodes, (nodes, matrix) of each element, masses
+        s.tube = (
+            []
+        )  # (part, matrix of the element, its nodes, axis, area, second moments, half thickness) of every bar that is no shelf panel
 
     def node(s, p):
         s.x.append(np.array(p, float))
@@ -178,14 +185,33 @@ class Solver:
         return X
 
 
-def build(soft=1.0, braces=()):
-    """The frame as a model. Returns it with the node of every panel and the weights on it."""
+def weights(first=False, each=None):
+    """Weight on each part of the frame, for the whole line or for the first line with its options and all docks. each: as in lightframe.loads()."""
+    every = {}
+    W, lost = lightframe.loads(every)
+    if first:
+        P = first_places.Places()
+        stays = {k: v for k, v in every.items() if not P.nobody('N02' if k.startswith('N02') else k) or k in P.options}
+        W = C.Counter()
+        for v in stays.values():
+            W.update(v)
+        every = stays
+    if each is not None:
+        each.update(every)
+    return W, lost
+
+
+def build(soft=1.0, braces=(), first=False, without=()):
+    """The frame as a model. Returns it with the node of every panel and the weights on it. without: more kinds of parts that are not there."""
     L = lightparts.Lists()
     m = Model()
     grade = {i: r['grade'] for r in rd('Frame/parts.csv') for i in r['ids'].split()}
-    W, lost = lightframe.loads()
+    W, lost = weights(first)
     J = rd('Frame/joints.csv')
-    body = {i: L.name(i) for i in L.src if L.name(i) not in (*OUT, 'Walkway panel')}
+    gone = (*OUT, *without, *(first_places.Places().frame_out() if first else ()))
+    body = {i: L.name(i) for i in L.src if L.name(i) not in (*gone, 'Walkway panel')}
+    off = {L.name(str(i)) for i in W if W[i] and str(i) not in body}
+    assert not off - {*OUT, 'Walkway panel'}, f'something stands on {off}, and the first line does not have it'
     touch = {}
     for j in J:  # places where two bodies meet
         a, b = j['part_a'], j['part_b']
@@ -283,6 +309,7 @@ def build(soft=1.0, braces=()):
             v = nodes[i, 0]
             for (_, p), (_, q) in zip(v, v[1:]):
                 m.beam(p, q, E, A, I, Jt, k)
+                m.tube.append((i, m.K[-1], k, A, I, [s / 2 for s in size]))
     for a, b, P, j in touch.values():
         kt, kr = JOINT.get(j['type'], (0, 0))
         for p in P:
@@ -365,12 +392,12 @@ def moving():
     return out
 
 
-def sway(m, solve, M, panel, f, X):
+def sway(m, solve, M, panel, f, X, first=False):
     """For every machine on the shelves: how far its place moves, and how hard it is shaken, when the worst axis anywhere on the frame starts and stops."""
     import rails
 
     each = {}
-    lightframe.loads(each)
+    weights(first, each)
     d, Mt = (dict(v) for v in rails.mounts(False))
     names = list(each)
     mv = moving()
@@ -422,10 +449,51 @@ def sway(m, solve, M, panel, f, X):
     return out
 
 
-def main(braces=(), show=True):
-    A, B = [], {}
-    for name, k in SPREAD.items():
-        m, panel, W, weight, lost = build(k, braces)
+SIDE = 0.1  # of all weight, pushed sideways: far more than every axis together. Assumption, and no proof against an earthquake
+UP = 1.5  # times the weight, as for the shelves
+LEAST, TIPS = (
+    1.5,
+    10.0,
+)  # lowest safety of a bar, and of the whole frame against tipping over: above 10 EN 1993-1-1 asks for no finer calculation
+YIELD = {'tube': lightframe.FY['tube'], 'bar': lightframe.FY['flat'], 'EN AW': 240.0}  # N/mm2
+
+
+def strength(m, solve, M, f, X, L):
+    """Stress in every bar of the frame under its weight and a push from the side, and how many times the weight until the whole frame tips over sideways."""
+    F = np.zeros((len(m.x), 6, 3))
+    F[:, :, 0] = -UP * G_ * 1000 * M[:, :, 2]
+    F[:, :, 1] = SIDE * G_ * 1000 * M[:, :, 0]
+    F[:, :, 2] = SIDE * G_ * 1000 * M[:, :, 1]
+    U = solve(F)
+    worst, soft = {}, np.zeros((X.shape[2], X.shape[2]))
+    for i, ((a, b), K), k, A, I, half in m.tube:
+        v = K @ np.concatenate([U[a], U[b]])  # forces on both ends, for the weight and for the two pushes
+        o = [q for q in range(3) if q != k]
+        stress = lambda w, e: abs(w[6 * e + k]) / A + sum(abs(w[6 * e + 3 + r]) * half[3 - k - r] / I[r] for r in o)
+        s = max(stress(v[:, 0], e) + max(stress(v[:, 1], e), stress(v[:, 2], e)) for e in (0, 1))
+        if s > worst.get(i, 0):
+            worst[i] = s
+        # the weight alone: a bar that is pressed pushes itself further out of line
+        push = abs(v[k, 0]) / UP * (1 if (v[k, 0] > 0) == (m.x[b][k] > m.x[a][k]) else -1)
+        d = X[b][o] - X[a][o]
+        soft += push / abs(m.x[b][k] - m.x[a][k]) * d.T @ d if abs(m.x[b][k] - m.x[a][k]) > 1 else 0
+    w = (2 * math.pi * f) ** 2
+    falls = np.linalg.eigvalsh(soft / np.sqrt(np.outer(w, w))).max()
+    out = C.OrderedDict()
+    for i, s in sorted(worst.items(), key=lambda q: -q[1]):
+        no = L.id[i]
+        kind = 'tube' if no in L.light else 'EN AW' if L.part[no]['grade'].startswith('EN AW') else 'bar'
+        if out.get(L.name(i), (0,))[0] < s / YIELD[kind]:
+            out[L.name(i)] = s / YIELD[kind], s, YIELD[kind], no
+    return out, 1 / max(falls, 1e-9)
+
+
+def main(braces=(), show=True, first=False, without=(), only=SPREAD):
+    """(pitches, sway of each machine, strength of each kind of bar)"""
+    A, B, S = [], {}, []
+    L = lightparts.Lists()
+    for name, k in ((n, SPREAD[n]) for n in only):
+        m, panel, W, weight, lost = build(k, braces, first, without)
         assert not lost, lost
         f, X, solve, M = modes(m, 20, 12)
         x = np.array(m.x)
@@ -444,7 +512,11 @@ def main(braces=(), show=True):
                     machines_kg=round(sum(W.values())),
                 )
             )
-        B[name] = sway(m, solve, M, panel, f, X)
+        B[name] = sway(m, solve, M, panel, f, X, first)
+        bars, tips = strength(m, solve, M, f, X, L)
+        line = dict(line='first line' if first else 'whole line', joints=name)
+        S.append(dict(line, part='the whole frame', no='', stress_MPa='', limit_MPa='', safety=round(tips, 1), what='times the weight until it tips over sideways'))  # fmt: skip
+        S += [dict(line, part=n, no=no, stress_MPa=round(s, 1), limit_MPa=round(y), safety=round(1 / q, 1), what=f'{UP:g} times the weight and {SIDE:.0%} of it from the side') for n, (q, s, y, no) in bars.items()]  # fmt: skip
         if show:
             w = B[name]
             print(
@@ -454,7 +526,7 @@ def main(braces=(), show=True):
                 max(w, key=lambda r: r['shaken_mm_s2']),
                 flush=True,
             )
-    return A, B
+    return A, B, S
 
 
 def textbook():
@@ -483,15 +555,64 @@ def write(name, R):
         w.writerows(R)
 
 
+def one(q):
+    return main(first=q[0], only=(q[1],))
+
+
+def weak(S):
+    """What of the strength of the first line is below its limit."""
+    return [f"{r['part']} {r['no']}: {r['safety']}".replace(' :', ':') for r in S if r['line'] == 'first line' and r['safety'] < (LEAST if r['no'] else TIPS)]  # fmt: skip
+
+
+def planted(kind):
+    """Does the calculation notice that this kind of part is missing?"""
+    try:
+        return weak(main(first=True, without=(kind,), only=('soft',), show=False)[2])
+    except AssertionError as e:
+        return [str(e)]
+
+
+def test():
+    kinds = '', 'Deck foot', 'Shelf tie', 'Nose web', 'Sill', 'Shelf panel'
+    with concurrent.futures.ProcessPoolExecutor(5) as pool:
+        said = dict(zip(kinds, pool.map(planted, kinds)))
+    blind = [f'nobody notices a frame without its parts {k}' for k, v in said.items() if k and not v]
+    blind += [f'the frame as it is: {v}' for v in said['']]
+    print(f'{len(kinds) - 1} planted mistakes, not noticed: {len(blind)}', *blind, sep='\n   ')
+    return bool(blind)
+
+
+def table(B):
+    return [dict(joints=k, **r) for k, v in B.items() for r in v]
+
+
+def pitch(first):
+    return modes(build(first=first)[0])[0][:5]
+
+
 if __name__ == '__main__':
+    if '--test' in sys.argv:
+        sys.exit(test())
     if '--check' in sys.argv:
-        old = [float(r['Hz']) for r in rd('data/frame_modes.csv') if r['joints'] == 'middle'][:5]
-        new = modes(build()[0])[0][:5]
-        wrong = [f'{a:.2f} Hz in the table, {b:.2f} now' for a, b in zip(old, new) if abs(a - b) > 0.03 * b]
-        print('frame modes: table and frame', 'differ: ' + '; '.join(wrong) if wrong else 'agree')
+        wrong = weak([{**r, 'safety': float(r['safety'])} for r in rd('data/frame_strength.csv')])
+        with concurrent.futures.ProcessPoolExecutor(2) as pool:
+            for name, new in zip(('frame_modes.csv', 'frame_modes_first.csv'), pool.map(pitch, (False, True))):
+                old = [float(r['Hz']) for r in rd(f'data/{name}') if r['joints'] == 'middle'][:5]
+                wrong += [f'{name}: {a:.2f} Hz in the table, {b:.2f} now' for a, b in zip(old, new) if abs(a - b) > 0.03 * b]  # fmt: skip
+        print('frame modes: tables and frame', 'differ: ' + '; '.join(wrong) if wrong else 'agree')
         off = textbook()
         print(f'clamped tube: {off:.1%} beside the formula')
         sys.exit(1 if wrong or off > 0.02 else 0)
-    A, B = main()
-    write('frame_modes.csv', A)
-    write('frame_sway.csv', [dict(joints=k, **r) for k, v in B.items() for r in v])
+    with concurrent.futures.ProcessPoolExecutor(3) as pool:  # each kind of joint by itself
+        todo = [(line, n) for line in (False, True) for n in SPREAD]
+        got = dict(zip(todo, pool.map(one, todo)))
+    strong = []
+    for line, end in ((False, ''), (True, '_first')):
+        A, B = [], {}
+        for n in SPREAD:
+            a, b, s = got[line, n]
+            A, B, strong = A + a, B | b, strong + s
+        write(f'frame_modes{end}.csv', A)
+        write(f'frame_sway{end}.csv', table(B))
+    write('frame_strength.csv', strong)
+    print('first line, too weak:', weak(strong) or 'nothing')

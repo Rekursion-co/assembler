@@ -246,7 +246,8 @@ def heat(q):
 HEAT = dict(block=240.0, air=45.0, h=10.0, k_ti=8.5, neck_mm=3.0, plate_mm2=2 * 118 * 69 - 18 * 69)
 SOFT = 65.0  # °C, limit at the top of the heat break: PETG gets soft at about 80
 FLOOR, EDGE = 923.0, 2120.0  # hall: floor of the aisle, and the side of the aisle towards the shelves
-SLIM = 450.0  # mm, room beside the tunnel in which a person can stand sideways
+SLIM = 450.0  # mm, room beside the tunnel of N18 in which a person can stand sideways. The first line has no tunnel: inputs/frame_users.csv
+AISLE = 1240.0  # mm, its width without the tunnel
 
 
 def reach(B, box=CARTRIDGE, handle=HANDLE):
@@ -278,13 +279,22 @@ def reach(B, box=CARTRIDGE, handle=HANDLE):
     if high[0] < 300 or high[1] > 1600:
         bad.append(f'the cartridge stands {high[0]:.0f} to {high[1]:.0f} mm above the floor of the aisle')
     tun = [r for r in openings.frame_rows() if 'unnel' in str(r[0]) and r[3] > FLOOR]
-    side = EDGE - max((r[2] + r[5] for r in tun if r[2] < 1700 and r[1] < x1 and r[1] + r[4] > x0), default=EDGE - 1240)
+    side = EDGE - max(
+        (r[2] + r[5] for r in tun if r[2] < 1700 and r[1] < x1 and r[1] + r[4] > x0), default=EDGE - AISLE
+    )
     if side < SLIM:
         bad.append(f'only {side:.0f} mm beside the tunnel for a person')
     end = max((r[1] + r[4] for r in tun), default=0)
     return bad, dict(
         opening=opening, wide=x1 - x0, high=high, behind=out, beside=side, from_the_end=end - (x0 + x1) / 2
     )
+
+
+def first_line(beside):
+    """The same room in the first line, where the tunnel stands only if N18 or the axis cell does."""
+    from first_places import Places
+
+    return AISLE if 'Tunnel divider' in Places().frame_out() else beside
 
 
 def look(B, heat_=None, box=CARTRIDGE, friction=FRICTION[1], r=R, skip=(), window=WINDOW, hole=None, guide=None):
@@ -365,7 +375,7 @@ def main():
     bad += [f'planted and not noticed: {n}' for n, ok in P if not ok]
     print(
         f"filament of H-Polymer: cartridge {f['wide']:.0f} mm wide through {f['opening']:.0f} mm, {f['high'][0]:.0f} to {f['high'][1]:.0f} mm above the floor of the aisle, {f['behind']:.0f} mm behind its edge, "
-        f"{f['beside']:.0f} mm for a person beside the tunnel, {f['from_the_end']:.0f} mm from its end | tube {f['whole']:.0f} mm, loop {f['first']:.0f} to {f['last']:.0f} mm, sharpest bend {f['tight']:.0f} mm, {f['bends']:.0f} degrees in all | "
+        f"{f['beside']:.0f} mm for a person beside the tunnel, {f['from_the_end']:.0f} mm from its end, {first_line(f['beside']):.0f} mm in the first line | tube {f['whole']:.0f} mm, loop {f['first']:.0f} to {f['last']:.0f} mm, sharpest bend {f['tight']:.0f} mm, {f['bends']:.0f} degrees in all | "
         f"push {f['push'][0]:.0f} N, {f['push'][1]:.0f} N in a bad tube | barrel {f['hot']:.0f} degrees with {f['watt']:.1f} W | planted {len(P)} | wrong {len(bad)}"
     )
     [print('  ', b) for b in bad[:30]]

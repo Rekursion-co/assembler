@@ -6,7 +6,7 @@ Made by `python design/src/first_papers.py`. Do not edit. Nothing here is signed
 
 ## What needs a crane or two people
 
-49 single parts weigh more than 16 kg, 30 of them more than 30 kg. The heaviest is Mill, Bed, with 119 kg. All in [heavy.csv](../heavy.csv). One person alone lifts nothing above 16 kg.
+36 single parts weigh more than 16 kg, 17 of them more than 30 kg. The heaviest is Mill, Bed, with 119 kg. All in [heavy.csv](../heavy.csv). One person alone lifts nothing above 16 kg.
 
 ## Finished machines and cells
 
