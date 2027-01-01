@@ -24,3 +24,8 @@ feeds_N20_Y2_b_guide_post,,,,,,,,,"Bought precision shaft, induction hardened: s
 feeds_A-Lead_finger_finger,,,,,,,,,"Use the strip as rolled, about 430 to 480 HV. No hardening. Laser or wire cut, or ground to shape.","EN 10151, 1.4310 +C1500"
 feeds_N13_toggle_0_cam,,,,,,,,,"Harden from 780 to 800 degrees in oil, temper at 180 degrees: 56 to 60 HRC. The bore and the running face are ground or lapped after that.",usual practice for 1.2210 (115CrV3) under a rolling and sliding load
 feeds_N13_toggle_1_cam,,,,,,,,,"Harden from 780 to 800 degrees in oil, temper at 180 degrees: 56 to 60 HRC. The bore and the running face are ground or lapped after that.",usual practice for 1.2210 (115CrV3) under a rolling and sliding load
+feeds_H-Stock-saw_hood_stand,2,354,4,70,,,,,,2 x 15 + 2 x 123 + 78
+feeds_N09_canopy_canopy,1,298,2,512,,,,,"The blank is a cross: 298 x 335 in the middle, and a flap of 88 at both ends, which fold down as well, 2 folds more. Cut the opening of the back before folding and leave its two side flaps on.",121 + 2 x 88.5. Long way 335 + 2 x 88.5
+feeds_N09_canopy_duct,1,354,2,121.9,,,,,"Both sides are 74 deep over the first 34 and 108 deep behind: cut that step before folding.",139 + 2 x 107.5
+feeds_N09_canopy_duct_floor,1,153.9,2,161,,,,,"Four flaps of 12 on the two sides fold up as well, 2 folds more. Cut their corners free before folding.",34.4 + 33.1 + 86.4. Across 138 + 2 x 11.5
+feeds_N09_canopy_duct_end,1,160,2,105.8,,,,,"The two flaps are 94 long.",137 + 2 x 11.5

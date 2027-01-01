@@ -490,6 +490,7 @@ def before(P, B, T, G, R, info, held=()):
         mine = lambda q, own=own: q['group'] == 'wiring of the cells' and q['who'] in ('Motors cell', 'all four cells') if own else q['group'] == 'control'  # fmt: skip
         later = ', those of a later cell go in when they are here' if own else ''
         put(f"Cabinet {r['cabinet']}", f"Build cabinet {r['cabinet']}: {r['devices']} devices{later}, {r['terminals']} terminals, {r['wires_inside']} wires inside", 'electrician', 1, r['hours'], [] if own else ['Boards'], lambda q, mine=mine: mine(q) and q['how'] != 'made here', proof='design/Papers/Electrician, signed by the electrician', book='Electrical/Cells/wires.csv Electrical/Cells/layout.csv' if own else './Electrical/connections.csv ./Electrical/layout.csv')  # fmt: skip
+    put('Extraction', 'Set up both extractors, the pipe of the fumes to the outside, the hoods of the two benches, gates, branch pieces and hoses as far as the guard', 'assembler', 2, h['extraction_h'], ['Printed parts'], lambda r: r['item'].startswith('Extraction'), proof='225 m3/h at the open bench, test V10. Before that nobody solders or glues at the benches', book='Frame/extraction.pdf')  # fmt: skip
     # list scheduling: longest way first is not needed, the order of the list is the order of the work
     W = Days(None)
     free = {k: [buying.dates() and dt.date.fromisoformat(D['second_order'])] * int(h[k + 's']) for k in ('machinist', 'welder', 'assembler', 'electrician')}  # fmt: skip

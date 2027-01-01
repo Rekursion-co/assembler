@@ -401,7 +401,11 @@ def holes(machine, P, joints=()):
             continue
         th = t >= p.size[k] - 0.01
         e = dict(p=q, k=k, s=s, depth=min(t, p.size[k]), r=d / 2, d=d, key=f'{machine}-SL{i + 1:02d}', M=0, through=th)
-        if 'thread' in w:
+        if pipe := re.match(
+            r'(G1/\d) thread, ([\d.]+) deep', w
+        ):  # a pipe thread, cut by hand: the program only drills for it
+            e.update(kind='clearance', M=0, style=pipe[1], cb=0.0, cbd=0.0, thread=float(pipe[2]))
+        elif 'thread' in w:
             M = float(w.split('thread')[0].split('M')[1])
             M = int(M) if M == int(M) else M
             e.update(kind='tapped', M=M, thread=round(min(t - 0.4, 2.2 * M), 1), r=M / 2)

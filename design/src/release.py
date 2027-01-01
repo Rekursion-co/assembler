@@ -294,11 +294,17 @@ def sheet(pdf, m, no, item, qty):
             )
         elif h['kind'] == 'stud':
             t = f"M{h['M']} stud x {h['depth']:.3g}"
+        elif h.get('style', '').startswith('G'):
+            t = f"{h['style']} x {h['thread']:.3g}, drill {h['d']} x {h['depth']:.3g}"
         else:
-            t = f"dia {h['d']} thru" + (
-                f", cbore {h['cb']} x {h['cbd']:.3g}"
-                if h.get('style') == 'counterbore'
-                else f", csk 90 to {h['cb']:.3g}" if h.get('style') == 'countersunk' else ''
+            t = (
+                f"dia {h['d']} "
+                + ('thru' if h['through'] else f"x {h['depth']:.3g}")
+                + (
+                    f", cbore {h['cb']} x {h['cbd']:.3g}"
+                    if h.get('style') == 'counterbore'
+                    else f", csk 90 to {h['cb']:.3g}" if h.get('style') == 'countersunk' else ''
+                )
             )
         rows.append((i, f, *q, t))
     if len(rows) <= 45:

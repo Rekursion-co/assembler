@@ -92,14 +92,15 @@ Limits are 8-hour averages from the list of workplace exposure limits of Safe Wo
 1. One shop extractor only for fumes: {FAN} m3/h with a free pipe, about {FAN * REAL:.0f} m3/h with 10 m of 100 to 150 mm hose (assumption). All hoods together need {total:.0f} m3/h.
 2. It blows **outside**, at least 3 m from any window or air inlet. Its cloth bag does not stop fumes. If nothing may go outside, it needs a particle filter H13 and active carbon behind it, and the air has to be measured again.
 3. As much fresh air has to come in: {total:.0f} m3/h, an opening of about {total / 3600 / 1.5:.2f} m2 at 1.5 m/s, on the other side of the room.
-4. Solder bench and glue bench: a hood of 160 mm with a flange of 80 mm all round, not more than 120 mm from the work. **One damper with two ways: either the one or the other bench has air**, so nobody solders while somebody glues. A strip of paper at its rim shows that it pulls. Without the hood the solder bench passes the limit.
-5. N09, H-Polymer, C-Board-production, N06 and N18: a hose of 100 mm to the cover of the machine with a damper, set once with an air meter to the figures above. The hole in the cover is smaller than the hose, see the table below: it makes the pressure that the switch needs. The job stops when the air is missing. N09 has a flow meter in its hose instead of a switch, limit 1 m/s.
-6. The second extractor takes chips and dust of saw, mill, lathe and grinding only. Fumes and chips never share a hose. Aluminium and steel dust never share a bag.
-7. Isopropyl alcohol: at most 100 ml open, no iron and no heater on the glue bench. Nitrile gloves for resin, paste and alcohol.
+4. Solder bench and glue bench: a plate of 320 x 320 mm with the hose behind it, not more than 120 mm from the work. **Their two gates have only one slide: either the one or the other bench has air**, so nobody solders while somebody glues. A strip of paper at the rim of the hole shows that it pulls. Without the hood the solder bench passes the limit.
+5. N09 has a canopy above its mouth, H-Polymer a collar on its rear wall, both drawn in [Units/feeds.pdf](../Units/feeds.pdf). N06 and N18 come later and get a hose of 100 mm to their cover. One gate for each, set once with an air meter to the figures above. The hole in the wall or cover is smaller than the hose, see the table below: it makes the pressure that the switch needs. The job stops when the air is missing. N09 has a flow meter in its pipe instead of a switch, limit 1 m/s. C-Board-production needs no air: it lifts a finished carrier and takes pictures.
+6. The second extractor takes chips and dust of saw, mill, lathe and grinding only. Fumes and chips never share a hose. Aluminium and steel dust never share a bag. The hood of H-Stock-saw is drawn in Units/feeds.pdf.
+7. Hoses, collars, branch pieces, the hoods of the benches and the plate in the guard: [Frame/extraction.pdf](../Frame/extraction.pdf) with [its list](../Frame/extraction_parts.csv).
+8. Isopropyl alcohol: at most 100 ml open, no iron and no heater on the glue bench. Nitrile gloves for resin, paste and alcohol.
 
 ## Air switches
 
-One switch of 20 to 200 Pa stands on the rail of each of these machines. A hose of 6 mm goes from its minus side to a hose end M5 in the short pipe between machine and gate, 50 mm behind the cover or hood, on top. The other side stays open to the room. Use the contact that is closed while air flows, so a broken wire stops the job too. The settings are calculated or assumed: measure each one once and write the figure on the switch.
+One switch of 20 to 200 Pa stands on the rail of each of these machines. A hose of 6 mm goes from its minus side to a hose end M5 in the collar or pipe right behind the wall, cover or hood, on top. The other side stays open to the room. Use the contact that is closed while air flows, so a broken wire stops the job too. The settings are calculated or assumed: measure each one once and write the figure on the switch.
 
 | machine | hole and tap | switch at, Pa | note |
 |---|---|---|---|

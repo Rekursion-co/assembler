@@ -16,8 +16,11 @@ Reset buttons and personal locks,reset button,1,piece,catalogue,Schneider,XB5AW3
 Reset buttons and personal locks,personal lock,2,pieces,catalogue,Master Lock,410RED,"safety padlock, one key for each lock",https://www.masterlock.com/products/product/410RED,page,
 Extraction,extractor for fumes,1,piece,catalogue,Rikon,60-100,"1 HP, 1060 m3/h with a free pipe, 240 V, only for fumes. Take the bag off and lead the air outside",https://www.carbatec.com.au/products/rikon-1hp-portable-dust-collector,search,
 Extraction,extractor for chips,1,piece,catalogue,Hafco,DC-2 (W332),"1 HP, 850 m3/h, one inlet of 100 mm, 240 V, 5 micrometre bag",https://www.machineryhouse.com.au/print?code=w332,search,
-Extraction,hose,45,m,standard,any,ISO 1307 suction hose,"100 mm inside, polyurethane with steel wire, conducts, with 24 clamps",,page,
-Extraction,gate,12,pieces,by need,any,,"blast gate for 100 mm hose, one for each place: 5 machines and 2 benches for fumes, 5 machines for chips",,page,"seven of them get the hole for the pressure switch, Papers/Fumes.md"
+Extraction,hose,45,m,standard,any,ISO 1307 suction hose,"100 mm inside, about 112 outside, polyurethane with steel wire, conducts, bends to 150 mm at its middle without a kink, with 24 clamps",,page,
+Extraction,gate,11,pieces,by need,any,,"blast gate for 100 mm hose, one for each place: 4 machines and 2 benches for fumes, 5 machines for chips",,page,"the two of the benches keep one slide between them, Frame/extraction.pdf"
+Extraction,branch piece,9,pieces,made here,made here,branch piece 100 mm 45 degrees,"printed in ASA, 210 long, page 2 of Frame/extraction.pdf: one less than there are places on each extractor",,page,
+Extraction,collar,6,pieces,made here,made here,collar 100 mm,"printed in ASA, page 2 of Frame/extraction.pdf: four on the plate G5 of the guard, one behind each bench hood",,page,
+Extraction,bench hood,2,pieces,made here,made here,bench hood 320 x 320,"aluminium sheet 2 mm, one fold, page 2 of Frame/extraction.pdf",,page,
 "Rails, ducts and terminals of the three cabinets",mounting rail,8,m,standard,any,EN 60715 rail TH35-7.5,"steel, slotted, 35 x 7.5 mm, in lengths of 2 m",,page,
 "Rails, ducts and terminals of the three cabinets",wiring duct 40 x 60,16,m,standard,any,EN 50085-2-3 slotted duct,"grey PVC, 40 wide x 60 high, with cover, 8 lengths of 2 m",,page,
 "Rails, ducts and terminals of the three cabinets",wiring duct 60 x 80,6,m,standard,any,EN 50085-2-3 slotted duct,"grey PVC, 60 wide x 80 high, with cover, 3 lengths of 2 m",,page,

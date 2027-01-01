@@ -4,6 +4,10 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2027-01-01 | The ends of the extraction are drawn: hood at the saw, outlet of the printer, canopy at the oven, two bench hoods, plate G5 in the guard. One printed collar fits every end | Hoses and extractors were on the buying list, and no drawing said where they begin | Test V10 measures less air than design/inputs/fumes.csv plans |
+| 2027-01-01 | The oven gets a canopy above its mouth. Nothing is drawn out of the hot space | 40 m3/h of cold air through the oven would take about 3 kW, more than its heaters give | Smoke passes the canopy in trial P02 |
+| 2027-01-01 | The two benches share two gates and one slide, in place of a damper with two ways | One slide can shut only one gate. No list had the damper | Somebody finds both gates without a slide |
+| 2027-01-01 | C-Board-production gets no extraction | It lifts a finished carrier and takes pictures: no fume, no dust | Dust shows in its pictures |
 | 2027-01-01 | The bits of insulation at N07 fall into two printed cups. No hose, no valve, no extractor | About 60 bits for 30 leads. The hose stood on no list and led through a valve with a bore of 1 mm | Bits stay on the blades in trial P01 |
 | 2027-01-01 | S-Utility-witness gets a block of aluminium for its two vacuum sensors, with a hole of 0.8 mm between them and two hoses of 6 m | Its printed holder held both sensors, and nothing held the small hole between them or led the air to them. With the block it measures vacuum and leak of every machine that holds by vacuum, which F294 asks for | The leak found with it does not agree with a second way of measuring |
 | 2027-01-01 | The partner's folder of solid models also holds each made part of our own motors, pumps and fans, and the tank and foot of the vacuum supply. Windings and what is poured by hand have none | They had sheets only. A printer needs a solid, and a fan wheel with twisted blades cannot be made from a sheet | |

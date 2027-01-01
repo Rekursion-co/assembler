@@ -4565,6 +4565,171 @@ def small_items():
     return L
 
 
+def suction():
+    """Where the hoses of the two extractors begin: hood at the blade of the saw, outlet of the printer, canopy above the mouth of the oven. Collar, hoses and benches: hoods.py."""
+    import hoods as K
+
+    prism = lambda P, a, b: Part.Face(Part.makePolygon([V(x, y, a) for x, y in [*P, P[0]]])).extrude(
+        V(0, 0, b - a)
+    )  # noqa: E731
+    L = []
+    # the saw. Room only between the motors of the two lock screws, which pass on both sides while the blade cuts. Written in mm of the line, turned into those of the machine
+    m = one(
+        'H-Stock-saw_hood',
+        'H-Stock-saw',
+        'Bed',
+        'fixed',
+        'Takes the chips where the blade throws them. Its mouth stands 9 mm beside the edge of the blade, in line with the cut, and the blade has to turn so that its lower side runs into the hood. The hose goes on to the chip extractor.',
+    )
+    m.replaces = []
+    me = lambda P: [(3496.0 - y, x + 1581.0) for x, y in P]  # noqa: E731
+    z0, z1 = 595.0, 715.0
+    out = me([(618, 2598), (618, 2677), (736, 2677), (736, 2746), (830, 2652), (830, 2598)])
+    into = me([(600, 2600), (600, 2675), (738, 2675), (738, 2739.8), (828, 2649.8), (828, 2600)])
+    (cx, cy), n, c = me([(783, 2699)])[0], V(-(0.5**0.5), 0.5**0.5, 0), (z0 + z1) / 2
+    at = lambda s, z=0.0: V(cx + n.x * s, cy + n.y * s, c + z)  # noqa: E731
+    boss = Part.makeCylinder(8, 11, at(14, 47), V(0, 0, 1))
+    h = fuse(prism(out, z0, z1), Part.makeCylinder(K.PIPE / 2, 63, at(-3), n), boss)
+    feet = [(x, y) for x, _ in me([(0, 2617), (0, 2657)]) for y in (2235.0, 2291.0)]
+    h = cut(
+        h,
+        prism(into, z0 + 2.5, z1 - 2),
+        Part.makeCylinder(K.BORE / 2, 70, at(-6), n),
+        Part.makeCylinder(2.1, 20, at(14, 40), V(0, 0, 1)),
+        *(hz(4.5, x, y, z0 - 1, z0 + 4) for x, y in feet),
+    )
+    m.add(
+        'hood',
+        h,
+        'ASA, printed',
+        'Print it standing on its lower face, with support in the pipe. Thread M5 in the boss on the pipe for the hose end of the pressure switch.',
+    )
+    x0, x1 = 3496.0 - 2672.0, 3496.0 - 2602.0
+    a, b = 2223.0, 2303.0  # outer faces of the legs
+    stand = fuse(
+        box(x0, x1, a, b, z0 - 2, z0),
+        box(x0, x1, a, a + 2, 470, z0),
+        box(x0, x1, b - 2, b, 470, z0),
+        box(x0, x1, a - 14, a + 2, 470, 472),
+        box(x0, x1, b - 2, b + 14, 470, 472),
+    )
+    low = [(x, y) for x in (x0 + 12, x1 - 12) for y in (a - 7.5, b + 7.5)]
+    m.add(
+        'stand',
+        cut(stand, *(hz(4.5, x, y, z0 - 3, z0 + 1) for x, y in feet), *(hz(4.5, x, y, 469, 473) for x, y in low)),
+        'steel sheet 2 mm, folded',
+        'Screw it below the hood on the bench, with the heads inside the hood: the key goes in through the mouth.',
+    )
+    m.screws.update({'M4x12 with nut': 4, 'M4x8': 4})
+    [m.hole('Bed', 'z', (x, y, 470.0), 3.3, 10, 'M4 thread, through, stand of the hood') for x, y in low]
+    L.append(m)
+
+    # the printer: the collar on its rear wall, and behind it a hole that makes the pressure for the switch
+    m = one(
+        'H-Polymer_outlet',
+        'H-Polymer',
+        'wall1',
+        'fixed',
+        'Here the fume extractor draws 60 m3/h out of the chamber. The hole of 59 mm in the wall is smaller than the hose: it makes the 60 Pa that the pressure switch needs.',
+    )
+    m.replaces = []
+    x, y, z = 1183.0, 2034.0, 760.0
+    m.add('collar', K.collar(Part, V, (x, y, z), (1, 0, 0)), 'ASA, printed', K.COLLAR)
+    m.screws['M4x10'] += 4
+    m.hole('wall1', 'x', (x, y, z), 59, 6, 'opening, through: outlet to the fume extractor')
+    for u, v in K.CORNERS:
+        m.hole('wall1', 'x', (x, y + u, z + v), 3.3, 6, 'M4 thread, through, collar of the hose')
+    L.append(m)
+
+    # the oven: a canopy above its mouth, a flat duct over the header, a pipe with the flow meter
+    m = one(
+        'N09_canopy',
+        'N09',
+        'Header',
+        'fixed',
+        'Catches the smoke of the flux above the mouth of the oven. It does not draw from the hot space: that would cool the oven by more than its heaters can give. 40 m3/h go to the fume extractor.',
+    )
+    m.replaces = []
+    yb, top, zb = 2213.75, 889.0, 800.0
+    a, b, yf = 832.0, 1168.0, yb - 122.0
+    p, q = 1026.0, 1166.0  # the duct, beside the drive of the gate
+    step, end = yb + 34.0, yb + 122.0
+    scr = (852.0, 915.0, 1060.0, 1146.0)
+    m.add(
+        'canopy',
+        cut(
+            fuse(
+                box(a, b, yf, yb, top - 1, top),
+                box(a, b, yf, yf + 1, zb, top),
+                box(a, a + 1, yf, yb, zb, top),
+                box(b - 1, b, yf, yb, zb, top),
+                box(a, b, yb - 1, yb, zb, top),
+                box(p + 1, p + 2, yb - 1, yb + 11, 817, 886),
+                box(q - 2, q - 1, yb - 1, yb + 11, 817, 886),
+            ),
+            box(p + 2, q - 2, yb - 2, yb + 1, 816, 888),
+            *(hy(4.5, x, 806.5, yb - 3, yb + 1) for x in scr),
+            *(hx(3.2, yb + 6, z, p - 1, q + 1) for z in (830, 874)),
+        ),
+        'steel sheet 1 mm, zinc plated, folded',
+        'Box, open below. Close its four corners with solder or with a strip and rivets. Two flaps of the opening stand back into the duct.',
+    )
+    sides = [(p, p + 1), (q - 1, q)]
+    nuts = [(yb + 60, 788.0), (yb + 105, 788.0), (yb + 20, 820.0)]
+    m.add(
+        'duct',
+        cut(
+            fuse(
+                box(p, q, yb + 0.1, end, top - 1, top),
+                *(box(u, v, yb + 0.1, end, 815.1, top) for u, v in sides),
+                *(box(u, v, step, end, 781, top) for u, v in sides),
+            ),
+            *(hx(3.2, yb + 6, z, p - 1, q + 1) for z in (830, 874)),
+            *(hx(3.2, y, z, p - 1, q + 1) for y, z in nuts),
+            *(hx(3.2, end - 7, z, p - 1, q + 1) for z in (800, 870)),
+        ),
+        'steel sheet 1 mm, zinc plated, folded',
+        'Top and two sides of the duct, one piece. The sides get deeper behind the header.',
+    )
+    m.add(
+        'duct_floor',
+        cut(
+            fuse(
+                box(p + 1, q - 1, yb + 0.1, step + 1, 814.1, 815.1),
+                box(p + 1, q - 1, step, step + 1, 781, 815.1),
+                box(p + 1, q - 1, step, end - 1.1, 781, 782),
+                *(box(u, v, yb + 12, step + 1, 814.1, 826) for u, v in ((p + 1, p + 2), (q - 2, q - 1))),
+                *(box(u, v, step, end - 14, 781, 794) for u, v in ((p + 1, p + 2), (q - 2, q - 1))),
+            ),
+            *(hx(3.2, y, z, p - 1, q + 1) for y, z in nuts),
+        ),
+        'steel sheet 1 mm, zinc plated, folded',
+        'Floor of the duct. Its front part lies on the header and carries the weight.',
+    )
+    X, Z = 1090.0, 835.0
+    m.add(
+        'duct_end',
+        cut(
+            fuse(
+                box(p + 1, q - 1, end - 1, end, 782.1, top - 1.1),
+                *(box(u, v, end - 12, end, 790, 884) for u, v in ((p + 1, p + 2), (q - 2, q - 1))),
+            ),
+            hy(K.BORE, X, Z, end - 3, end + 1),
+            *(hy(4.5, X + u, Z + v, end - 3, end + 1) for u, v in K.CORNERS),
+            *(hx(3.2, end - 7, z, p - 1, q + 1) for z in (800, 870)),
+        ),
+        'steel sheet 1 mm, zinc plated, folded',
+        'End of the duct with the hole for the pipe.',
+    )
+    m.add('pipe', K.collar(Part, V, (X, end, Z), (0, 1, 0), long=110.0, probe=True), 'ASA, printed', K.PROBE)
+    m.add('probe', hx(12, end + 38, Z, X - 150, X), BU, '', buy=True)
+    m.screws.update({'M4x8': 4, 'M4x12 with nut': 4, 'M3x6 with nut': 14, 'set screw M4x8': 1})
+    for x in scr:
+        m.hole('Header', 'y', (x, yb, 806.5), 3.3, 10, 'M4 thread, 8 deep, canopy of the extraction')
+    L.append(m)
+    return L
+
+
 FEEDS = [
     rail_bars,
     tables,
@@ -4598,6 +4763,7 @@ FEEDS = [
     label_head,
     gate,
     small_items,
+    suction,
 ]
 if __name__ == '__main__':
     sys.exit(main(FEEDS, 'feeds'))

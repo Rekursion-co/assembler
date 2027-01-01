@@ -1507,7 +1507,8 @@ def kit_pieces(B, l, o, r):
         q = 0 if l['name'] == KITS[0] else cabinet_terminals(B.T)  # the board R1 has the terminals of a machine rail
     if l['name'] == 'Extraction':
         n = sum(1 for r in table('Electrical/process_watch.csv') if r['by'] == 'duct' and P.waits(r['machine']))
-        q -= n if part.startswith('gate') or 'gate' in part else 40 / 12 * n if 'hose' in part else 0
+        q -= n if 'gate' in part or 'branch' in part else 40 / 12 * n if 'hose' in part else 0
+        q = 0 if 'water bath' in part and P.waits('H-Finishing') else q  # only its fine dust needs the bath
     elif l['name'].startswith('Bench and Winding') and P.waits('Winding'):
         here = {r['item'] if 'item' in r else r['name'] for r in table('Stations/Bench/purchased.csv')}
         q = q if any(part in h or h in part for h in here) else 0
