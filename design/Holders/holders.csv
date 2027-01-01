@@ -206,3 +206,4 @@ H208,S-Utility-witness,Journal RTC,SC1176,in,pocket block,60x64x82,,2,bore 2,110
 H209,S-Utility-witness,Luminance eye,1601-1112-1000-000,beside,block with arm,2x27x18,,0,bond 1,10.0,"PETG, printed",1,1.12,clean
 H210,S-Utility-witness,Process peak integrator,T201DCH,in,pocket block,61x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,244.92,clean
 H211,S-Utility-witness,Service peak integrator,T201DCH,in,pocket block,61x64x82,,2,bore 2,110.0,"aluminium 6082, milled",1,244.92,clean
+H212,S-Utility-witness,Vacuum gauge and flow meter,PSE541-M5,in,unit of its own,61x64x82,,2,"unit S-Utility-witness_flow: block with both sensors, Units/feeds.pdf",10.0,see the unit,1,,"no file, see fixing"

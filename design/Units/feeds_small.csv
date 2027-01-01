@@ -25,16 +25,18 @@ M3x5 countersunk,1
 M3x6,17
 M3x6 countersunk,24
 M3x6 low head,6
+M3x6 with nut,14
 M3x8,123
 M3x8 countersunk,30
 M3x8 low head,4
 "M4 rivet nut, steel",2
-M4x10,128
+M4x10,132
 M4x10 countersunk,22
 M4x10 low head,4
 M4x100 countersunk,4
 M4x12,58
 M4x12 countersunk,8
+M4x12 with nut,8
 M4x14 countersunk,32
 M4x16,108
 M4x16 countersunk,6
@@ -46,7 +48,7 @@ M4x35,8
 "M4x35 with nut, stainless",4
 M4x40,4
 M4x6,3
-M4x8,11
+M4x8,19
 M4x8 countersunk,6
 "M4x8, stainless",2
 "M5 rivet nut, steel",2
@@ -125,6 +127,7 @@ dowel pin 4x50,2
 dowel pin 5x20,22
 dowel pin 6x30,6
 drying agent bag 50 g,1
+"elbow fitting G1/8, 6 mm hose",3
 "extruder BMG type, 1.75 mm, right hand",1
 "flat belt PU 1.2 mm, 22 mm wide, endless 1405 mm, for rollers from 12 mm",1
 "flat belt PU 1.2 mm, 22 mm wide, endless 1500 mm, for rollers from 12 mm",1
@@ -154,6 +157,7 @@ nut M5,5
 "pulley T5 12T, belt 25 mm, bore 5",14
 "push-in coupling to press into 8 mm bore, for tube of 4 mm",1
 "push-in fitting G1/8 female, 6 mm hose",18
+"push-in fitting M5, 4 mm hose",2
 "rail MGN12, 1500 mm",2
 "rail MGN12, 300 mm",2
 "rail MGN12, 570 mm",1
@@ -167,12 +171,13 @@ rigid clamp coupling 12 mm to the shaft of the jack,2
 roller table VRU2080,1
 roller table VRU2110,2
 "screw jack LMK2.5, turning screw Tr14x4 x 110 mm, flange nut",2
-sealing washer G1/8,18
+sealing washer G1/8,21
 set screw M3x3,5
 set screw M3x6,1
 set screw M4x5,1
+set screw M4x8,1
 set screw M5x16,1
-set screw M5x8,4
+set screw M5x8,5
 "set screw M6x12, flat end",4
 shaft ring 8x0.8,3
 shim 6x8 between bearing and side plate,32
@@ -189,7 +194,6 @@ spring plunger M6,1
 "stripe film 20 lines per mm, on order",1
 "threaded rod M8, 8.8, 339 mm",8
 thumb screw M3x8,4
-"valve 24 V, 5 mm hose",2
 washer M3,4
 washer M4,22
 washer M5,5

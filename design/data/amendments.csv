@@ -349,6 +349,7 @@ H-Turning,Cassette seat,square bar instead of round,"Its guide is a bought rail 
 L-Dispatch-station,Macro lens,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
 L-Issue-rack,X slider-105,removed,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
 L-Issue-rack,Y mover310,removed,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
+L-Issue-rack,check valve cup,rubber to bought,Purchased cup with a threaded fitting.
 L-Issue-rack,overhang,resized on y,The overhang met the bridge on 4 mm only. It now runs under the full width of the bridge.
 L-Lot-gate,Bridge ADC,removed,Not needed: a terminal on the rail of the machine reads the bridge.
 L-Lot-gate,Lens,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."

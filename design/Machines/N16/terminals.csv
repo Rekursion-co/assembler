@@ -13,9 +13,4 @@ slot,terminal,channel,use,setting
 3,AI8,2,N16/R7 Theta table position,"0 to 5 V, jumper off"
 3,AI8,3,N16/F8a Pressure servo position,"0 to 5 V, jumper off"
 3,AI8,4,N16/F8b Pressure servo position,"0 to 5 V, jumper off"
-3,AI8,5,Vacuum level,"0 to 5 V, jumper off"
-4,DIO8,1,Vacuum pump,
-4,DIO8,2,Vacuum valve,
 4,DIO8,9,SPI projector,
-4,DIO8,10,Vacuum valve,
-5,RL8,1,Vacuum pump,

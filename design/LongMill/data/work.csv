@@ -847,7 +847,7 @@ Outlines/L-Issue-rack_005_o_zn.nc,L-Issue-rack_005,1,soft,360.0,120.0,25.0,outli
 Outlines/N01_040_o_zp.nc,N01_040,1,soft,800.0,800.0,54.0,outline,,0,0,0,,0,0,0,too big,0,0,
 Outlines/N01_041_o_zp.nc,N01_041,1,steel,716.5,40.0,15.0,outline,bed,0,71885,2343.5,H10:1772.1 E10:407.4 E6:135.7 E6X:28.3,198,0,0,,1,0,clamps
 Outlines/N01_042_o_zp.nc,N01_042,1,steel,668.5,40.0,15.0,outline,bed,0,67277,2217.4,H10:1668.2 E10:385.2 E6:135.7 E6X:28.3,198,0,0,,1,0,clamps
-Outlines/N01_089_o_zp.nc,N01_089,1,soft,756.0,174.0,20.0,outline,bed,0,74097,591.2,E10:479.2 E6:111.9,42,0,0,,0,8,clamps
+Outlines/N01_085_o_zp.nc,N01_085,1,soft,756.0,174.0,12.0,outline,bed,0,74097,591.2,E10:479.2 E6:111.9,42,0,0,,0,0,clamps
 Outlines/N01_X2_jaw_drive-1_rail_h_xp.nc,N01_X2_jaw_drive-1_rail,1,soft,20.0,8.0,169.9,holes,end,6,0,109.7,HC:15.2 H3.3:16.7 HT4:77.8,0,0,0,,0,0,clamps
 Outlines/N01_X2_jaw_drive-1_rail_h_yn.nc,N01_X2_jaw_drive-1_rail,1,soft,169.9,8.0,20.0,holes,bed,6,0,21.4,C10:2.1 D3.3:2.4 T4:16.9,0,0,0,,0,0,clamps
 Outlines/N01_X2_jaw_drive-1_rail_h_zn.nc,N01_X2_jaw_drive-1_rail,1,soft,169.9,20.0,8.0,holes,bed,24,0,93.3,C10:8.2 D2.5:9.8 T3:75.2,0,0,0,,0,0,clamps
@@ -980,6 +980,9 @@ Outlines/feeds_H-Polymer_F7_dock_h_xn.nc,feeds_H-Polymer_F7_dock,1,soft,135.0,65
 Outlines/feeds_H-Polymer_F7_dock_h_yn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,65.0,135.0,holes,end,3,0,0,,0,0,0,"2 of 3, drill 5, 18 mm deep: by hand",0,0,clamps
 Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,holes,bed,14,0,1108.7,C10:6.2 D3.3:2.1 D5.5:4.3 T4:12.2 E10:1083.9,0,0,0,,15,0,clamps
 Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,outline,bed,0,2814179,21197.2,E10:2806.4 H10L:7567.2 E10L:112.3 E10M:8162.1 H10X:1851.8 E10X:697.4,515,0,0,,0,15,clamps
+Outlines/feeds_H-Stock-saw_hood_stand_h_zn.nc,feeds_H-Stock-saw_hood_stand,1,steel,108.0,70.0,125.0,holes,bed,8,0,11.4,C10:4.1 D4.5:7.3,0,0,0,,0,0,clamps
+Outlines/feeds_H-Stock-saw_hood_stand_h_zp.nc,feeds_H-Stock-saw_hood_stand,1,steel,108.0,70.0,125.0,holes,bed,8,0,11.4,C10:4.1 D4.5:7.3,0,0,0,,0,0,clamps
+Outlines/feeds_H-Stock-saw_hood_stand_o_xp.nc,feeds_H-Stock-saw_hood_stand,1,steel,125.0,108.0,70.0,outline,bed,0,892573,57982.4,H10:5716.0 E10:1044.4 H10L:10191.9 E10L:2577.6 H10M:16346.0 E10M:4898.0 H10X:12844.1 E10X:4364.6,2743,0,0,,0,0,clamps
 Outlines/feeds_N01_F4_a_plate_inner_h_xn.nc,feeds_N01_F4_a_plate_inner,1,soft,93.2,42.0,6.0,holes,bed,10,0,37.8,C10:5.2 D3.3:5.2 E3X:27.5,0,0,0,,0,0,clamps
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,feeds_N01_F4_a_plate_inner,1,soft,93.2,42.0,6.0,outline,bed,0,9376,144.9,E10:54.7 E6:31.3 E4:58.8,52,0,0,,0,0,clamps
 Outlines/feeds_N01_F4_a_plate_outer_h_xn.nc,feeds_N01_F4_a_plate_outer,1,soft,93.2,42.0,6.0,holes,bed,4,0,39.5,C10:1.0 E3X:27.5 E10:7.8 B:3.1,0,0,0,,0,0,clamps
@@ -1024,6 +1027,25 @@ Outlines/feeds_N09_F4_coil_frame_h_zn.nc,feeds_N09_F4_coil_frame,1,steel,132.0,8
 Outlines/feeds_N09_F4_coil_frame_o_xn.nc,feeds_N09_F4_coil_frame,1,steel,83.0,24.4,132.0,outline,,0,0,0,,0,0,0,too big,0,0,
 Outlines/feeds_N09_F4_coil_frame_o_xp.nc,feeds_N09_F4_coil_frame,1,steel,83.0,24.4,132.0,outline,,0,0,0,,0,0,0,too big,0,0,
 Outlines/feeds_N09_F4_coil_frame_o_zp.nc,feeds_N09_F4_coil_frame,1,steel,132.0,83.0,35.0,outline,bed,0,152773,6651.6,H10:3235.1 E10:1117.6 H10L:367.1 E10L:234.1 E6:744.4 E6X:953.3,1061,0,0,,0,10.6,clamps
+Outlines/feeds_N09_canopy_canopy_h_xn.nc,feeds_N09_canopy_canopy,1,steel,133.0,89.0,336.0,holes,pit,4,0,0,,0,0,0,"2 of 4, hole 3.2 mm, 142 mm deep: no cutter is so slim and so long",0,0,
+Outlines/feeds_N09_canopy_canopy_h_yn.nc,feeds_N09_canopy_canopy,1,steel,336.0,89.0,133.0,holes,pit,8,0,7.2,D4.5:7.2,0,0,0,,0,0,clamps
+Outlines/feeds_N09_canopy_canopy_o_yn.nc,feeds_N09_canopy_canopy,1,steel,336.0,89.0,133.0,outline,,0,0,0,,0,0,0,too big,0,0,
+Outlines/feeds_N09_canopy_canopy_o_zp.nc,feeds_N09_canopy_canopy,1,steel,336.0,133.0,89.0,outline,bed,0,3211952,165722.9,H10:15074.4 E10:1728.8 H10L:25584.2 E10L:6237.1 H10M:40775.6 E10M:12322.0 H10X:47021.4 E10X:16353.2 E6:415.6 E6X:210.5,5071,535552,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_end_h_xn.nc,feeds_N09_canopy_duct_end,1,steel,105.8,12.0,138.0,holes,end,4,0,15.2,HC:15.2,0,0,0,"2 of 4, drill 3.2, 140 mm deep: by hand",0,0,clamps
+Outlines/feeds_N09_canopy_duct_end_h_yn.nc,feeds_N09_canopy_duct_end,1,steel,138.0,105.8,12.0,holes,bed,8,0,10.4,C10:4.1 D4.5:6.3,0,0,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_end_o_yn.nc,feeds_N09_canopy_duct_end,1,steel,138.0,105.8,12.0,outline,bed,0,79729,6447.4,H10:1434.5 E10:895.3 E6:1391.7 E4:434.5 E4X:147.2 E3X:848.9 E2X:1295.2,1395,0,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_end_o_yp.nc,feeds_N09_canopy_duct_end,1,steel,138.0,105.8,12.0,outline,bed,0,155050,5101.7,H10:3080.4 E10:841.0 E6:806.6 E4X:157.7 E3X:82.9 E2X:133.1,564,0,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_end_o_zn.nc,feeds_N09_canopy_duct_end,1,steel,138.0,12.0,105.8,outline,bed,0,49694,9724.9,H10:787.6 E10:310.8 H10L:618.7 E10L:979.6 H10M:1017.4 E10M:1921.2 H10X:1252.0 E10X:2608.1 E6:141.7 E6X:87.9,1048,5216,0,too slim to hold,0,0,
+Outlines/feeds_N09_canopy_duct_end_o_zp.nc,feeds_N09_canopy_duct_end,1,steel,138.0,12.0,105.8,outline,bed,0,48250,16622.7,H10:533.2 E10:309.9 H10L:590.4 E10L:846.3 H10M:950.9 E10M:1551.5 H10X:1181.9 E10X:2144.3 E6:78.4 E6X:185.8 E4:619.3 E4X:7630.7,1212,5216,0,too slim to hold,0,0,
+Outlines/feeds_N09_canopy_duct_floor_h_xn.nc,feeds_N09_canopy_duct_floor,1,steel,120.8,45.0,138.0,holes,end,6,0,22.8,HC:22.8,0,0,0,"3 of 6, drill 3.2, 140 mm deep: by hand",0,0,clamps
+Outlines/feeds_N09_canopy_duct_floor_o_yn.nc,feeds_N09_canopy_duct_floor,1,steel,138.0,45.0,120.8,outline,bed,0,386403,26489.8,H10:2374.4 E10:321.1 H10L:3462.8 E10L:1025.0 H10M:5598.2 E10M:1836.3 H10X:6600.1 E10X:2466.4 E6:7.9 E6X:73.9 E4X:2723.9,2256,51633,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_floor_o_yp.nc,feeds_N09_canopy_duct_floor,1,steel,138.0,45.0,120.8,outline,bed,0,203746,13376.0,H10:2696.2 E10:441.9 H10L:2467.2 E10L:1087.8 H10M:1082.0 E10M:1520.9 H10X:1320.2 E10X:2355.9 E6:20.8 E6X:186.7 E4X:196.4,1494,9570,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_floor_o_zn.nc,feeds_N09_canopy_duct_floor,1,steel,138.0,120.8,45.0,outline,bed,0,559398,17088.5,H10:6486.8 E10:325.4 H10L:8121.5 E10L:1950.0 E6:204.9,911,54,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_floor_o_zp.nc,feeds_N09_canopy_duct_floor,1,steel,138.0,120.8,45.0,outline,bed,0,153033,3874.0,H10:1840.9 E10:183.5 H10L:1640.8 E10L:208.8,364,0,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_h_xn.nc,feeds_N09_canopy_duct,1,steel,121.9,108.0,140.0,holes,pit,14,0,7.2,C10:7.2,0,0,0,"7 of 14, hole 3.2 mm, 142 mm deep: no cutter is so slim and so long",0,0,clamps
+Outlines/feeds_N09_canopy_duct_o_yn.nc,feeds_N09_canopy_duct,1,steel,140.0,108.0,121.9,outline,bed,0,940031,78854.4,H10:5216.9 E10:1998.4 H10L:9065.3 E10L:5048.6 H10M:14282.2 E10M:9259.0 H10X:16281.3 E10X:11618.2 E6:2177.4 E6X:3907.0,6218,270241,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_o_yp.nc,feeds_N09_canopy_duct,1,steel,140.0,108.0,121.9,outline,bed,0,904557,74028.1,H10:5375.3 E10:1862.4 H10L:8857.8 E10L:5656.1 H10M:13611.1 E10M:11821.1 H10X:13651.4 E10X:12747.5 E6:445.5,7131,273272,0,,0,0,clamps
+Outlines/feeds_N09_canopy_duct_o_zp.nc,feeds_N09_canopy_duct,1,steel,140.0,121.9,108.0,outline,bed,0,1042902,82223.1,H10:6512.0 E10:1656.7 H10L:10641.5 E10L:5303.2 H10M:14508.8 E10M:11677.8 H10X:16185.4 E10X:15202.9 E6:534.8,6562,314043,0,,0,0,clamps
 Outlines/feeds_N11_Y2_a_side_free_h_xn.nc,feeds_N11_Y2_a_side_free,1,soft,260.0,42.075,4.0,holes,bed,14,0,21.7,C10:6.2 D4.5:2.3 D5.5:4.7 E10:6.2 B:2.4,0,0,0,,0,0,clamps
 Outlines/feeds_N11_Y2_a_side_free_o_xp.nc,feeds_N11_Y2_a_side_free,1,soft,260.0,42.075,4.0,outline,bed,0,2518,37.6,E10:26.2 E6:5.8 E4:5.5,8,0,0,,0,0,clamps
 Outlines/feeds_N11_Y2_a_side_motor_h_xn.nc,feeds_N11_Y2_a_side_motor,1,soft,260.0,42.075,4.0,holes,bed,20,0,21.7,C10:10.3 D3.3:4.5 D4.5:2.3 D5.5:4.7,0,0,0,,0,0,clamps
@@ -1091,6 +1113,10 @@ Outlines/feeds_N17_X1_slide_h_zn.nc,feeds_N17_X1_slide,1,soft,755.0,140.0,28.0,h
 Outlines/feeds_N17_X1_slide_o_zn.nc,feeds_N17_X1_slide,1,soft,755.0,140.0,28.0,outline,bed,0,179125,1181.0,E10:467.2 E6:223.4 E6X:57.0 E4:278.8 E4X:154.6,187,0,0,,0,0,clamps
 Outlines/feeds_N17_X1_slide_o_zp.nc,feeds_N17_X1_slide,1,soft,755.0,140.0,30.0,outline,bed,0,1298961,4373.9,E10:3631.3 H10L:383.9 E10L:134.2 E6X:224.5,203,0,0,,2,0,clamps
 Outlines/feeds_N17_Z3_lug_h_xn.nc,feeds_N17_Z3_lug,1,soft,16.0,9.6,2.5,holes,bed,2,0,4.3,C10:1.0 D3.3:1.0 H10:2.3,0,0,0,,0.05,0,clamps
+Outlines/feeds_N17_air_air_bar_1_h_yp.nc,feeds_N17_air_air_bar_1,1,soft,16.0,10.0,120.0,holes,bed,3,0,36.7,C10:1.0 D4.2:3.2 T6:32.5,0,0,0,,0,0,clamps
+Outlines/feeds_N17_air_air_bar_1_o_zp.nc,feeds_N17_air_air_bar_1,1,soft,120.0,16.0,10.0,outline,bed,0,2098,48.5,E4:48.5,6,0,0,,0,0,clamps
+Outlines/feeds_N17_air_air_bar_2_h_yp.nc,feeds_N17_air_air_bar_2,1,soft,16.0,10.0,120.0,holes,bed,3,0,36.7,C10:1.0 D4.2:3.2 T6:32.5,0,0,0,,0,0,clamps
+Outlines/feeds_N17_air_air_bar_2_o_zp.nc,feeds_N17_air_air_bar_2,1,soft,120.0,16.0,10.0,outline,bed,0,2098,48.5,E4:48.5,6,0,0,,0,0,clamps
 Outlines/feeds_N17_leaf_leaf_h_xp.nc,feeds_N17_leaf_leaf,10,soft,235.0,70.0,8.2,holes,bed,2,0,17.2,E2X:17.2,0,0,0,,0,0,clamps
 Outlines/feeds_N17_leaf_leaf_o_xn.nc,feeds_N17_leaf_leaf,10,soft,235.0,70.0,8.2,outline,bed,0,64814,132.4,E10:132.4,6,0,0,,0,0,clamps
 Outlines/feeds_N17_leaf_leaf_o_xp.nc,feeds_N17_leaf_leaf,10,soft,235.0,70.0,8.2,outline,bed,0,51827,117.9,E10:117.9,5,0,0,,0,0,clamps
@@ -1178,8 +1204,6 @@ Outlines/feeds_S-Service-cassette_Y1_bar_L_h_zn.nc,feeds_S-Service-cassette_Y1_b
 Outlines/feeds_S-Service-cassette_Y1_bar_L_h_zp.nc,feeds_S-Service-cassette_Y1_bar_L,1,steel,600.0,30.0,20.0,holes,bed,8,0,19.8,C10:4.1 D4.5:15.7,0,0,0,,0,0,clamps
 Outlines/feeds_S-Service-cassette_Y1_bar_R_h_zn.nc,feeds_S-Service-cassette_Y1_bar_R,1,steel,600.0,30.0,20.0,holes,bed,80,0,1277.9,C10:28.8 D2.5:102.9 D4.2:16.9 D6.5:16.6 E6:163.4 T3:949.3,0,0,0,,0,0,clamps
 Outlines/feeds_S-Service-cassette_Y1_bar_R_h_zp.nc,feeds_S-Service-cassette_Y1_bar_R,1,steel,600.0,30.0,20.0,holes,bed,8,0,19.8,C10:4.1 D4.5:15.7,0,0,0,,0,0,clamps
-Outlines/feeds_belt_clamp_toothed_plate_h_zn.nc,feeds_belt_clamp_toothed_plate,14,soft,25.0,22.0,6.0,holes,bed,4,0,4.7,C10:2.1 D4.5:2.6,0,0,0,,0,0,clamps
-Outlines/feeds_belt_clamp_toothed_plate_o_zn.nc,feeds_belt_clamp_toothed_plate,14,soft,25.0,22.0,6.0,outline,bed,0,0,0,,0,0,0,no cutter reaches it,0,0,
 Outlines/own_N07_Y3_link_h_zp.nc,own_N07_Y3_link,1,steel,119.0,24.5,20.0,holes,bed,6,0,852.0,C10:2.1 E2X:346.8 R:2.5 H10:500.7,0,0,0,,8.4,0,clamps
 Outlines/own_N07_Y3_link_o_xp.nc,own_N07_Y3_link,1,steel,24.5,11.6,119.0,outline,bed,0,17545,4008.7,H10:289.2 E10:46.0 H10L:651.1 E10L:111.0 H10M:1193.4 E10M:210.3 H10X:989.2 E10X:518.5,1579,1300,0,too slim to hold,0,0,
 Outlines/own_N07_Y3_link_o_zn.nc,own_N07_Y3_link,1,steel,119.0,24.5,20.0,outline,bed,0,29392,1014.9,H10:872.6 E10:94.8 E6:47.4,112,1,0,,0,8.4,clamps
@@ -2362,7 +2386,7 @@ Programs/H-Polymer/025_yn.nc,H-Polymer_025,1,soft,390.0,354.0,6.0,holes,bed,8,0,
 Programs/H-Polymer/027_zn.nc,H-Polymer_027,1,soft,622.0,592.0,10.0,holes,bed,50,0,348.2,C10:17.5 D4.2:26.4 D5:1.2 T6:303.0,0,0,0,,0,0,clamps
 Programs/H-Polymer/028_zn.nc,H-Polymer_028,1,soft,580.0,360.0,6.0,holes,bed,36,0,80.0,C10:16.5 D2.5:7.5 D4.5:15.8 T3:40.2,0,0,0,,0,0,clamps
 Programs/H-Polymer/H-Polymer_002_f_xp.nc,H-Polymer_002,1,soft,90.0,85.0,90.0,outline,bed,0,0,74.0,E10:74.0,3,0,0,,5,0,clamps
-Programs/H-Stock-saw/001_zn.nc,H-Stock-saw_001,1,soft,700.0,510.0,250.0,holes,pit,146,0,0,,0,0,0,"98 of 146, hole 4.2 mm, 252 mm deep: no cutter is so slim and so long",0,0,
+Programs/H-Stock-saw/001_zn.nc,H-Stock-saw_001,1,soft,700.0,510.0,250.0,holes,pit,158,0,0,,0,0,0,"106 of 158, hole 4.2 mm, 252 mm deep: no cutter is so slim and so long",0,0,
 Programs/H-Stock-saw/003_zn.nc,H-Stock-saw_003,1,soft,260.0,42.0,106.0,holes,bed,32,0,8.2,C10:8.2,0,0,0,"24 of 32, hole 10 mm, 91 mm deep: no cutter is so slim and so long",0,0,clamps
 Programs/H-Stock-saw/004_zn.nc,H-Stock-saw_004,1,soft,260.0,42.0,106.0,holes,bed,32,0,8.2,C10:8.2,0,0,0,"24 of 32, hole 10 mm, 91 mm deep: no cutter is so slim and so long",0,0,clamps
 Programs/H-Stock-saw/005_zn.nc,H-Stock-saw_005,1,soft,478.0,150.0,15.0,holes,bed,54,0,734.8,C10:18.5 D2.5:8.3 D3.3:8.3 E3X:283.1 T3:45.9 T4:56.8 T6:131.1 E10:182.8,0,0,0,,1,0,clamps
@@ -2380,7 +2404,7 @@ Programs/H-Turning/020_xn.nc,H-Turning_020,1,soft,340.0,245.0,5.0,holes,bed,8,0,
 Programs/H-Turning/021_yn.nc,H-Turning_021,1,soft,340.0,328.0,5.0,holes,bed,20,0,22.9,C10:10.3 D5.5:12.6,0,0,0,,0,0,clamps
 Programs/H-Turning/022_yp.nc,H-Turning_022,1,soft,340.0,328.0,5.0,holes,bed,16,0,17.9,C10:8.2 D3.3:9.6,0,0,0,,0,0,clamps
 Programs/H-Turning/025_zn.nc,H-Turning_025,1,soft,362.0,282.0,10.0,holes,bed,60,0,374.1,C10:20.6 D4.2:33.0 T6:320.5,0,0,0,,0,0,clamps
-Programs/Jigs/J08_zn.nc,Jigs_J08,1,soft,425.0,240.0,20.0,holes,bed,36,0,84.7,C10:18.5 D3.3:30.5 D4.2:28.5 D4.5:7.0,0,0,0,,0,0,clamps
+Programs/Jigs/J08_zn.nc,Jigs_J08,1,soft,425.0,240.0,20.0,holes,bed,45,0,254.3,C10:22.7 D3.3:45.8 D4.2:28.5 D4.5:7.0 E10:150.2,0,0,0,,0,0,clamps
 Programs/Jigs/J09_zn.nc,Jigs_J09,1,soft,545.0,305.0,20.0,holes,bed,40,0,95.0,C10:20.6 D3.3:45.8 D4.2:28.5,0,0,0,,0,0,clamps
 Programs/Jigs/J18_zn.nc,Jigs_J18,1,soft,550.0,340.0,20.0,holes,bed,32,0,73.0,C10:16.5 D3.3:22.9 D5.5:33.7,0,0,0,,0,0,clamps
 Programs/L-Dispatch-station/001_zn.nc,L-Dispatch-station_001,1,soft,338.0,184.0,246.0,holes,pit,79,0,119.6,C10:8.2 D3.3:17.7 T4:93.7,0,0,0,"42 of 79, hole 3.3 mm, 248 mm deep: no cutter is so slim and so long",0,0,clamps
@@ -2429,7 +2453,7 @@ Programs/L-Recovery-bench/024_zp.nc,L-Recovery-bench_024,1,steel,44.0,20.0,118.0
 Programs/L-Recovery-bench/028_zn.nc,L-Recovery-bench_028,1,soft,702.0,617.0,10.0,holes,bed,56,0,391.4,C10:19.6 D4.2:29.7 D5:1.2 T6:340.8,0,0,0,,0,0,clamps
 Programs/N01/005_xn.nc,N01_005,1,soft,2436.0,100.0,60.0,holes,bed,105,0,565.4,C10:36.1 D3.3:84.5 T4:444.8,0,0,0,,0,0,clamps
 Programs/N01/007_xp.nc,N01_007,1,soft,2436.0,100.0,60.0,holes,bed,105,0,565.4,C10:36.1 D3.3:84.5 T4:444.8,0,0,0,,0,0,clamps
-Programs/N01/011_yp.nc,N01_011,1,soft,586.0,40.0,160.0,holes,pit,32,0,8.2,C10:8.2,0,0,0,"24 of 32, hole 8 mm, 110 mm deep: no cutter is so slim and so long",0,0,clamps
+Programs/N01/011_yn.nc,N01_011,1,soft,586.0,40.0,160.0,holes,pit,36,0,466.8,C10:12.4 D5:22.4 E4X:223.5 T6:196.9 R:11.7,0,0,0,,0,0,clamps
 Programs/N01/011_zn.nc,N01_011,1,soft,586.0,160.0,40.0,holes,bed,108,0,441.7,C10:37.1 D2.5:31.0 D3.3:32.5 T3:140.7 T4:200.3,0,0,0,,0,0,clamps
 Programs/N01/023_yn.nc,N01_023,1,soft,86.0,28.0,184.0,holes,end,27,0,510.5,HC:68.4 H2.5:66.6 H3.3:17.4 HT3:270.7 HT4:87.3,0,0,0,,0,0,clamps
 Programs/N01/023_yp.nc,N01_023,1,soft,86.0,28.0,184.0,holes,end,12,0,231.5,HC:30.4 H2.5:19.0 H3.3:17.4 HT3:77.4 HT4:87.3,0,0,0,,0,0,clamps
@@ -2454,7 +2478,7 @@ Programs/N01/042_zn.nc,N01_042,1,steel,668.5,40.0,14.0,holes,bed,6,0,80.6,C10:2.
 Programs/N01/045_zn.nc,N01_045,1,steel,1210.0,40.0,10.0,holes,bed,52,0,383.2,C10:24.7 D4.5:16.7 D4.2:99.4 D6.5:85.4 E4:156.9,0,0,0,,0,0,clamps
 Programs/N01/046_zn.nc,N01_046,1,steel,1210.0,40.0,10.0,holes,bed,52,0,383.2,C10:24.7 D4.5:16.7 D4.2:99.4 D6.5:85.4 E4:156.9,0,0,0,,0,0,clamps
 Programs/N01/050_zn.nc,N01_050,1,soft,100.0,96.0,5.0,holes,bed,14,0,16.6,C10:8.2 D4.5:2.5 D6.5:5.9,0,0,0,,0,0,clamps
-Programs/N01/089_zn.nc,N01_089,1,soft,756.0,174.0,20.0,holes,bed,42,0,1873.0,C10:14.4 D3.3:13.0 D4.5:9.9 D5:7.4 E4:16.9 T4:67.8 T6:101.1 E10:1642.6,0,0,0,,8,0,clamps
+Programs/N01/085_zn.nc,N01_085,1,soft,756.0,174.0,12.0,holes,bed,42,0,230.4,C10:14.4 D3.3:13.0 D4.5:9.9 D5:7.4 E4:16.9 T4:67.8 T6:101.1,0,0,0,,0,0,clamps
 Programs/N02/001_zn.nc,N02_001,1,soft,490.0,230.0,8.0,holes,bed,90,0,321.0,C10:30.9 D2:4.4 D3.3:24.8 D4.5:20.8 E4:59.2 T2:24.4 T4:156.5,0,0,0,,0,0,clamps
 Programs/N02/013_xn.nc,N02_013,1,soft,28.0,12.0,186.0,holes,end,6,0,138.7,HC:15.2 H3.3:19.3 HT4:104.3,0,0,0,,0,0,clamps
 Programs/N02/013_xp.nc,N02_013,1,soft,28.0,12.0,186.0,holes,end,6,0,138.7,HC:15.2 H3.3:19.3 HT4:104.3,0,0,0,,0,0,clamps

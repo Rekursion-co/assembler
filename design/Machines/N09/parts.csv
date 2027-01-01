@@ -34,7 +34,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 033,Filtered cooling inlet,41,BUY,purchased,60x60x64,0.2304,none,fan,110.0,0
 034,Heater fan,39,BUY,purchased,130x78x70,0.7098,none,axis N09/F4,110.0,0
 035,Gate guideR,21,MAKE,EN AW-6082-T6,18x25x245,0.2977,"as machined, bare",mechanical,229.9,8
-036,Header,31,MAKE,S275JR,344x25x15,1.0127,"primer and one coat, but threads, fits and contact faces bare",mechanical,435.5,8
+036,Header,31,MAKE,S275JR,344x25x15,1.0127,"primer and one coat, but threads, fits and contact faces bare",mechanical,435.5,12
 037,Gate servo,32,BUY,purchased,42x25x48,0.0504,none,axis N09/Z2,35.0,0
 038,Sole plate,B001,MAKE,EN AW-6082-T6,652x819.5x10,14.4265,"as machined, bare",mechanical,432.6,32
 039,Land 6 SkidL,B002,MAKE,EN AW-6082-T6,12x48x116,0.1804,"as machined, bare",mechanical,111.3,2

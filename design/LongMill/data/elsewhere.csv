@@ -317,7 +317,7 @@ Programs,L-Lot-gate_001,1,400 x 248 x 220,only the pit holds it,second used mill
 Programs,L-Recovery-bench_001,1,690 x 600 x 377,only the pit holds it,first used mill,a milling shop,"on blocks on the table, clamped at its lower frame",6,0.50,0.44,0.18
 Programs,L-Recovery-bench_024,1,118 x 44 x 20,only a vice holds it,second used mill,a milling shop,in the vice,2,0.00,0.11,0.04
 Programs,L-Recovery-bench_028,1,702 x 617 x 10,no place for the clamps,first used mill,a milling shop,"in the vice with soft jaws, or on tape",4,0.33,0.20,0.08
-Programs,N01_011,1,586 x 160 x 40,only the pit holds it,first used mill,a milling shop,"on blocks on the table, clamped at its lower frame",2,0.00,0.37,0.15
+Programs,N01_011,1,586 x 160 x 40,only the pit holds it,first used mill,a milling shop,"on blocks on the table, clamped at its lower frame",2,0.00,0.40,0.16
 Programs,N01_023,1,184 x 86 x 28,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",3,0.00,0.22,0.09
 Programs,N01_033,1,150 x 148 x 12,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",3,0.00,0.22,0.09
 Programs,N01_034,1,150 x 148 x 12,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.19,0.08
@@ -339,9 +339,6 @@ Programs,N05_002,1,108 x 18 x 18,only a vice holds it,second used mill,a milling
 Programs,N05_003,1,108 x 18 x 18,only a vice holds it,second used mill,a milling shop,in the vice,1,0.00,0.05,0.02
 Programs,N05_004,1,110 x 100 x 14,cutter too long over so high a blank,second used mill,a milling shop,"in the vice, with a longer holder",2,0.00,0.09,0.04
 Programs,N05_005,1,110 x 100 x 14,cutter too long over so high a blank,second used mill,a milling shop,"in the vice, with a longer holder",3,0.00,0.15,0.06
-Outlines,N05_010,1,40 x 15 x 14,only a vice holds it,second used mill,a milling shop,in the vice,1,0.00,0.04,0.02
-Outlines,N05_011,1,40 x 15 x 14,only a vice holds it,second used mill,a milling shop,in the vice,1,0.00,0.04,0.02
-Outlines,N05_014,1,40 x 15 x 14,only a vice holds it,second used mill,a milling shop,in the vice,1,0.00,0.04,0.02
 Programs,N06_011,1,175 x 40 x 20,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",4,0.00,0.21,0.08
 Programs,N06_013,1,135 x 30 x 7,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
 Programs,N06_014,1,135 x 30 x 7,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
@@ -443,6 +440,7 @@ Programs,S-Utility-witness_034,1,116 x 48 x 46.92,only a vice holds it,second us
 Programs,S-Utility-witness_035,1,116 x 48 x 46.92,only a vice holds it,second used mill,a milling shop,in the vice,1,0.00,0.05,0.02
 Programs,S-Utility-witness_036,1,116 x 48 x 46.92,only a vice holds it,second used mill,a milling shop,in the vice,1,0.00,0.05,0.02
 Programs,S-Utility-witness_037,1,116 x 48 x 46.92,only a vice holds it,second used mill,a milling shop,in the vice,1,0.00,0.05,0.02
+Outlines,feeds_A-Datum-press_cell_seat_housing,1,28 x 28 x 9.6,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.39,0.16
 Outlines,feeds_E-Conversion_Y1_belt_clamp,1,40 x 22.5 x 5,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.39,0.16
 Outlines,feeds_E-Winder_coupler_sleeve,1,40 x 12 x 10,no cutter reaches it,a shop with a wire,a shop with a wire,corner that no cutter fills,4,0.00,0.35,0.14
 Outlines,feeds_N01_F4_a_plate_inner,1,93.2 x 42 x 6,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.28,0.11
@@ -478,7 +476,8 @@ Outlines,feeds_N17_X1_cover,1,757 x 70 x 41,both sides reach below the bars,firs
 Outlines,feeds_N17_X1_lug,1,40 x 24 x 8,only a vice holds it,second used mill,a milling shop,in the vice,1,0.00,0.08,0.03
 Outlines,feeds_N17_X1_lug_clamp,1,40 x 24 x 5.4,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",2,0.00,0.39,0.16
 Outlines,feeds_N17_X1_roof_clamp,1,26 x 24 x 6.4,only a vice holds it,second used mill,a milling shop,in the vice,2,0.00,0.39,0.16
-Outlines,feeds_N17_leaf_leaf,10,221.6 x 70 x 5.6,both sides reach below the bars,second used mill,a milling shop,in the vice on parallels,20,0.00,1.83,0.73
+Outlines,feeds_N17_Z3_lug,1,16 x 9.6 x 2.5,no place for the clamps,second used mill,a milling shop,"in the vice with soft jaws, or on tape",1,0.00,0.05,0.02
+Outlines,feeds_N17_leaf_leaf,10,235 x 70 x 8.2,both sides reach below the bars,second used mill,a milling shop,in the vice on parallels,20,0.00,1.83,0.73
 Outlines,feeds_N18_F6_0a_side_free,1,810 x 49.275 x 5,too thin to be turned over,first used mill,a milling shop,on a flat plate with double sided tape or under fingers,1,0.00,0.14,0.06
 Outlines,feeds_N18_F6_0a_side_motor,1,810 x 49.275 x 5,too thin to be turned over,first used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.17,0.07
 Outlines,feeds_N18_F6_0b_side_free,1,810 x 49.275 x 5,too thin to be turned over,first used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.17,0.07
@@ -506,7 +505,7 @@ Outlines,feeds_N20_X1_b_side_free,1,188 x 53.075 x 5,too thin to be turned over,
 Outlines,feeds_N20_X1_b_side_motor,1,188 x 53.075 x 5,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.15,0.06
 Outlines,feeds_N20_Y2_a_belt_clamp,1,20 x 18 x 7.6,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.26,0.10
 Outlines,feeds_N20_Y2_b_belt_clamp,1,20 x 18 x 7.6,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,2,0.00,0.26,0.10
-Outlines,feeds_belt_clamp_toothed_plate,14,25 x 22 x 6,only a vice holds it,a shop with a wire,a shop with a wire,corner that no cutter fills,14,0.00,1.38,0.55
+Outlines,feeds_belt_clamp_toothed_plate,14,25 x 22 x 6,only a vice holds it,second used mill,a milling shop,in the vice,0,0.00,0.00,0.00
 Outlines,own_N07_Y3_link,1,119 x 24.5 x 20,too slim to hold,second used mill,a milling shop,in the vice with soft jaws,3,0.00,0.73,0.29
 Outlines,own_N16_R7_strap_1,1,31 x 22 x 4.2,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,1,0.00,0.08,0.03
 Outlines,own_N16_R7_strap_2,1,31 x 22 x 4.2,too thin to be turned over,second used mill,a milling shop,on a flat plate with double sided tape or under fingers,1,0.00,0.08,0.03

@@ -1113,6 +1113,7 @@ feeds_H-Polymer_F7_bracket_o_yn.nc,61x57x43.5,43.5,25.0,9.0
 feeds_H-Polymer_F7_dock_o_zn.nc,342x135x65,65.0,25.0,13.0
 feeds_H-Polymer_Z4_bracket_o_xp.nc,32.5x31.8x24,24.0,16.0,8.0
 feeds_H-Polymer_head_cooling_plate_o_xn.nc,118x69x3,1.7,3.0,8.3
+feeds_H-Stock-saw_hood_stand_o_xp.nc,125x108x70,70.0,25.0,14.0
 feeds_N01_F4_a_plate_inner_o_xp.nc,93.2x42x6,6.0,16.0,8.0
 feeds_N01_F4_a_plate_outer_o_xp.nc,93.2x42x6,6.0,16.0,8.0
 feeds_N01_F4_b_plate_inner_o_xp.nc,93.2x42x6,6.0,16.0,8.0
@@ -1156,6 +1157,19 @@ feeds_N08_F6_motor_bracket_o_xp.nc,54x52x36,36.0,25.0,8.0
 feeds_N09_F4_coil_frame_o_zp.nc,132x83x24.4,24.4,25.0,8.0
 feeds_N09_F4_coil_frame_o_xp.nc,83x24.4x132,100.0,25.0,32.0
 feeds_N09_F4_coil_frame_o_xn.nc,83x24.4x132,100.0,25.0,32.0
+feeds_N09_canopy_canopy_o_zp.nc,336x133x89,89.0,25.0,18.0
+feeds_N09_canopy_canopy_o_yn.nc,336x89x133,100.0,25.0,33.0
+feeds_N09_canopy_duct_o_zp.nc,140x121.9x108,100.0,25.0,20.0
+feeds_N09_canopy_duct_o_yn.nc,140x108x121.9,100.0,25.0,21.9
+feeds_N09_canopy_duct_o_yp.nc,140x108x121.9,100.0,25.0,21.9
+feeds_N09_canopy_duct_end_o_yp.nc,138x105.8x12,12.0,25.0,8.0
+feeds_N09_canopy_duct_end_o_zn.nc,138x12x105.8,100.0,25.0,20.8
+feeds_N09_canopy_duct_end_o_yn.nc,138x105.8x12,12.0,25.0,8.0
+feeds_N09_canopy_duct_end_o_zp.nc,138x12x105.8,100.0,25.0,20.8
+feeds_N09_canopy_duct_floor_o_zn.nc,138x120.8x45,44.0,25.0,9.0
+feeds_N09_canopy_duct_floor_o_zp.nc,138x120.8x45,33.1,25.0,11.9
+feeds_N09_canopy_duct_floor_o_yn.nc,138x45x120.8,100.0,25.0,20.8
+feeds_N09_canopy_duct_floor_o_yp.nc,138x45x120.8,100.0,25.0,20.8
 feeds_N11_Y2_a_bed_o_xp.nc,189.15x8x17,17.0,10.0,8.0
 feeds_N11_Y2_a_side_free_o_xp.nc,260x42.075x4,4.0,10.0,8.0
 feeds_N11_Y2_a_side_motor_o_xn.nc,260x42.075x4,4.0,10.0,8.0
@@ -1198,6 +1212,8 @@ feeds_N17_X1_slide_o_zp.nc,755x140x28,28.0,25.0,8.0
 feeds_N17_X1_slide_o_zn.nc,755x140x28,28.0,25.0,8.0
 feeds_N17_Z2_bracket_o_yp.nc,31.2x31x23,20.5,16.0,8.5
 feeds_N17_Z3_bracket_o_yp.nc,49.6x39.5x14,11.5,16.0,8.5
+feeds_N17_air_air_bar_1_o_zp.nc,120x16x10,4.0,4.0,8.0
+feeds_N17_air_air_bar_2_o_zp.nc,120x16x10,4.0,4.0,8.0
 feeds_N17_inner_guide_0_channel_o_yn.nc,370x30x9,7.5,25.0,8.5
 feeds_N17_inner_guide_1_channel_o_yp.nc,370x30x9,7.5,25.0,8.5
 feeds_N17_leaf_leaf_o_xn.nc,235x70x8.2,4.0,25.0,8.2

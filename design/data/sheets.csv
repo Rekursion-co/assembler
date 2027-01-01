@@ -1171,7 +1171,6 @@ H208_S-Utility-witness_Journal_RTC,Holders/holders.pdf,192,holder,EN AW-6082-T6,
 H209_S-Utility-witness_Luminance_eye,Holders/holders.pdf,193,holder,"PETG, printed",1,0,0,0,0,0
 H210_S-Utility-witness_Process_peak_integrator,Holders/holders.pdf,194,holder,EN AW-6082-T6,1,4,4,0,0,0
 H211_S-Utility-witness_Service_peak_integrator,Holders/holders.pdf,195,holder,EN AW-6082-T6,1,4,4,0,0,0
-H212_S-Utility-witness_Vacuum_gauge_and_flow_meter,Holders/holders.pdf,196,holder,"PETG, printed",1,4,4,0,0,0
 units_E-Drive_R2_end_washer,Units/units.pdf,1,unit,steel 2.5 mm,1,2,1,0,0,5
 units_E-Drive_R2_plate,Units/units.pdf,2,unit,"EN AW-6082, plate 8 mm",1,31,19,2,1,0
 units_E-Drive_R2_tube,Units/units.pdf,3,unit,"EN AW-6082, turned",1,8,7,4,2,8
@@ -1263,19 +1262,20 @@ units_N06_R4_jaw1_end_washer,Units/units.pdf,88,unit,steel 1.5 mm,1,2,1,0,0,5
 units_N07_R11_mandrel_hub,Units/units.pdf,89,unit,"steel C45, turned",1,6,3,1,1,9
 units_N08_R5_bracket,Units/units.pdf,90,unit,"steel sheet 1.8 mm, bent and closed by a weld",1,6,6,0,0,0
 units_N08_R5_elbow,Units/units.pdf,91,unit,"PETG, printed",1,2,2,0,0,0
-units_N11_R4_nose,Units/units.pdf,92,unit,"steel S235, 20x20",1,9,9,6,2,0
-units_N11_R4_spindle,Units/units.pdf,93,unit,"steel, 8h6",1,5,2,1,2,5
-units_N11_R4_hexagon,Units/units.pdf,94,unit,hexagon key 2.5 mm,1,4,0,0,0,0
-units_N11_R4_sleeve_1,Units/units.pdf,95,unit,steel tube,1,2,1,0,1,1
-units_N11_R4_sleeve_2,Units/units.pdf,96,unit,"steel, turned",1,2,1,0,1,5
-units_N11_R4_end_washer,Units/units.pdf,97,unit,steel 1.5 mm,1,2,1,0,0,5
-units_N11_R4_home_flag,Units/units.pdf,98,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,0,0,7
-units_N11_R4_angle,Units/units.pdf,99,unit,"steel S235, 8 mm, welded",1,15,11,2,1,0
-units_N19_outerkey_key,Units/units.pdf,100,unit,"steel C45, turned",1,4,2,1,1,7
-units_N19_innerkey_key,Units/units.pdf,101,unit,"steel C45, turned",1,4,2,1,1,7
-units_N19_camkey_key,Units/units.pdf,102,unit,"steel C45, turned 5h6",1,4,1,1,1,4
-units_N19_camkey_bush,Units/units.pdf,103,unit,bronze bush 5x8x12,1,2,1,0,1,1
-units_N19_camkey_washer,Units/units.pdf,104,unit,steel 1.2 mm,1,2,1,0,0,5
+units_N11_R4_nose,Units/units.pdf,92,unit,"steel S235, 20x20",1,11,11,8,2,0
+units_N11_R4_vacuum_sleeve,Units/units.pdf,93,unit,"POM-C, milled",1,8,8,1,1,0
+units_N11_R4_spindle,Units/units.pdf,94,unit,"steel, 8h6",1,5,2,1,2,5
+units_N11_R4_hexagon,Units/units.pdf,95,unit,hexagon key 2.5 mm,1,4,0,0,0,0
+units_N11_R4_sleeve_1,Units/units.pdf,96,unit,steel tube,1,2,1,0,1,1
+units_N11_R4_sleeve_2,Units/units.pdf,97,unit,"steel, turned",1,2,1,0,1,5
+units_N11_R4_end_washer,Units/units.pdf,98,unit,steel 1.5 mm,1,2,1,0,0,5
+units_N11_R4_home_flag,Units/units.pdf,99,unit,"EN AW-6082, turned, then half of the disc milled off",1,4,2,0,0,7
+units_N11_R4_angle,Units/units.pdf,100,unit,"steel S235, 8 mm, welded",1,15,11,2,1,0
+units_N19_outerkey_key,Units/units.pdf,101,unit,"steel C45, turned",1,4,2,1,1,7
+units_N19_innerkey_key,Units/units.pdf,102,unit,"steel C45, turned",1,4,2,1,1,7
+units_N19_camkey_key,Units/units.pdf,103,unit,"steel C45, turned 5h6",1,4,1,1,1,4
+units_N19_camkey_bush,Units/units.pdf,104,unit,bronze bush 5x8x12,1,2,1,0,1,1
+units_N19_camkey_washer,Units/units.pdf,105,unit,steel 1.2 mm,1,2,1,0,0,5
 feeds_A-Regrip-cradle_Y4_bar,Units/feeds.pdf,1,unit,"steel, bright flat 30x15",1,31,31,23,0,0
 feeds_S-Service-cassette_Y1_bar_L,Units/feeds.pdf,2,unit,"steel, bright flat 30x20",1,32,32,24,0,0
 feeds_S-Service-cassette_Y1_shoe_L,Units/feeds.pdf,3,unit,"EN AW-6082, flat bar 30x12",1,20,20,4,0,0
@@ -1322,321 +1322,332 @@ feeds_N17_X1_arm,Units/feeds.pdf,44,unit,EN AW-6082,1,6,6,2,0,0
 feeds_N17_X1_head,Units/feeds.pdf,45,unit,"EN AW-6082, flat bar 25x6",1,8,6,4,0,0
 feeds_N17_X1_belt_clamp,Units/feeds.pdf,46,unit,"EN AW-6082, flat bar 25x6",1,8,4,0,0,0
 feeds_N17_X1_cover,Units/feeds.pdf,47,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,7,7,0,0,0
-feeds_E-Conversion_Y1_bar_left,Units/feeds.pdf,48,unit,"EN AW-6082, bar 35x28",1,22,22,16,0,0
-feeds_E-Conversion_Y1_bar_right,Units/feeds.pdf,49,unit,"EN AW-6082, bar 35x28",1,22,22,16,0,0
-feeds_E-Conversion_Y1_truck,Units/feeds.pdf,50,unit,"EN AW-6082, plate 10 mm",1,22,20,2,0,0
-feeds_E-Conversion_Y1_arm,Units/feeds.pdf,51,unit,EN AW-6082,1,4,4,4,0,0
-feeds_E-Conversion_Y1_belt_clamp,Units/feeds.pdf,52,unit,"EN AW-6082, flat bar 5 mm",1,4,2,0,0,0
-feeds_E-Conversion_Y1_motor_plate,Units/feeds.pdf,53,unit,"EN AW-6082, plate 6 mm",1,18,17,0,0,0
-feeds_E-Conversion_Y1_idler_plate,Units/feeds.pdf,54,unit,"EN AW-6082, plate 6 mm",1,6,5,0,0,0
-feeds_E-Conversion_Y1_idler,Units/feeds.pdf,55,unit,"POM, turned",1,6,3,0,2,9
-feeds_E-Conversion_Y1_idler_spacer,Units/feeds.pdf,56,unit,"steel or brass, turned",1,2,1,0,0,5
-feeds_N18_X1_bar_front_1,Units/feeds.pdf,57,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
-feeds_N18_X1_bar_front_2,Units/feeds.pdf,58,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
-feeds_N18_X1_bar_rear_1,Units/feeds.pdf,59,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
-feeds_N18_X1_bar_rear_2,Units/feeds.pdf,60,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
-feeds_N18_X1_motor_plate,Units/feeds.pdf,61,unit,"EN AW-6082, plate 8 mm",1,13,5,0,1,0
-feeds_N18_X1_idler,Units/feeds.pdf,62,unit,"POM, turned",1,6,3,0,2,9
-feeds_N18_X1_idler_spacer,Units/feeds.pdf,63,unit,"steel or brass, turned",1,2,1,0,0,5
-feeds_N18_X1_arm,Units/feeds.pdf,64,unit,EN AW-6082,1,4,4,4,0,0
-feeds_N18_X1_belt_clamp,Units/feeds.pdf,65,unit,"EN AW-6082, flat bar 6 mm",1,4,2,0,0,0
-feeds_N20_Y2_a_wall,Units/feeds.pdf,66,unit,"EN AW-6082, plate 12 mm",1,31,30,21,0,0
-feeds_N20_Y2_a_plate,Units/feeds.pdf,67,unit,"EN AW-6082, plate 6 mm",1,20,10,0,0,0
-feeds_N20_Y2_a_arm,Units/feeds.pdf,68,unit,EN AW-6082,1,5,5,5,0,0
-feeds_N20_Y2_a_belt_clamp,Units/feeds.pdf,69,unit,EN AW-6082,1,4,2,0,0,0
-feeds_N20_Y2_a_cradle,Units/feeds.pdf,70,unit,EN AW-6082,1,4,4,4,0,0
-feeds_N20_Y2_a_strap,Units/feeds.pdf,71,unit,"steel, bright flat 3 mm",1,4,2,0,0,0
-feeds_N20_Y2_a_guide_post,Units/feeds.pdf,72,unit,"steel Cf53, 6h6 rod, hardened",1,2,1,1,1,2
-feeds_N20_Y2_a_lift_block,Units/feeds.pdf,73,unit,EN AW-6082,1,5,4,2,1,0
-feeds_N20_Y2_a_motor_plate,Units/feeds.pdf,74,unit,"EN AW-6082, plate 8 mm",1,18,17,4,0,0
-feeds_N20_Y2_a_idler,Units/feeds.pdf,75,unit,"POM, turned",1,6,3,0,2,9
-feeds_N20_Y2_a_idler_spacer,Units/feeds.pdf,76,unit,"steel or brass, turned",1,2,1,0,0,5
-feeds_N20_Y2_b_wall,Units/feeds.pdf,77,unit,"EN AW-6082, plate 12 mm",1,31,30,21,0,0
-feeds_N20_Y2_b_plate,Units/feeds.pdf,78,unit,"EN AW-6082, plate 6 mm",1,20,10,0,0,0
-feeds_N20_Y2_b_arm,Units/feeds.pdf,79,unit,EN AW-6082,1,5,5,5,0,0
-feeds_N20_Y2_b_belt_clamp,Units/feeds.pdf,80,unit,EN AW-6082,1,4,2,0,0,0
-feeds_N20_Y2_b_cradle,Units/feeds.pdf,81,unit,EN AW-6082,1,4,4,4,0,0
-feeds_N20_Y2_b_strap,Units/feeds.pdf,82,unit,"steel, bright flat 3 mm",1,4,2,0,0,0
-feeds_N20_Y2_b_guide_post,Units/feeds.pdf,83,unit,"steel Cf53, 6h6 rod, hardened",1,2,1,1,1,2
-feeds_N20_Y2_b_lift_block,Units/feeds.pdf,84,unit,EN AW-6082,1,5,4,2,1,0
-feeds_N20_Y2_b_motor_plate,Units/feeds.pdf,85,unit,"EN AW-6082, plate 8 mm",1,18,17,4,0,0
-feeds_N20_Y2_b_idler,Units/feeds.pdf,86,unit,"POM, turned",1,6,3,0,2,9
-feeds_N20_Y2_b_idler_spacer,Units/feeds.pdf,87,unit,"steel or brass, turned",1,2,1,0,0,5
-feeds_N17_F5_a_bed,Units/feeds.pdf,88,unit,"EN AW-6082, flat bar",1,9,6,6,0,0
-feeds_N17_F5_a_side_motor,Units/feeds.pdf,89,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
-feeds_N17_F5_a_side_free,Units/feeds.pdf,90,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
-feeds_N17_F5_a_foot_1,Units/feeds.pdf,91,unit,"EN AW-6082, bar",1,4,4,2,0,0
-feeds_N17_F5_a_foot_2,Units/feeds.pdf,92,unit,"EN AW-6082, bar",1,4,4,2,0,0
-feeds_N17_F5_a_foot_3,Units/feeds.pdf,93,unit,"EN AW-6082, bar",1,4,4,2,0,0
-feeds_N17_F5_a_tail_roller,Units/feeds.pdf,94,unit,"POM, turned",1,2,1,0,1,5
-feeds_N17_F5_a_tail_axle,Units/feeds.pdf,95,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N17_F5_b_bed,Units/feeds.pdf,96,unit,"EN AW-6082, flat bar",1,9,6,6,0,0
-feeds_N17_F5_b_side_free,Units/feeds.pdf,97,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
-feeds_N17_F5_b_side_motor,Units/feeds.pdf,98,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
-feeds_N17_F5_b_foot_1,Units/feeds.pdf,99,unit,"EN AW-6082, bar",1,4,4,2,0,0
-feeds_N17_F5_b_foot_2,Units/feeds.pdf,100,unit,"EN AW-6082, bar",1,4,4,2,0,0
-feeds_N17_F5_b_foot_3,Units/feeds.pdf,101,unit,"EN AW-6082, bar",1,4,4,2,0,0
-feeds_N17_F5_b_tail_roller,Units/feeds.pdf,102,unit,"POM, turned",1,2,1,0,1,5
-feeds_N17_F5_b_tail_axle,Units/feeds.pdf,103,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F6_0a_bed,Units/feeds.pdf,104,unit,"EN AW-6082, flat bar",1,13,10,10,0,0
-feeds_N18_F6_0a_side_free,Units/feeds.pdf,105,unit,"EN AW-6082, plate 5 mm",1,15,12,0,1,0
-feeds_N18_F6_0a_side_motor,Units/feeds.pdf,106,unit,"EN AW-6082, plate 5 mm",1,19,16,0,0,0
-feeds_N18_F6_0a_leg_1,Units/feeds.pdf,107,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_0a_leg_2,Units/feeds.pdf,108,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_0a_leg_3,Units/feeds.pdf,109,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_0a_tail_roller,Units/feeds.pdf,110,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F6_0a_tail_axle,Units/feeds.pdf,111,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F6_0b_bed,Units/feeds.pdf,112,unit,"EN AW-6082, flat bar",1,13,10,10,0,0
-feeds_N18_F6_0b_side_motor,Units/feeds.pdf,113,unit,"EN AW-6082, plate 5 mm",1,19,16,0,0,0
-feeds_N18_F6_0b_side_free,Units/feeds.pdf,114,unit,"EN AW-6082, plate 5 mm",1,15,12,0,1,0
-feeds_N18_F6_0b_leg_1,Units/feeds.pdf,115,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_0b_leg_2,Units/feeds.pdf,116,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_0b_leg_3,Units/feeds.pdf,117,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_0b_tail_roller,Units/feeds.pdf,118,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F6_0b_tail_axle,Units/feeds.pdf,119,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F6_1a_bed,Units/feeds.pdf,120,unit,"EN AW-6082, flat bar",1,11,8,8,0,0
-feeds_N18_F6_1a_side_free,Units/feeds.pdf,121,unit,"EN AW-6082, plate 5 mm",1,12,9,0,1,0
-feeds_N18_F6_1a_side_motor,Units/feeds.pdf,122,unit,"EN AW-6082, plate 5 mm",1,16,13,0,0,0
-feeds_N18_F6_1a_leg_1,Units/feeds.pdf,123,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_1a_leg_2,Units/feeds.pdf,124,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_1a_tail_roller,Units/feeds.pdf,125,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F6_1a_tail_axle,Units/feeds.pdf,126,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F6_1b_bed,Units/feeds.pdf,127,unit,"EN AW-6082, flat bar",1,11,8,8,0,0
-feeds_N18_F6_1b_side_motor,Units/feeds.pdf,128,unit,"EN AW-6082, plate 5 mm",1,16,13,0,0,0
-feeds_N18_F6_1b_side_free,Units/feeds.pdf,129,unit,"EN AW-6082, plate 5 mm",1,12,9,0,1,0
-feeds_N18_F6_1b_leg_1,Units/feeds.pdf,130,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_1b_leg_2,Units/feeds.pdf,131,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_1b_tail_roller,Units/feeds.pdf,132,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F6_1b_tail_axle,Units/feeds.pdf,133,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F6_2a_bed,Units/feeds.pdf,134,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
-feeds_N18_F6_2a_side_free,Units/feeds.pdf,135,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
-feeds_N18_F6_2a_side_motor,Units/feeds.pdf,136,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
-feeds_N18_F6_2a_leg_1,Units/feeds.pdf,137,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_2a_leg_2,Units/feeds.pdf,138,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_2a_tail_roller,Units/feeds.pdf,139,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F6_2a_tail_axle,Units/feeds.pdf,140,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F6_2b_bed,Units/feeds.pdf,141,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
-feeds_N18_F6_2b_side_motor,Units/feeds.pdf,142,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
-feeds_N18_F6_2b_side_free,Units/feeds.pdf,143,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
-feeds_N18_F6_2b_leg_1,Units/feeds.pdf,144,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_2b_leg_2,Units/feeds.pdf,145,unit,"EN AW-6082, bar",1,6,6,6,0,0
-feeds_N18_F6_2b_tail_roller,Units/feeds.pdf,146,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F6_2b_tail_axle,Units/feeds.pdf,147,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F7_a_bed,Units/feeds.pdf,148,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
-feeds_N18_F7_a_side_motor,Units/feeds.pdf,149,unit,"EN AW-6082, plate 5 mm",1,14,11,4,0,0
-feeds_N18_F7_a_side_free,Units/feeds.pdf,150,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
-feeds_N18_F7_a_tail_roller,Units/feeds.pdf,151,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F7_a_tail_axle,Units/feeds.pdf,152,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F7_c_bed,Units/feeds.pdf,153,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
-feeds_N18_F7_c_side_free,Units/feeds.pdf,154,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
-feeds_N18_F7_c_side_motor,Units/feeds.pdf,155,unit,"EN AW-6082, plate 5 mm",1,10,7,0,0,0
-feeds_N18_F7_c_tail_roller,Units/feeds.pdf,156,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F7_c_tail_axle,Units/feeds.pdf,157,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F7_b_bed,Units/feeds.pdf,158,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
-feeds_N18_F7_b_side_free,Units/feeds.pdf,159,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
-feeds_N18_F7_b_side_motor,Units/feeds.pdf,160,unit,"EN AW-6082, plate 5 mm",1,14,11,4,0,0
-feeds_N18_F7_b_tail_roller,Units/feeds.pdf,161,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F7_b_tail_axle,Units/feeds.pdf,162,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F7_d_bed,Units/feeds.pdf,163,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
-feeds_N18_F7_d_side_motor,Units/feeds.pdf,164,unit,"EN AW-6082, plate 5 mm",1,12,9,2,0,0
-feeds_N18_F7_d_side_free,Units/feeds.pdf,165,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
-feeds_N18_F7_d_tail_roller,Units/feeds.pdf,166,unit,"POM, turned",1,2,1,0,1,5
-feeds_N18_F7_d_tail_axle,Units/feeds.pdf,167,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N18_F7_d_lift_arm,Units/feeds.pdf,168,unit,"EN AW-6082, one piece",1,15,13,3,0,0
-feeds_N11_Y2_a_bed,Units/feeds.pdf,169,unit,"EN AW-6082, flat bar",1,5,2,2,0,0
-feeds_N11_Y2_a_side_motor,Units/feeds.pdf,170,unit,"EN AW-6082, plate 4 mm",1,14,11,0,0,0
-feeds_N11_Y2_a_side_free,Units/feeds.pdf,171,unit,"EN AW-6082, plate 4 mm",1,10,7,0,1,0
-feeds_N11_Y2_a_leg_1,Units/feeds.pdf,172,unit,"EN AW-6082, bar",1,5,5,5,0,0
-feeds_N11_Y2_a_leg_2,Units/feeds.pdf,173,unit,"EN AW-6082, bar",1,5,5,5,0,0
-feeds_N11_Y2_a_tail_roller,Units/feeds.pdf,174,unit,"POM, turned",1,2,1,0,1,5
-feeds_N11_Y2_a_tail_axle,Units/feeds.pdf,175,unit,"steel, 6h6 pin, M4 thread at both ends",1,2,1,1,1,2
-feeds_N11_Y2_b_bed,Units/feeds.pdf,176,unit,"EN AW-6082, flat bar",1,5,2,2,0,0
-feeds_N11_Y2_b_side_free,Units/feeds.pdf,177,unit,"EN AW-6082, plate 4 mm",1,10,7,0,1,0
-feeds_N11_Y2_b_side_motor,Units/feeds.pdf,178,unit,"EN AW-6082, plate 4 mm",1,14,11,0,0,0
-feeds_N11_Y2_b_leg_1,Units/feeds.pdf,179,unit,"EN AW-6082, bar",1,5,5,5,0,0
-feeds_N11_Y2_b_leg_2,Units/feeds.pdf,180,unit,"EN AW-6082, bar",1,5,5,5,0,0
-feeds_N11_Y2_b_tail_roller,Units/feeds.pdf,181,unit,"POM, turned",1,2,1,0,1,5
-feeds_N11_Y2_b_tail_axle,Units/feeds.pdf,182,unit,"steel, 6h6 pin, M4 thread at both ends",1,2,1,1,1,2
-feeds_N20_X1_a_bed,Units/feeds.pdf,183,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
-feeds_N20_X1_a_side_free,Units/feeds.pdf,184,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
-feeds_N20_X1_a_side_motor,Units/feeds.pdf,185,unit,"EN AW-6082, plate 5 mm",1,13,10,0,0,0
-feeds_N20_X1_a_leg_1,Units/feeds.pdf,186,unit,"EN AW-6082, bar",1,5,5,5,0,0
-feeds_N20_X1_a_leg_2,Units/feeds.pdf,187,unit,"EN AW-6082, bar",1,5,5,5,0,0
-feeds_N20_X1_a_tail_roller,Units/feeds.pdf,188,unit,"POM, turned",1,2,1,0,1,5
-feeds_N20_X1_a_tail_axle,Units/feeds.pdf,189,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N20_X1_b_bed,Units/feeds.pdf,190,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
-feeds_N20_X1_b_side_free,Units/feeds.pdf,191,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
-feeds_N20_X1_b_side_motor,Units/feeds.pdf,192,unit,"EN AW-6082, plate 5 mm",1,13,10,0,0,0
-feeds_N20_X1_b_leg_1,Units/feeds.pdf,193,unit,"EN AW-6082, bar",1,5,5,5,0,0
-feeds_N20_X1_b_leg_2,Units/feeds.pdf,194,unit,"EN AW-6082, bar",1,5,5,5,0,0
-feeds_N20_X1_b_tail_roller,Units/feeds.pdf,195,unit,"POM, turned",1,2,1,0,1,5
-feeds_N20_X1_b_tail_axle,Units/feeds.pdf,196,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
-feeds_N01_F4_a_plate_inner,Units/feeds.pdf,197,unit,"EN AW-6082, plate 6 mm",1,8,6,0,0,0
-feeds_N01_F4_a_plate_outer,Units/feeds.pdf,198,unit,"EN AW-6082, plate 6 mm",1,4,2,0,1,0
-feeds_N01_F4_a_drive_roller,Units/feeds.pdf,199,unit,"steel, turned, with 2 mm rubber vulcanised or glued on",1,4,3,2,1,7
-feeds_N01_F4_a_tip_roller,Units/feeds.pdf,200,unit,"steel, turned",1,2,1,0,1,5
-feeds_N01_F4_a_snub_roller,Units/feeds.pdf,201,unit,"POM, turned",1,2,1,0,0,5
-feeds_N01_F4_b_plate_inner,Units/feeds.pdf,202,unit,"EN AW-6082, plate 6 mm",1,8,6,0,0,0
-feeds_N01_F4_b_plate_outer,Units/feeds.pdf,203,unit,"EN AW-6082, plate 6 mm",1,4,2,0,1,0
-feeds_N01_F4_b_drive_roller,Units/feeds.pdf,204,unit,"steel, turned, with 2 mm rubber vulcanised or glued on",1,4,3,2,1,7
-feeds_N01_F4_b_tip_roller,Units/feeds.pdf,205,unit,"steel, turned",1,2,1,0,1,5
-feeds_N01_F4_b_snub_roller,Units/feeds.pdf,206,unit,"POM, turned",1,2,1,0,0,5
-feeds_N01_Z6_belt_a_arm,Units/feeds.pdf,207,unit,"EN AW-6082, plate 20 mm",1,14,14,0,2,0
-feeds_N01_Z6_belt_a_toothed_plate,Units/feeds.pdf,208,unit,"EN AW-6082, plate 10 mm",1,32,32,8,0,0
-feeds_N01_Z6_belt_b_arm,Units/feeds.pdf,209,unit,"EN AW-6082, plate 20 mm",1,14,14,0,2,0
-feeds_N01_Z6_belt_b_toothed_plate,Units/feeds.pdf,210,unit,"EN AW-6082, plate 10 mm",1,34,34,8,0,0
-feeds_N17_scale_deck,Units/feeds.pdf,211,unit,"EN AW-6082, plate 10 mm",1,6,6,4,2,0
-feeds_N17_scale_puck_1,Units/feeds.pdf,212,unit,"EN AW-6082, turned",1,4,3,0,0,7
-feeds_N17_scale_puck_2,Units/feeds.pdf,213,unit,"EN AW-6082, turned",1,4,3,0,0,7
-feeds_N17_scale_puck_3,Units/feeds.pdf,214,unit,"EN AW-6082, turned",1,4,3,0,0,7
-feeds_N17_scale_puck_4,Units/feeds.pdf,215,unit,"EN AW-6082, turned",1,4,3,0,0,7
-feeds_N17_scale_guide_pin_1,Units/feeds.pdf,216,unit,"steel, turned",1,3,1,1,0,6
-feeds_N17_scale_guide_pin_2,Units/feeds.pdf,217,unit,"steel, turned",1,3,1,1,0,6
-feeds_A-Datum-press_cell_seat_housing,Units/feeds.pdf,218,unit,"EN AW-6082, milled",1,4,4,0,0,0
-feeds_A-Datum-press_cell_seat_plunger,Units/feeds.pdf,219,unit,"steel C45, turned",1,3,1,1,0,6
-feeds_A-Datum-press_cell_seat_cover,Units/feeds.pdf,220,unit,"steel, bright flat 30x4",1,7,4,0,1,0
-feeds_N09_F4_plate,Units/feeds.pdf,221,unit,stainless steel 1.5 mm,1,7,7,0,0,0
-feeds_N09_F4_well,Units/feeds.pdf,222,unit,"stainless steel 1 mm, rolled",1,2,1,0,0,0
-feeds_N09_F4_washer_frame,Units/feeds.pdf,223,unit,steel 1.5 mm,1,5,5,0,0,0
-feeds_N09_F4_coil_frame,Units/feeds.pdf,224,unit,"stainless steel 1 mm, folded",1,13,13,0,0,0
-feeds_N08_F6_riser_1,Units/feeds.pdf,225,unit,"EN AW-6082, flat bar 50x16",1,3,3,0,0,0
-feeds_N08_F6_riser_2,Units/feeds.pdf,226,unit,"EN AW-6082, flat bar 50x16",1,3,3,0,0,0
-feeds_N08_F6_grooved_plate,Units/feeds.pdf,227,unit,"EN AW-6082, plate 15 mm",1,22,16,10,0,0
-feeds_N08_F6_cover_plate,Units/feeds.pdf,228,unit,"stainless steel 0.8 mm, laser cut",1,6,6,0,0,0
-feeds_N08_F6_shaft,Units/feeds.pdf,229,unit,"steel, 8h6 rod",1,1,0,0,1,1
-feeds_N08_F6_spool_0,Units/feeds.pdf,230,unit,"PETG, printed",1,4,1,0,0,0
-feeds_N08_F6_spool_1,Units/feeds.pdf,231,unit,"PETG, printed",1,4,1,0,0,0
-feeds_N08_F6_spool_2,Units/feeds.pdf,232,unit,"PETG, printed",1,4,1,0,0,0
-feeds_N08_F6_spool_3,Units/feeds.pdf,233,unit,"PETG, printed",1,4,1,0,0,0
-feeds_N08_F6_spool_4,Units/feeds.pdf,234,unit,"PETG, printed",1,4,1,0,0,0
-feeds_N08_F6_spool_5,Units/feeds.pdf,235,unit,"PETG, printed",1,4,1,0,0,0
-feeds_N08_F6_spool_6,Units/feeds.pdf,236,unit,"PETG, printed",1,4,1,0,0,0
-feeds_N08_F6_spool_7,Units/feeds.pdf,237,unit,"PETG, printed",1,4,1,0,0,0
-feeds_N08_F6_cheek_left,Units/feeds.pdf,238,unit,"EN AW-6082, plate 6 mm",1,5,3,0,1,0
-feeds_N08_F6_cheek_right,Units/feeds.pdf,239,unit,"EN AW-6082, plate 6 mm",1,5,3,0,1,0
-feeds_N08_F6_motor_bracket,Units/feeds.pdf,240,unit,"steel 3 mm, bent",1,7,7,0,0,0
-feeds_H-Polymer_Z4_bracket,Units/feeds.pdf,241,unit,"EN AW-6082, angle 40x40x4",1,12,8,2,0,0
-feeds_H-Polymer_Z4_drum,Units/feeds.pdf,242,unit,"EN AW-6082, turned",1,6,3,2,1,8
-feeds_N17_Z2_bracket,Units/feeds.pdf,243,unit,"EN AW-6082, angle 40x40x4",1,11,7,2,0,0
-feeds_N17_Z2_drum,Units/feeds.pdf,244,unit,"EN AW-6082, turned",1,6,3,2,1,8
-feeds_N17_Z2_lug,Units/feeds.pdf,245,unit,"EN AW-6082, bar",1,1,1,0,0,0
-feeds_N17_Z2_tape_strip,Units/feeds.pdf,246,unit,steel strip 1.5 mm,1,1,1,1,0,0
-feeds_N17_Z3_bracket,Units/feeds.pdf,247,unit,"EN AW-6082, angle 40x40x4",1,12,8,2,0,0
-feeds_N17_Z3_drum,Units/feeds.pdf,248,unit,"EN AW-6082, turned",1,6,3,2,1,8
-feeds_N17_Z3_roller,Units/feeds.pdf,249,unit,"POM, turned",1,2,1,0,0,5
-feeds_N17_Z3_lug,Units/feeds.pdf,250,unit,"EN AW-6082, bar",1,1,1,0,0,0
-feeds_N17_Z3_tape_strip,Units/feeds.pdf,251,unit,steel strip 1.5 mm,1,1,1,1,0,0
-feeds_H-Datum-fixture_strap_strap,Units/feeds.pdf,252,unit,"steel 2 mm, bent",1,4,4,2,0,0
-feeds_H-Polymer_F7_cartridge,Units/feeds.pdf,253,unit,"PETG, printed",1,11,9,0,0,0
-feeds_H-Polymer_F7_lid,Units/feeds.pdf,254,unit,"PETG, printed",1,7,6,0,0,0
-feeds_H-Polymer_F7_axle_-1,Units/feeds.pdf,255,unit,"steel, 8 mm rod",1,1,0,0,0,4
-feeds_H-Polymer_F7_axle_1,Units/feeds.pdf,256,unit,"steel, 8 mm rod",1,1,0,0,0,4
-feeds_H-Polymer_F7_nipple,Units/feeds.pdf,257,unit,"POM, turned",1,3,1,0,0,6
-feeds_H-Polymer_F7_handle,Units/feeds.pdf,258,unit,"PETG, printed",1,2,2,2,0,0
-feeds_H-Polymer_F7_dock,Units/feeds.pdf,259,unit,EN AW-6082,1,10,10,3,0,0
-feeds_H-Polymer_F7_funnel,Units/feeds.pdf,260,unit,"PETG, printed",1,5,4,3,0,0
-feeds_H-Polymer_F7_bracket,Units/feeds.pdf,261,unit,"steel sheet 4 mm, bent",1,7,7,0,0,0
-feeds_H-Polymer_F7_tube_guide,Units/feeds.pdf,262,unit,"PETG, printed",1,9,3,0,0,0
-feeds_H-Polymer_F7_hood,Units/feeds.pdf,263,unit,"PETG, printed",1,4,4,0,0,0
-feeds_H-Polymer_head_block,Units/feeds.pdf,264,unit,EN AW-6082,1,6,6,5,0,0
-feeds_H-Polymer_head_cooling_plate,Units/feeds.pdf,265,unit,"EN AW-6082, plate 3 mm",1,4,2,0,0,0
-feeds_N07_press_a_column,Units/feeds.pdf,266,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
-feeds_N07_press_a_head,Units/feeds.pdf,267,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
-feeds_N07_press_a_ram,Units/feeds.pdf,268,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
-feeds_N07_press_a_ram_plate,Units/feeds.pdf,269,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
-feeds_N07_press_a_motor_plate,Units/feeds.pdf,270,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
-feeds_N07_press_a_die_holder,Units/feeds.pdf,271,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
-feeds_N07_press_b_column,Units/feeds.pdf,272,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
-feeds_N07_press_b_head,Units/feeds.pdf,273,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
-feeds_N07_press_b_ram,Units/feeds.pdf,274,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
-feeds_N07_press_b_ram_plate,Units/feeds.pdf,275,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
-feeds_N07_press_b_motor_plate,Units/feeds.pdf,276,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
-feeds_N07_press_b_die_holder,Units/feeds.pdf,277,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
-feeds_N07_F12_a_cheek,Units/feeds.pdf,278,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
-feeds_N07_F12_a_foot,Units/feeds.pdf,279,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
-feeds_N07_F12_a_table,Units/feeds.pdf,280,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
-feeds_N07_F12_a_pin_wheel,Units/feeds.pdf,281,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
-feeds_N07_F12_a_cover,Units/feeds.pdf,282,unit,"PETG, printed",1,4,4,0,0,0
-feeds_N07_F12_b_cheek,Units/feeds.pdf,283,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
-feeds_N07_F12_b_foot,Units/feeds.pdf,284,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
-feeds_N07_F12_b_table,Units/feeds.pdf,285,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
-feeds_N07_F12_b_pin_wheel,Units/feeds.pdf,286,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
-feeds_N07_F12_b_cover,Units/feeds.pdf,287,unit,"PETG, printed",1,4,4,0,0,0
-feeds_N07_F13_plate,Units/feeds.pdf,288,unit,"EN AW-6082, plate 6 mm",1,12,12,3,0,0
-feeds_N07_F13_hub,Units/feeds.pdf,289,unit,"steel, turned",1,3,2,1,1,6
-feeds_N07_F13_tyre,Units/feeds.pdf,290,unit,polyurethane tube 20x30,1,2,1,0,0,1
-feeds_N07_F13_lever,Units/feeds.pdf,291,unit,"steel S235, plate 6 mm",1,11,2,1,0,0
-feeds_N07_F13_roll_pin,Units/feeds.pdf,292,unit,"steel, turned, 8h6",1,3,0,0,1,3
-feeds_N07_F13_idle_roll,Units/feeds.pdf,293,unit,"POM, turned",1,2,1,0,1,5
-feeds_N07_F13_spring_block,Units/feeds.pdf,294,unit,"EN AW-6082, bar",1,3,3,1,0,0
-feeds_N07_scorer_a_body,Units/feeds.pdf,295,unit,"EN AW-6082, bar",1,8,8,2,4,0
-feeds_N07_scorer_a_lever_left,Units/feeds.pdf,296,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_a_blade_left,Units/feeds.pdf,297,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
-feeds_N07_scorer_a_lever_right,Units/feeds.pdf,298,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_a_blade_right,Units/feeds.pdf,299,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
-feeds_N07_scorer_a_cam_bar,Units/feeds.pdf,300,unit,"steel, bright flat 9x4",1,5,1,1,0,0
-feeds_N07_scorer_a_bridge,Units/feeds.pdf,301,unit,"steel, bright flat",1,3,3,0,0,0
-feeds_N07_scorer_a_funnel,Units/feeds.pdf,302,unit,"PETG, printed",1,1,1,0,0,0
-feeds_N07_scorer_b_body,Units/feeds.pdf,303,unit,"EN AW-6082, bar",1,8,8,2,4,0
-feeds_N07_scorer_b_lever_left,Units/feeds.pdf,304,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_b_blade_left,Units/feeds.pdf,305,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
-feeds_N07_scorer_b_lever_right,Units/feeds.pdf,306,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_b_blade_right,Units/feeds.pdf,307,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
-feeds_N07_scorer_b_cam_bar,Units/feeds.pdf,308,unit,"steel, bright flat 9x4",1,5,1,1,0,0
-feeds_N07_scorer_b_bridge,Units/feeds.pdf,309,unit,"steel, bright flat",1,3,3,0,0,0
-feeds_N07_scorer_b_funnel,Units/feeds.pdf,310,unit,"PETG, printed",1,1,1,0,0,0
-feeds_N19_F8_block,Units/feeds.pdf,311,unit,"EN AW-6082, bar",1,8,8,6,0,0
-feeds_N19_F8_cheek_left,Units/feeds.pdf,312,unit,"steel 2 mm, laser cut",1,5,5,0,0,0
-feeds_N19_F8_peel_edge,Units/feeds.pdf,313,unit,steel 1.6 mm,1,0,0,0,0,0
-feeds_N19_F8_roll_pin,Units/feeds.pdf,314,unit,"steel, 5h9 rod",1,1,0,0,1,1
-feeds_N19_F8_press_roller,Units/feeds.pdf,315,unit,"POM, turned",1,1,0,0,0,4
-feeds_N09_gate_packer_L,Units/feeds.pdf,316,unit,steel 1 mm,1,4,4,0,0,0
-feeds_N09_gate_front_L,Units/feeds.pdf,317,unit,steel 2 mm,1,8,4,0,0,0
-feeds_N09_gate_back_L,Units/feeds.pdf,318,unit,steel 2 mm,1,4,2,0,0,0
-feeds_N09_gate_packer_R,Units/feeds.pdf,319,unit,steel 1 mm,1,4,4,0,0,0
-feeds_N09_gate_front_R,Units/feeds.pdf,320,unit,steel 2 mm,1,8,4,0,0,0
-feeds_N09_gate_back_R,Units/feeds.pdf,321,unit,steel 2 mm,1,4,2,0,0,0
-feeds_C-Receiver_matrix_plate,Units/feeds.pdf,322,unit,"glass-epoxy G10, 5 mm",1,88,88,0,0,0
-feeds_C-Receiver_matrix_angle_1,Units/feeds.pdf,324,unit,steel angle 2 mm,1,2,2,0,0,0
-feeds_C-Receiver_matrix_angle_2,Units/feeds.pdf,325,unit,steel angle 2 mm,1,2,2,0,0,0
-feeds_E-Linear_foot_foot,Units/feeds.pdf,326,unit,"glass-epoxy G10, 15 mm",1,6,6,1,0,0
-feeds_E-Winder_coupler_sleeve,Units/feeds.pdf,327,unit,"steel, bright flat bar 12x10 mm",1,7,7,4,1,0
-feeds_N13_toggle_0_body,Units/feeds.pdf,328,unit,"steel, bright flat 30x50",1,15,13,4,2,0
-feeds_N13_toggle_0_cover,Units/feeds.pdf,329,unit,steel 5 mm,1,4,4,0,0,0
-feeds_N13_toggle_0_pin,Units/feeds.pdf,330,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
-feeds_N13_toggle_0_cam,Units/feeds.pdf,331,unit,"silver steel 1.2210, turned",1,3,2,1,1,5
-feeds_N13_toggle_0_ram,Units/feeds.pdf,332,unit,"steel, bright 14x14",1,1,1,1,0,0
-feeds_N13_toggle_0_stop_pin,Units/feeds.pdf,333,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
-feeds_N13_toggle_1_body,Units/feeds.pdf,334,unit,"steel, bright flat 30x50",1,15,13,4,2,0
-feeds_N13_toggle_1_cover,Units/feeds.pdf,335,unit,steel 5 mm,1,4,4,0,0,0
-feeds_N13_toggle_1_pin,Units/feeds.pdf,336,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
-feeds_N13_toggle_1_cam,Units/feeds.pdf,337,unit,"silver steel 1.2210, turned",1,3,2,1,1,5
-feeds_N13_toggle_1_ram,Units/feeds.pdf,338,unit,"steel, bright 14x14",1,1,1,1,0,0
-feeds_N13_toggle_1_stop_pin,Units/feeds.pdf,339,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
-feeds_N15_feedsocket_face,Units/feeds.pdf,340,unit,"EN AW-6082, turned",1,5,2,0,0,8
-feeds_N15_returnsocket_face,Units/feeds.pdf,341,unit,"EN AW-6082, turned",1,5,2,0,0,8
-feeds_N16_wiper_bar,Units/feeds.pdf,342,unit,"EN AW-6082, flat bar 30x10",1,2,2,2,0,0
-feeds_N16_print_bar_bar,Units/feeds.pdf,343,unit,"EN AW-6082, bar",1,11,4,7,0,0
-feeds_N16_print_bar_blade,Units/feeds.pdf,344,unit,"spring steel strip 0.2 mm, 28x172",1,3,0,0,0,0
-feeds_N16_print_bar_clamp_strip,Units/feeds.pdf,345,unit,"steel, bright flat 15x3",1,4,0,0,0,0
-feeds_N16_print_bar_end_left,Units/feeds.pdf,346,unit,POM 3 mm,1,2,1,0,0,0
-feeds_N16_print_bar_end_right,Units/feeds.pdf,347,unit,POM 3 mm,1,2,1,0,0,0
-feeds_N16_projector_housing,Units/feeds.pdf,348,unit,"PETG, printed black",1,7,7,0,0,0
-feeds_N16_projector_film_frame,Units/feeds.pdf,349,unit,"PETG, printed",1,1,1,0,0,0
-feeds_N16_projector_lid,Units/feeds.pdf,350,unit,"EN AW-6082, plate 4 mm",1,8,8,0,0,0
-feeds_N17_outer_guide_0_channel,Units/feeds.pdf,351,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_outer_guide_1_channel,Units/feeds.pdf,352,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_inner_guide_0_channel,Units/feeds.pdf,353,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_inner_guide_1_channel,Units/feeds.pdf,354,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_leaf_leaf,Units/feeds.pdf,355,unit,"EN AW-5754-H22, sheet 1 mm, folded",10,1,1,0,0,0
-feeds_N17_cup_pad,Units/feeds.pdf,356,unit,"closed-cell sponge rubber EPDM, 10 mm",4,2,1,0,0,0
-feeds_E-Drive_spring_array_block,Units/feeds.pdf,357,unit,glass-epoxy G10,1,12,12,0,0,0
-feeds_E-Harness_test_block_block,Units/feeds.pdf,358,unit,POM,1,6,6,0,0,0
-feeds_N01_stub_shaft_stub_shaft,Units/feeds.pdf,359,unit,"steel C45, turned, 20h6",1,6,3,1,2,5
-feeds_N01_stub_shaft_distance_ring,Units/feeds.pdf,360,unit,"steel, turned",1,2,1,0,0,5
-feeds_N01_stub_shaft_bearing_plate,Units/feeds.pdf,361,unit,"EN AW-6082, plate 16 mm",1,11,10,0,0,0
-feeds_A-Lead_finger_finger,Units/feeds.pdf,362,unit,EN 1.4310 spring strip 2 mm,8,5,2,0,0,0
-feeds_reducing_bush_bush,Units/feeds.pdf,363,unit,steel tube 5x0.5,2,2,1,0,0,1
+feeds_N17_air_air_bar_1,Units/feeds.pdf,48,unit,"EN AW-6082, flat bar 16x10",1,1,1,1,0,0
+feeds_N17_air_air_bar_2,Units/feeds.pdf,49,unit,"EN AW-6082, flat bar 16x10",1,1,1,1,0,0
+feeds_S-Utility-witness_flow_block,Units/feeds.pdf,50,unit,"EN AW-6082, flat bar 65x20",1,13,13,4,0,0
+feeds_E-Conversion_Y1_bar_left,Units/feeds.pdf,51,unit,"EN AW-6082, bar 35x28",1,22,22,16,0,0
+feeds_E-Conversion_Y1_bar_right,Units/feeds.pdf,52,unit,"EN AW-6082, bar 35x28",1,22,22,16,0,0
+feeds_E-Conversion_Y1_truck,Units/feeds.pdf,53,unit,"EN AW-6082, plate 10 mm",1,22,20,2,0,0
+feeds_E-Conversion_Y1_arm,Units/feeds.pdf,54,unit,EN AW-6082,1,4,4,4,0,0
+feeds_E-Conversion_Y1_belt_clamp,Units/feeds.pdf,55,unit,"EN AW-6082, flat bar 5 mm",1,4,2,0,0,0
+feeds_E-Conversion_Y1_motor_plate,Units/feeds.pdf,56,unit,"EN AW-6082, plate 6 mm",1,18,17,0,0,0
+feeds_E-Conversion_Y1_idler_plate,Units/feeds.pdf,57,unit,"EN AW-6082, plate 6 mm",1,6,5,0,0,0
+feeds_E-Conversion_Y1_idler,Units/feeds.pdf,58,unit,"POM, turned",1,6,3,0,2,9
+feeds_E-Conversion_Y1_idler_spacer,Units/feeds.pdf,59,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N18_X1_bar_front_1,Units/feeds.pdf,60,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
+feeds_N18_X1_bar_front_2,Units/feeds.pdf,61,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
+feeds_N18_X1_bar_rear_1,Units/feeds.pdf,62,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
+feeds_N18_X1_bar_rear_2,Units/feeds.pdf,63,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
+feeds_N18_X1_motor_plate,Units/feeds.pdf,64,unit,"EN AW-6082, plate 8 mm",1,13,5,0,1,0
+feeds_N18_X1_idler,Units/feeds.pdf,65,unit,"POM, turned",1,6,3,0,2,9
+feeds_N18_X1_idler_spacer,Units/feeds.pdf,66,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N18_X1_arm,Units/feeds.pdf,67,unit,EN AW-6082,1,4,4,4,0,0
+feeds_N18_X1_belt_clamp,Units/feeds.pdf,68,unit,"EN AW-6082, flat bar 6 mm",1,4,2,0,0,0
+feeds_N20_Y2_a_wall,Units/feeds.pdf,69,unit,"EN AW-6082, plate 12 mm",1,31,30,21,0,0
+feeds_N20_Y2_a_plate,Units/feeds.pdf,70,unit,"EN AW-6082, plate 6 mm",1,20,10,0,0,0
+feeds_N20_Y2_a_arm,Units/feeds.pdf,71,unit,EN AW-6082,1,5,5,5,0,0
+feeds_N20_Y2_a_belt_clamp,Units/feeds.pdf,72,unit,EN AW-6082,1,4,2,0,0,0
+feeds_N20_Y2_a_cradle,Units/feeds.pdf,73,unit,EN AW-6082,1,4,4,4,0,0
+feeds_N20_Y2_a_strap,Units/feeds.pdf,74,unit,"steel, bright flat 3 mm",1,4,2,0,0,0
+feeds_N20_Y2_a_guide_post,Units/feeds.pdf,75,unit,"steel Cf53, 6h6 rod, hardened",1,2,1,1,1,2
+feeds_N20_Y2_a_lift_block,Units/feeds.pdf,76,unit,EN AW-6082,1,5,4,2,1,0
+feeds_N20_Y2_a_motor_plate,Units/feeds.pdf,77,unit,"EN AW-6082, plate 8 mm",1,18,17,4,0,0
+feeds_N20_Y2_a_idler,Units/feeds.pdf,78,unit,"POM, turned",1,6,3,0,2,9
+feeds_N20_Y2_a_idler_spacer,Units/feeds.pdf,79,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N20_Y2_b_wall,Units/feeds.pdf,80,unit,"EN AW-6082, plate 12 mm",1,31,30,21,0,0
+feeds_N20_Y2_b_plate,Units/feeds.pdf,81,unit,"EN AW-6082, plate 6 mm",1,20,10,0,0,0
+feeds_N20_Y2_b_arm,Units/feeds.pdf,82,unit,EN AW-6082,1,5,5,5,0,0
+feeds_N20_Y2_b_belt_clamp,Units/feeds.pdf,83,unit,EN AW-6082,1,4,2,0,0,0
+feeds_N20_Y2_b_cradle,Units/feeds.pdf,84,unit,EN AW-6082,1,4,4,4,0,0
+feeds_N20_Y2_b_strap,Units/feeds.pdf,85,unit,"steel, bright flat 3 mm",1,4,2,0,0,0
+feeds_N20_Y2_b_guide_post,Units/feeds.pdf,86,unit,"steel Cf53, 6h6 rod, hardened",1,2,1,1,1,2
+feeds_N20_Y2_b_lift_block,Units/feeds.pdf,87,unit,EN AW-6082,1,5,4,2,1,0
+feeds_N20_Y2_b_motor_plate,Units/feeds.pdf,88,unit,"EN AW-6082, plate 8 mm",1,18,17,4,0,0
+feeds_N20_Y2_b_idler,Units/feeds.pdf,89,unit,"POM, turned",1,6,3,0,2,9
+feeds_N20_Y2_b_idler_spacer,Units/feeds.pdf,90,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N17_F5_a_bed,Units/feeds.pdf,91,unit,"EN AW-6082, flat bar",1,9,6,6,0,0
+feeds_N17_F5_a_side_motor,Units/feeds.pdf,92,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
+feeds_N17_F5_a_side_free,Units/feeds.pdf,93,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N17_F5_a_foot_1,Units/feeds.pdf,94,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_a_foot_2,Units/feeds.pdf,95,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_a_foot_3,Units/feeds.pdf,96,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_a_tail_roller,Units/feeds.pdf,97,unit,"POM, turned",1,2,1,0,1,5
+feeds_N17_F5_a_tail_axle,Units/feeds.pdf,98,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N17_F5_b_bed,Units/feeds.pdf,99,unit,"EN AW-6082, flat bar",1,9,6,6,0,0
+feeds_N17_F5_b_side_free,Units/feeds.pdf,100,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N17_F5_b_side_motor,Units/feeds.pdf,101,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
+feeds_N17_F5_b_foot_1,Units/feeds.pdf,102,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_b_foot_2,Units/feeds.pdf,103,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_b_foot_3,Units/feeds.pdf,104,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_b_tail_roller,Units/feeds.pdf,105,unit,"POM, turned",1,2,1,0,1,5
+feeds_N17_F5_b_tail_axle,Units/feeds.pdf,106,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_0a_bed,Units/feeds.pdf,107,unit,"EN AW-6082, flat bar",1,13,10,10,0,0
+feeds_N18_F6_0a_side_free,Units/feeds.pdf,108,unit,"EN AW-6082, plate 5 mm",1,15,12,0,1,0
+feeds_N18_F6_0a_side_motor,Units/feeds.pdf,109,unit,"EN AW-6082, plate 5 mm",1,19,16,0,0,0
+feeds_N18_F6_0a_leg_1,Units/feeds.pdf,110,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0a_leg_2,Units/feeds.pdf,111,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0a_leg_3,Units/feeds.pdf,112,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0a_tail_roller,Units/feeds.pdf,113,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_0a_tail_axle,Units/feeds.pdf,114,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_0b_bed,Units/feeds.pdf,115,unit,"EN AW-6082, flat bar",1,13,10,10,0,0
+feeds_N18_F6_0b_side_motor,Units/feeds.pdf,116,unit,"EN AW-6082, plate 5 mm",1,19,16,0,0,0
+feeds_N18_F6_0b_side_free,Units/feeds.pdf,117,unit,"EN AW-6082, plate 5 mm",1,15,12,0,1,0
+feeds_N18_F6_0b_leg_1,Units/feeds.pdf,118,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0b_leg_2,Units/feeds.pdf,119,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0b_leg_3,Units/feeds.pdf,120,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0b_tail_roller,Units/feeds.pdf,121,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_0b_tail_axle,Units/feeds.pdf,122,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_1a_bed,Units/feeds.pdf,123,unit,"EN AW-6082, flat bar",1,11,8,8,0,0
+feeds_N18_F6_1a_side_free,Units/feeds.pdf,124,unit,"EN AW-6082, plate 5 mm",1,12,9,0,1,0
+feeds_N18_F6_1a_side_motor,Units/feeds.pdf,125,unit,"EN AW-6082, plate 5 mm",1,16,13,0,0,0
+feeds_N18_F6_1a_leg_1,Units/feeds.pdf,126,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_1a_leg_2,Units/feeds.pdf,127,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_1a_tail_roller,Units/feeds.pdf,128,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_1a_tail_axle,Units/feeds.pdf,129,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_1b_bed,Units/feeds.pdf,130,unit,"EN AW-6082, flat bar",1,11,8,8,0,0
+feeds_N18_F6_1b_side_motor,Units/feeds.pdf,131,unit,"EN AW-6082, plate 5 mm",1,16,13,0,0,0
+feeds_N18_F6_1b_side_free,Units/feeds.pdf,132,unit,"EN AW-6082, plate 5 mm",1,12,9,0,1,0
+feeds_N18_F6_1b_leg_1,Units/feeds.pdf,133,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_1b_leg_2,Units/feeds.pdf,134,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_1b_tail_roller,Units/feeds.pdf,135,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_1b_tail_axle,Units/feeds.pdf,136,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_2a_bed,Units/feeds.pdf,137,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F6_2a_side_free,Units/feeds.pdf,138,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N18_F6_2a_side_motor,Units/feeds.pdf,139,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
+feeds_N18_F6_2a_leg_1,Units/feeds.pdf,140,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_2a_leg_2,Units/feeds.pdf,141,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_2a_tail_roller,Units/feeds.pdf,142,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_2a_tail_axle,Units/feeds.pdf,143,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_2b_bed,Units/feeds.pdf,144,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F6_2b_side_motor,Units/feeds.pdf,145,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
+feeds_N18_F6_2b_side_free,Units/feeds.pdf,146,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N18_F6_2b_leg_1,Units/feeds.pdf,147,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_2b_leg_2,Units/feeds.pdf,148,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_2b_tail_roller,Units/feeds.pdf,149,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_2b_tail_axle,Units/feeds.pdf,150,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_a_bed,Units/feeds.pdf,151,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F7_a_side_motor,Units/feeds.pdf,152,unit,"EN AW-6082, plate 5 mm",1,14,11,4,0,0
+feeds_N18_F7_a_side_free,Units/feeds.pdf,153,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
+feeds_N18_F7_a_tail_roller,Units/feeds.pdf,154,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F7_a_tail_axle,Units/feeds.pdf,155,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_c_bed,Units/feeds.pdf,156,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F7_c_side_free,Units/feeds.pdf,157,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
+feeds_N18_F7_c_side_motor,Units/feeds.pdf,158,unit,"EN AW-6082, plate 5 mm",1,10,7,0,0,0
+feeds_N18_F7_c_tail_roller,Units/feeds.pdf,159,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F7_c_tail_axle,Units/feeds.pdf,160,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_b_bed,Units/feeds.pdf,161,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F7_b_side_free,Units/feeds.pdf,162,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
+feeds_N18_F7_b_side_motor,Units/feeds.pdf,163,unit,"EN AW-6082, plate 5 mm",1,14,11,4,0,0
+feeds_N18_F7_b_tail_roller,Units/feeds.pdf,164,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F7_b_tail_axle,Units/feeds.pdf,165,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_d_bed,Units/feeds.pdf,166,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F7_d_side_motor,Units/feeds.pdf,167,unit,"EN AW-6082, plate 5 mm",1,12,9,2,0,0
+feeds_N18_F7_d_side_free,Units/feeds.pdf,168,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
+feeds_N18_F7_d_tail_roller,Units/feeds.pdf,169,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F7_d_tail_axle,Units/feeds.pdf,170,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_d_lift_arm,Units/feeds.pdf,171,unit,"EN AW-6082, one piece",1,15,13,3,0,0
+feeds_N11_Y2_a_bed,Units/feeds.pdf,172,unit,"EN AW-6082, flat bar",1,5,2,2,0,0
+feeds_N11_Y2_a_side_motor,Units/feeds.pdf,173,unit,"EN AW-6082, plate 4 mm",1,14,11,0,0,0
+feeds_N11_Y2_a_side_free,Units/feeds.pdf,174,unit,"EN AW-6082, plate 4 mm",1,10,7,0,1,0
+feeds_N11_Y2_a_leg_1,Units/feeds.pdf,175,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N11_Y2_a_leg_2,Units/feeds.pdf,176,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N11_Y2_a_tail_roller,Units/feeds.pdf,177,unit,"POM, turned",1,2,1,0,1,5
+feeds_N11_Y2_a_tail_axle,Units/feeds.pdf,178,unit,"steel, 6h6 pin, M4 thread at both ends",1,2,1,1,1,2
+feeds_N11_Y2_b_bed,Units/feeds.pdf,179,unit,"EN AW-6082, flat bar",1,5,2,2,0,0
+feeds_N11_Y2_b_side_free,Units/feeds.pdf,180,unit,"EN AW-6082, plate 4 mm",1,10,7,0,1,0
+feeds_N11_Y2_b_side_motor,Units/feeds.pdf,181,unit,"EN AW-6082, plate 4 mm",1,14,11,0,0,0
+feeds_N11_Y2_b_leg_1,Units/feeds.pdf,182,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N11_Y2_b_leg_2,Units/feeds.pdf,183,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N11_Y2_b_tail_roller,Units/feeds.pdf,184,unit,"POM, turned",1,2,1,0,1,5
+feeds_N11_Y2_b_tail_axle,Units/feeds.pdf,185,unit,"steel, 6h6 pin, M4 thread at both ends",1,2,1,1,1,2
+feeds_N20_X1_a_bed,Units/feeds.pdf,186,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N20_X1_a_side_free,Units/feeds.pdf,187,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N20_X1_a_side_motor,Units/feeds.pdf,188,unit,"EN AW-6082, plate 5 mm",1,13,10,0,0,0
+feeds_N20_X1_a_leg_1,Units/feeds.pdf,189,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N20_X1_a_leg_2,Units/feeds.pdf,190,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N20_X1_a_tail_roller,Units/feeds.pdf,191,unit,"POM, turned",1,2,1,0,1,5
+feeds_N20_X1_a_tail_axle,Units/feeds.pdf,192,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N20_X1_b_bed,Units/feeds.pdf,193,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N20_X1_b_side_free,Units/feeds.pdf,194,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N20_X1_b_side_motor,Units/feeds.pdf,195,unit,"EN AW-6082, plate 5 mm",1,13,10,0,0,0
+feeds_N20_X1_b_leg_1,Units/feeds.pdf,196,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N20_X1_b_leg_2,Units/feeds.pdf,197,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N20_X1_b_tail_roller,Units/feeds.pdf,198,unit,"POM, turned",1,2,1,0,1,5
+feeds_N20_X1_b_tail_axle,Units/feeds.pdf,199,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N01_F4_a_plate_inner,Units/feeds.pdf,200,unit,"EN AW-6082, plate 6 mm",1,8,6,0,0,0
+feeds_N01_F4_a_plate_outer,Units/feeds.pdf,201,unit,"EN AW-6082, plate 6 mm",1,4,2,0,1,0
+feeds_N01_F4_a_drive_roller,Units/feeds.pdf,202,unit,"steel, turned, with 2 mm rubber vulcanised or glued on",1,4,3,2,1,7
+feeds_N01_F4_a_tip_roller,Units/feeds.pdf,203,unit,"steel, turned",1,2,1,0,1,5
+feeds_N01_F4_a_snub_roller,Units/feeds.pdf,204,unit,"POM, turned",1,2,1,0,0,5
+feeds_N01_F4_b_plate_inner,Units/feeds.pdf,205,unit,"EN AW-6082, plate 6 mm",1,8,6,0,0,0
+feeds_N01_F4_b_plate_outer,Units/feeds.pdf,206,unit,"EN AW-6082, plate 6 mm",1,4,2,0,1,0
+feeds_N01_F4_b_drive_roller,Units/feeds.pdf,207,unit,"steel, turned, with 2 mm rubber vulcanised or glued on",1,4,3,2,1,7
+feeds_N01_F4_b_tip_roller,Units/feeds.pdf,208,unit,"steel, turned",1,2,1,0,1,5
+feeds_N01_F4_b_snub_roller,Units/feeds.pdf,209,unit,"POM, turned",1,2,1,0,0,5
+feeds_N01_Z6_belt_a_arm,Units/feeds.pdf,210,unit,"EN AW-6082, plate 20 mm",1,14,14,0,2,0
+feeds_N01_Z6_belt_a_toothed_plate,Units/feeds.pdf,211,unit,"EN AW-6082, plate 10 mm",1,32,32,8,0,0
+feeds_N01_Z6_belt_b_arm,Units/feeds.pdf,212,unit,"EN AW-6082, plate 20 mm",1,14,14,0,2,0
+feeds_N01_Z6_belt_b_toothed_plate,Units/feeds.pdf,213,unit,"EN AW-6082, plate 10 mm",1,34,34,8,0,0
+feeds_N17_scale_deck,Units/feeds.pdf,214,unit,"EN AW-6082, plate 10 mm",1,6,6,4,2,0
+feeds_N17_scale_puck_1,Units/feeds.pdf,215,unit,"EN AW-6082, turned",1,4,3,0,0,7
+feeds_N17_scale_puck_2,Units/feeds.pdf,216,unit,"EN AW-6082, turned",1,4,3,0,0,7
+feeds_N17_scale_puck_3,Units/feeds.pdf,217,unit,"EN AW-6082, turned",1,4,3,0,0,7
+feeds_N17_scale_puck_4,Units/feeds.pdf,218,unit,"EN AW-6082, turned",1,4,3,0,0,7
+feeds_N17_scale_guide_pin_1,Units/feeds.pdf,219,unit,"steel, turned",1,3,1,1,0,6
+feeds_N17_scale_guide_pin_2,Units/feeds.pdf,220,unit,"steel, turned",1,3,1,1,0,6
+feeds_A-Datum-press_cell_seat_housing,Units/feeds.pdf,221,unit,"EN AW-6082, milled",1,4,4,0,0,0
+feeds_A-Datum-press_cell_seat_plunger,Units/feeds.pdf,222,unit,"steel C45, turned",1,3,1,1,0,6
+feeds_A-Datum-press_cell_seat_cover,Units/feeds.pdf,223,unit,"steel, bright flat 30x4",1,7,4,0,1,0
+feeds_N09_F4_plate,Units/feeds.pdf,224,unit,stainless steel 1.5 mm,1,7,7,0,0,0
+feeds_N09_F4_well,Units/feeds.pdf,225,unit,"stainless steel 1 mm, rolled",1,2,1,0,0,0
+feeds_N09_F4_washer_frame,Units/feeds.pdf,226,unit,steel 1.5 mm,1,5,5,0,0,0
+feeds_N09_F4_coil_frame,Units/feeds.pdf,227,unit,"stainless steel 1 mm, folded",1,13,13,0,0,0
+feeds_N08_F6_riser_1,Units/feeds.pdf,228,unit,"EN AW-6082, flat bar 50x16",1,3,3,0,0,0
+feeds_N08_F6_riser_2,Units/feeds.pdf,229,unit,"EN AW-6082, flat bar 50x16",1,3,3,0,0,0
+feeds_N08_F6_grooved_plate,Units/feeds.pdf,230,unit,"EN AW-6082, plate 15 mm",1,22,16,10,0,0
+feeds_N08_F6_cover_plate,Units/feeds.pdf,231,unit,"stainless steel 0.8 mm, laser cut",1,6,6,0,0,0
+feeds_N08_F6_shaft,Units/feeds.pdf,232,unit,"steel, 8h6 rod",1,1,0,0,1,1
+feeds_N08_F6_spool_0,Units/feeds.pdf,233,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_1,Units/feeds.pdf,234,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_2,Units/feeds.pdf,235,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_3,Units/feeds.pdf,236,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_4,Units/feeds.pdf,237,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_5,Units/feeds.pdf,238,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_6,Units/feeds.pdf,239,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_7,Units/feeds.pdf,240,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_cheek_left,Units/feeds.pdf,241,unit,"EN AW-6082, plate 6 mm",1,5,3,0,1,0
+feeds_N08_F6_cheek_right,Units/feeds.pdf,242,unit,"EN AW-6082, plate 6 mm",1,5,3,0,1,0
+feeds_N08_F6_motor_bracket,Units/feeds.pdf,243,unit,"steel 3 mm, bent",1,7,7,0,0,0
+feeds_H-Polymer_Z4_bracket,Units/feeds.pdf,244,unit,"EN AW-6082, angle 40x40x4",1,12,8,2,0,0
+feeds_H-Polymer_Z4_drum,Units/feeds.pdf,245,unit,"EN AW-6082, turned",1,6,3,2,1,8
+feeds_N17_Z2_bracket,Units/feeds.pdf,246,unit,"EN AW-6082, angle 40x40x4",1,11,7,2,0,0
+feeds_N17_Z2_drum,Units/feeds.pdf,247,unit,"EN AW-6082, turned",1,6,3,2,1,8
+feeds_N17_Z2_lug,Units/feeds.pdf,248,unit,"EN AW-6082, bar",1,1,1,0,0,0
+feeds_N17_Z2_tape_strip,Units/feeds.pdf,249,unit,steel strip 1.5 mm,1,1,1,1,0,0
+feeds_N17_Z3_bracket,Units/feeds.pdf,250,unit,"EN AW-6082, angle 40x40x4",1,12,8,2,0,0
+feeds_N17_Z3_drum,Units/feeds.pdf,251,unit,"EN AW-6082, turned",1,6,3,2,1,8
+feeds_N17_Z3_roller,Units/feeds.pdf,252,unit,"POM, turned",1,2,1,0,0,5
+feeds_N17_Z3_lug,Units/feeds.pdf,253,unit,"EN AW-6082, bar",1,1,1,0,0,0
+feeds_N17_Z3_tape_strip,Units/feeds.pdf,254,unit,steel strip 1.5 mm,1,1,1,1,0,0
+feeds_H-Datum-fixture_strap_strap,Units/feeds.pdf,255,unit,"steel 2 mm, bent",1,4,4,2,0,0
+feeds_H-Polymer_F7_cartridge,Units/feeds.pdf,256,unit,"PETG, printed",1,11,9,0,0,0
+feeds_H-Polymer_F7_lid,Units/feeds.pdf,257,unit,"PETG, printed",1,7,6,0,0,0
+feeds_H-Polymer_F7_axle_-1,Units/feeds.pdf,258,unit,"steel, 8 mm rod",1,1,0,0,0,4
+feeds_H-Polymer_F7_axle_1,Units/feeds.pdf,259,unit,"steel, 8 mm rod",1,1,0,0,0,4
+feeds_H-Polymer_F7_nipple,Units/feeds.pdf,260,unit,"POM, turned",1,3,1,0,0,6
+feeds_H-Polymer_F7_handle,Units/feeds.pdf,261,unit,"PETG, printed",1,2,2,2,0,0
+feeds_H-Polymer_F7_dock,Units/feeds.pdf,262,unit,EN AW-6082,1,10,10,3,0,0
+feeds_H-Polymer_F7_funnel,Units/feeds.pdf,263,unit,"PETG, printed",1,5,4,3,0,0
+feeds_H-Polymer_F7_bracket,Units/feeds.pdf,264,unit,"steel sheet 4 mm, bent",1,7,7,0,0,0
+feeds_H-Polymer_F7_tube_guide,Units/feeds.pdf,265,unit,"PETG, printed",1,9,3,0,0,0
+feeds_H-Polymer_F7_hood,Units/feeds.pdf,266,unit,"PETG, printed",1,4,4,0,0,0
+feeds_H-Polymer_head_block,Units/feeds.pdf,267,unit,EN AW-6082,1,6,6,5,0,0
+feeds_H-Polymer_head_cooling_plate,Units/feeds.pdf,268,unit,"EN AW-6082, plate 3 mm",1,4,2,0,0,0
+feeds_N07_press_a_column,Units/feeds.pdf,269,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
+feeds_N07_press_a_head,Units/feeds.pdf,270,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
+feeds_N07_press_a_ram,Units/feeds.pdf,271,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
+feeds_N07_press_a_ram_plate,Units/feeds.pdf,272,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
+feeds_N07_press_a_motor_plate,Units/feeds.pdf,273,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
+feeds_N07_press_a_die_holder,Units/feeds.pdf,274,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
+feeds_N07_press_b_column,Units/feeds.pdf,275,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
+feeds_N07_press_b_head,Units/feeds.pdf,276,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
+feeds_N07_press_b_ram,Units/feeds.pdf,277,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
+feeds_N07_press_b_ram_plate,Units/feeds.pdf,278,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
+feeds_N07_press_b_motor_plate,Units/feeds.pdf,279,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
+feeds_N07_press_b_die_holder,Units/feeds.pdf,280,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
+feeds_N07_F12_a_cheek,Units/feeds.pdf,281,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
+feeds_N07_F12_a_foot,Units/feeds.pdf,282,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
+feeds_N07_F12_a_table,Units/feeds.pdf,283,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
+feeds_N07_F12_a_pin_wheel,Units/feeds.pdf,284,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
+feeds_N07_F12_a_cover,Units/feeds.pdf,285,unit,"PETG, printed",1,4,4,0,0,0
+feeds_N07_F12_b_cheek,Units/feeds.pdf,286,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
+feeds_N07_F12_b_foot,Units/feeds.pdf,287,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
+feeds_N07_F12_b_table,Units/feeds.pdf,288,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
+feeds_N07_F12_b_pin_wheel,Units/feeds.pdf,289,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
+feeds_N07_F12_b_cover,Units/feeds.pdf,290,unit,"PETG, printed",1,4,4,0,0,0
+feeds_N07_F13_plate,Units/feeds.pdf,291,unit,"EN AW-6082, plate 6 mm",1,12,12,3,0,0
+feeds_N07_F13_hub,Units/feeds.pdf,292,unit,"steel, turned",1,3,2,1,1,6
+feeds_N07_F13_tyre,Units/feeds.pdf,293,unit,polyurethane tube 20x30,1,2,1,0,0,1
+feeds_N07_F13_lever,Units/feeds.pdf,294,unit,"steel S235, plate 6 mm",1,11,2,1,0,0
+feeds_N07_F13_roll_pin,Units/feeds.pdf,295,unit,"steel, turned, 8h6",1,3,0,0,1,3
+feeds_N07_F13_idle_roll,Units/feeds.pdf,296,unit,"POM, turned",1,2,1,0,1,5
+feeds_N07_F13_spring_block,Units/feeds.pdf,297,unit,"EN AW-6082, bar",1,3,3,1,0,0
+feeds_N07_scorer_a_body,Units/feeds.pdf,298,unit,"EN AW-6082, bar",1,9,9,3,4,0
+feeds_N07_scorer_a_lever_left,Units/feeds.pdf,299,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_a_blade_left,Units/feeds.pdf,300,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_a_lever_right,Units/feeds.pdf,301,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_a_blade_right,Units/feeds.pdf,302,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_a_cam_bar,Units/feeds.pdf,303,unit,"steel, bright flat 9x4",1,5,1,1,0,0
+feeds_N07_scorer_a_bridge,Units/feeds.pdf,304,unit,"steel, bright flat",1,3,3,0,0,0
+feeds_N07_scorer_a_cup,Units/feeds.pdf,305,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N07_scorer_b_body,Units/feeds.pdf,306,unit,"EN AW-6082, bar",1,9,9,3,4,0
+feeds_N07_scorer_b_lever_left,Units/feeds.pdf,307,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_b_blade_left,Units/feeds.pdf,308,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_b_lever_right,Units/feeds.pdf,309,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_b_blade_right,Units/feeds.pdf,310,unit,"tool steel 1.2842, 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_b_cam_bar,Units/feeds.pdf,311,unit,"steel, bright flat 9x4",1,5,1,1,0,0
+feeds_N07_scorer_b_bridge,Units/feeds.pdf,312,unit,"steel, bright flat",1,3,3,0,0,0
+feeds_N07_scorer_b_cup,Units/feeds.pdf,313,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N19_F8_block,Units/feeds.pdf,314,unit,"EN AW-6082, bar",1,8,8,6,0,0
+feeds_N19_F8_cheek_left,Units/feeds.pdf,315,unit,"steel 2 mm, laser cut",1,5,5,0,0,0
+feeds_N19_F8_peel_edge,Units/feeds.pdf,316,unit,steel 1.6 mm,1,0,0,0,0,0
+feeds_N19_F8_roll_pin,Units/feeds.pdf,317,unit,"steel, 5h9 rod",1,1,0,0,1,1
+feeds_N19_F8_press_roller,Units/feeds.pdf,318,unit,"POM, turned",1,1,0,0,0,4
+feeds_N09_gate_packer_L,Units/feeds.pdf,319,unit,steel 1 mm,1,4,4,0,0,0
+feeds_N09_gate_front_L,Units/feeds.pdf,320,unit,steel 2 mm,1,8,4,0,0,0
+feeds_N09_gate_back_L,Units/feeds.pdf,321,unit,steel 2 mm,1,4,2,0,0,0
+feeds_N09_gate_packer_R,Units/feeds.pdf,322,unit,steel 1 mm,1,4,4,0,0,0
+feeds_N09_gate_front_R,Units/feeds.pdf,323,unit,steel 2 mm,1,8,4,0,0,0
+feeds_N09_gate_back_R,Units/feeds.pdf,324,unit,steel 2 mm,1,4,2,0,0,0
+feeds_C-Receiver_matrix_plate,Units/feeds.pdf,325,unit,"glass-epoxy G10, 5 mm",1,88,88,0,0,0
+feeds_C-Receiver_matrix_angle_1,Units/feeds.pdf,327,unit,steel angle 2 mm,1,2,2,0,0,0
+feeds_C-Receiver_matrix_angle_2,Units/feeds.pdf,328,unit,steel angle 2 mm,1,2,2,0,0,0
+feeds_E-Linear_foot_foot,Units/feeds.pdf,329,unit,"glass-epoxy G10, 15 mm",1,6,6,1,0,0
+feeds_E-Winder_coupler_sleeve,Units/feeds.pdf,330,unit,"steel, bright flat bar 12x10 mm",1,7,7,4,1,0
+feeds_N13_toggle_0_body,Units/feeds.pdf,331,unit,"steel, bright flat 30x50",1,15,13,4,2,0
+feeds_N13_toggle_0_cover,Units/feeds.pdf,332,unit,steel 5 mm,1,4,4,0,0,0
+feeds_N13_toggle_0_pin,Units/feeds.pdf,333,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
+feeds_N13_toggle_0_cam,Units/feeds.pdf,334,unit,"silver steel 1.2210, turned",1,3,2,1,1,5
+feeds_N13_toggle_0_ram,Units/feeds.pdf,335,unit,"steel, bright 14x14",1,1,1,1,0,0
+feeds_N13_toggle_0_stop_pin,Units/feeds.pdf,336,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
+feeds_N13_toggle_1_body,Units/feeds.pdf,337,unit,"steel, bright flat 30x50",1,15,13,4,2,0
+feeds_N13_toggle_1_cover,Units/feeds.pdf,338,unit,steel 5 mm,1,4,4,0,0,0
+feeds_N13_toggle_1_pin,Units/feeds.pdf,339,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
+feeds_N13_toggle_1_cam,Units/feeds.pdf,340,unit,"silver steel 1.2210, turned",1,3,2,1,1,5
+feeds_N13_toggle_1_ram,Units/feeds.pdf,341,unit,"steel, bright 14x14",1,1,1,1,0,0
+feeds_N13_toggle_1_stop_pin,Units/feeds.pdf,342,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
+feeds_N15_feedsocket_face,Units/feeds.pdf,343,unit,"EN AW-6082, turned",1,5,2,0,0,8
+feeds_N15_returnsocket_face,Units/feeds.pdf,344,unit,"EN AW-6082, turned",1,5,2,0,0,8
+feeds_N16_wiper_bar,Units/feeds.pdf,345,unit,"EN AW-6082, flat bar 30x10",1,2,2,2,0,0
+feeds_N16_print_bar_bar,Units/feeds.pdf,346,unit,"EN AW-6082, bar",1,11,4,7,0,0
+feeds_N16_print_bar_blade,Units/feeds.pdf,347,unit,"spring steel strip 0.2 mm, 28x172",1,3,0,0,0,0
+feeds_N16_print_bar_clamp_strip,Units/feeds.pdf,348,unit,"steel, bright flat 15x3",1,4,0,0,0,0
+feeds_N16_print_bar_end_left,Units/feeds.pdf,349,unit,POM 3 mm,1,2,1,0,0,0
+feeds_N16_print_bar_end_right,Units/feeds.pdf,350,unit,POM 3 mm,1,2,1,0,0,0
+feeds_N16_projector_housing,Units/feeds.pdf,351,unit,"PETG, printed black",1,7,7,0,0,0
+feeds_N16_projector_film_frame,Units/feeds.pdf,352,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N16_projector_lid,Units/feeds.pdf,353,unit,"EN AW-6082, plate 4 mm",1,8,8,0,0,0
+feeds_N17_outer_guide_0_channel,Units/feeds.pdf,354,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_outer_guide_1_channel,Units/feeds.pdf,355,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_inner_guide_0_channel,Units/feeds.pdf,356,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_inner_guide_1_channel,Units/feeds.pdf,357,unit,"EN AW-5754-H22, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_leaf_leaf,Units/feeds.pdf,358,unit,"EN AW-5754-H22, sheet 1 mm, folded",10,1,1,0,0,0
+feeds_N17_cup_pad,Units/feeds.pdf,359,unit,"closed-cell sponge rubber EPDM, 10 mm",4,2,1,0,0,0
+feeds_E-Drive_spring_array_block,Units/feeds.pdf,360,unit,glass-epoxy G10,1,12,12,0,0,0
+feeds_E-Harness_test_block_block,Units/feeds.pdf,361,unit,POM,1,6,6,0,0,0
+feeds_N01_stub_shaft_stub_shaft,Units/feeds.pdf,362,unit,"steel C45, turned, 20h6",1,6,3,1,2,5
+feeds_N01_stub_shaft_distance_ring,Units/feeds.pdf,363,unit,"steel, turned",1,2,1,0,0,5
+feeds_N01_stub_shaft_bearing_plate,Units/feeds.pdf,364,unit,"EN AW-6082, plate 16 mm",1,11,10,0,0,0
+feeds_A-Lead_finger_finger,Units/feeds.pdf,365,unit,EN 1.4310 spring strip 2 mm,8,5,2,0,0,0
+feeds_reducing_bush_bush,Units/feeds.pdf,366,unit,steel tube 5x0.5,2,2,1,0,0,1
+feeds_H-Stock-saw_hood_hood,Units/feeds.pdf,367,unit,"ASA, printed",1,10,5,1,0,0
+feeds_H-Stock-saw_hood_stand,Units/feeds.pdf,368,unit,"steel sheet 2 mm, folded",1,8,8,0,0,0
+feeds_H-Polymer_outlet_collar,Units/feeds.pdf,369,unit,"ASA, printed",1,10,6,1,0,0
+feeds_N09_canopy_canopy,Units/feeds.pdf,370,unit,"steel sheet 1 mm, zinc plated, folded",1,8,8,0,0,0
+feeds_N09_canopy_duct,Units/feeds.pdf,371,unit,"steel sheet 1 mm, zinc plated, folded",1,14,14,0,0,0
+feeds_N09_canopy_duct_floor,Units/feeds.pdf,372,unit,"steel sheet 1 mm, zinc plated, folded",1,6,6,0,0,0
+feeds_N09_canopy_duct_end,Units/feeds.pdf,373,unit,"steel sheet 1 mm, zinc plated, folded",1,9,9,0,0,0
+feeds_N09_canopy_pipe,Units/feeds.pdf,374,unit,"ASA, printed",1,13,8,2,0,0
 A-Datum-press_X1_Linear_servo-1_housing,Slides/drawings.pdf,1,unit,"EN AW-6060, sawn block",1,10,10,6,0,0
 A-Datum-press_X1_Linear_servo-1_keeper_left_1,Slides/drawings.pdf,2,unit,steel 3 mm,1,6,4,0,0,0
 A-Datum-press_X1_Linear_servo-1_keeper_left_2,Slides/drawings.pdf,3,unit,steel 3 mm,1,6,4,0,0,0

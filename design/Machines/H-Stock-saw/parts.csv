@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,Bed,1 29,MAKE,EN AW-6082-T6,700x510x250,10.1833,"as machined, bare",mechanical,792.9,51
+001,Bed,1 29,MAKE,EN AW-6082-T6,700x510x250,10.1833,"as machined, bare",mechanical,792.9,55
 002,Linear motor guide,4 7,BUY,purchased,42x470x106,2.0807,none,axis H-Stock-saw/Y3,428.3,0
 003,Way-212,2,MAKE,EN AW-6082-T6,42x260x106,3.1253,"as machined, bare",mechanical,442.2,8
 004,Way160,3,MAKE,EN AW-6082-T6,42x260x106,3.1253,"clear anodise 10 um, mask bores and threads",mechanical,683.8,8

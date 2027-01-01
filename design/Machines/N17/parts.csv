@@ -12,7 +12,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 011,Cup -720 48,19,BUY,vacuum cup,60x60x10,0.0339,none,mechanical,35.0,0
 012,Cup -580 -48,20,BUY,vacuum cup,60x60x10,0.0339,none,mechanical,35.0,0
 013,Cup -580 48,21,BUY,vacuum cup,60x60x10,0.0339,none,mechanical,35.0,0
-014,Vacuum manifold,17,MAKE,EN AW-6082-T6,200x156x8,0.6739,"clear anodise 10 um, mask bores and threads",mechanical,58.0,8
+014,Vacuum manifold,17,MAKE,EN AW-6082-T6,200x156x8,0.6739,"clear anodise 10 um, mask bores and threads",mechanical,58.0,12
 015,Short slide ram,16,MAKE,S275JR,28x40x13,0.1143,"primer and one coat, but threads, fits and contact faces bare",mechanical,10.0,2
 016,Intermediate lift shoe,15,MAKE,S275JR,12x40x13,0.049,"primer and one coat, but threads, fits and contact faces bare",mechanical,35.0,2
 017,Guided lift,14,BUY,purchased,36x90x13,0.0421,none,axis N17/Z4,35.0,0

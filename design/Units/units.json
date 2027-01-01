@@ -13874,9 +13874,45 @@
       ]
      ]
     ]
+   },
+   {
+    "name": "hose_tail",
+    "group": "theta",
+    "turns": true,
+    "buy": true,
+    "mat": "bought",
+    "n": 1,
+    "box": [
+     [
+      978.0,
+      2342.27,
+      693.32
+     ],
+     [
+      993.0,
+      2345.23,
+      696.28
+     ]
+    ],
+    "round": "x",
+    "cells": [
+     [
+      [
+       978.0,
+       2342.27,
+       693.32
+      ],
+      [
+       993.0,
+       2345.23,
+       696.28
+      ]
+     ]
+    ]
    }
   ],
   "small": {
+   "brass tube 3x0.5 mm, 15 mm": 1,
    "M2x5 countersunk": 4,
    "O-ring 5x1": 1,
    "suction nozzle Juki 502, 503, 504 with holder for a 5 mm hollow shaft": 1,
@@ -13896,7 +13932,8 @@
    "torque spindle",
    "rotor",
    "hex envelope",
-   "encoder index"
+   "encoder index",
+   "vacuum seal"
   ],
   "holes": [
    "Z slide body 2",
@@ -13934,6 +13971,76 @@
        1080.0,
        2227.5,
        720.0
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "vacuum_sleeve",
+    "group": "Z",
+    "turns": false,
+    "buy": false,
+    "mat": "POM-C, milled",
+    "n": 1,
+    "box": [
+     [
+      1059.0,
+      2206.5,
+      660.25
+     ],
+     [
+      1081.0,
+      2228.5,
+      675.2
+     ]
+    ],
+    "round": "",
+    "cells": [
+     [
+      [
+       1059.0,
+       2206.5,
+       660.25
+      ],
+      [
+       1081.0,
+       2228.5,
+       675.2
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "hose_fitting",
+    "group": "Z",
+    "turns": false,
+    "buy": true,
+    "mat": "bought",
+    "n": 1,
+    "box": [
+     [
+      1066.0,
+      2185.8,
+      660.3
+     ],
+     [
+      1074.0,
+      2206.5,
+      668.3
+     ]
+    ],
+    "round": "y",
+    "cells": [
+     [
+      [
+       1066.0,
+       2185.8,
+       660.3
+      ],
+      [
+       1074.0,
+       2206.5,
+       668.3
       ]
      ]
     ]
@@ -14872,6 +14979,9 @@
    }
   ],
   "small": {
+   "O-ring 3.5x1": 1,
+   "push-in fitting M5, 4 mm hose": 1,
+   "M3x16": 2,
    "bearing 688": 2,
    "hexagon key 2.5 mm": 1,
    "pulley S3M 20T, belt 10 mm, bore 8": 2,

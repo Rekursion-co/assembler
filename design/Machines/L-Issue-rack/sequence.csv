@@ -13,7 +13,7 @@ step,fit,units,members,route,path,joints,minutes
 11,020 bridge,1,11 10,"[[2, 1, 0]]",-z,L-Issue-rack-E027:screw 4xM4x16 1.4 Nm,2.4
 12,013 braked Z track,1,13 12,"[[1, -1, 0]]",+y,L-Issue-rack-E030:screw 2xM4x16 1.4 Nm,1.7
 13,010 vacuum manifold,1,14,"[[2, 1, 0]]",-z,L-Issue-rack-E032:screw 2xM4x10 1.9 Nm,1.7
-14,009 check valve cup,1,17,"[[1, -1, 0]]",+y,L-Issue-rack-E033:bond,5
+14,009 check valve cup,1,17,"[[1, -1, 0]]",+y,L-Issue-rack-E033:screw 2xM3x25 0.81 Nm,1.7
 15,011 code imager,1,16,"[[2, 1, 0]]",-z,L-Issue-rack-E035:screw 1xM4x10 1.9 Nm,1.4
 16,012 pressure sensor,1,15,"[[2, 1, 0]]",-z,L-Issue-rack-E034:screw 1xM4x10 1.9 Nm,1.4
 17,014 post-350_-305,1,2,"[[1, -1, 0]]",+y,"L-Issue-rack-E022:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1

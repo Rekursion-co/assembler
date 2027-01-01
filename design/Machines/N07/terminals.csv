@@ -14,7 +14,3 @@ slot,terminal,channel,use,setting
 3,AI8,3,N07/Y3 grip beam position,"0 to 5 V, jumper off"
 3,AI8,4,N07/Z7a lift servo-1 position,"0 to 5 V, jumper off"
 3,AI8,5,N07/Z7b lift servo1 position,"0 to 5 V, jumper off"
-4,DIO8,1,-1vacuum scorer,
-4,DIO8,2,1vacuum scorer,
-4,DIO8,9,-1vacuum scorer,
-4,DIO8,10,1vacuum scorer,

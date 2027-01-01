@@ -448,6 +448,12 @@ N14,plenum,z,1074.0,2340.0,750.0,10,6,"through: suction cup, G1/8"
 N14,plenum,z,1074.0,2340.0,750.0,22,2.5,round pocket from above: fitting that holds the cup
 N14,plenum,z,1074.0,2380.0,750.0,10,6,"through: suction cup, G1/8"
 N14,plenum,z,1074.0,2380.0,750.0,22,2.5,round pocket from above: fitting that holds the cup
+N17,Vacuum manifold,z,705.0,2192.0,718.0,8,8,through: air of the pad below
+N17,Vacuum manifold,z,705.0,2288.0,718.0,8,8,through: air of the pad below
+N17,Vacuum manifold,z,845.0,2192.0,718.0,8,8,through: air of the pad below
+N17,Vacuum manifold,z,845.0,2288.0,718.0,8,8,through: air of the pad below
+L-Issue-rack,vacuum manifold,z,1000.0,2160.0,695.0,8.8,14,"G1/8 thread, 9 deep: cup with male thread"
+L-Issue-rack,vacuum manifold,y,1000.0,2180.0,704.0,8.8,22,"G1/8 thread, 8 deep, and on into the hole of the cup"
 E-Storage,Z carriage,x,1105.0,2211.0,761.0,5.5,20,"through, countersunk: yoke"
 E-Storage,Yoke,x,1085.0,2211.0,761.0,4.2,18,"M5 thread, 15 deep, yoke"
 E-Storage,Z carriage,x,1105.0,2231.0,761.0,5.5,20,"through, countersunk: yoke"
@@ -746,3 +752,16 @@ N01,truck body 1,z,1171.0,2592.0,510.0,4.2,14,"M5 thread, 12 deep, plate of the 
 N01,truck body 2,z,1249.0,2592.0,510.0,4.2,14,"M5 thread, 12 deep, plate of the lower bearing"
 N01,truck body 1,z,1171.0,2628.0,510.0,4.2,14,"M5 thread, 12 deep, plate of the lower bearing"
 N01,truck body 2,z,1249.0,2628.0,510.0,4.2,14,"M5 thread, 12 deep, plate of the lower bearing"
+H-Stock-saw,Bed,z,836.0,2215.5,470.0,3.3,10,"M4 thread, through, stand of the hood"
+H-Stock-saw,Bed,z,836.0,2310.5,470.0,3.3,10,"M4 thread, through, stand of the hood"
+H-Stock-saw,Bed,z,882.0,2215.5,470.0,3.3,10,"M4 thread, through, stand of the hood"
+H-Stock-saw,Bed,z,882.0,2310.5,470.0,3.3,10,"M4 thread, through, stand of the hood"
+H-Polymer,wall1,x,1183.0,2034.0,760.0,59,6,"opening, through: outlet to the fume extractor"
+H-Polymer,wall1,x,1183.0,1984.0,717.0,3.3,6,"M4 thread, through, collar of the hose"
+H-Polymer,wall1,x,1183.0,1984.0,803.0,3.3,6,"M4 thread, through, collar of the hose"
+H-Polymer,wall1,x,1183.0,2084.0,717.0,3.3,6,"M4 thread, through, collar of the hose"
+H-Polymer,wall1,x,1183.0,2084.0,803.0,3.3,6,"M4 thread, through, collar of the hose"
+N09,Header,y,852.0,2213.75,806.5,3.3,10,"M4 thread, 8 deep, canopy of the extraction"
+N09,Header,y,915.0,2213.75,806.5,3.3,10,"M4 thread, 8 deep, canopy of the extraction"
+N09,Header,y,1060.0,2213.75,806.5,3.3,10,"M4 thread, 8 deep, canopy of the extraction"
+N09,Header,y,1146.0,2213.75,806.5,3.3,10,"M4 thread, 8 deep, canopy of the extraction"

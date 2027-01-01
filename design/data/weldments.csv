@@ -70,7 +70,7 @@ H-Mill-drill,002,2,3,x,-,0,0,mill,2.16,2.5,length class A 2 + 20 minutes over 28
 H-Polymer,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,610 x 580 x 9.5
 H-Polymer,001,2,6,x,+,128,0,shim,3.27,0.0,length class A 1 + 20 minutes over 390 mm,Corner block lid wall-1 1; Corner block lid wall-1 2; back,6 x 580 x 393
 H-Polymer,001,3,16,x,+,134,0,shim,3.25,0.0,length class A 1 + 20 minutes over 386 mm,header; middle,6 x 12 x 386
-H-Polymer,001,4,17,x,+,488,0,mill,3.27,3.5,length class A 1 + 20 minutes over 390 mm,bracket,9.5 x 580 x 393
+H-Polymer,001,4,17,x,+,488,0,mill,3.27,3.5,length class A 1 + 20 minutes over 390 mm,bracket; joint SL12; joint SL13; joint SL14; joint SL15; joint SL16,9.5 x 580 x 393
 H-Polymer,001,5,6,x,-,122,0,shim,3.27,0.0,length class A 1 + 20 minutes over 390 mm,Corner block wall-1 frame 1; Corner block wall-1 frame 2; bracket,6 x 580 x 393
 H-Polymer,001,6,27,x,-,476,0,shim,3.25,0.0,length class A 1 + 20 minutes over 386 mm,header,6 x 12 x 386
 H-Polymer,001,7,17,x,-,482,0,shim,3.27,0.0,length class A 1 + 20 minutes over 390 mm,Corner block lid wall1 1; Corner block lid wall1 2; Corner block wall1 frame 1; Corner block wall1 frame 2; back,9.5 x 580 x 393
@@ -79,7 +79,7 @@ H-Polymer,001,9,17,z,+,398,0,mill,2.69,3.0,length class A 1 + 20 minutes over 29
 H-Polymer,001,10,6,z,+,398,0,mill,2.69,3.0,length class A 1 + 20 minutes over 290 mm,lid body 1,6 x 580 x 393
 H-Stock-saw,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,700 x 510 x 11.5
 H-Stock-saw,001,2,29,x,-,645,0,mill,3.4,3.5,length class A 2 + 20 minutes over 240 mm,Lot and length camera,31.5 x 30 x 240
-H-Stock-saw,001,3,1,z,+,10,0,shim,1.5,0.0,flatness class E,Linear motor guide; Way-212; Way160; Z screw column,700 x 510 x 11.5
+H-Stock-saw,001,3,1,z,+,10,0,shim,1.5,0.0,flatness class E,Linear motor guide; Way-212; Way160; Z screw column; joint SL01; joint SL02; joint SL03; joint SL04,700 x 510 x 11.5
 H-Turning,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate; bracket,350 x 270 x 16
 H-Turning,001,2,2,y,+,252,0,mill,3.04,3.5,length class A 1 + 20 minutes over 350 mm,Rear,100 x 48.5 x 351.5
 H-Turning,001,3,1,z,+,15,0,shim,1.0,0.0,flatness class E,Corner block Door Bed 1; Corner block Door Bed 2; Corner block Shield -169 Bed 1; Corner block Shield -169 Bed 2; Corner block Shield 164 Bed 1; Corner block Shield 164 Bed 2; Door; Optical gauge; Rear; Shield -169; Shield 164; Slide riser,350 x 270 x 16

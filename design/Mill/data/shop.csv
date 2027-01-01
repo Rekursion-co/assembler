@@ -28,4 +28,3 @@ feeds_N12_jacks_tube_L,N12,yes,1,aluminium or plastic: see the cut list,50x50x85
 feeds_N12_jacks_tube_R,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_R,corner that no cutter fills: wire,0
 feeds_N13_toggle_0_body,N13,yes,1,steel,30x50x64.1,outline and solid feeds_N13_toggle_0_body,deep narrow hole or slot: start hole and wire,892
 feeds_N13_toggle_1_body,N13,yes,1,steel,30x50x64.1,outline and solid feeds_N13_toggle_1_body,deep narrow hole or slot: start hole and wire,892
-feeds_belt_clamp_toothed_plate,Frame or shared,yes,14,aluminium or plastic: see the cut list,25x22x6,outline and solid feeds_belt_clamp_toothed_plate,narrow slot: wire,0

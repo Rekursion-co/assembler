@@ -35,10 +35,15 @@ H-Form-press,001,"Foot, after welding",x-,410x600x275,jig,J06,H-Form-press-E032,
 H-Form-press,001,"Foot, after welding",x-,410x600x275,jig,J06,H-Form-press-E032,,325.0,216.0,15.0,4.5,50.0,,,counterbore,8.0
 H-Mill-drill,002,"Captive pan, after welding",x+,490x375x30,jig,J07,H-Mill-drill-BR042,,260.0,12.0,0.0,4.5,4.0,,,,0.0
 H-Mill-drill,002,"Captive pan, after welding",x+,490x375x30,jig,J07,H-Mill-drill-BR043,,272.0,4.0,0.0,4.5,4.0,,,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-SL13,,34.0,257.0,122.0,3.3,6.0,4,5.6,,0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-SL14,,34.0,343.0,122.0,3.3,6.0,4,5.6,,0
 H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-K09-17,Corner block lid wall1 1,57.5,388.0,122.0,4.5,6.0,,,countersunk,8
 H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-K09-17,Corner block lid wall1 1,72.5,388.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-SL12,,84.0,300.0,122.0,59.0,6.0,,,,0.0
 H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR011,,110.0,173.0,122.0,4.2,6.0,5,6.0,,0.0
 H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR012,,110.0,203.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-SL15,,134.0,257.0,122.0,3.3,6.0,4,5.6,,0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-SL16,,134.0,343.0,122.0,3.3,6.0,4,5.6,,0
 H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR027,,154.0,268.05,122.0,3.3,6.0,4,6.0,,0.0
 H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR029,,154.0,289.05,122.0,3.3,6.0,4,6.0,,0.0
 H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR030,,194.0,268.05,122.0,3.3,6.0,4,6.0,,0.0

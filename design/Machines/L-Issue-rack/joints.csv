@@ -15,7 +15,7 @@ L-Issue-rack-E030,013,020,12,11,braked Z track,overhang,screw,M4x16,2,counterbor
 L-Issue-rack-E002,001,003,1,20,plate,X motor guide-105,screw,M4x10,8,vendor flange,,1.9,2371,4.531,122.7,23.19,,yes
 L-Issue-rack-E024,016,019,6,8,post310_-305,Y linear motor guide310,screw,M4x10,2,vendor flange,,1.9,2371,2.936,114.7,6.2,,yes
 L-Issue-rack-E032,010,013,14,13,vacuum manifold,Z mover,screw,M4x10,2,counterbore,,1.8,2199,2.284,36.4,18.11,,J243
-L-Issue-rack-E033,009,010,17,14,check valve cup,vacuum manifold,bond,,0,,,,,0.059,10.0,115.6,,
+L-Issue-rack-E033,009,010,17,14,check valve cup,vacuum manifold,screw,M3x25,2,countersunk,,0.81,1358,0.059,35.0,11.64,,
 L-Issue-rack-E035,010,011,14,16,vacuum manifold,code imager,screw,M4x10,1,vendor flange,,1.9,2371,0.035,10.0,35.56,,
 L-Issue-rack-E034,010,012,14,15,vacuum manifold,pressure sensor,plain slide,,0,,,,,0.018,10.0,9,"one of the two hangs in the cabinet or on a pipe, not here",
 L-Issue-rack-E029,020,020,11,10,overhang,bridge,one piece,,0,,,,,307.514,1637.6,99,,

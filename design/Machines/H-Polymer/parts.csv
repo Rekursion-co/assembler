@@ -1,5 +1,5 @@
 no,name,ids,make,grade,size,kg,finish,role,load,holes
-001,frame,1 16 27 6 17,MAKE,EN AW-6082-T6,610x580x398,15.121,"clear anodise 10 um, mask bores and threads",mechanical,602.6,80
+001,frame,1 16 27 6 17,MAKE,EN AW-6082-T6,610x580x398,15.121,"clear anodise 10 um, mask bores and threads",mechanical,602.6,85
 002,scale pedestal,2,MAKE,EN AW-6082-T6,85x85x90,1.7557,"as machined, bare",mechanical,28.5,6
 003,dry feed encoder,5,BUY,purchased,44x20x100,0.088,none,axis H-Polymer/F7,10.0,0
 004,heated chuck,3,MAKE,EN AW-6082-T6,214x160x18,1.6641,"clear anodise 10 um, mask bores and threads",mechanical,18.6,2

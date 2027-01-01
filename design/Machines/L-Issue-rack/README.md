@@ -1,6 +1,6 @@
 # L-Issue-rack: Build32 detail
 
-Digital detail is complete: 21 items (13 made, 8 bought), 9 screwed joints, lowest screw safety factor 3.45, 18 assembly steps with clear insertion. **Not released for manufacture or operation.**
+Digital detail is complete: 21 items (12 made, 9 bought), 10 screwed joints, lowest screw safety factor 3.45, 18 assembly steps with clear insertion. **Not released for manufacture or operation.**
 
 [Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Order of the build with every screw](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
@@ -13,6 +13,6 @@ Digital detail is complete: 21 items (13 made, 8 bought), 9 screwed joints, lowe
 
 ## Still needs physical or vendor evidence
 
-- 0 purchased items have a specification but no vendor part number. Their real mounting holes must replace the assumed pattern.
+- 1 purchased items have a specification but no vendor part number. Their real mounting holes must replace the assumed pattern.
 - Motion, stiffness, EMC, guarding and emergency stop need tests on the built machine.
 - A competent person must sign the drawings and the machine risk assessment.

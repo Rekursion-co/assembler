@@ -695,7 +695,7 @@ H-Polymer/041_zn.nc,H-Polymer,041,Corner block header lid 1,z-,24x12x12,1,1.4,1 
 H-Polymer/042_yp.nc,H-Polymer,042,Corner block header lid 2,y+,24x12x12,2,1.6,1 of 1,14x0,12,
 H-Polymer/042_zn.nc,H-Polymer,042,Corner block header lid 2,z-,24x12x12,1,1.4,1 of 1,0x0,12,
 H-Stock-saw/001_zn.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,35,14.4,1 of 2,688x248,250,drill after welding; no spot drill beside the tall block: start with three short pecks
-H-Stock-saw/001_zn_2.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,14,6.9,2 of 2,688x259,250,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
+H-Stock-saw/001_zn_2.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,18,8.9,2 of 2,688x250,250,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
 H-Stock-saw/003_zn.nc,H-Stock-saw,003,Way-212,z-,42x260x106,8,8.9,1 of 1,248x30,106,
 H-Stock-saw/004_zn.nc,H-Stock-saw,004,Way160,z-,42x260x106,8,8.9,1 of 1,248x30,106,
 H-Stock-saw/005_zn.nc,H-Stock-saw,005,Cassette,z-,478x150x14,18,5.6,1 of 1,462x143,14,"drill dia 4.2 ground flat, 0.2 mm left under the hole"
@@ -775,7 +775,10 @@ L-Issue-rack/001_zp_2.nc,L-Issue-rack,001,plate,z+,760x500x7,2,1.6,2 of 2,30x460
 L-Issue-rack/005_yn.nc,L-Issue-rack,005,pan,y-,360x120x23,2,1.6,1 of 1,42x0,120,stepped block: outline first
 L-Issue-rack/005_zp.nc,L-Issue-rack,005,pan,z+,360x120x23,15,3.7,1 of 1,350x110,23,stepped block: outline first
 L-Issue-rack/010_xn.nc,L-Issue-rack,010,vacuum manifold,x-,60x40x18,2,1.6,1 of 1,30x0,60,
+L-Issue-rack/010_yn.nc,L-Issue-rack,010,vacuum manifold,y-,60x40x18,1,1.2,1 of 1,0x0,40,
 L-Issue-rack/010_yp.nc,L-Issue-rack,010,vacuum manifold,y+,60x40x18,1,1.4,1 of 1,0x0,40,
+L-Issue-rack/010_zn.nc,L-Issue-rack,010,vacuum manifold,z-,60x40x18,2,1.8,1 of 1,17x17,18,
+L-Issue-rack/010_zp.nc,L-Issue-rack,010,vacuum manifold,z+,60x40x18,1,1.2,1 of 1,0x0,18,
 L-Issue-rack/014_xn.nc,L-Issue-rack,014,post-350_-305,x-,40x40x338,3,1.8,1 of 1,17x15,40,
 L-Issue-rack/015_yp.nc,L-Issue-rack,015,post-350_155,y+,40x40x338,3,1.8,1 of 1,39x15,40,
 L-Issue-rack/015_zp.nc,L-Issue-rack,015,post-350_155,z+,40x40x338,2,1.7,1 of 1,30x30,338,
@@ -1159,6 +1162,7 @@ N09/016_zn.nc,N09,016,SkidR,z-,12x145x27,2,1.6,1 of 1,58x0,27,
 N09/035_yn.nc,N09,035,Gate guideR,y-,18x25x245,2,1.7,1 of 1,92x0,25,
 N09/035_yp.nc,N09,035,Gate guideR,y+,18x25x245,4,2.2,1 of 1,195x0,25,
 N09/035_zn.nc,N09,035,Gate guideR,z-,18x25x245,2,1.7,1 of 1,15x0,245,
+N09/036_yp.nc,N09,036,Header,y+,344x25x15,4,2.9,1 of 1,294x0,25,
 N09/036_zn.nc,N09,036,Header,z-,344x25x15,4,3.1,1 of 1,326x15,15,
 N09/036_zp.nc,N09,036,Header,z+,344x25x15,4,2.8,1 of 1,39x16,15,
 N09/038_zn.nc,N09,038,Sole plate,z-,652x819.5x10,16,5.0,1 of 2,795x297,10,
@@ -1408,7 +1412,7 @@ N16/049_xn.nc,N16,049,Lift plate body 1,x-,230x540x14,6,2.7,1 of 1,423x6,230,ste
 N16/049_xp.nc,N16,049,Lift plate body 1,x+,230x540x14,2,1.6,1 of 1,31x4,230,stepped block: outline first
 N16/049_zn.nc,N16,049,Lift plate body 1,z-,230x540x14,5,2.5,1 of 1,462x56,14,stepped block: outline first
 N17/001_zn.nc,N17,001,Pan,z-,850x250x5,40,8.6,1 of 1,838x231,5,
-N17/014_zn.nc,N17,014,Vacuum manifold,z-,200x156x8,4,1.9,1 of 1,38x136,8,"drill dia 3.3 ground flat, 1 mm left under the hole"
+N17/014_zn.nc,N17,014,Vacuum manifold,z-,200x156x8,8,2.8,1 of 1,140x136,8,"drill dia 3.3 ground flat, 1 mm left under the hole"
 N17/014_zp.nc,N17,014,Vacuum manifold,z+,200x156x8,4,2.0,1 of 1,38x103,8,
 N17/015_zp.nc,N17,015,Short slide ram,z+,28x40x13,2,1.9,1 of 1,30x18,13,
 N17/016_xp.nc,N17,016,Intermediate lift shoe,x+,12x40x13,2,1.9,1 of 1,35x0,12,
@@ -2034,7 +2038,7 @@ Jigs/J04_zn.nc,Jigs,J04,"drill jig for H-Datum-fixture 001 side x-, flush at x 0
 Jigs/J05_zn.nc,Jigs,J05,"drill jig for H-Datum-fixture 001 side x+, flush at x 0 y 355 of by_hand.csv",z-,240x106x20,2,1.8,1 of 1,0x70,20,
 Jigs/J06_zn.nc,Jigs,J06,"drill jig for H-Form-press 001 side x-, flush at x 600 y 275 of by_hand.csv",z-,330x104x20,2,1.8,1 of 1,40x30,20,
 Jigs/J07_zn.nc,Jigs,J07,drill jig for H-Mill-drill 002 side x+,z-,375x30x20,2,1.8,1 of 1,12x8,20,
-Jigs/J08_zn.nc,Jigs,J08,"drill jig for H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",z-,425x240x20,18,7.9,1 of 1,352x215,20,
+Jigs/J08_zn.nc,Jigs,J08,"drill jig for H-Polymer 001 side x-, flush at x 0 y 398 of by_hand.csv",z-,425x240x20,26,54.0,1 of 1,376x215,20,
 Jigs/J09_zn.nc,Jigs,J09,"drill jig for H-Polymer 001 side x+, flush at x 0 y 398 of by_hand.csv",z-,545x305x20,20,8.4,1 of 1,480x271,20,
 Jigs/J10_zn.nc,Jigs,J10,"drill jig for H-Stock-saw 001 side x-, flush at x 0 y 250 of by_hand.csv",z-,203x60x20,2,1.8,1 of 1,18x14,20,
 Jigs/J11_zn.nc,Jigs,J11,drill jig for N01 005 side z-,z-,100x60x20,2,1.8,1 of 1,90x34,20,

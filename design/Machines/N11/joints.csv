@@ -22,8 +22,8 @@ N11-L7-10,003,009,7,10,plinth1,datum,plain slide,,0,,,,,0.038,110.0,9,"joint of 
 N11-L3-10,002,009,3,10,plinth-1,datum,plain slide,,0,,,,,0.032,110.0,9,"joint of plinth-1, drawn in Units/",yes
 N11-E014,010,011,23,24,fixture,slot-1,screw,M2x16,1,countersunk,,0.093,233,0.023,35.0,4.57,,
 N11-E015,010,013,23,26,fixture,slot1,screw,M2x16,1,countersunk,,0.093,233,0.018,35.0,4.57,,
-N11-E028,016,017,21,19,vacuum seal,rotor,plain slide,,0,,,,,0.0,35.0,9,"joint of rotor, drawn in Units/",yes
-N11-E029,016,017,21,22,vacuum seal,hex envelope,plain slide,,0,,,,,0.0,35.0,9,"joint of hex envelope, drawn in Units/",yes
+N11-E028,016,017,21,19,vacuum seal,rotor,plain slide,,0,,,,,0.0,35.0,9,"joint of vacuum seal, drawn in Units/",yes
+N11-E029,016,017,21,22,vacuum seal,hex envelope,plain slide,,0,,,,,0.0,35.0,9,"joint of vacuum seal, drawn in Units/",yes
 N11-A1-Carrier_riser_1,026,027,A1,A2,Belt carrier plate,Carrier riser 1,screw,M3x16,2,counterbore,,0.81,1358,0.0,35.0,11.64,,
 N11-A1-Carrier_riser_2,026,028,A1,A3,Belt carrier plate,Carrier riser 2,screw,M3x16,2,counterbore,,0.81,1358,0.0,35.0,11.64,,
 N11-A1-Carrier_riser_3,026,029,A1,A4,Belt carrier plate,Carrier riser 3,screw,M4x20,1,counterbore,,1.9,2371,0.0,35.0,10.16,,
