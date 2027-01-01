@@ -87,17 +87,24 @@ def without_old(X):
 
     old = {k for k, n in plan.items() if not same(n, line.get(k, {}))}
     of = lambda r: r.get('source') or r['program'].split('/')[0]  # noqa: E731
-    stays = lambda n, r: 'Mill/' not in n or r['part'] not in old or of(r) != 'Outlines'  # noqa: E731
+    # a part without any program of its holes is no work for a mill: its only hole may have been a fault
+    gone = {r['part'] for r in X['Mill/data/work.csv'] if r['program'].startswith('Programs/')} - {
+        f"{r['machine']}_{r['part']}" for r in X['Programs/index.csv'] if r['program']
+    }
+    drop = {'Outlines': old, 'Programs': gone}
+    stays = lambda n, r: 'Mill/' not in n or r['part'] not in drop.get(of(r), ())  # noqa: E731
     return {n: [r for r in L if stays(n, r)] for n, L in X.items()}
 
 
 def newer_shape(Y):
     """A planted fault: the blank of a part of the mill cell is 5 mm longer than in its plan. Does a used mill get it?"""
-    k = next(r['part'] for r in Y['Mill/data/parts_in_reach.csv'] if r['source'] == 'Outlines')
+    wait = lambda: {q['part'] for q in made(without_old(Y))[0] if q['why'] == NEWER}
+    before = wait()
+    k = next(r['part'] for r in Y['Mill/data/parts_in_reach.csv'] if r['source'] == 'Outlines' and r['part'] not in before)
     r = next(r for r in Y['Outlines/index.csv'] if r['key'] == k)
     a, *b = r['block'].split('x')
     r['block'] = 'x'.join([f'{float(a) + 5:g}', *b])
-    return [q['part'] for q in made(without_old(Y))[0] if q['why'] == NEWER] == [k]
+    return wait() - before == {k}
 
 
 def newer(X):

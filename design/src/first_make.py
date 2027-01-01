@@ -8,6 +8,7 @@ import functools
 import math
 import re
 
+import cutlist
 import lightdraw
 from first_places import GROUP, STATIONS, f, owner, say, table, there
 
@@ -142,6 +143,8 @@ def routes():
             R[f"{r['machine']}_{r['part']}"]['programs'].append(number(r))
     for r in table('Parts/lathe.csv'):
         R[r['part']]['turned'] = ['yes']
+    for k in cutlist.thin_ends():
+        R[k]['turned'] = ['yes']
     for r in table('Parts/weld_route.csv'):
         R[f"{r['machine']}_{r['part']}"]['welded'] = ['yes']
     for r in table('Frame/light.csv'):

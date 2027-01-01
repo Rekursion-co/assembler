@@ -205,6 +205,15 @@ def line(grade, form, size, n, rho, work, who, share=1.0):
     rows.append([grade, form, a, w and round(w, 1), round(ln, 1), n, volume * share * rho * n, work, who])
 
 
+@functools.lru_cache(maxsize=None)
+def thin_ends():
+    """Made parts of the machines with a stud or a thinner seat that is turned on one end. Their hole tables name it. A mill makes those with an outline."""
+    mill = {r['key'] for r in rd('Outlines/index.csv') if r['programs']}
+    ends = {(f.parent, r['item']) for f in (H / 'Machines').glob('*/holes.csv') for r in rd(f) if r['kind'] in ('spigot', 'stud')}
+    made = {(m, r['no']) for m in {m for m, _ in ends} for r in rd(m / 'parts.csv') if r['make'] == 'MAKE'}
+    return {f'{m.name}_{no}' for m, no in ends & made} - mill
+
+
 def round_part(mat, size, n, who, key, step, axis):
     """A piece of round bar, or of a tube."""
     fam, grade = kind(mat)
@@ -236,7 +245,7 @@ def round_part(mat, size, n, who, key, step, axis):
         work = f'sawn, 3 mm longer, turn it and grind {"the outside to h6" if not seat else "the seat " + seat[0]}'
         room = 0 if seat else 0.5  # the whole outside is ground, so the bar has to be thicker
     elif 'h6' in grade:
-        work = f'cut {step[2] - size[k] if step else 1:.2g} mm longer, face both ends'
+        work = f'cut {step[2] - size[k] if step else 1:.2g} mm longer, face both ends' + ', turn the thinner end as drawn' * (key in thin_ends())
     else:
         work = 'sawn, 3 mm longer to turn'
     s = max(up(D + room, ROUND) or 0, step[1] if step and step[0].startswith('Saw') else 0)
