@@ -37,7 +37,7 @@ step,fit,units,members,route,path,joints,minutes
 35,019 hook1 probe,1,40,"[[1, -1, 0]]",+y,A-Regrip-cradle-A10-hook1_probe:screw 1xM4x10 1.9 Nm,1.4
 36,044 Probe arm-1,1,A9,"[[2, 1, 0]]",-z,A-Regrip-cradle-A9-Hook_beam:screw 1xM2.5x12 0.46 Nm,1.5
 37,018 hook-1 probe,1,30,"[[1, -1, 0]]",+y,A-Regrip-cradle-A9-hook-1_probe:screw 1xM4x10 1.9 Nm,1.4
-38,041 Hook actuator1,1,A6,"[[0, 1, 0]]",-x,A-Regrip-cradle-A6-Hook_beam:screw 2xM4x25 1.8 Nm; A-Regrip-cradle-LA8-A6:screw 1xM5x35 3.8 Nm,2.0
+38,041 Hook actuator1,1,A6,"[[0, 1, 0]]",-x,A-Regrip-cradle-A6-Hook_beam:screw 2xM4x25 1.8 Nm; A-Regrip-cradle-LA8-A6:screw 1xM4x30 1.5 Nm,2.0
 39,040 Hook actuator-1,1,A5,"[[0, -1, 0]]",+x,A-Regrip-cradle-A5-Hook_beam:screw 2xM4x10 1.9 Nm; A-Regrip-cradle-LA7-A5:screw 1xM4x30 1.5 Nm,2.0
 40,025 Runner160,1,8,"[[1, -1, 0]]",+y,"A-Regrip-cradle-E006:screw 2xM5x16 3.8 Nm; A-Regrip-cradle-E005:screw 2xM5x16 3.8 Nm (gone, see brackets.csv)",1.7
 41,027 Block160,1,9,"[[1, -1, 0]]",+y,A-Regrip-cradle-E012:screw 2xM5x16 3.8 Nm,1.7

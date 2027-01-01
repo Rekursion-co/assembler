@@ -44,4 +44,5 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 043,Hook tab1,A8,MAKE,EN AW-6082-T6,14x8x19,0.0057,"as machined, bare",mechanical,98.6,1
 044,Probe arm-1,A9,MAKE,EN AW-6082-T6,24x10x6,0.0039,"as machined, bare",mechanical,10.0,2
 045,Probe arm1,A10,MAKE,EN AW-6082-T6,24x10x6,0.0039,"as machined, bare",mechanical,10.0,2
-S01,Spacer A-Regrip-cradle-LA8-A6,,MAKE,EN AW-6082-T6,14x14x22,0.0116,"as machined, bare",spacer,,match drill
+S01,Spacer A-Regrip-cradle-LA7-A5,,MAKE,EN AW-6082-T6,14x22x14,0.0116,"as machined, bare",spacer,,1
+S02,Spacer A-Regrip-cradle-LA8-A6,,MAKE,EN AW-6082-T6,14x22x14,0.0116,"as machined, bare",spacer,,1

@@ -43,4 +43,4 @@ step,do,part,onto,screws,torque_Nm,driver,tool,at,note
 42,screw on,Probe arm1,Hook beam,1 x M2.5x12,0.46,from the left (towards +x),screwdriver,"(990.0, 2214.5, 679.0)","parts of the machine: joints.csv, screws.csv"
 43,screw on,Probe arm1,hook1 probe,1 x M4x10,1.9,from below,screwdriver,"(1029.0, 2214.5, 656.0)","parts of the machine: joints.csv, screws.csv"
 44,screw on,Hook tab-1,Hook actuator-1,1 x M4x30,1.5,from the front (towards +y),screwdriver,"(983.0, 2080.0, 668.0)","parts of the machine: joints.csv, screws.csv"
-45,screw on,Hook tab1,Hook actuator1,1 x M5x35,3.8,from the front (towards +y),screwdriver,"(1017.0, 2105.0, 668.0)","parts of the machine: joints.csv, screws.csv"
+45,screw on,Hook tab1,Hook actuator1,1 x M4x30,1.5,from the back (towards -y),screwdriver,"(1017.0, 2217.0, 668.0)","parts of the machine: joints.csv, screws.csv"

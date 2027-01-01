@@ -216,7 +216,7 @@ RES = (
 
 def rod_end(p, k):
     """Is a joint along k on the rod end of a small actuator? That end has one thread M4 and no flange."""
-    return p.mat == 'bought' and 'actuator' in p.name and p.size[k] == max(p.size)
+    return p.mat == 'bought' and bool(re.search(r'actuator-?\d*$', p.name)) and p.size[k] == max(p.size)
 
 
 def screw_options(a, b, info, load, nonstruct, others):
