@@ -1,4 +1,4 @@
-"""Heads for our own light gate G1 at the storage N02, in place of H125 and H126 with the bought gate. Writes electronics/G1/holders.
+"""Heads for our own light gate G1 at the storage N02, in place of the two drawn for the bought gate. Writes electronics/G1/holders.
 
 A hood of 15 mm goes over the light end of the receiver, so that no lamp under the ceiling shines into the eye.
 The head stands on the same screw. Its pocket is open towards the beam: 32 x 10 x 4.8 mm with the wires, two side walls, light at the top.
@@ -26,7 +26,7 @@ HOOD, BORE, WALL, FIT = (
     1.2,
     0.15,
 )  # mm: length of the hood, its square opening, its walls, room round the head
-MACHINE, HEADS = 'N02', (('Beam sender', 'H126', 1, 'S'), ('Beam receiver', 'H125', -1, 'R'))
+MACHINE, HEADS = 'N02', (('Beam sender', 1, 'S'), ('Beam receiver', -1, 'R'))
 
 
 def rd(p):
@@ -36,18 +36,21 @@ def rd(p):
 
 def main(check):
     q = json.loads((D / 'data/source.json').read_text(encoding='utf-8'))[MACHINE]
-    old = {r['no']: r for r in rd(D / 'Holders/holders.csv')}
+    old = {
+        (r['machine'], r['item']): r for r in rd(D / 'Holders/holders.csv')
+    }  # by name: the numbers move when a holder before them goes
     shapes_old = json.loads((D / 'Holders/shapes.json').read_text(encoding='utf-8'))
     nest = {(r['variant'], r['what']): r for r in rd(D.parent / 'electronics/G1/nest.csv')}
     size = [float(nest['S', 'corner_high'][k]) - float(nest['S', 'corner_low'][k]) for k in ('x_mm', 'y_mm', 'z_mm')]
     names = {n for n, *_ in HEADS}
     others = [p for p in q['parts'] if p['name'] not in names]
     bad, rows, shapes, light = [], [], {}, {}
-    for i, (name, was, way, kind) in enumerate(HEADS, 1):
-        r = old.get(was)
-        if not r or (r['machine'], r['item']) != (MACHINE, name):
-            bad.append(f'{was} is no longer the head {name}')
+    for i, (name, way, kind) in enumerate(HEADS, 1):
+        r = old.get((MACHINE, name))
+        if not r:
+            bad.append(f'no holder for {name}')
             continue
+        was = r['no']
         s = shapes_old[was]
         lo, hi = np.array(s['add'][0][:3]), np.array(s['add'][0][3:])
         mid = (lo + hi) / 2

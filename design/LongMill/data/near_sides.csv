@@ -452,7 +452,7 @@ Outlines/J199_H-Polymer_Y_linear_motor-1_o_zn.nc,0,0,1,0:64,0:64,0:64,0:64
 Outlines/J202_H-Polymer_Y_linear_motor1_h_zn.nc,99,99,1,,,1:15,
 Outlines/J202_H-Polymer_Y_linear_motor1_h_zp.nc,99,99,1,,,19:33,
 Outlines/J202_H-Polymer_Y_linear_motor1_o_zn.nc,0,0,1,0:64,0:64,0:64,0:64
-Outlines/J207_H-Polymer_Z_screw_module_h_yn.nc,1.2,1.2,1,-0.9:9.1,7.1:17.1,-2.9:19.1,-2.9:19.1
+Outlines/J207_H-Polymer_Z_screw_module_h_xn.nc,1.7,1.7,1,-11:32,-5:32,-13:34,-13:34
 Outlines/J218_H-Stock-saw_Linear_motor_guide_h_xp.nc,99,99,1,,,,
 Outlines/J218_H-Stock-saw_Linear_motor_guide_h_zp.nc,99,99,1,,,0:14 76.2:90.2 152.5:166.5 228.8:242.8 305:319 381.2:395.2 457.5:471.5,
 Outlines/J218_H-Stock-saw_Linear_motor_guide_o_xn.nc,16.7,16.7,1,,,0:471.5,0:471.5
@@ -955,6 +955,8 @@ Outlines/feeds_E-Conversion_Y1_belt_clamp_o_xp.nc,3.1,3.1,1,0:40,0:40,0:40,0:40
 Outlines/feeds_E-Winder_coupler_sleeve_h_yn.nc,8.5,99,1,,,-1:13 27:41,-1:13 27:41
 Outlines/feeds_E-Winder_coupler_sleeve_h_yp.nc,8.8,99,1,,,-1:13 27:41,-1:13 27:41
 Outlines/feeds_E-Winder_coupler_sleeve_h_zp.nc,10.2,99,1,,,6:34,6:34
+Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,65,65,1,,,-13:349,-7:349
+Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,15,19,1,,,0:342,0:342
 Outlines/feeds_N01_F4_a_plate_inner_h_xn.nc,99,99,1,,,-1.3:12.7 29.7:43.7,-1.3:12.7 29.7:43.7
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,0,0,1,0:93.2,0:93.2,0:93.2,0:93.2
 Outlines/feeds_N01_F4_a_plate_outer_h_xn.nc,99,99,1,,,,
@@ -1582,7 +1584,9 @@ Programs/Frame/089_yp.holes,99,99,1,,,,
 Programs/Frame/090_yp.holes,99,99,1,,,,
 Programs/Frame/091_yn.holes,99,99,1,,,,
 Programs/Frame/091_yp.holes,99,99,1,,,,
+Programs/Frame/091_zn.holes,99,99,1,,,,
 Programs/Frame/092_yp.holes,99,99,1,,,,
+Programs/Frame/092_zn.holes,99,99,1,,,,
 Programs/Frame/093_yn.holes,99,99,1,,,,
 Programs/Frame/093_yp.holes,99,99,1,,,,
 Programs/Frame/094_yp.holes,99,99,1,,,,
@@ -2269,12 +2273,13 @@ Programs/H-Mill-drill/H-Mill-drill_009_f_yp.nc,7,7,1,0:35,0:35,0:35,0:35
 Programs/H-Polymer/002_zn.nc,88.2,88.2,1,,,-2:12,73:87
 Programs/H-Polymer/006_zp.nc,1.6,1.6,1,-11:77,-5:77,-13:79,-13:79
 Programs/H-Polymer/007_zp.nc,1.6,1.6,1,-11:77,-5:77,-13:79,-13:79
-Programs/H-Polymer/019_xp.nc,16.6,99,1,,,4.2:28.2,4.2:28.2
-Programs/H-Polymer/019_yn.nc,16.6,18,1,,,-13:127,-13:127
+Programs/H-Polymer/019_xn.nc,16.6,18,1,,,-13:130.6,-13:130.6
+Programs/H-Polymer/019_xp.nc,16.6,99,1,,,4.2:28.2 92.5:106.5,4.2:28.2 106.5:120.5
+Programs/H-Polymer/019_zn.nc,99,99,1,,,2:16,2:16
 Programs/H-Polymer/019_zp.nc,99,99,1,,,2:16,2:16
 Programs/H-Polymer/025_yn.nc,99,99,1,,,,
-Programs/H-Polymer/027_zn.nc,99,99,1,,,43:57 73:87 493:507 523:537,43:57 73:87 493:507 523:537
-Programs/H-Polymer/028_zn.nc,99,99,1,,,5.2:19.2 90.6:104.6 176:190 261.3:275.3 346.7:360.7 432:446 517.4:531.4 602.8:616.8,5.2:19.2 90.6:104.6 176:190 261.3:275.3 346.7:360.7 432:446 517.4:531.4 602.8:616.8
+Programs/H-Polymer/027_zn.nc,99,99,1,,,5.2:19.2 90.6:104.6 176:190 261.3:275.3 346.7:360.7 432:446 517.4:531.4 602.8:616.8,5.2:19.2 90.6:104.6 176:190 261.3:275.3 346.7:360.7 432:446 517.4:531.4 602.8:616.8
+Programs/H-Polymer/028_zn.nc,99,99,1,,,43:57 73:87 493:507 523:537,43:57 73:87 493:507 523:537
 Programs/H-Polymer/H-Polymer_002_f_xp.nc,85,85,1,,,0:90,0:90
 Programs/H-Stock-saw/003_zn.nc,99,99,1,,,-0.8:13.2 81.8:95.8 164.2:178.2 246.8:260.8,-0.8:13.2 81.8:95.8 164.2:178.2 246.8:260.8
 Programs/H-Stock-saw/004_zn.nc,99,99,1,,,-0.8:13.2 81.8:95.8 164.2:178.2 246.8:260.8,-0.8:13.2 81.8:95.8 164.2:178.2 246.8:260.8

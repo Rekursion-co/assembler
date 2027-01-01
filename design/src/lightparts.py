@@ -261,7 +261,7 @@ def pieces(s, i, holes):
         add = [([x, y, z + c - 2], [a, b, 2]), ([x, y, z], [a, 40, c - 2]), ([x, y + b - 40, z], [a, 40, c - 2])]
         add += [([x + a * (q + 1) / (m + 1) - 2.5, y + 40, z], [5, b - 80, c - 2]) for q in range(m)]
         for (u, v, _), h in fl:  # blocks 40x40x20 under the sheet, where something stands in the middle of the panel
-            if h['axis'] == 'z' and 40 < v - y < b - 40:
+            if h['axis'] == 'z' and 40 < v - y < b - 40 and not h['joint'].startswith('UNIT-'):
                 x0, y0 = min(max(u - 20, x), x + a - 40), v - 20
                 add.append(([x0, y0, z], [40, 40, c - 2]))
         return add, []
@@ -475,7 +475,22 @@ def joints(s):
         for key, a, b, j in L:
             if key not in done and j['type'] != 'contact land':
                 s.bad.append(('joint of a light part without a rule', *k, j['type'], key))
+    small(s)
     return solid, old
+
+
+def small(s):
+    """Holes in the shelves for a small unit that stands on them: inputs/shelf_holes.csv. An opening is a bare hole in the sheet between two ribs, a rivet nut sits in the sheet, a thread is cut in the end bar."""
+    for r in rd(H / 'inputs/shelf_holes.csv'):
+        x, y, z, M = float(r['x']), float(r['y']), float(r['z']), int(r['M'] or 0)
+        on = [i for i in s.src if s.name(i) == 'Shelf panel' and abs(s.hi(i, 2) - z) < 0.01]
+        on = [i for i in on if s.lo(i, 0) < x < s.hi(i, 0) and s.lo(i, 1) < y < s.hi(i, 1)]
+        if len(on) != 1:
+            s.bad.append(('no shelf panel for this hole', r['unit'], r['what'], x, y))
+            continue
+        dia, deep = {'opening': (float(r['dia'] or 0), 2.0), 'rivet nut': (M + 2.0, 2.0), 'tapped': (CORE.get(M, 0), 17.5)}[r['kind']]  # fmt: skip
+        s.hole('UNIT-' + r['unit'], on[0], [x, y, z], 2, -1, dia, deep, r['kind'], M or '', thread=12.0 if r['kind'] == 'tapped' else 0)  # fmt: skip
+        # the hole ends in the solid bar, so it is deeper than the thread: a tap needs room for its lead
 
 
 def write(s, solid, old):
@@ -563,10 +578,11 @@ def write(s, solid, old):
             'clearance': 'through',
             'tapped': f"thread M{h['M']} through" if s.box[h['part']][2] else f"thread M{h['M']} x {h['thread']:g}",
             'rivet nut': f"rivet nut M{h['M']}",
+            'opening': 'opening, break the edge',
             'access': 'hole for the driver, closed with a plastic plug',
             'anchor': f"anchor M{h['M']}",
         }[h['kind']] + (', counterbore 8 x 4.4' if h['style'] == 'counterbore' else '')
-        if s.name(h['part']) == 'Shelf panel' and s.new[h['joint']][4].startswith('into blocks'):
+        if s.name(h['part']) == 'Shelf panel' and s.new.get(h['joint'], [''] * 5)[4].startswith('into blocks'):
             how += ' in a block 40x40x20 welded under the sheet'
         p = [round(h[c] - v, 1) for c, v in zip('xyz', lo)]
         out.append(
@@ -689,13 +705,26 @@ def check(s):
                     round(edge, 1),
                 )
             )
+        unit = h['joint'].startswith('UNIT-')
+        if unit and k == 2 and not lo[1] + 40 - r > p[1]:
+            m = int(re.search(r'(\d) ribs', s.light[h['item']]['now'])[1])
+            ribs = [lo[0] + size[0] * (q + 1) / (m + 1) for q in range(m)]
+            if (
+                h['kind'] == 'tapped'
+                or lo[1] + size[1] - p[1] < 40 + r + 1
+                or min(abs(p[0] - q) for q in ribs) < r + 3.5
+            ):
+                bad.append(('hole of a unit in a rib or a bar', h['item'], h['joint'], h['kind'], p))
         if (
             sheet
             and k == 2
+            and not (unit and h['kind'] in ('opening', 'rivet nut'))
             and 'block' not in next((q['fit'] for q in J if q['key'] == h['joint']), '')
             and min(p[1] - lo[1], lo[1] + size[1] - p[1]) > 40 - r
         ):
             bad.append(('hole beside the end bar', h['item'], h['joint']))
+        if sheet and h['kind'] == 'tapped' and float(h['depth']) < float(h['thread'] or 0) + 0.8 * float(h['M']):
+            bad.append(('thread to the bottom of a hole that ends in the metal', h['item'], h['joint'], f"M{h['M']}", h['depth']))  # fmt: skip
         if sheet and k == 1 and not lo[2] + r <= p[2] <= lo[2] + 20 - r:
             bad.append(('hole above the end bar', h['item'], h['joint']))
         side = round(p[k] - lo[k], 1) if plate or not w else 'near' if p[k] - lo[k] < size[k] / 2 else 'far'

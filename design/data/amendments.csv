@@ -291,22 +291,38 @@ H-Mill-drill,Drill spindle housing,added,"No 40 mm spindle with a drawbar is sol
 H-Mill-drill,Part eye,added,"Monitoring sensor with a place of its own, see inputs/watches.csv. Sees the end of the rear edge of the pallet. Off: no pallet, or it does not lie against the datum. The spindle never starts then."
 H-Mill-drill,Spring draw spindle,resized on z,"The motor itself, 117 mm long, with its coupling. The drill turns in its own bearings below."
 H-Mill-drill,Drill + Drill spindle housing,load path added,ER11 collet of the spindle shaft.
+H-Polymer,lid,recess cut,"Window for the filament tube. The head moves 78 x 126 mm below it. A hood closes it, see Units/H-Polymer_F7."
 H-Polymer,Shutter hoist motor,added,The 230 mm shutter lift had no drive. A worm gearmotor winds a steel tape. The shutter stays where it is if power is lost.
 H-Polymer,Shutter tape drum,added,Part of the shutter hoist.
 H-Polymer,Shutter tape clamp,added,Fixes the hoist tape to the shutter.
 H-Polymer,shutter,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,nozzle,copper to bought,"A nozzle of 0.4 mm is a bought part. The long one, 21 mm, melts more plastic in a small block."
 H-Polymer,extension-1,steel to bought,Stage of a purchased telescopic drive.
 H-Polymer,extension1,steel to bought,Stage of a purchased telescopic drive.
 H-Polymer,middle,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,sliding barrel,steel to aluminium,"It carries the heat of the nozzle away to its brackets, and it has the bore for the filament tube now."
 H-Polymer,wall-1,glass to aluminium,"The two walls carry the drives of the sheet, polycarbonate would creep and bend."
 H-Polymer,wall1,glass to aluminium,"The two walls carry the drives of the sheet, polycarbonate would creep and bend."
 H-Polymer,back,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
 H-Polymer,header,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
-H-Polymer,lid,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,lid body 1,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,lid body 2,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,lid body 3,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,lid body 4,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
 H-Polymer,scale pedestal,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
 H-Polymer,heated chuck,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+H-Polymer,sliding barrel,resized on z,"The filament had no way to the nozzle (F242): the barrel was solid, with a screw on its axis. A bought heat break screws into the barrel now, then the block, then a bought long nozzle. The tip stays where it was."
+H-Polymer,heater,resized on z,"The filament had no way to the nozzle (F242): the barrel was solid, with a screw on its axis. A bought heat break screws into the barrel now, then the block, then a bought long nozzle. The tip stays where it was."
+H-Polymer,nozzle,resized on x,"The filament had no way to the nozzle (F242): the barrel was solid, with a screw on its axis. A bought heat break screws into the barrel now, then the block, then a bought long nozzle. The tip stays where it was."
+H-Polymer,nozzle,resized on y,"The filament had no way to the nozzle (F242): the barrel was solid, with a screw on its axis. A bought heat break screws into the barrel now, then the block, then a bought long nozzle. The tip stays where it was."
+H-Polymer,nozzle,resized on z,"The filament had no way to the nozzle (F242): the barrel was solid, with a screw on its axis. A bought heat break screws into the barrel now, then the block, then a bought long nozzle. The tip stays where it was."
+H-Polymer,IR and profile,resized on x,"The sensor hung on the hot block, 240 degrees. Now it hangs on the cool barrel above."
+H-Polymer,IR and profile,resized on z,"The sensor hung on the hot block, 240 degrees. Now it hangs on the cool barrel above."
 H-Polymer,sliding barrel,square bar instead of round,"Its guide is a bought rail now, so it need not be round. A bracket lies flat on it, against the round side it had touched along a line only."
 H-Polymer,Shutter tape drum + Shutter hoist motor,load path added,Drum on the hoist motor shaft.
+H-Polymer,heater + sliding barrel,load path added,"Heat break of the nozzle, M7 in the barrel."
+H-Polymer,nozzle + heater,load path added,"Long nozzle, M6 in the block, tightened against the heat break."
+H-Polymer,IR and profile + sliding barrel,load path added,"The sensor hung on the hot block, 240 degrees. Now it hangs on the cool barrel above."
 H-Stock-saw,Phase mark,removed,"Etched on the blade, not a part."
 H-Stock-saw,Slitting blade,steel to bought,"A saw blade is bought. It is clamped between two flanges on a 20 mm nose, the two small screws would have needed holes in the hard blade."
 H-Stock-saw,Encoded stop,resized on x,"A bar of 440 mm did not get past it into the bed: the real screw of the lock hangs 1 mm over the bar. Lower and thinner, it lets the bar in with 3 mm to spare."
@@ -826,7 +842,7 @@ H-Form-press,Guide 16,weight 0.04 to 0.13 kg,"Its size or material had changed, 
 H-Form-press,Guide 55,weight 0.04 to 0.13 kg,"Its size or material had changed, its weight had not."
 H-Polymer,scale pedestal,weight 0.65 to 1.76 kg,"Its size or material had changed, its weight had not."
 H-Polymer,heated chuck,weight 0.62 to 1.66 kg,"Its size or material had changed, its weight had not."
-H-Polymer,sliding barrel,weight 0.24 to 0.31 kg,"Its size or material had changed, its weight had not."
+H-Polymer,sliding barrel,weight 0.24 to 0.11 kg,"Its size or material had changed, its weight had not."
 H-Polymer,wall-1,weight 3.39 to 3.66 kg,"Its size or material had changed, its weight had not."
 H-Polymer,wall1,weight 3.39 to 3.66 kg,"Its size or material had changed, its weight had not."
 H-Turning,Ram,weight 0.51 to 0.65 kg,"Its size or material had changed, its weight had not."

@@ -1,0 +1,19 @@
+step,machine,job,times,needs,at,clear,check,before,after,note
+gate,L-Lot-gate,nominal,1,,,,code,"Put the bags of this lot into the gate: bare boards, tapes, wire, terminals, paste. The numbers on the bags are those of parts.csv",,"nothing gets into the line without a lot number"
+issue,L-Issue-rack,nominal,1,gate,,,code,"The sealed kit for one board stands in the rack",,
+port,N17,nominal,1,issue,,,code|seal,"Put the bare board on its carrier, the carrier into the tray, and the tray on the belt",Take the tray out of the port,
+transfer,N18,nominal,1,port,,,,"Set the tray into the seat of N18. Both seat lamps are on",Take the tray with the soldered board out. The board is colder than 60 C,this machine carries the board to the next three and waits at each of them
+print,N16,nominal,1,port,N18@^Present for N16,N01 N04,paste,,,the stencil has the openings of SB8.paste.gbr
+place,N08,SB8,1,print,N18@^Await verified N08,,part turn,,,18 parts from two tapes
+solder,N09,nominal,1,place,N18@^Present for N09,,solder fillet,,,
+carrier,C-Board-production,nominal,1,transfer,,,board mark,Set the tray into the seat of the carrier transfer,,
+headers,,,1,carrier,,,,"Put J1 to J9 into the board and solder the 34 pins by hand. Look at every joint with the lens",,pins through the board cannot be printed with the thin stencil
+test,C-Passive-scanner,nominal,1,headers,,,contact map|reference,Set the board into the seat of the scanner,,the learned map is that of ten good boards SB8
+wire,N07,nominal,5,gate,,,stripped end,"Wire and terminals of leads.csv are in the machine. The slot is empty","Take the lead out and check it by work step CR1",
+leads,E-Harness,nominal,5,wire,,,loop,Lay one lead into the slot,"Test the lead with 250 V as in work step HV1. Write the value on the form",
+feet,H-Polymer,SB8,1,gate,,,,"PETG is loaded, the sheet is clean",,four feet at once
+release,N10,nominal,1,feet,,,,Lay the sheet with the feet into the station. It is colder than 35 C,Take the four feet out,
+inserts,,,1,release,,,,"Press four brass inserts M3 into the feet with the soldering iron, flush with the top",,
+screws,N11,SB8,4,test inserts,,,thread hole,"One foot lies in the fixture and the board on it, the hole over the insert. Screws M3x10 are in the feeder",Tighten the screw by work step TQ1. Then turn the board to its next hole,
+label,N19,nominal,1,screws leads,,,code|seal corner,"Board, five leads and the plugs lie in the tray. The lid is on. The tray stands in the seat of N19",,prints the number and seals the lid
+dispatch,L-Dispatch-station,nominal,1,label,,,code,The pack lies in the nest of the dispatch station,Put the pack on the shelf and sign the form,

@@ -544,6 +544,7 @@ Programs/S-Utility-witness/S-Utility-witness_036_f_yp.nc,soft,0,0.0,0.0,32,35.1,
 Programs/S-Utility-witness/S-Utility-witness_037_f_yp.nc,soft,0,0.0,0.0,32,35.1,,outlineproof.py,50.0
 Outlines/feeds_E-Conversion_Y1_belt_clamp_o_xn.nc,soft,27,0.0,0.0,7,13.8,,verify,5.0
 Outlines/feeds_E-Conversion_Y1_belt_clamp_o_xp.nc,soft,810,0.0,0.0,7,10.0,,verify,5.0
+Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,soft,2805588,0.0,0.0,19387,21197.2,,outlineproof.py,80.0
 Outlines/feeds_N01_F4_a_plate_inner_o_xp.nc,soft,9534,0.0,0.0,83,144.9,,verify,6.0
 Outlines/feeds_N01_F4_a_plate_outer_o_xp.nc,soft,7197,0.0,0.0,72,128.1,,verify,6.0
 Outlines/feeds_N01_F4_b_plate_inner_o_xp.nc,soft,9534,0.0,0.0,83,144.9,,verify,6.0

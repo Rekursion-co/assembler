@@ -174,310 +174,311 @@ J179_H-Mill-drill_Y_servo_way1,Stages/brackets.pdf,172,bracket,EN AW-6082-T6,1,4
 J180_H-Mill-drill_Braked_servo_Z,Stages/brackets.pdf,173,bracket,EN AW-6082-T6,1,12,12,0,0,0
 J181_H-Mill-drill_Braked_servo_Z,Stages/brackets.pdf,174,bracket,EN AW-6082-T6,1,4,4,0,0,0
 J182_H-Mill-drill_Braked_servo_Z,Stages/brackets.pdf,175,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J183_H-Polymer_X_stage,Stages/brackets.pdf,176,bracket,EN AW-6082-T6,1,6,4,0,0,0
-J184_H-Polymer_X_stage,Stages/brackets.pdf,177,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J185_H-Polymer_X_stage,Stages/brackets.pdf,178,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J187_H-Polymer_transfer_drive-1,Stages/brackets.pdf,179,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J188_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,180,bracket,EN AW-6082-T6,1,2,2,2,0,0
-J189_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,181,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J190_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,182,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J191_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,183,bracket,EN AW-6082-T6,1,5,5,0,1,0
-J192_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,184,bracket,EN AW-6082-T6,1,5,5,0,1,0
-J193_H-Polymer_transfer_drive1,Stages/brackets.pdf,185,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J194_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,186,bracket,EN AW-6082-T6,1,2,2,2,0,0
-J195_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,187,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J197_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,188,bracket,EN AW-6082-T6,1,5,5,0,1,0
-J198_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,189,bracket,EN AW-6082-T6,1,5,5,0,1,0
-J199_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,190,bracket,EN AW-6082-T6,1,3,2,0,0,0
-J200_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,191,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J201_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,192,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J202_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,193,bracket,EN AW-6082-T6,1,3,2,0,0,0
-J203_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,194,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J204_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,195,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J205_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,196,bracket,EN AW-6082-T6,1,0,0,0,0,0
-J206_H-Polymer_Z_screw_module,Stages/brackets.pdf,197,bracket,EN AW-6082-T6,1,9,9,0,0,0
-J207_H-Polymer_Z_screw_module,Stages/brackets.pdf,198,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J208_H-Polymer_Z_screw_module,Stages/brackets.pdf,199,bracket,EN AW-6082-T6,1,16,16,2,0,0
-J209_H-Polymer_Z_screw_module,Stages/brackets.pdf,200,bracket,EN AW-6082-T6,1,10,10,2,0,0
-J210_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,201,bracket,EN AW-6082-T6,1,8,8,3,0,0
-J211_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,202,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J212_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,203,bracket,EN AW-6082-T6,1,9,9,2,0,0
-J213_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,204,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J214_H-Stock-saw_Lock_screw-234,Stages/brackets.pdf,205,bracket,EN AW-6082-T6,1,9,8,1,0,0
-J216_H-Stock-saw_Lock_screw-234,Stages/brackets.pdf,206,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J217_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,207,bracket,EN AW-6082-T6,1,14,14,0,0,0
-J218_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,208,bracket,EN AW-6082-T6,1,30,30,2,0,0
-J219_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,209,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J500_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,210,bracket,EN AW-6082-T6,1,7,7,2,0,0
-J220_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,211,bracket,EN AW-6082-T6,1,12,12,0,0,0
-J221_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,212,bracket,EN AW-6082-T6,1,8,8,8,0,0
-J222_H-Turning_Feed_motor,Stages/brackets.pdf,213,bracket,EN AW-6082-T6,1,7,7,0,0,0
-J223_H-Turning_Guided_electric_lift,Stages/brackets.pdf,214,bracket,EN AW-6082-T6,1,12,12,4,0,0
-J224_H-Turning_Guided_electric_lift,Stages/brackets.pdf,215,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J225_H-Turning_Guided_electric_lift,Stages/brackets.pdf,216,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J226_H-Turning_Guided_electric_lift,Stages/brackets.pdf,217,bracket,EN AW-6082-T6,1,9,9,7,0,0
-J227_H-Turning_Guided_electric_lift,Stages/brackets.pdf,218,bracket,S275JR,1,6,6,2,0,0
-J228_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,219,bracket,EN AW-6082-T6,1,8,6,4,0,0
-J229_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,220,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J230_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,221,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J231_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,222,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J232_L-Issue-rack_X_motor_guide-105,Stages/brackets.pdf,223,bracket,EN AW-6082-T6,1,14,12,0,0,0
-J233_L-Issue-rack_X_motor_guide-105,Stages/brackets.pdf,224,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J235_L-Issue-rack_X_motor_guide-185,Stages/brackets.pdf,225,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J236_L-Issue-rack_X_motor_guide-185,Stages/brackets.pdf,226,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J237_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,227,bracket,EN AW-6082-T6,1,6,6,4,0,0
-J238_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,228,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J239_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,229,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J240_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,230,bracket,EN AW-6082-T6,1,7,6,0,0,0
-J241_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,231,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J242_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,232,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J243_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,233,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J244_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,234,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J245_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,235,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J246_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,236,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J247_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,237,bracket,EN AW-6082-T6,1,11,11,2,0,0
-J248_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,238,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J249_L-Recovery-bench_X_belt_axis,Stages/brackets.pdf,239,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J250_L-Recovery-bench_Y_guided_belt,Stages/brackets.pdf,240,bracket,EN AW-6082-T6,1,6,6,4,0,0
-J251_L-Recovery-bench_Y_guided_belt,Stages/brackets.pdf,241,bracket,EN AW-6082-T6,1,10,10,2,0,0
-J252_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,242,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J253_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,243,bracket,EN AW-6082-T6,1,5,5,2,0,0
-J254_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,244,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J255_N01_jaw_drive-1,Stages/brackets.pdf,245,bracket,EN AW-6082-T6,1,10,10,0,0,0
-J256_N01_jaw_drive-1,Stages/brackets.pdf,246,bracket,EN AW-6082-T6,1,7,7,0,0,0
-J258_N01_jaw_drive-1,Stages/brackets.pdf,247,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J259_N01_jaw_drive-1,Stages/brackets.pdf,248,bracket,S275JR,1,8,8,2,0,0
-J260_N01_jaw_drive-1,Stages/brackets.pdf,249,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J261_N01_jaw_drive1,Stages/brackets.pdf,250,bracket,EN AW-6082-T6,1,10,10,0,0,0
-J262_N01_jaw_drive1,Stages/brackets.pdf,251,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J263_N01_jaw_drive1,Stages/brackets.pdf,252,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J264_N01_jaw_drive1,Stages/brackets.pdf,253,bracket,EN AW-6082-T6,1,7,7,0,0,0
-J265_N01_jaw_drive1,Stages/brackets.pdf,254,bracket,S275JR,1,8,8,0,0,0
-J266_N01_jaw_drive1,Stages/brackets.pdf,255,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J267_N01_linear_motor-1,Stages/brackets.pdf,256,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J268_N01_linear_motor-1,Stages/brackets.pdf,257,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J269_N01_linear_motor-1,Stages/brackets.pdf,258,bracket,EN AW-6082-T6,1,16,16,0,0,0
-J271_N01_linear_motor-1,Stages/brackets.pdf,259,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J273_N01_linear_motor1,Stages/brackets.pdf,260,bracket,EN AW-6082-T6,1,12,12,4,0,0
-J274_N01_linear_motor1,Stages/brackets.pdf,261,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J276_N01_linear_motor1,Stages/brackets.pdf,262,bracket,EN AW-6082-T6,1,20,20,4,0,0
-J277_N01_linear_motor1,Stages/brackets.pdf,263,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J278_N01_linear_motor1,Stages/brackets.pdf,264,bracket,EN AW-6082-T6,1,12,12,0,0,0
-J279_N03_beltGuide-1,Stages/brackets.pdf,265,bracket,EN AW-6082-T6,1,10,10,4,0,0
-J280_N03_beltGuide-1,Stages/brackets.pdf,266,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J281_N03_beltGuide-1,Stages/brackets.pdf,267,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J282_N03_beltGuide1,Stages/brackets.pdf,268,bracket,EN AW-6082-T6,1,10,10,0,0,0
-J283_N03_beltGuide1,Stages/brackets.pdf,269,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J284_N03_beltGuide1,Stages/brackets.pdf,270,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J285_N03_brakedZ,Stages/brackets.pdf,271,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J286_N03_brakedZ_second_stage,Stages/brackets.pdf,272,bracket,EN AW-6082-T6,1,14,14,0,0,0
-J287_N03_brakedZ_second_stage,Stages/brackets.pdf,273,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J289_N03_brakedZ_second_stage,Stages/brackets.pdf,274,bracket,EN AW-6082-T6,1,4,4,0,1,0
-J290_N03_brakedZ_second_stage,Stages/brackets.pdf,275,bracket,EN AW-6082-T6,1,3,3,2,1,0
-J291_N04_cross_guide,Stages/brackets.pdf,276,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J292_N04_cross_guide,Stages/brackets.pdf,277,bracket,EN AW-6082-T6,1,7,7,0,0,0
-J293_N04_encoded_belt_brake,Stages/brackets.pdf,278,bracket,EN AW-6082-T6,1,14,14,0,0,0
-J294_N04_encoded_belt_brake,Stages/brackets.pdf,279,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J295_N04_encoded_belt_brake,Stages/brackets.pdf,280,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J296_N04_encoded_belt_brake,Stages/brackets.pdf,281,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J298_N04_probe_slide,Stages/brackets.pdf,282,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J299_N04_probe_slide,Stages/brackets.pdf,283,bracket,EN AW-6082-T6,1,10,10,2,0,0
-J300_N05_linear_drive,Stages/brackets.pdf,284,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J301_N05_linear_drive,Stages/brackets.pdf,285,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J302_N05_linear_drive,Stages/brackets.pdf,286,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J303_N05_Y_servo_way,Stages/brackets.pdf,287,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J304_N05_Y_servo_way,Stages/brackets.pdf,288,bracket,EN AW-6082-T6,1,5,5,2,0,0
-J305_N05_Y_servo_way,Stages/brackets.pdf,289,bracket,EN AW-6082-T6,1,5,5,2,0,0
-J306_N06_Y_belt_way-1,Stages/brackets.pdf,290,bracket,EN AW-6082-T6,1,12,12,0,0,0
-J307_N06_Y_belt_way-1,Stages/brackets.pdf,291,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J308_N06_Y_belt_way-1,Stages/brackets.pdf,292,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J309_N06_Y_belt_way-1,Stages/brackets.pdf,293,bracket,EN AW-6082-T6,1,3,3,0,0,0
-J311_N06_Y_belt_way-1,Stages/brackets.pdf,294,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J312_N06_Y_belt_way1,Stages/brackets.pdf,295,bracket,EN AW-6082-T6,1,12,10,0,0,0
-J313_N06_Y_belt_way1,Stages/brackets.pdf,296,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J314_N06_Y_belt_way1,Stages/brackets.pdf,297,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J315_N06_Y_belt_way1,Stages/brackets.pdf,298,bracket,EN AW-6082-T6,1,3,3,0,0,0
-J316_N06_Y_belt_way1,Stages/brackets.pdf,299,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J317_N06_Y_belt_way1,Stages/brackets.pdf,300,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J318_N06_Lift_screw-1,Stages/brackets.pdf,301,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J319_N06_Lift_screw-1,Stages/brackets.pdf,302,bracket,EN AW-6082-T6,1,17,17,2,0,0
-J321_N06_Lift_screw-1,Stages/brackets.pdf,303,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J322_N06_Lift_screw-1,Stages/brackets.pdf,304,bracket,EN AW-6082-T6,1,7,7,0,0,0
-J323_N06_Lift_screw1,Stages/brackets.pdf,305,bracket,EN AW-6082-T6,1,12,12,0,0,0
-J324_N06_Lift_screw1,Stages/brackets.pdf,306,bracket,EN AW-6082-T6,1,13,13,0,0,0
-J327_N06_Lift_screw1,Stages/brackets.pdf,307,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J501_N07_Y_servo_rail,Stages/brackets.pdf,308,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J328_N07_Y_servo_rail,Stages/brackets.pdf,309,bracket,EN AW-6082-T6,1,2,2,2,0,0
-J329_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,310,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J330_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,311,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J331_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,312,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J332_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,313,bracket,EN AW-6082-T6,1,5,5,0,1,0
-J333_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,314,bracket,EN AW-6082-T6,1,5,5,0,1,0
-J334_N07_shear_drive,Stages/brackets.pdf,315,bracket,S275JR,1,4,4,0,0,0
-J335_N07_shear_drive,Stages/brackets.pdf,316,bracket,EN AW-6082-T6,1,7,7,7,0,0
-J336_N08_X_linear_motor,Stages/brackets.pdf,317,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J337_N08_draw_servo,Stages/brackets.pdf,318,bracket,EN AW-6082-T6,1,10,10,0,0,0
-J338_N08_draw_servo,Stages/brackets.pdf,319,bracket,EN AW-6082-T6,1,34,34,2,0,0
-J339_N08_draw_servo,Stages/brackets.pdf,320,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J340_N08_Y_linear_motor-1,Stages/brackets.pdf,321,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J341_N08_Y_linear_motor-1,Stages/brackets.pdf,322,bracket,EN AW-6082-T6,1,10,10,2,0,0
-J342_N08_Y_linear_motor-1,Stages/brackets.pdf,323,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J343_N08_Y_linear_motor1,Stages/brackets.pdf,324,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J344_N08_Y_linear_motor1,Stages/brackets.pdf,325,bracket,EN AW-6082-T6,1,10,10,2,0,0
-J345_N08_Y_linear_motor1,Stages/brackets.pdf,326,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J346_N09_Linear_motor_trackL,Stages/brackets.pdf,327,bracket,EN AW-6082-T6,1,12,12,4,0,0
-J347_N09_Linear_motor_trackL,Stages/brackets.pdf,328,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J348_N09_Linear_motor_trackL,Stages/brackets.pdf,329,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J349_N09_Linear_motor_trackL,Stages/brackets.pdf,330,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J350_N09_Linear_motor_trackL,Stages/brackets.pdf,331,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J351_N09_Linear_motor_trackR,Stages/brackets.pdf,332,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J352_N09_Linear_motor_trackR,Stages/brackets.pdf,333,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J353_N09_Linear_motor_trackR,Stages/brackets.pdf,334,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J354_N09_Linear_motor_trackR,Stages/brackets.pdf,335,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J355_N09_Gate_servo,Stages/brackets.pdf,336,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J357_N09_Gate_servo,Stages/brackets.pdf,337,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J358_N09_Servo_wedge_liftL,Stages/brackets.pdf,338,bracket,EN AW-6082-T6,1,12,12,0,0,0
-J359_N09_Servo_wedge_liftL,Stages/brackets.pdf,339,bracket,EN AW-6082-T6,1,9,9,0,0,0
-J360_N09_Servo_wedge_liftL,Stages/brackets.pdf,340,bracket,EN AW-6082-T6,1,3,3,0,0,0
-J361_N09_Servo_wedge_liftL,Stages/brackets.pdf,341,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J362_N09_Servo_wedge_liftR,Stages/brackets.pdf,342,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J363_N09_Servo_wedge_liftR,Stages/brackets.pdf,343,bracket,EN AW-6082-T6,1,28,28,0,0,0
-J364_N09_Servo_wedge_liftR,Stages/brackets.pdf,344,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J365_N09_Servo_wedge_liftR,Stages/brackets.pdf,345,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J366_N10_servo_rail-1,Stages/brackets.pdf,346,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J367_N10_servo_rail-1,Stages/brackets.pdf,347,bracket,EN AW-6082-T6,1,10,10,6,0,0
-J368_N10_servo_rail1,Stages/brackets.pdf,348,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J369_N10_servo_rail1,Stages/brackets.pdf,349,bracket,EN AW-6082-T6,1,2,2,2,0,0
-J370_N10_servo_rail1,Stages/brackets.pdf,350,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J371_N10_servo_rail0,Stages/brackets.pdf,351,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J372_N10_servo_rail0,Stages/brackets.pdf,352,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J373_N10_servo_rail0,Stages/brackets.pdf,353,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J374_N10_nest_lift,Stages/brackets.pdf,354,bracket,EN AW-6082-T6,1,12,12,2,0,0
-J375_N10_nest_lift,Stages/brackets.pdf,355,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J376_N10_nest_lift,Stages/brackets.pdf,356,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J377_N10_guided_lift-1,Stages/brackets.pdf,357,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J378_N10_guided_lift-1,Stages/brackets.pdf,358,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J379_N10_guided_lift1,Stages/brackets.pdf,359,bracket,EN AW-6082-T6,1,9,9,0,0,0
-J380_N10_guided_lift1,Stages/brackets.pdf,360,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J381_N11_X_servo_rail,Stages/brackets.pdf,361,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J502_N11_X_servo_rail,Stages/brackets.pdf,362,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J382_N11_Z_servo_guide,Stages/brackets.pdf,363,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J383_N11_Z_servo_guide,Stages/brackets.pdf,364,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J384_N11_Z_servo_guide,Stages/brackets.pdf,365,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J385_N11_Z_servo_guide,Stages/brackets.pdf,366,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J386_N14_X_motor,Stages/brackets.pdf,367,bracket,EN AW-6082-T6,1,17,16,12,0,0
-J387_N14_X_motor,Stages/brackets.pdf,368,bracket,EN AW-6082-T6,1,11,11,2,0,0
-J388_N14_X_motor,Stages/brackets.pdf,369,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J389_N14_X_motor,Stages/brackets.pdf,370,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J390_N14_-408_linear_motor,Stages/brackets.pdf,371,bracket,EN AW-6082-T6,1,18,18,6,0,0
-J391_N14_-408_linear_motor,Stages/brackets.pdf,372,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J392_N14_408_linear_motor,Stages/brackets.pdf,373,bracket,EN AW-6082-T6,1,19,19,2,0,0
-J393_N14_408_linear_motor,Stages/brackets.pdf,374,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J394_N14_408_linear_motor,Stages/brackets.pdf,375,bracket,EN AW-6082-T6,1,9,9,4,0,0
-J395_N14_408_linear_motor,Stages/brackets.pdf,376,bracket,EN AW-6082-T6,1,8,8,8,0,0
-J396_N14_brake_drive,Stages/brackets.pdf,377,bracket,EN AW-6082-T6,1,11,11,2,0,0
-J397_N14_brake_drive,Stages/brackets.pdf,378,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J398_N14_brake_drive,Stages/brackets.pdf,379,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J399_N14_brake_drive,Stages/brackets.pdf,380,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J400_N14_brake_drive,Stages/brackets.pdf,381,bracket,EN AW-6082-T6,1,10,10,0,0,0
-J402_N14_brake_drive,Stages/brackets.pdf,382,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J403_N15_belt_axis,Stages/brackets.pdf,383,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J404_N15_belt_axis,Stages/brackets.pdf,384,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J405_N15_belt_axis,Stages/brackets.pdf,385,bracket,EN AW-6082-T6,1,12,12,8,0,0
-J406_N15_belt_axis,Stages/brackets.pdf,386,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J407_N15_belt_axis,Stages/brackets.pdf,387,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J408_N15_guided_cam_drive,Stages/brackets.pdf,388,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J409_N15_guided_cam_drive,Stages/brackets.pdf,389,bracket,EN AW-6082-T6,1,8,8,4,0,0
-J410_N15_guided_cam_drive,Stages/brackets.pdf,390,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J411_N15_lift_drive,Stages/brackets.pdf,391,bracket,EN AW-6082-T6,1,9,8,0,0,0
-J412_N15_lift_drive,Stages/brackets.pdf,392,bracket,EN AW-6082-T6,1,5,5,0,0,0
-J413_N15_lift_drive,Stages/brackets.pdf,393,bracket,EN AW-6082-T6,1,3,3,0,0,0
-J414_N16_X_drive_L,Stages/brackets.pdf,394,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J415_N16_X_drive_L,Stages/brackets.pdf,395,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J416_N16_X_drive_L,Stages/brackets.pdf,396,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J417_N16_X_drive_R,Stages/brackets.pdf,397,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J418_N16_X_drive_R,Stages/brackets.pdf,398,bracket,EN AW-6082-T6,1,7,7,0,0,0
-J419_N16_X_drive_R,Stages/brackets.pdf,399,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J420_N16_Wipe_drive,Stages/brackets.pdf,400,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J421_N16_Wipe_drive,Stages/brackets.pdf,401,bracket,EN AW-6082-T6,1,7,7,4,0,0
-J422_N16_Wipe_drive,Stages/brackets.pdf,402,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J423_N16_Y_linear_motor_L,Stages/brackets.pdf,403,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J424_N16_Y_linear_motor_L,Stages/brackets.pdf,404,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J425_N16_Y_linear_motor_L,Stages/brackets.pdf,405,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J503_N16_Y_linear_motor_R,Stages/brackets.pdf,406,bracket,EN AW-6082-T6,1,5,5,0,0,0
-J426_N16_Y_linear_motor_R,Stages/brackets.pdf,407,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J427_N16_Y_linear_motor_R,Stages/brackets.pdf,408,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J428_N16_Y_linear_motor_R,Stages/brackets.pdf,409,bracket,S275JR,1,6,6,0,0,0
-J430_N16_Y_linear_motor_R,Stages/brackets.pdf,410,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J431_N16_Print_rail,Stages/brackets.pdf,411,bracket,EN AW-6082-T6,1,13,13,0,0,0
-J432_N16_Print_rail,Stages/brackets.pdf,412,bracket,EN AW-6082-T6,1,12,12,0,0,0
-J433_N16_Print_rail,Stages/brackets.pdf,413,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J434_N16_Print_rail,Stages/brackets.pdf,414,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J504_N16_Lift_stage_L,Stages/brackets.pdf,415,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J435_N16_Lift_stage_L,Stages/brackets.pdf,416,bracket,EN AW-6082-T6,1,4,4,2,0,0
-J436_N16_Lift_stage_L,Stages/brackets.pdf,417,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J437_N16_Lift_stage_L,Stages/brackets.pdf,418,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J438_N16_Lift_stage_R,Stages/brackets.pdf,419,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J439_N16_Lift_stage_R,Stages/brackets.pdf,420,bracket,EN AW-6082-T6,1,5,5,0,0,0
-J440_N16_Lift_stage_R,Stages/brackets.pdf,421,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J441_N16_Lift_stage_R,Stages/brackets.pdf,422,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J442_N18_Lift_drive_inner,Stages/brackets.pdf,423,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J443_N18_Lift_drive_inner,Stages/brackets.pdf,424,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J444_N18_Lift_drive_inner,Stages/brackets.pdf,425,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J445_N18_Lift_drive_outer,Stages/brackets.pdf,426,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J446_N18_Lift_drive_outer,Stages/brackets.pdf,427,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J447_N18_Lift_drive_outer,Stages/brackets.pdf,428,bracket,EN AW-6082-T6,1,8,8,2,0,0
-J448_N18_Cross_wedge-1,Stages/brackets.pdf,429,bracket,EN AW-6082-T6,1,5,5,0,0,0
-J449_N18_Cross_wedge-1,Stages/brackets.pdf,430,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J450_N18_Cross_wedge-1,Stages/brackets.pdf,431,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J451_N18_Cross_wedge-1,Stages/brackets.pdf,432,bracket,EN AW-6082-T6,1,8,8,4,0,0
-J452_N18_Cross_wedge1,Stages/brackets.pdf,433,bracket,EN AW-6082-T6,1,5,5,0,0,0
-J453_N18_Cross_wedge1,Stages/brackets.pdf,434,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J454_N18_Cross_wedge1,Stages/brackets.pdf,435,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J455_N18_Cross_wedge1,Stages/brackets.pdf,436,bracket,EN AW-6082-T6,1,8,8,4,0,0
-J456_N18_Origin_wedge-1,Stages/brackets.pdf,437,bracket,EN AW-6082-T6,1,9,9,2,0,0
-J457_N18_Origin_wedge-1,Stages/brackets.pdf,438,bracket,EN AW-6082-T6,1,9,9,3,0,0
-J458_N18_Origin_wedge-1,Stages/brackets.pdf,439,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J459_N18_Origin_wedge1,Stages/brackets.pdf,440,bracket,EN AW-6082-T6,1,3,3,0,0,0
-J460_N18_Origin_wedge1,Stages/brackets.pdf,441,bracket,EN AW-6082-T6,1,11,11,2,0,0
-J461_N18_Origin_wedge1,Stages/brackets.pdf,442,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J462_N19_Servo_rail-355,Stages/brackets.pdf,443,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J505_N19_Servo_rail-355,Stages/brackets.pdf,444,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J463_N19_Servo_rail315,Stages/brackets.pdf,445,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J506_N19_Servo_rail315,Stages/brackets.pdf,446,bracket,EN AW-6082-T6,1,4,4,4,0,0
-J464_N19_Cascade_1_0,Stages/brackets.pdf,447,bracket,EN AW-6082-T6,1,7,7,0,0,0
-J465_N19_Cascade_1_0,Stages/brackets.pdf,448,bracket,EN AW-6082-T6,1,10,10,2,0,0
-J466_N19_Cascade_1_0,Stages/brackets.pdf,449,bracket,EN AW-6082-T6,1,8,8,4,0,0
-J467_N19_Cascade_1_0,Stages/brackets.pdf,450,bracket,EN AW-6082-T6,1,11,11,0,0,0
-J469_N19_Cascade_0_0,Stages/brackets.pdf,451,bracket,EN AW-6082-T6,1,11,11,0,0,0
-J470_N19_Cascade_0_0,Stages/brackets.pdf,452,bracket,EN AW-6082-T6,1,8,8,4,0,0
-J471_N19_Cascade_0_0,Stages/brackets.pdf,453,bracket,EN AW-6082-T6,1,12,12,0,0,0
-J472_N19_Cascade_0_0,Stages/brackets.pdf,454,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J473_S-Dry-exchange_entry_slide,Stages/brackets.pdf,455,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J474_S-Dry-exchange_entry_slide,Stages/brackets.pdf,456,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J475_S-Dry-exchange_entry_slide,Stages/brackets.pdf,457,bracket,EN AW-6082-T6,1,5,5,2,0,0
-J476_S-Dry-exchange_exit_slide,Stages/brackets.pdf,458,bracket,EN AW-6082-T6,1,0,0,0,0,0
-J477_S-Dry-exchange_exit_slide,Stages/brackets.pdf,459,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J478_S-Dry-exchange_exit_slide,Stages/brackets.pdf,460,bracket,EN AW-6082-T6,1,5,5,2,0,0
-J479_S-Dry-exchange_Brake_linear_motor_Y,Stages/brackets.pdf,461,bracket,EN AW-6082-T6,1,22,22,18,0,0
-J480_S-Dry-exchange_Brake_linear_motor_Y,Stages/brackets.pdf,462,bracket,EN AW-6082-T6,1,6,6,6,0,0
-J481_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,463,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J482_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,464,bracket,EN AW-6082-T6,1,6,6,0,0,0
-J483_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,465,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J484_S-Service-cassette_DrivePinion,Stages/brackets.pdf,466,bracket,EN AW-6082-T6,1,5,5,2,0,0
-J485_S-Service-cassette_DrivePinion,Stages/brackets.pdf,467,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J486_S-Service-cassette_DrivePinion,Stages/brackets.pdf,468,bracket,EN AW-6082-T6,1,6,6,6,0,0
-J487_S-Service-cassette_PlugDrive,Stages/brackets.pdf,469,bracket,EN AW-6082-T6,1,3,3,1,0,0
-J488_S-Service-cassette_PlugDrive,Stages/brackets.pdf,470,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J489_S-Service-cassette_PlugDrive,Stages/brackets.pdf,471,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J490_S-Service-cassette_PlugDrive,Stages/brackets.pdf,472,bracket,EN AW-6082-T6,1,4,4,0,0,0
-J491_S-Service-cassette_BrakeLift,Stages/brackets.pdf,473,bracket,EN AW-6082-T6,1,9,9,2,0,0
-J492_S-Service-cassette_BrakeLift,Stages/brackets.pdf,474,bracket,EN AW-6082-T6,1,7,7,0,0,0
-J493_S-Service-cassette_BrakeLift,Stages/brackets.pdf,475,bracket,EN AW-6082-T6,1,2,2,0,0,0
-J494_S-Service-cassette_BrakeLift,Stages/brackets.pdf,476,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J495_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,477,bracket,EN AW-6082-T6,1,8,8,0,0,0
-J496_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,478,bracket,EN AW-6082-T6,1,6,6,2,0,0
-J497_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,479,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J183_H-Polymer_X_stage,Stages/brackets.pdf,176,bracket,EN AW-6082-T6,1,10,8,0,0,0
+J184_H-Polymer_X_stage,Stages/brackets.pdf,177,bracket,EN AW-6082-T6,1,7,7,0,1,0
+J185_H-Polymer_X_stage,Stages/brackets.pdf,178,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J186_H-Polymer_X_stage,Stages/brackets.pdf,179,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J187_H-Polymer_transfer_drive-1,Stages/brackets.pdf,180,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J188_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,181,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J189_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,182,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J190_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,183,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J191_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,184,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J192_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,185,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J193_H-Polymer_transfer_drive1,Stages/brackets.pdf,186,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J194_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,187,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J195_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,188,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J197_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,189,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J198_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,190,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J199_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,191,bracket,EN AW-6082-T6,1,3,2,0,0,0
+J200_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,192,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J201_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,193,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J202_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,194,bracket,EN AW-6082-T6,1,3,2,0,0,0
+J203_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,195,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J204_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,196,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J205_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,197,bracket,EN AW-6082-T6,1,0,0,0,0,0
+J206_H-Polymer_Z_screw_module,Stages/brackets.pdf,198,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J207_H-Polymer_Z_screw_module,Stages/brackets.pdf,199,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J208_H-Polymer_Z_screw_module,Stages/brackets.pdf,200,bracket,EN AW-6082-T6,1,14,14,4,0,0
+J209_H-Polymer_Z_screw_module,Stages/brackets.pdf,201,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J210_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,202,bracket,EN AW-6082-T6,1,8,8,3,0,0
+J211_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,203,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J212_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,204,bracket,EN AW-6082-T6,1,9,9,2,0,0
+J213_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,205,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J214_H-Stock-saw_Lock_screw-234,Stages/brackets.pdf,206,bracket,EN AW-6082-T6,1,9,8,1,0,0
+J216_H-Stock-saw_Lock_screw-234,Stages/brackets.pdf,207,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J217_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,208,bracket,EN AW-6082-T6,1,14,14,0,0,0
+J218_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,209,bracket,EN AW-6082-T6,1,30,30,2,0,0
+J219_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,210,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J500_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,211,bracket,EN AW-6082-T6,1,7,7,2,0,0
+J220_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,212,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J221_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,213,bracket,EN AW-6082-T6,1,8,8,8,0,0
+J222_H-Turning_Feed_motor,Stages/brackets.pdf,214,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J223_H-Turning_Guided_electric_lift,Stages/brackets.pdf,215,bracket,EN AW-6082-T6,1,12,12,4,0,0
+J224_H-Turning_Guided_electric_lift,Stages/brackets.pdf,216,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J225_H-Turning_Guided_electric_lift,Stages/brackets.pdf,217,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J226_H-Turning_Guided_electric_lift,Stages/brackets.pdf,218,bracket,EN AW-6082-T6,1,9,9,7,0,0
+J227_H-Turning_Guided_electric_lift,Stages/brackets.pdf,219,bracket,S275JR,1,6,6,2,0,0
+J228_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,220,bracket,EN AW-6082-T6,1,8,6,4,0,0
+J229_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,221,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J230_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,222,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J231_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,223,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J232_L-Issue-rack_X_motor_guide-105,Stages/brackets.pdf,224,bracket,EN AW-6082-T6,1,14,12,0,0,0
+J233_L-Issue-rack_X_motor_guide-105,Stages/brackets.pdf,225,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J235_L-Issue-rack_X_motor_guide-185,Stages/brackets.pdf,226,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J236_L-Issue-rack_X_motor_guide-185,Stages/brackets.pdf,227,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J237_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,228,bracket,EN AW-6082-T6,1,6,6,4,0,0
+J238_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,229,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J239_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,230,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J240_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,231,bracket,EN AW-6082-T6,1,7,6,0,0,0
+J241_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,232,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J242_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,233,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J243_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,234,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J244_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,235,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J245_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,236,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J246_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,237,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J247_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,238,bracket,EN AW-6082-T6,1,11,11,2,0,0
+J248_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,239,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J249_L-Recovery-bench_X_belt_axis,Stages/brackets.pdf,240,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J250_L-Recovery-bench_Y_guided_belt,Stages/brackets.pdf,241,bracket,EN AW-6082-T6,1,6,6,4,0,0
+J251_L-Recovery-bench_Y_guided_belt,Stages/brackets.pdf,242,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J252_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,243,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J253_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,244,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J254_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,245,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J255_N01_jaw_drive-1,Stages/brackets.pdf,246,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J256_N01_jaw_drive-1,Stages/brackets.pdf,247,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J258_N01_jaw_drive-1,Stages/brackets.pdf,248,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J259_N01_jaw_drive-1,Stages/brackets.pdf,249,bracket,S275JR,1,8,8,2,0,0
+J260_N01_jaw_drive-1,Stages/brackets.pdf,250,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J261_N01_jaw_drive1,Stages/brackets.pdf,251,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J262_N01_jaw_drive1,Stages/brackets.pdf,252,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J263_N01_jaw_drive1,Stages/brackets.pdf,253,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J264_N01_jaw_drive1,Stages/brackets.pdf,254,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J265_N01_jaw_drive1,Stages/brackets.pdf,255,bracket,S275JR,1,8,8,0,0,0
+J266_N01_jaw_drive1,Stages/brackets.pdf,256,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J267_N01_linear_motor-1,Stages/brackets.pdf,257,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J268_N01_linear_motor-1,Stages/brackets.pdf,258,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J269_N01_linear_motor-1,Stages/brackets.pdf,259,bracket,EN AW-6082-T6,1,16,16,0,0,0
+J271_N01_linear_motor-1,Stages/brackets.pdf,260,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J273_N01_linear_motor1,Stages/brackets.pdf,261,bracket,EN AW-6082-T6,1,12,12,4,0,0
+J274_N01_linear_motor1,Stages/brackets.pdf,262,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J276_N01_linear_motor1,Stages/brackets.pdf,263,bracket,EN AW-6082-T6,1,20,20,4,0,0
+J277_N01_linear_motor1,Stages/brackets.pdf,264,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J278_N01_linear_motor1,Stages/brackets.pdf,265,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J279_N03_beltGuide-1,Stages/brackets.pdf,266,bracket,EN AW-6082-T6,1,10,10,4,0,0
+J280_N03_beltGuide-1,Stages/brackets.pdf,267,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J281_N03_beltGuide-1,Stages/brackets.pdf,268,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J282_N03_beltGuide1,Stages/brackets.pdf,269,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J283_N03_beltGuide1,Stages/brackets.pdf,270,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J284_N03_beltGuide1,Stages/brackets.pdf,271,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J285_N03_brakedZ,Stages/brackets.pdf,272,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J286_N03_brakedZ_second_stage,Stages/brackets.pdf,273,bracket,EN AW-6082-T6,1,14,14,0,0,0
+J287_N03_brakedZ_second_stage,Stages/brackets.pdf,274,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J289_N03_brakedZ_second_stage,Stages/brackets.pdf,275,bracket,EN AW-6082-T6,1,4,4,0,1,0
+J290_N03_brakedZ_second_stage,Stages/brackets.pdf,276,bracket,EN AW-6082-T6,1,3,3,2,1,0
+J291_N04_cross_guide,Stages/brackets.pdf,277,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J292_N04_cross_guide,Stages/brackets.pdf,278,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J293_N04_encoded_belt_brake,Stages/brackets.pdf,279,bracket,EN AW-6082-T6,1,14,14,0,0,0
+J294_N04_encoded_belt_brake,Stages/brackets.pdf,280,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J295_N04_encoded_belt_brake,Stages/brackets.pdf,281,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J296_N04_encoded_belt_brake,Stages/brackets.pdf,282,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J298_N04_probe_slide,Stages/brackets.pdf,283,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J299_N04_probe_slide,Stages/brackets.pdf,284,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J300_N05_linear_drive,Stages/brackets.pdf,285,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J301_N05_linear_drive,Stages/brackets.pdf,286,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J302_N05_linear_drive,Stages/brackets.pdf,287,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J303_N05_Y_servo_way,Stages/brackets.pdf,288,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J304_N05_Y_servo_way,Stages/brackets.pdf,289,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J305_N05_Y_servo_way,Stages/brackets.pdf,290,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J306_N06_Y_belt_way-1,Stages/brackets.pdf,291,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J307_N06_Y_belt_way-1,Stages/brackets.pdf,292,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J308_N06_Y_belt_way-1,Stages/brackets.pdf,293,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J309_N06_Y_belt_way-1,Stages/brackets.pdf,294,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J311_N06_Y_belt_way-1,Stages/brackets.pdf,295,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J312_N06_Y_belt_way1,Stages/brackets.pdf,296,bracket,EN AW-6082-T6,1,12,10,0,0,0
+J313_N06_Y_belt_way1,Stages/brackets.pdf,297,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J314_N06_Y_belt_way1,Stages/brackets.pdf,298,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J315_N06_Y_belt_way1,Stages/brackets.pdf,299,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J316_N06_Y_belt_way1,Stages/brackets.pdf,300,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J317_N06_Y_belt_way1,Stages/brackets.pdf,301,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J318_N06_Lift_screw-1,Stages/brackets.pdf,302,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J319_N06_Lift_screw-1,Stages/brackets.pdf,303,bracket,EN AW-6082-T6,1,17,17,2,0,0
+J321_N06_Lift_screw-1,Stages/brackets.pdf,304,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J322_N06_Lift_screw-1,Stages/brackets.pdf,305,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J323_N06_Lift_screw1,Stages/brackets.pdf,306,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J324_N06_Lift_screw1,Stages/brackets.pdf,307,bracket,EN AW-6082-T6,1,13,13,0,0,0
+J327_N06_Lift_screw1,Stages/brackets.pdf,308,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J501_N07_Y_servo_rail,Stages/brackets.pdf,309,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J328_N07_Y_servo_rail,Stages/brackets.pdf,310,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J329_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,311,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J330_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,312,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J331_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,313,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J332_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,314,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J333_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,315,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J334_N07_shear_drive,Stages/brackets.pdf,316,bracket,S275JR,1,4,4,0,0,0
+J335_N07_shear_drive,Stages/brackets.pdf,317,bracket,EN AW-6082-T6,1,7,7,7,0,0
+J336_N08_X_linear_motor,Stages/brackets.pdf,318,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J337_N08_draw_servo,Stages/brackets.pdf,319,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J338_N08_draw_servo,Stages/brackets.pdf,320,bracket,EN AW-6082-T6,1,34,34,2,0,0
+J339_N08_draw_servo,Stages/brackets.pdf,321,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J340_N08_Y_linear_motor-1,Stages/brackets.pdf,322,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J341_N08_Y_linear_motor-1,Stages/brackets.pdf,323,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J342_N08_Y_linear_motor-1,Stages/brackets.pdf,324,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J343_N08_Y_linear_motor1,Stages/brackets.pdf,325,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J344_N08_Y_linear_motor1,Stages/brackets.pdf,326,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J345_N08_Y_linear_motor1,Stages/brackets.pdf,327,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J346_N09_Linear_motor_trackL,Stages/brackets.pdf,328,bracket,EN AW-6082-T6,1,12,12,4,0,0
+J347_N09_Linear_motor_trackL,Stages/brackets.pdf,329,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J348_N09_Linear_motor_trackL,Stages/brackets.pdf,330,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J349_N09_Linear_motor_trackL,Stages/brackets.pdf,331,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J350_N09_Linear_motor_trackL,Stages/brackets.pdf,332,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J351_N09_Linear_motor_trackR,Stages/brackets.pdf,333,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J352_N09_Linear_motor_trackR,Stages/brackets.pdf,334,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J353_N09_Linear_motor_trackR,Stages/brackets.pdf,335,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J354_N09_Linear_motor_trackR,Stages/brackets.pdf,336,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J355_N09_Gate_servo,Stages/brackets.pdf,337,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J357_N09_Gate_servo,Stages/brackets.pdf,338,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J358_N09_Servo_wedge_liftL,Stages/brackets.pdf,339,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J359_N09_Servo_wedge_liftL,Stages/brackets.pdf,340,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J360_N09_Servo_wedge_liftL,Stages/brackets.pdf,341,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J361_N09_Servo_wedge_liftL,Stages/brackets.pdf,342,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J362_N09_Servo_wedge_liftR,Stages/brackets.pdf,343,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J363_N09_Servo_wedge_liftR,Stages/brackets.pdf,344,bracket,EN AW-6082-T6,1,28,28,0,0,0
+J364_N09_Servo_wedge_liftR,Stages/brackets.pdf,345,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J365_N09_Servo_wedge_liftR,Stages/brackets.pdf,346,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J366_N10_servo_rail-1,Stages/brackets.pdf,347,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J367_N10_servo_rail-1,Stages/brackets.pdf,348,bracket,EN AW-6082-T6,1,10,10,6,0,0
+J368_N10_servo_rail1,Stages/brackets.pdf,349,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J369_N10_servo_rail1,Stages/brackets.pdf,350,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J370_N10_servo_rail1,Stages/brackets.pdf,351,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J371_N10_servo_rail0,Stages/brackets.pdf,352,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J372_N10_servo_rail0,Stages/brackets.pdf,353,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J373_N10_servo_rail0,Stages/brackets.pdf,354,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J374_N10_nest_lift,Stages/brackets.pdf,355,bracket,EN AW-6082-T6,1,12,12,2,0,0
+J375_N10_nest_lift,Stages/brackets.pdf,356,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J376_N10_nest_lift,Stages/brackets.pdf,357,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J377_N10_guided_lift-1,Stages/brackets.pdf,358,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J378_N10_guided_lift-1,Stages/brackets.pdf,359,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J379_N10_guided_lift1,Stages/brackets.pdf,360,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J380_N10_guided_lift1,Stages/brackets.pdf,361,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J381_N11_X_servo_rail,Stages/brackets.pdf,362,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J502_N11_X_servo_rail,Stages/brackets.pdf,363,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J382_N11_Z_servo_guide,Stages/brackets.pdf,364,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J383_N11_Z_servo_guide,Stages/brackets.pdf,365,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J384_N11_Z_servo_guide,Stages/brackets.pdf,366,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J385_N11_Z_servo_guide,Stages/brackets.pdf,367,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J386_N14_X_motor,Stages/brackets.pdf,368,bracket,EN AW-6082-T6,1,17,16,12,0,0
+J387_N14_X_motor,Stages/brackets.pdf,369,bracket,EN AW-6082-T6,1,11,11,2,0,0
+J388_N14_X_motor,Stages/brackets.pdf,370,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J389_N14_X_motor,Stages/brackets.pdf,371,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J390_N14_-408_linear_motor,Stages/brackets.pdf,372,bracket,EN AW-6082-T6,1,18,18,6,0,0
+J391_N14_-408_linear_motor,Stages/brackets.pdf,373,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J392_N14_408_linear_motor,Stages/brackets.pdf,374,bracket,EN AW-6082-T6,1,19,19,2,0,0
+J393_N14_408_linear_motor,Stages/brackets.pdf,375,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J394_N14_408_linear_motor,Stages/brackets.pdf,376,bracket,EN AW-6082-T6,1,9,9,4,0,0
+J395_N14_408_linear_motor,Stages/brackets.pdf,377,bracket,EN AW-6082-T6,1,8,8,8,0,0
+J396_N14_brake_drive,Stages/brackets.pdf,378,bracket,EN AW-6082-T6,1,11,11,2,0,0
+J397_N14_brake_drive,Stages/brackets.pdf,379,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J398_N14_brake_drive,Stages/brackets.pdf,380,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J399_N14_brake_drive,Stages/brackets.pdf,381,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J400_N14_brake_drive,Stages/brackets.pdf,382,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J402_N14_brake_drive,Stages/brackets.pdf,383,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J403_N15_belt_axis,Stages/brackets.pdf,384,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J404_N15_belt_axis,Stages/brackets.pdf,385,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J405_N15_belt_axis,Stages/brackets.pdf,386,bracket,EN AW-6082-T6,1,12,12,8,0,0
+J406_N15_belt_axis,Stages/brackets.pdf,387,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J407_N15_belt_axis,Stages/brackets.pdf,388,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J408_N15_guided_cam_drive,Stages/brackets.pdf,389,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J409_N15_guided_cam_drive,Stages/brackets.pdf,390,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J410_N15_guided_cam_drive,Stages/brackets.pdf,391,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J411_N15_lift_drive,Stages/brackets.pdf,392,bracket,EN AW-6082-T6,1,9,8,0,0,0
+J412_N15_lift_drive,Stages/brackets.pdf,393,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J413_N15_lift_drive,Stages/brackets.pdf,394,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J414_N16_X_drive_L,Stages/brackets.pdf,395,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J415_N16_X_drive_L,Stages/brackets.pdf,396,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J416_N16_X_drive_L,Stages/brackets.pdf,397,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J417_N16_X_drive_R,Stages/brackets.pdf,398,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J418_N16_X_drive_R,Stages/brackets.pdf,399,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J419_N16_X_drive_R,Stages/brackets.pdf,400,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J420_N16_Wipe_drive,Stages/brackets.pdf,401,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J421_N16_Wipe_drive,Stages/brackets.pdf,402,bracket,EN AW-6082-T6,1,7,7,4,0,0
+J422_N16_Wipe_drive,Stages/brackets.pdf,403,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J423_N16_Y_linear_motor_L,Stages/brackets.pdf,404,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J424_N16_Y_linear_motor_L,Stages/brackets.pdf,405,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J425_N16_Y_linear_motor_L,Stages/brackets.pdf,406,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J503_N16_Y_linear_motor_R,Stages/brackets.pdf,407,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J426_N16_Y_linear_motor_R,Stages/brackets.pdf,408,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J427_N16_Y_linear_motor_R,Stages/brackets.pdf,409,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J428_N16_Y_linear_motor_R,Stages/brackets.pdf,410,bracket,S275JR,1,6,6,0,0,0
+J430_N16_Y_linear_motor_R,Stages/brackets.pdf,411,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J431_N16_Print_rail,Stages/brackets.pdf,412,bracket,EN AW-6082-T6,1,13,13,0,0,0
+J432_N16_Print_rail,Stages/brackets.pdf,413,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J433_N16_Print_rail,Stages/brackets.pdf,414,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J434_N16_Print_rail,Stages/brackets.pdf,415,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J504_N16_Lift_stage_L,Stages/brackets.pdf,416,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J435_N16_Lift_stage_L,Stages/brackets.pdf,417,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J436_N16_Lift_stage_L,Stages/brackets.pdf,418,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J437_N16_Lift_stage_L,Stages/brackets.pdf,419,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J438_N16_Lift_stage_R,Stages/brackets.pdf,420,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J439_N16_Lift_stage_R,Stages/brackets.pdf,421,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J440_N16_Lift_stage_R,Stages/brackets.pdf,422,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J441_N16_Lift_stage_R,Stages/brackets.pdf,423,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J442_N18_Lift_drive_inner,Stages/brackets.pdf,424,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J443_N18_Lift_drive_inner,Stages/brackets.pdf,425,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J444_N18_Lift_drive_inner,Stages/brackets.pdf,426,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J445_N18_Lift_drive_outer,Stages/brackets.pdf,427,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J446_N18_Lift_drive_outer,Stages/brackets.pdf,428,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J447_N18_Lift_drive_outer,Stages/brackets.pdf,429,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J448_N18_Cross_wedge-1,Stages/brackets.pdf,430,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J449_N18_Cross_wedge-1,Stages/brackets.pdf,431,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J450_N18_Cross_wedge-1,Stages/brackets.pdf,432,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J451_N18_Cross_wedge-1,Stages/brackets.pdf,433,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J452_N18_Cross_wedge1,Stages/brackets.pdf,434,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J453_N18_Cross_wedge1,Stages/brackets.pdf,435,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J454_N18_Cross_wedge1,Stages/brackets.pdf,436,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J455_N18_Cross_wedge1,Stages/brackets.pdf,437,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J456_N18_Origin_wedge-1,Stages/brackets.pdf,438,bracket,EN AW-6082-T6,1,9,9,2,0,0
+J457_N18_Origin_wedge-1,Stages/brackets.pdf,439,bracket,EN AW-6082-T6,1,9,9,3,0,0
+J458_N18_Origin_wedge-1,Stages/brackets.pdf,440,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J459_N18_Origin_wedge1,Stages/brackets.pdf,441,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J460_N18_Origin_wedge1,Stages/brackets.pdf,442,bracket,EN AW-6082-T6,1,11,11,2,0,0
+J461_N18_Origin_wedge1,Stages/brackets.pdf,443,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J462_N19_Servo_rail-355,Stages/brackets.pdf,444,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J505_N19_Servo_rail-355,Stages/brackets.pdf,445,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J463_N19_Servo_rail315,Stages/brackets.pdf,446,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J506_N19_Servo_rail315,Stages/brackets.pdf,447,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J464_N19_Cascade_1_0,Stages/brackets.pdf,448,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J465_N19_Cascade_1_0,Stages/brackets.pdf,449,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J466_N19_Cascade_1_0,Stages/brackets.pdf,450,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J467_N19_Cascade_1_0,Stages/brackets.pdf,451,bracket,EN AW-6082-T6,1,11,11,0,0,0
+J469_N19_Cascade_0_0,Stages/brackets.pdf,452,bracket,EN AW-6082-T6,1,11,11,0,0,0
+J470_N19_Cascade_0_0,Stages/brackets.pdf,453,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J471_N19_Cascade_0_0,Stages/brackets.pdf,454,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J472_N19_Cascade_0_0,Stages/brackets.pdf,455,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J473_S-Dry-exchange_entry_slide,Stages/brackets.pdf,456,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J474_S-Dry-exchange_entry_slide,Stages/brackets.pdf,457,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J475_S-Dry-exchange_entry_slide,Stages/brackets.pdf,458,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J476_S-Dry-exchange_exit_slide,Stages/brackets.pdf,459,bracket,EN AW-6082-T6,1,0,0,0,0,0
+J477_S-Dry-exchange_exit_slide,Stages/brackets.pdf,460,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J478_S-Dry-exchange_exit_slide,Stages/brackets.pdf,461,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J479_S-Dry-exchange_Brake_linear_motor_Y,Stages/brackets.pdf,462,bracket,EN AW-6082-T6,1,22,22,18,0,0
+J480_S-Dry-exchange_Brake_linear_motor_Y,Stages/brackets.pdf,463,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J481_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,464,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J482_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,465,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J483_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,466,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J484_S-Service-cassette_DrivePinion,Stages/brackets.pdf,467,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J485_S-Service-cassette_DrivePinion,Stages/brackets.pdf,468,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J486_S-Service-cassette_DrivePinion,Stages/brackets.pdf,469,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J487_S-Service-cassette_PlugDrive,Stages/brackets.pdf,470,bracket,EN AW-6082-T6,1,3,3,1,0,0
+J488_S-Service-cassette_PlugDrive,Stages/brackets.pdf,471,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J489_S-Service-cassette_PlugDrive,Stages/brackets.pdf,472,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J490_S-Service-cassette_PlugDrive,Stages/brackets.pdf,473,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J491_S-Service-cassette_BrakeLift,Stages/brackets.pdf,474,bracket,EN AW-6082-T6,1,9,9,2,0,0
+J492_S-Service-cassette_BrakeLift,Stages/brackets.pdf,475,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J493_S-Service-cassette_BrakeLift,Stages/brackets.pdf,476,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J494_S-Service-cassette_BrakeLift,Stages/brackets.pdf,477,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J495_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,478,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J496_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,479,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J497_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,480,bracket,EN AW-6082-T6,1,6,6,6,0,0
 A-Datum-press_Y2_Linear_motor_belt_cover,Stages/drives.pdf,1,belt cover,"PETG, printed",1,3,1,0,0,0
 A-Datum-press_Y2_Linear_motor_fixed_block,Stages/drives.pdf,2,fixed block,EN AW-6082-T6,1,8,8,6,1,0
 A-Datum-press_Y2_Linear_motor_free_block,Stages/drives.pdf,3,free block,EN AW-6082-T6,1,4,4,2,1,0
@@ -727,7 +728,7 @@ H-Polymer_Y2_transfer_drive1_second_stage_rail,Stages/drives.pdf,246,rail,S235 b
 H-Polymer_Z5_Z_screw_module_belt_cover,Stages/drives.pdf,247,belt cover,"PETG, printed",1,3,1,0,0,0
 H-Polymer_Z5_Z_screw_module_fixed_block,Stages/drives.pdf,248,fixed block,EN AW-6082-T6,1,8,8,6,1,0
 H-Polymer_Z5_Z_screw_module_motor_plate,Stages/drives.pdf,249,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
-H-Polymer_Z5_Z_screw_module_nut,Stages/drives.pdf,250,nut,EN AW-7075-T6,1,5,5,4,0,0
+H-Polymer_Z5_Z_screw_module_nut,Stages/drives.pdf,250,nut,EN AW-7075-T6,1,7,7,6,0,0
 H-Polymer_Z5_Z_screw_module_rail,Stages/drives.pdf,251,rail,EN AW-6082-T6,1,9,9,9,0,0
 H-Stock-saw_Y2_Lock_screw-177_centring_ring,Stages/drives.pdf,252,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
 H-Stock-saw_Y2_Lock_screw-177_coupling_housing,Stages/drives.pdf,253,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
@@ -1362,112 +1363,120 @@ feeds_N08_F6_cheek_left,Units/feeds.pdf,234,unit,"EN AW-6082, plate 6 mm",1,5,3,
 feeds_N08_F6_cheek_right,Units/feeds.pdf,235,unit,"EN AW-6082, plate 6 mm",1,5,3,0,1,0
 feeds_N08_F6_motor_bracket,Units/feeds.pdf,236,unit,"steel 3 mm, bent",1,7,7,0,0,0
 feeds_H-Datum-fixture_strap_strap,Units/feeds.pdf,237,unit,"steel 2 mm, bent",1,4,4,2,0,0
-feeds_H-Polymer_F7_dry_box,Units/feeds.pdf,238,unit,"acrylic 4 mm, laser cut and glued",1,7,7,0,0,0
-feeds_H-Polymer_F7_lid,Units/feeds.pdf,239,unit,"acrylic 4 mm, laser cut",1,6,6,0,0,0
+feeds_H-Polymer_F7_cartridge,Units/feeds.pdf,238,unit,"PETG, printed",1,11,9,0,0,0
+feeds_H-Polymer_F7_lid,Units/feeds.pdf,239,unit,"PETG, printed",1,7,6,0,0,0
 feeds_H-Polymer_F7_axle_-1,Units/feeds.pdf,240,unit,"steel, 8 mm rod",1,1,0,0,0,4
 feeds_H-Polymer_F7_axle_1,Units/feeds.pdf,241,unit,"steel, 8 mm rod",1,1,0,0,0,4
-feeds_H-Polymer_F7_bracket,Units/feeds.pdf,242,unit,"steel 4 mm, bent",1,7,7,0,0,0
-feeds_N07_press_a_column,Units/feeds.pdf,243,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
-feeds_N07_press_a_head,Units/feeds.pdf,244,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
-feeds_N07_press_a_ram,Units/feeds.pdf,245,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
-feeds_N07_press_a_ram_plate,Units/feeds.pdf,246,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
-feeds_N07_press_a_motor_plate,Units/feeds.pdf,247,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
-feeds_N07_press_a_die_holder,Units/feeds.pdf,248,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
-feeds_N07_press_b_column,Units/feeds.pdf,249,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
-feeds_N07_press_b_head,Units/feeds.pdf,250,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
-feeds_N07_press_b_ram,Units/feeds.pdf,251,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
-feeds_N07_press_b_ram_plate,Units/feeds.pdf,252,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
-feeds_N07_press_b_motor_plate,Units/feeds.pdf,253,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
-feeds_N07_press_b_die_holder,Units/feeds.pdf,254,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
-feeds_N07_F12_a_cheek,Units/feeds.pdf,255,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
-feeds_N07_F12_a_foot,Units/feeds.pdf,256,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
-feeds_N07_F12_a_table,Units/feeds.pdf,257,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
-feeds_N07_F12_a_pin_wheel,Units/feeds.pdf,258,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
-feeds_N07_F12_a_cover,Units/feeds.pdf,259,unit,"PETG, printed",1,4,4,0,0,0
-feeds_N07_F12_b_cheek,Units/feeds.pdf,260,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
-feeds_N07_F12_b_foot,Units/feeds.pdf,261,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
-feeds_N07_F12_b_table,Units/feeds.pdf,262,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
-feeds_N07_F12_b_pin_wheel,Units/feeds.pdf,263,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
-feeds_N07_F12_b_cover,Units/feeds.pdf,264,unit,"PETG, printed",1,4,4,0,0,0
-feeds_N07_F13_plate,Units/feeds.pdf,265,unit,"EN AW-6082, plate 6 mm",1,12,12,3,0,0
-feeds_N07_F13_hub,Units/feeds.pdf,266,unit,"steel, turned",1,3,2,1,1,6
-feeds_N07_F13_tyre,Units/feeds.pdf,267,unit,polyurethane tube 20x30,1,2,1,0,0,1
-feeds_N07_F13_lever,Units/feeds.pdf,268,unit,"steel S235, plate 6 mm",1,11,2,1,0,0
-feeds_N07_F13_roll_pin,Units/feeds.pdf,269,unit,"steel, turned, 8h6",1,3,0,0,1,3
-feeds_N07_F13_idle_roll,Units/feeds.pdf,270,unit,"POM, turned",1,2,1,0,1,5
-feeds_N07_F13_spring_block,Units/feeds.pdf,271,unit,"EN AW-6082, bar",1,3,3,1,0,0
-feeds_N07_scorer_a_body,Units/feeds.pdf,272,unit,"EN AW-6082, bar",1,8,8,2,4,0
-feeds_N07_scorer_a_lever_left,Units/feeds.pdf,273,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_a_blade_left,Units/feeds.pdf,274,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
-feeds_N07_scorer_a_lever_right,Units/feeds.pdf,275,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_a_blade_right,Units/feeds.pdf,276,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
-feeds_N07_scorer_a_cam_bar,Units/feeds.pdf,277,unit,"steel, bright flat 9x4",1,5,1,1,0,0
-feeds_N07_scorer_a_bridge,Units/feeds.pdf,278,unit,"steel, bright flat",1,3,3,0,0,0
-feeds_N07_scorer_a_funnel,Units/feeds.pdf,279,unit,"PETG, printed",1,1,1,0,0,0
-feeds_N07_scorer_b_body,Units/feeds.pdf,280,unit,"EN AW-6082, bar",1,8,8,2,4,0
-feeds_N07_scorer_b_lever_left,Units/feeds.pdf,281,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_b_blade_left,Units/feeds.pdf,282,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
-feeds_N07_scorer_b_lever_right,Units/feeds.pdf,283,unit,"steel C45, milled",1,9,4,3,1,0
-feeds_N07_scorer_b_blade_right,Units/feeds.pdf,284,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
-feeds_N07_scorer_b_cam_bar,Units/feeds.pdf,285,unit,"steel, bright flat 9x4",1,5,1,1,0,0
-feeds_N07_scorer_b_bridge,Units/feeds.pdf,286,unit,"steel, bright flat",1,3,3,0,0,0
-feeds_N07_scorer_b_funnel,Units/feeds.pdf,287,unit,"PETG, printed",1,1,1,0,0,0
-feeds_N19_F8_block,Units/feeds.pdf,288,unit,"EN AW-6082, bar",1,8,8,6,0,0
-feeds_N19_F8_cheek_left,Units/feeds.pdf,289,unit,"steel 2 mm, laser cut",1,5,5,0,0,0
-feeds_N19_F8_cheek_right,Units/feeds.pdf,290,unit,"steel 2 mm, laser cut",1,5,5,0,0,0
-feeds_N19_F8_peel_edge,Units/feeds.pdf,291,unit,steel 1.6 mm,1,0,0,0,0,0
-feeds_N19_F8_roll_pin,Units/feeds.pdf,292,unit,"steel, 5h9 rod",1,1,0,0,1,1
-feeds_N19_F8_drive_roller,Units/feeds.pdf,293,unit,steel with 1.5 mm rubber,1,2,1,0,0,0
-feeds_N19_F8_press_roller,Units/feeds.pdf,294,unit,"POM, turned",1,1,0,0,0,4
-feeds_N09_gate_packer_L,Units/feeds.pdf,295,unit,steel 1 mm,1,4,4,0,0,0
-feeds_N09_gate_front_L,Units/feeds.pdf,296,unit,steel 2 mm,1,8,4,0,0,0
-feeds_N09_gate_back_L,Units/feeds.pdf,297,unit,steel 2 mm,1,4,2,0,0,0
-feeds_N09_gate_packer_R,Units/feeds.pdf,298,unit,steel 1 mm,1,4,4,0,0,0
-feeds_N09_gate_front_R,Units/feeds.pdf,299,unit,steel 2 mm,1,8,4,0,0,0
-feeds_N09_gate_back_R,Units/feeds.pdf,300,unit,steel 2 mm,1,4,2,0,0,0
-feeds_C-Receiver_matrix_plate,Units/feeds.pdf,301,unit,"glass-epoxy G10, 5 mm",1,88,88,0,0,0
-feeds_C-Receiver_matrix_angle_1,Units/feeds.pdf,303,unit,steel angle 2 mm,1,2,2,0,0,0
-feeds_C-Receiver_matrix_angle_2,Units/feeds.pdf,304,unit,steel angle 2 mm,1,2,2,0,0,0
-feeds_E-Linear_foot_foot,Units/feeds.pdf,305,unit,"glass-epoxy G10, 15 mm",1,6,6,1,0,0
-feeds_E-Winder_coupler_sleeve,Units/feeds.pdf,306,unit,"steel, bright flat bar 12x10 mm",1,7,7,4,1,0
-feeds_N13_toggle_0_body,Units/feeds.pdf,307,unit,"steel, bright flat 30x50",1,15,13,4,2,0
-feeds_N13_toggle_0_cover,Units/feeds.pdf,308,unit,steel 5 mm,1,4,4,0,0,0
-feeds_N13_toggle_0_pin,Units/feeds.pdf,309,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
-feeds_N13_toggle_0_cam,Units/feeds.pdf,310,unit,"silver steel, turned",1,3,2,1,1,5
-feeds_N13_toggle_0_ram,Units/feeds.pdf,311,unit,"steel, bright 14x14",1,1,1,1,0,0
-feeds_N13_toggle_0_stop_pin,Units/feeds.pdf,312,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
-feeds_N13_toggle_1_body,Units/feeds.pdf,313,unit,"steel, bright flat 30x50",1,15,13,4,2,0
-feeds_N13_toggle_1_cover,Units/feeds.pdf,314,unit,steel 5 mm,1,4,4,0,0,0
-feeds_N13_toggle_1_pin,Units/feeds.pdf,315,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
-feeds_N13_toggle_1_cam,Units/feeds.pdf,316,unit,"silver steel, turned",1,3,2,1,1,5
-feeds_N13_toggle_1_ram,Units/feeds.pdf,317,unit,"steel, bright 14x14",1,1,1,1,0,0
-feeds_N13_toggle_1_stop_pin,Units/feeds.pdf,318,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
-feeds_N15_feedsocket_face,Units/feeds.pdf,319,unit,"EN AW-6082, turned",1,5,2,0,0,8
-feeds_N15_returnsocket_face,Units/feeds.pdf,320,unit,"EN AW-6082, turned",1,5,2,0,0,8
-feeds_N16_wiper_bar,Units/feeds.pdf,321,unit,"EN AW-6082, flat bar 30x10",1,2,2,2,0,0
-feeds_N16_print_bar_bar,Units/feeds.pdf,322,unit,"EN AW-6082, bar",1,11,4,7,0,0
-feeds_N16_print_bar_blade,Units/feeds.pdf,323,unit,"spring steel strip 0.2 mm, 28x172",1,3,0,0,0,0
-feeds_N16_print_bar_clamp_strip,Units/feeds.pdf,324,unit,"steel, bright flat 15x3",1,4,0,0,0,0
-feeds_N16_print_bar_end_left,Units/feeds.pdf,325,unit,POM 3 mm,1,2,1,0,0,0
-feeds_N16_print_bar_end_right,Units/feeds.pdf,326,unit,POM 3 mm,1,2,1,0,0,0
-feeds_N16_projector_housing,Units/feeds.pdf,327,unit,"PETG, printed black",1,7,7,0,0,0
-feeds_N16_projector_film_frame,Units/feeds.pdf,328,unit,"PETG, printed",1,1,1,0,0,0
-feeds_N16_projector_lid,Units/feeds.pdf,329,unit,"EN AW-6082, plate 4 mm",1,8,8,0,0,0
-feeds_N17_outer_guide_0_channel,Units/feeds.pdf,330,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_outer_guide_1_channel,Units/feeds.pdf,331,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_inner_guide_0_channel,Units/feeds.pdf,332,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_inner_guide_1_channel,Units/feeds.pdf,333,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
-feeds_N17_leaf_leaf,Units/feeds.pdf,334,unit,"EN AW-6082, sheet 1 mm, folded",10,0,0,0,0,0
-feeds_N17_cup_pad,Units/feeds.pdf,335,unit,"closed-cell sponge rubber EPDM, 10 mm",4,2,1,0,0,0
-feeds_E-Drive_spring_array_block,Units/feeds.pdf,336,unit,glass-epoxy G10,1,12,12,0,0,0
-feeds_E-Harness_test_block_block,Units/feeds.pdf,337,unit,POM,1,6,6,0,0,0
-feeds_N01_stub_shaft_stub_shaft,Units/feeds.pdf,338,unit,"steel C45, turned, 20h6",1,6,3,1,2,5
-feeds_N01_stub_shaft_distance_ring,Units/feeds.pdf,339,unit,"steel, turned",1,2,1,0,0,5
-feeds_N01_stub_shaft_bearing_plate,Units/feeds.pdf,340,unit,"EN AW-6082, plate 16 mm",1,11,10,0,0,0
-feeds_A-Lead_finger_finger,Units/feeds.pdf,341,unit,"steel 2 mm, hardened",8,3,2,0,0,0
-feeds_belt_clamp_toothed_plate,Units/feeds.pdf,342,unit,EN AW-6082,14,2,2,0,0,0
-feeds_belt_clamp_flat_plate,Units/feeds.pdf,343,unit,steel 4 mm,14,2,2,2,0,0
-feeds_reducing_bush_bush,Units/feeds.pdf,344,unit,steel tube 5x0.5,2,2,1,0,0,1
+feeds_H-Polymer_F7_nipple,Units/feeds.pdf,242,unit,"POM, turned",1,3,1,0,0,6
+feeds_H-Polymer_F7_handle,Units/feeds.pdf,243,unit,"PETG, printed",1,2,2,2,0,0
+feeds_H-Polymer_F7_dock,Units/feeds.pdf,244,unit,EN AW-6082,1,10,10,3,0,0
+feeds_H-Polymer_F7_funnel,Units/feeds.pdf,245,unit,"PETG, printed",1,5,4,3,0,0
+feeds_H-Polymer_F7_bracket,Units/feeds.pdf,246,unit,"steel sheet 4 mm, bent",1,7,7,0,0,0
+feeds_H-Polymer_F7_tube_guide,Units/feeds.pdf,247,unit,"PETG, printed",1,9,3,0,0,0
+feeds_H-Polymer_F7_hood,Units/feeds.pdf,248,unit,"PETG, printed",1,4,4,0,0,0
+feeds_H-Polymer_head_block,Units/feeds.pdf,249,unit,EN AW-6082,1,6,6,5,0,0
+feeds_H-Polymer_head_cooling_plate,Units/feeds.pdf,250,unit,"EN AW-6082, plate 3 mm",1,4,2,0,0,0
+feeds_N07_press_a_column,Units/feeds.pdf,251,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
+feeds_N07_press_a_head,Units/feeds.pdf,252,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
+feeds_N07_press_a_ram,Units/feeds.pdf,253,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
+feeds_N07_press_a_ram_plate,Units/feeds.pdf,254,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
+feeds_N07_press_a_motor_plate,Units/feeds.pdf,255,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
+feeds_N07_press_a_die_holder,Units/feeds.pdf,256,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
+feeds_N07_press_b_column,Units/feeds.pdf,257,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
+feeds_N07_press_b_head,Units/feeds.pdf,258,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
+feeds_N07_press_b_ram,Units/feeds.pdf,259,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
+feeds_N07_press_b_ram_plate,Units/feeds.pdf,260,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
+feeds_N07_press_b_motor_plate,Units/feeds.pdf,261,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
+feeds_N07_press_b_die_holder,Units/feeds.pdf,262,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
+feeds_N07_F12_a_cheek,Units/feeds.pdf,263,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
+feeds_N07_F12_a_foot,Units/feeds.pdf,264,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
+feeds_N07_F12_a_table,Units/feeds.pdf,265,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
+feeds_N07_F12_a_pin_wheel,Units/feeds.pdf,266,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
+feeds_N07_F12_a_cover,Units/feeds.pdf,267,unit,"PETG, printed",1,4,4,0,0,0
+feeds_N07_F12_b_cheek,Units/feeds.pdf,268,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
+feeds_N07_F12_b_foot,Units/feeds.pdf,269,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
+feeds_N07_F12_b_table,Units/feeds.pdf,270,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
+feeds_N07_F12_b_pin_wheel,Units/feeds.pdf,271,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
+feeds_N07_F12_b_cover,Units/feeds.pdf,272,unit,"PETG, printed",1,4,4,0,0,0
+feeds_N07_F13_plate,Units/feeds.pdf,273,unit,"EN AW-6082, plate 6 mm",1,12,12,3,0,0
+feeds_N07_F13_hub,Units/feeds.pdf,274,unit,"steel, turned",1,3,2,1,1,6
+feeds_N07_F13_tyre,Units/feeds.pdf,275,unit,polyurethane tube 20x30,1,2,1,0,0,1
+feeds_N07_F13_lever,Units/feeds.pdf,276,unit,"steel S235, plate 6 mm",1,11,2,1,0,0
+feeds_N07_F13_roll_pin,Units/feeds.pdf,277,unit,"steel, turned, 8h6",1,3,0,0,1,3
+feeds_N07_F13_idle_roll,Units/feeds.pdf,278,unit,"POM, turned",1,2,1,0,1,5
+feeds_N07_F13_spring_block,Units/feeds.pdf,279,unit,"EN AW-6082, bar",1,3,3,1,0,0
+feeds_N07_scorer_a_body,Units/feeds.pdf,280,unit,"EN AW-6082, bar",1,8,8,2,4,0
+feeds_N07_scorer_a_lever_left,Units/feeds.pdf,281,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_a_blade_left,Units/feeds.pdf,282,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_a_lever_right,Units/feeds.pdf,283,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_a_blade_right,Units/feeds.pdf,284,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_a_cam_bar,Units/feeds.pdf,285,unit,"steel, bright flat 9x4",1,5,1,1,0,0
+feeds_N07_scorer_a_bridge,Units/feeds.pdf,286,unit,"steel, bright flat",1,3,3,0,0,0
+feeds_N07_scorer_a_funnel,Units/feeds.pdf,287,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N07_scorer_b_body,Units/feeds.pdf,288,unit,"EN AW-6082, bar",1,8,8,2,4,0
+feeds_N07_scorer_b_lever_left,Units/feeds.pdf,289,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_b_blade_left,Units/feeds.pdf,290,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_b_lever_right,Units/feeds.pdf,291,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_b_blade_right,Units/feeds.pdf,292,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_b_cam_bar,Units/feeds.pdf,293,unit,"steel, bright flat 9x4",1,5,1,1,0,0
+feeds_N07_scorer_b_bridge,Units/feeds.pdf,294,unit,"steel, bright flat",1,3,3,0,0,0
+feeds_N07_scorer_b_funnel,Units/feeds.pdf,295,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N19_F8_block,Units/feeds.pdf,296,unit,"EN AW-6082, bar",1,8,8,6,0,0
+feeds_N19_F8_cheek_left,Units/feeds.pdf,297,unit,"steel 2 mm, laser cut",1,5,5,0,0,0
+feeds_N19_F8_cheek_right,Units/feeds.pdf,298,unit,"steel 2 mm, laser cut",1,5,5,0,0,0
+feeds_N19_F8_peel_edge,Units/feeds.pdf,299,unit,steel 1.6 mm,1,0,0,0,0,0
+feeds_N19_F8_roll_pin,Units/feeds.pdf,300,unit,"steel, 5h9 rod",1,1,0,0,1,1
+feeds_N19_F8_drive_roller,Units/feeds.pdf,301,unit,steel with 1.5 mm rubber,1,2,1,0,0,0
+feeds_N19_F8_press_roller,Units/feeds.pdf,302,unit,"POM, turned",1,1,0,0,0,4
+feeds_N09_gate_packer_L,Units/feeds.pdf,303,unit,steel 1 mm,1,4,4,0,0,0
+feeds_N09_gate_front_L,Units/feeds.pdf,304,unit,steel 2 mm,1,8,4,0,0,0
+feeds_N09_gate_back_L,Units/feeds.pdf,305,unit,steel 2 mm,1,4,2,0,0,0
+feeds_N09_gate_packer_R,Units/feeds.pdf,306,unit,steel 1 mm,1,4,4,0,0,0
+feeds_N09_gate_front_R,Units/feeds.pdf,307,unit,steel 2 mm,1,8,4,0,0,0
+feeds_N09_gate_back_R,Units/feeds.pdf,308,unit,steel 2 mm,1,4,2,0,0,0
+feeds_C-Receiver_matrix_plate,Units/feeds.pdf,309,unit,"glass-epoxy G10, 5 mm",1,88,88,0,0,0
+feeds_C-Receiver_matrix_angle_1,Units/feeds.pdf,311,unit,steel angle 2 mm,1,2,2,0,0,0
+feeds_C-Receiver_matrix_angle_2,Units/feeds.pdf,312,unit,steel angle 2 mm,1,2,2,0,0,0
+feeds_E-Linear_foot_foot,Units/feeds.pdf,313,unit,"glass-epoxy G10, 15 mm",1,6,6,1,0,0
+feeds_E-Winder_coupler_sleeve,Units/feeds.pdf,314,unit,"steel, bright flat bar 12x10 mm",1,7,7,4,1,0
+feeds_N13_toggle_0_body,Units/feeds.pdf,315,unit,"steel, bright flat 30x50",1,15,13,4,2,0
+feeds_N13_toggle_0_cover,Units/feeds.pdf,316,unit,steel 5 mm,1,4,4,0,0,0
+feeds_N13_toggle_0_pin,Units/feeds.pdf,317,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
+feeds_N13_toggle_0_cam,Units/feeds.pdf,318,unit,"silver steel, turned",1,3,2,1,1,5
+feeds_N13_toggle_0_ram,Units/feeds.pdf,319,unit,"steel, bright 14x14",1,1,1,1,0,0
+feeds_N13_toggle_0_stop_pin,Units/feeds.pdf,320,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
+feeds_N13_toggle_1_body,Units/feeds.pdf,321,unit,"steel, bright flat 30x50",1,15,13,4,2,0
+feeds_N13_toggle_1_cover,Units/feeds.pdf,322,unit,steel 5 mm,1,4,4,0,0,0
+feeds_N13_toggle_1_pin,Units/feeds.pdf,323,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
+feeds_N13_toggle_1_cam,Units/feeds.pdf,324,unit,"silver steel, turned",1,3,2,1,1,5
+feeds_N13_toggle_1_ram,Units/feeds.pdf,325,unit,"steel, bright 14x14",1,1,1,1,0,0
+feeds_N13_toggle_1_stop_pin,Units/feeds.pdf,326,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
+feeds_N15_feedsocket_face,Units/feeds.pdf,327,unit,"EN AW-6082, turned",1,5,2,0,0,8
+feeds_N15_returnsocket_face,Units/feeds.pdf,328,unit,"EN AW-6082, turned",1,5,2,0,0,8
+feeds_N16_wiper_bar,Units/feeds.pdf,329,unit,"EN AW-6082, flat bar 30x10",1,2,2,2,0,0
+feeds_N16_print_bar_bar,Units/feeds.pdf,330,unit,"EN AW-6082, bar",1,11,4,7,0,0
+feeds_N16_print_bar_blade,Units/feeds.pdf,331,unit,"spring steel strip 0.2 mm, 28x172",1,3,0,0,0,0
+feeds_N16_print_bar_clamp_strip,Units/feeds.pdf,332,unit,"steel, bright flat 15x3",1,4,0,0,0,0
+feeds_N16_print_bar_end_left,Units/feeds.pdf,333,unit,POM 3 mm,1,2,1,0,0,0
+feeds_N16_print_bar_end_right,Units/feeds.pdf,334,unit,POM 3 mm,1,2,1,0,0,0
+feeds_N16_projector_housing,Units/feeds.pdf,335,unit,"PETG, printed black",1,7,7,0,0,0
+feeds_N16_projector_film_frame,Units/feeds.pdf,336,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N16_projector_lid,Units/feeds.pdf,337,unit,"EN AW-6082, plate 4 mm",1,8,8,0,0,0
+feeds_N17_outer_guide_0_channel,Units/feeds.pdf,338,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_outer_guide_1_channel,Units/feeds.pdf,339,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_inner_guide_0_channel,Units/feeds.pdf,340,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_inner_guide_1_channel,Units/feeds.pdf,341,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_leaf_leaf,Units/feeds.pdf,342,unit,"EN AW-6082, sheet 1 mm, folded",10,0,0,0,0,0
+feeds_N17_cup_pad,Units/feeds.pdf,343,unit,"closed-cell sponge rubber EPDM, 10 mm",4,2,1,0,0,0
+feeds_E-Drive_spring_array_block,Units/feeds.pdf,344,unit,glass-epoxy G10,1,12,12,0,0,0
+feeds_E-Harness_test_block_block,Units/feeds.pdf,345,unit,POM,1,6,6,0,0,0
+feeds_N01_stub_shaft_stub_shaft,Units/feeds.pdf,346,unit,"steel C45, turned, 20h6",1,6,3,1,2,5
+feeds_N01_stub_shaft_distance_ring,Units/feeds.pdf,347,unit,"steel, turned",1,2,1,0,0,5
+feeds_N01_stub_shaft_bearing_plate,Units/feeds.pdf,348,unit,"EN AW-6082, plate 16 mm",1,11,10,0,0,0
+feeds_A-Lead_finger_finger,Units/feeds.pdf,349,unit,"steel 2 mm, hardened",8,3,2,0,0,0
+feeds_belt_clamp_toothed_plate,Units/feeds.pdf,350,unit,EN AW-6082,14,2,2,0,0,0
+feeds_belt_clamp_flat_plate,Units/feeds.pdf,351,unit,steel 4 mm,14,2,2,2,0,0
+feeds_reducing_bush_bush,Units/feeds.pdf,352,unit,steel tube 5x0.5,2,2,1,0,0,1
 A-Datum-press_X1_Linear_servo-1_housing,Slides/drawings.pdf,1,unit,"EN AW-6060, sawn block",1,10,10,6,0,0
 A-Datum-press_X1_Linear_servo-1_keeper_left_1,Slides/drawings.pdf,2,unit,steel 3 mm,1,6,4,0,0,0
 A-Datum-press_X1_Linear_servo-1_keeper_left_2,Slides/drawings.pdf,3,unit,steel 3 mm,1,6,4,0,0,0

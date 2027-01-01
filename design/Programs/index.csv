@@ -15,7 +15,6 @@ A-Datum-press/011_zp.nc,A-Datum-press,011,Sled,z+,100x120x16,4,3.1,1 of 1,17x17,
 A-Datum-press/013_zn.nc,A-Datum-press,013,Jaw carriage-1,z-,40x24x24,2,2.0,1 of 1,26x14,24,stepped block: outline first
 A-Datum-press/015_zn.nc,A-Datum-press,015,Jaw carriage1,z-,40x24x24,2,2.0,1 of 1,26x14,24,stepped block: outline first
 A-Datum-press/016_zp.nc,A-Datum-press,016,Socket,z+,30x30x12,4,2.1,1 of 1,17x17,12,
-A-Datum-press/018_zn.nc,A-Datum-press,018,Exchange nose,z-,14x14x16,1,1.3,1 of 1,0x0,16,
 ,A-Datum-press,018,Exchange nose,z+,14x14x16,0,0.0,1 of 1,0x0,16,stud dia 5 by hand or on the lathe
 A-Datum-press/021_yp.nc,A-Datum-press,021,Driven slide,y+,36x36x30,6,6.4,1 of 1,21x19,36,
 A-Datum-press/021_zp.nc,A-Datum-press,021,Driven slide,z+,36x36x30,4,3.2,1 of 1,21x21,30,
@@ -651,8 +650,8 @@ H-Mill-drill/031_yn.nc,H-Mill-drill,031,Ram,y-,72x152x101,4,2.0,1 of 1,37x46,152
 H-Mill-drill/031_yp.nc,H-Mill-drill,031,Ram,y+,72x152x101,3,2.3,1 of 1,34x29,152,stepped block: outline first
 H-Mill-drill/032_zn.nc,H-Mill-drill,032,Drill spindle housing,z-,40x40x33,6,4.9,1 of 1,30x30,33,
 H-Mill-drill/032_zp.nc,H-Mill-drill,032,Drill spindle housing,z+,40x40x33,2,2.4,1 of 1,0x0,33,
-H-Polymer/001_zn.nc,H-Polymer,001,"frame, after welding",z-,610x580x398,16,8.3,1 of 2,598x265,398,drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension
-H-Polymer/001_zn_2.nc,H-Polymer,001,"frame, after welding",z-,610x580x398,22,10.8,2 of 2,598x302,398,"drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension; zero in a hole of an earlier set-up, part turned by 180 degrees"
+H-Polymer/001_zn.nc,H-Polymer,001,"frame, after welding",z-,610x580x398,14,7.5,1 of 2,598x265,398,drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension
+H-Polymer/001_zn_2.nc,H-Polymer,001,"frame, after welding",z-,610x580x398,18,9.1,2 of 2,598x302,398,"drill after welding; no spot drill beside the tall block: start with three short pecks; slim chuck extension; zero in a hole of an earlier set-up, part turned by 180 degrees"
 ,H-Polymer,001,"frame, after welding by hand",,610x580x398,10,40.0,,,,"angle drill, the fitted part is the jig: a seam or an upright is in the way of the spindle"
 H-Polymer/002_zn.nc,H-Polymer,002,scale pedestal,z-,85x85x90,6,5.9,1 of 1,75x75,90,
 H-Polymer/004_zn.nc,H-Polymer,004,heated chuck,z-,214x160x18,2,1.8,1 of 1,75x75,18,
@@ -661,15 +660,15 @@ H-Polymer/007_zp.nc,H-Polymer,007,flux clamp1,z+,12x72x1.6,2,1.3,1 of 1,50x0,2,
 H-Polymer/008_yp.nc,H-Polymer,008,shutter,y+,342x4x130,2,1.3,1 of 1,35x0,4,
 H-Polymer/010_zp.nc,H-Polymer,010,stem-1,z+,10x60x55,2,1.9,1 of 1,50x0,55,
 H-Polymer/011_zp.nc,H-Polymer,011,stem1,z+,10x60x55,2,1.9,1 of 1,50x0,55,
-,H-Polymer,012,nozzle,z+,5x5x9.6,0,0.0,1 of 1,0x0,10,stud dia 2.5 by hand or on the lathe
-H-Polymer/019_xp.nc,H-Polymer,019,sliding barrel,x+,18x18x120,2,2.0,1 of 1,10x3,18,
-H-Polymer/019_yn.nc,H-Polymer,019,sliding barrel,y-,18x18x120,2,2.0,1 of 1,8x7,18,
-H-Polymer/019_zp.nc,H-Polymer,019,sliding barrel,z+,18x18x120,1,1.6,1 of 1,0x0,120,
+H-Polymer/019_xn.nc,H-Polymer,019,sliding barrel,x-,18x18x123.6,2,1.6,1 of 1,16x11,18,
+H-Polymer/019_xp.nc,H-Polymer,019,sliding barrel,x+,18x18x123.6,4,2.4,1 of 1,102x13,18,
+H-Polymer/019_zn.nc,H-Polymer,019,sliding barrel,z-,18x18x123.6,2,2.4,1 of 1,0x0,124,hole drilled from both ends
+H-Polymer/019_zp.nc,H-Polymer,019,sliding barrel,z+,18x18x123.6,2,2.3,1 of 1,0x0,124,hole drilled from both ends
 H-Polymer/025_yn.nc,H-Polymer,025,back,y-,354x6x390,4,1.6,1 of 1,0x292,6,
 H-Polymer/026_yp.nc,H-Polymer,026,header,y+,342x4x130,4,1.6,1 of 1,279x0,4,
-H-Polymer/027_zn.nc,H-Polymer,027,lid,z-,360x580x6,12,2.7,1 of 1,519x334,6,
-H-Polymer/028_zn.nc,H-Polymer,028,Sole plate,z-,622x592x10,9,3.0,1 of 2,598x111,10,"one hole of 5 mm more than on the drawing, for the pin"
-H-Polymer/028_zn_2.nc,H-Polymer,028,Sole plate,z-,622x592x10,8,2.7,2 of 2,598x457,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
+H-Polymer/027_zn.nc,H-Polymer,027,Sole plate,z-,622x592x10,9,3.0,1 of 2,598x111,10,"one hole of 5 mm more than on the drawing, for the pin"
+H-Polymer/027_zn_2.nc,H-Polymer,027,Sole plate,z-,622x592x10,8,2.7,2 of 2,598x457,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
+H-Polymer/028_zn.nc,H-Polymer,028,lid body 1,z-,360x580x6,16,4.2,1 of 1,519x334,6,stepped block: outline first
 H-Polymer/030_yp.nc,H-Polymer,030,Shutter tape clamp,y+,40x2x15,2,1.9,1 of 1,35x0,2,
 H-Polymer/031_yn.nc,H-Polymer,031,Corner block back frame 1,y-,40x20x20,2,1.6,1 of 1,30x0,20,
 H-Polymer/031_zn.nc,H-Polymer,031,Corner block back frame 1,z-,40x20x20,2,1.8,1 of 1,15x0,20,

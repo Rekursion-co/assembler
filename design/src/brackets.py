@@ -128,6 +128,15 @@ def place(q, a, b, n, taken):
     return max(best, key=lambda x: (x[0], x[1])) if best else None
 
 
+def part(q, name):
+    """A part by its name. One with a recess has bodies, then the whole of them with its old number: amend.py finds the body that a block lies on."""
+    L = [p for p in q['parts'] if p['name'] == name] or [p for p in q['parts'] if p['name'].startswith(name + ' body ')]
+    if L[0]['name'] == name:
+        return L[0]
+    lo, hi = [min(box(p)[0][i] for p in L) for i in range(3)], [max(box(p)[1][i] for p in L) for i in range(3)]
+    return dict(L[0], id=L[0]['id'][:-1], name=name, size=[h - l for l, h in zip(lo, hi)], centre=[(l + h) / 2 for l, h in zip(lo, hi)])  # fmt: skip
+
+
 def main():
     subprocess.run([sys.executable, '-B', str(H / 'src/amend.py'), '--bare'], check=True, stdout=subprocess.DEVNULL)
     src = json.loads((H / 'data/source.json').read_text())
@@ -136,7 +145,7 @@ def main():
     taken = {}
     for m, na, nb, n, why in WANT:
         q = src[m]
-        a, b = (next(p for p in q['parts'] if p['name'] == x) for x in (na, nb))
+        a, b = part(q, na), part(q, nb)
         r = place(q, a, b, n, taken.setdefault(m, []))
         x = out.setdefault(m, dict(parts=[], links=[], why=[]))
         if not r:

@@ -119,6 +119,12 @@ def part(m, name, ax, more=()):
             fit='30 mm deep, bars along the long side of the room',
             note='Cut ends banded. 1,194 mm clear span at most; the table of the maker allows 1,575 mm at 5 kN/m2.',
         )
+    if not x and name in slidein.bought(m):
+        return dict(
+            vendor_part=WORD['stage'],
+            fit='stands in a unit of our own',
+            note='Ordered with that unit: Units/feeds_small.csv',
+        )
     if not x and name in slidein.replaced(m):  # a mechanism of our own stands there
         return dict(
             vendor_part='MADE HERE', maker='made here', also='drawings and parts: Units/units.pdf, Units/feeds.csv'

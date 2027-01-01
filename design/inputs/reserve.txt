@@ -11,6 +11,8 @@ E-Rotary | head | 1052.7 2069.7 705.0 | 63 181 40 | motor that turns the frictio
 N20 | fixed | 1315 2135.5 511 | 66 771 50 | belt unit of the neighbour N06
 A-Regrip-cradle | slide | 1020 2267 672 | 26 28 34 | keeps the lift screw in reach of the boom, where its bracket is short
 H-Polymer | head | 1025 2240 670.5 | 24 24 19 | mirror image of the temperature sensor: the left transfer drive copies the right one, so the right one keeps clear of it as well
+H-Polymer | x | 1000.75 2239 840.5 | 5.5 6 13 | tube of the filament above the barrel (filamentway.py)
+H-Polymer | x | 1002.25 2236 852.5 | 7.5 7.2 11 | the same tube higher up, where it leans up to 6 mm towards the shelf
 N20 | fixed | 1290 2240 565 | 33 780 230 | drive of the neighbour N06 passes here
 N19 | down | 1214.75 2194.5 782 | 140.5 42.4 42.2 | motor that turns the outer key, with its shaft
 N19 | down | 1214.75 2386.5 782 | 140.5 42.4 42.2 | motor that turns the inner key, with its shaft

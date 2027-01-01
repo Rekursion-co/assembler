@@ -88,6 +88,7 @@ AFTER = {
         'Allergy against rosin and resin is possible below the limit too',
         'Papers/Fumes.md Papers/fumes.csv inputs/fumes.csv',
     ),
+    'Changing the filament': ('low', 'Nobody has tried it yet, trial P36 comes first', 'Control/START.md'),
     'Static charge': (
         'low',
         'A board is damaged, not a person. The strap has 1 Mohm in its cord',
@@ -393,6 +394,17 @@ def risks():
             'The program cannot close the contactors: only the safety controller can. Bus watchdog stops every drive in 0.1 s',
             '',
             'V1 V3',
+        ),
+        (
+            'H-Polymer, shelf',
+            'Changing the filament',
+            'Fingers in the gears of the extruder, hot nozzle behind the panel, 2 kg taken out at knee height with 45 cm of room',
+            1,
+            1,
+            1,
+            'Own padlock in the door switch before anybody goes in. Nozzle below 170 °C first. Both hands on the cartridge, the lid of the extruder stays on',
+            '',
+            'V8',
         ),
     ]
     for g in G:

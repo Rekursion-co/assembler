@@ -7,7 +7,7 @@ M2.5x8,4
 M2x5 countersunk,10
 M3x10,373
 M3x10 ,4
-M3x10 countersunk,33
+M3x10 countersunk,35
 M3x12,97
 M3x12 countersunk,12
 M3x12 with nut,2
@@ -19,20 +19,21 @@ M3x20 with nut,2
 M3x25 countersunk,8
 M3x30,2
 M3x35,3
-M3x6,35
+M3x6,39
 M3x6 countersunk,24
 M3x6 low head,6
 M3x8,119
-M3x8 countersunk,16
+M3x8 countersunk,18
 M3x8 low head,4
-M4x10,126
+"M4 rivet nut, steel",2
+M4x10,122
 M4x10 countersunk,22
 M4x10 low head,4
 M4x100 countersunk,4
 M4x12,86
 M4x12 countersunk,8
 M4x14 countersunk,32
-M4x16,106
+M4x16,108
 M4x16 countersunk,6
 "M4x16 countersunk, cut to 15",2
 M4x20,16
@@ -41,10 +42,12 @@ M4x30,10
 M4x35,8
 "M4x35 with nut, stainless",4
 M4x40,4
-M4x8,9
+M4x6,3
+M4x8,11
 M4x8 countersunk,6
 "M4x8, stainless",2
-M5x12,92
+"M5 rivet nut, steel",2
+M5x12,96
 M5x12 countersunk,12
 M5x16,28
 M5x16 countersunk,45
@@ -65,7 +68,7 @@ O-ring 10x2,1
 O-ring 14x1.5,2
 O-ring 14x2,1
 O-ring 6x2,8
-"PTFE tape 10 mm, 5 m",1
+"PTFE tape 10 mm, 5 m",2
 "PTFE tube 2x4 mm, 1 m, with two push fittings",1
 "UHMW-PE tape 0.8 x 24 mm, self-adhesive, 1 m",2
 ball nut SFU1605,2
@@ -124,14 +127,17 @@ drying agent bag 50 g,1
 "foam seal 1x6 mm, self-adhesive, 1 m",1
 "foam strip 3x26 mm, self-adhesive, 0.2 m",1
 "geared motor N20, 100:1, 12 V",1
-grub screw M3x4,4
+grub screw M3x4,5
+"heat break M7/M6 for filament of 1.75 mm, titanium",1
+"heater cartridge 24 V 50 W, 6 mm",1
 hose fitting M12x1 for 6 mm hose,1
 hose fitting M12x1 for 9 mm hose,1
-insert M3x5.7 for heat,4
+insert M3x5.7 for heat,8
 key 6x6x18,1
 lens M12 16 mm,1
 lever M5x45 with ball,2
 lock nut M12x1,2
+"long nozzle 0.4 mm, M6 x 21 mm, hardened steel, for filament of 1.75 mm",1
 "microfibre fleece 26x200 mm, self-adhesive",20
 nut M12x1,2
 nut M4,12
@@ -142,6 +148,7 @@ nut M5,5
 "pulley S3M 20T, belt 10 mm, bore 8",2
 "pulley T5 10T, belt 16 mm, bore 5",2
 "pulley T5 12T, belt 25 mm, bore 5",14
+"push-in coupling to press into 8 mm bore, for tube of 4 mm",1
 "push-in fitting G1/8 female, 6 mm hose",18
 "rail MGN12, 1500 mm",2
 "rail MGN12, 300 mm",2
@@ -157,7 +164,6 @@ roller table VRU2080,1
 roller table VRU2110,2
 "screw jack LMK2.5, turning screw Tr14x4 x 110 mm, flange nut",2
 sealing washer G1/8,18
-sealing washer M4,4
 set screw M3x3,2
 set screw M3x6,1
 set screw M4x5,1
@@ -172,6 +178,7 @@ shoulder screw 6x8 M5,1
 "spacer M4 x 87, 10 mm",4
 "spacer M6 x 48, 12 mm",8
 spring 0.4x4.6x25,2
+spring plunger M6,1
 "stainless foil 0.1 mm, self-adhesive, 0.5 m",1
 "stripe film 20 lines per mm, on order",1
 "threaded rod M8, 8.8, 339 mm",8

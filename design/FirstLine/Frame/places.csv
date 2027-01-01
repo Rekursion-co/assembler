@@ -49,7 +49,7 @@ N14,Panel handler,in place,works,back,4190,2130,2322,5078,2960,2746,1,guard pane
 N15,Coolant station,empty,waits,back,3034,1884,915,3446,2749,1318,1,guard panel back 4,nothing towards the hall
 N16,Paste printer,in place,works,front,50,36,1384,902,860,1794,1,guard panel front 1,
 N17,Tray port,in place,works,back,3798,2140,915,5819,2402,1305,1,guard panel back 4-6,
-N18,Board loader,in place,works,front,60,48,1970,2207,1649,2598,1,guard panel front 1-3,
+N18,Board loader,empty,waits,front,60,48,1970,2207,1649,2598,1,guard panel front 1-3,"cap the hose end of its duct, nothing towards the hall"
 N19,Tray sealer,in place,works,front,952,138,915,1561,860,1333,1,guard panel front 1-2,
 N20,Chip collector,empty,waits,front,1534,242,1384,2070,860,1672,1,guard panel front 2-3,"cap the hose end of its duct, nothing towards the hall"
 S-Dry-exchange,Dry air cassette,empty,waits,front,2572,268,1384,3024,860,1649,1,guard panel front 3-4,nothing towards the hall

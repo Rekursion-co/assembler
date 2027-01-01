@@ -123,6 +123,6 @@ Cable tray 100 mm,12,any,cable tray 100 mm,metres,over the line
 Cable gland M20 with nut,40,any,cable gland M20,mains and heater cables,cabinets
 Cable entry with brush and clamping comb,6,any,brush entry with comb,two in each cabinet for the motor and 24 V cables,cabinets
 Spiral wrap 12 mm,38,any,spiral wrap 12 mm,"metres, one bundle for each moving group, lengths in data/cable_loops.csv",moving groups
-Flat cable 10 cores,8,any,"flat cable FFC 10 x 1 mm, 254 mm","one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv",moving groups
-Adapter from flat cable to terminals,16,any,adapter FFC 1 mm to pins,"one at each end of a flat cable, on the clamp block",moving groups
-"Cable clamp with rubber, M4",232,any,P-clip 12 mm,"one before and one behind each loop, sized to the bundle (8 to 20 mm), places in data/cable_loops.csv",moving groups
+Flat cable 10 cores,10,any,"flat cable FFC 10 x 1 mm, 254 mm","one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv",moving groups
+Adapter from flat cable to terminals,20,any,adapter FFC 1 mm to pins,"one at each end of a flat cable, on the clamp block",moving groups
+"Cable clamp with rubber, M4",230,any,P-clip 12 mm,"one before and one behind each loop, sized to the bundle (8 to 20 mm), places in data/cable_loops.csv",moving groups

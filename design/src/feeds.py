@@ -988,89 +988,274 @@ def strap():
 
 
 def filament():
-    """H-Polymer: dry box for one spool, and a geared extruder behind it that pushes the filament through a PTFE tube to the head."""
+    """H-Polymer: a cartridge with one spool, changed from the aisle, a geared extruder behind it on the shelf, and the tube to the head. The numbers of the tube are in filamentway.py, which checks them."""
+    import filamentway as W
+
     m = unit(
         'H-Polymer_F7',
         'H-Polymer',
         'H-Polymer/F7',
         'dry feed encoder',
         'fixed',
-        'Common geared extruder, 3 to 1, on a step motor. The dry box holds one spool of 1 kg and a bag of drying agent.',
+        'Common geared extruder, 3 to 1, on a step motor. The cartridge holds one spool of 1 kg and a bag of drying agent. It stands on the shelf behind the aisle, where a person takes it by the handle.',
         ['sealed PLA cartridge'],
         ['spool'],
     )
-    f = F(0, 2240.0, 582.0)
-    t = 4.0
-    b = cut(
-        box(1197, 1291, 2130, 2350, 468, 688),
-        box(1201, 1295, 2134, 2346, 472, 684),
-        hy(10, 1246, 505, 2340, 2360),
-        *(hz(4.5, x, y, 460, 480) for x in (1209, 1283) for y in (2142, 2338)),
-        *(f.cy(8.2, a * 71.5, -85, 1196, 1201.5) for a in (-1, 1)),
-    )
+    y0, zf = W.AXIS
+    (xa, ya, za), (xb, yb, zb) = W.CARTRIDGE
+    f = F(1, (xa + xb) / 2, za + 114.0)
+    lid = yb - 3.9
+    ax = [(a * 71.5, -85) for a in (-1, 1)]
+    corner = [
+        (a, x, b, z) for a, x in ((-1, xa + 7), (1, xb - 7)) for b, z in ((-1, za + 7), (1, zb - 7))
+    ]  # the screws of the lid need something behind the wall of 4 mm
+    # box, lid and hood are printed: nobody of us cuts and glues acrylic, and no list had bought any
     m.add(
-        'dry_box',
-        b,
-        'acrylic 4 mm, laser cut and glued',
-        'Five panels. Rough the edges, glue with acrylic cement. The spool stands on two rollers.',
+        'cartridge',
+        cut(
+            fuse(
+                cut(box(xa, xb, ya, lid - 0.1, za, zb), box(xa + 4, xb - 4, ya + 4, yb, za + 4, zb - 4)),
+                *(
+                    box(*sorted((x + 5 * a, x - 5 * a)), ya + 2, lid - 0.1, *sorted((z + 5 * b, z - 5 * b)))
+                    for a, x, b, z in corner
+                ),
+                *(f.cy(16, *u, ya + 3, ya + 14) for u in ax),
+            ),
+            hx(10, y0, zf, xb - 5, xb + 1),
+            *(hx(4.5, y0, z, xa - 1, xa + 5) for z in (985.0, 1081.0)),
+            *(hy(4.0, x, z, lid - 7.5, lid + 1) for _, x, _, z in corner),
+            *(f.cy(8.1, *u, ya + 4, ya + 15) for u in ax),
+        ),
+        'PETG, printed',
+        'One piece, printed with its opening up and with four lines of wall, so that no damp air comes through. Press the four inserts into the corner posts with a soldering iron. The spool stands on two rollers.',
     )
     m.add(
         'lid',
         cut(
-            box(1291.1, 1295, 2130, 2350, 468, 688),
-            *(hx(3.4, y, z, 1290, 1296) for y in (2137, 2343) for z in (475, 681)),
-            *(f.cy(8.2, a * 71.5, -85, 1290, 1296) for a in (-1, 1)),
+            box(xa, xb, lid, yb, za, zb),
+            *(hy(3.4, x, z, lid - 1, yb + 1) for x in (xa + 7, xb - 7) for z in (za + 7, zb - 7)),
+            *(f.cy(8.2, *u, lid - 1, yb + 1) for u in ax),
+            Part.makeSphere(2.6, V(760, yb + 1.0, 935)),
         ),
-        'acrylic 4 mm, laser cut',
-        'Foam seal 1 mm all round. Four thumb screws.',
+        'PETG, printed',
+        'Print it flat. Foam seal 1 mm all round. Four thumb screws. A small dimple for the ball that holds the cartridge in its place.',
     )
     m.screws['thumb screw M3x8'] += 4
+    m.screws['insert M3x5.7 for heat'] += 4
     m.screws['foam seal 1x6 mm, self-adhesive, 1 m'] += 1
     m.screws['drying agent bag 50 g'] += 1
-    m.screws['M4x10'] += 4
-    m.screws['sealing washer M4'] += 4
-    for a in (-1, 1):
-        m.add(f'axle_{a}', f.cy(8, a * 71.5, -85, 1197, 1295), 'steel, 8 mm rod', 'Glued into the inner panel.')
+    for a, u in zip((-1, 1), ax):
+        m.add(f'axle_{a}', f.cy(8, *u, ya + 4, yb), 'steel, 8 mm rod', 'Glued into its ring in the cartridge.')
         [
-            m.add(
-                f'roller_{a}_{j}',
-                cut(f.cy(22, a * 71.5, -85, w, w + 7), f.cy(8, a * 71.5, -85, w - 1, w + 8)),
-                BU,
-                '608',
-                buy=True,
-                group='spool',
-            )
-            for j, w in enumerate((1216, 1270))
+            m.add(f'roller_{a}_{j}', cut(f.cy(22, *u, w, w + 7), f.cy(8, *u, w - 1, w + 8)), BU, '608', buy=True, group='spool')  # fmt: skip
+            for j, w in enumerate((ya + 19, ya + 73))
         ]
         m.screws['bearing 608'] += 2
-    m.add('spool', cut(f.cy(200, 0, 0, 1212, 1281), f.cy(55, 0, 0, 1200, 1290)), BU, '', buy=True, group='spool')
-    [
-        m.hole('frame', 'z', (x, y, 468.0), 3.3, 8, 'M4 thread, 7 deep, dry box')
-        for x in (1209, 1283)
-        for y in (2142, 2338)
-    ]
-    g = F(1, 1246.0, 520.0)
+    m.add('spool', cut(f.cy(200, 0, 0, ya + 15, ya + 84), f.cy(55, 0, 0, ya + 3, ya + 93)), BU, '', buy=True, group='spool')  # fmt: skip
+    m.add(
+        'nipple',
+        cut(fuse(hx(16, y0, zf, xb - 6.4, xb - 4.1), hx(9.8, y0, zf, xb - 5, xb + 7)), hx(2.4, y0, zf, xb - 9, xb + 9)),
+        'POM, turned',
+        'Way out of the filament, glued into the cartridge. Break both edges of the bore. Before the cartridge goes in, 50 mm of filament stand out here, cut at a slant.',
+    )
+    m.add(
+        'handle',
+        fuse(
+            box(xa - 28, xa - 20, y0 - 8, y0 + 8, 975, 1091),
+            *(box(xa - 21, xa - 0.1, y0 - 8, y0 + 8, z - 6, z + 6) for z in (985.0, 1081.0)),
+        ).cut(fuse(*(hx(3.3, y0, z, xa - 13, xa) for z in (985.0, 1081.0)))),
+        'PETG, printed',
+        'Bow handle. Two M4 screws from inside the cartridge cut their threads into it.',
+    )
+    m.screws['M4x16'] += 2
+    # the dock: one block of aluminium. Of steel sheet it would be bent, but the mills cut every such part from a block, and in steel that took 40 hours
+    s0, z1 = W.SHELF, W.SHELF + 4
+    m.add(
+        'dock',
+        cut(
+            fuse(
+                box(687, 1029, ya - 1.5, yb + 1.5, s0, z1),
+                box(687, 724, 1754, 1889, s0, z1),
+                box(936, 1029, 1754, 1889, s0, z1),
+                box(728, 930, ya - 5.5, ya - 1.5, s0, 942),
+                box(728, 930, yb + 1.5, yb + 5.5, s0, 942),
+                box(936, 940, y0 - 30, y0 + 30, s0, 984),
+            ),
+            box(940, 1000, y0 - 31, y0 + 22, s0 - 1, z1 + 1),
+            hx(14, y0, zf, 930, 945),
+            *(hx(3.4, y0 + a, zf, 930, 945) for a in (-11.5, 11.5)),
+            hy(5.0, 760, 935, yb, yb + 7),
+            *(hz(5.5, x, y, s0 - 1, z1 + 1) for x, y in ((705, 1760), (705, 1883), (950, 1767), (950, 1875))),
+            *(hz(3.3, x, 1880, s0 - 1, z1 + 1) for x in (970, 1022)),
+        ),
+        'EN AW-6082',
+        'Mill it from one block, the two guides and the stop stay standing on a floor of 4 mm. Two M4 threads for the bracket of the extruder, one M6 thread in the guide for the spring plunger. Two strips of PTFE tape on the floor let the cartridge slide.',
+    )
+    m.screws['M5x12'] += 4
+    m.screws['M5 rivet nut, steel'] += 2
+    m.screws['spring plunger M6'] += 1
+    m.screws['PTFE tape 10 mm, 5 m'] += 1
+    m.add('plunger', hy(6, 760, 935, yb + 0.2, yb + 14), BU, 'spring plunger M6', buy=True)
+    m.add(
+        'funnel',
+        cut(
+            box(940.1, 963, y0 - 15, y0 + 15, zf - 12, zf + 12),
+            hx(14, y0, zf, 939, 943.5),
+            Part.makeCone(7, 1.25, 12, V(943.4, y0, zf), V(1, 0, 0)),
+            hx(2.5, y0, zf, 950, 970),
+            *(hx(2.5, y0 + a, zf, 939, 950) for a in (-11.5, 11.5)),
+        ),
+        'PETG, printed',
+        'Funnel. It leads the loose end of the filament into the extruder. Print it with the wide end down. The two screws cut their threads into it.',
+    )
+    m.screws['M3x10 countersunk'] += 2
+    # the motor is on the side of the guide, the filament passes 23 mm in front of its face and 4.25 mm above its shaft, as the maker of the extruder draws it
+    g, face = F(1, 999.0, zf - 4.25), y0 + 23.0
     m.add(
         'bracket',
         cut(
-            fuse(box(1221, 1271, 2400, 2404, 468, 543), box(1221, 1271, 2400, 2450, 468, 472)),
-            *seat(g, 'S', 0, 0, 2395, 2410, 0, 0),
-            *(hz(4.5, x, 2441, 460, 480) for x in (1229, 1263)),
+            fuse(box(966, 1027, face, face + 4, z1, 980), box(966, 1027, face, 1888, z1, z1 + 4)),
+            *seat(g, 'S', 0, 0, face - 5, face + 8, 0, 0),
+            *(hz(4.5, x, 1880, z1 - 1, z1 + 5) for x in (970, 1022)),
         ),
-        'steel 4 mm, bent',
-        'Motor and extruder clamp it between them.',
+        'steel sheet 4 mm, bent',
+        'Motor and extruder clamp it between them. It is screwed to the dock before the motor goes on.',
     )
-    m.screws['M4x10'] += 2
-    [
-        m.hole('frame', 'z', (x, 2441.0, 468.0), 3.3, 8, 'M4 thread, 7 deep, bracket of the extruder')
-        for x in (1229, 1263)
-    ]
-    motor(m, g, 'S', 0, 0, 2404, 1, 0, shaft=20)
-    m.add('extruder', cut(box(1220, 1268, 2372, 2399.9, 498, 552), g.cy(24, 0, 0, 2360, 2401)), BU, '', buy=True)
+    m.screws['M4x8'] += 2
+    motor(m, g, 'S', 0, 0, face + 4, 1, 0, shaft=20)
+    m.add('extruder', cut(box(966, 1029, face - 33, face - 0.1, zf - 25, zf + 17), g.cy(24, 0, 0, face - 40, face + 1), hx(4.1, y0, zf, 960, 1035)), BU, '', buy=True)  # fmt: skip
     m.screws['extruder BMG type, 1.75 mm, right hand'] += 1
     m.screws['M3x35'] += 3
+    # the tube: down through the shelf in a printed guide, under it and through the hood to the head
+    d = V(*W.down())
+    p = V(*W.HOLE, s0 - 1)
+    cyl = lambda dia, a, b: Part.makeCylinder(dia / 2, b - a, p + d * a, d)
+    ears = [(1125.0, 2007.0), (1153.0, 1969.0)]
+    m.add(
+        'tube_guide',
+        cut(
+            fuse(
+                box(1113, 1165, 1957, 2019, s0, s0 + 4),
+                cyl(16, -36, 0).common(box(1100, 1180, 1930, 2030, s0 + 0.5, 960)),
+                cyl(W.GUIDE, -10, 42),
+            ),
+            cyl(4.6, -60, 60),
+            *(hz(4.5, *q, s0 - 1, s0 + 5) for q in ears),
+            *(hz(9, *q, s0 + 4, s0 + 40) for q in ears),
+        ),
+        'PETG, printed',
+        'Print it standing on its slanted end. The tube slides through it, so clear the bore with a 4.6 mm drill and round both ends.',
+    )
+    m.screws['M4x10'] += 2
+    m.screws['M4 rivet nut, steel'] += 2
     m.screws['PTFE tube 2x4 mm, 1 m, with two push fittings'] += 1
-    m.may |= {('bracket', 'motor_pilot'), ('extruder', 'motor_shaft')}
+    (hx0, hy0, hz0), (hx1, hy1, hz1) = W.HOOD
+    rim = [(x, y) for x in (hx0 - 6, hx1 + 6) for y in (hy0 + 30, hy1 - 30)]
+    m.add(
+        'hood',
+        cut(
+            fuse(
+                cut(
+                    box(hx0, hx1, hy0, hy1, hz0, hz1), box(hx0 + 1.6, hx1 - 1.6, hy0 + 1.6, hy1 - 1.6, hz0 - 1, hz1 - 1)
+                ),
+                *(box(*sorted((x, x + a * 12)), hy0, hy1, hz0, hz0 + 1.6) for x, a in ((hx0, -1), (hx1, 1))),
+            ),
+            box(*W.SLIT, hy0 - 1, hy0 + 2, hz1 - 17, hz1 - 1),
+            *(hz(3.4, *q, hz0 - 1, hz0 + 2) for q in rim),
+        ),
+        'PETG, printed',
+        'Closes the window in the lid. Print it with its roof down, with support under the two rims. The tube comes in through the slit, and the extractor draws a little air in there. Round the edges of the slit with a file, so that they do not cut the tube.',
+    )
+    m.screws['M3x6'] += 4
+    [m.hole(f'lid body {1 if q[0] < W.WINDOW[0][0] else 2}', 'z', (*q, hz0), 2.5, 6, 'M3 thread, through, hood over the window') for q in rim]  # fmt: skip
+    m.add('tube_above_the_head', hz(4, *W.HEAD, W.TOP - 32.5, W.TOP + 40), BU, '', buy=True, group='x')
+    m.may |= {
+        ('bracket', 'motor_pilot'),
+        ('extruder', 'motor_shaft'),
+        ('plunger', 'dock'),
+        ('plunger', 'lid'),
+        ('tube_above_the_head', '# sliding barrel'),
+        *(
+            ('tube_above_the_head', f'# {no} {item} {role}') for no, item, role, q in W.guides() if any(map(W.good, q))
+        ),  # through a hole of its own: FIXED in extend.py
+        (
+            'tube_guide',
+            '# neighbour',
+        ),  # through the shelf: inputs/shelf_holes.csv, filamentway.py looks at the hole and the ribs
+    }
+    return [m]
+
+
+def print_head():
+    """H-Polymer: what stands between the barrel and the bed. A bought heat break and a bought long nozzle meet in a block of our own."""
+    import filamentway as W
+
+    m = one(
+        'H-Polymer_head',
+        'H-Polymer',
+        'heater',
+        'head',
+        'The drawn head had a solid barrel with a screw on its axis, so no plastic could reach the nozzle, and its heater sat in nylon (F242).',
+        ['nozzle'],
+    )
+    x, y = W.HEAD
+    z0, z1, low = 654.9, 674.4, 648.4
+    m.add(
+        'block',
+        cut(
+            box(x - 13, x + 13, y - 12, y + 12, z0, z1),
+            hz(5.0, x, y, z0 - 1, z1 + 1),
+            hy(6.05, x - 8.5, 664.6, y - 13, y + 9),
+            hz(2.5, x - 8.5, y - 6, 664.6, z1 + 1),
+            *(hy(3.3, x + a, z, y - 13, y - 5) for a, z in ((0.5, 659.9), (8.7, 664.7), (0.5, 669.5))),
+        ),
+        AL,
+        'M6 thread right through for nozzle and heat break. Bore 6.05 for the heater cartridge, held by a grub screw M3. Three M4 threads, 6 deep, for two thermocouples of the controller and the one of the limit relay (F30). Leave it bare.',
+    )
+    m.add('cartridge_heater', hy(6, x - 8.5, 664.6, y - 11.5, y + 8.5), BU, 'ACC02HTR41740', buy=True)
+    m.add(
+        'nozzle',
+        cut(fuse(hz(7, x, y, low + 2, z0 - 0.5), hz(2, x, y, low, low + 3), hz(5, x, y, low + 3, low + 21)), hz(0.4, x, y, low - 1, low + 22)),  # fmt: skip
+        BU,
+        'long nozzle 0.4 mm, M6, 21 mm',
+        buy=True,
+    )
+    t = low + 21  # nozzle and heat break meet here, inside the block
+    m.add(
+        'heat_break',
+        cut(fuse(hz(5, x, y, t, t + 5), hz(3, x, y, t + 4, t + 8), hz(6, x, y, t + 7, t + 17.7), hz(5, x, y, t + 17, t + 22.7)), hz(2, x, y, t - 1, t + 24)),  # fmt: skip
+        BU,
+        'titanium, M7 above, M6 below',
+        buy=True,
+    )
+    m.add(
+        'cooling_plate',
+        cut(
+            box(x + 9.1, x + 12.1, y - 79, y + 39, 684, 753),
+            *(Part.makeCone(1.7, 3.2, 1.7, V(x + 10.4, y + a, z), V(1, 0, 0)) for a, z in ((-5.5, 700), (5.5, 716))),
+            *(hx(3.4, y + a, z, x + 9, x + 13) for a, z in ((-5.5, 700), (5.5, 716))),
+        ),
+        AL + ', plate 3 mm',
+        'Gives the heat of the barrel to the air. Clear anodised, because that radiates better. A little heat sink paste under it.',
+    )
+    m.screws['M3x8 countersunk'] += 2
+    m.screws['grub screw M3x4'] += 1
+    m.screws['M4x6'] += 3
+    m.screws['long nozzle 0.4 mm, M6 x 21 mm, hardened steel, for filament of 1.75 mm'] += 1
+    m.screws[
+        'heater cartridge 24 V 50 W, 6 mm'
+    ] += 1  # its three thermocouples are in supply.py, like those of every heater
+    m.screws['heat break M7/M6 for filament of 1.75 mm, titanium'] += 1
+    m.screws['push-in coupling to press into 8 mm bore, for tube of 4 mm'] += 1
+    b = 'sliding barrel'
+    m.hole(b, 'z', (x, y, 800.0), 4.2, 130, 'through, filament tube, ream it smooth')
+    m.hole(b, 'z', (x, y, 800.0), 8.0, 6, '8H7, push-in coupling pressed in')
+    [
+        m.hole(b, 'x', (x + 9, y + a, z), 2.5, 6, 'M3 thread, 5 deep, cooling plate')
+        for a, z in ((-5.5, 700), (5.5, 716))
+    ]
+    m.hole(b, 'z', (x, y, 676.4), 6.0, 19, 'M7 thread, 17 deep, heat break')
+    m.may |= {('nozzle', 'block'), ('heat_break', 'block'), ('cartridge_heater', 'block')}
     return [m]
 
 
@@ -3958,6 +4143,7 @@ FEEDS = [
     cups,
     strap,
     filament,
+    print_head,
     press,
     indexer,
     wire_drive,

@@ -24,7 +24,7 @@ DESIGN = MILL.parent
 HOME = DESIGN / ('LongMill' if 'LongMill' in sys.argv else 'Mill')
 NEAR = 0.03  # mm on the radius that the new program may take more
 LESS = 0.08  # mm on the radius that may stay: the next smaller drill is up to 0.15 mm thinner
-COARSE = {2: 0.4, 2.5: 0.45, 3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5}  # ISO 261
+COARSE = {2: 0.4, 2.5: 0.45, 3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 7: 1.0, 8: 1.25, 10: 1.5}  # ISO 261
 
 
 def rows(path):

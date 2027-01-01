@@ -1,6 +1,10 @@
 cabinet,device,kind,on,x,y,width,height,left_out
+D1,D1-18,CL57E-4A,plate,265,518.8,39,148,motors of N18
+D1,D1-19,CL57E-4A,plate,309,518.8,39,148,motors of N18
+D1,D1-20,CL57E-4A,plate,353,518.8,39,148,motors of N18
 D1,D1-24,CL57E-4A,plate,529,518.8,39,148,motors of N20
 D1,D1-25,A6-EC servo drive,plate,45,263.8,55,170,motors of H-Mill-drill
+D1,V:D1-F4,braking clamp,plate,225,298.8,60,100,nothing hangs on it yet
 D2,G:D2-F2,NDR-480,plate,135.5,984.8,85.5,125.2,D2-F1 feeds its drives
 D2,G:D2-F5,NDR-480,plate,407.0,984.8,85.5,125.2,D2-F4 feeds its drives
 D2,Q:D2-F2,DC breaker 16 A,plate,515.5,1004.9,18,85,D2-F1 feeds its drives
@@ -31,6 +35,7 @@ power,F3 way 2,blade fuse 1 A,in its block,,,,,"C-Receiver-adapter logic, rail C
 power,F3 way 3,blade fuse 1 A,in its block,,,,,"E-Metrology logic, rail E-Metrology"
 power,F3 way 7,blade fuse 1 A,in its block,,,,,"L-Recovery-bench logic, rail L-Recovery-bench"
 power,F3 way 11,blade fuse 1 A,in its block,,,,,"N06 logic, rail N06"
+power,F4 way 6,blade fuse 1 A,in its block,,,,,"N18 logic, rail N18"
 power,F4 way 7,blade fuse 1 A,in its block,,,,,"S-Dry-exchange logic, rail S-Dry-exchange"
 power,F5 way 2,blade fuse 1 A,in its block,,,,,"C-Dry-pattern-bench logic, rail C-Dry-pattern-bench"
 power,F5 way 3,blade fuse 2 A,in its block,,,,,"C-Forge-verification logic, rail C-Forge-verification"
@@ -57,6 +62,7 @@ power,F9 way 2,blade fuse 1 A,in its block,,,,,"H-Finishing switched, rail H-Fin
 power,F9 way 3,blade fuse 1 A,in its block,,,,,"H-Mill-drill switched, rail H-Mill-drill"
 power,F9 way 5,blade fuse 1 A,in its block,,,,,"H-Turning switched, rail H-Turning"
 power,F9 way 10,blade fuse 1 A,in its block,,,,,"N06 switched, rail N06"
+power,F10 way 2,blade fuse 1 A,in its block,,,,,"N18 switched, rail N18"
 power,F10 way 4,blade fuse 2 A,in its block,,,,,"N20 switched, rail N20"
 power,F10 way 5,blade fuse 1 A,in its block,,,,,"S-Dry-exchange switched, rail S-Dry-exchange"
 power,F10 way 7,blade fuse 1 A,in its block,,,,,"S-Service-cassette switched, rail S-Service-cassette"
@@ -78,6 +84,11 @@ D1,D1-09.4,output of a drive,on its drive,,,,,motor L-Recovery-bench/Y2 Y guided
 D1,D1-10.1,output of a drive,on its drive,,,,,motor L-Recovery-bench/Z3 Braked rack drive
 D1,D1-11.1,output of a drive,on its drive,,,,,motor N06/Y2a Y belt way-1
 D1,D1-11.2,output of a drive,on its drive,,,,,motor N06/Z3a Lift screw-1
+D1,D1-17.3,output of a drive,on its drive,,,,,motor N18/F63 Powered track1-1
+D1,D1-17.4,output of a drive,on its drive,,,,,motor N18/F64 Powered track11
+D1,D1-21.1,output of a drive,on its drive,,,,,motor N18/Z4b Cross wedge1
+D1,D1-21.2,output of a drive,on its drive,,,,,motor N18/Z5a Origin wedge-1
+D1,D1-21.3,output of a drive,on its drive,,,,,motor N18/Z5b Origin wedge1
 D1,D1-23.3,output of a drive,on its drive,,,,,motor N20/X1a Covered drag belt-1
 D1,D1-23.4,output of a drive,on its drive,,,,,motor N20/X1b Covered drag belt1
 D2,D2-02.2,output of a drive,on its drive,,,,,motor A-Regrip-cradle/R7 Quarter stop rotary drive

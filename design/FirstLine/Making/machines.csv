@@ -1,6 +1,6 @@
 place,what,count,drawings,light_parts,circuit,parts,screws,sequence,steps,assembly_h,pieces_made,programs
 frame,"frame, floor, crane and guard",1,Frame/drawings.pdf,Frame/light_drawings.pdf,,Frame/parts.csv,Frame/screws.csv,Frame/sequence.csv,859,,818,396
-A-Datum-press,Datum press,1,Machines/A-Datum-press/drawings.pdf,,Machines/A-Datum-press/schematic.pdf,Machines/A-Datum-press/parts.csv,Machines/A-Datum-press/screws.csv,Machines/A-Datum-press/sequence.csv,26,3.04,52,25
+A-Datum-press,Datum press,1,Machines/A-Datum-press/drawings.pdf,,Machines/A-Datum-press/schematic.pdf,Machines/A-Datum-press/parts.csv,Machines/A-Datum-press/screws.csv,Machines/A-Datum-press/sequence.csv,26,3.04,52,24
 A-Lead-comb,Lead comb,1,Machines/A-Lead-comb/drawings.pdf,,Machines/A-Lead-comb/schematic.pdf,Machines/A-Lead-comb/parts.csv,Machines/A-Lead-comb/screws.csv,Machines/A-Lead-comb/sequence.csv,39,3.71,67,26
 A-Service-holder,Service holder,1,Machines/A-Service-holder/drawings.pdf,,Machines/A-Service-holder/schematic.pdf,Machines/A-Service-holder/parts.csv,Machines/A-Service-holder/screws.csv,Machines/A-Service-holder/sequence.csv,42,3.98,55,22
 C-Board-production,Board carrier transfer,1,Machines/C-Board-production/drawings.pdf,,Machines/C-Board-production/schematic.pdf,Machines/C-Board-production/parts.csv,Machines/C-Board-production/screws.csv,Machines/C-Board-production/sequence.csv,29,3.36,52,33
@@ -10,7 +10,7 @@ E-Harness,Cable harness check,1,Machines/E-Harness/drawings.pdf,,Machines/E-Harn
 H-Assembly-jig,Frame splice jig,1,Machines/H-Assembly-jig/drawings.pdf,,Machines/H-Assembly-jig/schematic.pdf,Machines/H-Assembly-jig/parts.csv,Machines/H-Assembly-jig/screws.csv,Machines/H-Assembly-jig/sequence.csv,33,4.17,61,24
 H-Finger-jig,Gripper finger tester,1,Machines/H-Finger-jig/drawings.pdf,,Machines/H-Finger-jig/schematic.pdf,Machines/H-Finger-jig/parts.csv,Machines/H-Finger-jig/screws.csv,Machines/H-Finger-jig/sequence.csv,29,3.6,36,12
 H-Form-press,Sheet folding press,1,Machines/H-Form-press/drawings.pdf,,Machines/H-Form-press/schematic.pdf,Machines/H-Form-press/parts.csv,Machines/H-Form-press/screws.csv,Machines/H-Form-press/sequence.csv,49,5.1,46,31
-H-Polymer,3D printer,1,Machines/H-Polymer/drawings.pdf,,Machines/H-Polymer/schematic.pdf,Machines/H-Polymer/parts.csv,Machines/H-Polymer/screws.csv,Machines/H-Polymer/sequence.csv,42,4.44,103,44
+H-Polymer,3D printer,1,Machines/H-Polymer/drawings.pdf,,Machines/H-Polymer/schematic.pdf,Machines/H-Polymer/parts.csv,Machines/H-Polymer/screws.csv,Machines/H-Polymer/sequence.csv,42,4.44,111,45
 H-Stock-saw,Stock saw,1,Machines/H-Stock-saw/drawings.pdf,,Machines/H-Stock-saw/schematic.pdf,Machines/H-Stock-saw/parts.csv,Machines/H-Stock-saw/screws.csv,Machines/H-Stock-saw/sequence.csv,24,3.47,59,20
 L-Dispatch-station,Dispatch station,1,Machines/L-Dispatch-station/drawings.pdf,,Machines/L-Dispatch-station/schematic.pdf,Machines/L-Dispatch-station/parts.csv,Machines/L-Dispatch-station/screws.csv,Machines/L-Dispatch-station/sequence.csv,26,2.67,27,22
 L-Issue-rack,Issue rack,1,Machines/L-Issue-rack/drawings.pdf,,Machines/L-Issue-rack/schematic.pdf,Machines/L-Issue-rack/parts.csv,Machines/L-Issue-rack/screws.csv,Machines/L-Issue-rack/sequence.csv,18,3.25,33,19
@@ -29,7 +29,6 @@ N13,Rail setting jig,1,Machines/N13/drawings.pdf,,Machines/N13/schematic.pdf,Mac
 N14,Panel handler,1,Machines/N14/drawings.pdf,,Machines/N14/schematic.pdf,Machines/N14/parts.csv,Machines/N14/screws.csv,Machines/N14/sequence.csv,40,4.06,60,45
 N16,Paste printer,1,Machines/N16/drawings.pdf,,Machines/N16/schematic.pdf,Machines/N16/parts.csv,Machines/N16/screws.csv,Machines/N16/sequence.csv,50,5.12,128,54
 N17,Tray port,1,Machines/N17/drawings.pdf,,Machines/N17/schematic.pdf,Machines/N17/parts.csv,Machines/N17/screws.csv,Machines/N17/sequence.csv,25,4.33,125,13
-N18,Board loader,1,Machines/N18/drawings.pdf,,Machines/N18/schematic.pdf,Machines/N18/parts.csv,Machines/N18/screws.csv,Machines/N18/sequence.csv,72,6.73,171,68
 N19,Tray sealer,1,Machines/N19/drawings.pdf,,Machines/N19/schematic.pdf,Machines/N19/parts.csv,Machines/N19/screws.csv,Machines/N19/sequence.csv,40,3.75,73,24
 S-Reference-witness,Reference gauge,1,Machines/S-Reference-witness/drawings.pdf,,Machines/S-Reference-witness/schematic.pdf,Machines/S-Reference-witness/parts.csv,Machines/S-Reference-witness/screws.csv,Machines/S-Reference-witness/sequence.csv,36,3.54,44,34
 S-Utility-witness,Supply gauge,1,Machines/S-Utility-witness/drawings.pdf,,Machines/S-Utility-witness/schematic.pdf,Machines/S-Utility-witness/parts.csv,Machines/S-Utility-witness/screws.csv,Machines/S-Utility-witness/sequence.csv,37,3.55,34,24

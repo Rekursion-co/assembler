@@ -15,7 +15,7 @@ import csv, math, re, sys, json, collections as C, pathlib, shutil
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'Programs'
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8')))
-PITCH = {2: 0.4, 2.5: 0.45, 3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5}
+PITCH = {2: 0.4, 2.5: 0.45, 3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 7: 1.0, 8: 1.25, 10: 1.5}
 # drill up to dia, flute of a normal and a long drill, whole length of a normal, long and extra long drill (DIN 338, DIN 340, DIN 1869)
 FLUTE = [
     (1.7, 20, 45, 43, 70, 115),

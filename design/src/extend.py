@@ -30,7 +30,9 @@ S = H / 'Stages'
 LOAD, BODY = functools.cache(X.load), functools.cache(bodies.load)
 key = lambda r: (r['axis'], r['item'], r['role'], r['group'])
 # places found by hand where the search finds none, tried first and proven the same way: key: boxes
-LIMIT = next((float(a[8:]) for a in sys.argv if a[:8] == '--limit='), 70.0)  # seconds for one joint
+LIMIT = next(
+    (float(a[8:]) for a in sys.argv if a[:8] == '--limit='), 70.0
+)  # seconds of the processor for one joint: a busy computer must not leave a joint open
 HAND = {
     ('E-Distribution/Z2', 'Braked guided ram', 'motor', 'reach'): [
         [[1028.15, 2131, 704, 1036.15, 2163, 746]],
@@ -133,6 +135,15 @@ SPARE = {
     ('H-Finishing/X1', 'X screw stage', 'rail', 'Beam-1', 'bolts straight on'): 'the bracket on the same beam',
     ('N01/X2', 'jaw drive-1', 'rail', 'guided catch-1', 'new holes'): 'two screws straight into the end of the plate',
 }
+
+
+# a box that joins.py does not know of, and the plain holes in it: axis, item, body -> box, holes as kind, place on the face, axis, direction out of the metal, diameter, depth
+FIXED = {
+    # the motor plate is one piece with the bracket beside it. joins.py left 5 mm between them, and nothing tests the metal there. This makes it 21 mm wide, 1 mm clear of the filament tube
+    ('H-Polymer/X1', 'X stage', 'motor'): ([957.5, 2219.5, 847.5, 978.85, 2230.5, 856.5], []),
+    # guide for the filament tube right above the barrel (F241). It keeps the tube upright, or it leans against the motor plate: filamentway.py
+    ('H-Polymer/X1', 'X stage', 'rack'): ([992.0, 2228.0, 807.0, 1018.0, 2250.0, 831.0], [['tube', 1000.0, 2240.0, 831.0, 2, 1, 5.0, 24.0, 0.0, 0.0]]),
+}  # fmt: skip
 
 
 def pins(AD, SH):
@@ -239,6 +250,13 @@ def settle(AD, SH):
             r.update(to=name, _t=repr(k), joint='new holes')
         out.append(r)
     pins(out, SH)
+    for k, (w, holes) in FIXED.items():
+        near = [r['no'] for r in out if (r['axis'], r['item'], r['role']) == k and r['no'] in SH and any(all(min(b[i + 3], w[i + 3]) - max(b[i], w[i]) > 5 for i in range(3)) for b in SH[r['no']]['add'] if b != w)]  # fmt: skip
+        assert len(near) == 1, ('FIXED no longer fits', k, near)
+        q = SH[near[0]]
+        q['add'] = [b for b in q['add'] if b != w] + [list(w)]
+        q['holes'] = [h for h in q['holes'] if h[0] != 'tube'] + [list(h) for h in holes]
+        next(r for r in out if r['no'] == near[0])['boxes'] = len(q['add'])
     return out
 
 
@@ -530,7 +548,7 @@ def solve(m):
         near = key(x)[:2]
         now = len(judge(m, ext, False, near)[0])
         allnow = len(judge(m, ext, False)[0])
-        t0 = time.time()
+        t0 = time.process_time()
         isj = lambda n: 'J' == n[:1] or 'NEW' == n[:3]
         own = A if isj(x['an']) else B[:1] if ' with J' in x['bn'] or isj(x['bn']) else []
         if not len(A) or not len(B):
@@ -613,7 +631,7 @@ def solve(m):
                 continue
             seen.append(sig)
             n += 1
-            if n > 2000 or time.time() - t0 > LIMIT:
+            if n > 2000 or time.process_time() - t0 > LIMIT:
                 break
             v = [[round(float(q), 2) for q in e.ravel()] for e in E]
             t = {**ext, key(x): [*ext.get(key(x), []), *v]}
@@ -634,7 +652,16 @@ def solve(m):
             break
         if '-v' in sys.argv:
             print(
-                '   ', m, *key(x)[1:3], 'candidates', len(C_), 'tried', n, round(time.time() - t0, 1), 's', flush=True
+                '   ',
+                m,
+                *key(x)[1:3],
+                'candidates',
+                len(C_),
+                'tried',
+                n,
+                round(time.process_time() - t0, 1),
+                's',
+                flush=True,
             )
         log.append(
             (

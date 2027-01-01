@@ -22,7 +22,7 @@ Both must end with `wrong 0`, and say that the machines stop in less than 0.5 s 
 | Packages | `python -m pip install pysoem==1.1.12 pyserial==3.5` and the ones from `requirements.txt` |
 | Right to use the network card | Run as root, or `sudo setcap cap_net_raw,cap_net_admin=ep $(readlink -f $(which python))` |
 | Settings | `python run.py --templates`, then fill in `site.json` and `cameras.csv` |
-| Which machines are there | `installed` in `site.json`. It starts with the 33 machines of the first line. 17 others wait for the second line, and 6 are [options](../../docs/options.md), see [first_line.csv](../../planning/first_line.csv). Add a name when its machine stands in the line |
+| Which machines are there | `installed` in `site.json`. It starts with the 32 machines of the first line. 18 others wait for the second line, and 6 are [options](../../docs/options.md), see [first_line.csv](../../planning/first_line.csv). Add a name when its machine stands in the line |
 | Code for the page | `site.json` holds a random `page_code`. The page asks for it before it takes an order. *Stop* works without it. If you empty it, the page answers only on this computer |
 | Start by itself | Copy `factory.service` to `/etc/systemd/system/`, set the folder and the user in it, `systemctl enable factory` |
 
@@ -171,9 +171,9 @@ python run.py                    # all that are ready
 
 The page is at `http://<control computer>:8080`. It offers *nominal* and the way home after it for each machine, and four machines also have a list for a real piece of work: *SB8* in N08, N11 and H-Polymer, *rail* in N13. The other lists in the design are faults that the computer plays through. A real machine refuses them. Put a fresh work piece where the job begins before each job. The way home does not undo the job, so the finished piece stays where the job left it. The bench test asks you for the piece too.
 
-**One product through the whole line:** the first product is the sensor board SB8, see `../Product/SB8/README.md`. *New product* at the top of the page starts its list of jobs (`../inputs/line.csv`, 18 steps). The program starts each machine when the step before is finished and good. Between two machines the page says what to carry, and waits for *Done*. N18 stands still at N16, N08 and N09 until each has finished. After a bad verdict, a dropped job or a new start of the program the step stops with *Do it again* or *A person has finished it*. Machines still need *Reset* and *Start* once. `python test_line.py` plays it through without hardware.
+**One product through the whole line:** the first product is the sensor board SB8, see `../Product/SB8/README.md`. *New product* at the top of the page starts its list of jobs (`../inputs/line.csv`, 17 steps). The program starts each machine when the step before is finished and good. Between two machines the page says what to carry, and waits for *Done*. After a bad verdict, a dropped job or a new start of the program the step stops with *Do it again* or *A person has finished it*. Machines still need *Reset* and *Start* once. `python test_line.py` plays it through without hardware.
 
-**Without N18:** N18 cannot reach N16, N08 and N09 (finding F226). `python run.py --aisle` runs `../inputs/line_aisle.csv` instead. The board lies on a carrier with a handle, and you carry it. Each of the three machines comes to the aisle, stands still and asks for the carrier. Set it down, take your hand out, then press the button. When the machine is finished it comes back to the same place and asks you to take the carrier out. N16 and N09 stand 600 and 1,070 mm above the floor, for N08 you kneel. How much room there is stands in `../data/aisle.csv`.
+**The board goes by hand to N16, N08 and N09.** It lies on a carrier with a handle, and you carry it. The loader N18 was drawn for this, but it does not reach the three machines (finding F226), so the first line is built without it. Each of the three machines comes to the aisle, stands still and asks for the carrier. Set it down, take your hand out, then press the button. When the machine is finished it comes back to the same place and asks you to take the carrier out. N16 and N09 stand 600 and 1,070 mm above the floor, for N08 you kneel. How much room there is stands in `../data/aisle.csv`.
 
 **The first hot run of the oven:** no board, a person beside it, a fire blanket at hand. Then one bare board with a thermocouple on it. Compare the curve with the data sheet of your paste and change `../inputs/recipes.csv`. The curve in the file is the usual window for SAC305 paste and has been tried in the simulation only.
 
@@ -241,7 +241,7 @@ If the power goes away while the hook holds a tray, the table does not look for 
 
 **The cutters of the mill cell** stand in a disc with 16 places, and the work of one line needs 31 kinds. The pallets are sorted into eleven fillings of the disc. In one line somebody comes 80 times to the disc: 26 times for another filling, and otherwise for a worn cutter or another size of reamer or boring head. The list stands in [changes.csv](../Mill/data/changes.csv), all of it calculated.
 
-**Pieces with several sides.** One line needs 451 pallets, and most pieces come back two to seven times, each time with another side up. [sheet.csv](../Mill/data/sheet.csv) has one line for each place of each pallet. [clamps.csv](../Mill/data/clamps.csv) has one line for each bar: where its stop face stands, its screws, and which clamps press on which place. A bar without clamps says so in the column `note`: screw it on all the same, because the row behind it leans on it. The plan of today has none.
+**Pieces with several sides.** One line needs 444 pallets, and most pieces come back two to seven times, each time with another side up. [sheet.csv](../Mill/data/sheet.csv) has one line for each place of each pallet. [clamps.csv](../Mill/data/clamps.csv) has one line for each bar: where its stop face stands, its screws, and which clamps press on which place. A bar without clamps says so in the column `note`: screw it on all the same, because the row behind it leans on it. The plan of today has none.
 
 - Write the number of the column `piece` on a blank the first time that you hold it, on a face that is not cut next. Two pieces of the same part have two numbers, because one may be further than the other.
 - `up` is the side that looks to the spindle, `blank` its size as you see it from above and its height. `next` is the pallet on which this piece comes back, at least two jobs later. Empty: it is finished here.
@@ -277,7 +277,7 @@ If the power goes away while the hook holds a tray, the table does not look for 
 - **Holes in the ends of bars** are drilled by angle heads. They hang in the rack at the front of the bed, eight forks for the eight heads that are needed most. The page asks before each such load whether each head hangs in its fork, and which one has to be exchanged. **No sensor sees which head hangs where**, only whether the spindle holds one. Look at the letters on it. A head has a drill at each end, and one of the two turns backwards: the program knows that.
 - **Second strips** lie under low blanks and under all bars whose ends are drilled. The page says when to put them on and when to take them off. The probe notices when they are missing, because the blank lies too low.
 - **A bar that is longer than the bed comes twice.** The second time you turn it end for end, and the probe finds its new end. Holes in different halves are as far apart as the bar is long: when it was sawn 0.3 mm too long, that shows in the middle.
-- **Each load of the plan has gone through this program on the computer** with its real milling programs, from the probe to the last hole in the end of a bar (`python bedways.py FOLDER`): 212 loads, 1,456 blanks, 766 pieces. That run reads every move and asks whether the machine would allow it. Nine of these loads and four jobs of the mill cell were also played with every drive and sensor, all simulated. When the plan or a program changes, run it again: `python bedways.py --check` says which loads are missing.
+- **Each load of the plan has gone through this program on the computer** with its real milling programs, from the probe to the last hole in the end of a bar (`python bedways.py FOLDER`): 213 loads, 1,460 blanks, 767 pieces. That run reads every move and asks whether the machine would allow it. Nine of these loads and four jobs of the mill cell were also played with every drive and sensor, all simulated. When the plan or a program changes, run it again: `python bedways.py --check` says which loads are missing.
 - What it does not do: tall bases and blanks that need a vice. They go to a used mill ([finding F155](../../planning/findings.csv)), and `../LongMill/data/leaves.csv` names them.
 
 **The air comes from the motor cell.** Neither mill has a pump. When the pressure is too low they wait three minutes, then they stop and say so. The laser starts no cut below 7 bar.
@@ -399,6 +399,19 @@ Do that at each axis with a home switch, and write what the gauge showed into th
 | *Does it stand at 120.5 mm?* | Measure. *Yes*, or put the axis on its home mark and press *It stands on its home mark* |
 | The machine is jammed | *Drop this job*, *Hand mode*, *Reset*, *Start*. Then *One step back* until everything is home, or move one axis by 0.1, 1 or 10 mm. *End hand mode* |
 | The machine holds a piece | Put a hand or a support under it. *Hand mode*, *Let go of the piece* |
+
+## Change the filament of the printer
+
+The spool of H-Polymer stands in a cartridge on the shelf behind the aisle, a little above knee height. Change it only when it is empty or when another plastic is needed.
+
+1. End the job and let the nozzle cool below 170 °C. Then stop the line, open the door of the aisle and hang your own padlock in the door switch.
+2. If the spool is not empty, turn the thumb screw of the extruder loose and pull the filament back until it is out of the extruder.
+3. Take the cartridge by its handle and pull it straight out, 25 cm. It weighs about 2 kg. Hold it with both hands: there are only 45 cm between the shelf and the tunnel.
+4. On the bench put a new spool and a dry bag of drying agent in and close the lid with its four screws. Lead the filament out at the back, cut it at a slant and let 5 cm stand out.
+5. Push the cartridge in with its narrow side first, handle towards you, until it clicks.
+6. Close the door, start the line and let the extruder feed slowly until plastic comes out of the nozzle. The new filament pushes the old rest out.
+
+Nobody has tried this yet. Trial P36 does it twenty times on a bench.
 
 ## Backup
 

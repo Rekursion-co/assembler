@@ -143,7 +143,10 @@ def build(P, out=HOME, days=True):
     R = first_order.rows(B)
     G, when, lost, no_part, held = first_order.plan(R)
     crews = line_days(P, out) or (first_days.cases(P) if days else [])
-    crew = min((r for r in crews), key=lambda r: f(r['pay_USD']))['crew'] if crews else 6
+    # the pay of 40 simulated runs moves by half a percent from one count to the next: within one percent the faster crew is taken
+    least = min((f(r['pay_USD']) for r in crews), default=0)
+    even = [r for r in crews if f(r['pay_USD']) <= 1.01 * least]
+    crew = min(even, key=lambda r: f(r['p95_days']))['crew'] if crews else 6
     r_, L, info = first_days.line(P, int(crew))
     pre = first_days.before(P, B, T, G, R, info, held)
     G.sort(key=lambda g: g['order_on'])

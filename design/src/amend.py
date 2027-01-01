@@ -70,6 +70,22 @@ MAT = [
     ),
     (
         'H-Polymer',
+        r'^sliding barrel$',
+        'steel',
+        'aluminium',
+        '',
+        'It carries the heat of the nozzle away to its brackets, and it has the bore for the filament tube now.',
+    ),
+    (
+        'H-Polymer',
+        r'^nozzle$',
+        'copper',
+        'bought',
+        'long nozzle',
+        'A nozzle of 0.4 mm is a bought part. The long one, 21 mm, melts more plastic in a small block.',
+    ),
+    (
+        'H-Polymer',
         r'^wall-?1$',
         'glass',
         'aluminium',
@@ -284,6 +300,7 @@ UNLINK = [
     ('N09', r'Servo wedge lift.', r'Linear motor track.'),
     ('E-Harness', r'test module', r'\(1, -1\)force jaw'),
     ('H-Stock-saw', r'Encoded stop', r'(Insert|Fence)-177'),
+    ('H-Polymer', r'heater', r'IR and profile'),
 ]  # links that no longer touch
 CR0 = 'Real size and place in the new lift head.'
 CRANE0 = {
@@ -299,9 +316,18 @@ BAR = 'A bar of 440 mm did not get past it into the bed: the real screw of the l
 AIR = 'The slide lay on the bar with no room at all and met the housing of the arbor by half a millimetre. Now it has 1.5 mm over the bar and 0.5 mm under the housing.'
 LIP = 'A lip to take it by, so that a gripper can load it as well as a hand.'
 FL = 'Its guide is a bought rail now, so it need not be round. A bracket lies flat on it, against the round side it had touched along a line only.'
+HB = 'The filament had no way to the nozzle (F242): the barrel was solid, with a screw on its axis. A bought heat break screws into the barrel now, then the block, then a bought long nozzle. The tip stays where it was.'
+IRP = 'The sensor hung on the hot block, 240 degrees. Now it hangs on the cool barrel above.'
 SQUARE = [('H-Turning', 'Ram', FL), ('H-Turning', 'Cassette seat', FL), ('H-Polymer', 'sliding barrel', FL)]
 RESIZE = (
     [
+        ('H-Polymer', 'sliding barrel', 2, 676.4, 800.0, HB),
+        ('H-Polymer', 'heater', 2, 654.9, 674.4, HB),
+        ('H-Polymer', 'nozzle', 0, 996.5, 1003.5, HB),
+        ('H-Polymer', 'nozzle', 1, 2236.5, 2243.5, HB),
+        ('H-Polymer', 'nozzle', 2, 648.4, 654.9, HB),
+        ('H-Polymer', 'IR and profile', 0, 967.0, 991.0, IRP),
+        ('H-Polymer', 'IR and profile', 2, 684.0, 703.0, IRP),
         ('H-Stock-saw', 'Encoded stop', 0, 1278.0, 1289.0, BAR),
         ('H-Stock-saw', 'Encoded stop', 2, 590.0, 616.0, BAR),
         ('H-Stock-saw', 'Index motor', 2, 625.5, 637.5, AIR),
@@ -545,6 +571,14 @@ RESIZE = (
     ]
 )
 CUT = {
+    'H-Polymer': [
+        (
+            'lid',
+            [945, 2181, 857.9],
+            [1092, 2287, 864.1],
+            'Window for the filament tube. The head moves 78 x 126 mm below it. A hood closes it, see Units/H-Polymer_F7.',
+        )
+    ],
     'N03': [
         (
             'bridge',
@@ -1568,7 +1602,7 @@ ADD = {
             centre=[1070, 1988, 838],
             material='bought',
             group='fixed',
-            to=['lid'],
+            to=['lid body 3'],
             family='braked gearmotor with tape drum',
             why='The 230 mm shutter lift had no drive. A worm gearmotor winds a steel tape. The shutter stays where it is if power is lost.',
         ),
@@ -1739,6 +1773,7 @@ KINDS = {
     'Drum on the hoist motor shaft.': 'same unit',
     'Purchased M6 spring plunger body with load pin.': 'thread 6x12',
     'Turned 8 mm end in the hollow gearbox shaft.': 'hollow 8x16',
+    'Heat break of the nozzle, M7 in the barrel.': 'thread 7x19',
 }
 LINK = (
     [
@@ -1810,6 +1845,9 @@ LINK = (
         ('A-Lead-comb', '-1 plunger', '-1 load cell spring sleeve wall 1', 'Pin of the purchased spring plunger.'),
         ('A-Lead-comb', '1 plunger', '1 load cell spring sleeve wall 1', 'Pin of the purchased spring plunger.'),
         ('H-Polymer', 'Shutter tape drum', 'Shutter hoist motor', 'Drum on the hoist motor shaft.'),
+        ('H-Polymer', 'heater', 'sliding barrel', 'Heat break of the nozzle, M7 in the barrel.'),
+        ('H-Polymer', 'nozzle', 'heater', 'Long nozzle, M6 in the block, tightened against the heat break.'),
+        ('H-Polymer', 'IR and profile', 'sliding barrel', IRP),
         ('C-Receiver-adapter', 'spring00', 'guide0 web 1', 'Probe seat.'),
         ('C-Receiver-adapter', 'spring10', 'guide1 web 1', 'Probe seat.'),
     ]
@@ -2313,11 +2351,26 @@ def main():
             **LOCK.get(m, {}),
             **({'slide': ['cart', 1, 0.5]} if m == 'N07' else {}),
         }  # [axis, fixed offset], or [group it follows, axis, share]
-    extra = H / 'data/brackets.json'
+    extra = H / 'data/brackets.json'  # the blocks know a part by the number it had before a recess was cut into it
+
+    def whole(P, l):
+        """The link of a block. If its part has bodies now, the one that the block lies on."""
+        have = {p['id']: p for p in P}
+        gone = [i for i in l['parts'] if i not in have]
+        if not gone:
+            return l
+        k = have[next(i for i in l['parts'] if i in have)]
+        over = lambda w: sorted(min(w['centre'][i] + w['size'][i] / 2, k['centre'][i] + k['size'][i] / 2) - max(w['centre'][i] - w['size'][i] / 2, k['centre'][i] - k['size'][i] / 2) for i in range(3))  # fmt: skip
+        on = [
+            w for w in P if w['id'][:-1] == gone[0] and ' body ' in w['name'] and over(w)[0] > -0.05 and over(w)[1] > 5
+        ]
+        assert len(on) == 1, ('a corner block lies on no body of its part, or on two', l, [w['name'] for w in on])
+        return dict(l, parts=sorted([on[0]['id'], k['id']]))
+
     if extra.exists() and '--bare' not in sys.argv:
         for m, x in json.loads(extra.read_text()).items():
             src[m]['parts'] += x['parts']
-            src[m]['links'] += x['links']
+            src[m]['links'] += [whole(src[m]['parts'], l) for l in x['links']]
             log += [dict(machine=m, part=n, change='bracket added', reason=w) for n, w in x['why']]
     KG = {
         ('A-Regrip-cradle', 'Quarter stop rotary drive'): 1.0,
