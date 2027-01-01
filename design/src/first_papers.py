@@ -674,7 +674,7 @@ The other {len(W) - len(pair)} machines weigh 30 kg or less.
 | Motor cell | Empty tank, take out laser source, filter box and strip coil. The floor plate carries the rest |
 | Lathe cell | Slings round the bed. Take wheel, coolant and tray out before |
 | Gauge cell | Lift the tool plate off and pack it alone: it is the measure of everything |
-| Lift N01 and dryer N18 | In the parts of heavy.csv, put together in the frame |
+| {' and '.join(v for k, v in {'N01': 'Lift N01', 'N18': 'loader N18'}.items() if k in P.work)} | In the parts of heavy.csv, put together in the frame |
 | All other machines | On their base plate, two people or crane |
 
 The cells stand inside the line: put them in before the panels of the guard and before the machines above them. Free room at each hatch: {up('FirstLine/Frame/openings.csv', 'openings.csv', 1)}. Doors and floor plan: {up('Papers/Floor_plan.md', 'Floor_plan.md', 1)}.
