@@ -379,6 +379,11 @@ def holes(machine, P, joints=()):
         s = 1 if abs(q[k] - lo) < abs(q[k] - hi) else -1
         q[k] = lo if s > 0 else hi
         w = h['what']
+        if w.startswith('stud'):  # no hole: the stud of this part gets another length
+            g = [g for g in p.spigots if g['kind'] == 'stud' and g['k'] == k and math.dist(g['p'], [float(h[c]) for c in 'xyz']) < 0.05]
+            assert len(g) == 1 or not p.spigots, h  # the planner asks before it has set any stud
+            [q.update(depth=t) for q in g]
+            continue
         th = t >= p.size[k] - 0.01
         e = dict(p=q, k=k, s=s, depth=min(t, p.size[k]), r=d / 2, d=d, key=f'{machine}-SL{i + 1:02d}', M=0, through=th)
         if 'thread' in w:
