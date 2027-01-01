@@ -1264,7 +1264,7 @@ def print_head():
         'H-Polymer',
         'heater',
         'head',
-        'The drawn head had a solid barrel with a screw on its axis, so no plastic could reach the nozzle, and its heater sat in nylon (F242).',
+        'The drawn head had a solid barrel with a screw on its axis, so no plastic could reach the nozzle, and its heater sat in plastic (F242).',
         ['nozzle'],
     )
     x, y = W.HEAD

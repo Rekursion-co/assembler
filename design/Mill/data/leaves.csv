@@ -622,10 +622,10 @@ Programs,N05_003,1,108 x 18 x 18,1,too big
 Programs,N05_004,1,110 x 100 x 14,3,too big
 Programs,N05_005,1,110 x 100 x 14,3,too big
 Programs,N05_009,1,320 x 136 x 15,2,too big
-Outlines,N05_010,1,40 x 15 x 14,3,no place for the clamps
-Outlines,N05_011,1,40 x 15 x 14,3,no place for the clamps
+Programs,N05_010,1,40 x 14 x 14,1,its blank is round
+Programs,N05_011,1,40 x 14 x 14,1,its blank is round
 Programs,N05_012,1,24 x 6.6 x 6.6,1,its blank is round
-Outlines,N05_014,1,40 x 15 x 14,3,no place for the clamps
+Programs,N05_014,1,40 x 14 x 14,1,its blank is round
 Programs,N05_015,1,24 x 6.6 x 6.6,1,its blank is round
 Programs,N05_022,1,16 x 14 x 14,2,its blank is round
 Programs,N05_029,1,16 x 14 x 14,2,its blank is round
@@ -864,6 +864,7 @@ Programs,S-Utility-witness_034,1,116 x 48 x 46.92,1,too big
 Programs,S-Utility-witness_035,1,116 x 48 x 46.92,1,too big
 Programs,S-Utility-witness_036,1,116 x 48 x 46.92,1,too big
 Programs,S-Utility-witness_037,1,116 x 48 x 46.92,1,too big
+Outlines,feeds_A-Datum-press_cell_seat_housing,1,28 x 28 x 9.6,2,no place for the clamps
 Outlines,feeds_A-Regrip-cradle_Y4_bar,1,580 x 30 x 15,2,too big
 Outlines,feeds_E-Conversion_Y1_belt_clamp,1,40 x 22.5 x 5,2,too thin to be turned over
 Outlines,feeds_E-Winder_coupler_sleeve,1,40 x 12 x 10,4,no cutter reaches it
@@ -911,7 +912,8 @@ Outlines,feeds_N17_X1_post_rear_1,1,370 x 30 x 10,3,too big
 Outlines,feeds_N17_X1_post_rear_2,1,370 x 30 x 10,3,too big
 Outlines,feeds_N17_X1_roof_clamp,1,26 x 24 x 6.4,2,no place for the clamps
 Outlines,feeds_N17_X1_slide,1,755 x 140 x 28,2,too big
-Outlines,feeds_N17_leaf_leaf,10,221.6 x 70 x 5.6,2,both sides reach below the bars
+Outlines,feeds_N17_Z3_lug,1,16 x 9.6 x 2.5,1,no place for the clamps
+Outlines,feeds_N17_leaf_leaf,10,235 x 70 x 8.2,2,both sides reach below the bars
 Outlines,feeds_N17_scale_deck,1,520 x 192 x 10,1,too big
 Outlines,feeds_N18_F6_0a_bed,1,735.95 x 26 x 10,2,too big
 Outlines,feeds_N18_F6_0a_leg_1,1,100.315 x 30 x 30,3,too big
@@ -963,5 +965,10 @@ Outlines,own_N16_Z5_housing,1,120 x 104 x 37,4,too big
 Outlines,own_N17_Z4_anchor_L,1,18 x 18 x 14,2,no place for the clamps
 Outlines,own_N17_Z4_anchor_R,1,18 x 18 x 14,2,no place for the clamps
 Outlines,units_A-Service-holder_R7_jaw-1_body,1,51 x 23.8 x 15,5,no place for the clamps
+Outlines,units_A-Service-holder_R7_jaw-1_home_flag,1,28 x 22.5 x 8,3,its blank is round
 Outlines,units_A-Service-holder_R7_jaw1_body,1,51 x 23.8 x 15,5,no place for the clamps
+Outlines,units_A-Service-holder_R7_jaw1_home_flag,1,28 x 22.5 x 8,3,its blank is round
+Outlines,units_H-Assembly-jig_R7_-25_home_flag,1,28 x 21 x 18.6,2,its blank is round
+Outlines,units_H-Assembly-jig_R7_25_home_flag,1,28 x 21 x 18.6,2,its blank is round
 Outlines,units_N06_R4_jaw-1_block,1,128.473 x 44 x 25,3,too big
+Outlines,units_N11_R4_home_flag,1,24 x 15.95 x 5.8,2,its blank is round

@@ -2546,6 +2546,7 @@ pub fn run(d: &Design) -> Vec<Caught> {
     let mut slow: Vec<&Caught> = got.iter().collect();
     slow.sort_by(|a, b| b.seconds.total_cmp(&a.seconds));
     slow.iter().take(12).for_each(|c| println!("  {:.0} s  {}: {}", c.seconds, c.notices, c.name));
+    got.iter().filter(|c| !c.yes()).for_each(|c| println!("  {}", c.line()));
     got
 }
 

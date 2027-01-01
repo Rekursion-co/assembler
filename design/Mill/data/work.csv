@@ -856,10 +856,6 @@ Outlines/H171_N15_load_button_o_xn.nc,H171_N15_load_button,1,soft,92.0,90.0,90.0
 Outlines/H172_N15_return_NC_valve_h_zn.nc,H172_N15_return_NC_valve,1,soft,48.0,28.0,180.0,holes,0,0,0,,0,0,0,too big,0,0
 Outlines/H172_N15_return_NC_valve_h_zp.nc,H172_N15_return_NC_valve,1,soft,48.0,28.0,180.0,holes,0,0,0,,0,0,0,too big,0,0
 Outlines/H172_N15_return_NC_valve_o_xn.nc,H172_N15_return_NC_valve,1,soft,180.0,48.0,30.0,outline,0,51557,311.9,E10:174.9 E6:83.7 E6X:53.4,116,0,0,,2,0
-Outlines/H178_N17_Inner_leaf_winch_h_zn.nc,H178_N17_Inner_leaf_winch,1,soft,120.0,38.0,34.0,holes,18,0,80.1,C10:5.9 D3.3:8.0 T4:66.1,0,0,0,,0,0
-Outlines/H178_N17_Inner_leaf_winch_o_zp.nc,H178_N17_Inner_leaf_winch,1,soft,120.0,38.0,35.0,outline,0,62544,395.1,E10:150.8 E10L:75.2 E6:83.7 E6X:85.4,138,32,0,,1,0
-Outlines/H179_N17_Outer_leaf_winch_h_zn.nc,H179_N17_Outer_leaf_winch,1,soft,120.0,38.0,34.0,holes,18,0,80.1,C10:5.9 D3.3:8.0 T4:66.1,0,0,0,,0,0
-Outlines/H179_N17_Outer_leaf_winch_o_zp.nc,H179_N17_Outer_leaf_winch,1,soft,120.0,38.0,35.0,outline,0,62544,395.1,E10:150.8 E10L:75.2 E6:83.7 E6X:85.4,138,32,0,,1,0
 Outlines/H194_S-Reference-witness_Balance-100_f_xp.nc,H194_S-Reference-witness_Balance-100,1,soft,20.0,20.0,15.0,outline,0,0,1.8,H10:1.8,1,0,0,,0.15,0
 Outlines/H194_S-Reference-witness_Balance-100_h_zn.nc,H194_S-Reference-witness_Balance-100,1,soft,20.0,14.85,20.0,holes,2,0,44.3,C10:1.0 E6X:43.3,0,0,0,,0,0
 Outlines/H194_S-Reference-witness_Balance-100_h_zp.nc,H194_S-Reference-witness_Balance-100,1,soft,20.0,14.85,20.0,holes,2,0,2.0,C10:1.0 D4.5:1.0,0,0,0,,0,0
@@ -2836,7 +2832,6 @@ Outlines/N01_Y5_linear_motor1_rail_h_zn.nc,N01_Y5_linear_motor1_rail,1,steel,341
 Outlines/N01_Y5_linear_motor1_rail_h_zp.nc,N01_Y5_linear_motor1_rail,1,steel,341.9,20.0,8.0,holes,12,0,150.6,C10:4.0 D3.3:10.9 T4:135.8,0,0,0,,0,0
 Outlines/N02_004_f_yp.nc,N02_004,1,soft,24.0,18.0,15.0,outline,0,0,2.6,E10:2.6,1,0,0,,1,0
 Outlines/N02_004_o_zn.nc,N02_004,1,soft,24.0,14.0,18.0,outline,0,1344,38.2,E10:15.2 E6:23.0,13,0,0,,0,0
-Outlines/N02_020_o_zn.nc,N02_020,1,steel,16.0,16.0,16.0,outline,0,1537,132.7,H10:69.6 E10:63.1,42,0,0,,0,0
 Outlines/N02_021_f_yn.nc,N02_021,1,steel,16.0,16.0,24.0,outline,0,0,83.0,H10:83.0,41,0,0,,8,0
 Outlines/N02_021_o_yp.nc,N02_021,1,steel,16.0,16.0,24.0,outline,0,1435,1571.0,H10:127.8 E10:106.5 E6:330.6 E6X:155.4 E4:154.7 E4X:271.9 E3X:424.0,601,0,0,,0,8
 Outlines/N02_021_o_zn.nc,N02_021,1,steel,16.0,16.0,16.0,outline,0,1635,125.5,H10:63.9 E10:61.6,40,0,0,,0,0
@@ -2886,12 +2881,6 @@ Outlines/N04_Z7_probe_slide_nut_h_zp.nc,N04_Z7_probe_slide_nut,1,soft,28.0,28.0,
 Outlines/N04_Z7_probe_slide_nut_o_zp.nc,N04_Z7_probe_slide_nut,1,soft,28.0,28.0,16.0,outline,0,3277,16.9,E10:16.9,12,0,0,,0,0
 Outlines/N04_Z7_probe_slide_rail_h_xn.nc,N04_Z7_probe_slide_rail,1,soft,61.9,20.0,8.0,holes,9,0,34.6,C10:3.0 D2.5:3.6 T3:28.1,0,0,0,,0,0
 Outlines/N04_Z7_probe_slide_rail_h_zn.nc,N04_Z7_probe_slide_rail,1,soft,20.0,8.0,61.9,holes,6,0,21.4,C10:2.0 D2.5:2.3 T3:17.1,0,0,0,,0,0
-Outlines/N05_010_f_xp.nc,N05_010,1,steel,40.0,14.0,15.0,outline,0,0,15.4,H10:15.4,6,0,0,,1,0
-Outlines/N05_010_o_zp.nc,N05_010,1,steel,14.0,14.0,40.0,outline,0,4055,368.1,H10:177.0 E10:144.5 H10L:26.2 E10L:20.4,131,0,0,,0,0
-Outlines/N05_011_f_xp.nc,N05_011,1,steel,40.0,14.0,15.0,outline,0,0,15.4,H10:15.4,6,0,0,,1,0
-Outlines/N05_011_o_zp.nc,N05_011,1,steel,14.0,14.0,40.0,outline,0,3840,384.6,H10:185.9 E10:149.9 H10L:27.4 E10L:21.4,131,0,0,,0,0
-Outlines/N05_014_f_xp.nc,N05_014,1,steel,40.0,14.0,15.0,outline,0,0,15.4,H10:15.4,6,0,0,,1,0
-Outlines/N05_014_o_zp.nc,N05_014,1,steel,14.0,14.0,40.0,outline,0,3840,384.6,H10:185.9 E10:149.9 H10L:27.4 E10L:21.4,131,0,0,,0,0
 Outlines/N05_Y3_Y_servo_way_motor_plate_h_yn.nc,N05_Y3_Y_servo_way_motor_plate,1,soft,104.0,44.5,8.0,holes,13,0,50.9,C10:5.0 D2.5:2.2 D4.5:3.9 E10:23.0 T3:13.2 B:3.7,0,0,0,,0,0
 Outlines/N05_Y3_Y_servo_way_motor_plate_h_yp.nc,N05_Y3_Y_servo_way_motor_plate,1,soft,104.0,44.5,8.0,holes,8,0,13.1,C10:4.0 D8:9.2,0,0,0,,0,0
 Outlines/N05_Y3_Y_servo_way_motor_plate_o_yp.nc,N05_Y3_Y_servo_way_motor_plate,1,soft,104.0,44.5,8.0,outline,0,4918,293.9,E10:26.9 E6:24.6 E4:21.1 E3X:221.3,169,0,0,,0,0
@@ -3296,8 +3285,8 @@ Outlines/S-Service-cassette_Z3_BrakeLift_nut_h_xp.nc,S-Service-cassette_Z3_Brake
 Outlines/S-Service-cassette_Z3_BrakeLift_nut_h_zp.nc,S-Service-cassette_Z3_BrakeLift_nut,1,soft,40.0,40.0,16.0,holes,12,0,53.5,C10:4.0 D3.3:5.3 T4:44.2,0,0,0,,0,0
 Outlines/S-Service-cassette_Z3_BrakeLift_nut_o_zp.nc,S-Service-cassette_Z3_BrakeLift_nut,1,soft,40.0,40.0,16.0,outline,0,7301,37.3,E10:37.3,12,0,0,,0,0
 Outlines/S-Service-cassette_Z3_BrakeLift_rail_h_xn.nc,S-Service-cassette_Z3_BrakeLift_rail,1,soft,68.9,20.0,8.0,holes,9,0,34.6,C10:3.0 D2.5:3.6 T3:28.1,0,0,0,,0,0
-Outlines/feeds_A-Datum-press_cell_seat_housing_h_zn.nc,feeds_A-Datum-press_cell_seat_housing,1,soft,28.0,28.0,9.6,holes,6,0,9.8,C10:3.0 D3.3:6.8,0,0,0,,0,0
-Outlines/feeds_A-Datum-press_cell_seat_housing_o_zp.nc,feeds_A-Datum-press_cell_seat_housing,1,soft,28.0,28.0,10.0,outline,0,2444,29.9,H10:2.4 E10:13.7 E6:13.8,16,0,0,,0.4,0
+Outlines/feeds_A-Datum-press_cell_seat_housing_h_zn.nc,feeds_A-Datum-press_cell_seat_housing,1,soft,28.0,28.0,9.6,holes,6,0,244.7,C10:3.0 E2X:241.7,0,0,0,,0,0
+Outlines/feeds_A-Datum-press_cell_seat_housing_o_zp.nc,feeds_A-Datum-press_cell_seat_housing,1,soft,28.0,28.0,10.0,outline,0,2746,39.1,H10:2.4 E10:15.4 E6:21.4,20,0,0,,0.4,0
 Outlines/feeds_A-Datum-press_guide_back_plate_h_yn.nc,feeds_A-Datum-press_guide_back_plate,1,steel,125.0,44.0,15.0,holes,10,0,278.4,C10:4.0 D4.2:14.1 D6.5:6.2 D8:5.2 E6:89.7 T6:159.4,0,0,0,,0,0
 Outlines/feeds_A-Datum-press_guide_back_plate_h_yp.nc,feeds_A-Datum-press_guide_back_plate,1,steel,125.0,44.0,15.0,holes,28,0,45.4,C10:2.0 D2.5:34.2 D5.5:9.2,0,0,0,"8 of 28, thread M3, 12 mm deep: by hand",0,0
 Outlines/feeds_A-Datum-press_guide_back_plate_o_yp.nc,feeds_A-Datum-press_guide_back_plate,1,steel,125.0,44.0,15.0,outline,0,12408,345.2,H10:330.8 E10:14.4,36,0,0,,0,0
@@ -3342,6 +3331,10 @@ Outlines/feeds_H-Polymer_F7_dock_h_xn.nc,feeds_H-Polymer_F7_dock,1,soft,135.0,65
 Outlines/feeds_H-Polymer_F7_dock_h_yn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,65.0,135.0,holes,0,0,0,,0,0,0,too big,0,0
 Outlines/feeds_H-Polymer_F7_dock_h_zp.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,holes,14,0,1321.6,C10:5.9 D3.3:2.0 D5.5:4.2 T4:12.1 E10:1297.3,0,0,0,,15,0
 Outlines/feeds_H-Polymer_F7_dock_o_zn.nc,feeds_H-Polymer_F7_dock,1,soft,342.0,135.0,80.0,outline,0,2814179,14714.2,E10:2463.9 H10L:4980.5 E10L:90.8 H10M:5299.8 E10M:348.2 H10X:1089.1 E10X:442.0,578,0,0,,0,15
+Outlines/feeds_H-Polymer_Z4_bracket_f_yp.nc,feeds_H-Polymer_Z4_bracket,1,soft,32.5,32.0,35.0,outline,0,0,12.8,E10:12.8,3,0,0,,3.2,0
+Outlines/feeds_H-Polymer_Z4_bracket_h_xn.nc,feeds_H-Polymer_Z4_bracket,1,soft,32.5,31.8,32.0,holes,8,0,34.3,C10:4.0 D3.3:2.6 D8:2.2 E10:25.5,0,0,0,,8,0
+Outlines/feeds_H-Polymer_Z4_bracket_h_zn.nc,feeds_H-Polymer_Z4_bracket,1,soft,31.8,24.0,32.5,holes,6,0,16.1,C10:2.0 D3.3:2.0 T4:12.1,0,0,0,,0,0
+Outlines/feeds_H-Polymer_Z4_bracket_o_xp.nc,feeds_H-Polymer_Z4_bracket,1,soft,32.5,31.8,32.0,outline,0,17971,107.9,E10:92.2 E10L:3.5 E6X:8.1 E4X:4.1,42,83,0,,0,8
 Outlines/feeds_H-Polymer_head_block_h_yp.nc,feeds_H-Polymer_head_block,1,soft,26.0,19.5,24.0,holes,11,0,37.1,C10:4.0 D3.3:3.7 T4:29.4,0,0,0,"1 of 11, hole 6.05 mm, 23 mm deep: no cutter is so slim and so long",0,0
 Outlines/feeds_H-Polymer_head_block_h_zn.nc,feeds_H-Polymer_head_block,1,soft,26.0,24.0,20.0,holes,6,0,20.3,C10:2.0 D2.5:1.9 D5:3.3 T3:9.9 E10:3.2,0,0,0,"1 of 6, thread M6, 22 mm deep: by hand",0.5,0
 Outlines/feeds_H-Polymer_head_cooling_plate_h_xp.nc,feeds_H-Polymer_head_cooling_plate,1,soft,118.0,69.0,3.0,holes,4,0,3.5,C10:2.0 D3.3:1.5,0,0,0,,0,0
@@ -3607,12 +3600,22 @@ Outlines/feeds_N17_X1_roof_clamp_o_zp.nc,feeds_N17_X1_roof_clamp,1,soft,26.0,24.
 Outlines/feeds_N17_X1_slide_h_zn.nc,feeds_N17_X1_slide,1,soft,755.0,140.0,28.0,holes,0,0,0,,0,0,0,too big,0,0
 Outlines/feeds_N17_X1_slide_o_zn.nc,feeds_N17_X1_slide,1,soft,755.0,140.0,28.0,outline,0,0,0,,0,0,0,too big,0,0
 Outlines/feeds_N17_X1_slide_o_zp.nc,feeds_N17_X1_slide,1,soft,755.0,140.0,28.0,outline,0,0,0,,0,0,0,too big,0,0
+Outlines/feeds_N17_Z2_bracket_h_yn.nc,feeds_N17_Z2_bracket,1,soft,31.2,31.0,30.0,holes,10,0,31.3,C10:5.0 D3.3:3.5 D8:2.2 E10:20.7,0,0,0,,7,0
+Outlines/feeds_N17_Z2_bracket_h_zn.nc,feeds_N17_Z2_bracket,1,soft,31.2,23.0,31.0,holes,6,0,16.1,C10:2.0 D3.3:2.0 T4:12.1,0,0,0,,0,0
+Outlines/feeds_N17_Z2_bracket_o_yp.nc,feeds_N17_Z2_bracket,1,soft,31.2,31.0,30.0,outline,0,15887,77.5,E10:77.5,32,35,0,,0,7
+Outlines/feeds_N17_Z2_lug_f_yp.nc,feeds_N17_Z2_lug,1,soft,16.0,12.45,10.0,outline,0,0,1.3,H10:1.3,1,0,0,,0.4,0
+Outlines/feeds_N17_Z2_lug_h_xn.nc,feeds_N17_Z2_lug,1,soft,16.0,9.6,12.45,holes,2,0,3.7,C10:1.0 D3.3:2.7,0,0,0,,0,0
+Outlines/feeds_N17_Z3_bracket_h_yn.nc,feeds_N17_Z3_bracket,1,soft,49.6,39.5,20.0,holes,12,0,62.7,C10:5.9 D3.3:3.5 E3X:18.2 D8:2.2 E10:33.0,0,0,0,,6,0
+Outlines/feeds_N17_Z3_bracket_h_zn.nc,feeds_N17_Z3_bracket,1,soft,49.6,14.0,39.5,holes,6,0,16.1,C10:2.0 D3.3:2.0 T4:12.1,0,0,0,,0,0
+Outlines/feeds_N17_Z3_bracket_o_yp.nc,feeds_N17_Z3_bracket,1,soft,49.6,39.5,20.0,outline,0,17954,80.8,E10:56.7 E3X:24.1,40,0,0,,0,6
+Outlines/feeds_N17_Z3_lug_h_xn.nc,feeds_N17_Z3_lug,1,soft,16.0,9.6,2.5,holes,2,0,3.2,C10:1.0 D3.3:0.9 H10:1.2,0,0,0,,0.05,0
 Outlines/feeds_N17_inner_guide_0_channel_h_yp.nc,feeds_N17_inner_guide_0_channel,1,soft,370.0,30.0,16.0,holes,6,0,175.0,C10:3.0 D4.5:2.4 E10:169.6,0,0,0,,7,0
-Outlines/feeds_N17_inner_guide_0_channel_o_yn.nc,feeds_N17_inner_guide_0_channel,1,soft,370.0,30.0,16.0,outline,0,76507,171.1,E10:171.1,12,0,0,,0,7
+Outlines/feeds_N17_inner_guide_0_channel_o_yn.nc,feeds_N17_inner_guide_0_channel,1,soft,370.0,30.0,16.0,outline,0,76615,199.0,E10:199.0,14,0,0,,0,7
 Outlines/feeds_N17_inner_guide_1_channel_h_yn.nc,feeds_N17_inner_guide_1_channel,1,soft,370.0,30.0,16.0,holes,6,0,175.0,C10:3.0 D4.5:2.4 E10:169.6,0,0,0,,7,0
 Outlines/feeds_N17_inner_guide_1_channel_o_yp.nc,feeds_N17_inner_guide_1_channel,1,soft,370.0,30.0,16.0,outline,0,76507,171.1,E10:171.1,12,0,0,,0,7
-Outlines/feeds_N17_leaf_leaf_o_xn.nc,feeds_N17_leaf_leaf,10,soft,221.6,70.0,5.6,outline,0,35243,128.4,E10:107.0 E6:21.4,17,0,0,,0,0
-Outlines/feeds_N17_leaf_leaf_o_xp.nc,feeds_N17_leaf_leaf,10,soft,221.6,70.0,5.6,outline,0,35245,136.9,E10:115.0 E6:21.9,20,0,0,,0,0
+Outlines/feeds_N17_leaf_leaf_h_xp.nc,feeds_N17_leaf_leaf,10,soft,235.0,70.0,8.2,holes,2,0,17.1,E2X:17.1,0,0,0,,0,0
+Outlines/feeds_N17_leaf_leaf_o_xn.nc,feeds_N17_leaf_leaf,10,soft,235.0,70.0,8.2,outline,0,64814,124.0,E10:124.0,7,0,0,,0,0
+Outlines/feeds_N17_leaf_leaf_o_xp.nc,feeds_N17_leaf_leaf,10,soft,235.0,70.0,8.2,outline,0,51827,115.2,E10:115.2,6,0,0,,0,0
 Outlines/feeds_N17_outer_guide_0_channel_h_yp.nc,feeds_N17_outer_guide_0_channel,1,soft,370.0,30.0,16.0,holes,6,0,175.0,C10:3.0 D4.5:2.4 E10:169.6,0,0,0,,7,0
 Outlines/feeds_N17_outer_guide_0_channel_o_yn.nc,feeds_N17_outer_guide_0_channel,1,soft,370.0,30.0,16.0,outline,0,76507,171.1,E10:171.1,12,0,0,,0,7
 Outlines/feeds_N17_outer_guide_1_channel_h_yn.nc,feeds_N17_outer_guide_1_channel,1,soft,370.0,30.0,16.0,holes,6,0,175.0,C10:3.0 D4.5:2.4 E10:169.6,0,0,0,,7,0
@@ -3918,19 +3921,27 @@ Outlines/units_A-Service-holder_R7_jaw-1_body_h_zn.nc,units_A-Service-holder_R7_
 Outlines/units_A-Service-holder_R7_jaw-1_body_h_zp.nc,units_A-Service-holder_R7_jaw-1_body,1,soft,15.8,14.0,51.0,holes,11,0,65.3,C10:2.0 D2:4.3 E6X:38.5 T2:20.6,0,0,0,,0,0
 Outlines/units_A-Service-holder_R7_jaw-1_body_o_yn.nc,units_A-Service-holder_R7_jaw-1_body,1,soft,51.0,14.0,23.8,outline,0,2937,32.9,E10:32.9,19,5,0,,0,8
 Outlines/units_A-Service-holder_R7_jaw-1_body_o_zp.nc,units_A-Service-holder_R7_jaw-1_body,1,soft,15.8,14.0,51.0,outline,0,3000,49.1,E10:39.4 E6X:4.5 E4X:5.1,27,1,0,,0,0
-Outlines/units_A-Service-holder_R7_jaw-1_hanger_h_zn.nc,units_A-Service-holder_R7_jaw-1_hanger,1,steel,98.5,91.0,41.0,holes,20,0,647.7,C10:7.9 D4.5:18.2 E10:615.4 B:6.1,0,0,0,,0,0
+Outlines/units_A-Service-holder_R7_jaw-1_hanger_h_zn.nc,units_A-Service-holder_R7_jaw-1_hanger,1,steel,98.5,91.0,41.0,holes,26,0,708.6,C10:9.9 D2.5:5.4 D4.5:18.2 E10:615.4 T3:53.7 B:6.1,0,0,0,,0,0
 Outlines/units_A-Service-holder_R7_jaw-1_hanger_h_zp.nc,units_A-Service-holder_R7_jaw-1_hanger,1,steel,98.5,91.0,41.0,holes,16,0,102.5,C10:4.0 D3.3:7.2 D4.2:9.3 E4:81.9,0,0,0,,0,0
 Outlines/units_A-Service-holder_R7_jaw-1_hanger_o_zn.nc,units_A-Service-holder_R7_jaw-1_hanger,1,steel,98.5,91.0,50.0,outline,0,0,1511.5,H10:1511.5,48,0,0,,9,0
 Outlines/units_A-Service-holder_R7_jaw-1_hanger_o_zp.nc,units_A-Service-holder_R7_jaw-1_hanger,1,steel,98.5,91.0,50.0,outline,0,297090,8976.3,H10:4474.8 E10:210.7 H10L:3773.8 E10L:516.9,675,233,0,,0,9
+Outlines/units_A-Service-holder_R7_jaw-1_home_flag_h_xn.nc,units_A-Service-holder_R7_jaw-1_home_flag,1,soft,28.0,8.0,22.5,holes,3,0,8.0,D2.5:1.1 T3:6.9,0,0,0,,0,0
+Outlines/units_A-Service-holder_R7_jaw-1_home_flag_h_zn.nc,units_A-Service-holder_R7_jaw-1_home_flag,1,soft,28.0,22.5,8.0,holes,2,0,3.2,C10:1.0 D8:2.2,0,0,0,,0,0
+Outlines/units_A-Service-holder_R7_jaw-1_home_flag_o_zn.nc,units_A-Service-holder_R7_jaw-1_home_flag,1,soft,28.0,22.5,8.0,outline,0,2408,36.9,E10:24.2 E6:12.8,14,0,0,,0,0
+Outlines/units_A-Service-holder_R7_jaw-1_home_flag_o_zp.nc,units_A-Service-holder_R7_jaw-1_home_flag,1,soft,28.0,22.5,8.0,outline,0,2075,30.4,E10:17.4 E6:13.0,12,0,0,,0,0
 Outlines/units_A-Service-holder_R7_jaw1_body_f_xp.nc,units_A-Service-holder_R7_jaw1_body,1,soft,51.0,23.8,15.0,outline,0,0,4.9,E10:4.9,1,0,0,,1,0
 Outlines/units_A-Service-holder_R7_jaw1_body_f_yp.nc,units_A-Service-holder_R7_jaw1_body,1,soft,51.0,14.0,23.8,outline,0,0,15.8,E10:15.8,6,0,0,,8,0
 Outlines/units_A-Service-holder_R7_jaw1_body_h_zn.nc,units_A-Service-holder_R7_jaw1_body,1,soft,15.8,14.0,51.0,holes,5,0,9.5,C10:1.0 D8:2.6 E6X:5.9,0,0,0,"2 of 5, hole 8.5 mm, 31 mm deep: no cutter is so slim and so long",0,0
 Outlines/units_A-Service-holder_R7_jaw1_body_h_zp.nc,units_A-Service-holder_R7_jaw1_body,1,soft,15.8,14.0,51.0,holes,11,0,65.3,C10:2.0 D2:4.3 E6X:38.5 T2:20.6,0,0,0,,0,0
 Outlines/units_A-Service-holder_R7_jaw1_body_o_yn.nc,units_A-Service-holder_R7_jaw1_body,1,soft,51.0,14.0,23.8,outline,0,2937,32.9,E10:32.9,19,5,0,,0,8
 Outlines/units_A-Service-holder_R7_jaw1_body_o_zp.nc,units_A-Service-holder_R7_jaw1_body,1,soft,15.8,14.0,51.0,outline,0,3000,49.1,E10:39.4 E6X:4.5 E4X:5.1,27,1,0,,0,0
+Outlines/units_A-Service-holder_R7_jaw1_home_flag_h_xn.nc,units_A-Service-holder_R7_jaw1_home_flag,1,soft,28.0,8.0,22.5,holes,3,0,8.0,D2.5:1.1 T3:6.9,0,0,0,,0,0
+Outlines/units_A-Service-holder_R7_jaw1_home_flag_h_zn.nc,units_A-Service-holder_R7_jaw1_home_flag,1,soft,28.0,22.5,8.0,holes,2,0,3.2,C10:1.0 D8:2.2,0,0,0,,0,0
+Outlines/units_A-Service-holder_R7_jaw1_home_flag_o_zn.nc,units_A-Service-holder_R7_jaw1_home_flag,1,soft,28.0,22.5,8.0,outline,0,2408,36.9,E10:24.2 E6:12.8,14,0,0,,0,0
+Outlines/units_A-Service-holder_R7_jaw1_home_flag_o_zp.nc,units_A-Service-holder_R7_jaw1_home_flag,1,soft,28.0,22.5,8.0,outline,0,2075,30.4,E10:17.4 E6:13.0,12,0,0,,0,0
 Outlines/units_C-Dry-pattern-bench_R4_plate_h_xn.nc,units_C-Dry-pattern-bench_R4_plate,1,soft,84.0,70.0,16.0,holes,8,0,108.4,C10:4.0 D4.5:5.8 E10:98.6,0,0,0,,8,0
 Outlines/units_C-Dry-pattern-bench_R4_plate_o_xp.nc,units_C-Dry-pattern-bench_R4_plate,1,soft,84.0,70.0,16.0,outline,0,11944,408.9,E10:77.7 E3X:331.2,378,0,0,,0,8
-Outlines/units_E-Drive_R2_plate_h_zn.nc,units_E-Drive_R2_plate,1,soft,98.996,74.0,16.0,holes,8,0,154.1,C10:3.0 D4.5:4.3 E10:144.8 B:2.1,0,0,0,,8,0
+Outlines/units_E-Drive_R2_plate_h_zn.nc,units_E-Drive_R2_plate,1,soft,98.996,74.0,16.0,holes,14,0,186.8,C10:5.0 D2.5:4.4 D4.5:4.3 E10:144.8 T3:26.3 B:2.1,0,0,0,,8,0
 Outlines/units_E-Drive_R2_plate_h_zp.nc,units_E-Drive_R2_plate,1,soft,98.996,74.0,8.0,holes,10,0,20.0,D3.3:3.8 E10:13.5 B:2.7,0,0,0,,0,0
 Outlines/units_E-Drive_R2_plate_o_zp.nc,units_E-Drive_R2_plate,1,soft,98.996,74.0,16.0,outline,0,13094,449.0,E10:98.2 E4:15.7 E3X:335.1,400,0,0,,0,8
 Outlines/units_E-Metrology_R3_housing_f_zn.nc,units_E-Metrology_R3_housing,1,soft,98.0,72.0,40.0,outline,0,0,41.7,E10:41.7,2,0,0,,2.2,0
@@ -3970,12 +3981,19 @@ Outlines/units_E-Winder_R9_block_h_zp.nc,units_E-Winder_R9_block,1,soft,52.0,40.
 Outlines/units_H-Assembly-jig_R7_-25_body_f_xp.nc,units_H-Assembly-jig_R7_-25_body,1,soft,42.0,18.0,20.0,outline,0,0,6.9,E10:6.9,2,0,0,,2.4,0
 Outlines/units_H-Assembly-jig_R7_-25_body_h_zn.nc,units_H-Assembly-jig_R7_-25_body,1,soft,18.0,17.6,42.0,holes,14,0,23.8,C10:5.0 D8:6.7 E6X:12.2,0,0,0,"8 of 14, hole 1.6 mm, 8 mm deep: no cutter is so slim and so long",0,0
 Outlines/units_H-Assembly-jig_R7_-25_body_h_zp.nc,units_H-Assembly-jig_R7_-25_body,1,soft,18.0,17.6,42.0,holes,3,0,48.7,C10:1.0 D8:6.6 E6X:41.1,0,0,0,,0,0
-Outlines/units_H-Assembly-jig_R7_-25_plate_h_zn.nc,units_H-Assembly-jig_R7_-25_plate,1,soft,165.484,61.5,16.0,holes,8,0,177.8,C10:4.0 D3.3:8.1 E10:165.8,0,0,0,,8,0
-Outlines/units_H-Assembly-jig_R7_-25_plate_h_zp.nc,units_H-Assembly-jig_R7_-25_plate,1,soft,165.484,61.5,8.0,holes,4,0,10.8,E10:7.3 B:3.4,0,0,0,,0,0
+Outlines/units_H-Assembly-jig_R7_-25_home_flag_h_zn.nc,units_H-Assembly-jig_R7_-25_home_flag,1,soft,28.0,21.0,18.6,holes,2,0,9.4,C10:1.0 D8:2.9 E6X:5.5,0,0,0,,0,0
+Outlines/units_H-Assembly-jig_R7_-25_home_flag_h_zp.nc,units_H-Assembly-jig_R7_-25_home_flag,1,soft,28.0,21.0,18.6,holes,3,0,24.7,C10:1.0 D4.2:2.3 T6:21.5,0,0,0,,0,0
+Outlines/units_H-Assembly-jig_R7_-25_home_flag_o_zn.nc,units_H-Assembly-jig_R7_-25_home_flag,1,soft,28.0,21.0,18.6,outline,0,3772,39.0,E10:39.0,13,14,0,,0,0
+Outlines/units_H-Assembly-jig_R7_-25_home_flag_o_zp.nc,units_H-Assembly-jig_R7_-25_home_flag,1,soft,28.0,21.0,18.6,outline,0,7038,69.1,E10:69.1,23,4,0,,0,0
+Outlines/units_H-Assembly-jig_R7_-25_plate_h_zn.nc,units_H-Assembly-jig_R7_-25_plate,1,soft,165.484,61.5,16.0,holes,18,0,236.7,C10:5.9 D2.5:4.4 D3.3:8.1 E10:184.6 T3:26.3 B:7.4,0,0,0,,8,0
 Outlines/units_H-Assembly-jig_R7_-25_plate_o_zp.nc,units_H-Assembly-jig_R7_-25_plate,1,soft,165.484,61.5,16.0,outline,0,18452,804.8,E10:126.5 E3X:678.2,786,0,0,,0,8
 Outlines/units_H-Assembly-jig_R7_25_body_f_xp.nc,units_H-Assembly-jig_R7_25_body,1,soft,42.0,18.0,20.0,outline,0,0,6.9,E10:6.9,2,0,0,,2.4,0
 Outlines/units_H-Assembly-jig_R7_25_body_h_zn.nc,units_H-Assembly-jig_R7_25_body,1,soft,18.0,17.6,42.0,holes,14,0,23.8,C10:5.0 D8:6.7 E6X:12.2,0,0,0,"8 of 14, hole 1.6 mm, 8 mm deep: no cutter is so slim and so long",0,0
 Outlines/units_H-Assembly-jig_R7_25_body_h_zp.nc,units_H-Assembly-jig_R7_25_body,1,soft,18.0,17.6,42.0,holes,3,0,48.7,C10:1.0 D8:6.6 E6X:41.1,0,0,0,,0,0
+Outlines/units_H-Assembly-jig_R7_25_home_flag_h_zn.nc,units_H-Assembly-jig_R7_25_home_flag,1,soft,28.0,21.0,18.6,holes,2,0,9.4,C10:1.0 D8:2.9 E6X:5.5,0,0,0,,0,0
+Outlines/units_H-Assembly-jig_R7_25_home_flag_h_zp.nc,units_H-Assembly-jig_R7_25_home_flag,1,soft,28.0,21.0,18.6,holes,3,0,24.7,C10:1.0 D4.2:2.3 T6:21.5,0,0,0,,0,0
+Outlines/units_H-Assembly-jig_R7_25_home_flag_o_zn.nc,units_H-Assembly-jig_R7_25_home_flag,1,soft,28.0,21.0,18.6,outline,0,3772,39.0,E10:39.0,13,14,0,,0,0
+Outlines/units_H-Assembly-jig_R7_25_home_flag_o_zp.nc,units_H-Assembly-jig_R7_25_home_flag,1,soft,28.0,21.0,18.6,outline,0,7038,69.1,E10:69.1,23,4,0,,0,0
 Outlines/units_H-Form-press_R4_plate_h_yn.nc,units_H-Form-press_R4_plate,1,steel,105.0,60.0,8.0,holes,8,0,21.8,C10:4.0 D5.5:17.8,0,0,0,,0,0
 Outlines/units_H-Form-press_R4_plate_o_yp.nc,units_H-Form-press_R4_plate,1,steel,105.0,60.0,8.0,outline,0,12128,341.7,H10:267.0 E10:74.7,98,0,0,,0,0
 Outlines/units_H-Mill-drill_R5_lug_h_yn.nc,units_H-Mill-drill_R5_lug,1,soft,50.0,40.0,12.0,holes,4,0,5.6,C10:2.0 D5.5:3.6,0,0,0,,0,0
@@ -4008,9 +4026,12 @@ Outlines/units_N08_R5_bracket_h_zp.nc,units_N08_R5_bracket,1,steel,24.0,21.0,40.
 Outlines/units_N08_R5_bracket_o_xp.nc,units_N08_R5_bracket,1,steel,40.5,24.0,25.0,outline,0,15167,1395.2,H10:371.4 E10:306.0 E6:368.5 E6X:349.2,488,13,0,,4,0
 Outlines/units_N08_R5_bracket_o_zp.nc,units_N08_R5_bracket,1,steel,24.0,21.0,40.5,outline,0,6961,458.9,H10:111.9 E10:97.0 H10L:153.4 E10L:96.6,316,0,0,,0,0
 Outlines/units_N11_R4_angle_h_yn.nc,units_N11_R4_angle,1,steel,60.702,33.5,50.4,holes,8,0,16.3,C10:4.0 D4.5:12.3,0,0,0,,0,0
-Outlines/units_N11_R4_angle_h_zp.nc,units_N11_R4_angle,1,steel,60.702,50.4,33.5,holes,10,0,414.9,D4.5:11.3 E10:399.9 B:3.7,0,0,0,,0,0
+Outlines/units_N11_R4_angle_h_zp.nc,units_N11_R4_angle,1,steel,60.702,50.4,33.5,holes,16,0,486.1,C10:2.0 D2.5:7.1 D4.5:11.3 E10:399.9 T3:62.1 B:3.7,0,0,0,,0,0
 Outlines/units_N11_R4_angle_o_zn.nc,units_N11_R4_angle,1,steel,60.702,50.4,50.0,outline,0,78936,2898.1,H10:1769.2 E10:93.0 H10L:827.0 E10L:208.9,481,17,0,,0,16.5
 Outlines/units_N11_R4_angle_o_zp.nc,units_N11_R4_angle,1,steel,60.702,50.4,50.0,outline,0,974,1336.1,H10:1216.4 E10:28.2 E6:56.3 E4:35.2,146,0,0,,16.5,0
+Outlines/units_N11_R4_home_flag_h_zp.nc,units_N11_R4_home_flag,1,soft,24.0,15.95,5.8,holes,4,0,2.0,C10:2.0,0,0,0,"2 of 4, hole 2.2 mm, 5 mm deep: no cutter is so slim and so long",0,0
+Outlines/units_N11_R4_home_flag_o_zn.nc,units_N11_R4_home_flag,1,soft,24.0,15.95,5.8,outline,0,912,15.9,E10:15.9,6,0,0,,0,0
+Outlines/units_N11_R4_home_flag_o_zp.nc,units_N11_R4_home_flag,1,soft,24.0,15.95,5.8,outline,0,863,13.0,E10:13.0,5,0,0,,0,0
 Outlines/units_N11_R4_nose_h_yp.nc,units_N11_R4_nose,1,steel,44.8,20.0,20.0,holes,6,0,66.7,C10:2.0 D3.3:5.0 T4:59.7,0,0,0,,0,0
 Outlines/units_N11_R4_nose_h_zn.nc,units_N11_R4_nose,1,steel,20.0,20.0,44.8,holes,14,0,566.1,C10:4.0 D2.5:16.3 E10:390.5 T3:149.6 B:5.7,0,0,0,,0,0
 Outlines/units_N11_R4_nose_h_zp.nc,units_N11_R4_nose,1,steel,20.0,20.0,44.8,holes,4,0,195.6,E10:195.6,0,0,0,"2 of 4, hole 9.5 mm, 34 mm deep: no cutter is so slim and so long",0,0
@@ -4031,7 +4052,7 @@ Programs/A-Datum-press/013_zn.nc,A-Datum-press_013,1,steel,40.0,24.0,24.0,holes,
 Programs/A-Datum-press/015_zn.nc,A-Datum-press_015,1,steel,40.0,24.0,24.0,holes,6,0,71.1,C10:2.0 D4.5:6.7 E4:62.4,0,0,0,,0,0
 Programs/A-Datum-press/016_zp.nc,A-Datum-press_016,1,soft,30.0,30.0,12.0,holes,12,0,61.0,C10:4.0 D3.3:8.9 T4:48.2,0,0,0,,0,0
 Programs/A-Datum-press/021_yp.nc,A-Datum-press_021,1,steel,36.0,30.0,36.0,holes,22,0,149.2,C10:5.9 D2.5:5.2 D4.2:39.5 D6.5:36.9 D3.3:14.3 T3:47.3,0,0,0,"4 of 22, hole 6.5 mm, 29 mm deep: no cutter is so slim and so long",0,0
-Programs/A-Datum-press/021_zp.nc,A-Datum-press_021,1,steel,36.0,36.0,30.0,holes,12,0,334.3,C10:4.0 D2.5:6.4 D4.2:6.5 D6.5:5.5 E4X:101.4 T3:55.1 T8:155.4,0,0,0,,0,0
+Programs/A-Datum-press/021_zp.nc,A-Datum-press_021,1,steel,36.0,36.0,30.0,holes,12,0,319.0,C10:4.0 D2:6.3 D4.2:6.5 D6.5:5.5 E4X:101.4 T2:40.0 T8:155.4,0,0,0,,0,0
 Programs/A-Datum-press/022_zn.nc,A-Datum-press_022,1,steel,36.0,36.0,236.0,holes,0,0,0,,0,0,0,too big,0,0
 Programs/A-Datum-press/023_zn.nc,A-Datum-press_023,1,steel,36.0,36.0,236.0,holes,0,0,0,,0,0,0,too big,0,0
 Programs/A-Datum-press/025_yn.nc,A-Datum-press_025,1,steel,370.0,32.0,76.0,holes,6,0,192.0,C10:2.0 D4.2:10.0 T6:180.0,0,0,0,,0,0
@@ -4101,7 +4122,7 @@ Programs/A-Regrip-cradle/037_zn.nc,A-Regrip-cradle_037,1,soft,44.0,44.0,116.0,ho
 Programs/A-Regrip-cradle/038_xp.nc,A-Regrip-cradle_038,1,soft,152.0,16.0,20.0,holes,20,0,123.1,C10:7.9 D3.3:2.7 D4.5:6.9 D5:3.3 E4X:83.9 T4:18.4,0,0,0,"2 of 20, hole 2.9 mm, 22 mm deep: no cutter is so slim and so long",0,0
 Programs/A-Regrip-cradle/038_zp.nc,A-Regrip-cradle_038,1,soft,152.0,20.0,16.0,holes,24,0,95.3,C10:7.9 D2.5:13.1 D4.5:5.9 E4:8.4 T3:60.1,0,0,0,,0,0
 Programs/A-Regrip-cradle/042_yp.nc,A-Regrip-cradle_042,1,soft,19.0,14.0,8.0,holes,3,0,6.6,C10:1.0 D4.5:1.4 E4:4.2,0,0,0,,0,0
-Programs/A-Regrip-cradle/043_yp.nc,A-Regrip-cradle_043,1,soft,19.0,14.0,8.0,holes,3,0,21.3,C10:1.0 D4.2:1.4 T6:18.9,0,0,0,,0,0
+Programs/A-Regrip-cradle/043_yn.nc,A-Regrip-cradle_043,1,soft,19.0,14.0,8.0,holes,3,0,6.6,C10:1.0 D4.5:1.4 E4:4.2,0,0,0,,0,0
 Programs/A-Regrip-cradle/044_xp.nc,A-Regrip-cradle_044,1,soft,10.0,6.0,24.0,holes,3,0,9.4,C10:1.0 D2:1.7 T2:6.7,0,0,0,,0,0
 Programs/A-Regrip-cradle/044_zp.nc,A-Regrip-cradle_044,1,soft,24.0,10.0,6.0,holes,3,0,13.2,C10:1.0 D3.3:1.2 T4:10.9,0,0,0,,0,0
 Programs/A-Regrip-cradle/045_xp.nc,A-Regrip-cradle_045,1,soft,10.0,6.0,24.0,holes,3,0,9.4,C10:1.0 D2:1.7 T2:6.7,0,0,0,,0,0

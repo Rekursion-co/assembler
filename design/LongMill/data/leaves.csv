@@ -339,9 +339,6 @@ Programs,N05_002,1,108 x 18 x 18,2,only a vice holds it
 Programs,N05_003,1,108 x 18 x 18,2,only a vice holds it
 Programs,N05_004,1,110 x 100 x 14,3,cutter too long over so high a blank
 Programs,N05_005,1,110 x 100 x 14,3,cutter too long over so high a blank
-Outlines,N05_010,1,40 x 15 x 14,3,only a vice holds it
-Outlines,N05_011,1,40 x 15 x 14,3,only a vice holds it
-Outlines,N05_014,1,40 x 15 x 14,3,only a vice holds it
 Programs,N06_011,1,175 x 40 x 20,4,no place for the clamps
 Programs,N06_013,1,135 x 30 x 7,2,no place for the clamps
 Programs,N06_014,1,135 x 30 x 7,2,no place for the clamps
@@ -443,6 +440,7 @@ Programs,S-Utility-witness_034,1,116 x 48 x 46.92,2,only a vice holds it
 Programs,S-Utility-witness_035,1,116 x 48 x 46.92,2,only a vice holds it
 Programs,S-Utility-witness_036,1,116 x 48 x 46.92,2,only a vice holds it
 Programs,S-Utility-witness_037,1,116 x 48 x 46.92,2,only a vice holds it
+Outlines,feeds_A-Datum-press_cell_seat_housing,1,28 x 28 x 9.6,2,no place for the clamps
 Outlines,feeds_E-Conversion_Y1_belt_clamp,1,40 x 22.5 x 5,3,too thin to be turned over
 Outlines,feeds_E-Winder_coupler_sleeve,1,40 x 12 x 10,4,no cutter reaches it
 Outlines,feeds_N01_F4_a_plate_inner,1,93.2 x 42 x 6,2,too thin to be turned over
@@ -478,7 +476,8 @@ Outlines,feeds_N17_X1_cover,1,757 x 70 x 41,3,both sides reach below the bars
 Outlines,feeds_N17_X1_lug,1,40 x 24 x 8,1,only a vice holds it
 Outlines,feeds_N17_X1_lug_clamp,1,40 x 24 x 5.4,3,no place for the clamps
 Outlines,feeds_N17_X1_roof_clamp,1,26 x 24 x 6.4,3,only a vice holds it
-Outlines,feeds_N17_leaf_leaf,10,221.6 x 70 x 5.6,2,both sides reach below the bars
+Outlines,feeds_N17_Z3_lug,1,16 x 9.6 x 2.5,1,no place for the clamps
+Outlines,feeds_N17_leaf_leaf,10,235 x 70 x 8.2,3,both sides reach below the bars
 Outlines,feeds_N18_F6_0a_side_free,1,810 x 49.275 x 5,2,too thin to be turned over
 Outlines,feeds_N18_F6_0a_side_motor,1,810 x 49.275 x 5,2,too thin to be turned over
 Outlines,feeds_N18_F6_0b_side_free,1,810 x 49.275 x 5,2,too thin to be turned over
