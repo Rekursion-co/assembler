@@ -50,9 +50,9 @@ H-Mill-drill,saddle,fixed,4,19.0,"Clamp drive motor, Part eye, X servo way-1 mot
 H-Mill-drill,quill,fixed,2,15.0,"H-Mill-drill_R5 motor, Spring draw spindle motor",free,U loop,z,35.0,45.0,219,1051.3 2377.8 724.8,19x109x120,1051.3 2332.8 710.0,1051.3 2422.8 692.5,5.8,47.8
 H-Polymer,mid,fixed,2,8.0,"braked lift-1 motor, braked lift1 motor",free,U loop,y,295.0,30.0,302,1152.0 2217.0 555.0,12x361x72,1152.0 2387.5 585.0,1152.0 2240.0 525.0,4.0,19.0
 H-Polymer,sled,mid,2,1.0,"braked lift-1 motor, braked lift1 motor",free,"U loop, flat cable",y,295.0,10.0,239,839.5 2168.8 575.5,15x338x25,839.5 2327.5 585.5,839.5 2180.0 565.5,54.0,50.0
-H-Polymer,x,y,3,13.0,"IR and profile, Z screw module motor, heater",free,U loop,x,126.0,45.0,264,993.3 2140.5 779.6,210x107x17,947.6 2185.5 779.6,961.6 2095.5 779.6,13.5,90.9
+H-Polymer,x,y,3,13.0,"IR and profile, Z screw module motor, heater",free,U loop,x,126.0,45.0,327,1001.8 2140.5 767.6,210x107x17,1019.6 2185.5 767.6,1096.6 2095.5 767.6,24.9,84.4
 H-Polymer,y,fixed,4,16.0,"IR and profile, X stage motor, Z screw module motor, heater",free,U loop,y,78.0,45.0,240,920.0 2431.5 837.5,110x163x20,965.0 2399.0 837.5,875.0 2399.0 837.5,3.9,10.5
-H-Polymer,head,x,2,1.0,"IR and profile, heater",free,"U loop, flat cable",z,71.8,10.0,127,998.5 2197.5 707.2,15x25x114,998.5 2187.5 754.4,998.5 2207.5 718.5,11.1,19.0
+H-Polymer,head,x,2,1.0,"IR and profile, heater",free,"U loop, flat cable",z,71.8,10.0,127,991.5 2204.5 707.2,25x15x114,981.5 2204.5 754.4,1001.5 2204.5 718.5,33.1,25.0
 H-Stock-saw,tow,fixed,1,8.0,EPM coupler,free,U loop,y,300.0,30.0,304,1091.0 2210.0 515.0,12x366x72,1091.0 2337.0 545.0,1091.0 2187.0 485.0,6.0,9.0
 H-Stock-saw,tray,fixed,4,16.0,"Encoded stop, Index motor motor, Lock screw-177 motor, Lock screw-234 motor",free,U loop,y,300.0,45.0,351,769.3 1999.8 536.0,20x385x110,769.3 2117.3 581.0,769.3 1967.3 491.0,4.2,11.0
 H-Stock-saw,head,fixed,2,15.0,"H-Stock-saw_R6 motor, Head motor",free,U loop,z,56.0,45.0,243,794.5 2167.5 730.2,109x19x140,749.5 2167.5 726.0,839.5 2167.5 684.0,29.0,111.2

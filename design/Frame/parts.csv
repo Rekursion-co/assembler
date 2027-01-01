@@ -23,24 +23,24 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 022,Nest spacer,21,MAKE,EN AW-6082-T6,242x502x3,0.984,"as machined, bare",mechanical,150.0,10
 023,Nest spacer,22,MAKE,EN AW-6082-T6,242x502x3,0.984,"as machined, bare",mechanical,150.0,10
 024,Nest spacer,23,MAKE,EN AW-6082-T6,242x502x3,0.984,"as machined, bare",mechanical,75.0,2
-025,Edge standard,24,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,48
-026,Edge standard,25,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,48
-027,Edge standard,26,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,48
-028,Edge standard,27,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,48
-029,Edge standard,28,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,38
-030,Edge standard,29,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,36
-031,Edge standard,30,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,42
-032,Edge standard,31,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,30
-033,Edge standard,32,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,38
-034,Edge standard,33,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,36
-035,Edge standard,34,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,36
-036,Edge standard,35,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,36
-037,Edge standard,36,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,36
-038,Edge standard,37,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,36
-039,Edge standard,38,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,36
-040,Edge standard,39,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,36
-041,Edge standard,40,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,30
-042,Edge standard,41,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9787,38
+025,Edge standard,24,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,48
+026,Edge standard,25,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,48
+027,Edge standard,26,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,48
+028,Edge standard,27,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,48
+029,Edge standard,28,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,38
+030,Edge standard,29,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,36
+031,Edge standard,30,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,42
+032,Edge standard,31,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,30
+033,Edge standard,32,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,38
+034,Edge standard,33,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,36
+035,Edge standard,34,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,36
+036,Edge standard,35,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,36
+037,Edge standard,36,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,36
+038,Edge standard,37,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,36
+039,Edge standard,38,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,36
+040,Edge standard,39,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,36
+041,Edge standard,40,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,30
+042,Edge standard,41,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",30x30x2760,6.51,"primer and one coat, but threads, fits and contact faces bare",mechanical,9786,38
 043,Shelf panel,42,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,523,10
 044,Shelf panel,43,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,542,10
 045,Shelf panel,44,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,502,8
@@ -89,8 +89,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 088,Shelf panel,87,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,401,6
 089,Shelf panel,88,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,425,4
 090,Shelf panel,89,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,467,2
-091,Shelf panel,90,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,517,5
-092,Shelf panel,91,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,476,4
+091,Shelf panel,90,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,515,10
+092,Shelf panel,91,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,474,6
 093,Shelf panel,92,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,394,3
 094,Shelf panel,93,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.24,"primer and one coat, but threads, fits and contact faces bare",mechanical,560,4
 095,Shelf panel,94,MAKE,"steel: tubes C350 or S355J2H, sheet, plate, bar and angle grade 250 or S275JR",410x828x22,12.83,"primer and one coat, but threads, fits and contact faces bare",mechanical,868,2

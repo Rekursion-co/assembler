@@ -98,8 +98,7 @@ H096,H-Form-press,Datum probe,D2MQ-1,in,pocket block,14x30x3,,0,bonded or clampe
 H097,H-Form-press,Load cell,FX293X-100A-0200-L,in,pocket block,38x122x10,,0,bonded or clamped with its part,39.6,"aluminium 6082, milled",1,44.22,clean
 H098,H-Form-press,Thickness laser,HG-C1030-P,beside,block with arm,58x36x42,,1,bore 1,10.0,"PETG, printed",1,9.89,clean
 H099,H-Mill-drill,Part eye,EX-14A-PN,in,block with arm,18x24x16,,2,bore 2 thread 2,10.0,"PETG, printed",1,5.28,clean
-H100,H-Polymer,IR and profile,MLX90614ESF-BCI-000-TU,in,pocket block,24x24x19,,0,bonded or clamped with its part,35.0,"ASA, printed",1,10.38,clean
-H102,H-Polymer,heater,ACC02HTR41740,in,pocket block,26x24x22,,1,sunk 1,35.0,"ASA, printed",1,9.02,clean
+H100,H-Polymer,IR and profile,MLX90614ESF-BCI-000-TU,in,pocket block,24x24x19,,2,sunk 2,10.0,"ASA, printed",1,9.45,clean
 H103,H-Stock-saw,EPM coupler,1266240,in,pocket block,50x20x22,,0,bonded or clamped with its part,98.6,"aluminium 6082, milled",1,5.36,clean
 H104,H-Stock-saw,Encoded stop,E2S-W15 1M,in,pocket block,11x29x26,,2,bore 2,10.0,"PETG, printed",1,5.51,clean
 H105,H-Stock-saw,Lot and length camera,IMX335-USB,in,block with arm,87x30x60,,2,thread 2,10.0,"PETG, printed",1,60.75,clean

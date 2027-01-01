@@ -126,7 +126,7 @@ J168,x,,2,20,8,40,0.5,Table
 J174,x,,25,10,11,20,0.5,Clamp drive rail
 J178,y,12,,16,0,24,0.5,Pan lip-1
 J183,x,,23,39.45,97.5,126.5,1.5,X stage rail
-J186,z,20,56.5,,0,10,0.5,band of X stage
+J186,z,43,56.5,,10,29,0.5,band of X stage
 J187,z,8,72.95,,0,24,0.5,transfer drive-1 second stage rail
 J189,x,,19.5,40,6,30,0.5,J190 transfer drive-1 second stage carriage
 J189,y,6,,31,19.5,27.5,0.5,transfer drive-1 second stage rail
@@ -137,6 +137,7 @@ J196,z,24,24,,30,50,2,braked lift1 wall 1
 J197,x,,22,28,0,32,1,transfer drive1 second stage belt loop
 J199,x,,36,3.45,5,21,0.5,truck-1
 J202,x,,36,3.45,7,23,0.5,truck1
+J208,y,40,,40,4,32,1,J184 X stage rack
 J209,y,32,,30,40,68,1.5,Z screw module cover
 J210,y,16,,26,12,40,0.5,Lock screw-177 rail
 J210,z,32,36.02,,11.5,23.5,1,J211 Lock screw-177 nut

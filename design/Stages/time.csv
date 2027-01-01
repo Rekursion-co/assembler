@@ -2,7 +2,7 @@ machine,fit_h,bought_parts,made_parts
 A-Datum-press,6.75,22,26
 A-Lead-comb,7.5,26,28
 A-Regrip-cradle,8.2,24,29
-A-Service-holder,6.42,26,20
+A-Service-holder,6.55,26,22
 C-Board-production,8.27,25,25
 C-Dry-pattern-bench,5.86,22,21
 C-Forge-verification,7.66,27,27
@@ -24,7 +24,7 @@ H-Finger-jig,2.15,6,6
 H-Finishing,7.39,21,24
 H-Form-press,4.42,11,12
 H-Mill-drill,13.23,44,45
-H-Polymer,17.52,56,66
+H-Polymer,18.72,61,68
 H-Stock-saw,9.42,31,36
 H-Turning,6.4,26,21
 L-Dispatch-station,1.3,2,4

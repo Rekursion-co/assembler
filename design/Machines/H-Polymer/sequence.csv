@@ -1,5 +1,5 @@
 step,fit,units,members,route,path,joints,minutes
-0,028 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+0,027 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
 1,009 nest envelope (start a bench sub-assembly),1,43,,place in bench vice or on datum plate,,2
 2,005 tagged sheet,1,42,"[[1, -1, 0]]",+y,H-Polymer-E005:bond,5
 3,"009 nest envelope (work piece, ready)",1,43,,"put it aside: it goes into the machine when the machine runs, after its last screw",,0
@@ -25,18 +25,18 @@ step,fit,units,members,route,path,joints,minutes
 23,006 flux clamp-1,1,15,"[[1, -1, 0]]",+y,H-Polymer-E028:screw 2xM4x6 1.9 Nm,1.7
 24,008 shutter,1,32,"[[2, 1, 0]]",-z,H-Polymer-E004:plain slide,3
 25,030 Shutter tape clamp,1,A3,"[[2, 1, 0]]",-z,H-Polymer-A3-shutter:screw 2xM2.5x6 0.11 Nm,2.0
-26,015 heater,1,39,"[[1, -1, 0]]",+y,H-Polymer-E024:screw 1xM4x8 1.9 Nm,1.4
-27,012 nozzle,1,40,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,H-Polymer-E026:threaded stud,3
-28,016 IR and profile,1,41,"[[1, -1, 0]]",+y,H-Polymer-E025:screw 2xM4x8 1.4 Nm,1.7
-29,017 sealed PLA cartridge,1,4,"[[2, 1, 0]]",-z,"H-Polymer-E006:screw 6xM4x10 1.9 Nm (gone, see brackets.csv); H-Polymer-E007:screw 2xM4x8 1.4 Nm (gone, see brackets.csv)",1
+26,015 heater,1,39,"[[2, -1, 30], [1, -1, 0]]",+y then +z last 30 mm,"H-Polymer-L39-38:threaded body (gone, see brackets.csv)",3
+27,012 nozzle,1,40,"[[1, -1, 0]]",+y,"H-Polymer-L40-39:screw 1xM2.5x8 0.46 Nm (gone, see brackets.csv)",1
+28,017 sealed PLA cartridge,1,4,"[[2, 1, 0]]",-z,"H-Polymer-E006:screw 6xM4x10 1.9 Nm (gone, see brackets.csv); H-Polymer-E007:screw 2xM4x8 1.4 Nm (gone, see brackets.csv)",1
+29,016 IR and profile,1,41,"[[1, -1, 0]]",+y,H-Polymer-L41-38:screw 2xM2.5x8 0.46 Nm,2.0
 30,018 middle,1,31,"[[2, 1, 0]]",-z,H-Polymer-E029:plain slide,3
 31,021 Y linear motor1,1,18,"[[1, 1, 0]]",-y,"H-Polymer-E032:screw 10xM4x10 1.4 Nm (gone, see brackets.csv)",1
 32,023 truck1,1,19,"[[1, 1, 0]]",-y,"H-Polymer-E018:screw 2xM4x10 1.9 Nm (gone, see brackets.csv)",1
 33,025 back,1,28,"[[2, 1, 0]]",-z,H-Polymer-K01-28:screw 2xM4x12 0.47 Nm; H-Polymer-K02-28:screw 2xM4x12 0.47 Nm,2.4
 34,040 Corner block lid 2,1,K10,"[[2, 1, 0]]",-z,H-Polymer-K10-17:screw 2xM4x25 1.8 Nm,1.7
 35,038 Corner block lid wall-1 2,1,K08,"[[2, 1, 0]]",-z,H-Polymer-K08-6:screw 2xM4x25 1.8 Nm,1.7
-36,027 lid,1,29,"[[2, 1, 0]]",-z,H-Polymer-K08-29:screw 2xM4x12 0.47 Nm; H-Polymer-K10-29:screw 2xM4x12 0.47 Nm,2.4
-37,029 Shutter hoist motor,1,A1 A2,"[[1, -1, 0]]",+y,"H-Polymer-A1-lid:screw 2xM4x10 0.47 Nm (gone, see brackets.csv)",1
+36,028 lid body 1,1,29a 29b 29c 29d,"[[2, 1, 0]]",-z,H-Polymer-K08-29:screw 2xM4x12 0.47 Nm; H-Polymer-K10-29:screw 2xM4x12 0.47 Nm,2.4
+37,029 Shutter hoist motor,1,A1 A2,"[[1, -1, 0]]",+y,"H-Polymer-A1-lid_body_3:screw 2xM4x10 0.47 Nm (gone, see brackets.csv)",1
 38,039 Corner block lid 1,1,K09,"[[0, -1, 12], [1, -1, 0]]",+y then +x last 12 mm,H-Polymer-K09-29:screw 2xM4x12 0.47 Nm; H-Polymer-K09-17:screw 2xM4x12 1.9 Nm,2.4
 39,037 Corner block lid wall-1 1,1,K07,"[[0, 1, 12], [1, -1, 0]]",+y then -x last 12 mm,H-Polymer-K07-29:screw 2xM4x12 0.47 Nm; H-Polymer-K07-6:screw 2xM4x25 1.8 Nm,2.4
 40,042 Corner block header lid 2,1,K12,"[[1, -1, 0]]",+y,H-Polymer-K12-29:screw 1xM4x12 0.47 Nm,1.4

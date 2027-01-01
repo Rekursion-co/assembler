@@ -7,7 +7,7 @@ Made by `python tools/partner.py`. Change [planning/gates.csv](../planning/gates
 ## What v1 is
 
 - **In:** 33 kinds of machines in one frame, the four cells for motors, milling, turning with grinding, and measuring, their cabinets, the guard, the control program, and the workshop to build it all. The list is [design/FirstLine](../design/FirstLine/README.md).
-- **Out:** 19 places that wait and 6 options ([first_line.csv](../planning/first_line.csv), [options](options.md)), the long mill, the axis cell and the tray lift. Their folders are in this repository too. Do not quote or build from them.
+- **Out:** 20 places that wait and 6 options ([first_line.csv](../planning/first_line.csv), [options](options.md)), the long mill, the axis cell and the tray lift. Their folders are in this repository too. Do not quote or build from them.
 - **The first product** is the small board SB8. Other products need options.
 
 ## How to contract it
@@ -29,12 +29,12 @@ Order and make parts only from a revision with a tag, and write that tag into ev
 
 | Gate | When | What has to be true | Open concerns |
 |---|---|---|---:|
-| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 19 |
+| A | Before anybody orders in quantity | The scope is frozen, the shops have answered, the people who sign have read the papers | 18 |
 | B | Before the parts of a cell are ordered | The trials of that cell on the bench have passed | 19 |
 | C | Before a cell gets power | Safety circuit, laser box, wheel guard and dust plan are signed by people who may judge them | 24 |
 | D | Before a cell makes parts of the line | The cell has shown on real parts what the calculation promises | 52 |
 | E | Before the line gets power | The electrician has measured, and every line of the validation plan for power and motion is signed | 17 |
-| F | Before the handover | The line has made real products, and each machine has passed its test sheet | 20 |
+| F | Before the handover | The line has made real products, and each machine has passed its test sheet | 22 |
 
 The cells have open points of their own, each with a gate too: `open_points.csv` in the `build` folder of [Motors](../design/Motors/build/open_points.csv), [Mill](../design/Mill/build/open_points.csv), [Lathe](../design/Lathe/build/open_points.csv) and [Gauge](../design/Gauge/build/open_points.csv).
 
@@ -112,7 +112,6 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F178 | The cells cost more than planned since their parts have prices of shops | owner | leave out the cell that is too dear and buy its parts |
 | F201 | Bearings of screws and shafts were held only in words | partner | bought screws with ends from the maker |
 | F220 | The used mill that the mill cell saves does not cover its price | owner | the third used mill and no mill cell |
-| F226 | The board loader N18 cannot hand a board to N16, N08 or N09 | owner | the line runs from the aisle without N18 |
 | F288 | With real parts the plan stands over the limit of US$150,000 | buyer | leave parts out, in the order of planning/price_plan.csv |
 | F309 | Nobody knows what is behind the door of the bought cabinet of the motor cell | buyer | ask the maker for its drawing, and cut only then |
 | F313 | Several kinds of parts in the cabinets have no known limit of temperature | buyer | count 40 degrees for them |
@@ -199,8 +198,8 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F216 | Nobody has measured how well the probe of the mill cell finds a blank | technician | a person touches off each blank |
 | F222 | An axis could count as home beside its home mark | technician | a person looks at every axis before the first home run |
 | F225 | Nobody could give the cells their work | technician | one cell works at a time |
-| F281 | The maker of a load cell in the motor cell needs 36 weeks | technician | buy the button for 25 lbf (110 N), which shops have: it goes into the same seat and winds seven of ten kinds of motor |
 | F280 | Nobody could order or make the parts of our own motors | technician | buy that kind of motor, FirstLine/changes.csv names each |
+| F281 | The maker of a load cell in the motor cell needs 36 weeks | technician | buy the button for 25 lbf (110 N), which shops have: it goes into the same seat and winds seven of ten kinds of motor |
 | F284 | The motor cell presses the rotor of a step motor in one piece | technician | buy the 42 and 57 mm motors |
 | F285 | No motor stands on the join table of the motor cell with its shaft down | technician | a person drives the four screws |
 | F286 | Nothing centres stator and rotor on the grinding table of the motor cell | machinist | a workshop grinds the rotors between centres |
@@ -268,10 +267,12 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F117 | Nobody has measured how loud the mill cell is and how much it shakes the floor | safety person | the mill cell runs when nobody is beside it and the paste printer rests |
 | F130 | Our distance sensor T1 reads a new surface up to 56 µm wrong | technician | bought sensors HG-C1030 |
 | F232 | 284 screws at 154 joints have room for a short hand key only | technician | a flat ratchet with a torque setting, or the hand key and a mark on each of these screws |
+| F241 | Nobody could change the filament of the printer, and its tube had no way to the head | technician | a bought dry box on the bench |
+| F242 | The printer had no way for the plastic to its nozzle, and its hot block sat in nylon | technician | a bought complete print head on the same carriage |
 | F274 | A backup of the line left out its signatures and its speed | technician | the files are copied by hand |
 | F312 | In a warm hall the line stops although fans and mats are good | owner | a cooling unit on the door of the power cabinet, or cool the hall |
 | F314 | Nobody knows how fast the filter mats fill | technician | change them each month |
 | F335 | The length error of a label adds up over the roll | technician | the light gate finds the gap of each label |
 | F338 | Bending wears the thin tape of the hoists | technician | a new tape each year with the filters |
 
-Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F295, F310, F328, F348, F353.
+Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F240, F295, F310, F328, F348, F353.
