@@ -385,7 +385,7 @@ def electrician(S):
 
 To fill in: [mains.csv](mains.csv). All currents are calculated for the state "{top['state']}" at the load that we expect.
 
-**Not in these numbers:** the two shop extractors, compressor and tools of the workshop, the used mills, welder, hall lights, sockets, heating and cooling of the hall. They need circuits of their own.
+**Not in these numbers:** the two shop extractors, compressor and tools of the workshop, the used mills, welder, hall lights, sockets, heating and cooling of the hall. They need circuits of their own. An insulated hall of {hall.AREA} m2 needs about {hall.needed()['hall']} kW of cooling, which takes about a third of that from the mains.
 
 ## Say yes or no to these
 

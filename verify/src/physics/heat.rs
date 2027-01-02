@@ -256,7 +256,7 @@ pub fn room(watts: f64, p: &Values, air_m3_h: f64, hours: f64) -> Vec<f64> {
     let (mut t, mut structure) = (outside, outside);
     let (volume, wall_w_k, dt) = (p.get("room.volume_m3"), p.get("room.wall_W_K"), 60.0);
     let air = volume * 1.2 * 1005.0;
-    let floor = volume / 3.0; // m², for a height of 3 m
+    let floor = volume / 3.5; // m², for a height of 3.5 m
     let steps = (hours * 60.0) as usize;
     (0..steps)
         .map(|_| {

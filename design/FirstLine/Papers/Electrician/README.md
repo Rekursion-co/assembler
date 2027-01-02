@@ -32,7 +32,7 @@ Made by `python design/src/first_papers.py`. Do not edit. **Not checked by an el
 
 To fill in: [mains.csv](mains.csv). All currents are calculated for the state "with all cells" at the load that we expect.
 
-**Not in these numbers:** the two shop extractors, compressor and tools of the workshop, the used mills, welder, hall lights, sockets, heating and cooling of the hall. They need circuits of their own.
+**Not in these numbers:** the two shop extractors, compressor and tools of the workshop, the used mills, welder, hall lights, sockets, heating and cooling of the hall. They need circuits of their own. An insulated hall of 350 m2 needs about 20 kW of cooling, which takes about a third of that from the mains.
 
 ## Say yes or no to these
 

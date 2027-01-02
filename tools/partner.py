@@ -105,6 +105,7 @@ def money():
             (f'People on the clock, {crew["crew"]} of them', f(crew['pay_USD']), '[crews.csv](../design/FirstLine/Plan/crews.csv)'),
             ('Consultant, electrician, checking of drawings, buying, first start of the programs', sum(f(cost[k]['mid_USD']) for k in paid), 'cost_lines.csv, mostly guesses'),
             (f'Hall of 350 m2 for {months:.0f} months', rent * months, 'cost_lines.csv has 3 months, the plan needs more'),
+            (f'Cooling of {hall.needed()["hall"]} kW, if the hall has none', f(cost['Cooling of the hall']['mid_USD']), 'cost_lines.csv, unit from a shop, the work is a guess'),
             ('Electricity, waste, small works in the hall', sum(f(cost[k]['mid_USD']) for k in site), 'cost_lines.csv'),
         ],
         first,
@@ -206,7 +207,7 @@ def page():
         '- **Signatures:** a laser safety officer, a licensed electrician, a person who may judge machine safety, a person for the wheel guard and the dust, an engineer for frame and anchors.',
         '- **Milling programs:** ours are held back until a machinist has read them ([F04](../planning/findings.csv)). Write your own from the solid models, or ask for them for a review.',
         '- **Law:** which rules of your country apply, what has to be registered, and which declarations the owner needs. We name kinds of papers and no laws.',
-        '- **The hall:** floor, mains, cooling, way out for fumes, access for a truck. ' + hall.sentence(),
+        '- **The hall:** floor, mains, cooling, way out for fumes, access for a truck. ' + hall.sentence() + ' ' + hall.advice(),
         '',
         '## Every concern that is still open',
         '',
@@ -247,6 +248,7 @@ def main():
     if '--test' in sys.argv:
         raise SystemExit(not test())
     bad = faults(read('planning/gates.csv'), read('planning/findings.csv'), read('planning/trials.csv'))
+    bad += hall.faults()
     text = page()
     if '--check' in sys.argv:
         if not PAGE.exists() or PAGE.read_text(encoding='utf-8') != text:

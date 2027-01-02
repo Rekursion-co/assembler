@@ -71,8 +71,9 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 | People on the clock, 4 of them | 126,414 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
 | Consultant, electrician, checking of drawings, buying, first start of the programs | 31,671 | cost_lines.csv, mostly guesses |
 | Hall of 350 m2 for 8 months | 40,073 | cost_lines.csv has 3 months, the plan needs more |
+| Cooling of 20 kW, if the hall has none | 9,548 | cost_lines.csv, unit from a shop, the work is a guess |
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
-| **Together** | **589,353** | without your profit, tax and insurance |
+| **Together** | **598,901** | without your profit, tax and insurance |
 
 - 132 of 1,873 lines have no shop yet and need a quote. 371 lines rest on a guessed price, together US$10,148.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).
@@ -87,7 +88,7 @@ By calculation the work before the clock takes 33 weeks from the first trial, an
 - **Signatures:** a laser safety officer, a licensed electrician, a person who may judge machine safety, a person for the wheel guard and the dust, an engineer for frame and anchors.
 - **Milling programs:** ours are held back until a machinist has read them ([F04](../planning/findings.csv)). Write your own from the solid models, or ask for them for a review.
 - **Law:** which rules of your country apply, what has to be registered, and which declarations the owner needs. We name kinds of papers and no laws.
-- **The hall:** floor, mains, cooling, way out for fumes, access for a truck. The hall may have at most 28 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 32 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cells cabinet and the cabinet of the mill cell, the closest to their limits; with new mats 29 and 33 °C.
+- **The hall:** floor, mains, cooling, way out for fumes, access for a truck. The hall may have at most 28 °C in the mean of a day (the residual current breakers take 35 °C in the mean, and the air in their cabinet is warmer than the hall) and at most 32 °C in its hottest hour (above it the program lets the line stand still), calculated at full work with full filter mats in the cells cabinet and the cabinet of the mill cell, the closest to their limits; with new mats 29 and 33 °C. An insulated hall of 350 m2 needs about 20 kW of cooling, by calculation: 35 °C outside in the hottest hour, sun on a light roof, line and all cells at work. It keeps the hall cool enough up to 36 °C outside, and up to 46 °C while the four cells rest. Where it gets hotter the line stands still in those hours, or the cooling has to be larger: take the hottest days of the place. A closed, insulated room of 11.3 x 6.8 m and 3.5 m high round the line inside a hall needs 11 kW. A lower ceiling does not clear the guard. A hall of bare sheet steel would need 56 kW: insulate its roof first, or do not choose it. Heat of the workshop (compressor, used mills, welder) is not in these numbers. The cooling takes about a third of them from the mains, on a circuit of its own.
 
 ## Every concern that is still open
 

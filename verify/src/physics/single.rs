@@ -222,9 +222,10 @@ fn air(c: &Case) -> Vec<Finding> {
     let line = line + cells;
     let usual = heat::room(line, &c.p, extracted, 8.0).last().copied().unwrap();
     let planned = table.iter().map(|r| r.f("room_C")).fold(f64::INFINITY, f64::min); // what the cabinets were calculated for
-    let cold = |outside: f64| {
+    // design/src/hall.py works out the same two days and compares the numbers
+    let cold = |outside: f64, inside: f64| {
         let people = c.p.get("room.people_W") + c.p.get("room.lights_W");
-        (line + people + (extracted * 0.33 + c.p.get("room.wall_W_K")) * (outside - planned)) / 1000.0
+        (line + people + (extracted * 0.33 + c.p.get("room.wall_W_K")) * (outside - inside)) / 1000.0
     };
     vec![
         most("physics.cabinet_air", "Air in the warmest cabinet against its limit", inside.value(), "K", 0.0)
@@ -232,9 +233,9 @@ fn air(c: &Case) -> Vec<Finding> {
             .basis("losses, fans and limits of Electrical/Cabinets/heat.csv, painted walls")
             .note("The air flow of the fans behind their mats is assumed"),
         most("physics.room", "Room after eight hours of work on a day of 28 °C, without cooling", usual, "°C", planned)
-            .worst(format!("cooling of {:.1} kW keeps it at {planned:.0} °C, {:.1} kW when it is 35 °C outside", cold(28.0), cold(35.0)))
+            .worst(format!("cooling of {:.1} kW keeps it at 28 °C in the mean of a day of 30 °C, {:.1} kW at 32 °C when it is 35 °C outside", cold(30.0, 28.0), cold(35.0, 32.0)))
             .basis(format!("heat balance: 2 kW of the line, {:.1} kW of the four cells at their usual work, two people, lights, against walls and the air of the extraction. While the cells rest: {alone:.0} °C", cells / 1000.0))
-            .note("No room is chosen yet. Volume and walls are assumed. The limit is the room for which the cabinets were calculated"),
+            .note("No room is chosen yet. A closed room of the size of the floor plan is assumed; docs/build-partner.md has the numbers for a whole hall. The limit is the room for which the cabinets were calculated"),
     ]
 }
 
