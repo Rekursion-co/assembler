@@ -20,6 +20,7 @@ from first_places import CELLS, H, Places, f, owner, say, table
 
 HOW = ('catalogue', 'standard', 'list', 'drawing', 'made here', 'by need', 'board', 'kit', 'with another line', 'ask')
 DROP = 5.0  # %, voltage at the end of a 24 V feed
+TUNNEL = 'The tunnel over the aisle, which only the board loader and the axis cell need'  # step of planning/swaps.csv
 LEAK, EACH_RCD = 10.0, 5  # mA and supplies behind one residual device, docs/decisions.md
 NAMES_WHO_WAITS = {  # columns and files that speak about empty places on purpose
     'changes.csv', 'price.csv', 'Electrical/empty.csv', 'Electrical/groups.csv', 'Frame/places.csv', 'Frame/loose.csv', 'Frame/frame_parts.csv', 'Frame/cells.csv',
@@ -521,6 +522,17 @@ def frame_pieces(X, parts):
     for k in sorted(set(n) | set(keep)):
         if n[k] != keep.get(k, 0):
             bad.append(f'parts.csv: {n[k]} x {k} are made, and frame_parts.csv keeps {keep.get(k, 0)}')
+    # metal by weight: the price plan takes exactly these parts away
+    kinds = {r['part'] for r in table('inputs/frame_users.csv')}
+    gone, plan = C.Counter(), C.Counter()
+    for r in X['Frame/loose.csv']:
+        if r['name'] in kinds and r['first_line'] != 'stays':
+            line, waste = first_order.metal(r['grade'], first_order.nums(r['size']))
+            gone[line] += f(r['kg']) * waste
+    for r in table('../planning/swaps.csv'):
+        if r['step'] == TUNNEL:
+            plan[r['name']] += f(r['pieces'])
+    bad += [f'planning/swaps.csv takes {plan[k]:.1f} kg of {k} away for the frame, loose.csv leaves out {gone[k]:.1f}' for k in sorted({*gone, *plan}) if abs(gone[k] - plan[k]) > 0.5]  # fmt: skip
     need = C.defaultdict(list)
     for r in X['Making/frame_cuts.csv']:
         need[r['stock']] += [r] * int(f(r['pieces']))
@@ -548,12 +560,13 @@ def making(P, X, B):
     parts = X['Making/parts.csv']
     away = {
         r['no'] for r in X['Frame/loose.csv'] if r['first_line'] != 'stays'
-    }  # sills, plates and posts under places that wait
+    }  # sills, plates and posts under places that wait, and the tunnel over the aisle
     want = C.Counter()
     for r in study.values():
         for n in r['for'].split('; ') if 'for' in r else ():
             place, k, _ = trace(n)
-            if place not in P.wait and place != 'Winding' and n.removeprefix('Frame ') not in away:
+            for_ = first_make.jig_of().get(n.split('/')[0].replace(' ', '_'), n.removeprefix('Frame '))
+            if place not in P.wait and place != 'Winding' and for_ not in away:
                 want[r['no']] += k * P.stations() // 32 if place == 'N02' else k
         for n in r['parts'].split() if 'parts' in r else ():
             want[r['no']] += int(n.partition('*')[2] or 1) if n.partition('*')[0] not in away else 0
@@ -839,6 +852,14 @@ def plant(P, X, B, build):
         ('one residual device for everything', lambda Y: [r.update(residual_device='R1') for r in Y[E + 'circuits.csv'] if r['phase'] == 'L1']),  # fmt: skip
         ('a breaker that is too small', lambda Y: put(Y, E + 'circuits.csv', dict(input_A='14'), breaker='^C10')),
         ('line and cells are too much for the building', lambda Y: put(Y, E + 'phases.csv', dict(together_A='41'))),
+        (
+            'a bar of the tunnel is made for nobody',
+            lambda Y: put(Y, 'Frame/loose.csv', dict(first_line='stays'), no='^170$'),
+        ),
+        (
+            'the price leaves out more steel than the frame',
+            lambda Y: put(Y, 'Frame/loose.csv', dict(kg='3'), no='^169$'),
+        ),
         ('a machine stands where a cell does', lambda Y: put(Y, 'Frame/cells.csv', dict(stands_in_the_way='N19'))),
         ('a hatch does not fit through the guard', lambda Y: put(Y, 'Frame/openings.csv', out | dict(room_left='-3'), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
         (

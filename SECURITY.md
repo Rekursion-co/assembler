@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F153, F154, F161, F169, F173, F182, F196, F199 and F358 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each. What is missing is a person who may judge it, or a test with real parts. F153, F154, F161 and F169 belong to machines that the first line does not have:
+Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F153, F154, F161, F169, F173, F182, F196, F199, F358 and F362 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each. What is missing is a person who may judge it, or a test with real parts. F153, F154, F161 and F169 belong to machines that the first line does not have:
 
 | Finding | What is missing |
 |---|---|
@@ -39,6 +39,7 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140,
 | F260 The grinding wheel of the motor cell has no lock, and nobody has measured how long it runs on | The doors of the guard open 17 s after the power is off. Our rough sum says 9 s. Measure it five times without a drive (test MO-7) before anybody opens a door with this cell in use |
 | F182 The door to the aisle opened against its own steps | Door, steps and the higher guard are drawn and calculated. A competent person has to sign steps and railing |
 | F358 The lift belts of N01 had no clamp that held them | Arm and toothed plate are drawn, one belt alone carries 629 N by calculation. Nobody has pulled at one: a technician hangs 130 kg on each belt for an hour before the lift carries anything |
+| F362 The front posts of the tunnel stand under its bearers without a screw | The first line has no tunnel over the aisle, so nobody stands under it. Before the board loader N18 or the axis cell gets its place there, its posts need screws at the top and more stiffness. Until then nobody builds the tunnel |
 | F140 A hanging axis on our step drive D4 can fall when it is switched on | The program now catches the rotor from every place, in the simulation only. 100 starts on a bench. Until then no axis that hangs runs on a D4 |
 | F173 Nobody has tried on a bench that the brake of a hanging axis stays shut without its encoder | The brake now opens only after the encoder has followed a push of the motor, in the simulation only. Pull the plug 20 times on a bench, and try every plug once before a load hangs on its motor. Until then no axis that hangs runs on a D4 |
 | F272 The main breaker of 50 A protected nothing behind it | The lists have a C32 with four poles and thicker wires now. A licensed electrician has to decide the breakers, the wire sizes and the feed of the building. Until then nobody connects the mains |

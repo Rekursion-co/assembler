@@ -293,7 +293,7 @@ Evidence: [Mill/README.md](../../Mill/README.md), [FirstLine/Frame/openings.csv]
 | 109 | Lathe | Bars and base plates go in through hatches 1.45 to 1.8 m above the shelf of the line | 1 2 1, b | Two people for the longest bases. Step with a rail in the aisle | Work above the shoulders for small people | low | TR-1 |  |
 | 114 | Gauge | Trays with parts go in through hatches up to 1.8 m above the shelf of the line | 1 2 1, b | No part over 4 kg, few parts on a tray | Work above the shoulders for small people | low | TR-1 |  |
 | 126 | N22 | The cartridge weighs about 14 kg | 1 1 1, a | Two hands, hold it by both walls. Screws from above |  | low | TR-1 |  |
-| 136 | Assembly | 49 parts weigh more than 16 kg, among them Mill Bed 119 kg, N01 truck body 1 93 kg, Frame Deck beam 70 kg, Frame Deck beam 70 kg. Whole cells weigh up to 469 kg | 2 1 1, c | Crane, slings and eye bolts with a mark for their load. List in heavy.csv, way of lifting in Handover/Lifting.md. The bed of the mill cell is lifted with its beam off | Lifting points are proposed and not calculated | medium | TL-1 TL-2 |  |
+| 136 | Assembly | 36 parts weigh more than 16 kg, among them Mill Bed 119 kg, N01 truck body 1 93 kg, Frame Deck beam 70 kg, Frame Deck beam 70 kg. Whole cells weigh up to 469 kg | 2 1 1, c | Crane, slings and eye bolts with a mark for their load. List in heavy.csv, way of lifting in Handover/Lifting.md. The bed of the mill cell is lifted with its beam off | Lifting points are proposed and not calculated | medium | TL-1 TL-2 |  |
 
 ## Oil mist
 

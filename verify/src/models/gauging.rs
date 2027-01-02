@@ -643,9 +643,12 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
     }
     let quiet = g("quiet_mms2") / 1000.0;
     let mut calm_at = Worst::least();
-    for r in d.rows("data/frame_sway.csv").iter().filter(|r| &r["machine"] == "Gauge") {
-        let usual = r.f("usual_mm_s2");
-        calm_at.see(g("quiet_mms2") / usual, format!("{} joints of the frame, {usual} mm/s2", &r["joints"]));
+    for (line, file) in [("whole line", "data/frame_sway.csv"), ("first line", "data/frame_sway_first.csv")] {
+        for r in d.rows(file).iter().filter(|r| &r["machine"] == "Gauge") {
+            let usual = r.f("usual_mm_s2");
+            let at = format!("{line}, {} joints of the frame, {usual} mm/s2", &r["joints"]);
+            calm_at.see(g("quiet_mms2") / usual, at);
+        }
     }
     let um = |w: usize| shake[w] * quiet * 1e6;
     let hz = slow.value().unwrap_or(f64::NAN);
@@ -708,7 +711,7 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
         .note("While a neighbour starts hard the cell waits"),
         least("gauging.quiet", "Shaking at which the cell waits over the usual shaking of its shelf", calm_at.value().map(|v| round(v, 1)), "x", 3.0)
             .worst(calm_at.at)
-            .basis("beam model of the frame, data/frame_sway.csv, with half of the machines at work and a move of each every 6 s"),
+            .basis("beam model of the frame, data/frame_sway.csv and frame_sway_first.csv, with half of the machines at work and a move of each every 6 s"),
         most("gauging.settle", "Time until the arm is calm before a touch", round(calm.0, 2), "s", g("settle_s"))
             .worst(format!("{:.1} um at the stop", calm.1))
             .basis("all vibrations that the stop of an axis wakes, 2 % damping, down to 0.2 um"),

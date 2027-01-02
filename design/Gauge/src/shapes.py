@@ -603,6 +603,9 @@ def whole_line():
         if r['name'] not in known:
             m = next((m for m in times if r['name'].startswith(m + '_')), '')
             yield dict(part=r['name'], place=m, pieces=0, line=times[m], material=metal.get(r['name'], '')), None
+    for r in rd('Frame/parts.csv'):  # a line with more machines has all of the frame
+        if r['make'] == 'MAKE' and float(r['kg']) > 0 and f'Frame_{r["no"]}' not in known:
+            yield dict(part=f'Frame_{r["no"]}', place='frame', pieces=0, line=1, material=r['grade']), None
     for m in sorted(p.name for p in (DESIGN / 'Machines').iterdir()):
         for r in rd(f'Machines/{m}/parts.csv'):
             if r['make'] == 'MAKE' and r['ids'] != 'B001' and f'{m}_{r["no"]}' not in known:

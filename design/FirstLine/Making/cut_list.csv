@@ -242,7 +242,6 @@ C0401,EN AW-6082-T6,flat,20,24,380,2,0.985,"sawn to size, 0/+0.5",L-Lot-gate 011
 C0402,EN AW-6082-T6,flat,20,25,86,1,0.116,"sawn to size, 0/+0.5, finished size 18x25x86",N09 001/B012
 C0403,EN AW-6082-T6,flat,20,25,245,1,0.331,"sawn to size, 0/+0.5, finished size 18x25x245",N09 035
 C0404,EN AW-6082-T6,flat,20,25,765,2,2.066,"sawn to size, 0/+0.5, finished size 19x25x765",feeds_N17_X1_bar_front; feeds_N17_X1_bar_rear
-C0406,EN AW-6082-T6,flat,20,26,100,1,0.14,"sawn to size, 0/+0.5",Jigs J26
 C0407,EN AW-6082-T6,flat,20,27,108,1,0.157,"sawn to size, 0/+0.5, finished size 20x27x90, more to hold it, faced off last",bracket J376
 C0409,EN AW-6082-T6,flat,20,28,239.5,4,1.448,"sawn to size, 0/+0.5",L-Dispatch-station 001/2; L-Dispatch-station 001/3; L-Dispatch-station 001/5; L-Dispatch-station 001/6
 C0410,EN AW-6082-T6,flat,20,30,120,1,0.194,"sawn to size, 0/+0.5",Jigs J19
@@ -518,7 +517,6 @@ C0894,EN AW-6082-T6,plate,20,240,425,1,5.508,"sawn to size, 0/+0.5",Jigs J08
 C0895,EN AW-6082-T6,plate,20,305,545,1,8.976,"sawn to size, 0/+0.5",Jigs J09
 C0896,EN AW-6082-T6,plate,20,340,550,1,10.098,"sawn to size, 0/+0.5",Jigs J18
 C0897,EN AW-6082-T6,plate,20,434,770,1,18.046,"sawn to size, 0/+0.5, finished size 18x434x770",N16 033
-C0898,EN AW-6082-T6,plate,20,440,1630,5,193.644,"sawn to size, 0/+0.5",Frame 180; Frame 181; Frame 182; Frame 183; Frame 184
 C0900,EN AW-6082-T6,plate,25,27,30,2,0.109,"sawn to size, 0/+0.5, finished size 24x27x30, more to hold it, faced off last",feeds_N07_scorer_a_body; feeds_N07_scorer_b_body
 C0901,EN AW-6082-T6,plate,25,28,32,1,0.06,"sawn to size, 0/+0.5, finished size 24x28x32, more to hold it, faced off last",bracket J389
 C0905,EN AW-6082-T6,plate,25,44,53,1,0.157,"sawn to size, 0/+0.5, finished size 14x44x53, more to hold it, faced off last",bracket J500
@@ -876,7 +874,6 @@ C1515,S275JR,flat,4,12.2,35.9,4,0.055,"sawn to size, 0/+0.5",own_N16_Z5_arm_aL; 
 C1516,S275JR,flat,4,26,790,4,2.58,"sawn to size, 0/+0.5",Frame 168; Frame 171; Frame 174; Frame 177
 C1517,S275JR,flat,4,36,84,1,0.095,"sawn to size, 0/+0.5",H-Assembly-jig 022
 C1518,S275JR,flat,4,40,84,2,0.211,"sawn to size, 0/+0.5",H-Form-press 032; H-Form-press 033
-C1519,S275JR,flat,4,60,466,4,3.512,"sawn to size, 0/+0.5",Frame 385; Frame 387; Frame 389; Frame 391
 C1521,S275JR,flat,5,8,15,2,0.009,"sawn to size, 0/+0.5",H-Finger-jig 026; H-Finger-jig 027
 C1523,S275JR,flat,5,16,30,1,0.019,"sawn to size, 0/+0.5",H-Form-press 023
 C1524,S275JR,flat,6,7,16,24,0.127,"sawn to size, 0/+0.5",N02 028
@@ -952,8 +949,6 @@ C1627,S275JR,plate,5,72,469,80,106.032,"sawn to size, 0/+0.5",Frame 713; Frame 7
 C1628,S275JR,plate,5,72,491,40,55.503,"sawn to size, 0/+0.5",Frame 673; Frame 674; Frame 675; Frame 676; Frame 677; Frame 678; Frame 679; Frame 680; Frame 681; Frame 682; Frame 683; Frame 684; Frame 685; Frame 686; Frame 687; Frame 688; Frame 689; Frame 690; Frame 691; Frame 692; Frame 693; Frame 694; Frame 695; Frame 696; Frame 697; Frame 698; Frame 699; Frame 700; Frame 701; Frame 702; Frame 703; Frame 704; Frame 705; Frame 706; Frame 707; Frame 708; Frame 709; Frame 710; Frame 711; Frame 712
 C1629,S275JR,plate,6,10,12,1,0.006,"sawn to size, 0/+0.5",H-Finger-jig 008
 C1630,S275JR,plate,6,18,21.5,1,0.018,"sawn to size, 0/+0.5",H-Stock-saw 020
-C1632,S275JR,plate,6,76,466,1,1.668,"sawn to size, 0/+0.5",Frame 392
-C1635,S275JR,plate,6,120,466,3,7.901,"sawn to size, 0/+0.5",Frame 386; Frame 388; Frame 390
 C1636,S275JR,plate,6,120,491,10,27.751,"sawn to size, 0/+0.5",Frame 663; Frame 664; Frame 665; Frame 666; Frame 667; Frame 668; Frame 669; Frame 670; Frame 671; Frame 672
 C1637,S275JR,plate,8,8,10,1,0.005,"sawn to size, 0/+0.5",H-Finger-jig 009
 C1639,S275JR,plate,8,48,60,1,0.181,"sawn to size, 0/+0.5",L-Dispatch-station 017
@@ -977,12 +972,10 @@ C1674,S275JR,plate,25,31,35,1,0.213,"sawn to size, 0/+0.5, finished size 24x31x3
 C1675,S275JR,plate,25,32,46,2,0.578,"sawn to size, 0/+0.5, finished size 21x32x46, more to hold it, faced off last",N13 014; N13 015
 C1681,S275JR,plate,30,36,36,1,0.305,"sawn to size, 0/+0.5",A-Datum-press 021
 C1682,S275JR,plate,30,40,40,1,0.377,"sawn to size, 0/+0.5",S-Reference-witness 018
-C1683,S275JR,plate,30,100,1630,4,153.546,"sawn to size, 0/+0.5, finished size 26x100x1630",Frame 170; Frame 173; Frame 176; Frame 179
 C1684,S275JR,plate,30,120,740,1,20.912,"sawn to size, 0/+0.5, finished size 26x120x740",N17 026
 C1685,S275JR,plate,35,76,370,1,7.726,"sawn to size, 0/+0.5, finished size 32x76x370, more to hold it, faced off last",A-Datum-press 025
 C1687,S275JR,plate,40,40,60,2,1.507,"sawn to size, 0/+0.5, finished size 36x40x60, more to hold it, faced off last",N01 072; N01 073
 C1688,S275JR,plate,40,62,82,1,1.596,"sawn to size, 0/+0.5, finished size 29x62x82, more to hold it, faced off last",bracket J334
-C1689,S275JR,plate,40,100,1630,4,204.728,"sawn to size, 0/+0.5, finished size 36x100x1630",Frame 169; Frame 172; Frame 175; Frame 178
 C1690,S275JR,plate,60,75,130.5,1,4.61,"sawn to size, 0/+0.5, finished size 58x62x130, more to hold it, faced off last",bracket J259
 C1691,S275JR,plate,80,150,600,1,56.52,"sawn to size, 0/+0.5, finished size 77x150x600",N12 027
 C1692,S275JR,plate,100,120,166.5,1,15.684,"sawn to size, 0/+0.5, finished size 76x117x166, more to hold it, faced off last",bracket J265

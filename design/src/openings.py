@@ -184,7 +184,7 @@ def ways(solid, real=False):
         how = (
             'kneel'
             if high < 350 or mid[0] < 2236 and side < 0 and a[2] < 1850
-            else 'stand in the 460 mm gap beside the tunnel' if mid[0] < 2236 else 'stand'
+            else 'stand (with N18 in the 460 mm gap beside its tunnel)' if mid[0] < 2236 else 'stand'
         )
         how += ', with tongs or a hand-held suction cup' if reach > 600 else ''
         how += ', turn or tilt it past ' + sorted(hit)[0] if hit else ''

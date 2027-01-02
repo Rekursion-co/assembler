@@ -1801,9 +1801,14 @@ def write(name, rows):
 FIXINGS = 'Frame/fixings.pdf'  # written by framekit.py
 
 
+@functools.lru_cache(maxsize=None)
+def numbers():
+    """Part of data/frame_source.json, as the joints name it, -> its number in Frame/parts.csv. Some parts stand there in no line of their own, so nobody can count."""
+    return {i: r['no'] for r in table('Frame/parts.csv', 'no', 'ids') for i in r['ids'].split()}
+
+
 def number(x):
-    """Number in Frame/parts.csv of a part that the joints count from 0."""
-    return f'{int(x) + 1:03d}' if x.isdigit() else x
+    return numbers()[x]
 
 
 def spare_parts():
@@ -2093,7 +2098,8 @@ def errors(m, rows, play=None):
                 say(f'{at}: nobody knows from which side the screws go in')
     if m == 'frame':
         free = spare_parts()
-        here = lambda key: not {number(x) for x in key.split('-')[1:]} & free  # noqa: E731
+        ends = {j['key']: {j['a'], j['b']} for j in table('Frame/joints.csv', 'key', 'a', 'b')}
+        here = lambda key: not ends[key] & free  # noqa: E731
         S = C.Counter(f"M{r['M']}x{r['L']}" for r in table('Frame/screws.csv', 'joint', 'M', 'L') if here(r['joint']))
         for r in table('Frame/splices.csv', 'screws'):
             for v in r['screws'].split(', ') if r['screws'] else ():
@@ -2946,6 +2952,26 @@ def test():
             missed.append(what)
     if own_count({'TEST': more('Actuonix L12-50-50-12-I')}):
         missed.append('own motors: the actuator with 50 mm that stays bought is called a fault')
+    # the frame: its real list, then with each fault
+    global numbers
+    real, steps = numbers, lambda: text(frame())
+    R = steps()
+    if bad := errors('frame', R):
+        missed.append(f'frame, no fault planted: {bad[0]}')
+    post = next(j['key'] for j in table('Frame/joints.csv', 'key', 'name_a') if j['name_a'].startswith('Tunnel riser'))
+    try:
+        numbers = lambda: {k: f'{int(k) + 1:03d}' if k.isdigit() else v for k, v in real().items()}  # noqa: E731
+        wrong = steps()
+    finally:
+        numbers = real
+    for what, L in (
+        ('the number of a part is its place in the list plus one', wrong),
+        ('a step for a post that the first line does not have', [*R, dict(R[-1], screw_rows=f'joint {post}')]),
+        ('a joint of the frame is forgotten', [r for r in R if r['screw_rows'] != 'joint FRAME-42-503']),
+    ):
+        n += 1
+        if not errors('frame', L):
+            missed.append(what)
     print(f'{n} faults planted, {n - len(missed)} noticed')
     [print('MISSED', t) for t in missed]
     return not missed

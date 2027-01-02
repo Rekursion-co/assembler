@@ -176,6 +176,7 @@ F345,D,partner,python design/Control/test_cells.py Motors must name nine jobs
 F346,D,technician,a person looks into the port before each small motor
 F347,B,technician,tie the cable down where design/Cables names its place
 F348,not in v1,nobody,"the longer beam works, it only costs weight"
+F362,not in v1,nobody,the first line has no tunnel over the aisle
 F353,not in v1,nobody,both machines stay out of the first line
 F391,not in v1,nobody,a person weighs and sorts returned parts
 F394,C,technician and engineer for structures,"more plates, or the joint is welded"

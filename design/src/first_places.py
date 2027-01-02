@@ -61,6 +61,14 @@ class Places:
         """who: one place, or several with spaces between them that share a part. Shared parts stay while one of them works."""
         return all(p in s.wait for p in who.split())
 
+    def nobody(s, who):
+        """Does nobody of these stand in the first line? who: places and cells. A cell that is not in CELLS belongs to a later line."""
+        return all(p in s.wait if p in s.state else p not in CELLS for p in who.split())
+
+    def frame_out(s):
+        """Kinds of frame parts that stand there only for somebody who waits: inputs/frame_users.csv."""
+        return tuple(r['part'] for r in table('inputs/frame_users.csv') if s.nobody(r['stands_for']))
+
     def rail(s, name):
         """Does the mounting rail of this name work? N02 has four, A to D."""
         return name not in s.wait

@@ -562,7 +562,7 @@ The spool of H-Polymer stands in a cartridge on the shelf behind the aisle, a li
 
 1. End the job and let the nozzle cool below 170 °C. Then stop the line, open the door of the aisle and hang your own padlock in the door switch.
 2. If the spool is not empty, turn the thumb screw of the extruder loose and pull the filament back until it is out of the extruder.
-3. Take the cartridge by its handle and pull it straight out, 25 cm. It weighs about 2 kg. Hold it with both hands: there are only 45 cm between the shelf and the tunnel.
+3. Take the cartridge by its handle and pull it straight out, 25 cm. It weighs about 2 kg. Hold it with both hands. In a line with the board loader N18 there are only 45 cm between the shelf and its tunnel.
 4. On the bench put a new spool and a dry bag of drying agent in and close the lid with its four screws. Lead the filament out at the back, cut it at a slant and let 5 cm stand out.
 5. Push the cartridge in with its narrow side first, handle towards you, until it clicks.
 6. Close the door, start the line and let the extruder feed slowly until plastic comes out of the nozzle. The new filament pushes the old rest out.

@@ -18,6 +18,7 @@ import sys
 import all_cells
 import buying
 import cutlist
+import first_frame
 import first_order
 import schedule
 from first_places import H, f, owner, say, table, there
@@ -70,12 +71,21 @@ def work(P):
     )
 
 
+def frame_out(P):
+    """Numbers of the frame parts that the first line leaves out."""
+    return {r['no'] for r in first_frame.loose(P) if r['first_line'] != 'stays'}
+
+
 @functools.lru_cache(maxsize=None)
 def frame_hours(extra):
     """Hours at each kind of machine for frame and guard, when only the used mills are there. From a plan of the line that still has them in it."""
     from first_places import Places
 
-    D, log = with_frame(Places(extra)), []
+    P = Places(extra)
+    D, log = with_frame(P), []
+    out_ = {i for r in table('Frame/parts.csv') if r['no'] in frame_out(P) for i in r['ids'].split()}
+    nobody = {j for j in frame_jobs(D[1]) if D[1][j]['part'].split('/')[-1].strip() in out_}
+    D = ({j: v for j, v in D[0].items() if j not in nobody}, {j: v for j, v in D[1].items() if j not in nobody}, *D[2:])
     gone = frame_jobs(D[1])
     cap = {k: v for k, v in CAP.items() if k == 'MILL'}
     schedule.run(D, schedule.alt(cap=cap, benches=BENCHES, crew=CREWS[1], mtbf=0), 0, log)
@@ -380,7 +390,8 @@ def before(P, B, T, G, R, info, held=()):
     fence = lambda r: r['item'].startswith(('Closed guard', 'Door switches'))
     put('Frame saw', 'Saw and cut the pieces of frame and guard, break their edges', 'machinist', 2, g('SAWB', 'SAWP', 'SAW', 'REGRIP', 'GATE', 'FINISH'), ['W1'], steel, book='./Making/frame_cuts.csv')  # fmt: skip
     put('Frame weld', 'Weld frame and guard', 'welder', 2, g('WELD'), ['Frame saw'], proof='every seam looked at by the welder in charge, the diagonals of each bay measured', book='Frame/light_joints.csv')  # fmt: skip
-    m2 = sum(r['m2'] for r in buying.paint() if r['machine'] == 'Frame')
+    away = frame_out(P)
+    m2 = sum(r['m2'] for r in buying.paint() if r['machine'] == 'Frame' and r['no'] not in away)
     put('Paint', f"Clean the welded steel of frame and guard and give it primer and one coat, {m2:.0f} m2 twice. The mill cuts its seats, holes and threads afterwards, so they stay bare and nobody has to cover a thread. Where nobody welds or grinds, with open doors and masks A2P3", 'welder', 2, 2 * m2 / h['paint_m2_h'], ['Frame weld'], lambda r: r['item'].startswith('Paint and oil'), days=h['paint_days'], proof='dry to the nail, no bare steel away from the places that the mill cuts', book='Frame/light_drawings.pdf')  # fmt: skip
     put('Frame mill', 'Mill, drill and measure the seats of the frame after welding', 'machinist', 2, g('MILL', 'BEAMFIT', 'INSPECT', 'POLYMER'), ['Paint'], proof='inspection list of the frame', book='Parts/inspection.csv')  # fmt: skip
     put('Frame up', 'Put up the frame, level it and anchor it', 'assembler', 2, g('erect', 'TRANSFER'), ['Frame mill'], proof='level and anchored, and a competent person has signed steps and railing (F182)', book='./Frame/frame_parts.csv')  # fmt: skip

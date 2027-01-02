@@ -64,18 +64,18 @@ All sums are calculated in US$ without tax. The limit of 150,000 that other page
 
 | What | US$ | From |
 |---|---:|---|
-| Parts and material of line and cells, with freight, spares and reserve | 146,429 | first list, [order.csv](../design/FirstLine/order.csv) |
+| Parts and material of line and cells, with freight, spares and reserve | 144,151 | first list, [order.csv](../design/FirstLine/order.csv) |
 | Workshop: used mills, saw, welder, bench lathe, lifting and measuring tools | 71,895 | same list, group workshop-buy. It stays usable afterwards |
 | Pieces for the trials, first fill of materials | 4,068 | same list |
-| People before the clock: trials, cells, motors, cabinets, 3,574 hours | 167,853 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
+| People before the clock: trials, cells, motors, cabinets, 3,546 hours | 166,555 | [before.csv](../design/FirstLine/Plan/before.csv), hours are assumed |
 | People on the clock, 4 of them | 126,414 | [crews.csv](../design/FirstLine/Plan/crews.csv) |
 | Consultant, electrician, checking of drawings, buying, first start of the programs | 31,671 | cost_lines.csv, mostly guesses |
 | Hall of 350 m2 for 8 months | 40,073 | cost_lines.csv has 3 months, the plan needs more |
 | Cooling of 20 kW, if the hall has none | 9,548 | cost_lines.csv, unit from a shop, the work is a guess |
 | Electricity, waste, small works in the hall | 4,526 | cost_lines.csv |
-| **Together** | **602,478** | without your profit, tax and insurance |
+| **Together** | **598,901** | without your profit, tax and insurance |
 
-- 132 of 1,874 lines have no shop yet and need a quote. 371 lines rest on a guessed price, together US$10,148.
+- 132 of 1,873 lines have no shop yet and need a quote. 371 lines rest on a guessed price, together US$10,148.
 - Aluminium is priced as an import of 3 t. Bought in Australia it costs US$9,800 to 21,000 more ([F176](../planning/findings.csv)).
 - The third used mill is not on the list. It is the way back if the mill cell fails trial P17, P18 or P31.
 
@@ -279,4 +279,4 @@ The number leads to [findings.csv](../planning/findings.csv), which says what th
 | F338 | Bending wears the thin tape of the hoists | technician | a new tape each year with the filters |
 | F399 | The first product could not be tested where it was made | technician | a person measures the pads with a multimeter and a drawing |
 
-Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F240, F295, F310, F328, F348, F353, F391.
+Not in v1, so nobody has to close them now: F120, F127, F129, F135, F153, F154, F155, F156, F157, F160, F161, F162, F163, F169, F170, F172, F207, F211, F212, F221, F240, F295, F310, F328, F348, F362, F353, F391.

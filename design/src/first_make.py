@@ -89,10 +89,17 @@ def made_frame(r):
     return r['make'] == 'MAKE' and f(r['kg']) > 0
 
 
+@functools.lru_cache(maxsize=None)
+def jig_of():
+    """Drill jig -> number of the frame part whose holes it guides the drill for."""
+    L = ((r, re.match(r'drill jig for Frame (\S+)', r['name'])) for r in table('Programs/index.csv'))
+    return {f"Jigs_{r['part']}": m[1] for r, m in L if m}
+
+
 def share(P, place, n, name='', out=()):
-    """Pieces that the places need which work. out: frame parts that the first line leaves out."""
+    """Pieces that the places need which work. out: frame parts that the first line leaves out. A drill jig goes with its part."""
     if place == 'frame':
-        return 0 if key(name).removeprefix('Frame_') in out else n
+        return 0 if jig_of().get(key(name), key(name).removeprefix('Frame_')) in out else n
     if place == 'N02':
         return n * P.stations() // STATIONS
     return 0 if place in P.wait or place == 'Winding' else n

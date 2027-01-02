@@ -19,12 +19,12 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-03-19,2027-01-20,2027-01-28,67,Boards and stencils,China,,,4,406,10,7,"assumed, ask in the quote","Circuit boards; First fill: bare boards SB8, 160 x 120 x; Trial board for the paste printer, 5 pie"
 2027-01-11,2027-01-22,2027-01-20,2027-01-28,11,Boards from a board maker,China,,,14,2583,10,7,"assumed, ask in the quote",step drive D4; rail board R1-M; gap sensor T1
 2027-01-11,2027-01-22,,2027-01-28,11,Shops in Europe,Europe,,,2,488,7,10,"assumed, ask in the quote",the same ReeR MOSAIC M1S for EUR 337.04 ; SINO KA200-220 1 um TTL
-2027-01-11,2027-02-02,,2027-01-27,22,"Steel, aluminium and plastic",Australia,,,36,21303,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; S275JR
+2027-01-11,2027-02-02,,2027-01-27,22,"Steel, aluminium and plastic",Australia,,,36,19412,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; frame: SHS 100x100x9
 2027-01-11,2027-01-23,,2027-01-27,12,Metal merchant,Australia,,,22,140,14,2,"assumed, ask in the quote","vacuum tank 0.3 L; EN AW-6082, plate 12 mm, for the bench N; EN AW-6082, plate 8 mm, for the bench N2"
 2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,6,1196,14,2,"assumed, ask in the quote","Paint and oil for the steel; Clear anodising; crimp die and punch for the terminal, on"
 2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,3,102,5,10,"assumed, ask in the quote","Modbus RTU Relay 16CH; USB to 8 x RS485, isolated; extra input and output module"
 2027-01-11,2027-01-29,,2027-01-21,18,"Dealers for plastic, resin and sand",Australia,,,4,13,7,3,"assumed, ask in the quote","polycarbonate 3 mm, for the bench N22; PETG, printed, for the bench N22; PETG, printed, black, for the bench N22"
-2027-01-11,2027-01-11,,2027-01-19,0,Shops in Australia,Australia,,,533,48331,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
+2027-01-11,2027-01-11,,2027-01-19,0,Shops in Australia,Australia,,,532,48331,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
 2027-02-22,2027-05-04,,2027-03-25,71,Magnet steel and wire,China,P12 P13 P14 P15,,2,888,14,14,"assumed, ask in the quote","steel strip with bonding varnish, 0.35 m; enamelled copper wire"
 2027-02-22,2027-05-10,,2027-03-19,77,Small parts of our own motors,China,P12 P13 P14 P15,,13,936,10,12,"assumed, ask in the quote","block magnet 12 x 5 x 2, N42SH; ring magnet 22 x 6 x 1.6; block magnet 22.5 x 9 x 3, N42SH"
 2027-02-22,2027-04-01,,2027-03-19,38,JLCMC,China,P12 P13 P14 P15,,29,315,12,10,"assumed, ask in the quote",ball screw 1202; air dryer and valve set; spring of the brake M42B

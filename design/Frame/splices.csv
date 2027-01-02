@@ -1,221 +1,226 @@
 no,kind,size,x,y,z,parts,joints,screws,side,where
-SP001,tunnel,440x80x4,440,56,1946,180 181,FRAME-179-180,22 x M6x12,+z,under the edges of both dividers
-SP002,tunnel,440x80x4,880,56,1946,181 182,FRAME-180-181,22 x M6x12,+z,under the edges of both dividers
-SP003,tunnel,440x80x4,1320,56,1946,182 183,FRAME-181-182,22 x M6x12,+z,under the edges of both dividers
-SP004,tunnel,440x80x4,1760,56,1946,183 184,FRAME-182-183,22 x M6x12,+z,under the edges of both dividers
-SP005,strap,51x49x4,73,32,893,043 504,FRAME-42-503,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP006,strap,72x51x4,295,32,893,043 505,FRAME-42-504,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP007,strap,72x51x4,540,32,893,044 506,FRAME-43-505,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP008,upright,,,,,044 507 026,FRAME-43-506,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP009,strap,72x51x4,1030,32,893,045 508,FRAME-44-507,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP010,strap,72x51x4,1275,32,893,046 509,FRAME-45-508,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP011,strap,51x39x4,1520,32,893,046 510,FRAME-45-509,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP012,strap,72x51x4,1765,32,893,047 511,FRAME-46-510,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP013,strap,72x51x4,2010,32,893,047 512,FRAME-46-511,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP014,strap,72x51x4,2255,32,893,048 513,FRAME-47-512,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP015,strap,72x51x4,2500,32,893,049 514,FRAME-48-513,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP016,strap,72x51x4,2745,32,893,049 517,FRAME-48-516,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP017,strap,72x51x4,2990,32,893,050 520,FRAME-49-519,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP018,strap,72x51x4,3235,32,893,050 523,FRAME-49-522,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP019,upright,,,,,051 526 029,FRAME-50-525,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP020,strap,72x51x4,3725,32,893,052 529,FRAME-51-528,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP021,strap,72x51x4,3970,32,893,052 532,FRAME-51-531,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP022,strap,54x51x4,4215,32,893,053 535,FRAME-52-534,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP023,strap,72x51x4,4460,32,893,053 538,FRAME-52-537,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP024,strap,51x44x4,4733,32,893,054 541,FRAME-53-540,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP025,strap,70x51x4,4952,32,893,055 544,FRAME-54-543,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP026,strap,72x51x4,5195,32,893,055 547,FRAME-54-546,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP027,sill,,,,,056 057 482,FRAME-55-56,,,no plate: both panels are screwed to the sill below them
-SP028,strap,72x51x4,5440,32,893,056 550,FRAME-55-549,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP029,strap,72x51x4,5685,32,893,056 553,FRAME-55-552,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP030,strap,51x43x4,5896,32,893,057 556,FRAME-56-555,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP031,strap,51x49x4,73,2964,893,058 559,FRAME-57-558,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP032,strap,72x51x4,295,2964,893,058 562,FRAME-57-561,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP033,strap,72x51x4,540,2964,893,059 565,FRAME-58-564,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP034,upright,,,,,059 568 035,FRAME-58-567,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP035,strap,72x51x4,1030,2964,893,060 571,FRAME-59-570,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP036,strap,72x51x4,1275,2964,893,061 574,FRAME-60-573,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP037,strap,51x39x4,1520,2964,893,061 577,FRAME-60-576,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP038,strap,72x51x4,1765,2964,893,062 580,FRAME-61-579,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP039,strap,72x51x4,2010,2964,893,062 583,FRAME-61-582,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP040,strap,72x51x4,2255,2964,893,063 586,FRAME-62-585,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP041,strap,72x51x4,2500,2964,893,064 589,FRAME-63-588,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP042,strap,72x51x4,2745,2964,893,064 592,FRAME-63-591,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP043,strap,72x51x4,2990,2964,893,065 595,FRAME-64-594,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP044,strap,72x51x4,3235,2964,893,065 598,FRAME-64-597,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP045,upright,,,,,066 601 038,FRAME-65-600,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP046,strap,72x51x4,3725,2964,893,067 604,FRAME-66-603,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP047,strap,72x51x4,3970,2964,893,067 607,FRAME-66-606,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP048,strap,54x51x4,4215,2964,893,068 610,FRAME-67-609,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP049,strap,72x51x4,4460,2964,893,068 613,FRAME-67-612,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP050,strap,51x44x4,4733,2964,893,069 616,FRAME-68-615,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP051,strap,70x51x4,4952,2964,893,070 619,FRAME-69-618,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP052,strap,72x51x4,5195,2964,893,070 622,FRAME-69-621,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP053,sill,,,,,071 072 496,FRAME-70-71,,,no plate: both panels are screwed to the sill below them
-SP054,panels,80x40x4,402,36,1358,073 074,FRAME-72-73,4 x M5x12,+z,under the end bars of both panels
-SP055,upright,,,,,073 452 025,FRAME-72-451,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP056,panels,80x40x4,812,824,1358,074 075,FRAME-73-74,4 x M5x12,+z,under the end bars of both panels
-SP057,upright,,,,,074 454 026,FRAME-73-453,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP058,panels,80x40x4,1222,824,1358,075 076,FRAME-74-75,4 x M5x12,+z,under the end bars of both panels
-SP059,panels,80x40x4,1632,36,1358,076 077,FRAME-75-76,4 x M5x12,+z,under the end bars of both panels
-SP060,upright,,,,,076 456 027,FRAME-75-455,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP061,panels,80x40x4,2042,824,1358,077 078,FRAME-76-77,4 x M5x12,+z,under the end bars of both panels
-SP062,panels,80x40x4,2452,824,1358,078 079,FRAME-77-78,4 x M5x12,+z,under the end bars of both panels
-SP063,panels,80x40x4,2862,36,1358,079 080,FRAME-78-79,4 x M5x12,+z,under the end bars of both panels
-SP064,strap,80x72x4,2500,32,1333,079 514 515,FRAME-78-513 FRAME-78-514,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP065,strap,80x72x4,2745,32,1333,079 517 518,FRAME-78-516 FRAME-78-517,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP066,panels,80x40x4,3272,824,1358,080 081,FRAME-79-80,4 x M5x12,+z,under the end bars of both panels
-SP067,strap,72x51x4,2990,32,1362,080 521,FRAME-79-520,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP068,strap,72x51x4,3235,32,1362,080 524,FRAME-79-523,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP069,panels,80x40x4,3682,824,1358,081 082,FRAME-80-81,4 x M5x12,+z,under the end bars of both panels
-SP070,upright,,,,,081 527 029,FRAME-80-526,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP071,panels,80x40x4,4092,36,1358,082 083,FRAME-81-82,4 x M5x12,+z,under the end bars of both panels
-SP072,strap,72x51x4,3725,32,1362,082 530,FRAME-81-529,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP073,strap,72x51x4,3970,32,1362,082 533,FRAME-81-532,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP074,panels,80x40x4,4502,824,1358,083 084,FRAME-82-83,4 x M5x12,+z,under the end bars of both panels
-SP075,strap,54x51x4,4215,32,1362,083 536,FRAME-82-535,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP076,strap,72x51x4,4460,32,1362,083 539,FRAME-82-538,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP077,panels,80x40x4,4912,824,1358,084 085,FRAME-83-84,4 x M5x12,+z,under the end bars of both panels
-SP078,strap,51x44x4,4733,32,1362,084 542,FRAME-83-541,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP079,panels,80x40x4,5322,36,1358,085 086,FRAME-84-85,4 x M5x12,+z,under the end bars of both panels
-SP080,strap,70x51x4,4952,32,1362,085 545,FRAME-84-544,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP081,strap,72x51x4,5195,32,1362,085 548,FRAME-84-547,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP082,panels,80x40x4,5732,824,1358,086 087,FRAME-85-86,4 x M5x12,+z,under the end bars of both panels
-SP083,strap,72x51x4,5440,32,1362,086 551,FRAME-85-550,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP084,strap,80x72x4,5685,32,1333,086 553 554,FRAME-85-552 FRAME-85-553,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP085,strap,51x43x4,5896,32,1362,087 557,FRAME-86-556,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP086,panels,80x40x4,402,2136,1358,088 089,FRAME-87-88,4 x M5x12,+z,under the end bars of both panels
-SP087,strap,80x49x4,73,2964,1333,088 559 560,FRAME-87-558 FRAME-87-559,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP088,strap,80x72x4,295,2964,1333,088 562 563,FRAME-87-561 FRAME-87-562,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP089,panels,80x40x4,812,2136,1358,089 090,FRAME-88-89,4 x M5x12,+z,under the end bars of both panels
-SP090,strap,72x51x4,540,2964,1362,089 566,FRAME-88-565,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP091,upright,,,,,089 569 035,FRAME-88-568,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP092,panels,80x40x4,1222,2136,1358,090 091,FRAME-89-90,4 x M5x12,+z,under the end bars of both panels
-SP093,strap,72x51x4,1030,2964,1362,090 572,FRAME-89-571,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP094,panels,80x40x4,1632,2136,1358,091 092,FRAME-90-91,4 x M5x12,+z,under the end bars of both panels
-SP095,strap,72x51x4,1275,2964,1362,091 575,FRAME-90-574,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP096,strap,51x39x4,1520,2964,1362,091 578,FRAME-90-577,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP097,panels,80x40x4,2042,2136,1358,092 093,FRAME-91-92,4 x M5x12,+z,under the end bars of both panels
-SP098,strap,72x51x4,1765,2964,1362,092 581,FRAME-91-580,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP099,strap,72x51x4,2010,2964,1362,092 584,FRAME-91-583,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP100,panels,80x40x4,2452,2136,1358,093 094,FRAME-92-93,4 x M5x12,+z,under the end bars of both panels
-SP101,strap,72x51x4,2255,2964,1362,093 587,FRAME-92-586,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP102,panels,80x40x4,2862,2136,1358,094 095,FRAME-93-94,4 x M5x12,+z,under the end bars of both panels
-SP103,strap,72x51x4,2500,2964,1362,094 590,FRAME-93-589,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP104,strap,72x51x4,2745,2964,1362,094 593,FRAME-93-592,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP105,panels,80x40x4,3272,2136,1358,095 096,FRAME-94-95,4 x M5x12,+z,under the end bars of both panels
-SP106,strap,72x51x4,2990,2964,1362,095 596,FRAME-94-595,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP107,strap,72x51x4,3235,2964,1362,095 599,FRAME-94-598,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP108,panels,80x40x4,3682,2136,1358,096 097,FRAME-95-96,4 x M5x12,+z,under the end bars of both panels
-SP109,upright,,,,,096 602 038,FRAME-95-601,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP110,panels,80x40x4,4092,2136,1358,097 098,FRAME-96-97,4 x M5x12,+z,under the end bars of both panels
-SP111,strap,72x51x4,3725,2964,1362,097 605,FRAME-96-604,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP112,strap,72x51x4,3970,2964,1362,097 608,FRAME-96-607,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP113,panels,80x40x4,4502,2136,1358,098 099,FRAME-97-98,4 x M5x12,+z,under the end bars of both panels
-SP114,strap,54x51x4,4215,2964,1362,098 611,FRAME-97-610,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP115,strap,72x51x4,4460,2964,1362,098 614,FRAME-97-613,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP116,panels,80x40x4,4912,2136,1358,099 100,FRAME-98-99,4 x M5x12,+z,under the end bars of both panels
-SP117,strap,51x44x4,4733,2964,1362,099 617,FRAME-98-616,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP118,panels,80x40x4,5322,2136,1358,100 101,FRAME-99-100,4 x M5x12,+z,under the end bars of both panels
-SP119,strap,70x51x4,4952,2964,1362,100 620,FRAME-99-619,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP120,strap,72x51x4,5195,2964,1333,100 622,FRAME-99-621,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP121,panels,80x40x4,5732,2136,1358,101 102,FRAME-100-101,4 x M5x12,+z,under the end bars of both panels
-SP122,panels,80x40x4,2650,36,1827,103 104,FRAME-102-103,4 x M5x12,+z,under the end bars of both panels
-SP123,strap,80x72x4,2500,32,1802,103 515 516,FRAME-102-514 FRAME-102-515,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP124,panels,80x40x4,3060,824,1827,104 105,FRAME-103-104,4 x M5x12,+z,under the end bars of both panels
-SP125,strap,80x72x4,2745,32,1802,104 518 519,FRAME-103-517 FRAME-103-518,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP126,strap,72x51x4,2990,32,1831,104 522,FRAME-103-521,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP127,panels,80x40x4,3470,824,1827,105 106,FRAME-104-105,4 x M5x12,+z,under the end bars of both panels
-SP128,strap,80x72x4,3235,32,1802,105 524 525,FRAME-104-523 FRAME-104-524,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP129,panels,80x40x4,3880,36,1827,106 107,FRAME-105-106,4 x M5x12,+z,under the end bars of both panels
-SP130,strap,80x72x4,3725,32,1802,106 530 531,FRAME-105-529 FRAME-105-530,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP131,panels,80x40x4,4290,36,1827,107 108,FRAME-106-107,4 x M5x12,+z,under the end bars of both panels
-SP132,strap,80x72x4,3970,32,1802,107 533 534,FRAME-106-532 FRAME-106-533,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP133,strap,80x54x4,4215,32,1802,107 536 537,FRAME-106-535 FRAME-106-536,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP134,strap,80x72x4,4460,32,1802,108 539 540,FRAME-107-538 FRAME-107-539,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP135,panels,80x40x4,5110,36,1827,109 110,FRAME-108-109,4 x M5x12,+z,under the end bars of both panels
-SP136,strap,80x72x4,4950,32,1802,109 545 546,FRAME-108-544 FRAME-108-545,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP137,panels,80x40x4,5520,36,1827,110 111,FRAME-109-110,4 x M5x12,+z,under the end bars of both panels
-SP138,strap,80x72x4,5195,32,1802,110 548 549,FRAME-109-547 FRAME-109-548,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP139,strap,80x72x4,5440,32,1802,110 551 552,FRAME-109-550 FRAME-109-551,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP140,strap,80x72x4,5685,32,1802,111 554 555,FRAME-110-553 FRAME-110-554,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP141,strap,80x43x4,5896,32,1802,111 557 558,FRAME-110-556 FRAME-110-557,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP142,panels,80x40x4,402,2136,1827,112 113,FRAME-111-112,4 x M5x12,+z,under the end bars of both panels
-SP143,strap,80x49x4,73,2964,1802,112 560 561,FRAME-111-559 FRAME-111-560,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP144,strap,80x72x4,295,2964,1802,112 563 564,FRAME-111-562 FRAME-111-563,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP145,strap,80x72x4,540,2964,1802,113 566 567,FRAME-112-565 FRAME-112-566,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP146,upright,,,,,113 570 035,FRAME-112-569,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP147,panels,80x40x4,1222,2136,1827,114 115,FRAME-113-114,4 x M5x12,+z,under the end bars of both panels
-SP148,strap,80x72x4,1030,2964,1802,114 572 573,FRAME-113-571 FRAME-113-572,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP149,panels,80x40x4,1632,2136,1827,115 116,FRAME-114-115,4 x M5x12,+z,under the end bars of both panels
-SP150,strap,80x72x4,1275,2964,1802,115 575 576,FRAME-114-574 FRAME-114-575,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP151,strap,80x39x4,1520,2964,1802,115 578 579,FRAME-114-577 FRAME-114-578,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP152,panels,80x40x4,2042,2136,1827,116 117,FRAME-115-116,4 x M5x12,+z,under the end bars of both panels
-SP153,strap,80x72x4,1765,2964,1802,116 581 582,FRAME-115-580 FRAME-115-581,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP154,strap,80x72x4,2010,2964,1802,116 584 585,FRAME-115-583 FRAME-115-584,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP155,panels,80x40x4,2452,2136,1827,117 118,FRAME-116-117,4 x M5x12,+z,under the end bars of both panels
-SP156,strap,80x72x4,2255,2964,1802,117 587 588,FRAME-116-586 FRAME-116-587,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP157,strap,80x72x4,2500,2964,1802,118 590 591,FRAME-117-589 FRAME-117-590,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP158,strap,80x72x4,2745,2964,1802,118 593 594,FRAME-117-592 FRAME-117-593,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP159,strap,80x72x4,2990,2964,1802,119 596 597,FRAME-118-595 FRAME-118-596,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP160,strap,80x72x4,3235,2964,1802,119 599 600,FRAME-118-598 FRAME-118-599,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP161,panels,80x40x4,3682,2136,1827,120 121,FRAME-119-120,4 x M5x12,+z,under the end bars of both panels
-SP162,upright,,,,,120 602 038,FRAME-119-601,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP163,upright,,,,,120 603 038,FRAME-119-602,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP164,panels,80x40x4,4092,2924,1827,121 122,FRAME-120-121,4 x M5x12,+z,under the end bars of both panels
-SP165,strap,80x72x4,3725,2964,1802,121 605 606,FRAME-120-604 FRAME-120-605,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP166,strap,80x72x4,3970,2964,1802,121 608 609,FRAME-120-607 FRAME-120-608,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP167,strap,80x54x4,4215,2964,1802,122 611 612,FRAME-121-610 FRAME-121-611,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP168,strap,80x72x4,4460,2964,1802,122 614 615,FRAME-121-613 FRAME-121-614,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP169,panels,80x40x4,4912,2136,1827,123 124,FRAME-122-123,4 x M5x12,+z,under the end bars of both panels
-SP170,strap,80x44x4,4733,2964,1802,123 617 618,FRAME-122-616 FRAME-122-617,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP171,panels,80x40x4,5322,2136,1827,124 125,FRAME-123-124,4 x M5x12,+z,under the end bars of both panels
-SP172,strap,80x70x4,4952,2964,1802,124 620 621,FRAME-123-619 FRAME-123-620,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP001,strap,51x49x4,73,32,893,043 437,FRAME-42-503,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP002,strap,72x51x4,295,32,893,043 438,FRAME-42-504,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP003,strap,72x51x4,540,32,893,044 439,FRAME-43-505,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP004,upright,,,,,044 440 026,FRAME-43-506,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP005,strap,72x51x4,1030,32,893,045 441,FRAME-44-507,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP006,strap,72x51x4,1275,32,893,046 442,FRAME-45-508,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP007,strap,51x39x4,1520,32,893,046 443,FRAME-45-509,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP008,strap,72x51x4,1765,32,893,047 444,FRAME-46-510,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP009,strap,72x51x4,2010,32,893,047 445,FRAME-46-511,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP010,strap,72x51x4,2255,32,893,048 446,FRAME-47-512,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP011,strap,72x51x4,2500,32,893,049 447,FRAME-48-513,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP012,strap,72x51x4,2745,32,893,049 450,FRAME-48-516,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP013,strap,72x51x4,2990,32,893,050 453,FRAME-49-519,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP014,strap,72x51x4,3235,32,893,050 456,FRAME-49-522,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP015,upright,,,,,051 459 029,FRAME-50-525,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP016,strap,72x51x4,3725,32,893,052 462,FRAME-51-528,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP017,strap,72x51x4,3970,32,893,052 465,FRAME-51-531,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP018,strap,54x51x4,4215,32,893,053 468,FRAME-52-534,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP019,strap,72x51x4,4460,32,893,053 471,FRAME-52-537,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP020,strap,51x44x4,4733,32,893,054 474,FRAME-53-540,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP021,strap,70x51x4,4952,32,893,055 477,FRAME-54-543,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP022,strap,72x51x4,5195,32,893,055 480,FRAME-54-546,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP023,sill,,,,,056 057 415,FRAME-55-56,,,no plate: both panels are screwed to the sill below them
+SP024,strap,72x51x4,5440,32,893,056 483,FRAME-55-549,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP025,strap,72x51x4,5685,32,893,056 486,FRAME-55-552,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP026,strap,51x43x4,5896,32,893,057 489,FRAME-56-555,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP027,strap,51x49x4,73,2964,893,058 492,FRAME-57-558,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP028,strap,72x51x4,295,2964,893,058 495,FRAME-57-561,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP029,strap,72x51x4,540,2964,893,059 498,FRAME-58-564,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP030,upright,,,,,059 501 035,FRAME-58-567,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP031,strap,72x51x4,1030,2964,893,060 504,FRAME-59-570,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP032,strap,72x51x4,1275,2964,893,061 507,FRAME-60-573,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP033,strap,51x39x4,1520,2964,893,061 510,FRAME-60-576,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP034,strap,72x51x4,1765,2964,893,062 513,FRAME-61-579,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP035,strap,72x51x4,2010,2964,893,062 516,FRAME-61-582,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP036,strap,72x51x4,2255,2964,893,063 519,FRAME-62-585,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP037,strap,72x51x4,2500,2964,893,064 522,FRAME-63-588,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP038,strap,72x51x4,2745,2964,893,064 525,FRAME-63-591,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP039,strap,72x51x4,2990,2964,893,065 528,FRAME-64-594,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP040,strap,72x51x4,3235,2964,893,065 531,FRAME-64-597,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP041,upright,,,,,066 534 038,FRAME-65-600,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP042,strap,72x51x4,3725,2964,893,067 537,FRAME-66-603,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP043,strap,72x51x4,3970,2964,893,067 540,FRAME-66-606,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP044,strap,54x51x4,4215,2964,893,068 543,FRAME-67-609,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP045,strap,72x51x4,4460,2964,893,068 546,FRAME-67-612,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP046,strap,51x44x4,4733,2964,893,069 549,FRAME-68-615,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP047,strap,70x51x4,4952,2964,893,070 552,FRAME-69-618,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP048,strap,72x51x4,5195,2964,893,070 555,FRAME-69-621,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP049,sill,,,,,071 072 429,FRAME-70-71,,,no plate: both panels are screwed to the sill below them
+SP050,strap,72x51x4,5440,2964,893,071 558,FRAME-70-624,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP051,strap,72x51x4,5685,2964,893,071 561,FRAME-70-627,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP052,strap,51x43x4,5896,2964,893,072 564,FRAME-71-630,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP053,panels,80x40x4,402,36,1358,073 074,FRAME-72-73,4 x M5x12,+z,under the end bars of both panels
+SP054,panels,80x40x4,812,824,1358,074 075,FRAME-73-74,4 x M5x12,+z,under the end bars of both panels
+SP055,panels,80x40x4,1222,824,1358,075 076,FRAME-74-75,4 x M5x12,+z,under the end bars of both panels
+SP056,panels,80x40x4,1632,36,1358,076 077,FRAME-75-76,4 x M5x12,+z,under the end bars of both panels
+SP057,panels,80x40x4,2042,824,1358,077 078,FRAME-76-77,4 x M5x12,+z,under the end bars of both panels
+SP058,panels,80x40x4,2452,824,1358,078 079,FRAME-77-78,4 x M5x12,+z,under the end bars of both panels
+SP059,panels,80x40x4,2862,36,1358,079 080,FRAME-78-79,4 x M5x12,+z,under the end bars of both panels
+SP060,strap,80x72x4,2500,32,1333,079 447 448,FRAME-78-513 FRAME-78-514,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP061,strap,80x72x4,2745,32,1333,079 450 451,FRAME-78-516 FRAME-78-517,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP062,panels,80x40x4,3272,824,1358,080 081,FRAME-79-80,4 x M5x12,+z,under the end bars of both panels
+SP063,strap,72x51x4,2990,32,1362,080 454,FRAME-79-520,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP064,strap,72x51x4,3235,32,1362,080 457,FRAME-79-523,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP065,panels,80x40x4,3682,824,1358,081 082,FRAME-80-81,4 x M5x12,+z,under the end bars of both panels
+SP066,upright,,,,,081 460 029,FRAME-80-526,2 x M5x12,+y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP067,panels,80x40x4,4092,36,1358,082 083,FRAME-81-82,4 x M5x12,+z,under the end bars of both panels
+SP068,strap,72x51x4,3725,32,1362,082 463,FRAME-81-529,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP069,strap,72x51x4,3970,32,1362,082 466,FRAME-81-532,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP070,panels,80x40x4,4502,824,1358,083 084,FRAME-82-83,4 x M5x12,+z,under the end bars of both panels
+SP071,strap,54x51x4,4215,32,1362,083 469,FRAME-82-535,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP072,strap,72x51x4,4460,32,1362,083 472,FRAME-82-538,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP073,panels,80x40x4,4912,824,1358,084 085,FRAME-83-84,4 x M5x12,+z,under the end bars of both panels
+SP074,strap,51x44x4,4733,32,1362,084 475,FRAME-83-541,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP075,panels,80x40x4,5322,36,1358,085 086,FRAME-84-85,4 x M5x12,+z,under the end bars of both panels
+SP076,strap,70x51x4,4952,32,1362,085 478,FRAME-84-544,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP077,strap,72x51x4,5195,32,1362,085 481,FRAME-84-547,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP078,panels,80x40x4,5732,824,1358,086 087,FRAME-85-86,4 x M5x12,+z,under the end bars of both panels
+SP079,strap,72x51x4,5440,32,1362,086 484,FRAME-85-550,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP080,strap,80x72x4,5685,32,1333,086 486 487,FRAME-85-552 FRAME-85-553,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP081,strap,51x43x4,5896,32,1362,087 490,FRAME-86-556,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP082,panels,80x40x4,402,2136,1358,088 089,FRAME-87-88,4 x M5x12,+z,under the end bars of both panels
+SP083,strap,80x49x4,73,2964,1333,088 492 493,FRAME-87-558 FRAME-87-559,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP084,strap,80x72x4,295,2964,1333,088 495 496,FRAME-87-561 FRAME-87-562,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP085,panels,80x40x4,812,2136,1358,089 090,FRAME-88-89,4 x M5x12,+z,under the end bars of both panels
+SP086,strap,72x51x4,540,2964,1362,089 499,FRAME-88-565,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP087,upright,,,,,089 502 035,FRAME-88-568,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP088,panels,80x40x4,1222,2136,1358,090 091,FRAME-89-90,4 x M5x12,+z,under the end bars of both panels
+SP089,strap,72x51x4,1030,2964,1362,090 505,FRAME-89-571,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP090,panels,80x40x4,1632,2136,1358,091 092,FRAME-90-91,4 x M5x12,+z,under the end bars of both panels
+SP091,strap,72x51x4,1275,2964,1362,091 508,FRAME-90-574,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP092,strap,51x39x4,1520,2964,1362,091 511,FRAME-90-577,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP093,panels,80x40x4,2042,2136,1358,092 093,FRAME-91-92,4 x M5x12,+z,under the end bars of both panels
+SP094,strap,72x51x4,1765,2964,1362,092 514,FRAME-91-580,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP095,strap,72x51x4,2010,2964,1362,092 517,FRAME-91-583,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP096,panels,80x40x4,2452,2136,1358,093 094,FRAME-92-93,4 x M5x12,+z,under the end bars of both panels
+SP097,strap,72x51x4,2255,2964,1362,093 520,FRAME-92-586,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP098,panels,80x40x4,2862,2136,1358,094 095,FRAME-93-94,4 x M5x12,+z,under the end bars of both panels
+SP099,strap,72x51x4,2500,2964,1362,094 523,FRAME-93-589,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP100,strap,72x51x4,2745,2964,1362,094 526,FRAME-93-592,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP101,panels,80x40x4,3272,2136,1358,095 096,FRAME-94-95,4 x M5x12,+z,under the end bars of both panels
+SP102,strap,72x51x4,2990,2964,1362,095 529,FRAME-94-595,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP103,strap,72x51x4,3235,2964,1362,095 532,FRAME-94-598,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP104,panels,80x40x4,3682,2136,1358,096 097,FRAME-95-96,4 x M5x12,+z,under the end bars of both panels
+SP105,upright,,,,,096 535 038,FRAME-95-601,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP106,panels,80x40x4,4092,2136,1358,097 098,FRAME-96-97,4 x M5x12,+z,under the end bars of both panels
+SP107,strap,72x51x4,3725,2964,1362,097 538,FRAME-96-604,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP108,strap,72x51x4,3970,2964,1362,097 541,FRAME-96-607,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP109,panels,80x40x4,4502,2136,1358,098 099,FRAME-97-98,4 x M5x12,+z,under the end bars of both panels
+SP110,strap,54x51x4,4215,2964,1362,098 544,FRAME-97-610,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP111,strap,72x51x4,4460,2964,1362,098 547,FRAME-97-613,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP112,panels,80x40x4,4912,2136,1358,099 100,FRAME-98-99,4 x M5x12,+z,under the end bars of both panels
+SP113,strap,51x44x4,4733,2964,1362,099 550,FRAME-98-616,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP114,panels,80x40x4,5322,2136,1358,100 101,FRAME-99-100,4 x M5x12,+z,under the end bars of both panels
+SP115,strap,70x51x4,4952,2964,1362,100 553,FRAME-99-619,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP116,strap,80x72x4,5195,2964,1333,100 555 556,FRAME-99-621 FRAME-99-622,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP117,panels,80x40x4,5732,2136,1358,101 102,FRAME-100-101,4 x M5x12,+z,under the end bars of both panels
+SP118,strap,80x72x4,5440,2964,1333,101 558 559,FRAME-100-624 FRAME-100-625,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP119,strap,80x72x4,5685,2964,1333,101 561 562,FRAME-100-627 FRAME-100-628,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP120,strap,80x43x4,5896,2964,1333,102 564 565,FRAME-101-630 FRAME-101-631,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP121,panels,80x40x4,2650,36,1827,103 104,FRAME-102-103,4 x M5x12,+z,under the end bars of both panels
+SP122,strap,80x72x4,2500,32,1802,103 448 449,FRAME-102-514 FRAME-102-515,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP123,panels,80x40x4,3060,824,1827,104 105,FRAME-103-104,4 x M5x12,+z,under the end bars of both panels
+SP124,strap,80x72x4,2745,32,1802,104 451 452,FRAME-103-517 FRAME-103-518,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP125,strap,72x51x4,2990,32,1831,104 455,FRAME-103-521,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP126,panels,80x40x4,3470,824,1827,105 106,FRAME-104-105,4 x M5x12,+z,under the end bars of both panels
+SP127,strap,80x72x4,3235,32,1802,105 457 458,FRAME-104-523 FRAME-104-524,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP128,panels,80x40x4,3880,36,1827,106 107,FRAME-105-106,4 x M5x12,+z,under the end bars of both panels
+SP129,strap,80x72x4,3725,32,1802,106 463 464,FRAME-105-529 FRAME-105-530,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP130,panels,80x40x4,4290,36,1827,107 108,FRAME-106-107,4 x M5x12,+z,under the end bars of both panels
+SP131,strap,80x72x4,3970,32,1802,107 466 467,FRAME-106-532 FRAME-106-533,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP132,strap,80x54x4,4215,32,1802,107 469 470,FRAME-106-535 FRAME-106-536,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP133,strap,80x72x4,4460,32,1802,108 472 473,FRAME-107-538 FRAME-107-539,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP134,panels,80x40x4,5110,36,1827,109 110,FRAME-108-109,4 x M5x12,+z,under the end bars of both panels
+SP135,strap,80x72x4,4950,32,1802,109 478 479,FRAME-108-544 FRAME-108-545,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP136,panels,80x40x4,5520,36,1827,110 111,FRAME-109-110,4 x M5x12,+z,under the end bars of both panels
+SP137,strap,80x72x4,5195,32,1802,110 481 482,FRAME-109-547 FRAME-109-548,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP138,strap,80x72x4,5440,32,1802,110 484 485,FRAME-109-550 FRAME-109-551,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP139,strap,80x72x4,5685,32,1802,111 487 488,FRAME-110-553 FRAME-110-554,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP140,strap,80x43x4,5896,32,1802,111 490 491,FRAME-110-556 FRAME-110-557,"4 x M5x12, 4 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP141,panels,80x40x4,402,2136,1827,112 113,FRAME-111-112,4 x M5x12,+z,under the end bars of both panels
+SP142,strap,80x49x4,73,2964,1802,112 493 494,FRAME-111-559 FRAME-111-560,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP143,strap,80x72x4,295,2964,1802,112 496 497,FRAME-111-562 FRAME-111-563,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP144,strap,80x72x4,540,2964,1802,113 499 500,FRAME-112-565 FRAME-112-566,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP145,upright,,,,,113 503 035,FRAME-112-569,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP146,panels,80x40x4,1222,2136,1827,114 115,FRAME-113-114,4 x M5x12,+z,under the end bars of both panels
+SP147,strap,80x72x4,1030,2964,1802,114 505 506,FRAME-113-571 FRAME-113-572,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP148,panels,80x40x4,1632,2136,1827,115 116,FRAME-114-115,4 x M5x12,+z,under the end bars of both panels
+SP149,strap,80x72x4,1275,2964,1802,115 508 509,FRAME-114-574 FRAME-114-575,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP150,strap,80x39x4,1520,2964,1802,115 511 512,FRAME-114-577 FRAME-114-578,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP151,panels,80x40x4,2042,2136,1827,116 117,FRAME-115-116,4 x M5x12,+z,under the end bars of both panels
+SP152,strap,80x72x4,1765,2964,1802,116 514 515,FRAME-115-580 FRAME-115-581,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP153,strap,80x72x4,2010,2964,1802,116 517 518,FRAME-115-583 FRAME-115-584,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP154,panels,80x40x4,2452,2136,1827,117 118,FRAME-116-117,4 x M5x12,+z,under the end bars of both panels
+SP155,strap,80x72x4,2255,2964,1802,117 520 521,FRAME-116-586 FRAME-116-587,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP156,strap,80x72x4,2500,2964,1802,118 523 524,FRAME-117-589 FRAME-117-590,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP157,strap,80x72x4,2745,2964,1802,118 526 527,FRAME-117-592 FRAME-117-593,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP158,strap,80x72x4,2990,2964,1802,119 529 530,FRAME-118-595 FRAME-118-596,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP159,strap,80x72x4,3235,2964,1802,119 532 533,FRAME-118-598 FRAME-118-599,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP160,panels,80x40x4,3682,2136,1827,120 121,FRAME-119-120,4 x M5x12,+z,under the end bars of both panels
+SP161,upright,,,,,120 535 038,FRAME-119-601,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP162,upright,,,,,120 536 038,FRAME-119-602,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP163,panels,80x40x4,4092,2924,1827,121 122,FRAME-120-121,4 x M5x12,+z,under the end bars of both panels
+SP164,strap,80x72x4,3725,2964,1802,121 538 539,FRAME-120-604 FRAME-120-605,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP165,strap,80x72x4,3970,2964,1802,121 541 542,FRAME-120-607 FRAME-120-608,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP166,strap,80x54x4,4215,2964,1802,122 544 545,FRAME-121-610 FRAME-121-611,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP167,strap,80x72x4,4460,2964,1802,122 547 548,FRAME-121-613 FRAME-121-614,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP168,panels,80x40x4,4912,2136,1827,123 124,FRAME-122-123,4 x M5x12,+z,under the end bars of both panels
+SP169,strap,80x44x4,4733,2964,1802,123 550 551,FRAME-122-616 FRAME-122-617,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP170,panels,80x40x4,5322,2136,1827,124 125,FRAME-123-124,4 x M5x12,+z,under the end bars of both panels
+SP171,strap,80x70x4,4952,2964,1802,124 553 554,FRAME-123-619 FRAME-123-620,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP172,strap,80x72x4,5195,2964,1802,124 556 557,FRAME-123-622 FRAME-123-623,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
 SP173,panels,80x40x4,5732,2136,1827,125 126,FRAME-124-125,4 x M5x12,+z,under the end bars of both panels
-SP174,panels,80x40x4,2650,36,2296,127 128,FRAME-126-127,4 x M5x12,+z,under the end bars of both panels
-SP175,strap,72x51x4,2500,32,2271,127 516,FRAME-126-515,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP176,panels,80x40x4,3060,824,2296,128 129,FRAME-127-128,4 x M5x12,+z,under the end bars of both panels
-SP177,strap,72x51x4,2745,32,2271,128 519,FRAME-127-518,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP178,panels,80x40x4,3470,824,2296,129 130,FRAME-128-129,4 x M5x12,+z,under the end bars of both panels
-SP179,panels,80x40x4,3880,36,2296,130 131,FRAME-129-130,4 x M5x12,+z,under the end bars of both panels
-SP180,strap,54x51x4,4215,32,2271,131 537,FRAME-130-536,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP181,panels,80x40x4,5110,36,2296,133 134,FRAME-132-133,4 x M5x12,+z,under the end bars of both panels
-SP182,strap,72x51x4,4950,32,2271,133 546,FRAME-132-545,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP183,panels,80x40x4,5520,36,2296,134 135,FRAME-133-134,4 x M5x12,+z,under the end bars of both panels
-SP184,strap,72x51x4,5440,32,2271,134 552,FRAME-133-551,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP185,strap,51x43x4,5896,32,2271,135 558,FRAME-134-557,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
-SP186,panels,80x40x4,402,2136,2296,136 137,FRAME-135-136,4 x M5x12,+z,under the end bars of both panels
-SP187,strap,51x49x4,73,2964,2271,136 561,FRAME-135-560,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP188,strap,72x51x4,295,2964,2271,136 564,FRAME-135-563,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP189,panels,80x40x4,812,2136,2296,137 138,FRAME-136-137,4 x M5x12,+z,under the end bars of both panels
-SP190,strap,72x51x4,540,2964,2271,137 567,FRAME-136-566,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP191,panels,80x40x4,1222,2136,2296,138 139,FRAME-137-138,4 x M5x12,+z,under the end bars of both panels
-SP192,strap,72x51x4,1030,2964,2271,138 573,FRAME-137-572,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP193,panels,80x40x4,1632,2136,2296,139 140,FRAME-138-139,4 x M5x12,+z,under the end bars of both panels
-SP194,strap,51x39x4,1520,2964,2271,139 579,FRAME-138-578,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP195,panels,80x40x4,2042,2136,2296,140 141,FRAME-139-140,4 x M5x12,+z,under the end bars of both panels
-SP196,strap,72x51x4,2010,2964,2271,140 585,FRAME-139-584,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP197,panels,80x40x4,2452,2136,2296,141 142,FRAME-140-141,4 x M5x12,+z,under the end bars of both panels
-SP198,strap,72x51x4,2255,2964,2271,141 588,FRAME-140-587,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP199,panels,80x40x4,2862,2136,2296,142 143,FRAME-141-142,4 x M5x12,+z,under the end bars of both panels
-SP200,strap,72x51x4,2745,2964,2271,142 594,FRAME-141-593,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP201,panels,80x40x4,3272,2136,2296,143 144,FRAME-142-143,4 x M5x12,+z,under the end bars of both panels
-SP202,strap,72x51x4,3235,2964,2271,143 600,FRAME-142-599,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP203,panels,80x40x4,3682,2136,2296,144 145,FRAME-143-144,4 x M5x12,+z,under the end bars of both panels
-SP204,upright,,,,,144 603 038,FRAME-143-602,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
-SP205,panels,80x40x4,4092,2136,2296,145 146,FRAME-144-145,4 x M5x12,+z,under the end bars of both panels
-SP206,strap,72x51x4,3970,2964,2271,145 609,FRAME-144-608,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP207,panels,80x40x4,4502,2136,2296,146 147,FRAME-145-146,4 x M5x12,+z,under the end bars of both panels
-SP208,strap,72x51x4,4460,2964,2271,146 615,FRAME-145-614,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP209,panels,80x40x4,4912,2136,2296,147 148,FRAME-146-147,4 x M5x12,+z,under the end bars of both panels
-SP210,strap,51x44x4,4733,2964,2271,147 618,FRAME-146-617,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
-SP211,panels,80x40x4,5322,2136,2296,148 149,FRAME-147-148,4 x M5x12,+z,under the end bars of both panels
-SP212,panels,80x40x4,5732,2136,2296,149 150,FRAME-148-149,4 x M5x12,+z,under the end bars of both panels
-SP213,web,,,,,043 731,FRAME-42-730,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
-SP214,web,,,,,044 732,FRAME-43-731,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
-SP215,web,,,,,045 734,FRAME-44-733,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
-SP216,web,,,,,046 735,FRAME-45-734,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
-SP217,web,,,,,047 738,FRAME-46-737,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
-SP218,web,,,,,048 738,FRAME-47-737,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
-SP219,web,,,,,059 758,FRAME-58-757,2 x M5x16,+y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
-SP220,web,,,,,060 758,FRAME-59-757,2 x M5x16,+y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
+SP174,strap,80x72x4,5440,2964,1802,125 559 560,FRAME-124-625 FRAME-124-626,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP175,strap,80x72x4,5685,2964,1802,125 562 563,FRAME-124-628 FRAME-124-629,"4 x M5x12, 4 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP176,strap,51x43x4,5896,2964,1831,126 566,FRAME-125-632,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP177,panels,80x40x4,2650,36,2296,127 128,FRAME-126-127,4 x M5x12,+z,under the end bars of both panels
+SP178,strap,72x51x4,2500,32,2271,127 449,FRAME-126-515,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP179,panels,80x40x4,3060,824,2296,128 129,FRAME-127-128,4 x M5x12,+z,under the end bars of both panels
+SP180,strap,72x51x4,2745,32,2271,128 452,FRAME-127-518,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP181,panels,80x40x4,3470,824,2296,129 130,FRAME-128-129,4 x M5x12,+z,under the end bars of both panels
+SP182,panels,80x40x4,3880,36,2296,130 131,FRAME-129-130,4 x M5x12,+z,under the end bars of both panels
+SP183,strap,54x51x4,4215,32,2271,131 470,FRAME-130-536,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP184,panels,80x40x4,5110,36,2296,133 134,FRAME-132-133,4 x M5x12,+z,under the end bars of both panels
+SP185,strap,72x51x4,4950,32,2271,133 479,FRAME-132-545,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP186,panels,80x40x4,5520,36,2296,134 135,FRAME-133-134,4 x M5x12,+z,under the end bars of both panels
+SP187,strap,72x51x4,5440,32,2271,134 485,FRAME-133-551,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP188,strap,51x43x4,5896,32,2271,135 491,FRAME-134-557,"4 x M5x12, 2 x M5x8",+y,"behind the strap and the edge bar of the panel, flush with both"
+SP189,panels,80x40x4,402,2136,2296,136 137,FRAME-135-136,4 x M5x12,+z,under the end bars of both panels
+SP190,strap,51x49x4,73,2964,2271,136 494,FRAME-135-560,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP191,strap,72x51x4,295,2964,2271,136 497,FRAME-135-563,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP192,panels,80x40x4,812,2136,2296,137 138,FRAME-136-137,4 x M5x12,+z,under the end bars of both panels
+SP193,strap,72x51x4,540,2964,2271,137 500,FRAME-136-566,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP194,panels,80x40x4,1222,2136,2296,138 139,FRAME-137-138,4 x M5x12,+z,under the end bars of both panels
+SP195,strap,72x51x4,1030,2964,2271,138 506,FRAME-137-572,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP196,panels,80x40x4,1632,2136,2296,139 140,FRAME-138-139,4 x M5x12,+z,under the end bars of both panels
+SP197,strap,51x39x4,1520,2964,2271,139 512,FRAME-138-578,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP198,panels,80x40x4,2042,2136,2296,140 141,FRAME-139-140,4 x M5x12,+z,under the end bars of both panels
+SP199,strap,72x51x4,2010,2964,2271,140 518,FRAME-139-584,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP200,panels,80x40x4,2452,2136,2296,141 142,FRAME-140-141,4 x M5x12,+z,under the end bars of both panels
+SP201,strap,72x51x4,2255,2964,2271,141 521,FRAME-140-587,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP202,panels,80x40x4,2862,2136,2296,142 143,FRAME-141-142,4 x M5x12,+z,under the end bars of both panels
+SP203,strap,72x51x4,2745,2964,2271,142 527,FRAME-141-593,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP204,panels,80x40x4,3272,2136,2296,143 144,FRAME-142-143,4 x M5x12,+z,under the end bars of both panels
+SP205,strap,72x51x4,3235,2964,2271,143 533,FRAME-142-599,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP206,panels,80x40x4,3682,2136,2296,144 145,FRAME-143-144,4 x M5x12,+z,under the end bars of both panels
+SP207,upright,,,,,144 536 038,FRAME-143-602,2 x M5x12,-y,"through the strap into the wall of the upright behind it, no plate. The upright holds the panel"
+SP208,panels,80x40x4,4092,2136,2296,145 146,FRAME-144-145,4 x M5x12,+z,under the end bars of both panels
+SP209,strap,72x51x4,3970,2964,2271,145 542,FRAME-144-608,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP210,panels,80x40x4,4502,2136,2296,146 147,FRAME-145-146,4 x M5x12,+z,under the end bars of both panels
+SP211,strap,72x51x4,4460,2964,2271,146 548,FRAME-145-614,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP212,panels,80x40x4,4912,2136,2296,147 148,FRAME-146-147,4 x M5x12,+z,under the end bars of both panels
+SP213,strap,51x44x4,4733,2964,2271,147 551,FRAME-146-617,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP214,panels,80x40x4,5322,2136,2296,148 149,FRAME-147-148,4 x M5x12,+z,under the end bars of both panels
+SP215,strap,72x51x4,5195,2964,2271,148 557,FRAME-147-623,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP216,panels,80x40x4,5732,2136,2296,149 150,FRAME-148-149,4 x M5x12,+z,under the end bars of both panels
+SP217,strap,72x51x4,5685,2964,2271,149 563,FRAME-148-629,"4 x M5x12, 2 x M5x8",-y,"behind the strap and the edge bar of the panel, flush with both"
+SP218,web,,,,,043 664,FRAME-42-730,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
+SP219,web,,,,,044 665,FRAME-43-731,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
+SP220,web,,,,,045 667,FRAME-44-733,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
+SP221,web,,,,,046 668,FRAME-45-734,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
+SP222,web,,,,,047 671,FRAME-46-737,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
+SP223,web,,,,,048 671,FRAME-47-737,2 x M5x16,-y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
+SP224,web,,,,,059 691,FRAME-58-757,2 x M5x16,+y,"through the web into the edge bar of the panel, no plate: the web lies on its face"
+SP225,web,,,,,060 691,FRAME-59-757,2 x M5x16,+y,"through the web into the edge bar of the panel, no plate: the web lies on its face"

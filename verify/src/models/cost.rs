@@ -451,10 +451,12 @@ fn choices(full: &Design, d: &Design) -> Vec<Step> {
             Step { state: "option", what: format!("{name} ({m})"), usd: more - base, needs: "docs/options.md".into() }
         })
         .collect();
+    // the first line leaves the tunnel out, and the axis cell is drawn on it
+    let tunnel: f64 = swaps(d).iter().filter(|s| s.step.starts_with("The tunnel")).map(|s| s.usd).sum();
     out.push(Step {
         state: "open",
-        what: "Axis cell with its tray lift, their cabinet and wires".into(),
-        usd: cell + lift,
+        what: "Axis cell with its tray lift, their cabinet and wires, and the tunnel it stands on".into(),
+        usd: cell + lift + tunnel,
         needs: "decided for the second line. Trials P29 and P30".into(),
     });
     out.extend(swapped(d, "open"));

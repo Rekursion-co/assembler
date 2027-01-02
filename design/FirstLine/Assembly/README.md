@@ -40,7 +40,7 @@ There is one list for each machine and one for the frame. **Follow this list, fr
 
 | List | Machines | Steps | Pieces | Screws | Hours for one | Heaviest step, kg | Steps with the crane |
 |---|---|---|---|---|---|---|---|
-| [frame](frame.csv) | 1 | 1877 | 808 | 2738 | 82.9 | 193.6 | 27 |
+| [frame](frame.csv) | 1 | 1860 | 794 | 2538 | 78.6 | 121.8 | 13 |
 | [A-Datum-press](A-Datum-press.csv), [pictures](A-Datum-press.pdf) | 1 | 121 | 80 | 169 | 4.8 | 9.5 | 0 |
 | [A-Lead-comb](A-Lead-comb.csv), [pictures](A-Lead-comb.pdf) | 1 | 139 | 105 | 163 | 7.2 | 9.5 | 0 |
 | [A-Service-holder](A-Service-holder.csv), [pictures](A-Service-holder.pdf) | 1 | 163 | 107 | 127 | 6.7 | 12.1 | 0 |
